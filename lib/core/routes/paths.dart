@@ -1,0 +1,13 @@
+class RoutePaths {
+  static const layoutPath = "layout";
+  static const loginPath = "loginPath";
+  static const insertPhoneNumPath = "insertPhoneNumPath";
+  static const accountDataPath = "accountDataPath";
+  static const settingsPath = "settingsPath";
+  static const statisticsPath = "statisticsPath";
+  static const appointmentsPath = "appointmentsPath";
+  static const financialTransactionPath = "financialTransactionPath";
+  static const notificationPath = "notificationPath";
+  static const aboutAppPath = "aboutAppPath";
+  static const improvementPath = "improvementPath";
+}

@@ -1,0 +1,44 @@
+import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/presentation/view/main_page/widgets/time_table_model.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+TimeTableModel changeLectureTypeCases(int index) {
+  switch (index) {
+    case 0:
+      return timeTableChars[index];
+    case 1:
+      return timeTableChars[index];
+
+    default:
+      return TimeTableModel(
+        buttonText: "تقرير المحاضرة",
+        lineColor: MainColors.blueTextColor,
+        containerColor: MainColors.lightblue,
+        buttonColor: MainColors.blueTextColor,
+      );
+  }
+}
+
+Future<dynamic> showModalSheet(
+  BuildContext context, {
+  final bool? isDismissed,
+  final bool? safeArea,
+  final bool? isFixedSize,
+  final double? minHeight,
+  final double? maxHeight,
+  required Widget widget,
+}) {
+  return showModalBottomSheet(
+    isScrollControlled: isFixedSize ?? true,
+    clipBehavior: Clip.antiAliasWithSaveLayer,
+    constraints: BoxConstraints(
+      minHeight: minHeight ?? 700.h,
+      maxHeight: maxHeight ?? 800.h,
+    ),
+    isDismissible: isDismissed ?? true,
+    useSafeArea: safeArea ?? true,
+    context: context,
+    builder: (context) => widget,
+  );
+}

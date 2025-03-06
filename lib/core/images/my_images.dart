@@ -1,0 +1,30 @@
+class MyImages {
+  MyImages._();
+  static const grad = "assets/images/gradstud.png";
+  static const appIcon = "assets/icons/app_icon.svg";
+  static const search = "assets/icons/search-normal.svg";
+  static const eyeOff = "assets/icons/eye-off.svg";
+  static const directInbox = "assets/icons/direct-inbox.svg";
+  static const bradcasting = "assets/icons/broadcast.svg";
+  static const bag = "assets/icons/briefcase.svg";
+  static const personal = "assets/icons/profile-2user.svg";
+  static const statusUp = "assets/icons/status-up.svg";
+  static const menu = "assets/icons/menu.svg";
+  static const notification = "assets/icons/notification.svg";
+  static const home = "assets/icons/home.svg";
+  static const bookTest = "assets/icons/book.svg";
+  static const community = "assets/icons/people.svg";
+  static const calender = "assets/icons/calendar.svg";
+  static const drawerCalender = "assets/drawer_icons/calendar.svg";
+  static const drawerBook = "assets/drawer_icons/book.svg";
+  static const drawerBag = "assets/drawer_icons/briefcase.svg";
+  static const drawerImprove = "assets/drawer_icons/folder-2.svg";
+  static const drawerSett = "assets/drawer_icons/Framedsett.svg";
+  static const drawerComm = "assets/drawer_icons/people.svg";
+  static const persona = "assets/images/persona.jpg";
+  static const drawerProfile = "assets/drawer_icons/profile.svg";
+  static const peopleColored = "assets/icons/people_2.svg";
+  static const cash = "assets/icons/moneys.svg";
+  static const drawerProfile2User = "assets/drawer_icons/profile-2user.svg";
+  static const drawerStatusUp = "assets/drawer_icons/status-up.svg";
+}

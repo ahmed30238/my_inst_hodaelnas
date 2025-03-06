@@ -1,0 +1,6 @@
+{
+    "helloWorld": "يا هلا",
+    "@helloWorld": {
+        "description": "اوحه"
+    }
+}

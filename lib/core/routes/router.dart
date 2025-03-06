@@ -1,0 +1,94 @@
+import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
+import 'package:eazifly/presentation/controller/improvement/improvement_cubit.dart';
+import 'package:eazifly/presentation/controller/notification/notification_cubit.dart';
+import 'package:eazifly/presentation/view/about_app/about_app.dart';
+import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
+import 'package:eazifly/presentation/view/appointment/appointments_view.dart';
+import 'package:eazifly/presentation/view/auth/insert_phone_number/insert_phone_number.dart';
+import 'package:eazifly/presentation/view/auth/login/login.dart';
+import 'package:eazifly/presentation/view/financial_transaction/financial_transaction.dart';
+import 'package:eazifly/presentation/view/improvement/improvement_view.dart';
+import 'package:eazifly/presentation/view/layout/layout.dart';
+import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/presentation/view/notification/notification_view.dart';
+import 'package:eazifly/presentation/view/settings/settings.dart';
+import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class AppRouter {
+  static Route<dynamic>? onGenerateRoutes(RouteSettings settings) {
+    switch (settings.name) {
+      case RoutePaths.layoutPath:
+        return createRoute(const Layout());
+      case RoutePaths.insertPhoneNumPath:
+        return createRoute(InsertPhoneNumber());
+      case RoutePaths.loginPath:
+        return createRoute(
+          BlocProvider(
+            create: (context) => LoginCubit(),
+            child: const Login(),
+          ),
+        );
+      case RoutePaths.settingsPath:
+        return createRoute(
+          const SettingsView(),
+        );
+      case RoutePaths.accountDataPath:
+        return createRoute(
+          const AccountData(),
+        );
+      case RoutePaths.aboutAppPath:
+        return createRoute(
+          const AboutApp(),
+        );
+      case RoutePaths.appointmentsPath:
+        return createRoute(
+          const AppointmentView(),
+        );
+      case RoutePaths.financialTransactionPath:
+        return createRoute(
+          const FinancialTransaction(),
+        );
+      case RoutePaths.notificationPath:
+        return createRoute(
+          BlocProvider(
+            create: (context) => NotificationCubit(),
+            child: const NotificationView(),
+          ),
+        );
+      case RoutePaths.improvementPath:
+        return createRoute(
+           BlocProvider(
+            create: (context) => ImprovementCubit(),
+            child: const ImprovementScreen(),
+          ),
+        );
+      case RoutePaths.statisticsPath:
+        return createRoute(
+          const StatisticsScreen(),
+        );
+
+      default:
+        return createRoute(
+          const Layout(),
+        );
+    }
+  }
+}
+
+Route createRoute(Widget widget, {BuildContext? context}) {
+  return PageRouteBuilder(
+    pageBuilder: (context, animation, secondaryAnimation) => widget,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      const begin = Offset(0.0, 1.0);
+      const end = Offset.zero;
+      const curve = Curves.ease;
+      var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+      return SlideTransition(
+        position: animation.drive(tween),
+        child: child,
+      );
+    },
+  );
+}
