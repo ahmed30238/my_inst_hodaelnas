@@ -9,6 +9,7 @@ class PersonaListTile extends StatelessWidget {
   final TextStyle? subTitleTextStyle;
   final double? subTitleFontSize;
   final double? titleFontSize;
+  final Widget? trailingWidget;
   final double? radius;
   final double? verticalPadding;
   final double? trailingIconSize;
@@ -19,6 +20,7 @@ class PersonaListTile extends StatelessWidget {
     super.key,
     required this.model,
     this.imageContainerHeight,
+    this.trailingWidget,
     this.imageContainerWidth,
     this.verticalPadding,
     this.trailingIcon,
@@ -32,10 +34,11 @@ class PersonaListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      trailing: Icon(
-        trailingIcon,
-        size: trailingIconSize,
-      ),
+      trailing: trailingWidget ??
+          Icon(
+            trailingIcon,
+            size: trailingIconSize,
+          ),
 
       leading: Container(
         width: imageContainerWidth ?? 40.w,

@@ -1,0 +1,48 @@
+import 'package:eazifly/presentation/controller/student_data_controller/student_data_state.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_test_view.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/sudent_delivey_view.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class StudentDataCubit extends Cubit<StudentDataState> {
+  StudentDataCubit() : super(StudentDataInitial());
+  static StudentDataCubit get(context) => BlocProvider.of(context);
+
+  late TabController controller;
+
+  void initController(TickerProvider vsync) {
+    controller = TabController(length: tabs.length, vsync: vsync)
+      ..addListener(
+        () {
+          if (controller.indexIsChanging) {
+            emit(InitControllerState());
+            //todo do something
+          }
+        },
+      );
+  }
+
+  var tabs = [
+    "المواعيد",
+    "الإحصائيات",
+    "الإمتحانات",
+    "التسليمات",
+    "التقارير",
+    "الرسائل",
+  ];
+  List<Widget> screens = [
+    const TimeTable(),
+    const Text("data1"),
+    const StudentTest(),
+    const StudentDeliveries(),
+    const Text("data2"),
+    const Text("data5"),
+  ];
+}
+
+
+
+
+
+

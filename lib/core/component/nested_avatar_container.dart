@@ -26,35 +26,35 @@ class NestedAvatarContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: areaWidth ?? 83.w,
-      height: areaHeigt ?? 24.h,
-      child: Stack(
-        children: [
-          ...List.generate(
-            3,
-            (index) => PositionedItem(
-              width: avatarWidth ?? 32.w,
-              height: avatarHeigt ?? 32.w,
-              padding: index == 0
-                  ? 0
-                  : index == 1
-                      ? avatar1Padding ?? 15.w
-                      : avatar2Padding ?? 30.w,
-            ),
-          ),
-          Positioned(
-            left: textPadding ?? 7.w,
-            child: Text(
-              "9+",
-              style: MainTextStyle.boldTextStyle(
-                fontSize: 16,
-                color: textColors ?? Colors.black,
+    return Row(
+      children: [
+        SizedBox(
+          width: areaWidth ?? 50.w,
+          height: areaHeigt ?? 24.h,
+          child: Stack(
+            children: List.generate(
+              3,
+              (index) => PositionedItem(
+                width: avatarWidth ?? 32.w,
+                height: avatarHeigt ?? 32.w,
+                padding: index * 15,
               ),
             ),
+
+            // Positioned(
+            //   left: textPadding ?? 7.w,
+
+            // ),
           ),
-        ],
-      ),
+        ),
+        Text(
+          "9+",
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 16,
+            color: textColors ?? Colors.black,
+          ),
+        ),
+      ],
     );
   }
 }

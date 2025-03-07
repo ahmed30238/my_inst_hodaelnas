@@ -65,33 +65,29 @@ class LectureTimeTableContainer extends StatelessWidget {
                       ),
                       4.ph,
                       index == 2
-                          ? SizedBox(
-                              width: 83.w,
-                              height: 24.h,
-                              child: Stack(
-                                children: [
-                                  ...List.generate(
-                                    3,
-                                    (index) => PositionedItem(
-                                      padding: index == 0
-                                          ? 0
-                                          : index == 1
-                                              ? 15.w
-                                              : 30.w,
-                                    ),
-                                  ),
-                                  Positioned(
-                                    left: 7.w,
-                                    child: Text(
-                                      "9+",
-                                      style: MainTextStyle.boldTextStyle(
-                                        fontSize: 16,
-                                        color: MainColors.black,
+                          ? Row(
+                              children: [
+                                SizedBox(
+                                  width: 49.w,
+                                  height: 24.h,
+                                  child: Stack(
+                                    children: List.generate(
+                                      3,
+                                      (index) => PositionedItem(
+                                        padding: 15 * index.toDouble(),
                                       ),
                                     ),
                                   ),
-                                ],
-                              ),
+                                ),
+                                3.pw,
+                                Text(
+                                  "9+",
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 16,
+                                    color: MainColors.black,
+                                  ),
+                                ),
+                              ],
                             )
                           : Text(
                               lectureDetailsList[index],
@@ -107,7 +103,7 @@ class LectureTimeTableContainer extends StatelessWidget {
             ],
           ),
         ),
-        // 8.pw,
+       
       ],
     );
   }

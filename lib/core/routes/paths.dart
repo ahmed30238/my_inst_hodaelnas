@@ -10,4 +10,5 @@ class RoutePaths {
   static const notificationPath = "notificationPath";
   static const aboutAppPath = "aboutAppPath";
   static const improvementPath = "improvementPath";
+  static const studentDataViewPath = "studentDataViewPath";
 }

@@ -45,7 +45,7 @@ class MyApp extends StatelessWidget {
                     scaffoldBackgroundColor: MainColors.scaffoldWhite
                   ) ,
                   onGenerateRoute: AppRouter.onGenerateRoutes,
-                  initialRoute: RoutePaths.improvementPath,
+                  initialRoute: RoutePaths.layoutPath,
                   locale: const Locale("ar"),
                   supportedLocales: const [
                     Locale("ar"), // Arabic

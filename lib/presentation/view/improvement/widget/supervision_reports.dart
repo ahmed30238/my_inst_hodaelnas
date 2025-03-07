@@ -14,8 +14,6 @@ class SupervisionReportsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView.builder(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      // shrinkWrap: true,
-      // physics: const NeverScrollableScrollPhysics(),
       itemCount: 8,
       itemBuilder: (context, index) => InkWell(
         onTap: () => showModalSheet(
