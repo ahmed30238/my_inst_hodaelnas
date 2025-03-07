@@ -1,3 +1,4 @@
+import 'package:eazifly/core/images/my_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -29,7 +30,7 @@ class PositionedItem extends StatelessWidget {
           image: const DecorationImage(
             fit: BoxFit.cover,
             image: AssetImage(
-              "assets/images/gradstud.png",
+              MyImages.persona,
             ),
           ),
         ),

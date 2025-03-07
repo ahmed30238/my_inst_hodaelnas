@@ -52,11 +52,42 @@ class _ImprovementScreenState extends State<ImprovementScreen>
         builder: (context, state) {
           ImprovementCubit cubit = ImprovementCubit.get(context);
           return Column(
-            // physics: NeverScrollableScrollPhysics(),
-            // // semanticChildCount: ,
-            // shrinkWrap: true,
             children: [
-              CustomTabBar(cubit: cubit),
+              CustomTabBar(
+                controller: cubit.controller,
+                // index: cubit.controller.index,
+                
+                tabs: [
+                  SizedBox(
+                    width: 88.w,
+                    child: Center(
+                      child: Text(
+                        "تقارير الإشراف",
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 14,
+                          color: cubit.controller.index == 0
+                              ? MainColors.blueTextColor
+                              : MainColors.blackText,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 79.w,
+                    child: Center(
+                      child: Text(
+                        "دعم الزملاء",
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 14,
+                          color: cubit.controller.index == 1
+                              ? MainColors.blueTextColor
+                              : MainColors.blackText,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
               cubit.controller.index == 0
                   ? Padding(
                       padding: EdgeInsets.only(
@@ -112,7 +143,6 @@ class _ImprovementScreenState extends State<ImprovementScreen>
                                             ImprovementState>(
                                           builder: (context, state) {
                                             return CategoryType(
-                                              
                                               isSelected:
                                                   cubit.categoryIndex == index,
                                             );

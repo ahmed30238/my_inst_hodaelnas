@@ -1,33 +1,44 @@
 import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class ImageContainer extends StatelessWidget {
   final double? containerWidth;
   final double? containerHeight;
   final String? image;
+  final Color? borderColor;
+  final double? borderWidth;
   final double? radius;
   const ImageContainer({
     super.key,
     this.containerHeight,
+    this.borderColor,
+    this.borderWidth,
     this.containerWidth,
     this.image,
-    this.radius
+    this.radius,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width:containerWidth?? 48.w,
-      height:containerHeight?? 32.h,
+      width: containerWidth ?? 48.w,
+      height: containerHeight ?? 32.h,
       decoration: BoxDecoration(
-        image:  DecorationImage(
+        border: Border.all(
+          strokeAlign: BorderSide.strokeAlignCenter,
+          width: borderWidth ?? 0,
+          color: borderColor ?? MainColors.transparentColor,
+        ),
+        image: DecorationImage(
           fit: BoxFit.cover,
-          image:  AssetImage(
-           image?? MyImages.persona,
+          image: AssetImage(
+            image ?? MyImages.persona,
           ),
         ),
         borderRadius: BorderRadius.circular(
-         radius?? 8.r,
+          radius ?? 8.r,
         ),
       ),
     );
