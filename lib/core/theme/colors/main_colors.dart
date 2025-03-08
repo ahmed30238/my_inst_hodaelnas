@@ -7,7 +7,7 @@ class MainColors {
   static const checkBoxBorderGray = Color(0xFF3D5066);
   static const transparentColor = Colors.transparent;
 
-  static const lightblue = Color(0xffEAF0FD);
+  static const lightblue = Color(0xFFEAF0FD);
   static const lightGray = Color(0xffE5E7EB);
   static const veryLightGrayFormField = Color(0xffF8F9FA);
   static const formFieldGrayBorderColor = Color(0xffF0F0F0);

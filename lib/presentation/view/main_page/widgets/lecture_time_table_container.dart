@@ -63,7 +63,7 @@ class LectureTimeTableContainer extends StatelessWidget {
                           color: MainColors.grayTextColors,
                         ),
                       ),
-                      4.ph,
+                      3.6.ph,
                       index == 2
                           ? Row(
                               children: [
