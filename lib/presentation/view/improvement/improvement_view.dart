@@ -10,8 +10,6 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/improvement/improvement_cubit.dart';
 import 'package:eazifly/presentation/controller/improvement/improvement_state.dart';
 import 'package:eazifly/presentation/view/improvement/widget/cat_type.dart';
-import 'package:eazifly/presentation/view/improvement/widget/peer_support_view.dart';
-import 'package:eazifly/presentation/view/improvement/widget/supervision_reports.dart';
 import 'package:eazifly/presentation/view/layout/widgets/drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -55,8 +53,6 @@ class _ImprovementScreenState extends State<ImprovementScreen>
             children: [
               CustomTabBar(
                 controller: cubit.controller,
-                // index: cubit.controller.index,
-                
                 tabs: [
                   SizedBox(
                     width: 88.w,
@@ -104,55 +100,7 @@ class _ImprovementScreenState extends State<ImprovementScreen>
                               maxHeight: 300.h,
                               minHeight: 246.h,
                               context,
-                              widget: Container(
-                                color: MainColors.white,
-                                child: Column(
-                                  children: [
-                                    24.ph,
-                                    Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 16.w,
-                                      ),
-                                      child: SizedBox(
-                                        height: 42.h,
-                                        child: Align(
-                                          alignment: Alignment.centerRight,
-                                          child: Padding(
-                                            padding: EdgeInsets.symmetric(
-                                              horizontal: 8.w,
-                                            ),
-                                            child: Text(
-                                              'تصنيف حسب',
-                                              textAlign: TextAlign.right,
-                                              style:
-                                                  MainTextStyle.boldTextStyle(
-                                                color: MainColors.blackText,
-                                                fontSize: 12,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    ...List.generate(
-                                      3,
-                                      (index) => InkWell(
-                                        onTap: () =>
-                                            cubit.changeCategoryIndex(index),
-                                        child: BlocBuilder<ImprovementCubit,
-                                            ImprovementState>(
-                                          builder: (context, state) {
-                                            return CategoryType(
-                                              isSelected:
-                                                  cubit.categoryIndex == index,
-                                            );
-                                          },
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
+                              widget: SearchCategoryBottomSheet(cubit: cubit),
                             );
                           },
                           child: Padding(
@@ -173,7 +121,7 @@ class _ImprovementScreenState extends State<ImprovementScreen>
                   children: List.generate(
                     2,
                     (index) {
-                      return bodies[cubit.controller.index];
+                      return cubit.improvmentBodies[cubit.controller.index];
                     },
                   ),
                 ),
@@ -186,7 +134,66 @@ class _ImprovementScreenState extends State<ImprovementScreen>
   }
 }
 
-var bodies = [
-  const SupervisionReportsView(),
-  const PeerSupport(),
-];
+class SearchCategoryBottomSheet extends StatelessWidget {
+  const SearchCategoryBottomSheet({
+    super.key,
+    required this.cubit,
+  });
+
+  final ImprovementCubit cubit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: MainColors.white,
+      child: Column(
+        children: [
+          24.ph,
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: 16.w,
+            ),
+            child: SizedBox(
+              height: 42.h,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 8.w,
+                  ),
+                  child: Text(
+                    'تصنيف حسب',
+                    textAlign: TextAlign.right,
+                    style:
+                        MainTextStyle.boldTextStyle(
+                      color: MainColors.blackText,
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          ...List.generate(
+            3,
+            (index) => InkWell(
+              onTap: () =>
+                  cubit.changeSearchCategoryIndex(index),
+              child: BlocBuilder<ImprovementCubit,
+                  ImprovementState>(
+                builder: (context, state) {
+                  return CategoryType(
+                    isSelected:
+                        cubit.searchCategoryIndex == index,
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+

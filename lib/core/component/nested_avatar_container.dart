@@ -1,3 +1,5 @@
+import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/nested_avatar_item.dart';
 import 'package:flutter/material.dart';
@@ -37,21 +39,17 @@ class NestedAvatarContainer extends StatelessWidget {
               (index) => PositionedItem(
                 width: avatarWidth ?? 32.w,
                 height: avatarHeigt ?? 32.w,
-                padding: index * 15,
+                padding: index * 15.w,
               ),
             ),
-
-            // Positioned(
-            //   left: textPadding ?? 7.w,
-
-            // ),
           ),
         ),
+        3.pw,
         Text(
           "9+",
           style: MainTextStyle.boldTextStyle(
             fontSize: 16,
-            color: textColors ?? Colors.black,
+            color: textColors ?? MainColors.blueTextColor,
           ),
         ),
       ],

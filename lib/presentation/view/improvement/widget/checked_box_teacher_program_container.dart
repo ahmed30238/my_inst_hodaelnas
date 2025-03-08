@@ -12,8 +12,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CheckedBoxTeacherProgramContainer extends StatelessWidget {
+  final int index;
   const CheckedBoxTeacherProgramContainer({
     super.key,
+    required this.index,
   });
 
   @override
@@ -25,15 +27,15 @@ class CheckedBoxTeacherProgramContainer extends StatelessWidget {
             var cubit = ImprovementCubit.get(context);
             return AdaptiveCheckBox(
               onChanged: (p0) {
-                cubit.changeCheckBoxVal();
+                cubit.changeCheckBoxVal(index);
               },
-              value: cubit.checked,
+              value: cubit.checked[index],
             );
           },
         ),
         2.pw,
         Material(
-          elevation: 3,
+          elevation: 3.r,
           clipBehavior: Clip.antiAliasWithSaveLayer,
           borderRadius: BorderRadius.circular(16.r),
           color: MainColors.white,

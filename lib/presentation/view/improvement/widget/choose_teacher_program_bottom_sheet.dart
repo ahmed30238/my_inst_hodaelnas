@@ -23,7 +23,6 @@ class ChooseTeacherProgramBottomSheet extends StatelessWidget {
       widget: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
-          // padding: EdgeInsets.symmetric(horizontal: 16.w),
           children: [
             24.ph,
             Align(
@@ -42,11 +41,16 @@ class ChooseTeacherProgramBottomSheet extends StatelessWidget {
                   builder: (context, state) {
                     var cubit = ImprovementCubit.get(context);
                     return AdaptiveCheckBox(
-                      onChanged: (p0) {
-                        cubit.changeCheckBoxVal();
-                      },
-                      value: cubit.checked,
-                    );
+                        onChanged: (p0) {
+                          cubit.changeAllCheckedValue();
+                          cubit.checked = List.generate(
+                            cubit.checked.length,
+                            (index) => cubit.isAllChecked,
+                          );
+                        },
+                        value: cubit.isAllChecked
+                        // cubit.checked[index],
+                        );
                   },
                 ),
                 Text(
@@ -59,14 +63,25 @@ class ChooseTeacherProgramBottomSheet extends StatelessWidget {
               ],
             ),
             18.ph,
-            Expanded(
-              child: ListView.separated(
-                physics: const BouncingScrollPhysics(),
-                itemBuilder: (context, index) =>
-                    const CheckedBoxTeacherProgramContainer(),
-                itemCount: 4,
-                separatorBuilder: (context, index) => 12.ph,
-              ),
+            BlocBuilder<ImprovementCubit, ImprovementState>(
+              builder: (context, state) {
+                var cubit = ImprovementCubit.get(context);
+                return Expanded(
+                  child: ListView.separated(
+                    physics: const BouncingScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      for (var i = 0; i < cubit.checkedBoxList.length; i++) {
+                        cubit.checked.add(false);
+                      }
+                      return CheckedBoxTeacherProgramContainer(
+                        index: index,
+                      );
+                    },
+                    itemCount: cubit.checkedBoxList.length,
+                    separatorBuilder: (context, index) => 12.ph,
+                  ),
+                );
+              },
             ),
             20.ph,
             CustomElevatedButton(

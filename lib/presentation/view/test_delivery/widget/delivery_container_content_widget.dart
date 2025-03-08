@@ -65,7 +65,7 @@ class DeliveryContainerContentWidget extends StatelessWidget {
                     ),
                     8.ph,
                     SizedBox(
-                      width: 80.w,
+                      width: 85.w,
                       height: 32.h,
                       child: Center(
                         child: NestedAvatarContainer(
@@ -73,9 +73,9 @@ class DeliveryContainerContentWidget extends StatelessWidget {
                           avatarWidth: 32.w,
                           areaHeigt: 35.h,
                           areaWidth: 60.w,
-                          avatar1Padding: 20.w,
-                          avatar2Padding: 40.w,
-                          textPadding: 30.w,
+                          // avatar1Padding: 20.w,
+                          // avatar2Padding: 40.w,
+                          // textPadding: 30.w,
                           textColors: MainColors.blueMoreTextColor,
                         ),
                       ),
