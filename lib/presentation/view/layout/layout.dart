@@ -4,11 +4,11 @@ import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/layout/layout_cubit.dart';
 import 'package:eazifly/presentation/controller/layout/layout_state.dart';
+import 'package:eazifly/presentation/view/layout/widgets/appbar_static_mode.dart';
 import 'package:eazifly/presentation/view/layout/widgets/bottom_nav_bar.dart';
 import 'package:eazifly/presentation/view/layout/widgets/drawer.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class Layout extends StatelessWidget {
@@ -51,59 +51,11 @@ class Layout extends StatelessWidget {
 
 
 
-class BottomNavBarItemModel {
-  final String icon;
-  final String label;
 
-  BottomNavBarItemModel({
-    required this.icon,
-    required this.label,
-  });
-}
 
-class ContainerParentItem extends StatelessWidget {
-  final double? width;
-  final double? height;
-  final Widget iconWidget;
-  const ContainerParentItem({
-    required this.iconWidget,
-    this.width,
-    this.height,
-    super.key,
-  });
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width ?? 40.w,
-      height: height ?? 40.h,
-      decoration: BoxDecoration(
-        color: MainColors.veryLightGrayFormField,
-        borderRadius: BorderRadius.circular(
-          10.r,
-        ),
-      ),
-      child: iconWidget,
-    );
-  }
-}
 
-class AppBarModel {
-  final String mainTitle;
-  final String leadingTitle;
 
-  AppBarModel({
-    required this.mainTitle,
-    required this.leadingTitle,
-  });
-}
-
-List<AppBarModel> appBarModel = [
-  AppBarModel(mainTitle: "mainTitle3", leadingTitle: "back"),
-  AppBarModel(mainTitle: "الاختبارات والتسليمات", leadingTitle: "back"),
-  AppBarModel(mainTitle: "تعديل اسئلة الإختبار", leadingTitle: "عودة"),
-  AppBarModel(mainTitle: "المواعيد", leadingTitle: "الاختبارات"),
-];
 
 
        // if (value == 3) {

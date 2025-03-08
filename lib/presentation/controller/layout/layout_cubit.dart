@@ -1,8 +1,9 @@
 import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/layout/layout_state.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/appointment/appointments_view.dart';
-import 'package:eazifly/presentation/view/layout/layout.dart';
+import 'package:eazifly/presentation/view/layout/widgets/bottom_nav_br_model.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/student_answer.dart';
 import 'package:eazifly/presentation/view/test_delivery/test_delivery.dart';
@@ -37,7 +38,10 @@ class LayoutCubit extends Cubit<LayoutState> {
       create: (context) => TestsAndDeliveryCubit(),
       child: const StudentChosenAnswer(),
     ),
-    const AppointmentView()
+    BlocProvider(
+      create: (context) => AppointmentsCubit(),
+      child: const AppointmentView(),
+    )
   ];
   var bottomNavigationBarItem = [
     BottomNavBarItemModel(

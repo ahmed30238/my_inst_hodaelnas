@@ -1,4 +1,5 @@
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
 import 'package:eazifly/presentation/controller/notification/notification_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
@@ -45,7 +46,10 @@ class AppRouter {
         );
       case RoutePaths.appointmentsPath:
         return createRoute(
-          const AppointmentView(),
+          BlocProvider(
+            create: (context) => AppointmentsCubit(),
+            child: const AppointmentView(),
+          ),
         );
       case RoutePaths.financialTransactionPath:
         return createRoute(

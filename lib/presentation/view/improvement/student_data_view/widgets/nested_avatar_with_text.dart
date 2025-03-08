@@ -16,13 +16,13 @@ class NestedAvatarWithText extends StatelessWidget {
       children: [
         SizedBox(
           height: 44.h,
-          width: 155.w,
+          width: 162.w,
           child: Stack(
             alignment: Alignment.centerRight,
             children: List.generate(
               5,
               (index) => Positioned(
-                right: 30 * index.toDouble(),
+                right: 30.w * index.toDouble(),
                 child: ImageContainer(
                   containerHeight: 44.h,
                   borderColor: MainColors.white,

@@ -2,7 +2,7 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/presentation/view/layout/layout.dart';
+import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -39,7 +39,7 @@ class MainAppBar extends AppBar {
                 Row(
                   children: [
                     16.pw,
-                    ContainerParentItem(
+                    IconsContainer(
                       iconWidget: Builder(
                         builder: (context) {
                           return IconButton(

@@ -1,10 +1,8 @@
-import 'package:eazifly/core/component/custom_container_button.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/presentation/view/layout/layout.dart';
+import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/dummy_data.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +31,7 @@ class HomePage extends StatelessWidget {
             4,
             (index) => Column(
               children: [
-                ContainerParentItem(
+                IconsContainer(
                   width: 48.w,
                   height: 48.h,
                   iconWidget: SvgPicture.asset(
@@ -90,51 +88,4 @@ class HomePage extends StatelessWidget {
   }
 }
 
-class UpperPartItem extends StatelessWidget {
-  final int index;
 
-  const UpperPartItem({
-    required this.index,
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Padding(
-          padding: EdgeInsets.only(
-            top: index == 0 ? 8.h : 12.h,
-            right: 4.w,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              FittedBox(
-                child: Text(
-                  "محاضرة رياضيات للصف السادس",
-                  style: MainTextStyle.boldTextStyle(
-                    fontSize: 12,
-                  ),
-                ),
-              ),
-              4.ph,
-              index == 0
-                  ? Text(
-                      "إسم البرنامج",
-                      style: MainTextStyle.boldTextStyle(
-                        fontSize: 12,
-                        color: MainColors.grayTextColors,
-                      ),
-                    )
-                  : const SizedBox(),
-            ],
-          ),
-        ),
-        CustomContainerButton(index: index),
-      ],
-    );
-  }
-}

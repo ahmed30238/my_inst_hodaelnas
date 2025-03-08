@@ -7,6 +7,7 @@ import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/layout/layout_cubit.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/model/persona_model.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/widgets/persona_list_tile.dart';
 import 'package:flutter/material.dart';
@@ -49,9 +50,7 @@ class SettingsView extends StatelessWidget {
           20.ph,
           PersonaListTile(
             subTitleTextStyle: MainTextStyle.regularTextStyle(
-              fontSize: 12,
-              color: MainColors.grayTextColors
-            ),
+                fontSize: 12, color: MainColors.grayTextColors),
             imageContainerHeight: 48.h,
             imageContainerWidth: 48.w,
             titleFontSize: 16,
@@ -61,10 +60,15 @@ class SettingsView extends StatelessWidget {
           ...List.generate(
             6,
             (index) => InkWell(
-              onTap: () => Navigator.pushNamed(
-                context,
-                settingsScreensPaths[index],
-              ),
+              onTap: () {
+                if (index == 1) {
+                  LayoutCubit.get(context).changeIndex(3);
+                }
+                Navigator.pushNamed(
+                  context,
+                  settingsScreensPaths[index],
+                );
+              },
               child: Padding(
                 padding: EdgeInsets.only(bottom: 4.h),
                 child: SettingItemWidget(
@@ -81,7 +85,7 @@ class SettingsView extends StatelessWidget {
 
 List<String> settingsScreensPaths = [
   RoutePaths.accountDataPath,
-  RoutePaths.appointmentsPath,
+  RoutePaths.layoutPath,
   RoutePaths.financialTransactionPath,
   RoutePaths.notificationPath,
   RoutePaths.settingsPath,

@@ -1,10 +1,10 @@
-import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/dummy_data.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/nested_avatar_item.dart';
+import 'package:eazifly/presentation/view/main_page/widgets/upper_lecture_timetable_part.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -46,7 +46,7 @@ class LectureTimeTableContainer extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              UpperPartItem(
+              UpperLectureTimeTablePartItem(
                 index: index,
               ),
               8.ph,
@@ -68,13 +68,13 @@ class LectureTimeTableContainer extends StatelessWidget {
                           ? Row(
                               children: [
                                 SizedBox(
-                                  width: 49.w,
+                                  width: 52.w,
                                   height: 24.h,
                                   child: Stack(
                                     children: List.generate(
                                       3,
                                       (index) => PositionedItem(
-                                        padding: 15 * index.toDouble(),
+                                        padding: 15.w * index.toDouble(),
                                       ),
                                     ),
                                   ),
@@ -84,7 +84,7 @@ class LectureTimeTableContainer extends StatelessWidget {
                                   "9+",
                                   style: MainTextStyle.boldTextStyle(
                                     fontSize: 16,
-                                    color: MainColors.black,
+                                    color: MainColors.blueMoreTextColor,
                                   ),
                                 ),
                               ],
