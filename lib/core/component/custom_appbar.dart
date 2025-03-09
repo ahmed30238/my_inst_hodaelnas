@@ -1,3 +1,4 @@
+import 'package:eazifly/core/component/image_conainer.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -17,6 +18,8 @@ class CustomAppBar extends AppBar {
   final List<Widget>? customAction;
   final bool? isCenterTitle;
   final Function()? onTitleTapped;
+  final double? customElevation;
+  final bool? isDmView;
 
   CustomAppBar({
     required this.mainTitle,
@@ -24,13 +27,16 @@ class CustomAppBar extends AppBar {
     this.onLeadinTap,
     this.leadingCustomWidth,
     this.mainTitleFontSize,
+    this.customElevation,
     this.customLeading,
+    this.isDmView = false,
     this.onTitleTapped,
     this.customAction,
     required this.leadingIcon,
     this.isCenterTitle,
     super.key,
   }) : super(
+          elevation: customElevation,
           toolbarHeight: 40.h,
           leadingWidth: leadingCustomWidth ?? 100.w,
           backgroundColor: MainColors.white,
@@ -38,21 +44,36 @@ class CustomAppBar extends AppBar {
           title: onTitleTapped != null
               ? Row(
                   // mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    GestureDetector(
-                      onTap: onTitleTapped,
-                      child: Text(
-                        mainTitle,
-                        style: MainTextStyle.boldTextStyle(
-                          fontSize: mainTitleFontSize ?? 15,
-                        ),
-                      ),
-                    ),
-                    SvgPicture.asset(
-                      MyImages.arrowDown,
-                      fit: BoxFit.scaleDown,
-                    ),
-                  ],
+                  children: !isDmView!
+                      ? [
+                          GestureDetector(
+                            onTap: onTitleTapped,
+                            child: Text(
+                              mainTitle,
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: mainTitleFontSize ?? 15,
+                              ),
+                            ),
+                          ),
+                          SvgPicture.asset(
+                            MyImages.arrowDown,
+                            fit: BoxFit.scaleDown,
+                          ),
+                        ]
+                      : [
+                          ImageContainer(
+                            shape: BoxShape.circle,
+                            containerHeight: 28.h,
+                            containerWidth: 28.w,
+                          ),
+                          8.pw,
+                          Text(
+                            "ياسر  محمود",
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: mainTitleFontSize ?? 15,
+                            ),
+                          ),
+                        ],
                 )
               : Text(
                   mainTitle,

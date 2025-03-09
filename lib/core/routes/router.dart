@@ -1,12 +1,14 @@
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
+import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/courses/courese_cubit.dart';
 import 'package:eazifly/presentation/controller/notification/notification_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
 import 'package:eazifly/presentation/view/about_app/about_app.dart';
 import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
-import 'package:eazifly/presentation/view/appointment/appointments_view.dart';
+import 'package:eazifly/presentation/view/chat/messages_screen/dm_view.dart';
+import 'package:eazifly/presentation/view/layout/appointment/appointments_view.dart';
 import 'package:eazifly/presentation/view/auth/insert_phone_number/insert_phone_number.dart';
 import 'package:eazifly/presentation/view/auth/login/login.dart';
 import 'package:eazifly/presentation/view/chat/chats_view.dart';
@@ -88,11 +90,18 @@ class AppRouter {
         );
       case RoutePaths.chatsViewPath:
         return createRoute(
-          const ChatsView(),
+          BlocProvider(
+            create: (context) => ChatsCubit(),
+            child: const ChatsView(),
+          ),
         );
       case RoutePaths.statisticsPath:
         return createRoute(
           const StatisticsScreen(),
+        );
+      case RoutePaths.dmViewPath:
+        return createRoute(
+          const DmView(),
         );
       case RoutePaths.studentDataViewPath:
         return createRoute(

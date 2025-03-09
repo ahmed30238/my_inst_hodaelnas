@@ -1,6 +1,6 @@
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_state.dart';
-import 'package:eazifly/presentation/view/test_delivery/widget/tests.dart';
-import 'package:eazifly/presentation/view/test_delivery/widget/delivery.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/tests.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/delivery.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

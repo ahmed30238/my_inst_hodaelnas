@@ -1,6 +1,6 @@
 import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/layout/layout_cubit.dart';
 import 'package:eazifly/presentation/controller/layout/layout_state.dart';
@@ -33,10 +33,18 @@ class Layout extends StatelessWidget {
                   leadingTitle: appBarModel[cubit.index].mainTitle,
                   customactions: [
                     9.pw,
-                    AppbarIconWidget(
-                      iconWidget: SvgPicture.asset(
-                        MyImages.notification,
-                        fit: BoxFit.scaleDown,
+                    InkWell(
+                      onTap: () {
+                        if (cubit.index == 2) {
+                          Navigator.pushNamed(
+                              context, RoutePaths.chatsViewPath);
+                        }
+                      },
+                      child: AppbarIconWidget(
+                        iconWidget: SvgPicture.asset(
+                          layoutAppbarActionIcons[cubit.index],
+                          fit: BoxFit.scaleDown,
+                        ),
                       ),
                     ),
                     16.pw,

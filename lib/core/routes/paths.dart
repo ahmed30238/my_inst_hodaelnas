@@ -15,4 +15,5 @@ class RoutePaths {
   static const studentPath = "StudentPath";
   static const courseView = "courseView";
   static const chatsViewPath = "chatsViewPath";
+  static const dmViewPath = "dmViewPath";
 }

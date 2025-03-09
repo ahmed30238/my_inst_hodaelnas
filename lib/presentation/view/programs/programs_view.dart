@@ -1,6 +1,7 @@
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
+import 'package:eazifly/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly/core/component/teacher_program_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
@@ -48,16 +49,10 @@ class ProgramsView extends StatelessWidget {
         child: Column(
           children: [
             16.ph,
-            CustomTextFormField(
+            const CustomTextFormField(
               hintText: "أكتب للبحث",
-              prefixIconWidget: const PrefixSearchFormField(),
-              suffixIconWidget: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 17.w),
-                child: SvgPicture.asset(
-                  fit: BoxFit.scaleDown,
-                  MyImages.formFieldMenu,
-                ),
-              ),
+              prefixIconWidget: PrefixSearchFormField(),
+              suffixIconWidget: SuffixMenuFormField(),
             ),
             24.ph,
             Expanded(
@@ -78,3 +73,5 @@ class ProgramsView extends StatelessWidget {
     );
   }
 }
+
+

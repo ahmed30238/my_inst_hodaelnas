@@ -13,7 +13,7 @@ import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/
 import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/model/persona_model.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/widgets/persona_list_tile.dart';
-import 'package:eazifly/presentation/view/test_delivery/widget/student_stats.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_stats.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

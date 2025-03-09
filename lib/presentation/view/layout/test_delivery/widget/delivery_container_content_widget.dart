@@ -2,7 +2,7 @@ import 'package:eazifly/core/component/nested_avatar_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/presentation/view/test_delivery/widget/text_delivery_content_title.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/text_delivery_content_title.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 class DeliveryContainerContentWidget extends StatelessWidget {
