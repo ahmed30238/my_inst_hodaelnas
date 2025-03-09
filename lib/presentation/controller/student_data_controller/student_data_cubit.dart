@@ -23,6 +23,19 @@ class StudentDataCubit extends Cubit<StudentDataState> {
       );
   }
 
+  List<bool> checked = [];
+  bool isAllChecked = false;
+
+  void changeAllCheckedValue() {
+    isAllChecked = !isAllChecked;
+    emit(ChangeIsAllCheckedState());
+  }
+
+  changeCheckBoxVal(int btnNum) {
+    checked[btnNum] = !checked[btnNum];
+    emit(CheckBoxValState());
+  }
+
   var tabs = [
     "المواعيد",
     "الإحصائيات",
@@ -40,9 +53,3 @@ class StudentDataCubit extends Cubit<StudentDataState> {
     const Text("data5"),
   ];
 }
-
-
-
-
-
-

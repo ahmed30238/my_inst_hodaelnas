@@ -1,6 +1,7 @@
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
+import 'package:eazifly/presentation/controller/courses/courese_cubit.dart';
 import 'package:eazifly/presentation/controller/notification/notification_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
 import 'package:eazifly/presentation/view/about_app/about_app.dart';
@@ -8,13 +9,17 @@ import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
 import 'package:eazifly/presentation/view/appointment/appointments_view.dart';
 import 'package:eazifly/presentation/view/auth/insert_phone_number/insert_phone_number.dart';
 import 'package:eazifly/presentation/view/auth/login/login.dart';
+import 'package:eazifly/presentation/view/chat/chats_view.dart';
 import 'package:eazifly/presentation/view/financial_transaction/financial_transaction.dart';
 import 'package:eazifly/presentation/view/improvement/improvement_view.dart';
 import 'package:eazifly/presentation/view/layout/layout.dart';
 import 'package:eazifly/presentation/view/notification/notification_view.dart';
+import 'package:eazifly/presentation/view/programs/course_view/course_view.dart';
+import 'package:eazifly/presentation/view/programs/programs_view.dart';
 import 'package:eazifly/presentation/view/settings/settings.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/student_data_view.dart';
+import 'package:eazifly/presentation/view/students/stuents_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -55,6 +60,14 @@ class AppRouter {
         return createRoute(
           const FinancialTransaction(),
         );
+      case RoutePaths.programsViewPath:
+        return createRoute(
+          ProgramsView(),
+        );
+      case RoutePaths.studentPath:
+        return createRoute(
+          const StudentsView(),
+        );
       case RoutePaths.notificationPath:
         return createRoute(
           BlocProvider(
@@ -65,6 +78,17 @@ class AppRouter {
       case RoutePaths.improvementPath:
         return createRoute(
           const ImprovementScreen(),
+        );
+      case RoutePaths.courseView:
+        return createRoute(
+          BlocProvider(
+            create: (context) => CoureseCubit(),
+            child: const CourseView(),
+          ),
+        );
+      case RoutePaths.chatsViewPath:
+        return createRoute(
+          const ChatsView(),
         );
       case RoutePaths.statisticsPath:
         return createRoute(

@@ -14,6 +14,8 @@ class AppBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BottomNavigationBar(
+      elevation: 0,
+      backgroundColor: MainColors.veryLightGrayFormField,
       unselectedItemColor: MainColors.grayTextColors,
       currentIndex: cubit.index,
       type: BottomNavigationBarType.fixed,
@@ -35,7 +37,7 @@ class AppBottomNavBar extends StatelessWidget {
               height: 28.h,
               decoration: BoxDecoration(
                 color:
-                    isSelected ? Colors.lightBlue : MainColors.transparentColor,
+                    isSelected ? MainColors.lightblue : MainColors.transparentColor,
                 borderRadius: BorderRadius.circular(
                   20.r,
                 ),
@@ -45,7 +47,6 @@ class AppBottomNavBar extends StatelessWidget {
                 colorFilter: ColorFilter.mode(
                   isSelected ? MainColors.blueTextColor : Colors.black,
                   BlendMode.srcIn,
-                
                 ),
               ),
             ),

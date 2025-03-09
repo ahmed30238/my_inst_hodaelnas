@@ -53,6 +53,7 @@ class HomePage extends StatelessWidget {
         36.ph,
         Expanded(
           child: ListView(
+            physics: const BouncingScrollPhysics(),
             children: [
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -74,8 +75,13 @@ class HomePage extends StatelessWidget {
               ListView.separated(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) => LectureTimeTableContainer(
-                  index: index,
+                itemBuilder: (context, index) => Column(
+                  children: [
+                    LectureTimeTableContainer(
+                      index: index,
+                    ),
+                    index == 5 ? 10.ph : 0.ph,
+                  ],
                 ),
                 separatorBuilder: (context, index) => 10.ph,
                 itemCount: 6,
@@ -87,5 +93,3 @@ class HomePage extends StatelessWidget {
     );
   }
 }
-
-

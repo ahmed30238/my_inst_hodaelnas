@@ -31,7 +31,7 @@ Future<dynamic> showModalSheet(
 }) {
   return showModalBottomSheet(
     isScrollControlled: isFixedSize ?? true,
-    clipBehavior: Clip.antiAliasWithSaveLayer,
+    // clipBehavior: Clip.antiAliasWithSaveLayer,
     constraints: BoxConstraints(
       minHeight: minHeight ?? 700.h,
       maxHeight: maxHeight ?? 800.h,

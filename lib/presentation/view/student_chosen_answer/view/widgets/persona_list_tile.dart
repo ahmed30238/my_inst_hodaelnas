@@ -9,7 +9,9 @@ class PersonaListTile extends StatelessWidget {
   final TextStyle? subTitleTextStyle;
   final double? subTitleFontSize;
   final double? titleFontSize;
+
   final Widget? trailingWidget;
+  final Widget? subTitle;
   final double? radius;
   final double? verticalPadding;
   final double? trailingIconSize;
@@ -27,6 +29,7 @@ class PersonaListTile extends StatelessWidget {
     this.trailingIconSize,
     this.radius,
     this.subTitleFontSize,
+    this.subTitle,
     this.subTitleTextStyle,
     this.titleFontSize,
   });
@@ -65,14 +68,15 @@ class PersonaListTile extends StatelessWidget {
       ),
       horizontalTitleGap: 8.w,
       contentPadding: EdgeInsets.symmetric(vertical: verticalPadding ?? 12.h),
-      subtitle: Text(
-        model.age,
-        style: subTitleTextStyle ??
-            MainTextStyle.boldTextStyle(
-              fontSize: subTitleFontSize ?? 14,
-              color: MainColors.grayTextColors,
-            ),
-      ),
+      subtitle: subTitle ??
+          Text(
+            model.age,
+            style: subTitleTextStyle ??
+                MainTextStyle.boldTextStyle(
+                  fontSize: subTitleFontSize ?? 14,
+                  color: MainColors.grayTextColors,
+                ),
+          ),
       minTileHeight: 0.h,
       minVerticalPadding: 0.h,
       // visualDensity:  VisualDensity(vertical: 5),
