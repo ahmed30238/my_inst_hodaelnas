@@ -3,7 +3,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_state.dart';
-import 'package:eazifly/presentation/view/test_delivery/widget/student_stats.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_stats.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

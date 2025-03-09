@@ -9,6 +9,7 @@ class ImageContainer extends StatelessWidget {
   final String? image;
   final Color? borderColor;
   final double? borderWidth;
+  final BoxShape? shape;
   final double? radius;
   const ImageContainer({
     super.key,
@@ -18,6 +19,7 @@ class ImageContainer extends StatelessWidget {
     this.containerWidth,
     this.image,
     this.radius,
+    this.shape,
   });
 
   @override
@@ -26,6 +28,7 @@ class ImageContainer extends StatelessWidget {
       width: containerWidth ?? 48.w,
       height: containerHeight ?? 32.h,
       decoration: BoxDecoration(
+        shape: shape ?? BoxShape.rectangle,
         border: Border.all(
           strokeAlign: BorderSide.strokeAlignCenter,
           width: borderWidth ?? 0,
@@ -37,9 +40,11 @@ class ImageContainer extends StatelessWidget {
             image ?? MyImages.persona,
           ),
         ),
-        borderRadius: BorderRadius.circular(
-          radius ?? 8.r,
-        ),
+        borderRadius: shape == null
+            ? BorderRadius.circular(
+                radius ?? 8.r,
+              )
+            : null,
       ),
     );
   }

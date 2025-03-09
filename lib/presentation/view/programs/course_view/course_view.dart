@@ -6,7 +6,7 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/courses/courese_cubit.dart';
 import 'package:eazifly/presentation/controller/courses/courese_state.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/participating_student_container.dart';
-import 'package:eazifly/presentation/view/test_delivery/widget/student_stats.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_stats.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

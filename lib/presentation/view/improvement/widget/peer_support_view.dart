@@ -2,7 +2,7 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/presentation/view/improvement/widget/reversed_texts.dart';
 import 'package:eazifly/presentation/view/improvement/widget/show_details_container.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
-import 'package:eazifly/presentation/view/test_delivery/widget/student_stats.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_stats.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
