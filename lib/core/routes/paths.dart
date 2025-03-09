@@ -11,4 +11,8 @@ class RoutePaths {
   static const aboutAppPath = "aboutAppPath";
   static const improvementPath = "improvementPath";
   static const studentDataViewPath = "studentDataViewPath";
+  static const programsViewPath = "programsViewPath";
+  static const studentPath = "StudentPath";
+  static const courseView = "courseView";
+  static const chatsViewPath = "chatsViewPath";
 }

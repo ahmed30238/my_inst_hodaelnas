@@ -17,6 +17,7 @@ class CustomDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
+      backgroundColor: MainColors.white,
       width: 236.w,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,14 +69,28 @@ class CustomDrawer extends StatelessWidget {
           ),
           4.ph,
           ...List.generate(
-            darawerItemList.length,
-            (index) => Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 24.w,
-                vertical: index == 0 ? 12.h : 12.h,
-              ),
-              child: CustomDrawerWidget(
-                model: darawerItemList[index],
+            darawerManagementItemList.length,
+            (index) => InkWell(
+              onTap: () {
+                if (index == 2) {
+                  LayoutCubit.get(context)
+                      .changeIndex(1); // test&deivery screen
+                } else if (index == 3) {
+                  LayoutCubit.get(context).changeIndex(2); // community
+                }
+                Navigator.pushNamed(
+                  context,
+                  managementRoutePaths[index],
+                );
+              },
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 24.w,
+                  vertical: index == 0 ? 12.h : 12.h,
+                ),
+                child: CustomDrawerWidget(
+                  model: darawerManagementItemList[index],
+                ),
               ),
             ),
           ),
@@ -189,7 +204,14 @@ class DrawerListTileModel {
   DrawerListTileModel({required this.iconWidget, required this.lables});
 }
 
-List<DrawerListTileModel> darawerItemList = [
+var managementRoutePaths = [
+  RoutePaths.programsViewPath,
+  RoutePaths.studentPath,
+  RoutePaths.layoutPath,
+  RoutePaths.layoutPath,
+];
+
+List<DrawerListTileModel> darawerManagementItemList = [
   DrawerListTileModel(
     iconWidget: SvgPicture.asset(
       MyImages.drawerBag,

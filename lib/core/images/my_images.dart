@@ -6,6 +6,7 @@ class MyImages {
   static const eyeOff = "assets/icons/eye-off.svg";
   static const directInbox = "assets/icons/direct-inbox.svg";
   static const bradcasting = "assets/icons/broadcast.svg";
+  static const arrowDown = "assets/icons/arrow-square-right.svg";
   static const bag = "assets/icons/briefcase.svg";
   static const personal = "assets/icons/profile-2user.svg";
   static const statusUp = "assets/icons/status-up.svg";
@@ -25,6 +26,9 @@ class MyImages {
   static const drawerProfile = "assets/drawer_icons/profile.svg";
   static const peopleColored = "assets/icons/people_2.svg";
   static const cash = "assets/icons/moneys.svg";
+  static const formFieldMenu = "assets/icons/Frame.svg";
+  static const messages = "assets/icons/messages.svg";
+  static const addingSquare = "assets/icons/add-square.svg";
   static const drawerProfile2User = "assets/drawer_icons/profile-2user.svg";
   static const drawerStatusUp = "assets/drawer_icons/status-up.svg";
 }

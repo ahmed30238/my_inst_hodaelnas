@@ -1,5 +1,6 @@
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AdaptiveCheckBox extends StatelessWidget {
   final bool value;
@@ -14,12 +15,8 @@ class AdaptiveCheckBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return Checkbox.adaptive(
       activeColor: MainColors.blueTextColor,
-      visualDensity: const VisualDensity(horizontal: -4),
-
-      side: const BorderSide(
-        width: 1,
-        color: MainColors.checkBoxBorderGray
-      ),
+      visualDensity: const VisualDensity(horizontal: -4,vertical: -4),
+      side: BorderSide(width: 1.w, color: MainColors.checkBoxBorderGray),
       value: value,
       onChanged: onChanged,
     );

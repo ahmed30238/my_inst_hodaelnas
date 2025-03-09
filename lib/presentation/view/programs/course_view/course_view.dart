@@ -1,0 +1,80 @@
+import 'package:eazifly/core/component/custom_appbar.dart';
+import 'package:eazifly/core/component/custom_tapbar.dart';
+import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/courses/courese_cubit.dart';
+import 'package:eazifly/presentation/controller/courses/courese_state.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/participating_student_container.dart';
+import 'package:eazifly/presentation/view/test_delivery/widget/student_stats.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class CourseView extends StatefulWidget {
+  const CourseView({super.key});
+
+  @override
+  State<CourseView> createState() => _CourseViewState();
+}
+
+class _CourseViewState extends State<CourseView>
+    with SingleTickerProviderStateMixin {
+  @override
+  void initState() {
+    CoureseCubit.get(context).initController(this);
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    CoureseCubit cubit = CoureseCubit.get(context);
+    return Scaffold(
+      appBar: CustomAppBar(
+        mainTitle: "الرياضيات للصف السادس الإبتدائي",
+        leadingText: "البرامج",
+        isCenterTitle: true,
+        leadingIcon: Icons.arrow_back_ios,
+        onLeadinTap: () => Navigator.pop(context),
+      ),
+      body: Column(
+        children: [
+          16.ph,
+          const StudentStats(),
+          16.ph,
+          const ParticpatingStudentContainer(),
+          16.ph,
+          BlocBuilder<CoureseCubit, CoureseState>(
+            builder: (context, state) {
+              return CustomTabBar(
+                controller: cubit.controller,
+                tabs: List.generate(
+                  cubit.tabs.length,
+                  (index) => Text(
+                    cubit.tabs[index],
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 12,
+                      color: MainColors.grayTextColors,
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+          8.ph,
+          SizedBox(
+            height: 400.h,
+            child: TabBarView(
+              physics: const NeverScrollableScrollPhysics(),
+              controller: cubit.controller,
+              children: List.generate(
+                cubit.tabs.length,
+                (index) => cubit.screens[index],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

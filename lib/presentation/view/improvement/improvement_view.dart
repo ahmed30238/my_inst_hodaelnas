@@ -25,6 +25,8 @@ class ImprovementScreen extends StatefulWidget {
 
 class _ImprovementScreenState extends State<ImprovementScreen>
     with SingleTickerProviderStateMixin {
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
   @override
   void initState() {
     ImprovementCubit.get(context).initController(this);
@@ -34,16 +36,13 @@ class _ImprovementScreenState extends State<ImprovementScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: _scaffoldKey,
       drawer: const CustomDrawer(),
       appBar: MainAppBar(
         rightNoification: false,
         isCentered: false,
         leadingTitle: "تحسين",
-        onDrawerTap: () => Builder(
-          builder: (context) {
-            return InkWell(onTap: () => Scaffold.of(context).openDrawer());
-          },
-        ),
+        onDrawerTap: () => _scaffoldKey.currentState!.openDrawer(),
         customactions: const [],
       ),
       body: BlocBuilder<ImprovementCubit, ImprovementState>(
@@ -164,8 +163,7 @@ class SearchCategoryBottomSheet extends StatelessWidget {
                   child: Text(
                     'تصنيف حسب',
                     textAlign: TextAlign.right,
-                    style:
-                        MainTextStyle.boldTextStyle(
+                    style: MainTextStyle.boldTextStyle(
                       color: MainColors.blackText,
                       fontSize: 12,
                     ),
@@ -177,14 +175,11 @@ class SearchCategoryBottomSheet extends StatelessWidget {
           ...List.generate(
             3,
             (index) => InkWell(
-              onTap: () =>
-                  cubit.changeSearchCategoryIndex(index),
-              child: BlocBuilder<ImprovementCubit,
-                  ImprovementState>(
+              onTap: () => cubit.changeSearchCategoryIndex(index),
+              child: BlocBuilder<ImprovementCubit, ImprovementState>(
                 builder: (context, state) {
                   return CategoryType(
-                    isSelected:
-                        cubit.searchCategoryIndex == index,
+                    isSelected: cubit.searchCategoryIndex == index,
                   );
                 },
               ),
@@ -195,5 +190,3 @@ class SearchCategoryBottomSheet extends StatelessWidget {
     );
   }
 }
-
-

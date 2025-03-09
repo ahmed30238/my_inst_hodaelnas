@@ -40,10 +40,9 @@ class MyApp extends StatelessWidget {
             builder: (context, state) {
               if (state is AppLanguageCurrentState) {
                 // var langCubit = ApplanuageCubit().get(context);
-                return  MaterialApp(
+                return MaterialApp(
                   theme: ThemeData(
-                    scaffoldBackgroundColor: MainColors.scaffoldWhite
-                  ) ,
+                      scaffoldBackgroundColor: MainColors.scaffoldWhite),
                   onGenerateRoute: AppRouter.onGenerateRoutes,
                   initialRoute: RoutePaths.loginPath,
                   locale: const Locale("ar"),
@@ -51,10 +50,7 @@ class MyApp extends StatelessWidget {
                     Locale("ar"), // Arabic
                     Locale('en'), // English
                   ],
-                  //                   supportedLocales: [
-                  //   Locale('en'), // English
-                  //   Locale('ar'), // Arabic
-                  // ],
+
                   localizationsDelegates: const [
                     GlobalMaterialLocalizations.delegate,
                     GlobalWidgetsLocalizations.delegate,

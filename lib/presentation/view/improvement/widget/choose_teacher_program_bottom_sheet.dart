@@ -5,13 +5,12 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/improvement/improvement_cubit.dart';
 import 'package:eazifly/presentation/controller/improvement/improvement_state.dart';
-import 'package:eazifly/presentation/view/improvement/widget/checked_box_teacher_program_container.dart';
 import 'package:eazifly/presentation/view/improvement/widget/adaptive_checkbox.dart';
+import 'package:eazifly/presentation/view/improvement/widget/checked_box_teacher_program_container.dart';
 import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 class ChooseTeacherProgramBottomSheet extends StatelessWidget {
   const ChooseTeacherProgramBottomSheet({
     super.key,
@@ -35,32 +34,20 @@ class ChooseTeacherProgramBottomSheet extends StatelessWidget {
                 ),
               ),
             ),
-            Row(
-              children: [
-                BlocBuilder<ImprovementCubit, ImprovementState>(
-                  builder: (context, state) {
-                    var cubit = ImprovementCubit.get(context);
-                    return AdaptiveCheckBox(
-                        onChanged: (p0) {
-                          cubit.changeAllCheckedValue();
-                          cubit.checked = List.generate(
-                            cubit.checked.length,
-                            (index) => cubit.isAllChecked,
-                          );
-                        },
-                        value: cubit.isAllChecked
-                        // cubit.checked[index],
-                        );
+            BlocBuilder<ImprovementCubit, ImprovementState>(
+              builder: (context, state) {
+                var cubit = ImprovementCubit.get(context);
+                return ChooseAllCheckBox(
+                  onChanged: (p0) {
+                    cubit.changeAllCheckedValue();
+                    cubit.checked = List.generate(
+                      cubit.checked.length,
+                      (index) => cubit.isAllChecked,
+                    );
                   },
-                ),
-                Text(
-                  'إختيار الكل',
-                  style: MainTextStyle.boldTextStyle(
-                    color: MainColors.blackText,
-                    fontSize: 12,
-                  ),
-                ),
-              ],
+                  value: cubit.isAllChecked,
+                );
+              },
             ),
             18.ph,
             BlocBuilder<ImprovementCubit, ImprovementState>(
@@ -96,6 +83,39 @@ class ChooseTeacherProgramBottomSheet extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class ChooseAllCheckBox extends StatelessWidget {
+  final dynamic Function(bool?)? onChanged;
+  final bool value;
+
+  const ChooseAllCheckBox({
+    super.key,
+    required this.onChanged,
+    required this.value,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        AdaptiveCheckBox(
+          onChanged: onChanged,
+          value: value,
+
+          // cubit.checked[index],
+        ),
+        8.pw,
+        Text(
+          'إختيار الكل',
+          style: MainTextStyle.boldTextStyle(
+            color: MainColors.blackText,
+            fontSize: 12,
+          ),
+        ),
+      ],
     );
   }
 }

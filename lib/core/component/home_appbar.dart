@@ -13,6 +13,7 @@ class MainAppBar extends AppBar {
   final String? leadingTitle;
   final Widget? customLeading;
   final bool? isCentered;
+  final double? leadingCustomWidth;
   final Function()? onTap;
   final Function()? onDrawerTap;
   final bool rightNoification;
@@ -24,13 +25,14 @@ class MainAppBar extends AppBar {
     this.leadingTitle,
     required this.rightNoification,
     this.isCentered,
+    this.leadingCustomWidth,
     this.onDrawerTap,
     this.customactions,
     this.onTap,
   }) : super(
           automaticallyImplyLeading: false,
           backgroundColor: const Color(0xffFFFFFF),
-          leadingWidth: 250.w,
+          leadingWidth: leadingCustomWidth ?? 250.w,
           centerTitle: isCentered ?? false,
           title: Text(customTitle ?? ""),
           leading: InkWell(
@@ -43,10 +45,10 @@ class MainAppBar extends AppBar {
                       iconWidget: Builder(
                         builder: (context) {
                           return IconButton(
-                            onPressed: () {
-                              onDrawerTap ?? Scaffold.of(context).openDrawer();
-                              // print("tapped");
-                            },
+                            onPressed: onDrawerTap ??
+                                () {
+                                  Scaffold.of(context).openDrawer();
+                                },
                             icon: SvgPicture.asset(MyImages.menu),
                           );
                         },

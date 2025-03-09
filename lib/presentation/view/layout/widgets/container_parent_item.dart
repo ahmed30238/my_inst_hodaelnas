@@ -23,7 +23,7 @@ class IconsContainer extends StatelessWidget {
           10.r,
         ),
       ),
-      child: iconWidget,
+      child: Center(child: iconWidget),
     );
   }
 }
