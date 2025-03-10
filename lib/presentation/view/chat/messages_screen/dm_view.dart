@@ -24,6 +24,7 @@ class DmView extends StatelessWidget {
         mainTitle: "ياسر  محمود",
         leadingText: "الرسائل",
         leadingIcon: Icons.arrow_back_ios,
+        onLeadinTap: () => Navigator.pop(context),
         customAction: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -54,6 +55,7 @@ class DmView extends StatelessWidget {
                 const TextMessageItem(
                   isSentText: false,
                   isLastMesage: false,
+                  isRecord: true,
                 ),
                 TextMessageItem(
                   isSentText: false,

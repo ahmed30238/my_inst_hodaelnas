@@ -29,9 +29,12 @@ class MyImages {
   static const formFieldMenu = "assets/icons/Frame.svg";
   static const messages = "assets/icons/messages.svg";
   static const verticalDots = "assets/icons/vertical_dots.svg";
+  static const folderAdd = "assets/icons/folder-add.svg";
   static const addingSquare = "assets/icons/add-square.svg";
   static const gallery = "assets/icons/gallery.svg";
   static const microphone = "assets/icons/microphone.svg";
+  static const manyPapers = "assets/icons/many_papers.svg";
+  static const onePaper = "assets/icons/one_paper.svg";
   static const drawerProfile2User = "assets/drawer_icons/profile-2user.svg";
   static const drawerStatusUp = "assets/drawer_icons/status-up.svg";
 }

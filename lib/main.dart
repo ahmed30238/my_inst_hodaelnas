@@ -44,7 +44,7 @@ class MyApp extends StatelessWidget {
                   theme: ThemeData(
                       scaffoldBackgroundColor: MainColors.scaffoldWhite),
                   onGenerateRoute: AppRouter.onGenerateRoutes,
-                  initialRoute: RoutePaths.chatsViewPath,
+                  initialRoute: RoutePaths.layoutPath,
                   locale: const Locale("ar"),
                   supportedLocales: const [
                     Locale("ar"), // Arabic
