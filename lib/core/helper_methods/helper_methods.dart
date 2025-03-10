@@ -2,6 +2,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/time_table_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:image_picker/image_picker.dart';
 
 TimeTableModel changeLectureTypeCases(int index) {
   switch (index) {
@@ -41,4 +42,18 @@ Future<dynamic> showModalSheet(
     context: context,
     builder: (context) => widget,
   );
+}
+
+Future<XFile?> pickImageFromGallery() async {
+  final ImagePicker picker = ImagePicker();
+  final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+
+  return image;
+}
+
+Future<List<XFile>?> pickMultiImageFromGallery() async {
+  final ImagePicker picker = ImagePicker();
+  final List<XFile> images = await picker.pickMultiImage();
+
+  return images;
 }

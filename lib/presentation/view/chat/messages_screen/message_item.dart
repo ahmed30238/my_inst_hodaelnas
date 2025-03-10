@@ -2,19 +2,34 @@ import 'package:eazifly/core/component/image_conainer.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-class TextMessageItem extends StatelessWidget {
+import 'package:voice_message_package/voice_message_package.dart';
+
+class TextMessageItem extends StatefulWidget {
+  final bool? isLastMesage;
+  final bool? isThereImages;
+  final bool? isRecord;
   final bool isSentText;
   const TextMessageItem({
     super.key,
     required this.isSentText,
+    this.isLastMesage = true,
+    this.isThereImages = false,
+    this.isRecord = false,
   });
 
   @override
+  State<TextMessageItem> createState() => _TextMessageItemState();
+}
+
+class _TextMessageItemState extends State<TextMessageItem> {
+  @override
   Widget build(BuildContext context) {
+    var cubit = ChatsCubit.get(context);
     return Directionality(
-      textDirection: isSentText ? TextDirection.rtl : TextDirection.ltr,
+      textDirection: widget.isSentText ? TextDirection.rtl : TextDirection.ltr,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,12 +51,14 @@ class TextMessageItem extends StatelessWidget {
                   minWidth: 100.w,
                 ),
                 decoration: BoxDecoration(
-                  color: isSentText
-                      ? MainColors.greenTeal
+                  color: widget.isSentText
+                      ? widget.isRecord!
+                          ? MainColors.formFieldGrayBorderColor
+                          : MainColors.greenTeal
                       : MainColors.formFieldGrayBorderColor,
                   borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(isSentText ? 16.r : 0),
-                    topRight: Radius.circular(isSentText ? 0.r : 16.r),
+                    topLeft: Radius.circular(widget.isSentText ? 16.r : 0),
+                    topRight: Radius.circular(widget.isSentText ? 0.r : 16.r),
                     bottomLeft: Radius.circular(16.r),
                     bottomRight: Radius.circular(16.r),
                   ),
@@ -50,25 +67,92 @@ class TextMessageItem extends StatelessWidget {
                   child: Padding(
                     padding:
                         EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                    child: Text(
-                      ' عليكم اخي برجاء التواصل معي بخصوص طلب ',
-                      style: MainTextStyle.boldTextStyle(
-                        color: isSentText? MainColors.white : MainColors.blackText,
-                        fontSize: 12,
-                      ),
-                    ),
+                    child: !widget.isRecord!
+                        ? Text(
+                            ' عليكم اخي برجاء التواصل معي بخصوص طلب ',
+                            style: MainTextStyle.boldTextStyle(
+                              color: widget.isSentText
+                                  ? MainColors.white
+                                  : MainColors.blackText,
+                              fontSize: 12,
+                            ),
+                          )
+                        : VoiceMessageView(
+                            controller: VoiceController(
+                              audioSrc:
+                                  'https://dl.solahangs.com/Music/1403/02/H/128/Hiphopologist%20-%20Shakkak%20%28128%29.mp3',
+                              maxDuration: const Duration(seconds: 10),
+                              isFile: false,
+                              onComplete: () {
+                                /// do something on complete
+                              },
+                              onPause: () {
+                                /// do something on pause
+                              },
+                              onPlaying: () {
+                                /// do something on playing
+                              },
+                              onError: (err) {
+                                /// do somethin on error
+                              },
+                            ),
+                            
+                            innerPadding: 0,
+                            cornerRadius: 20,
+                            backgroundColor: Colors.transparent,
+                            activeSliderColor: MainColors.blueTextColor,
+                            counterTextStyle: MainTextStyle.regularTextStyle(
+                              fontSize: 12,
+                              color: MainColors.blueTextColor,
+                            ),
+                            // playIcon: const Icon(Icons.dangerous,),
+                            // playPauseButtonDecoration: BoxDecoration(color: Colors.brown),
+                            // circlesColor: MainColors.transparentColor,
+                          ),
                   ),
                 ),
               ),
               8.ph,
-              Text(
-                '12/2/2024',
-                textAlign: TextAlign.center,
-                style: MainTextStyle.regularTextStyle(
-                  color: MainColors.grayTextColors,
-                  fontSize: 11,
-                ),
-              )
+              widget.isThereImages!
+                  ? SizedBox(
+                      height: 104.h,
+                      width: 261.w,
+                      child: ListView.separated(
+                        physics: const BouncingScrollPhysics(),
+                        scrollDirection: Axis.horizontal,
+                        itemBuilder: (context, index) {
+                          var pickedFile = (cubit.images)[index];
+                          return Container(
+                            height: 84.h,
+                            width: 104.w,
+                            clipBehavior: Clip.antiAlias,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8.r),
+                            ),
+                            child: Image.file(
+                              pickedFile,
+                              height: 84.h,
+                              width: 104.w,
+                              fit: BoxFit.cover,
+                            ),
+                          );
+                        },
+                        separatorBuilder: (context, index) => 8.pw,
+                        itemCount: cubit.images.length,
+                      ),
+                    )
+                  : 0.ph,
+              8.ph,
+              widget.isLastMesage!
+                  ? Text(
+                      '12/2/2024',
+                      textAlign: TextAlign.center,
+                      style: MainTextStyle.regularTextStyle(
+                        color: MainColors.grayTextColors,
+                        fontSize: 11,
+                      ),
+                    )
+                  : 0.ph,
             ],
           )
         ],

@@ -100,8 +100,12 @@ class AppRouter {
           const StatisticsScreen(),
         );
       case RoutePaths.dmViewPath:
+        var cubit = settings.arguments as ChatsCubit;
         return createRoute(
-          const DmView(),
+          BlocProvider.value(
+            value: cubit,
+            child: const DmView(),
+          ),
         );
       case RoutePaths.studentDataViewPath:
         return createRoute(

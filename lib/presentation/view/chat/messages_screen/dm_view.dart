@@ -1,7 +1,9 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
+import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/view/chat/messages_screen/message_item.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +15,7 @@ class DmView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var cubit = ChatsCubit.get(context);
     return Scaffold(
       appBar: CustomAppBar(
         onTitleTapped: () {},
@@ -34,21 +37,77 @@ class DmView extends StatelessWidget {
           )
         ],
       ),
-      body: ListView(
+      body: Column(
         children: [
-          const Divider(
-            thickness: 1,
-            color: MainColors.lightGray,
+          Expanded(
+            child: ListView(
+              children: [
+                const Divider(
+                  thickness: 1,
+                  color: MainColors.lightGray,
+                ),
+                40.ph,
+                const TextMessageItem(
+                  isSentText: true,
+                ),
+                24.ph,
+                const TextMessageItem(
+                  isSentText: false,
+                  isLastMesage: false,
+                ),
+                TextMessageItem(
+                  isSentText: false,
+                  isLastMesage: true,
+                  isThereImages: cubit.images.isNotEmpty,
+                ),
+                const TextMessageItem(
+                  isSentText: true,
+                  isLastMesage: true,
+                  isRecord: true,
+                ),
+                10.ph,
+              ],
+            ),
           ),
-          40.ph,
-          const TextMessageItem(
-            isSentText: true,
+          Container(
+            color: MainColors.veryLightGrayFormField,
+            padding: EdgeInsets.only(bottom: 20.h, top: 8.h),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Row(
+                children: [
+                  InkWell(
+                    onTap: () {},
+                    child: SizedBox(
+                      height: 40.h,
+                      width: 40.w,
+                      child: SvgPicture.asset(
+                        MyImages.microphone,
+                        fit: BoxFit.scaleDown,
+                      ),
+                    ),
+                  ),
+                  const Expanded(
+                    child: CustomTextFormField(
+                      filledColor: MainColors.white,
+                      hintText: "أكتب رسالتك",
+                    ),
+                  ),
+                  InkWell(
+                    onTap: () => cubit.pickImages(),
+                    child: SizedBox(
+                      height: 40.h,
+                      width: 40.w,
+                      child: SvgPicture.asset(
+                        MyImages.gallery,
+                        fit: BoxFit.scaleDown,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-          24.ph,
-          const TextMessageItem(
-            isSentText: false,
-          ),
-          10.ph,
         ],
       ),
     );
