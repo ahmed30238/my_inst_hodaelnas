@@ -97,7 +97,6 @@ class _ChatsViewState extends State<ChatsView>
                 controller: cubit.controller,
                 children: [
                   ListView.separated(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
                     physics: const BouncingScrollPhysics(),
                     itemCount: 8,
                     separatorBuilder: (context, index) => 8.ph,

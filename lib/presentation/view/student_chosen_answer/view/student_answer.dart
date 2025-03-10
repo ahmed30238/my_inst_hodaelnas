@@ -1,5 +1,6 @@
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
+import 'package:eazifly/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/model/persona_model.dart';
@@ -16,17 +17,11 @@ class StudentChosenAnswer extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       children: [
         32.ph,
-        CustomTextFormField(
+        const CustomTextFormField(
           hintText: " أكتب للبحث",
           filledColor: MainColors.veryLightGrayFormField,
-          prefixIconWidget: const PrefixSearchFormField(),
-          suffixIconWidget: Padding(
-            padding: EdgeInsets.only(left: 17.w),
-            child: const Icon(
-              Icons.menu,
-              color: MainColors.grayTextColors,
-            ),
-          ),
+          prefixIconWidget: PrefixSearchFormField(),
+          suffixIconWidget: SuffixMenuFormField(),
         ),
         20.ph,
         ...List.generate(

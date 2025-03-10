@@ -66,6 +66,7 @@ class CustomElevatedButton extends StatelessWidget {
   final double? elevatedButtonWidth;
   final double? elevatedButtonheight;
   final double? radius;
+  final Widget? child;
   final double? textSize;
   final Function() onPressed;
   final Color? color;
@@ -76,6 +77,7 @@ class CustomElevatedButton extends StatelessWidget {
     this.textColor,
     this.textSize,
     required this.onPressed,
+    this.child,
     this.elevatedButtonWidth,
     this.elevatedButtonheight,
     this.radius,
@@ -95,17 +97,18 @@ class CustomElevatedButton extends StatelessWidget {
         fixedSize: Size(elevatedButtonWidth ?? double.infinity,
             elevatedButtonheight ?? 47.h),
       ),
-      child: Center(
-        child: Text(
-          text,
-          style: MainTextStyle.boldTextStyle(
-            fontSize: textSize ?? 17,
-            color: textColor ?? Colors.white,
-          ).copyWith(
-            fontWeight: FontWeight.bold,
+      child: child ??
+          Center(
+            child: Text(
+              text,
+              style: MainTextStyle.boldTextStyle(
+                fontSize: textSize ?? 17,
+                color: textColor ?? Colors.white,
+              ).copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
-        ),
-      ),
     );
   }
 }

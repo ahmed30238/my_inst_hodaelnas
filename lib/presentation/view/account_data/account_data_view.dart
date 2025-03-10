@@ -87,11 +87,16 @@ class TitledFormFieldItem extends StatelessWidget {
   final Widget? iconWidget;
   final String formfieldHintText;
   final String? formfieldEnText;
+  final double? formFieldheight;
+
+  final Widget? suffIcon;
   const TitledFormFieldItem({
     super.key,
     required this.titleText,
+    this.suffIcon,
     required this.formfieldHintText,
     this.formfieldEnText,
+    this.formFieldheight,
     this.iconWidget,
     this.maxLines,
   });
@@ -133,18 +138,22 @@ class TitledFormFieldItem extends StatelessWidget {
           ],
         ),
         8.ph,
-        CustomTextFormField(
-          maxLines: maxLines,
-          hintText: formfieldHintText,
-          suffixIconWidget: Padding(
-            padding: EdgeInsets.only(left: 12.w),
-            child: Text(
-              formfieldEnText ?? '',
-              style: MainTextStyle.boldTextStyle(
-                fontSize: 12,
-                color: MainColors.formFieldgrayTextColor,
-              ),
-            ),
+        SizedBox(
+          // height: formFieldheight ?? 44.h,
+          child: CustomTextFormField(
+            maxLines: maxLines,
+            hintText: formfieldHintText,
+            suffixIconWidget: suffIcon ??
+                Padding(
+                  padding: EdgeInsets.only(left: 12.w),
+                  child: Text(
+                    formfieldEnText ?? '',
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 12,
+                      color: MainColors.formFieldgrayTextColor,
+                    ),
+                  ),
+                ),
           ),
         ),
       ],
