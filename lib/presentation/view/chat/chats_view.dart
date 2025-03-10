@@ -29,6 +29,7 @@ class _ChatsViewState extends State<ChatsView>
   @override
   void initState() {
     ChatsCubit.get(context).initController(this);
+
     super.initState();
   }
 
@@ -102,6 +103,7 @@ class _ChatsViewState extends State<ChatsView>
                     separatorBuilder: (context, index) => 8.ph,
                     itemBuilder: (context, index) => ChatItem(
                       onTap: () => Navigator.pushNamed(
+                        arguments: cubit,
                         context,
                         RoutePaths.dmViewPath,
                       ),
