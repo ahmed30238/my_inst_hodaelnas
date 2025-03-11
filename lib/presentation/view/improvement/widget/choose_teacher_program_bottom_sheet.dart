@@ -11,6 +11,7 @@ import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class ChooseTeacherProgramBottomSheet extends StatelessWidget {
   const ChooseTeacherProgramBottomSheet({
     super.key,
@@ -104,8 +105,6 @@ class ChooseAllCheckBox extends StatelessWidget {
         AdaptiveCheckBox(
           onChanged: onChanged,
           value: value,
-
-          // cubit.checked[index],
         ),
         8.pw,
         Text(

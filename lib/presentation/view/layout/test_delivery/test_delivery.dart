@@ -47,51 +47,37 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
           },
         ),
         23.ph,
-        SizedBox(
-          height: 510.h,
-          child: ListView(
-            // physics: const BouncingScrollPhysics(),
-            // shrinkWrap: true,
-            children: [
-              Expanded(
-                child: Container(
-                  constraints:
-                      BoxConstraints(minHeight: 200.h, maxHeight: 1000.h),
-                  // height: 1000.h,
-                  child: TabBarView(
-                    physics: const NeverScrollableScrollPhysics(),
-                    controller: cubit.controller,
-                    children: List.generate(
-                      cubit.tabs.length,
-                      (index) {
-                        return ListView.separated(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemBuilder: (context, index) {
-                            return Column(
-                              children: [
-                                index == 0
-                                    ? const StudentStats()
-                                    : cubit.body[cubit.tapbarIndex],
-                                // 16.ph,
-                              ],
-                            );
-                          },
-                          separatorBuilder: (context, index) => 12.ph,
-                          itemCount: 6,
-                        );
-                      },
-                    ),
-                  ),
-                ),
-              ),
-            ],
+        Expanded(
+          child: TabBarView(
+            physics: const NeverScrollableScrollPhysics(),
+            controller: cubit.controller,
+            children: List.generate(
+              cubit.tabs.length,
+              (index) {
+                return ListView.separated(
+                  shrinkWrap: true,
+                  physics: const BouncingScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return Column(
+                      children: [
+                        index == 0
+                            ? const StudentStats()
+                            : cubit.body[cubit.tapbarIndex],
+                        // 16.ph,
+                      ],
+                    );
+                  },
+                  separatorBuilder: (context, index) => 12.ph,
+                  itemCount: 6,
+                );
+              },
+            ),
           ),
         ),
         CustomElevatedButton(
           elevatedButtonWidth: 188.w,
           elevatedButtonheight: 39.h,
-          text: "text",
+          text: "",
           radius: 32.r,
           onPressed: () {
             Navigator.pushNamed(

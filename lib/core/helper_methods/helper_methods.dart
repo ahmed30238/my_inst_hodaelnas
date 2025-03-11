@@ -1,5 +1,6 @@
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/time_table_model.dart';
+import 'package:flash/flash.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
@@ -56,4 +57,37 @@ Future<List<XFile>?> pickMultiImageFromGallery() async {
   final List<XFile> images = await picker.pickMultiImage();
 
   return images;
+}
+
+void showFlashBar({required BuildContext context, required String message}) {
+  showFlash(
+    context: context,
+    duration: const Duration(seconds: 2),
+    builder: (_, controller) {
+      return Flash(
+
+        controller: controller,
+        
+   
+        position: FlashPosition.bottom,
+        // margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        // borderRadius: BorderRadius.circular(10),
+        child: FlashBar(
+
+          controller: controller,
+          content: Text(
+            message,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: Theme.of(context).colorScheme.onPrimary,
+                ),
+          ),
+          showProgressIndicator: false,
+          progressIndicatorBackgroundColor: Colors.transparent,
+          progressIndicatorValueColor: AlwaysStoppedAnimation<Color>(
+              Theme.of(context).colorScheme.primary),
+        ),
+      );
+    },
+  );
 }
