@@ -4,32 +4,58 @@ import 'package:eazifly/presentation/view/student_chosen_answer/model/persona_mo
 import 'package:eazifly/presentation/view/student_chosen_answer/view/widgets/persona_list_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class CheckedBoxListTileItem extends StatelessWidget {
+  final String? text;
+  final Widget? subTitle;
+  final Widget? hPadding;
+  final double? imageWidth;
+  final double? vPadding;
+  final double? areaHeight;
+  final double? radius;
+  final double? imageheight;
+  final double? subTitleFontSize;
+  final double? mainTitleFontSize;
+
   final dynamic Function(bool?)? onChanged;
   final bool value;
   const CheckedBoxListTileItem({
     super.key,
     required this.onChanged,
+    this.areaHeight,
+    this.vPadding,
+    this.imageWidth,
+    this.hPadding,
+    this.text,
+    this.radius,
+    this.subTitle,
+    this.imageheight,
     required this.value,
+    this.mainTitleFontSize,
+    this.subTitleFontSize,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 72.h,
+      height: areaHeight ?? 72.h,
       child: Row(
         children: [
           AdaptiveCheckBox(
             value: value,
             onChanged: onChanged,
           ),
-          2.pw,
+          hPadding ?? 2.pw,
           Expanded(
             child: PersonaListTile(
-              imageContainerWidth: 59.w,
+              imageContainerWidth: imageWidth ?? 59.w,
               titleFontSize: 14,
-              subTitle: 0.ph,
+              subTitle: subTitle ?? 0.ph,
+              verticalPadding: vPadding,
+              radius: radius,
               model: model[1],
+              subTitleFontSize: subTitleFontSize,
+              imageContainerHeight: imageheight,
             ),
           ),
         ],

@@ -15,102 +15,155 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+class QBankAppBarModel {
+  final String mainTitle;
+  final String leadingTitle;
+
+  QBankAppBarModel({required this.mainTitle, required this.leadingTitle});
+}
+
+var qBankAppBarModelList = [
+  QBankAppBarModel(mainTitle: "mainTitle", leadingTitle: "leadingTitle"),
+  QBankAppBarModel(
+      mainTitle: "إنشاء إختبار من بنك أسئلة", leadingTitle: "عودة"),
+  QBankAppBarModel(mainTitle: "بنك الأسئلة", leadingTitle: "عودة"),
+  QBankAppBarModel(mainTitle: " نشر الإختبار", leadingTitle: "بنك الأسئلة"),
+];
+
 class CreateTestFromQuestionsBank extends StatelessWidget {
   const CreateTestFromQuestionsBank({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var programs = [
-      "proram1",
-      "proram2",
-      "proram3",
-    ];
     var cubit = CreateNewTestCubit.get(context);
-    return Scaffold(
-      appBar: CustomAppBar(
-        mainTitle: "إنشاء إختبار من بنك أسئلة",
-        leadingText: "عودة",
-        leadingIcon: Icons.arrow_back_ios,
-        onLeadinTap: () => Navigator.pop(context),
-      ),
-      body: ListView(
-        physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        // crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          BlocBuilder<CreateNewTestCubit, CreateNewTestState>(
-            builder: (context, state) {
-              return CustomStepper(cubit: cubit);
-            },
-          ),
-          40.ph,
-          TitledDropDownField(
-            items: programs.map((String value) {
-              return DropdownMenuItem<String>(
-                value: value,
-                child: Align(
-                  alignment: Alignment.center,
-                  child: Text(
-                    value,
-                    style: const TextStyle(
-                      fontSize: 20,
-                    ),
-                  ),
-                ),
-              );
-            }).toList(),
-            hintText: "أختر البرنامج",
-            title: "أختر البرنامج التابع لهذا الإختبار",
-          ),
-          40.ph,
-          const TitledFormFieldItem(
-            titleText: "أختر عدد الأسئلة",
-            formfieldHintText: "أدخل عدد الأسئلة هنا",
-            iconWidget: Text(""),
-          ),
-          40.ph,
-          const TitledFormFieldItem(
-            titleText: "الدرجة النهائية للإختبار",
-            formfieldHintText: "أدخل الدرجة النهائية للإختبار هنا",
-            iconWidget: Text(""),
-          ),
-          40.ph,
-          Text(
-            "مدي صعوبة الأسئلة",
-            style: MainTextStyle.boldTextStyle(
-              fontSize: 14,
-              color: MainColors.blackText,
+    return BlocBuilder(
+      bloc: cubit,
+      builder: (context, state) => Scaffold(
+        backgroundColor: MainColors.white,
+        appBar: CustomAppBar(
+          leadingCustomWidth: 105.w,
+          isCenterTitle: true,
+          mainTitle: qBankAppBarModelList[cubit.stepperIndex].mainTitle,
+          leadingText: qBankAppBarModelList[cubit.stepperIndex].leadingTitle,
+          leadingIcon: Icons.arrow_back_ios,
+          onLeadinTap: cubit.stepperIndex > 1
+              ? () => cubit.decrementStepperIndex()
+              : () => Navigator.pop(context),
+        ),
+        body: Column(
+          children: [
+            8.ph,
+            BlocBuilder<CreateNewTestCubit, CreateNewTestState>(
+              builder: (context, state) {
+                return CustomStepper(cubit: cubit);
+              },
             ),
-          ),
-          8.ph,
-          BlocBuilder<CreateNewTestCubit, CreateNewTestState>(
-            builder: (context, state) {
-              return DifficultyLevelWidget(cubit: cubit);
-            },
-          ),
-          40.ph,
-          TitledFormFieldItem(
-            iconWidget: 0.ph,
-            titleText: "الموعد النهائي للتسليم",
-            formfieldHintText: "مثال : ",
-            suffIcon: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
-              child: SvgPicture.asset(
-                MyImages.calender,
+            BlocBuilder(
+              bloc: cubit,
+              builder: (context, state) => Expanded(
+                child: cubit.screens[cubit.stepperIndex],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class CreateTestFromQuestionBankBody extends StatelessWidget {
+  const CreateTestFromQuestionBankBody({
+    super.key,
+    required this.programs,
+  });
+
+  final List<String> programs;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Expanded(
+          child: ListView(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            // crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              40.ph,
+              TitledDropDownField(
+                items: programs.map((String value) {
+                  return DropdownMenuItem<String>(
+                    value: value,
+                    child: Align(
+                      alignment: Alignment.center,
+                      child: Text(
+                        value,
+                        style: const TextStyle(
+                          fontSize: 20,
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+                hintText: "أختر البرنامج",
+                title: "أختر البرنامج التابع لهذا الإختبار",
+              ),
+              40.ph,
+              const TitledFormFieldItem(
+                titleText: "أختر عدد الأسئلة",
+                formfieldHintText: "أدخل عدد الأسئلة هنا",
+                iconWidget: Text(""),
+              ),
+              40.ph,
+              const TitledFormFieldItem(
+                titleText: "الدرجة النهائية للإختبار",
+                formfieldHintText: "أدخل الدرجة النهائية للإختبار هنا",
+                iconWidget: Text(""),
+              ),
+              40.ph,
+              Text(
+                "مدي صعوبة الأسئلة",
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 14,
+                  color: MainColors.blackText,
+                ),
+              ),
+              8.ph,
+              BlocBuilder<CreateNewTestCubit, CreateNewTestState>(
+                builder: (context, state) {
+                  return DifficultyLevelWidget(
+                      cubit: CreateNewTestCubit.get(context));
+                },
+              ),
+              40.ph,
+              TitledFormFieldItem(
+                iconWidget: 0.ph,
+                titleText: "الموعد النهائي للتسليم",
+                formfieldHintText: "مثال : ",
+                suffIcon: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 12.w),
+                  child: SvgPicture.asset(
+                    MyImages.calender,
+                  ),
+                ),
+              ),
+            ],
           ),
-          54.ph,
-          CustomElevatedButton(
+        ),
+        8.ph,
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: CustomElevatedButton(
+            elevatedButtonheight: 48.h,
             text: "إختيار",
-            onPressed: () {},
+            onPressed: () {
+              CreateNewTestCubit.get(context).incrementStepperIndex();
+            },
             color: MainColors.blueTextColor,
             radius: 16.r,
           ),
-          32.ph,
-          const SizedBox(height: 10,child: Text("data"),)
-        ],
-      ),
+        ),
+        32.ph,
+      ],
     );
   }
 }

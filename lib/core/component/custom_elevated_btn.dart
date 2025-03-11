@@ -65,19 +65,24 @@ class CustomElevatedButton extends StatelessWidget {
   final String text;
   final double? elevatedButtonWidth;
   final double? elevatedButtonheight;
+  final double? borderWidth;
   final double? radius;
   final Widget? child;
   final double? textSize;
   final Function() onPressed;
   final Color? color;
   final Color? textColor;
+  final Color? borderColor;
+
   const CustomElevatedButton({
     super.key,
     required this.text,
     this.textColor,
+    this.borderWidth,
     this.textSize,
     required this.onPressed,
     this.child,
+    this.borderColor,
     this.elevatedButtonWidth,
     this.elevatedButtonheight,
     this.radius,
@@ -91,7 +96,14 @@ class CustomElevatedButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         // side: const BorderSide(color: MainColors.primaryColor),
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(radius ?? 0.r)),
+          borderRadius: BorderRadius.circular(
+            radius ?? 0.r,
+          ),
+          side: BorderSide(
+            color: borderColor ?? MainColors.transparentColor,
+            width: borderWidth?? 1.w
+          ),
+        ),
         backgroundColor: color ?? MainColors.veryLightGrayFormField,
         elevation: 0,
         fixedSize: Size(elevatedButtonWidth ?? double.infinity,

@@ -8,23 +8,23 @@ import 'package:eazifly/presentation/controller/notification/notification_cubit.
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
 import 'package:eazifly/presentation/view/about_app/about_app.dart';
 import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
+import 'package:eazifly/presentation/view/auth/insert_phone_number/insert_phone_number.dart';
+import 'package:eazifly/presentation/view/auth/login/login.dart';
+import 'package:eazifly/presentation/view/chat/chats_view.dart';
 import 'package:eazifly/presentation/view/chat/messages_screen/dm_view.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_new_test.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/create_test_from_begininng.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/create_test_from_qbank.dart';
-import 'package:eazifly/presentation/view/layout/appointment/appointments_view.dart';
-import 'package:eazifly/presentation/view/auth/insert_phone_number/insert_phone_number.dart';
-import 'package:eazifly/presentation/view/auth/login/login.dart';
-import 'package:eazifly/presentation/view/chat/chats_view.dart';
 import 'package:eazifly/presentation/view/financial_transaction/financial_transaction.dart';
 import 'package:eazifly/presentation/view/improvement/improvement_view.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/student_data_view.dart';
+import 'package:eazifly/presentation/view/layout/appointment/appointments_view.dart';
 import 'package:eazifly/presentation/view/layout/layout.dart';
 import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:eazifly/presentation/view/programs/course_view/course_view.dart';
 import 'package:eazifly/presentation/view/programs/programs_view.dart';
 import 'package:eazifly/presentation/view/settings/settings.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
-import 'package:eazifly/presentation/view/improvement/student_data_view/student_data_view.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/student_answer.dart';
 import 'package:eazifly/presentation/view/students/stuents_view.dart';
 import 'package:flutter/material.dart';
@@ -108,6 +108,10 @@ class AppRouter {
         return createRoute(
           const StudentChosenAnswer(),
         );
+      // case RoutePaths.questionBankPath:
+      //   return createRoute(
+      //     const QuestionBank(),
+      //   );
       case RoutePaths.createNewTestPath:
         return createRoute(
           BlocProvider(

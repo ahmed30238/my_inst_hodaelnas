@@ -19,6 +19,7 @@ class CreateNewTest extends StatelessWidget {
       appBar: CustomAppBar(
         mainTitle: "الاختبارات و التسليمات",
         leadingText: "عودة",
+        onLeadinTap: () => Navigator.pop(context),
         leadingIcon: Icons.arrow_back_ios,
       ),
       body: Padding(
