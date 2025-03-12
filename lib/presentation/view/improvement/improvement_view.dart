@@ -105,7 +105,7 @@ class _ImprovementScreenState extends State<ImprovementScreen>
                           child: Padding(
                             padding: EdgeInsets.only(left: 12.w),
                             child: SvgPicture.asset(
-                              MyImages.community,
+                              MyImages.formFieldMenu,
                             ),
                           ),
                         ),
@@ -118,7 +118,7 @@ class _ImprovementScreenState extends State<ImprovementScreen>
                   physics: const NeverScrollableScrollPhysics(),
                   controller: cubit.controller,
                   children: List.generate(
-                    2,
+                    cubit.improvmentBodies.length,
                     (index) {
                       return cubit.improvmentBodies[cubit.controller.index];
                     },

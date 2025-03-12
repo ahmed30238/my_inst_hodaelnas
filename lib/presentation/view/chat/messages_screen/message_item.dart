@@ -5,7 +5,6 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:voice_message_package/voice_message_package.dart';
 
 class TextMessageItem extends StatefulWidget {
   final bool? isLastMesage;
@@ -77,38 +76,39 @@ class _TextMessageItemState extends State<TextMessageItem> {
                               fontSize: 12,
                             ),
                           )
-                        : VoiceMessageView(
-                            controller: VoiceController(
-                              audioSrc:
-                                  'https://dl.solahangs.com/Music/1403/02/H/128/Hiphopologist%20-%20Shakkak%20%28128%29.mp3',
-                              maxDuration: const Duration(seconds: 10),
-                              isFile: false,
-                              onComplete: () {
-                                /// do something on complete
-                              },
-                              onPause: () {
-                                /// do something on pause
-                              },
-                              onPlaying: () {
-                                /// do something on playing
-                              },
-                              onError: (err) {
-                                /// do somethin on error
-                              },
-                            ),
+                        : const Text("record"),
+                        // VoiceMessageView(
+                        //     controller: VoiceController(
+                        //       audioSrc:
+                        //           'https://dl.solahangs.com/Music/1403/02/H/128/Hiphopologist%20-%20Shakkak%20%28128%29.mp3',
+                        //       maxDuration: const Duration(seconds: 10),
+                        //       isFile: false,
+                        //       onComplete: () {
+                        //         /// do something on complete
+                        //       },
+                        //       onPause: () {
+                        //         /// do something on pause
+                        //       },
+                        //       onPlaying: () {
+                        //         /// do something on playing
+                        //       },
+                        //       onError: (err) {
+                        //         /// do somethin on error
+                        //       },
+                        //     ),
                             
-                            innerPadding: 0,
-                            cornerRadius: 20,
-                            backgroundColor: Colors.transparent,
-                            activeSliderColor: MainColors.blueTextColor,
-                            counterTextStyle: MainTextStyle.regularTextStyle(
-                              fontSize: 12,
-                              color: MainColors.blueTextColor,
-                            ),
-                            // playIcon: const Icon(Icons.dangerous,),
-                            // playPauseButtonDecoration: BoxDecoration(color: Colors.brown),
-                            // circlesColor: MainColors.transparentColor,
-                          ),
+                        //     innerPadding: 0,
+                        //     cornerRadius: 20,
+                        //     backgroundColor: Colors.transparent,
+                        //     activeSliderColor: MainColors.blueTextColor,
+                        //     counterTextStyle: MainTextStyle.regularTextStyle(
+                        //       fontSize: 12,
+                        //       color: MainColors.blueTextColor,
+                        //     ),
+                        //     // playIcon: const Icon(Icons.dangerous,),
+                        //     // playPauseButtonDecoration: BoxDecoration(color: Colors.brown),
+                        //     // circlesColor: MainColors.transparentColor,
+                        //   ),
                   ),
                 ),
               ),

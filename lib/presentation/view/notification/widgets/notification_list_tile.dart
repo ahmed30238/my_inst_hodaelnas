@@ -1,8 +1,8 @@
+import 'package:eazifly/core/component/texted_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -79,7 +79,11 @@ class CustomNotificationListTile extends StatelessWidget {
           const Spacer(),
           Row(
             children: [
-              isWhats ? const TextedContainer() : 0.pw,
+              isWhats
+                  ? const TextedContainer(
+                      text: "Whatsapp",
+                    )
+                  : 0.pw,
               8.pw,
               iconWidget ??
                   CupertinoSwitch(
@@ -108,58 +112,6 @@ class CustomNotificationListTile extends StatelessWidget {
             ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-class TextedContainer extends StatelessWidget {
-  final String? text;
-  final double? width;
-  final double? height;
-  final double? radius;
-  final BoxConstraints? constraints;
-  final double? fontSize;
-  final double? borderWidth;
-  final Color? textColor;
-  final Color? borderColor;
-  final Color? containerColor;
-  const TextedContainer({
-    super.key,
-    this.height,
-    this.text,
-    this.borderColor,
-    this.borderWidth,
-    this.constraints,
-    this.width,
-    this.fontSize,
-    this.textColor,
-    this.containerColor,
-    this.radius,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      constraints: constraints,
-      width: width ?? 100.w,
-      height: height ?? 34.h,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(radius ?? 8.r),
-        color: containerColor ?? MainColors.lightblue,
-        border: Border.all(
-          color: borderColor ?? Colors.transparent,
-          width: borderWidth ?? 0,
-        ),
-      ),
-      child: Center(
-        child: Text(
-          text ?? "Whatsapp",
-          style: MainTextStyle.boldTextStyle(
-            fontSize: fontSize ?? 14,
-            color: textColor ?? MainColors.blueTextColor,
-          ),
-        ),
       ),
     );
   }

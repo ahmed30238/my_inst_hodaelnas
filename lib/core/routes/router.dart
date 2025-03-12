@@ -4,6 +4,7 @@ import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/courses/courese_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
+import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
 import 'package:eazifly/presentation/controller/notification/notification_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
 import 'package:eazifly/presentation/view/about_app/about_app.dart';
@@ -13,7 +14,9 @@ import 'package:eazifly/presentation/view/auth/login/login.dart';
 import 'package:eazifly/presentation/view/chat/chats_view.dart';
 import 'package:eazifly/presentation/view/chat/messages_screen/dm_view.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_new_test.dart';
+import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/chosen_questions_screen/chosen_questions_screen.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/create_test_from_begininng.dart';
+import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/question_specifications_screen/question_specifications_screen.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/create_test_from_qbank.dart';
 import 'package:eazifly/presentation/view/financial_transaction/financial_transaction.dart';
 import 'package:eazifly/presentation/view/improvement/improvement_view.dart';
@@ -95,18 +98,23 @@ class AppRouter {
         );
       case RoutePaths.chatsViewPath:
         return createRoute(
-          BlocProvider(
-            create: (context) => ChatsCubit(),
-            child: const ChatsView(),
-          ),
+          const ChatsView(),
         );
       case RoutePaths.statisticsPath:
         return createRoute(
-          const StatisticsScreen(),
+           ChartExample(),
         );
       case RoutePaths.studenChosenAnswer:
         return createRoute(
           const StudentChosenAnswer(),
+        );
+      case RoutePaths.questionSpecificationsScreen:
+        var cubit = settings.arguments as CreateTestFromBeginningCubit;
+        return createRoute(
+          BlocProvider.value(
+            value: cubit,
+            child: const QuestionSpecificationsScreen(),
+          ),
         );
       // case RoutePaths.questionBankPath:
       //   return createRoute(
@@ -120,10 +128,9 @@ class AppRouter {
           ),
         );
       case RoutePaths.createTestFromBegininng:
-        var cubit = settings.arguments as CreateNewTestCubit;
         return createRoute(
-          BlocProvider.value(
-            value: cubit,
+          BlocProvider(
+            create: (context) => CreateTestFromBeginningCubit(),
             child: const CreateTestFromBegininng(),
           ),
         );
@@ -133,6 +140,14 @@ class AppRouter {
           BlocProvider.value(
             value: cubit,
             child: const CreateTestFromQuestionsBank(),
+          ),
+        );
+      case RoutePaths.chosenQuestionsScreen:
+        var cubit = settings.arguments as CreateTestFromBeginningCubit;
+        return createRoute(
+          BlocProvider.value(
+            value: cubit,
+            child: const ChosenQuestionsScreen(),
           ),
         );
 

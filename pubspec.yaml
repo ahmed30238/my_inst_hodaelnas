@@ -52,7 +52,7 @@ dependencies:
   image_picker: ^1.1.2
   voice_message_package: ^2.2.1
   flash: ^3.1.1
-  # syncfusion_flutter_charts: ^28.2.9
+  syncfusion_flutter_charts: ^25.2.7
 
 dev_dependencies:
   flutter_test:

@@ -1,4 +1,4 @@
-import 'package:eazifly/core/component/animated_loader.dart';
+import 'package:eazifly/core/component/custom_dialog.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
@@ -58,7 +58,7 @@ class PublishTest extends StatelessWidget {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
-                    for (var i = 0; i < 8; i++) {
+                    for (var i = 0; i < 7; i++) {
                       cubit.checked.add(false);
                     }
                     return CheckedBoxListTileItem(
@@ -75,8 +75,7 @@ class PublishTest extends StatelessWidget {
                       value: cubit.checked[index],
                     );
                   },
-                  // separatorBuilder: (context, index) => 10.ph,
-                  itemCount: 8,
+                  itemCount: 7,
                 ),
               ),
             ],
@@ -91,37 +90,11 @@ class PublishTest extends StatelessWidget {
             onPressed: () {
               showAdaptiveDialog(
                 context: context,
-                builder: (context) => Dialog(
-                  insetPadding: EdgeInsets.zero,
-                  child: Container(
-                    height: 220.h,
-                    width: 298.w,
-                    decoration: BoxDecoration(
-                        color: MainColors.white,
-                        borderRadius: BorderRadius.circular(20.r)),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 24.w),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Text(
-                            "جاري مراجعة الأسئلة قبل النشر",
-                            style: MainTextStyle.boldTextStyle(fontSize: 16),
-                          ),
-                          Text(
-                            "يُرجى الانتظار حتى يتم التحقق من صحة جميع الأسئلة قبل نشر الاختبار.",
-                            textAlign: TextAlign.center,
-                            style: MainTextStyle.mediumTextStyle(
-                              fontSize: 12,
-                              color: MainColors.grayTextColors,
-                            ),
-                          ),
-                          const AnimatedLoader(),
-                        ],
-                      ),
-                    ),
-                  ),
+                builder: (context) => const CustomDialog(
+                  title: "جاري مراجعة الأسئلة قبل النشر",
+                  subTitle:
+                      "يُرجى الانتظار حتى يتم التحقق من صحة جميع الأسئلة قبل نشر الاختبار.",
+                  loader: true,
                 ),
                 barrierDismissible: true,
               );
@@ -135,3 +108,5 @@ class PublishTest extends StatelessWidget {
     );
   }
 }
+
+

@@ -41,6 +41,7 @@ class _StudentDataViewState extends State<StudentDataView>
         mainTitle: "نايف الجزائري",
         leadingText: "البرامج",
         isCenterTitle: true,
+        leadingCustomWidth: 130.w,
         onLeadinTap: () => Navigator.pop(context),
         leadingIcon: Icons.arrow_back_ios,
         onTitleTapped: () => studentDataTitleBottomSheet(context),
@@ -96,17 +97,11 @@ class _StudentDataViewState extends State<StudentDataView>
                   },
                 ),
                 8.ph,
-                SizedBox(
-                  height: 400.h,
-                  child: TabBarView(
-                    physics: const NeverScrollableScrollPhysics(),
-                    controller: cubit.controller,
-                    children: List.generate(
-                      cubit.tabs.length,
-                      (index) => cubit.screens[index],
-                    ),
-                  ),
-                ),
+                BlocBuilder(
+                  bloc: cubit,
+                  builder: (context, state) =>
+                      cubit.screens[cubit.controller.index],
+                )
               ],
             ),
           ),

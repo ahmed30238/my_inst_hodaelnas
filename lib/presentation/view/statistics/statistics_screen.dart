@@ -1,111 +1,107 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-// import 'package:syncfusion_flutter_charts/charts.dart';
-// import 'package:syncfusion_flutter_charts/sparkcharts.dart';
+import 'package:syncfusion_flutter_charts/charts.dart';
 
-class StatisticsScreen extends StatelessWidget {
-  const StatisticsScreen({super.key});
+final List<ChartData> chartData = [
+  ChartData(2010, 35),
+  ChartData(2011, 28),
+  ChartData(2012, 34),
+  ChartData(2013, 32),
+  ChartData(2014, 40)
+];
+LinearGradient gradientColors = LinearGradient(
+  colors: [
+    Color(0xff00E096).withOpacity(.33),
+    Color(0xff00E096).withOpacity(.66),
+  ],
+  // stops: stops,
+  begin: Alignment.topCenter,
+  end: Alignment.bottomCenter,
+);
+
+class ChartExample extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    // final List<Color> color = <Color>[];
+    // color.add(Colors.deepOrange);
+    // color.add(Colors.deepOrange.shade200);
+    // color.add(Colors.deepOrange.shade100);
+    // color.add(Colors.white);
+
+    final List<double> stops = <double>[];
+    stops.add(0.0);
+    stops.add(0.5);
+    stops.add(1.0);
+    stops.add(0);
+    stops.add(0);
+
+    return Scaffold(
+      body: Center(
+        child: StatsArea(chartData: chartData, gradientColors: gradientColors),
+      ),
+    );
+  }
+}
+
+class StatsArea extends StatelessWidget {
+  const StatsArea({
+    super.key,
+    required this.chartData,
+    required this.gradientColors,
+  });
+
+  final List<ChartData> chartData;
+  final LinearGradient gradientColors;
 
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-      body: Column(
-        children: [
-          SizedBox(
-            width: double.infinity,
-            height: 149.h,
-            child: const Text("sdfd"),
-            
-          )
+    return SizedBox(
+      height: 200.h,
+      width: 369.w,
+      child: SfCartesianChart(
+        primaryYAxis: const CategoryAxis(
+          isVisible: false,
+        ),
+        primaryXAxis: const CategoryAxis(
+          isVisible: false,
+        ),
+        series: <CartesianSeries>[
+          AreaSeries<ChartData, double>(
+            dataSource: chartData,
+            xValueMapper: (ChartData data, _) => data.x,
+            yValueMapper: (ChartData data, _) => data.y,
+            initialIsVisible: true,
+            markerSettings: MarkerSettings(
+                isVisible: true,
+                width: 5.w,
+                height: 5.w,
+                color: const Color(0xff07E098),
+                borderColor: const Color(0xff07E098),
+                shape: DataMarkerType.circle),
+            gradient: gradientColors,
+            color: const Color(0xff07E098),
+          ),
         ],
       ),
     );
   }
 }
 
+class ChartData {
+  ChartData(this.x, this.y);
+  final double x;
+  final double y;
+}
 
-
-// void main() {
-//   return runApp(_ChartApp());
+// class ChartData {
+//   ChartData(this.x, this.y);
+//   final String x;
+//   final double y;
 // }
 
-// class _ChartApp extends StatelessWidget {
-//   @override
-//   Widget build(BuildContext context) {
-//     return MaterialApp(
-//       theme: ThemeData(primarySwatch: Colors.blue, useMaterial3: false),
-//       home: _MyHomePage(),
-//     );
-//   }
-// }
+class SalesData {
+  final String month;
+  final double sales;
 
-// class _MyHomePage extends StatefulWidget {
-//   // ignore: prefer_const_constructors_in_immutables
-//   _MyHomePage({Key? key}) : super(key: key);
-
-//   @override
-//   _MyHomePageState createState() => _MyHomePageState();
-// }
-
-// class _MyHomePageState extends State<_MyHomePage> {
-//   List<_SalesData> data = [
-//     _SalesData('Jan', 35),
-//     _SalesData('Feb', 28),
-//     _SalesData('Mar', 34),
-//     _SalesData('Apr', 32),
-//     _SalesData('May', 40)
-//   ];
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//         appBar: AppBar(
-//           title: const Text('Syncfusion Flutter chart'),
-//         ),
-//         body: Column(children: [
-//           //Initialize the chart widget
-//           SfCartesianChart(
-//               primaryXAxis: CategoryAxis(),
-//               // Chart title
-//               title: ChartTitle(text: 'Half yearly sales analysis'),
-//               // Enable legend
-//               legend: Legend(isVisible: true),
-//               // Enable tooltip
-//               tooltipBehavior: TooltipBehavior(enable: true),
-//               series: <CartesianSeries<_SalesData, String>>[
-//                 LineSeries<_SalesData, String>(
-//                     dataSource: data,
-//                     xValueMapper: (_SalesData sales, _) => sales.year,
-//                     yValueMapper: (_SalesData sales, _) => sales.sales,
-//                     name: 'Sales',
-//                     // Enable data label
-//                     dataLabelSettings: DataLabelSettings(isVisible: true))
-//               ]),
-//           Expanded(
-//             child: Padding(
-//               padding: const EdgeInsets.all(8.0),
-//               //Initialize the spark charts widget
-//               child: SfSparkLineChart.custom(
-//                 //Enable the trackball
-//                 trackball: SparkChartTrackball(
-//                     activationMode: SparkChartActivationMode.tap),
-//                 //Enable marker
-//                 marker: SparkChartMarker(
-//                     displayMode: SparkChartMarkerDisplayMode.all),
-//                 //Enable data label
-//                 labelDisplayMode: SparkChartLabelDisplayMode.all,
-//                 xValueMapper: (int index) => data[index].year,
-//                 yValueMapper: (int index) => data[index].sales,
-//                 dataCount: 5,
-//               ),
-//             ),
-//           )
-//         ]));
-//   }
-// }
-
-// class _SalesData {
-//   _SalesData(this.year, this.sales);
-
-//   final String year;
-//   final double sales;
-// }
+  SalesData(this.month, this.sales);
+}

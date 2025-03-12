@@ -63,7 +63,7 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
                         index == 0
                             ? const StudentStats()
                             : cubit.body[cubit.tapbarIndex],
-                        // 16.ph,
+                      
                       ],
                     );
                   },
@@ -79,12 +79,14 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
           elevatedButtonheight: 39.h,
           text: "",
           radius: 32.r,
-          onPressed: () {
-            Navigator.pushNamed(
-              context,
-              RoutePaths.createNewTestPath,
-            );
-          },
+          onPressed: cubit.controller.index == 0
+              ? () {
+                  Navigator.pushNamed(
+                    context,
+                    RoutePaths.createNewTestPath,
+                  );
+                }
+              : () {},
           color: MainColors.lightblue,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -98,7 +100,9 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
               ),
               8.pw,
               Text(
-                "إنشاء إختبار  جديد",
+                cubit.controller.index == 0
+                    ? "إنشاء إختبار  جديد"
+                    : "إنشاء تسليم جديد",
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 15,
                   color: MainColors.blueTextColor,

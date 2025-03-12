@@ -1,5 +1,6 @@
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
+import 'package:eazifly/core/component/texted_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
@@ -7,7 +8,6 @@ import 'package:eazifly/presentation/controller/appointements/appintments_state.
 import 'package:eazifly/presentation/view/layout/appointment/widgets/arrow_forward_backward_item.dart';
 import 'package:eazifly/presentation/view/layout/appointment/widgets/calender_item.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
-import 'package:eazifly/presentation/view/notification/widgets/notification_list_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

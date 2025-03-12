@@ -1,4 +1,3 @@
-import 'package:eazifly/core/component/custom_drop_down.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -34,25 +33,7 @@ class EditQuestionView extends StatelessWidget {
               ),
             ],
           ),
-          DropdownButtonFormField(
-            hint: Text("data"),
-            items: years
-                .map(
-                  (e) => DropdownMenuItem(value: e, child: Text("$e")),
-                )
-                .toList(),
-            onChanged: (value) {},
-          ),
-          CustomizedDropdownWidget(
-            hintText: 'hintText',
-            hintStyle: TextStyle(color: Colors.white),
-            items: years
-                .map(
-                  (e) => DropdownMenuItem(value: e, child: Text("$e")),
-                )
-                .toList(),
-            onChanged: (val) {},
-          ),
+       
           8.ph,
           Material(
             elevation: 1,
@@ -130,9 +111,13 @@ class EditQuestionView extends StatelessWidget {
                   color: const Color(0xffEAF0FD),
                 ),
                 child: Center(
-                  child: Text("أختيار من متعدد",
-                      style: MainTextStyle.boldTextStyle(
-                          color: const Color(0xff2563EB), fontSize: 14)),
+                  child: Text(
+                    "أختيار من متعدد",
+                    style: MainTextStyle.boldTextStyle(
+                      color: const Color(0xff2563EB),
+                      fontSize: 14,
+                    ),
+                  ),
                 ),
               ),
               CustomMateralButton(
@@ -141,10 +126,6 @@ class EditQuestionView extends StatelessWidget {
                 width: 90.w,
               ),
               8.pw,
-              // CustomElevatedButton(
-              //   text: "أختيار من متعدد",
-              //   width: 117.w,
-              // ),
             ],
           ),
           12.ph,
@@ -154,9 +135,9 @@ class EditQuestionView extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: 6.h),
               child: InkWell(
                 onTap: () {},
-                child: AnswersWidget(
+                child: MultipleChoiceWidget(
                   isSelected: false,
-                  symbol: answersSymbosl[index],
+                  symbol: answersSymbols[index],
                 ),
               ),
             ),
@@ -168,17 +149,17 @@ class EditQuestionView extends StatelessWidget {
   }
 }
 
-var answersSymbosl = [
+var answersSymbols = [
   "ا",
   "ب",
   "ج",
   "د",
 ];
 
-class AnswersWidget extends StatelessWidget {
+class MultipleChoiceWidget extends StatelessWidget {
   final bool isSelected;
   final String symbol;
-  const AnswersWidget({
+  const MultipleChoiceWidget({
     super.key,
     required this.symbol,
     required this.isSelected,
@@ -193,7 +174,9 @@ class AnswersWidget extends StatelessWidget {
           width: 36.w,
           height: 36.h,
           decoration: BoxDecoration(
-            color: isSelected ? MainColors.lightblue : MainColors.veryLightGrayFormField,
+            color: isSelected
+                ? MainColors.lightblue
+                : MainColors.veryLightGrayFormField,
             borderRadius: BorderRadius.circular(10.r),
           ),
           child: Center(
@@ -209,7 +192,9 @@ class AnswersWidget extends StatelessWidget {
           child: Container(
             width: 299.w,
             height: 64.h,
-            color: isSelected ? MainColors.lightblue :  MainColors.veryLightGrayFormField,
+            color: isSelected
+                ? MainColors.lightblue
+                : MainColors.veryLightGrayFormField,
             child: Padding(
               padding: EdgeInsets.all(12.r),
               child: Align(

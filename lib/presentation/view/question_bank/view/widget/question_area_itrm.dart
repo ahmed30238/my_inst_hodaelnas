@@ -5,10 +5,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuestionAreaItem extends StatelessWidget {
   final String qText;
-  final double? height;
+  final double? minHeight;
   const QuestionAreaItem({
     required this.qText,
-    this.height,
+    this.minHeight,
     super.key,
   });
 
@@ -19,7 +19,10 @@ class QuestionAreaItem extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(10.r),
         width: double.infinity,
-        height: height ?? 44.h,
+        constraints: BoxConstraints(
+          minHeight: minHeight ?? 44.h,
+        ),
+        // height: height ?? 44.h,
         decoration: const BoxDecoration(
           color: MainColors.veryLightGrayFormField,
         ),
