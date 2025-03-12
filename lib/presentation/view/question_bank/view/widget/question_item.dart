@@ -12,11 +12,13 @@ class QuestionTitleItem extends StatelessWidget {
   final String text2Btn;
   final double btnWidth1;
   final double btnWidth2;
+  final bool withOutBtn;
   const QuestionTitleItem({
     required this.text1Btn,
     required this.text2Btn,
     required this.btnWidth1,
     required this.btnWidth2,
+    this.withOutBtn = false,
     super.key,
   });
 
@@ -34,18 +36,22 @@ class QuestionTitleItem extends StatelessWidget {
           ),
         ),
         const Spacer(),
-        CustomMateralButton(
-          onPressed: () {},
-          text: text1Btn,
-          width: btnWidth1,
-          height: 28.h,
-        ),
+        !withOutBtn
+            ? CustomMateralButton(
+                onPressed: () {},
+                text: text1Btn,
+                width: btnWidth1,
+                height: 28.h,
+              )
+            : 0.pw,
         8.pw,
-        CustomMateralButton(
-          onPressed: () {},
-          text: text2Btn,
-          width: btnWidth2,
-        ),
+        !withOutBtn
+            ? CustomMateralButton(
+                onPressed: () {},
+                text: text2Btn,
+                width: btnWidth2,
+              )
+            : 0.pw,
       ],
     );
   }

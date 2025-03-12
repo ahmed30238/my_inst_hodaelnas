@@ -37,6 +37,7 @@ class MyImages {
   static const onePaper = "assets/icons/one_paper.svg";
   static const note = "assets/icons/note-2.svg";
   static const circularLoader = "assets/icons/circular_loader.svg";
+  static const randomPaperBag = "assets/icons/random_paper_bag.svg";
   static const drawerProfile2User = "assets/drawer_icons/profile-2user.svg";
   static const drawerStatusUp = "assets/drawer_icons/status-up.svg";
 }

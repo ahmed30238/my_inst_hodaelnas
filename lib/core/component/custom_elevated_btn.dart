@@ -116,8 +116,6 @@ class CustomElevatedButton extends StatelessWidget {
               style: MainTextStyle.boldTextStyle(
                 fontSize: textSize ?? 17,
                 color: textColor ?? Colors.white,
-              ).copyWith(
-                fontWeight: FontWeight.bold,
               ),
             ),
           ),

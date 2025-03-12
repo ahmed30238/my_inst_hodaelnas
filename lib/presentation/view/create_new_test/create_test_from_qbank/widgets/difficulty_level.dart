@@ -1,8 +1,8 @@
+import 'package:eazifly/core/component/texted_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/create_test_from_qbank.dart';
-import 'package:eazifly/presentation/view/notification/widgets/notification_list_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 class DifficultyLevelWidget extends StatelessWidget {
@@ -24,6 +24,7 @@ class DifficultyLevelWidget extends StatelessWidget {
           return InkWell(
             onTap: () => cubit.changeHardAverageIndex(index),
             child: TextedContainer(
+              
               containerColor:
                   isSelected ? MainColors.lightblue : Colors.white,
               borderWidth: isSelected ? 0 : 1.w,

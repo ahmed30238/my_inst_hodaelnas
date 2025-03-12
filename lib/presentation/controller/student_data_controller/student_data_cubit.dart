@@ -1,7 +1,9 @@
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_state.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_chat.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_test_view.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/sudent_delivey_view.dart';
+import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -46,10 +48,13 @@ class StudentDataCubit extends Cubit<StudentDataState> {
   ];
   List<Widget> screens = [
     const TimeTable(),
-    const Text("data1"),
+    StatsArea(
+      chartData: chartData,
+      gradientColors: gradientColors,
+    ),
     const StudentTest(),
     const StudentDeliveries(),
-    const Text("data2"),
-    const Text("data5"),
+    const Text("Reports"),
+    const Chat(),
   ];
 }

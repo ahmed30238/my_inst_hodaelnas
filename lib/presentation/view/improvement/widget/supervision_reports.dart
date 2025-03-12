@@ -13,8 +13,9 @@ class SupervisionReportsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
+      physics: const BouncingScrollPhysics(),
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      itemCount: 8,
+      itemCount: 10,
       itemBuilder: (context, index) => InkWell(
         onTap: () => showModalSheet(
           context,

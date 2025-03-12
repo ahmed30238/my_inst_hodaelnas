@@ -8,8 +8,7 @@ class TimeTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      // physics: const NeverScrollableScrollPhysics(),
-      physics: const BouncingScrollPhysics(),
+      physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemBuilder: (context, index) => Column(
         children: [
@@ -17,7 +16,7 @@ class TimeTable extends StatelessWidget {
           index == 3 ? 16.ph : 0.ph,
         ],
       ),
-      itemCount: 4,
+      itemCount: 6,
       separatorBuilder: (context, index) => 16.ph,
     );
   }

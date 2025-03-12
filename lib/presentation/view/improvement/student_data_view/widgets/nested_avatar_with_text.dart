@@ -16,7 +16,7 @@ class NestedAvatarWithText extends StatelessWidget {
       children: [
         SizedBox(
           height: 44.h,
-          width: 162.w,
+          width: 164.w,
           child: Stack(
             alignment: Alignment.centerRight,
             children: List.generate(

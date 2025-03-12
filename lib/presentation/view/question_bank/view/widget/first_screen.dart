@@ -39,8 +39,8 @@ class FirstScreen extends StatelessWidget {
                 16.ph,
                 const AnswerTextWidget(),
                 // 8.ph,
-                QuestionAreaItem(
-                  height: 64.h,
+                const QuestionAreaItem(
+                  // height: 64.h,
                   qText:
                       "لتغير المناخي هو ظاهرة معقدة تتأثر بعدة عوامل رئيسية، تشمل  انبعاثات الغازات الدفيئة ....",
                 ),
@@ -58,7 +58,7 @@ class FirstScreen extends StatelessWidget {
                 16.ph,
                 const AnswerTextWidget(),
                 ...List.generate(
-                  answersSymbosl.length,
+                  answersSymbols.length,
                   (index) {
                     return Padding(
                       padding: EdgeInsets.symmetric(vertical: 6.h),
@@ -66,9 +66,9 @@ class FirstScreen extends StatelessWidget {
                         onTap: () {
                           cubit.changeIndex(index);
                         },
-                        child: AnswersWidget(
+                        child: MultipleChoiceWidget(
                           isSelected: cubit.solIndex == index,
-                          symbol: answersSymbosl[index],
+                          symbol: answersSymbols[index],
                         ),
                       ),
                     );
@@ -103,7 +103,7 @@ class FirstScreen extends StatelessWidget {
                     },
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 4.w),
-                      child: AnswersWidget(
+                      child: MultipleChoiceWidget(
                         symbol: cubit.trueFalseQ[index],
                         isSelected: cubit.trueFalseIndex == index,
                       ),
