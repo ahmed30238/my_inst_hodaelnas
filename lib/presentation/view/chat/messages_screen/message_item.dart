@@ -76,7 +76,7 @@ class _TextMessageItemState extends State<TextMessageItem> {
                               fontSize: 12,
                             ),
                           )
-                        : const Text("record"),
+                        : Text("data")
                         // VoiceMessageView(
                         //     controller: VoiceController(
                         //       audioSrc:
@@ -96,7 +96,7 @@ class _TextMessageItemState extends State<TextMessageItem> {
                         //         /// do somethin on error
                         //       },
                         //     ),
-                            
+
                         //     innerPadding: 0,
                         //     cornerRadius: 20,
                         //     backgroundColor: Colors.transparent,

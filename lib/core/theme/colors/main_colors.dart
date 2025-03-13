@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class MainColors {
   static const blueTextColor = Color(0xFF2563EB);
   static const lightgreenColor = Color(0xFFEDFAF5);
+  static const redWaveColor = Color(0xFFC75266);
   static const blueMoreTextColor = Color(0xFF0E49CA);
   static const checkBoxBorderGray = Color(0xFF3D5066);
   static const transparentColor = Colors.transparent;

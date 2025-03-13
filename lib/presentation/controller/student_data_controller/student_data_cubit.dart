@@ -14,8 +14,10 @@ class StudentDataCubit extends Cubit<StudentDataState> {
   late TabController controller;
 
   void initController(TickerProvider vsync) {
-    controller = TabController(length: tabs.length, vsync: vsync)
-      ..addListener(
+    controller = TabController(
+      length: tabs.length,
+      vsync: vsync,
+    )..addListener(
         () {
           if (controller.indexIsChanging) {
             emit(InitControllerState());

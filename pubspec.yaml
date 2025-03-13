@@ -53,6 +53,11 @@ dependencies:
   voice_message_package: ^2.2.1
   flash: ^3.1.1
   syncfusion_flutter_charts: ^25.2.7
+  flutter_sound: ^9.18.0  # For audio playback and visualization
+  path_provider: ^2.0.11  # For file path handling
+  permission_handler: ^10.0.0  # For handling permissions
+  audioplayers: ^6.4.0
+  record: ^5.2.1
 
 dev_dependencies:
   flutter_test:

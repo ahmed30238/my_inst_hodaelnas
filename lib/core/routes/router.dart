@@ -29,7 +29,8 @@ import 'package:eazifly/presentation/view/programs/programs_view.dart';
 import 'package:eazifly/presentation/view/settings/settings.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/student_answer.dart';
-import 'package:eazifly/presentation/view/students/stuents_view.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/student_data_screen.dart';
+import 'package:eazifly/presentation/view/students_view/stuents_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -76,7 +77,11 @@ class AppRouter {
         );
       case RoutePaths.studentPath:
         return createRoute(
-          const StudentsView(),
+           StudentsView(),
+        );
+      case RoutePaths.studentDataScreenPath:
+        return createRoute(
+           const StudentDataScreen(),
         );
       case RoutePaths.notificationPath:
         return createRoute(

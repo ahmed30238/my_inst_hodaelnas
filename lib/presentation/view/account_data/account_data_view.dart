@@ -37,7 +37,9 @@ class AccountData extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         children: [
           24.ph,
-          const ProfileImageWidget(),
+          const ProfileImageWidget(
+            image: MyImages.grad,
+          ),
           18.ph,
           const UserNameText(),
           32.ph,
@@ -182,8 +184,20 @@ class UserNameText extends StatelessWidget {
 }
 
 class ProfileImageWidget extends StatelessWidget {
+  final String image;
+  final bool? isEditable;
+  final double? width;
+  final double? height;
+  final double? borderWidth;
+  final Color? borderColor;
   const ProfileImageWidget({
     super.key,
+    required this.image,
+    this.isEditable = true,
+    this.height,
+    this.borderColor,
+    this.borderWidth,
+    this.width,
   });
 
   @override
@@ -194,36 +208,38 @@ class ProfileImageWidget extends StatelessWidget {
         Align(
           alignment: Alignment.bottomCenter,
           child: Container(
-            height: 100.h,
-            width: 100.w,
+            height: height ?? 100.h,
+            width: width ?? 100.w,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: MainColors.blueTextColor,
-                width: 3.w,
+                color:borderColor ??MainColors.blueTextColor,
+                width:borderWidth?? 3.w,
               ),
-              image: const DecorationImage(
+              image: DecorationImage(
                 fit: BoxFit.cover,
                 image: AssetImage(
-                  MyImages.grad,
+                  image,
                 ),
               ),
             ),
           ),
         ),
-        Positioned(
-          bottom: 0,
-          right: 127.w,
-          child: CircleAvatar(
-            backgroundColor: MainColors.blueTextColor,
-            radius: 15.r,
-            child: Icon(
-              Icons.edit_calendar_rounded,
-              size: 20.r,
-              color: Colors.white,
-            ),
-          ),
-        ),
+        isEditable!
+            ? Positioned(
+                bottom: 0,
+                right: 127.w,
+                child: CircleAvatar(
+                  backgroundColor: MainColors.blueTextColor,
+                  radius: 15.r,
+                  child: Icon(
+                    Icons.edit_calendar_rounded,
+                    size: 20.r,
+                    color: Colors.white,
+                  ),
+                ),
+              )
+            : 0.ph,
       ],
     );
   }
