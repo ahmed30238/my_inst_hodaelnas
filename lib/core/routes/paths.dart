@@ -14,6 +14,7 @@ class RoutePaths {
   static const questionBankPath = "questionBankPath";
   static const programsViewPath = "programsViewPath";
   static const studentPath = "StudentPath";
+  static const studentDataScreenPath = "studentDataScreenPath";
   static const courseView = "courseView";
   static const createTestFromQuestionsBank = "createTestFromQuestionsBank";
   static const createTestFromBegininng = "createTestFromBegininng";

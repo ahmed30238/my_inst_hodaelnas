@@ -6,6 +6,7 @@ import 'package:eazifly/presentation/controller/improvement/improvement_cubit.da
 import 'package:eazifly/presentation/controller/language/applanuage_cubit.dart';
 import 'package:eazifly/presentation/controller/language/applanuage_state.dart';
 import 'package:eazifly/presentation/controller/layout/layout_cubit.dart';
+import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -32,6 +33,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => LayoutCubit()),
         BlocProvider(create: (context) => ImprovementCubit()),
         BlocProvider(create: (context) => ChatsCubit()),
+        BlocProvider(create: (context) => StudentsCubit()),
         // BlocProvider(create: (context) => HomeCubit()),
         // BlocProvider(
         //   create: (context) => QuestionsbankCubit(),

@@ -11,3 +11,9 @@ class RecordState extends ChatsState {}
 class RecordSecondState extends ChatsState {}
 
 class RecordThirdState extends ChatsState {}
+
+class StartRecordState extends ChatsState {}
+
+class StopRecordState extends ChatsState {}
+
+class PlayRecordState extends ChatsState {}

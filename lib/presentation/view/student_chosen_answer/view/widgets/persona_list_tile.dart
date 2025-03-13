@@ -42,7 +42,6 @@ class PersonaListTile extends StatelessWidget {
             trailingIcon,
             size: trailingIconSize,
           ),
-
       leading: Container(
         width: imageContainerWidth ?? 40.w,
         height: imageContainerHeight ?? 40.h,
@@ -79,7 +78,6 @@ class PersonaListTile extends StatelessWidget {
           ),
       minTileHeight: 0.h,
       minVerticalPadding: 0.h,
-      // visualDensity:  VisualDensity(vertical: 5),
     );
   }
 }

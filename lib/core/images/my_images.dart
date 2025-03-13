@@ -26,6 +26,8 @@ class MyImages {
   static const drawerProfile = "assets/drawer_icons/profile.svg";
   static const peopleColored = "assets/icons/people_2.svg";
   static const cash = "assets/icons/moneys.svg";
+  static const clock = "assets/icons/clock.svg";
+  static const sandGlass = "assets/icons/sandglass.svg";
   static const formFieldMenu = "assets/icons/Frame.svg";
   static const messages = "assets/icons/messages.svg";
   static const verticalDots = "assets/icons/vertical_dots.svg";

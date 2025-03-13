@@ -4,14 +4,27 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
+import 'package:eazifly/presentation/controller/chats/chats_state.dart';
 import 'package:eazifly/presentation/view/chat/messages_screen/message_item.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-class DmView extends StatelessWidget {
+class DmView extends StatefulWidget {
   const DmView({super.key});
+
+  @override
+  State<DmView> createState() => _DmViewState();
+}
+
+class _DmViewState extends State<DmView> {
+  @override
+  void initState() {
+    ChatsCubit.get(context).initializeRecordVars();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,47 +81,71 @@ class DmView extends StatelessWidget {
                   isRecord: true,
                 ),
                 10.ph,
+                BlocBuilder(
+                  bloc: cubit,
+                  builder: (context, state) => cubit.isRecording
+                      ? Text("recording...")
+                      : Text("stopped"),
+                ),
+                // if (!cubit.isRecording && cubit.recordPath != null)
+                ElevatedButton(
+                  onPressed: () {
+                    cubit.playAudio();
+                  },
+                  child: Text(
+                    "play",
+                  ),
+                ),
               ],
             ),
           ),
-          Container(
-            color: MainColors.veryLightGrayFormField,
-            padding: EdgeInsets.only(bottom: 20.h, top: 8.h),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Row(
-                children: [
-                  InkWell(
-                    onTap: () {},
-                    child: SizedBox(
-                      height: 40.h,
-                      width: 40.w,
-                      child: SvgPicture.asset(
-                        MyImages.microphone,
-                        fit: BoxFit.scaleDown,
+          BlocBuilder<ChatsCubit, ChatsState>(
+            bloc: cubit,
+            builder: (context, state) {
+              return Container(
+                color: MainColors.veryLightGrayFormField,
+                padding: EdgeInsets.only(bottom: 20.h, top: 8.h),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Row(
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          cubit.isRecording
+                              ? cubit.stopRecording()
+                              : cubit.startRecording();
+                        },
+                        child: SizedBox(
+                          height: 40.h,
+                          width: 40.w,
+                          child: SvgPicture.asset(
+                            MyImages.microphone,
+                            fit: BoxFit.scaleDown,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  const Expanded(
-                    child: CustomTextFormField(
-                      filledColor: MainColors.white,
-                      hintText: "أكتب رسالتك",
-                    ),
-                  ),
-                  InkWell(
-                    onTap: () => cubit.pickImages(),
-                    child: SizedBox(
-                      height: 40.h,
-                      width: 40.w,
-                      child: SvgPicture.asset(
-                        MyImages.gallery,
-                        fit: BoxFit.scaleDown,
+                      const Expanded(
+                        child: CustomTextFormField(
+                          filledColor: MainColors.white,
+                          hintText: "أكتب رسالتك",
+                        ),
                       ),
-                    ),
+                      InkWell(
+                        onTap: () => cubit.pickImages(),
+                        child: SizedBox(
+                          height: 40.h,
+                          width: 40.w,
+                          child: SvgPicture.asset(
+                            MyImages.gallery,
+                            fit: BoxFit.scaleDown,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ),
+                ),
+              );
+            },
           ),
         ],
       ),
