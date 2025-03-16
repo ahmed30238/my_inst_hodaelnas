@@ -1,0 +1,63 @@
+import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/view/students_view/widgets/std_title.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+class DetailsRowWidget extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const DetailsRowWidget({
+    super.key,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Column(
+        children: [
+          12.ph,
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: SizedBox(
+              height: 50.h,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const StudentTitle(),
+                  SizedBox(
+                    width: 110.w,
+                    child: Text(
+                      textAlign: TextAlign.center,
+                      "التسويق الرقمي",
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 14,
+                        color: MainColors.blackText,
+                      ),
+                    ),
+                  ),
+                  // 20.pw,
+                  SizedBox(
+                    width: 110.w,
+                    child: Text(
+                      textAlign: TextAlign.center,
+                      "20 يناير 2024",
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 14,
+                        color: MainColors.blackText,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const Divider()
+        ],
+      ),
+    );
+  }
+}

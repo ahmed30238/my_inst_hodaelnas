@@ -3,7 +3,7 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class CustomMateralButton extends StatelessWidget {
+class CustomMaterialButton extends StatelessWidget {
   final String text;
   final double? width;
   final double? height;
@@ -16,7 +16,7 @@ class CustomMateralButton extends StatelessWidget {
   final VoidCallback onPressed;
   final double? textSize;
 
-  const CustomMateralButton({
+  const CustomMaterialButton({
     super.key,
     required this.text,
     this.radius,

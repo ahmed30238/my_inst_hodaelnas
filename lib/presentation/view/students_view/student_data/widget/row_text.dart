@@ -48,55 +48,6 @@ class RowTexts extends StatelessWidget {
                 ),
               ),
             ),
-            // SizedBox(
-            //   width: 76.75.w,
-            //   child: Center(
-            //     child: Text(
-            //       text1,
-            //       style: MainTextStyle.mediumTextStyle(
-            //         fontSize: 12,
-            //         color: MainColors.grayTextColors,
-            //       ),
-            //     ),
-            //   ),
-            // ),
-            // SizedBox(
-            //   width: 76.75.w,
-            //   child: Center(
-            //     child: Text(
-            //       text2,
-            //       style: MainTextStyle.mediumTextStyle(
-            //         fontSize: 12,
-            //         color: MainColors.grayTextColors,
-            //       ),
-            //     ),
-            //   ),
-            // ),
-            // SizedBox(
-            //   width: 76.75.w,
-            //   child: Center(
-            //     child: Text(
-            //       text3,
-            //       style: MainTextStyle.mediumTextStyle(
-            //         fontSize: 12,
-            //         color: MainColors.grayTextColors,
-            //       ),
-            //     ),
-            //   ),
-            // ),
-            // SizedBox(
-            //   width: 76.75.w,
-            //   child: Center(
-            //     child: Text(
-            //       text4,
-            //       style: style ??
-            //           MainTextStyle.mediumTextStyle(
-            //             fontSize: 12,
-            //             color: MainColors.grayTextColors,
-            //           ),
-            //     ),
-            //   ),
-            // ),
           ],
         ),
       ),

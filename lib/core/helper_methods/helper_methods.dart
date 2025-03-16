@@ -1,5 +1,8 @@
+import 'package:eazifly/core/enums/student_success_status.dart';
+import 'package:eazifly/core/enums/task_deliver_status.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/time_table_model.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:flash/flash.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -65,15 +68,12 @@ void showFlashBar({required BuildContext context, required String message}) {
     duration: const Duration(seconds: 2),
     builder: (_, controller) {
       return Flash(
-
         controller: controller,
-        
-   
+
         position: FlashPosition.bottom,
         // margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         // borderRadius: BorderRadius.circular(10),
         child: FlashBar(
-
           controller: controller,
           content: Text(
             message,
@@ -90,4 +90,60 @@ void showFlashBar({required BuildContext context, required String message}) {
       );
     },
   );
+}
+
+BtnColors studentStatus(StudentStatus state) {
+  switch (state) {
+    case StudentStatus.successful:
+      return BtnColors(
+          containerColor: MainColors.lightgreenTeal,
+          textColor: MainColors.greenTeal,
+          text: "ناجح");
+    case StudentStatus.acceptable:
+      return BtnColors(
+          textColor: MainColors.blueTextColor,
+          containerColor: MainColors.lightblue,
+          text: "مقبول");
+    case StudentStatus.failed:
+      return BtnColors(
+          textColor: MainColors.red,
+          containerColor: MainColors.lightRed,
+          text: "راسب");
+
+    default:
+      return BtnColors(
+          textColor: Colors.orange,
+          containerColor: MainColors.red,
+          text: "جديد");
+  }
+}
+
+DeliverStatusModel deliveryState(DeliverStatus state) {
+  switch (state) {
+    case DeliverStatus.deliverDone:
+      return DeliverStatusModel(
+        text: "تم التسليم",
+        color: MainColors.lightgreenTeal,
+        textColor: MainColors.greenTeal,
+      );
+    case DeliverStatus.notDelivered:
+      return DeliverStatusModel(
+        text: "لم يتم التسليم",
+        color: MainColors.lightRed,
+        textColor: MainColors.red,
+      );
+    case DeliverStatus.deliverUnderReview:
+      return DeliverStatusModel(
+        text: "قيد المراجعة",
+        color: MainColors.lightblue,
+        textColor: MainColors.blueTextColor,
+      );
+
+    default:
+      return DeliverStatusModel(
+        text: "error",
+        color: Colors.red,
+        textColor: Colors.white,
+      );
+  }
 }

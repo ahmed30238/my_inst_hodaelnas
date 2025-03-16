@@ -1,3 +1,4 @@
+import 'package:badges/badges.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/component/under_list_container_btn.dart';
@@ -11,7 +12,7 @@ import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/lecture_details_container.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/row_text.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -54,6 +55,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
         children: [
           Expanded(
             child: ListView(
+              physics: const BouncingScrollPhysics(),
               children: [
                 24.ph,
                 const ProfileImageWidget(
@@ -73,8 +75,20 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                   ),
                   attendancePercent: true,
                 ),
+                //! details container
                 20.ph,
-                const LectureDetailsContainer(),
+                BlocBuilder<StudentsCubit, StudentsState>(
+                  builder: (context, state) {
+                    return InkWell(
+                      onTap: cubit.changeNextLect,
+                      child: LectureDetailsContainer(
+                        isNextLect: cubit.isNextLect,
+                      ),
+                    );
+                  },
+                ),
+
+                //! custom tabbar
                 16.ph,
                 BlocBuilder<StudentsCubit, StudentsState>(
                   builder: (context, state) {
@@ -84,27 +98,42 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                         cubit.tabs.length,
                         (index) {
                           bool isSelected = cubit.controller.index == index;
-                          return Text(
-                            cubit.tabs[index],
-                            style: MainTextStyle.boldTextStyle(
-                              fontSize: 12,
-                              color: isSelected
-                                  ? MainColors.blueTextColor
-                                  : MainColors.grayTextColors,
-                            ),
-                          );
+                          return index == 5
+                              ? Badge(
+                                  position: BadgePosition.topEnd(
+                                    top: -10.h,
+                                    end: -2.w,
+                                  ),
+                                  child: Text(
+                                    cubit.tabs[index],
+                                    style: MainTextStyle.boldTextStyle(
+                                      fontSize: 12,
+                                      color: isSelected
+                                          ? MainColors.blueTextColor
+                                          : MainColors.grayTextColors,
+                                    ),
+                                  ),
+                                )
+                              : Text(
+                                  cubit.tabs[index],
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 12,
+                                    color: isSelected
+                                        ? MainColors.blueTextColor
+                                        : MainColors.grayTextColors,
+                                  ),
+                                );
                         },
                       ),
                     );
                   },
                 ),
+                //! tabrbar body screens
                 8.ph,
                 BlocBuilder<StudentsCubit, StudentsState>(
                   bloc: cubit,
                   builder: (context, state) {
-                    return Expanded(
-                      child: cubit.screens[cubit.controller.index],
-                    );
+                    return cubit.screens[cubit.controller.index];
                   },
                 ),
               ],

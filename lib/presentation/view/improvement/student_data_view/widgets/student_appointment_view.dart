@@ -1,9 +1,14 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TimeTable extends StatelessWidget {
-  const TimeTable({super.key});
+  final double? separatorPadding;
+  const TimeTable({
+    super.key,
+    this.separatorPadding,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -13,11 +18,13 @@ class TimeTable extends StatelessWidget {
       itemBuilder: (context, index) => Column(
         children: [
           LectureTimeTableContainer(index: index),
-          index == 3 ? 16.ph : 0.ph,
+          index == 6 ? 16.ph : 0.ph,
         ],
       ),
       itemCount: 6,
-      separatorBuilder: (context, index) => 16.ph,
+      separatorBuilder: (context, index) => SizedBox(
+        height: separatorPadding ?? 16.h,
+      ),
     );
   }
 }
