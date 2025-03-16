@@ -55,13 +55,13 @@ class EditQuestionView extends StatelessWidget {
             children: [
               const Text("الإجابة"),
               const Spacer(),
-              CustomMateralButton(
+              CustomMaterialButton(
                 onPressed: () {},
                 text: "مقالي",
                 width: 68.w,
               ),
               8.pw,
-              CustomMateralButton(
+              CustomMaterialButton(
                 onPressed: () {},
                 text: "متوسط",
                 width: 75.w,
@@ -120,7 +120,7 @@ class EditQuestionView extends StatelessWidget {
                   ),
                 ),
               ),
-              CustomMateralButton(
+              CustomMaterialButton(
                 onPressed: () {},
                 text: "صعب جدا",
                 width: 90.w,

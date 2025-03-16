@@ -8,8 +8,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class LectureDetailsContainerUpperSide extends StatelessWidget {
+  final bool? isNextLect;
+
   const LectureDetailsContainerUpperSide({
     super.key,
+    this.isNextLect = false,
   });
 
   @override
@@ -30,37 +33,73 @@ class LectureDetailsContainerUpperSide extends StatelessWidget {
             ),
             8.pw,
             SizedBox(
-              width: 72.w,
+              width: !isNextLect! ? 72.w : 140.w,
               child: Text(
-                "إسم المحاضرة",
+                !isNextLect! ? "إسم المحاضرة" : " إسم المحاضرة القادمة",
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 14,
                 ),
               ),
             ),
             19.pw,
-            Container(
-              color: MainColors.lightRed,
-              width: 89.w,
-              height: 20.h,
-              child: const Center(
-                child: FittedBox(child: Text("waveForm")),
-              ),
-            ),
+            !isNextLect!
+                ? Container(
+                    color: MainColors.lightRed,
+                    width: 89.w,
+                    height: 20.h,
+                    child: const Center(
+                      child: FittedBox(child: Text("waveForm")),
+                    ),
+                  )
+                : const SizedBox(),
             const Spacer(),
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 8.h),
-              child: CustomMateralButton(
-                text: "أعادة دخول",
-                onPressed: () {},
-                width: 89.w,
-                height: 32.h,
-                color: MainColors.lightRed,
-                radius: 32.r,
-                textSize: 12,
-                textColor: MainColors.red,
-              ),
-            ),
+            !isNextLect!
+                ? Padding(
+                    padding: EdgeInsets.symmetric(vertical: 8.h),
+                    child: CustomMaterialButton(
+                      text: "أعادة دخول",
+                      onPressed: () {},
+                      width: 89.w,
+                      height: 32.h,
+                      color: MainColors.lightRed,
+                      radius: 32.r,
+                      textSize: 12,
+                      textColor: MainColors.red,
+                    ),
+                  )
+                : Container(
+                    width: 120.w,
+                    height: 32.h,
+                    decoration: BoxDecoration(
+                        color: MainColors.lightblue,
+                        borderRadius: BorderRadius.circular(20.r)),
+                    child: Center(
+                      child: Text.rich(
+                        TextSpan(children: [
+                          TextSpan(
+                            text: "14 ساعة",
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 12,
+                              color: MainColors.blueTextColor,
+                            ),
+                          ),
+                          TextSpan(
+                            text: "  :  ",
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 12,
+                            ),
+                          ),
+                          TextSpan(
+                            text: "2 يوم",
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 12,
+                              color: MainColors.blueTextColor,
+                            ),
+                          ),
+                        ]),
+                      ),
+                    ),
+                  ),
           ],
         ),
       ),

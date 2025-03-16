@@ -37,7 +37,7 @@ class QuestionTitleItem extends StatelessWidget {
         ),
         const Spacer(),
         !withOutBtn
-            ? CustomMateralButton(
+            ? CustomMaterialButton(
                 onPressed: () {},
                 text: text1Btn,
                 width: btnWidth1,
@@ -46,7 +46,7 @@ class QuestionTitleItem extends StatelessWidget {
             : 0.pw,
         8.pw,
         !withOutBtn
-            ? CustomMateralButton(
+            ? CustomMaterialButton(
                 onPressed: () {},
                 text: text2Btn,
                 width: btnWidth2,
