@@ -16,6 +16,8 @@ class RoutePaths {
   static const studentPath = "StudentPath";
   static const studentDataScreenPath = "studentDataScreenPath";
   static const courseView = "courseView";
+  static const workingSchedule = "workingSchedule";
+  static const editWorkHours = "editWorkHours";
   static const createTestFromQuestionsBank = "createTestFromQuestionsBank";
   static const createTestFromBegininng = "createTestFromBegininng";
   static const chatsViewPath = "chatsViewPath";

@@ -1,0 +1,46 @@
+import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
+import 'package:eazifly/presentation/view/working_schedule/edit_work_hours/widget/adding_icon_container.dart';
+import 'package:eazifly/presentation/view/working_schedule/widget/schedule_row.dart';
+import 'package:flutter/material.dart';
+class FreeDayWiget extends StatelessWidget {
+  const FreeDayWiget({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Text(
+          "السبت",
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 15,
+            color: MainColors.blackText,
+          ),
+        ),
+        10.pw,
+        Text(
+          "لا يوجد مواعيد",
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 16,
+            color: MainColors.blueTextColor,
+          ),
+        ),
+        20.pw,
+        AddingIconContainer(
+          onTap: () {
+            if (WorkingScheduleCubit.get(context).scheduleRowList.isEmpty) {
+              WorkingScheduleCubit.get(context)
+                  .scheduleRowList
+                  .add(const ScheduleRow());
+            }
+            WorkingScheduleCubit.get(context).changeFreeDayState();
+          },
+        ),
+      ],
+    );
+  }
+}

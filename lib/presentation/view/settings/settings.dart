@@ -85,7 +85,7 @@ class SettingsView extends StatelessWidget {
 
 List<String> settingsScreensPaths = [
   RoutePaths.accountDataPath,
-  RoutePaths.layoutPath,
+  RoutePaths.workingSchedule,
   RoutePaths.financialTransactionPath,
   RoutePaths.notificationPath,
   RoutePaths.settingsPath,
