@@ -12,6 +12,7 @@ import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
 import 'package:eazifly/presentation/view/chat/widgets/chat_item.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -99,7 +100,10 @@ class _ChatsViewState extends State<ChatsView>
                   ListView.separated(
                     physics: const BouncingScrollPhysics(),
                     itemCount: 8,
-                    separatorBuilder: (context, index) => 8.ph,
+                    separatorBuilder: (context, index) => SeparatedWidget(
+                      dividerColor: MainColors.lightGray,
+                      verticalPadding: 8.h,
+                    ),
                     itemBuilder: (context, index) => ChatItem(
                       onTap: () => Navigator.pushNamed(
                         arguments: cubit,

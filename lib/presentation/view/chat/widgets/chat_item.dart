@@ -74,10 +74,10 @@ class ChatItem extends StatelessWidget {
               ),
             ),
           ),
-          Divider(
-            thickness: 1,
-            color: MainColors.lightGray,
-          )
+          // Divider(
+          //   thickness: 1,
+          //   color: MainColors.lightGray,
+          // )
         ],
       ),
     );
