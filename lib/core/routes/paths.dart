@@ -15,6 +15,7 @@ class RoutePaths {
   static const programsViewPath = "programsViewPath";
   static const studentPath = "StudentPath";
   static const studentDataScreenPath = "studentDataScreenPath";
+  static const joinedLectureScreen = "joinedLectureScreen";
   static const courseView = "courseView";
   static const workingSchedule = "workingSchedule";
   static const editWorkHours = "editWorkHours";
@@ -24,7 +25,9 @@ class RoutePaths {
   static const dmViewPath = "dmViewPath";
   static const studenChosenAnswer = "studenChosenAnswer";
   static const createNewTestPath = "createNewTestPath";
-  static const questionSpecificationsScreen = "questionSpecificationsScreenPath";
+  static const questionSpecificationsScreen =
+      "questionSpecificationsScreenPath";
   static const chosenQuestionsScreen = "chosenQuestionsScreen";
   static const lectureView = "lectureView";
+  static const lectureDetailsView = "lectureDetailsView";
 }

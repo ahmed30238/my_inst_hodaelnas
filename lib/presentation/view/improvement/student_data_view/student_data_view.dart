@@ -1,19 +1,18 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
+import 'package:eazifly/core/component/teacher_report_bottom_sheet_design.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_state.dart';
-import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/participating_student_container.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_bottom_sheet.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_data_modal_sheet.dart';
-import 'package:eazifly/presentation/view/notification/notification_view.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_stats.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/model/persona_model.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/widgets/persona_list_tile.dart';
-import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_stats.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -120,57 +119,7 @@ class _StudentDataViewState extends State<StudentDataView>
                   constraints:
                       BoxConstraints(minHeight: 552.h, maxHeight: 552.h),
                   context: context,
-                  builder: (context) => CustomBottomSheetDesign(
-                    radius: 8.r,
-                    height: 552.h,
-                    widget: ListView(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 16.h,
-                      ),
-                      children: [
-                        8.ph,
-                        SizedBox(
-                          height: 45.h,
-                          width: 343.w,
-                          child: Align(
-                            alignment: Alignment.topCenter,
-                            child: Text(
-                              "تقرير المعلم عن المحاضرة",
-                              style: MainTextStyle.boldTextStyle(
-                                fontSize: 15,
-                                color: MainColors.blackText,
-                              ),
-                            ),
-                          ),
-                        ),
-                        ...List.generate(
-                          3,
-                          (index) => Padding(
-                            padding: EdgeInsets.only(bottom: 32.h),
-                            child: TitledFormFieldItem(
-                              titleText: "سؤال1",
-                              formfieldHintText: "مثال1",
-                              iconWidget: 0.ph,
-                              maxLines: index == 2 ? 4 : 1,
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(vertical: 24.h),
-                          child: CustomElevatedButton(
-                            elevatedButtonWidth: 311.w,
-                            elevatedButtonheight: 48.h,
-                            color: MainColors.blueTextColor,
-                            textSize: 16,
-                            radius: 16.r,
-                            text: "إرسال",
-                            onPressed: () {},
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  builder: (context) => const TeacherReportBottomSheetDesign(),
                 );
               },
               textSize: 14,
@@ -182,3 +131,5 @@ class _StudentDataViewState extends State<StudentDataView>
     );
   }
 }
+
+

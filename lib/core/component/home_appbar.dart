@@ -14,6 +14,10 @@ class MainAppBar extends AppBar {
   final Widget? customLeading;
   final bool? isCentered;
   final double? leadingCustomWidth;
+  final double? appTitlesize;
+  final double? appIconWidth;
+  final double? appIconHeight;
+  final Widget? titleWidget;
   final Function()? onTap;
   final Function()? onDrawerTap;
   final bool rightNoification;
@@ -22,6 +26,10 @@ class MainAppBar extends AppBar {
     super.key,
     this.customTitle,
     this.customLeading,
+    this.titleWidget,
+    this.appIconWidth,
+    this.appIconHeight,
+    this.appTitlesize,
     this.leadingTitle,
     required this.rightNoification,
     this.isCentered,
@@ -34,7 +42,7 @@ class MainAppBar extends AppBar {
           backgroundColor: const Color(0xffFFFFFF),
           leadingWidth: leadingCustomWidth ?? 250.w,
           centerTitle: isCentered ?? false,
-          title: Text(customTitle ?? ""),
+          title: titleWidget ?? Text(customTitle ?? ""),
           leading: InkWell(
             onTap: onTap,
             child: customLeading ??
@@ -70,11 +78,16 @@ class MainAppBar extends AppBar {
                   "Eazifly",
                   style: GoogleFonts.plusJakartaSans().copyWith(
                       fontWeight: FontWeight.w700,
-                      fontSize: 25.69.sp,
+                      fontSize: appTitlesize ?? 25.69.sp,
                       color: const Color(0xff07070D)),
                 ),
                 9.pw,
-                SvgPicture.asset(MyImages.appIcon),
+                SvgPicture.asset(
+                  MyImages.appIcon,
+                  fit: BoxFit.scaleDown,
+                  width: appIconWidth ?? 30.w,
+                  height: appIconHeight ?? 30.h,
+                ),
                 16.pw,
               ],
         );
