@@ -10,11 +10,13 @@ class ImageContainer extends StatelessWidget {
   final Color? borderColor;
   final double? borderWidth;
   final BoxShape? shape;
+  final Widget? child;
   final double? radius;
   const ImageContainer({
     super.key,
     this.containerHeight,
     this.borderColor,
+    this.child,
     this.borderWidth,
     this.containerWidth,
     this.image,
@@ -46,6 +48,7 @@ class ImageContainer extends StatelessWidget {
               )
             : null,
       ),
+      child: child,
     );
   }
 }

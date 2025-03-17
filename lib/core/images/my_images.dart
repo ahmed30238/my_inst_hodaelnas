@@ -13,6 +13,9 @@ class MyImages {
   static const menu = "assets/icons/menu.svg";
   static const notification = "assets/icons/notification.svg";
   static const home = "assets/icons/home.svg";
+  static const unFilledHome = "assets/icons/unfilled-home.svg";
+  static const flipCamera = "assets/icons/flip-camera.svg";
+  static const recordOn = "assets/icons/record-on.svg";
   static const bookTest = "assets/icons/book.svg";
   static const community = "assets/icons/people.svg";
   static const calender = "assets/icons/calendar.svg";

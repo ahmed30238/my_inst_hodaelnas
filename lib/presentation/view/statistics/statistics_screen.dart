@@ -38,8 +38,10 @@ class ChartExample extends StatelessWidget {
     stops.add(0);
     stops.add(0);
 
-    return Center(
-      child: StatsArea(chartData: chartData, gradientColors: gradientColors),
+    return Scaffold(
+      body: Center(
+        child: StatsArea(chartData: chartData, gradientColors: gradientColors),
+      ),
     );
   }
 }

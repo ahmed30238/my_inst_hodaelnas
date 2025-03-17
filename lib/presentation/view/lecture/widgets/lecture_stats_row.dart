@@ -1,16 +1,20 @@
 import 'package:eazifly/core/component/nested_avatar_container.dart';
+import 'package:eazifly/core/component/texted_container.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/dummy_data.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class LectureStats extends StatelessWidget {
   final double? horizontalPadding;
   final String? titleText;
+  final LectureStatesEnum state;
   final Widget? downSideWidget;
   const LectureStats({
     super.key,
     this.horizontalPadding,
+    required this.state,
     this.titleText,
     this.downSideWidget,
   });
@@ -52,13 +56,15 @@ class LectureStats extends StatelessWidget {
                           avatarWidth: 24.w,
                           textPadding: 3.w,
                         )
-                      : Text(
-                          lectureStatsSubTitles[index],
-                          style: MainTextStyle.boldTextStyle(
-                            fontSize: 14,
-                            color: MainColors.blackText,
-                          ),
-                        ),
+                      : index == 1
+                          ? lectureStates(state)
+                          : Text(
+                              lectureStatsSubTitles[index],
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 14,
+                                color: MainColors.blackText,
+                              ),
+                            ),
                 ],
               ),
             ),
@@ -66,5 +72,46 @@ class LectureStats extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+enum LectureStatesEnum {
+  finished,
+  ongoing,
+  dated,
+}
+
+Widget lectureStates(LectureStatesEnum state) {
+  switch (state) {
+    case LectureStatesEnum.ongoing:
+      return TextedContainer(
+        text: "منذ 3 دقائق",
+        height: 28.h,
+        width: 83.w,
+        fontSize: 12,
+        radius: 16.r,
+        containerColor: MainColors.lightRed,
+        textColor: MainColors.red,
+      );
+    case LectureStatesEnum.dated:
+      return Text(
+        lectureStatsSubTitles[1],
+        style: MainTextStyle.boldTextStyle(
+          fontSize: 14,
+          color: MainColors.blackText,
+        ),
+      );
+    case LectureStatesEnum.finished:
+      return TextedContainer(
+        text: "انتهت",
+        height: 28.h,
+        width: 83.w,
+        fontSize: 12,
+        radius: 16.r,
+        containerColor: MainColors.lightRed,
+        textColor: MainColors.red,
+      );
+    default:
+      return const Text("Error");
   }
 }

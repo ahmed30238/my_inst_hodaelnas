@@ -45,7 +45,7 @@ class LayoutCubit extends Cubit<LayoutState> {
   ];
   var bottomNavigationBarItem = [
     BottomNavBarItemModel(
-      icon: MyImages.home,
+      icon: MyImages.unFilledHome,
       label: "الرئيسة",
     ),
     BottomNavBarItemModel(

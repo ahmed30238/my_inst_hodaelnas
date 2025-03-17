@@ -1,6 +1,9 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
+import 'package:eazifly/core/component/teacher_report_bottom_sheet_design.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
+import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
@@ -14,7 +17,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LectureView extends StatefulWidget {
-  const LectureView({super.key});
+  final bool? isFinishedLecture;
+
+  const LectureView({
+    super.key,
+    this.isFinishedLecture,
+  });
 
   @override
   State<LectureView> createState() => _LectureViewState();
@@ -37,27 +45,44 @@ class _LectureViewState extends State<LectureView>
         leadingText: "المواعيد",
         isCenterTitle: true,
         leadingCustomWidth: 80.w,
+        onLeadinTap: () => Navigator.pop(context),
       ),
       body: ListView(
         physics: const BouncingScrollPhysics(),
         children: [
           10.ph,
-          const LectureStats(),
+          LectureStats(
+            state: widget.isFinishedLecture!
+                ? LectureStatesEnum.finished
+                : LectureStatesEnum.dated,
+          ),
           24.ph,
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const LectureData(),
               16.pw,
-              const LectureLink(),
+              LectureLink(
+                isFinishedLecture: widget.isFinishedLecture,
+              ),
             ],
           ),
           16.ph,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: CustomElevatedButton(
-              text: "التوجهة الي المحاضرة",
-              onPressed: () {},
+              text: widget.isFinishedLecture!
+                  ? "كتابة التقرير"
+                  : "التوجهة الي المحاضرة",
+              onPressed: widget.isFinishedLecture!
+                  ? () => showModalSheet(
+                        isFixedSize: true,
+                        minHeight: 552.h,
+                        context,
+                        widget: const TeacherReportBottomSheetDesign(),
+                      )
+                  : () => Navigator.pushNamed(
+                      context, RoutePaths.lectureDetailsView),
               elevatedButtonheight: 42.h,
               color: MainColors.blueTextColor,
               radius: 16.r,

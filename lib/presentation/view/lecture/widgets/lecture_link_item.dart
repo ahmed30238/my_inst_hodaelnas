@@ -7,14 +7,20 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class LectureLink extends StatelessWidget {
+  final MainAxisAlignment? linkAlignment;
+  final double? width;
+  final bool? isFinishedLecture;
   const LectureLink({
     super.key,
+    this.width,
+    this.linkAlignment,
+    this.isFinishedLecture = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 127.w,
+      width: width ?? 127.w,
       height: 80.h,
       decoration: BoxDecoration(
           color: MainColors.veryLightGrayFormField,
@@ -35,13 +41,19 @@ class LectureLink extends StatelessWidget {
           ),
           8.ph,
           Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: linkAlignment ?? MainAxisAlignment.center,
             children: [
               SvgPicture.asset(
                 MyImages.zoomIcon,
                 height: 20.h,
                 width: 20.w,
                 fit: BoxFit.cover,
+                colorFilter: ColorFilter.mode(
+                  isFinishedLecture!
+                      ? MainColors.grayTextColors
+                      : MainColors.blueTextColor,
+                  BlendMode.srcIn,
+                ),
               ),
               4.pw,
               InkWell(
@@ -50,10 +62,14 @@ class LectureLink extends StatelessWidget {
                   "Zoom Link",
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 14,
-                    color: MainColors.blueTextColor,
+                    color: isFinishedLecture!
+                        ? MainColors.grayTextColors
+                        : MainColors.blueTextColor,
                   ).copyWith(
                     decoration: TextDecoration.underline,
-                    decorationColor: MainColors.blueMoreTextColor,
+                    decorationColor: isFinishedLecture!
+                        ? MainColors.grayTextColors
+                        : MainColors.blueTextColor,
                   ),
                 ),
               ),

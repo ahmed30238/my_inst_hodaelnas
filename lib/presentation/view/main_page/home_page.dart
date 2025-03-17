@@ -32,8 +32,15 @@ class HomePage extends StatelessWidget {
             4,
             (index) => InkWell(
               onTap: () => Navigator.pushNamed(
+                arguments: false,
                 context,
-                index == 0 ? RoutePaths.lectureView : "",
+                index == 0
+                    ? RoutePaths.lectureView
+                    : index == 1
+                        ? RoutePaths.studentPath
+                        : index == 2
+                            ? RoutePaths.programsViewPath
+                            : RoutePaths.statisticsPath,
               ),
               child: Column(
                 children: [

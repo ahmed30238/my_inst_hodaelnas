@@ -23,6 +23,8 @@ import 'package:eazifly/presentation/view/improvement/improvement_view.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/student_data_view.dart';
 import 'package:eazifly/presentation/view/layout/appointment/appointments_view.dart';
 import 'package:eazifly/presentation/view/layout/layout.dart';
+import 'package:eazifly/presentation/view/lecture/joined_lecture_screen/joined_lecture_screen.dart';
+import 'package:eazifly/presentation/view/lecture/lecture_details_view/lecture_details_view.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_view.dart';
 import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:eazifly/presentation/view/programs/course_view/course_view.dart';
@@ -183,8 +185,19 @@ class AppRouter {
           const EditWorkHours(),
         );
       case RoutePaths.lectureView:
+        bool isFinishedLecture = settings.arguments as bool;
         return createRoute(
-          const LectureView(),
+          LectureView(
+            isFinishedLecture: isFinishedLecture,
+          ),
+        );
+      case RoutePaths.lectureDetailsView:
+        return createRoute(
+          const LectureDetailsView(),
+        );
+      case RoutePaths.joinedLectureScreen:
+        return createRoute(
+          const JoinedLectureScreen(),
         );
 
       default:
