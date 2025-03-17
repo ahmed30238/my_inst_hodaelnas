@@ -16,6 +16,8 @@ class RoutePaths {
   static const studentPath = "StudentPath";
   static const studentDataScreenPath = "studentDataScreenPath";
   static const courseView = "courseView";
+  static const workingSchedule = "workingSchedule";
+  static const editWorkHours = "editWorkHours";
   static const createTestFromQuestionsBank = "createTestFromQuestionsBank";
   static const createTestFromBegininng = "createTestFromBegininng";
   static const chatsViewPath = "chatsViewPath";
@@ -24,4 +26,5 @@ class RoutePaths {
   static const createNewTestPath = "createNewTestPath";
   static const questionSpecificationsScreen = "questionSpecificationsScreenPath";
   static const chosenQuestionsScreen = "chosenQuestionsScreen";
+  static const lectureView = "lectureView";
 }

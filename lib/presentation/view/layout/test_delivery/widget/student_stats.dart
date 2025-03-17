@@ -6,9 +6,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StudentStats extends StatelessWidget {
   final double? horizontalPadding;
+  final String? titleText;
+  final Widget? downSideWidget;
   const StudentStats({
     super.key,
     this.horizontalPadding,
+    this.titleText,
+    this.downSideWidget,
   });
 
   @override
@@ -32,21 +36,22 @@ class StudentStats extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   Text(
-                    dataList[index].evaluationTitle,
+                    titleText ?? dataList[index].evaluationTitle,
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
                       color: MainColors.grayTextColors,
                     ),
                   ),
-                  Text(
-                    dataList[index].percentage,
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: 12,
-                      color: index == 2
-                          ? MainColors.blueTextColor
-                          : MainColors.blackText,
-                    ),
-                  ),
+                  downSideWidget ??
+                      Text(
+                        dataList[index].percentage,
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 12,
+                          color: index == 2
+                              ? MainColors.blueTextColor
+                              : MainColors.blackText,
+                        ),
+                      ),
                 ],
               ),
             ),

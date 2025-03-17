@@ -100,6 +100,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                           bool isSelected = cubit.controller.index == index;
                           return index == 5
                               ? Badge(
+                                showBadge: true,
                                   position: BadgePosition.topEnd(
                                     top: -10.h,
                                     end: -2.w,

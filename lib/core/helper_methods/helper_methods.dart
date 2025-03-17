@@ -43,6 +43,7 @@ Future<dynamic> showModalSheet(
     ),
     isDismissible: isDismissed ?? true,
     useSafeArea: safeArea ?? true,
+    // shape: ShapeBorderClipper(shape: shape),
     context: context,
     builder: (context) => widget,
   );
@@ -112,8 +113,8 @@ BtnColors studentStatus(StudentStatus state) {
 
     default:
       return BtnColors(
-          textColor: Colors.orange,
-          containerColor: MainColors.red,
+          textColor: MainColors.yellow,
+          containerColor: MainColors.lightYellow,
           text: "جديد");
   }
 }

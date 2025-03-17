@@ -23,6 +23,7 @@ import 'package:eazifly/presentation/view/improvement/improvement_view.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/student_data_view.dart';
 import 'package:eazifly/presentation/view/layout/appointment/appointments_view.dart';
 import 'package:eazifly/presentation/view/layout/layout.dart';
+import 'package:eazifly/presentation/view/lecture/lecture_view.dart';
 import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:eazifly/presentation/view/programs/course_view/course_view.dart';
 import 'package:eazifly/presentation/view/programs/programs_view.dart';
@@ -31,6 +32,8 @@ import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/student_answer.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/student_data_screen.dart';
 import 'package:eazifly/presentation/view/students_view/stuents_view.dart';
+import 'package:eazifly/presentation/view/working_schedule/edit_work_hours/edit_work_hours.dart';
+import 'package:eazifly/presentation/view/working_schedule/working_schedule.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -77,11 +80,11 @@ class AppRouter {
         );
       case RoutePaths.studentPath:
         return createRoute(
-           StudentsView(),
+          StudentsView(),
         );
       case RoutePaths.studentDataScreenPath:
         return createRoute(
-           const StudentDataScreen(),
+          const StudentDataScreen(),
         );
       case RoutePaths.notificationPath:
         return createRoute(
@@ -107,7 +110,7 @@ class AppRouter {
         );
       case RoutePaths.statisticsPath:
         return createRoute(
-           ChartExample(),
+          const ChartExample(),
         );
       case RoutePaths.studenChosenAnswer:
         return createRoute(
@@ -170,6 +173,18 @@ class AppRouter {
             create: (context) => StudentDataCubit(),
             child: const StudentDataView(),
           ),
+        );
+      case RoutePaths.workingSchedule:
+        return createRoute(
+          const WorkingSchedule(),
+        );
+      case RoutePaths.editWorkHours:
+        return createRoute(
+          const EditWorkHours(),
+        );
+      case RoutePaths.lectureView:
+        return createRoute(
+          const LectureView(),
         );
 
       default:

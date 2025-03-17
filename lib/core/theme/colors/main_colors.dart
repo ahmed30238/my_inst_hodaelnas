@@ -25,4 +25,7 @@ class MainColors {
   static const blackText = Color(0xff272727);
   static const white = Color(0xffFFFFFF);
   static const scaffoldWhite = Color(0xffFFFFFF);
+  static const yellow = Color(0xFFE08420);
+  static const lightYellow = Color(0xFFFFFCF0);
+
 }

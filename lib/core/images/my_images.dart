@@ -26,6 +26,11 @@ class MyImages {
   static const drawerProfile = "assets/drawer_icons/profile.svg";
   static const peopleColored = "assets/icons/people_2.svg";
   static const cash = "assets/icons/moneys.svg";
+  static const edit = "assets/icons/edit.svg";
+  static const filledArrowRight = "assets/icons/arrow-right.svg";
+  static const filledArrowLeft = "assets/icons/arrow-left.svg";
+  static const copyDocument = "assets/icons/document-copy.svg";
+  static const zoomIcon = "assets/icons/zoom.svg";
   static const clock = "assets/icons/clock.svg";
   static const graduationHatFilled = "assets/icons/graduation-hat-filled.svg";
   static const sandGlass = "assets/icons/sandglass.svg";

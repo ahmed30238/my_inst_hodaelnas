@@ -6,6 +6,8 @@ import 'package:eazifly/presentation/controller/improvement/improvement_cubit.da
 import 'package:eazifly/presentation/controller/language/applanuage_cubit.dart';
 import 'package:eazifly/presentation/controller/language/applanuage_state.dart';
 import 'package:eazifly/presentation/controller/layout/layout_cubit.dart';
+import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
+import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -34,6 +36,8 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => ImprovementCubit()),
         BlocProvider(create: (context) => ChatsCubit()),
         BlocProvider(create: (context) => StudentsCubit()),
+        BlocProvider(create: (context) => WorkingScheduleCubit()),
+        BlocProvider(create: (context) => LectureCubit()),
         // BlocProvider(create: (context) => HomeCubit()),
         // BlocProvider(
         //   create: (context) => QuestionsbankCubit(),
@@ -50,7 +54,8 @@ class MyApp extends StatelessWidget {
                 // var langCubit = ApplanuageCubit().get(context);
                 return MaterialApp(
                   theme: ThemeData(
-                      scaffoldBackgroundColor: MainColors.scaffoldWhite),
+                    scaffoldBackgroundColor: MainColors.scaffoldWhite,
+                  ),
                   onGenerateRoute: AppRouter.onGenerateRoutes,
                   initialRoute: RoutePaths.layoutPath,
                   locale: const Locale("ar"),
