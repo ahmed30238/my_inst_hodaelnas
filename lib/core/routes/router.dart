@@ -34,6 +34,7 @@ import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/student_answer.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/student_data_screen.dart';
 import 'package:eazifly/presentation/view/students_view/stuents_view.dart';
+import 'package:eazifly/core/component/voice_message_widget.dart';
 import 'package:eazifly/presentation/view/working_schedule/edit_work_hours/edit_work_hours.dart';
 import 'package:eazifly/presentation/view/working_schedule/working_schedule.dart';
 import 'package:flutter/material.dart';
@@ -113,6 +114,10 @@ class AppRouter {
       case RoutePaths.statisticsPath:
         return createRoute(
           const ChartExample(),
+        );
+      case RoutePaths.voiceMessageWidget:
+        return createRoute(
+          const VoiceMessageWidget(),
         );
       case RoutePaths.studenChosenAnswer:
         return createRoute(

@@ -92,7 +92,7 @@ class _DmViewState extends State<DmView> {
                   onPressed: () {
                     cubit.playAudio();
                   },
-                  child: Text(
+                  child: const Text(
                     "play",
                   ),
                 ),

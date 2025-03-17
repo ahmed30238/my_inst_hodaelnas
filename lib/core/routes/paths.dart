@@ -9,6 +9,7 @@ class RoutePaths {
   static const financialTransactionPath = "financialTransactionPath";
   static const notificationPath = "notificationPath";
   static const aboutAppPath = "aboutAppPath";
+  static const voiceMessageWidget = "voiceMessageWidget";
   static const improvementPath = "improvementPath";
   static const studentDataViewPath = "studentDataViewPath";
   static const questionBankPath = "questionBankPath";

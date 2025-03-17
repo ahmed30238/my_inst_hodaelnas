@@ -7,9 +7,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SeparatedWidget extends StatelessWidget {
   final bool isThereNotes;
+  final Color? dividerColor;
+  final double? verticalPadding;
   const SeparatedWidget({
     super.key,
     this.isThereNotes = false,
+    this.dividerColor,
+    this.verticalPadding,
   });
 
   @override
@@ -17,16 +21,16 @@ class SeparatedWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        10.ph,
+        SizedBox(height: verticalPadding ?? 10.h),
         isThereNotes
             ? Padding(
                 padding: EdgeInsets.symmetric(horizontal: 34.w),
                 child: const CustomRichText(),
               )
             : 0.ph,
-            const CustomHorizontalDivider(
-              color: MainColors.veryLightGrayFormField,
-            ),
+        CustomHorizontalDivider(
+          color: dividerColor ?? MainColors.veryLightGrayFormField,
+        ),
       ],
     );
   }
