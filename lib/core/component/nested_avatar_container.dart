@@ -14,6 +14,7 @@ class NestedAvatarContainer extends StatelessWidget {
   final double? avatar2Padding;
   final double? textPadding;
   final Color? textColors;
+  final MainAxisAlignment? alignment;
   const NestedAvatarContainer({
     this.areaHeigt,
     this.areaWidth,
@@ -23,12 +24,14 @@ class NestedAvatarContainer extends StatelessWidget {
     this.avatar1Padding,
     this.avatar2Padding,
     this.textPadding,
+    this.alignment,
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: alignment ?? MainAxisAlignment.start,
       children: [
         SizedBox(
           width: areaWidth ?? 50.w,
@@ -44,7 +47,11 @@ class NestedAvatarContainer extends StatelessWidget {
             ),
           ),
         ),
-        3.pw,
+        textPadding != null
+            ? SizedBox(
+                width: textPadding,
+              )
+            : 3.pw,
         Text(
           "9+",
           style: MainTextStyle.boldTextStyle(

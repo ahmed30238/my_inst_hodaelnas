@@ -28,10 +28,13 @@ class WorkingSchedule extends StatelessWidget {
               context,
               RoutePaths.editWorkHours,
             ),
-            child: AppbarIconWidget(
-              iconWidget: SvgPicture.asset(
-                MyImages.edit,
-                fit: BoxFit.scaleDown,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: AppbarIconWidget(
+                iconWidget: SvgPicture.asset(
+                  MyImages.edit,
+                  fit: BoxFit.scaleDown,
+                ),
               ),
             ),
           ),
@@ -44,8 +47,8 @@ class WorkingSchedule extends StatelessWidget {
           noDates: index == 3 || index == 6 ? true : false,
           dayText: weekDaysList[index],
         ),
-        separatorBuilder: (context, index) => Column(
-          children: const [
+        separatorBuilder: (context, index) => const Column(
+          children: [
             // 10.ph,
             CustomHorizontalDivider(),
           ],
@@ -78,10 +81,8 @@ class ScheduleDayItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      // width: 200.w,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           SizedBox(
             width: 50.w,
@@ -107,7 +108,11 @@ class ScheduleDayItem extends StatelessWidget {
                     WorkingScheduleCubit.get(context).scheduleRowList.length,
                     (index) => WorkingScheduleCubit.get(context)
                         .scheduleRowList[index],
-                  ).itemPadding(bottomPadding:8.h),
+                  ).itemPadding(
+                    bottomPadding: 8.h,
+                    isLasItem: false,
+                    lastItemBottomPadding: 0.h,
+                  ),
                 ),
         ],
       ),

@@ -26,4 +26,5 @@ class RoutePaths {
   static const createNewTestPath = "createNewTestPath";
   static const questionSpecificationsScreen = "questionSpecificationsScreenPath";
   static const chosenQuestionsScreen = "chosenQuestionsScreen";
+  static const lectureView = "lectureView";
 }

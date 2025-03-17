@@ -1,6 +1,7 @@
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/dummy_data.dart';
@@ -29,24 +30,30 @@ class HomePage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: List.generate(
             4,
-            (index) => Column(
-              children: [
-                IconsContainer(
-                  width: 48.w,
-                  height: 48.h,
-                  iconWidget: SvgPicture.asset(
-                    iconsList[index],
-                    fit: BoxFit.scaleDown,
+            (index) => InkWell(
+              onTap: () => Navigator.pushNamed(
+                context,
+                index == 0 ? RoutePaths.lectureView : "",
+              ),
+              child: Column(
+                children: [
+                  IconsContainer(
+                    width: 48.w,
+                    height: 48.h,
+                    iconWidget: SvgPicture.asset(
+                      iconsList[index],
+                      fit: BoxFit.scaleDown,
+                    ),
                   ),
-                ),
-                8.ph,
-                Text(
-                  textList[index],
-                  style: MainTextStyle.boldTextStyle(
-                    fontSize: 12,
+                  8.ph,
+                  Text(
+                    textList[index],
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 12,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

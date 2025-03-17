@@ -14,27 +14,30 @@ class CustomTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.only(right: 28.w),
-      color: MainColors.veryLightGrayFormField,
-      width: double.infinity,
-      height: 52.h,
-      child: TabBar(
-        indicatorSize: TabBarIndicatorSize.label,
-        controller: controller,
-        indicatorWeight: 1,
-        dividerColor: MainColors.transparentColor,
-        tabAlignment: TabAlignment.start,
-        // labelColor: Colors.red,
-        isScrollable: true,
-        labelPadding: EdgeInsets.only(
-          left: 24.w,
-          top: 16.h,
-          bottom: 16.h,
+    return Material(
+      elevation: 1,
+      child: Container(
+        padding: EdgeInsets.only(right: 28.w),
+        color: MainColors.veryLightGrayFormField,
+        width: double.infinity,
+        height: 52.h,
+        child: TabBar(
+          indicatorSize: TabBarIndicatorSize.label,
+          controller: controller,
+          indicatorWeight: 1,
+          dividerColor: MainColors.transparentColor,
+          tabAlignment: TabAlignment.start,
+          // labelColor: Colors.red,
+          isScrollable: true,
+          labelPadding: EdgeInsets.only(
+            left: 24.w,
+            top: 16.h,
+            bottom: 16.h,
+          ),
+          // unselectedLabelColor: Colors.red,
+          indicatorColor: MainColors.blueTextColor,
+          tabs: tabs,
         ),
-        // unselectedLabelColor: Colors.red,
-        indicatorColor: MainColors.blueTextColor,
-        tabs: tabs,
       ),
     );
   }

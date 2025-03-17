@@ -5,6 +5,7 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_state.dart';
 import 'package:eazifly/presentation/view/working_schedule/edit_work_hours/widget/animated_edition_item.dart';
+import 'package:eazifly/presentation/view/working_schedule/working_schedule.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -44,8 +45,15 @@ class EditWorkHours extends StatelessWidget {
             builder: (context, state) {
               return Align(
                 alignment: Alignment.topRight,
-                child: AnimatedEditionItem(
-                  freeDay: cubit.isFreeDay,
+                child: ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) => AnimatedEditionItem(
+                    day: weekDaysList[index],
+                    freeDay: cubit.isFreeDay,
+                  ),
+                  separatorBuilder: (context, index) => 5.ph,
+                  itemCount: weekDaysList.length,
                 ),
               );
             },
@@ -55,7 +63,3 @@ class EditWorkHours extends StatelessWidget {
     );
   }
 }
-
-
-
-

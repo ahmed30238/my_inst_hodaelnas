@@ -5,6 +5,7 @@ import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.
 import 'package:eazifly/presentation/view/working_schedule/edit_work_hours/widget/adding_icon_container.dart';
 import 'package:eazifly/presentation/view/working_schedule/widget/schedule_row.dart';
 import 'package:flutter/material.dart';
+
 class FreeDayWiget extends StatelessWidget {
   const FreeDayWiget({
     super.key,
@@ -12,6 +13,7 @@ class FreeDayWiget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var cubit = WorkingScheduleCubit.get(context);
     return Row(
       children: [
         Text(
@@ -32,12 +34,13 @@ class FreeDayWiget extends StatelessWidget {
         20.pw,
         AddingIconContainer(
           onTap: () {
-            if (WorkingScheduleCubit.get(context).scheduleRowList.isEmpty) {
-              WorkingScheduleCubit.get(context)
-                  .scheduleRowList
-                  .add(const ScheduleRow());
+            if (cubit.scheduleRowList.isEmpty) {
+              cubit.scheduleRowList.add(ScheduleRow(
+                isditable: true,
+                onTap: () {},
+              ));
             }
-            WorkingScheduleCubit.get(context).changeFreeDayState();
+            cubit.changeFreeDayState();
           },
         ),
       ],

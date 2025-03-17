@@ -5,25 +5,34 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StartTimeWidget extends StatelessWidget {
+  final String startTime;
+  final VoidCallback onTap;
+  final Color? color;
   const StartTimeWidget({
     super.key,
+    required this.onTap,
+    required this.startTime,
+    this.color,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 71.w,
-      height: 42.h,
-      decoration: BoxDecoration(
-          color: MainColors.formFieldGrayBorderColor,
-          borderRadius: BorderRadius.circular(8.r)),
-      child: Text(
-        "11 : 00",
-        style: MainTextStyle.boldTextStyle(
-          fontSize: 14,
-          color: MainColors.blackText,
-        ),
-      ).center(),
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        width: 71.w,
+        height: 42.h,
+        decoration: BoxDecoration(
+            color: color ?? MainColors.formFieldGrayBorderColor,
+            borderRadius: BorderRadius.circular(8.r)),
+        child: Text(
+          startTime,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 14,
+            color: MainColors.blackText,
+          ),
+        ).center(),
+      ),
     );
   }
 }

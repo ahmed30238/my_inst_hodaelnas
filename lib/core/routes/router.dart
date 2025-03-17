@@ -23,6 +23,7 @@ import 'package:eazifly/presentation/view/improvement/improvement_view.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/student_data_view.dart';
 import 'package:eazifly/presentation/view/layout/appointment/appointments_view.dart';
 import 'package:eazifly/presentation/view/layout/layout.dart';
+import 'package:eazifly/presentation/view/lecture/lecture_view.dart';
 import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:eazifly/presentation/view/programs/course_view/course_view.dart';
 import 'package:eazifly/presentation/view/programs/programs_view.dart';
@@ -109,7 +110,7 @@ class AppRouter {
         );
       case RoutePaths.statisticsPath:
         return createRoute(
-          ChartExample(),
+          const ChartExample(),
         );
       case RoutePaths.studenChosenAnswer:
         return createRoute(
@@ -180,6 +181,10 @@ class AppRouter {
       case RoutePaths.editWorkHours:
         return createRoute(
           const EditWorkHours(),
+        );
+      case RoutePaths.lectureView:
+        return createRoute(
+          const LectureView(),
         );
 
       default:
