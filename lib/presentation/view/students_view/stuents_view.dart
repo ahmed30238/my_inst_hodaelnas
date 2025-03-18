@@ -6,6 +6,7 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/view/layout/widgets/drawer.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
 import 'package:eazifly/presentation/view/students_view/widgets/details_row_widget.dart';
 import 'package:eazifly/presentation/view/students_view/widgets/title_row_widget.dart';
 import 'package:flutter/material.dart';
@@ -54,12 +55,15 @@ class StudentsView extends StatelessWidget {
           const TitleRowWidget(),
           15.ph,
           Expanded(
-            child: ListView.builder(
+            child: ListView.separated(
               itemBuilder: (context, index) => DetailsRowWidget(
                 onTap: () => Navigator.pushNamed(
                   context,
                   RoutePaths.studentDataScreenPath,
                 ),
+              ),
+              separatorBuilder: (context, index) => const SeparatedWidget(
+                verticalPadding: 0,
               ),
               itemCount: 5,
             ),

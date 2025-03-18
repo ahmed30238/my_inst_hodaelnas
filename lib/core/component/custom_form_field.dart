@@ -83,7 +83,7 @@ class CustomTextFormField extends StatelessWidget {
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(
             width: 1.5.w,
-            color: MainColors.formFieldGrayBorderColor,
+            color: MainColors.grayBorderColor,
           ),
           borderRadius: BorderRadius.circular(
             12.r,

@@ -24,7 +24,7 @@ class LectureDetailsContainer extends StatelessWidget {
         borderRadius: BorderRadius.circular(16.r),
         color: MainColors.veryLightGrayFormField,
         border: Border.all(
-          color: MainColors.formFieldGrayBorderColor,
+          color: MainColors.grayBorderColor,
         ),
       ),
       child: Column(

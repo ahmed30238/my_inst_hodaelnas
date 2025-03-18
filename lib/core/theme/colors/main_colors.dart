@@ -11,7 +11,7 @@ class MainColors {
   static const lightblue = Color(0xFFEAF0FD);
   static const lightGray = Color(0xffE5E7EB);
   static const veryLightGrayFormField = Color(0xffF8F9FA);
-  static const formFieldGrayBorderColor = Color(0xffF0F0F0);
+  static const grayBorderColor = Color(0xffF0F0F0);
   static const formFieldgrayTextColor = Color(0xff777777);
   static const formFieldgrayfillColor = Color(0xffF4F4F4);
   static const formFieldgraySecondBorderColor = Color(0xffD9D9D9);

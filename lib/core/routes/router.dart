@@ -6,6 +6,7 @@ import 'package:eazifly/presentation/controller/courses/courese_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
 import 'package:eazifly/presentation/controller/notification/notification_cubit.dart';
+import 'package:eazifly/presentation/controller/statistics/statistics_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
 import 'package:eazifly/presentation/view/about_app/about_app.dart';
 import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
@@ -113,7 +114,10 @@ class AppRouter {
         );
       case RoutePaths.statisticsPath:
         return createRoute(
-          const ChartExample(),
+          BlocProvider(
+            create: (context) => StatisticsCubit(),
+            child: const StatisticsScreen(),
+          ),
         );
       case RoutePaths.voiceMessageWidget:
         return createRoute(

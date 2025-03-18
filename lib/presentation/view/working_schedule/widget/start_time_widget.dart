@@ -23,7 +23,7 @@ class StartTimeWidget extends StatelessWidget {
         width: 71.w,
         height: 42.h,
         decoration: BoxDecoration(
-            color: color ?? MainColors.formFieldGrayBorderColor,
+            color: color ?? MainColors.grayBorderColor,
             borderRadius: BorderRadius.circular(8.r)),
         child: Text(
           startTime,

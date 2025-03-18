@@ -38,6 +38,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => StudentsCubit()),
         BlocProvider(create: (context) => WorkingScheduleCubit()),
         BlocProvider(create: (context) => LectureCubit()),
+        // BlocProvider(create: (context) => StatisticsCubit()),
         // BlocProvider(create: (context) => HomeCubit()),
         // BlocProvider(
         //   create: (context) => QuestionsbankCubit(),

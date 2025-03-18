@@ -9,7 +9,6 @@ import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_stats.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CourseView extends StatefulWidget {
   const CourseView({super.key});
@@ -37,7 +36,7 @@ class _CourseViewState extends State<CourseView>
         leadingIcon: Icons.arrow_back_ios,
         onLeadinTap: () => Navigator.pop(context),
       ),
-      body: Column(
+      body: ListView(
         children: [
           16.ph,
           const StudentStats(),
@@ -62,17 +61,10 @@ class _CourseViewState extends State<CourseView>
             },
           ),
           8.ph,
-          SizedBox(
-            height: 400.h,
-            child: TabBarView(
-              physics: const NeverScrollableScrollPhysics(),
-              controller: cubit.controller,
-              children: List.generate(
-                cubit.tabs.length,
-                (index) => cubit.screens[index],
-              ),
-            ),
-          ),
+          BlocBuilder(
+            bloc: cubit,
+            builder: (context, state) => cubit.screens[cubit.controller.index],
+          )
         ],
       ),
     );

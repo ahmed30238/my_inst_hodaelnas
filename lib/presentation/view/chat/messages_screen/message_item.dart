@@ -53,9 +53,9 @@ class _TextMessageItemState extends State<TextMessageItem> {
                 decoration: BoxDecoration(
                   color: widget.isSentText
                       ? widget.isRecord!
-                          ? MainColors.formFieldGrayBorderColor
+                          ? MainColors.grayBorderColor
                           : MainColors.greenTeal
-                      : MainColors.formFieldGrayBorderColor,
+                      : MainColors.grayBorderColor,
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(widget.isSentText ? 16.r : 0),
                     topRight: Radius.circular(widget.isSentText ? 0.r : 16.r),
