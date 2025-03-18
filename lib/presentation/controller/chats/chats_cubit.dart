@@ -1,10 +1,10 @@
 import 'dart:io';
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
@@ -42,10 +42,19 @@ class ChatsCubit extends Cubit<ChatsState> {
   late AudioRecorder audioRecord;
   late AudioPlayer audioPlayer;
   bool isRecording = false;
+  bool isPlaying = false;
   String recordPath = "";
   initializeRecordVars() {
     audioPlayer = AudioPlayer();
     audioRecord = AudioRecorder();
+    audioPlayer.playerStateStream.listen(
+      (event) {
+        if (event.processingState == ProcessingState.completed) {
+          isPlaying = false;
+          emit(StopPlayingRecordState());
+        }
+      },
+    );
   }
 
   Future<String> getRecordPath() async {
@@ -64,37 +73,41 @@ class ChatsCubit extends Cubit<ChatsState> {
         path: recordPath,
       );
       isRecording = true;
-      print(recordPath);
       emit(StartRecordState());
     }
   }
 
   Future<void> stopRecording() async {
     String? path = await audioRecord.stop();
-    print(path);
     isRecording = false;
-    print("saved at $path");
-    // recordPath = path!;
+    recordPath = path!;
     emit(StopRecordState());
   }
 
   Future<void> playAudio() async {
-    // Source urlSource = UrlSource(recordPath);
-    await audioPlayer.play(DeviceFileSource(recordPath));
-    print("path ${DeviceFileSource(recordPath)}");
-    emit(PlayRecordState());
-
-    // emit(StopRecordState());
+    if (recordPath != "") {
+      audioPlayer.setFilePath(recordPath);
+      await audioPlayer.play();
+      isPlaying = true;
+      emit(PlayRecordState());
+    } else {
+      isPlaying = false;
+    }
   }
 
-  // disposing() {
+  Future<void> stopAudio() async {
+    if (recordPath != "") {
+      audioPlayer.setFilePath(recordPath);
+      await audioPlayer.pause();
+      isPlaying = false;
+      emit(StopPlayingRecordState());
+    }
+  }
 
-  // }
   @override
   Future<void> close() {
-        audioPlayer.dispose();
+    audioPlayer.dispose();
     audioRecord.dispose();
-    // TODO: implement close
     return super.close();
   }
 }

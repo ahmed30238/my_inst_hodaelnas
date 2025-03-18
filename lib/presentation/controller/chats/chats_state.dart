@@ -16,4 +16,6 @@ class StartRecordState extends ChatsState {}
 
 class StopRecordState extends ChatsState {}
 
+class StopPlayingRecordState extends ChatsState {}
+
 class PlayRecordState extends ChatsState {}

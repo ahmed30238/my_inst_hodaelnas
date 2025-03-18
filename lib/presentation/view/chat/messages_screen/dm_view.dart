@@ -90,10 +90,13 @@ class _DmViewState extends State<DmView> {
                 // if (!cubit.isRecording && cubit.recordPath != null)
                 ElevatedButton(
                   onPressed: () {
-                    cubit.playAudio();
+                    cubit.isPlaying ? cubit.stopAudio() : cubit.playAudio();
                   },
-                  child: const Text(
-                    "play",
+                  child: BlocBuilder(
+                    bloc: cubit,
+                    builder: (context, state) => Text(
+                      cubit.isPlaying ? "playing ..." : "Not Playing",
+                    ),
                   ),
                 ),
               ],

@@ -56,10 +56,12 @@ dependencies:
   flutter_sound: ^9.18.0  # For audio playback and visualization
   path_provider: ^2.0.11  # For file path handling
   permission_handler: ^10.0.0  # For handling permissions
-  audioplayers: ^6.4.0
+  # audioplayers: ^6.4.0
   record: ^5.2.1
   percent_indicator: ^4.2.4
   flutter_slidable: ^3.1.2
+  path: ^1.9.0
+  just_audio: ^0.9.46
 
 dev_dependencies:
   flutter_test:
