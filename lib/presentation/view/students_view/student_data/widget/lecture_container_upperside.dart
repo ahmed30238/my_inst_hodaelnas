@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
+import 'package:eazifly/core/component/voice_message_widget.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -42,16 +43,13 @@ class LectureDetailsContainerUpperSide extends StatelessWidget {
               ),
             ),
             19.pw,
-            !isNextLect!
-                ? Container(
-                    color: MainColors.lightRed,
-                    width: 89.w,
-                    height: 20.h,
-                    child: const Center(
-                      child: FittedBox(child: Text("waveForm")),
-                    ),
-                  )
-                : const SizedBox(),
+            !isNextLect! ? VoiceMessageWidget(
+              justWave: true,
+              areaWidth: 85.w,
+              width: 60.w,
+              activeSliderColor: MainColors.red,
+              noises: 16,
+            ) : const SizedBox(),
             const Spacer(),
             !isNextLect!
                 ? Padding(

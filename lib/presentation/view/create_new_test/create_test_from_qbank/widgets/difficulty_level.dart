@@ -30,7 +30,7 @@ class DifficultyLevelWidget extends StatelessWidget {
               borderWidth: isSelected ? 0 : 1.w,
               borderColor: isSelected
                   ? MainColors.transparentColor
-                  : MainColors.formFieldGrayBorderColor,
+                  : MainColors.grayBorderColor,
               textColor: isSelected ? null : MainColors.blackText,
               constraints: BoxConstraints(
                 minWidth: 70.w,

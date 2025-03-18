@@ -1,4 +1,5 @@
 // import 'package:eazifly/presentation/controller/student_data_controller/student_data_state.dart';
+import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';

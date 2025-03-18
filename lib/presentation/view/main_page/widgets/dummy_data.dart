@@ -7,7 +7,7 @@ List<String> textList = [
   "الإحصائيات",
 ];
 List<String> iconsList = [
-  MyImages.bradcasting,
+  MyImages.broadcasting,
   MyImages.personal,
   MyImages.bag,
   MyImages.statusUp,

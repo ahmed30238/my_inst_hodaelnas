@@ -9,44 +9,57 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:voice_message_package/voice_message_package.dart';
 
 class VoiceMessageWidget extends StatelessWidget {
+  final double? areaWidth;
+  final double? width;
+  final Color? activeSliderColor;
+  final int? noises;
   final Color? backgroundColor;
+  final bool? justWave;
   const VoiceMessageWidget({
     super.key,
     this.backgroundColor,
+    this.activeSliderColor,
+    this.noises,
+    this.areaWidth,
+    this.justWave = false,
+    this.width,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w),
-      width: 258.w,
+      width: areaWidth ?? 258.w,
       height: 44.h,
       decoration: BoxDecoration(
           color: backgroundColor ?? MainColors.veryLightGrayFormField,
           borderRadius: BorderRadius.circular(12.r)),
       child: Row(
         children: [
-          Text(
-            "12 ث",
-            style: MainTextStyle.boldTextStyle(
-              fontSize: 11,
-              color: MainColors.grayTextColors,
-            ),
-          ),
+          !justWave!
+              ? Text(
+                  "12 ث",
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 11,
+                    color: MainColors.grayTextColors,
+                  ),
+                )
+              : 0.pw,
           4.pw,
-          SvgPicture.asset(
-            MyImages.playIcon,
-          ),
-          10.pw,
+          !justWave!
+              ? SvgPicture.asset(
+                  MyImages.playIcon,
+                )
+              : 0.pw,
+          !justWave! ? 10.pw : 0.pw,
           SizedBox(
-            width: 170.w,
+            width: width ?? 170.w,
             child: VoiceMessageView(
               circelContainerHeight: 0,
               circelContainerwidth: 0,
               controller: VoiceController(
-                noiseCount: 45,
-                audioSrc:
-                    'https://dl.solahangs.com/Music/1403/02/H/128/Hiphopologist%20-%20Shakkak%20%28128%29.mp3',
+                noiseCount: noises ?? 45,
+                audioSrc: "",
                 maxDuration: const Duration(seconds: 10),
                 isFile: false,
                 onComplete: () {
@@ -70,7 +83,7 @@ class VoiceMessageWidget extends StatelessWidget {
                 Icons.add,
                 size: 0,
               ),
-              activeSliderColor: MainColors.blueTextColor,
+              activeSliderColor: activeSliderColor ?? MainColors.blueTextColor,
               size: 0, // play pause
               notActiveSliderColor: MainColors.transparentColor,
               refreshIcon: const Icon(

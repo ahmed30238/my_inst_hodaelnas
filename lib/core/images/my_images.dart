@@ -5,7 +5,7 @@ class MyImages {
   static const search = "assets/icons/search-normal.svg";
   static const eyeOff = "assets/icons/eye-off.svg";
   static const directInbox = "assets/icons/direct-inbox.svg";
-  static const bradcasting = "assets/icons/broadcast.svg";
+  static const broadcasting = "assets/icons/broadcast.svg";
   static const arrowDown = "assets/icons/arrow-square-right.svg";
   static const bag = "assets/icons/briefcase.svg";
   static const personal = "assets/icons/profile-2user.svg";
@@ -14,6 +14,10 @@ class MyImages {
   static const notification = "assets/icons/notification.svg";
   static const playIcon = "assets/icons/play-icon.svg";
   static const home = "assets/icons/home.svg";
+  static const fallingArrow = "assets/icons/falling-arrow.svg";
+  static const risingArrow = "assets/icons/rising-arrow.svg";
+  static const moneyReceive = "assets/icons/money-recive.svg";
+  static const taskSquare = "assets/icons/task-square.svg";
   static const unFilledHome = "assets/icons/unfilled-home.svg";
   static const flipCamera = "assets/icons/flip-camera.svg";
   static const recordOn = "assets/icons/record-on.svg";

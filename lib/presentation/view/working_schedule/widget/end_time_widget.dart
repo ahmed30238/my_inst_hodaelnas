@@ -14,7 +14,7 @@ class EndTimeWidget extends StatelessWidget {
       width: 71.w,
       height: 42.h,
       decoration: BoxDecoration(
-          color: MainColors.formFieldGrayBorderColor,
+          color: MainColors.grayBorderColor,
           borderRadius: BorderRadius.circular(8.r)),
       child: Text(
         "15 : 00",

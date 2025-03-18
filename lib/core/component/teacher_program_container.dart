@@ -34,7 +34,7 @@ class TeacherProgramContainer extends StatelessWidget {
             borderRadius: BorderRadius.circular(16.r),
             border: Border.all(
               width: 1.w,
-              color: MainColors.formFieldGrayBorderColor,
+              color: MainColors.grayBorderColor,
             ),
           ),
           child: Column(
