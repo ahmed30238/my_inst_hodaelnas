@@ -4,6 +4,7 @@ import 'package:eazifly/presentation/view/statistics/widgets/dummy_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
+
 class ColumnsChartArea extends StatelessWidget {
   const ColumnsChartArea({
     super.key,
@@ -40,15 +41,16 @@ class ColumnsChartArea extends StatelessWidget {
                     ),
                     series: <CartesianSeries<BarChartData, String>>[
                       ColumnSeries<BarChartData, String>(
-                          spacing: .3,
-                          borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(5.r),
-                              topRight: Radius.circular(5.r)),
-                          dataSource: data,
-                          xValueMapper: (BarChartData data, _) => data.x,
-                          yValueMapper: (BarChartData data, _) => data.y,
-                          name: 'Gold',
-                          color: MainColors.greenTeal),
+                        spacing: .3,
+                        borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(5.r),
+                            topRight: Radius.circular(5.r)),
+                        dataSource: data,
+                        xValueMapper: (BarChartData data, _) => data.x,
+                        yValueMapper: (BarChartData data, _) => data.y,
+                        name: 'Gold',
+                        color: MainColors.greenTeal,
+                      ),
                     ],
                   ),
                 ),

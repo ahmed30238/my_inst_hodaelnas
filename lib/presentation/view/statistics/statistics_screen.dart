@@ -10,10 +10,10 @@ import 'package:eazifly/presentation/view/statistics/widgets/upper_double_contai
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-LinearGradient gradientColors = LinearGradient(
+LinearGradient gradientColors =  const LinearGradient(
   colors: [
-    Color(0xff00E096).withOpacity(.33),
-    Color(0xff00E096).withOpacity(.66),
+    MainColors.gradientTealColor,
+    MainColors.white,
   ],
   // stops: stops,
   begin: Alignment.topCenter,

@@ -1,3 +1,4 @@
+import 'package:eazifly/core/component/custom_rich_text.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -13,43 +14,14 @@ class StudentStatsBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Column(
       children: [
         16.ph,
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "اجمالي الطلاب",
-                style: MainTextStyle.mediumTextStyle(
-                  fontSize: 12,
-                  color: MainColors.grayTextColors,
-                ),
-              ),
-              Text(
-                "1243 طالب",
-                style: MainTextStyle.boldTextStyle(
-                  fontSize: 14,
-                  color: MainColors.blackText,
-                ),
-              ),
-              SizedBox(
-                width: 60.w,
-                child: IconTextRow(
-                  icon: MyImages.risingArrow,
-                  text: "1.53",
-                  iconColor: MainColors.greenTeal,
-                  textStyle: MainTextStyle.boldTextStyle(
-                    fontSize: 12,
-                    color: MainColors.greenTeal,
-                  ),
-                ),
-              ),
-            ],
-          ),
+        const ChartExplanationRow(
+          numberTitle: "طالب",
+          percentText: "1.53",
+          numberText: "1243",
+          titlText: "اجمالي الطلاب",
         ),
         10.ph,
         ColumnsChartArea(data: columnChartData),
@@ -58,6 +30,60 @@ class StudentStatsBody extends StatelessWidget {
   }
 }
 
+class ChartExplanationRow extends StatelessWidget {
+  final String titlText;
+  final String numberText;
+  final String numberTitle;
+  final String percentText;
+  const ChartExplanationRow({
+    super.key,
+    required this.numberText,
+    required this.titlText,
+    required this.percentText,
+    required this.numberTitle,
+  });
 
-
-
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            titlText,
+            style: MainTextStyle.mediumTextStyle(
+              fontSize: 12,
+              color: MainColors.grayTextColors,
+            ),
+          ),
+          CustomRichText(
+            text1: numberText,
+            text1Style: MainTextStyle.boldTextStyle(
+              fontSize: 18,
+              color: MainColors.blackText,
+            ),
+            text2Style: MainTextStyle.boldTextStyle(
+              fontSize: 12,
+              color: MainColors.grayTextColors,
+            ),
+            
+            text2: numberTitle,
+          ),
+          SizedBox(
+            width: 60.w,
+            child: IconTextRow(
+              icon: MyImages.risingArrow,
+              text: percentText,
+              iconColor: MainColors.greenTeal,
+              textStyle: MainTextStyle.boldTextStyle(
+                fontSize: 12,
+                color: MainColors.greenTeal,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

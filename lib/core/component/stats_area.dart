@@ -2,12 +2,13 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/view/statistics/widgets/dummy_data.dart';
+import 'package:eazifly/presentation/view/statistics/widgets/spline_area_chart.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/custom_list_tile.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
-import 'package:syncfusion_flutter_charts/charts.dart';
 
 class StatsArea extends StatelessWidget {
   const StatsArea({
@@ -33,35 +34,7 @@ class StatsArea extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(
-          height: 200.h,
-          width: 369.w,
-          child: SfCartesianChart(
-            primaryYAxis: const CategoryAxis(
-              isVisible: false,
-            ),
-            primaryXAxis: const CategoryAxis(
-              isVisible: false,
-            ),
-            series: <CartesianSeries>[
-              AreaSeries<ChartData, double>(
-                dataSource: chartData,
-                xValueMapper: (ChartData data, _) => data.x,
-                yValueMapper: (ChartData data, _) => data.y,
-                initialIsVisible: true,
-                markerSettings: MarkerSettings(
-                    isVisible: true,
-                    width: 5.w,
-                    height: 5.w,
-                    color: const Color(0xff07E098),
-                    borderColor: const Color(0xff07E098),
-                    shape: DataMarkerType.circle),
-                gradient: gradientColors,
-                color: const Color(0xff07E098),
-              ),
-            ],
-          ),
-        ),
+       SplineAreaChart(splineAreaChartData: splineAreaChartData),
         36.ph,
         const CustomListTile(
           icon: MyImages.graduationHatFilled,

@@ -27,5 +27,6 @@ class MainColors {
   static const scaffoldWhite = Color(0xffFFFFFF);
   static const yellow = Color(0xFFE08420);
   static const lightYellow = Color(0xFFFFFCF0);
+  static const gradientTealColor = Color(0xff00E096);
 
 }

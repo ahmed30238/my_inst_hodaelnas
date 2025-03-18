@@ -30,6 +30,27 @@ class BarChartData {
   final double y;
 }
 
+class SplieChartData {
+  SplieChartData(this.x, this.y);
+  final String x;
+  final double? y;
+}
+
+final List<SplieChartData> splineAreaChartData = <SplieChartData>[
+  SplieChartData('يناير', 40),
+  SplieChartData('فبراير', 15),
+  SplieChartData('مارس', 20),
+  SplieChartData('ابريل', 18),
+  SplieChartData('مايو', 14),
+  SplieChartData('يونيو', 14),
+  SplieChartData('يوليو', 15),
+  SplieChartData('اغسطس', 16),
+  SplieChartData('سبتمبر', 17),
+  SplieChartData('اكتوبر', 18),
+  SplieChartData('نوفمبر', 19),
+  SplieChartData('ديسمبر', 20),
+];
+
 final List<BarChartData> columnChartData = [
   BarChartData('يناير', 12),
   BarChartData('فبراير', 15),
