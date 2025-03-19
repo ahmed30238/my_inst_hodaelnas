@@ -14,6 +14,15 @@ class MyImages {
   static const notification = "assets/icons/notification.svg";
   static const playIcon = "assets/icons/play-icon.svg";
   static const home = "assets/icons/home.svg";
+  static const bankLogo = "assets/icons/Bank Logo.svg";
+  static const eye = "assets/icons/eye.svg";
+  static const connectionIcon = "assets/icons/conection-icon.svg";
+  static const chip = "assets/icons/chip.svg";
+  static const instaPay = "assets/icons/instapay.png";
+  static const moneyUncolored = "assets/icons/money-uncolored.svg";
+  static const transactionRequest = "assets/icons/transaction-request.svg";
+  static const withdrawMoney = "assets/icons/withdraw-money.svg";
+  static const arrowRightItalic = "assets/icons/arrow-right-italic.svg";
   static const fallingArrow = "assets/icons/falling-arrow.svg";
   static const risingArrow = "assets/icons/rising-arrow.svg";
   static const moneyReceive = "assets/icons/money-recive.svg";

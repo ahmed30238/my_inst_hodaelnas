@@ -23,13 +23,13 @@ class ProfitsChartBody extends StatelessWidget {
               children: [
                 Expanded(
                   child: SfCartesianChart(
-                    axes: [],
-                    annotations: [],
+                    // axes: [],
+                    // annotations: [],
                     margin: EdgeInsets.zero,
-                    indicators: [],
+                    // indicators: [],
                     onChartTouchInteractionDown: (tapArgs) {
-                      print(tapArgs.position.dx.toString());
-                      print(tapArgs.position.dy.toString());
+                      // print(tapArgs.position.dx.toString());
+                      // print(tapArgs.position.dy.toString());
                     },
                     crosshairBehavior: CrosshairBehavior(lineWidth: 0,enable: false),
                     enableMultiSelection: false,

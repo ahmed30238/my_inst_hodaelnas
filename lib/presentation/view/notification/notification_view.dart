@@ -46,7 +46,7 @@ class _NotificationViewState extends State<NotificationView> {
                       if (index != 0) {
                         showModalBottomSheet(
                           context: context,
-                          builder: (context) => CustomBottomSheetDesign(),
+                          builder: (context) => const CustomBottomSheetDesign(),
                         );
                       }
                     },

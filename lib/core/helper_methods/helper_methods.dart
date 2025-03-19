@@ -56,6 +56,8 @@ Future<XFile?> pickImageFromGallery() async {
   return image;
 }
 
+void back (context) => Navigator.pop(context);
+
 Future<List<XFile>?> pickMultiImageFromGallery() async {
   final ImagePicker picker = ImagePicker();
   final List<XFile> images = await picker.pickMultiImage();

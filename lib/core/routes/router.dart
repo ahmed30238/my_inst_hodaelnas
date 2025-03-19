@@ -19,7 +19,11 @@ import 'package:eazifly/presentation/view/create_new_test/create_test_from_begin
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/create_test_from_begininng.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/question_specifications_screen/question_specifications_screen.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/create_test_from_qbank.dart';
+import 'package:eazifly/presentation/view/financial_transaction/add_new_card/add_new_card.dart';
 import 'package:eazifly/presentation/view/financial_transaction/financial_transaction.dart';
+import 'package:eazifly/presentation/view/financial_transaction/my_visa_accounts_view/my_visa_accounts_screen.dart';
+import 'package:eazifly/presentation/view/financial_transaction/transfer_bill/transfer_bill.dart';
+import 'package:eazifly/presentation/view/financial_transaction/withdrawal_request_view/withdrawal_request_screen.dart';
 import 'package:eazifly/presentation/view/improvement/improvement_view.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/student_data_view.dart';
 import 'package:eazifly/presentation/view/layout/appointment/appointments_view.dart';
@@ -208,7 +212,22 @@ class AppRouter {
         return createRoute(
           const JoinedLectureScreen(),
         );
-
+      case RoutePaths.myVisaAccountPath:
+        return createRoute(
+          const MyVisaAccountsScreen(),
+        );
+      case RoutePaths.addNewCardPath:
+        return createRoute(
+          const AddNewCardScreen(),
+        );
+      case RoutePaths.transferBillScreen:
+        return createRoute(
+          const TransferBillScreen(),
+        );
+      case RoutePaths.withdrawalRequestPath:
+        return createRoute(
+          const WithdrawalRequestScreen(),
+        );
       default:
         return createRoute(
           const Layout(),

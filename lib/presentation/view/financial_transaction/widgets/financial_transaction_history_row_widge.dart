@@ -1,0 +1,75 @@
+import 'package:eazifly/core/enums/transaction_states.dart';
+import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/extensions/widgets_extensions.dart';
+import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/view/financial_transaction/widgets/transaction_amount_and_state_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+class FinancialTransactionHistoryRowWidget extends StatelessWidget {
+  final TransactionState state;
+  final VoidCallback? onTap;
+  const FinancialTransactionHistoryRowWidget({
+    super.key,
+    required this.state,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        height: 86.h,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  MyImages.arrowRightItalic,
+                ),
+                Text(
+                  "طلب",
+                  style: MainTextStyle.mediumTextStyle(
+                    fontSize: 12,
+                    color: MainColors.grayTextColors,
+                  ),
+                ),
+              ],
+            ),
+            12.pw,
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "إيزيفلاي",
+                  style: MainTextStyle.mediumTextStyle(
+                    fontSize: 14,
+                    color: MainColors.blackText,
+                  ),
+                ),
+                8.ph,
+                Text(
+                  "اليوم, 8:10 PM ",
+                  style: MainTextStyle.mediumTextStyle(
+                    fontSize: 12,
+                    color: MainColors.grayTextColors,
+                  ),
+                ),
+              ],
+            ),
+            const Spacer(),
+            TransactionAmountAndStateWidget(
+              state: state,
+            ),
+          ],
+        ).center(),
+      ),
+    );
+  }
+}
