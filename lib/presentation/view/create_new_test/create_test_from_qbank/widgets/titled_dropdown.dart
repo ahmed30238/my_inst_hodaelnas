@@ -3,15 +3,20 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
+
 class TitledDropDownField extends StatelessWidget {
   final String hintText;
   final String title;
+  final bool? enabled;
+  final void Function()? onTap;
 
   const TitledDropDownField({
     super.key,
     required this.hintText,
     required this.items,
+    this.enabled = true,
     required this.title,
+    this.onTap,
   });
 
   final List<DropdownMenuItem<Object>>? items;
@@ -30,6 +35,8 @@ class TitledDropDownField extends StatelessWidget {
         ),
         8.ph,
         CustomizedDropdownWidget(
+          enabled: enabled,
+          onTap: onTap,
           hintText: hintText,
           // suffixIconWidget: const Icon(Icons.add),
           items: items,

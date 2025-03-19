@@ -1,3 +1,4 @@
+import 'package:eazifly/core/component/texted_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -9,19 +10,29 @@ import 'package:flutter_svg/flutter_svg.dart';
 class CustomListTile extends StatelessWidget {
   final String? icon;
   final String? title;
+  final String? secondTitle;
+  final String? secondSubTitle;
   final String? subTitle;
   final String? trailingText;
   final Color? iconContainerColor;
   final Widget? trailing;
+  final bool isDoubleText;
+  final bool isDoubleSubTitle;
+  final bool isFavourite;
 
   const CustomListTile({
     super.key,
     this.icon,
     this.subTitle,
     this.iconContainerColor,
+    this.secondSubTitle,
     this.title,
+    this.secondTitle,
     this.trailing,
     this.trailingText,
+    this.isFavourite = false,
+    this.isDoubleText = false,
+    this.isDoubleSubTitle = false,
   });
 
   @override
@@ -42,17 +53,45 @@ class CustomListTile extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                title ?? "",
-                style: MainTextStyle.boldTextStyle(fontSize: 14),
+              Row(
+                children: [
+                  Text(
+                    title ?? "",
+                    style: MainTextStyle.boldTextStyle(fontSize: 14),
+                  ),
+                  8.pw,
+                  if (isDoubleText)
+                    Text(
+                      secondTitle ?? "",
+                      style: MainTextStyle.boldTextStyle(fontSize: 14),
+                    ),
+                  if (isFavourite)
+                    TextedContainer(
+                      text: "مفضل",
+                      width: 46.w,
+                    )
+                ],
               ),
               4.ph,
-              Text(
-                subTitle ?? "",
-                style: MainTextStyle.mediumTextStyle(
-                  fontSize: 12,
-                  color: MainColors.grayTextColors,
-                ),
+              Row(
+                children: [
+                  Text(
+                    subTitle ?? "",
+                    style: MainTextStyle.mediumTextStyle(
+                      fontSize: 12,
+                      color: MainColors.grayTextColors,
+                    ),
+                  ),
+                  8.pw,
+                  if (isDoubleSubTitle)
+                    Text(
+                      secondSubTitle ?? "",
+                      style: MainTextStyle.mediumTextStyle(
+                        fontSize: 12,
+                        color: MainColors.grayTextColors,
+                      ),
+                    ),
+                ],
               ),
             ],
           ),

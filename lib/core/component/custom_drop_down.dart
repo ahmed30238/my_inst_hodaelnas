@@ -23,6 +23,7 @@ class CustomizedDropdownWidget<T> extends StatelessWidget {
   final IconData? suffixIcon;
   final TextEditingController? textEditingController;
   final bool? isSecured;
+  final void Function()? onTap;
 
   const CustomizedDropdownWidget({
     super.key,
@@ -45,6 +46,7 @@ class CustomizedDropdownWidget<T> extends StatelessWidget {
     this.filled,
     this.textEditingController,
     this.filledColor,
+    this.onTap,
   });
 
   @override
@@ -53,6 +55,7 @@ class CustomizedDropdownWidget<T> extends StatelessWidget {
       isDense: true,
       // isExpanded: true,
       hint: Align(alignment: Alignment.center, child: Text(hintText)),
+      onTap: onTap,
       // onChanged: (_) {},
       // isExpanded: true,
       // isDense: true,
@@ -111,6 +114,16 @@ class CustomizedDropdownWidget<T> extends StatelessWidget {
             12.r,
           ),
         ),
+        disabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(
+            width: 1.5.w,
+            color: MainColors.grayBorderColor,
+          ),
+          borderRadius: BorderRadius.circular(
+            12.r,
+          ),
+        ),
+        
         enabled: enabled ?? true,
         filled: filled ?? true,
         fillColor: filledColor ?? MainColors.veryLightGrayFormField,

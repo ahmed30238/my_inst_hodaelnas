@@ -8,7 +8,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
-import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
+import 'package:eazifly/presentation/view/account_data/widgets/profile_image_widget.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/lecture_details_container.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/row_text.dart';

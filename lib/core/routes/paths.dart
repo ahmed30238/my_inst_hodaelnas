@@ -31,4 +31,8 @@ class RoutePaths {
   static const chosenQuestionsScreen = "chosenQuestionsScreen";
   static const lectureView = "lectureView";
   static const lectureDetailsView = "lectureDetailsView";
+  static const withdrawalRequestPath = "withdrawalRequestPath";
+  static const myVisaAccountPath = "myVisaAccountPath";
+  static const addNewCardPath = "addNewCardPath";
+  static const transferBillScreen = "transferBillScreen";
 }
