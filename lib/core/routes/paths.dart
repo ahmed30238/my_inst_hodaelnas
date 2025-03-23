@@ -12,6 +12,7 @@ class RoutePaths {
   static const voiceMessageWidget = "voiceMessageWidget";
   static const improvementPath = "improvementPath";
   static const studentDataViewPath = "studentDataViewPath";
+  static const homeworkEvaluationPath = "homeworkEvaluationPath";
   static const questionBankPath = "questionBankPath";
   static const programsViewPath = "programsViewPath";
   static const studentPath = "StudentPath";

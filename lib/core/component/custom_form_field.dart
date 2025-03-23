@@ -22,6 +22,7 @@ class CustomTextFormField extends StatelessWidget {
   final InputBorder? border;
   final InputBorder? enabledBorder;
   final InputBorder? focusedBorder;
+  final InputBorder? disabledBorder;
 
   const CustomTextFormField({
     required this.hintText,
@@ -33,6 +34,7 @@ class CustomTextFormField extends StatelessWidget {
     this.border,
     this.enabledBorder,
     this.focusedBorder,
+    this.disabledBorder,
     this.maxLines,
     this.borderColor,
     this.isSecured,
@@ -76,6 +78,16 @@ class CustomTextFormField extends StatelessWidget {
           minHeight: 2.h,
           minWidth: 2.w,
         ),
+        disabledBorder: disabledBorder ??
+            OutlineInputBorder(
+              borderSide: BorderSide(
+                width: 1.5.w,
+                color: MainColors.grayBorderColor,
+              ),
+              borderRadius: BorderRadius.circular(
+                12.r,
+              ),
+            ),
         prefixIcon: prefixIconWidget,
         suffixIcon: suffixIconWidget ??
             (suffixIcon != null

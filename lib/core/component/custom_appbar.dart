@@ -19,6 +19,7 @@ class CustomAppBar extends AppBar {
   final bool? isCenterTitle;
   final Function()? onTitleTapped;
   final double? customElevation;
+  final double? customTitleWidth;
   final bool? isDmView;
 
   CustomAppBar({
@@ -33,10 +34,10 @@ class CustomAppBar extends AppBar {
     this.onTitleTapped,
     this.customAction,
     this.leadingIcon,
+    this.customTitleWidth,
     this.isCenterTitle,
     super.key,
   }) : super(
-    
           elevation: customElevation,
           toolbarHeight: 40.h,
           leadingWidth: leadingCustomWidth ?? 100.w,
@@ -44,7 +45,7 @@ class CustomAppBar extends AppBar {
           centerTitle: isCenterTitle,
           title: onTitleTapped != null
               ? Row(
-                // mainAxisAlignment: MainAxisAlignment.center,
+                  // mainAxisAlignment: MainAxisAlignment.center,
                   children: !isDmView!
                       ? [
                           GestureDetector(
@@ -76,10 +77,14 @@ class CustomAppBar extends AppBar {
                           ),
                         ],
                 )
-              : Text(
-                  mainTitle,
-                  style: MainTextStyle.boldTextStyle(
-                    fontSize: mainTitleFontSize ?? 15,
+              : SizedBox(
+                  width: customTitleWidth,
+                  child: Text(
+                    mainTitle,
+                    overflow: TextOverflow.ellipsis,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: mainTitleFontSize ?? 15,
+                    ),
                   ),
                 ),
           actions: customAction,
