@@ -5,6 +5,7 @@ import 'package:eazifly/core/component/multiple_choise_area_widget.dart';
 import 'package:eazifly/core/component/true_false_question_area_widget.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/test_delivery/the_exam/the_exam_cubit.dart';
@@ -107,7 +108,9 @@ class ExamView extends StatelessWidget {
             elevatedButtonWidth: 343.w,
             elevatedButtonheight: 48.h,
             radius: 16.r,
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pushNamed(context, RoutePaths.homeworkEvaluationPath);
+            },
           ),
           32.ph,
         ],

@@ -6,8 +6,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class StudentsChangeItem extends StatelessWidget {
+  final Color? containerColor;
+
+  final double? height;
+
   const StudentsChangeItem({
     super.key,
+    this.containerColor,
+    this.height,
   });
 
   @override
@@ -17,9 +23,9 @@ class StudentsChangeItem extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         width: double.infinity,
-        height: 60.h,
-        decoration: const BoxDecoration(
-          color: MainColors.veryLightGrayFormField,
+        height: height ?? 60.h,
+        decoration: BoxDecoration(
+          color: containerColor ?? MainColors.veryLightGrayFormField,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
