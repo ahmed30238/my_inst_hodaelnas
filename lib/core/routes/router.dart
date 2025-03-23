@@ -11,6 +11,7 @@ import 'package:eazifly/presentation/controller/notification/notification_cubit.
 import 'package:eazifly/presentation/controller/settings/accountdata_cubit.dart';
 import 'package:eazifly/presentation/controller/statistics/statistics_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
+import 'package:eazifly/presentation/controller/test_delivery/the_exam/the_exam_cubit.dart';
 import 'package:eazifly/presentation/view/about_app/about_app.dart';
 import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
 import 'package:eazifly/presentation/view/auth/insert_phone_number/insert_phone_number.dart';
@@ -32,6 +33,7 @@ import 'package:eazifly/presentation/view/improvement/improvement_view.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/student_data_view.dart';
 import 'package:eazifly/presentation/view/layout/appointment/appointments_view.dart';
 import 'package:eazifly/presentation/view/layout/layout.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/the_exam_view.dart';
 import 'package:eazifly/presentation/view/lecture/joined_lecture_screen/joined_lecture_screen.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_details_view/lecture_details_view.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_view.dart';
@@ -206,6 +208,13 @@ class AppRouter {
       case RoutePaths.workingSchedule:
         return createRoute(
           const WorkingSchedule(),
+        );
+      case RoutePaths.examViewPath:
+        return createRoute(
+          BlocProvider(
+            create: (context) => TheexamCubit(),
+            child: const ExamView(),
+          ),
         );
       case RoutePaths.editWorkHours:
         return createRoute(

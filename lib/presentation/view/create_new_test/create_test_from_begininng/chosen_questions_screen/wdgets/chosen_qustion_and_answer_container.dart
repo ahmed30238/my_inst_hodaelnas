@@ -1,8 +1,8 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/presentation/view/edit_quiz_qustions/view/edit_question_view.dart';
-import 'package:eazifly/presentation/view/question_bank/view/widget/first_screen.dart';
-import 'package:eazifly/presentation/view/question_bank/view/widget/question_area_itrm.dart';
-import 'package:eazifly/presentation/view/question_bank/view/widget/question_item.dart';
+import 'package:eazifly/presentation/view/question_bank/question_area_itrm.dart';
+import 'package:eazifly/presentation/view/question_bank/question_item.dart';
+import 'package:eazifly/presentation/view/question_bank/text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

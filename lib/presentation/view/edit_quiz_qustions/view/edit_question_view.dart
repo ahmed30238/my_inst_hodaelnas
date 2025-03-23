@@ -33,7 +33,6 @@ class EditQuestionView extends StatelessWidget {
               ),
             ],
           ),
-       
           8.ph,
           Material(
             elevation: 1,

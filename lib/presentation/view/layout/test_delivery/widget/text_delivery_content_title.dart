@@ -1,7 +1,10 @@
+import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class TestAndDeliveryContentTitleLine extends StatelessWidget {
   final String titleText;
   const TestAndDeliveryContentTitleLine({
@@ -26,17 +29,15 @@ class TestAndDeliveryContentTitleLine extends StatelessWidget {
           height: 26.h,
           decoration: BoxDecoration(
             color: MainColors.lightRed,
-            borderRadius: BorderRadius.circular(55.r),
+            borderRadius: 55.cr,
           ),
-          child: Center(
-            child: Text(
-              "جديد",
-              style: MainTextStyle.boldTextStyle(
-                color: MainColors.red,
-                fontSize: 14,
-              ),
+          child: Text(
+            "جديد",
+            style: MainTextStyle.boldTextStyle(
+              color: MainColors.red,
+              fontSize: 14,
             ),
-          ),
+          ).center(),
         )
       ],
     );

@@ -6,8 +6,8 @@ import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
-import 'package:eazifly/presentation/view/question_bank/view/widget/question_area_itrm.dart';
-import 'package:eazifly/presentation/view/question_bank/view/widget/question_item.dart';
+import 'package:eazifly/presentation/view/question_bank/question_area_itrm.dart';
+import 'package:eazifly/presentation/view/question_bank/question_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

@@ -41,82 +41,70 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
     var cubit = TestsAndDeliveryCubit.get(context);
     return Column(
       children: [
-        2.ph,
-        BlocBuilder<TestsAndDeliveryCubit, TestsAndDeliveryState>(
-          builder: (context, state) {
-            return TestAndDeliveryTabBar(cubit: cubit);
-          },
-        ),
-        23.ph,
         Expanded(
-          child: TabBarView(
-            physics: const NeverScrollableScrollPhysics(),
-            controller: cubit.controller,
-            children: List.generate(
-              cubit.tabs.length,
-              (index) {
-                return ListView.separated(
-                  shrinkWrap: true,
-                  physics: const BouncingScrollPhysics(),
-                  itemBuilder: (context, index) {
-                    return Column(
-                      children: [
-                        index == 0
-                            ? const StudentStats()
-                            : cubit.body[cubit.tapbarIndex],
-                      ],
-                    );
-                  },
-                  separatorBuilder: (context, index) => 12.ph,
-                  itemCount: 6,
-                );
-              },
-            ),
-          ),
-        ),
-        CustomElevatedButton(
-          elevatedButtonWidth: 188.w,
-          elevatedButtonheight: 39.h,
-          text: "",
-          radius: 32.r,
-          onPressed: cubit.controller.index == 0
-              ? () {
-                  Navigator.pushNamed(
-                    context,
-                    RoutePaths.createNewTestPath,
-                  );
-                }
-              : () {
-                  Navigator.pushNamed(
-                    context,
-                    RoutePaths.createNewDeliveryPath,
-                  );
-                },
-          color: MainColors.lightblue,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: ListView(
             children: [
-              SvgPicture.asset(
-                MyImages.folderAdd,
-                colorFilter: const ColorFilter.mode(
-                  MainColors.blueTextColor,
-                  BlendMode.srcIn,
-                ),
+              2.ph,
+              BlocBuilder<TestsAndDeliveryCubit, TestsAndDeliveryState>(
+                builder: (context, state) {
+                  return TestAndDeliveryTabBar(cubit: cubit);
+                },
               ),
-              8.pw,
-              Text(
-                cubit.controller.index == 0
-                    ? "إنشاء إختبار  جديد"
-                    : "إنشاء تسليم جديد",
-                style: MainTextStyle.boldTextStyle(
-                  fontSize: 15,
-                  color: MainColors.blueTextColor,
-                ),
+              23.ph,
+              const StudentStats(
+                horizontalPadding: 0,
               ),
+              16.ph,
+              cubit.body[cubit.controller.index],
+              8.ph,
             ],
           ),
         ),
-        16.ph,
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: CustomElevatedButton(
+            elevatedButtonWidth: 188.w,
+            elevatedButtonheight: 39.h,
+            text: "",
+            radius: 32.r,
+            onPressed: cubit.controller.index == 0
+                ? () {
+                    Navigator.pushNamed(
+                      context,
+                      RoutePaths.createNewTestPath,
+                    );
+                  }
+                : () {
+                    Navigator.pushNamed(
+                      context,
+                      RoutePaths.createNewDeliveryPath,
+                    );
+                  },
+            color: MainColors.lightblue,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  MyImages.folderAdd,
+                  colorFilter: const ColorFilter.mode(
+                    MainColors.blueTextColor,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                8.pw,
+                Text(
+                  cubit.controller.index == 0
+                      ? "إنشاء إختبار  جديد"
+                      : "إنشاء تسليم جديد",
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 15,
+                    color: MainColors.blueTextColor,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ],
     );
   }

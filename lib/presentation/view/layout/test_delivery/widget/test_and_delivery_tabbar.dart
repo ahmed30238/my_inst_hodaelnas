@@ -15,6 +15,7 @@ class TestAndDeliveryTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: EdgeInsets.symmetric(horizontal: 16.w),
       clipBehavior: Clip.antiAliasWithSaveLayer,
       decoration: BoxDecoration(
           color: MainColors.lightblue,
