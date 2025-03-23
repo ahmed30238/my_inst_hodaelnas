@@ -84,8 +84,8 @@ class _DmViewState extends State<DmView> {
                 BlocBuilder(
                   bloc: cubit,
                   builder: (context, state) => cubit.isRecording
-                      ? Text("recording...")
-                      : Text("stopped"),
+                      ? const Text("recording...")
+                      : const Text("stopped"),
                 ),
                 // if (!cubit.isRecording && cubit.recordPath != null)
                 ElevatedButton(

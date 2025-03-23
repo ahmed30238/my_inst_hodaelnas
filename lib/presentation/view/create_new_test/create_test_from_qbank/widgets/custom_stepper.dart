@@ -1,29 +1,37 @@
 import 'package:eazifly/core/theme/colors/main_colors.dart';
-import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomStepper extends StatelessWidget {
+  final MainAxisAlignment? rowAlignment;
+  final int stepperIndex;
+  final double? centerItemPadding;
+  final int stepperBars;
   const CustomStepper({
     super.key,
-    required this.cubit,
+    required this.stepperIndex,
+    required this.stepperBars,
+    this.rowAlignment,
+    this.centerItemPadding,
   });
-
-  final CreateNewTestCubit cubit;
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      mainAxisAlignment: rowAlignment ?? MainAxisAlignment.spaceEvenly,
       children: List.generate(
-        4,
+        stepperBars,
         (index) {
-          // var myIndex = 4;
+          print((stepperBars / 2).floor());
           return Container(
+            margin: EdgeInsets.symmetric(
+                horizontal: index == (stepperBars / 2).floor()
+                    ? centerItemPadding ?? 0
+                    : 0),
             width: 80.w,
             height: 4.h,
             decoration: BoxDecoration(
-              color: cubit.stepperIndex >= index
+              color: stepperIndex >= index
                   ? MainColors.blackText
                   : MainColors.lightGray,
               borderRadius: BorderRadius.circular(4.r),

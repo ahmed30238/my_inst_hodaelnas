@@ -13,7 +13,7 @@ class WaveformWidget extends StatelessWidget {
     return SfCartesianChart(
       primaryXAxis: const NumericAxis(isVisible: false),
       primaryYAxis: const NumericAxis(isVisible: false),
-      indicators: [],
+      indicators: const [],
       margin: EdgeInsets.symmetric(vertical: 20.h),
       // isTransposed: true,
       

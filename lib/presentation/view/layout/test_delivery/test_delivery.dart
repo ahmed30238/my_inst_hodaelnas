@@ -64,7 +64,6 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
                         index == 0
                             ? const StudentStats()
                             : cubit.body[cubit.tapbarIndex],
-                      
                       ],
                     );
                   },
@@ -87,7 +86,12 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
                     RoutePaths.createNewTestPath,
                   );
                 }
-              : () {},
+              : () {
+                  Navigator.pushNamed(
+                    context,
+                    RoutePaths.createNewDeliveryPath,
+                  );
+                },
           color: MainColors.lightblue,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,

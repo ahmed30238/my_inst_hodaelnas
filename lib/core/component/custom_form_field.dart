@@ -17,8 +17,11 @@ class CustomTextFormField extends StatelessWidget {
   final String? Function(String? val)? validator;
   final bool? filled;
   final IconData? suffixIcon;
-  final TextEditingController? textEditingController;
+  final TextEditingController? controller;
   final bool? isSecured;
+  final InputBorder? border;
+  final InputBorder? enabledBorder;
+  final InputBorder? focusedBorder;
 
   const CustomTextFormField({
     required this.hintText,
@@ -27,6 +30,9 @@ class CustomTextFormField extends StatelessWidget {
     this.validator,
     this.onSuffixPressed,
     this.suffixIcon,
+    this.border,
+    this.enabledBorder,
+    this.focusedBorder,
     this.maxLines,
     this.borderColor,
     this.isSecured,
@@ -34,7 +40,7 @@ class CustomTextFormField extends StatelessWidget {
     this.prefixIconWidget,
     this.enabled,
     this.filled,
-    this.textEditingController,
+    this.controller,
     this.filledColor,
     super.key,
   });
@@ -45,7 +51,7 @@ class CustomTextFormField extends StatelessWidget {
       maxLines: maxLines,
       validator: validator,
       obscureText: isSecured ?? false,
-      controller: textEditingController,
+      controller: controller,
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: MainTextStyle.boldTextStyle(
@@ -58,7 +64,6 @@ class CustomTextFormField extends StatelessWidget {
           color: MainColors.formFieldgrayTextColor,
         ),
         prefixText: prefixText ?? "",
-        
         prefixStyle: MainTextStyle.boldTextStyle(
           fontSize: 12,
           color: MainColors.formFieldgrayTextColor,
@@ -80,36 +85,38 @@ class CustomTextFormField extends StatelessWidget {
                   )
                 : null),
         contentPadding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 9.w),
-        enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            width: 1.5.w,
-            color: MainColors.grayBorderColor,
-          ),
-          borderRadius: BorderRadius.circular(
-            12.r,
-          ),
-        ),
+        enabledBorder: enabledBorder ??
+            OutlineInputBorder(
+              borderSide: BorderSide(
+                width: 1.5.w,
+                color: MainColors.grayBorderColor,
+              ),
+              borderRadius: BorderRadius.circular(
+                12.r,
+              ),
+            ),
         enabled: enabled ?? true,
         filled: filled ?? true,
         fillColor: filledColor ?? MainColors.veryLightGrayFormField,
-        border: OutlineInputBorder(
-          borderSide: BorderSide(
-            width: 1.5.w,
-            color: Colors.red,
-          ),
-          borderRadius: BorderRadius.circular(
-            12.r,
-          ),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            width: 1.5.w,
-            color: borderColor ?? MainColors.lightGray,
-          ),
-          borderRadius: BorderRadius.circular(
-            12.r,
-          ),
-        ),
+        border: border ??
+            OutlineInputBorder(
+              borderSide: BorderSide(
+                width: 1.5.w,
+              ),
+              borderRadius: BorderRadius.circular(
+                12.r,
+              ),
+            ),
+        focusedBorder: focusedBorder ??
+            OutlineInputBorder(
+              borderSide: BorderSide(
+                width: 1.5.w,
+                color: borderColor ?? MainColors.lightGray,
+              ),
+              borderRadius: BorderRadius.circular(
+                12.r,
+              ),
+            ),
       ),
     );
   }

@@ -1,9 +1,9 @@
-import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_state.dart';
@@ -41,120 +41,138 @@ class Login extends StatelessWidget {
           ),
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: ListView(
-              children: [
-                50.ph,
-                SafeArea(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        "Eazifly",
-                        style: GoogleFonts.plusJakartaSans().copyWith(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 25.69.sp,
-                            color: const Color(0xff07070D)),
-                      ),
-                      9.pw,
-                      SvgPicture.asset(MyImages.appIcon),
-                    ],
-                  ),
-                ),
-                100.ph,
-                Text(
-                  "مرحبًا بك !",
-                  style: MainTextStyle.boldTextStyle(
-                    fontSize: 24,
-                    color: MainColors.blackText,
-                  ),
-                ),
-                8.ph,
-                Text(
-                  "رحلتك التعليمية تبدأ هنا.",
-                  style: MainTextStyle.boldTextStyle(
-                    fontSize: 12,
-                    color: MainColors.grayTextColors,
-                  ),
-                ),
-                40.ph,
-                Text(
-                  "البريد الإلكتروني أو رقم الهاتف",
-                  style: MainTextStyle.boldTextStyle(
-                    fontSize: 12,
-                    color: MainColors.blackText,
-                  ),
-                ),
-                8.ph,
-                const CustomTextFormField(hintText: "مثال : "),
-                24.ph,
-                Text(
-                  "كلمة المرور",
-                  style: MainTextStyle.boldTextStyle(
-                    fontSize: 12,
-                    color: MainColors.blackText,
-                  ),
-                ),
-                8.ph,
-                BlocBuilder<LoginCubit, LoginState>(
-                  builder: (context, state) {
-                    return CustomTextFormField(
-                      isSecured: cubit.isVisible,
-                      maxLines: 1,
-                      textEditingController: cubit.passwordController,
-                      hintText: "مثال : ",
-                      suffixIconWidget: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 12.w,
-                          vertical: 12.h,
-                        ),
-                        child: InkWell(
-                          onTap: () => cubit.changeVisibility(),
-                          child: SvgPicture.asset(
-                            MyImages.eyeOff,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                153.ph,
-                CustomElevatedButton(
-                  text: "بدأ الإستخدام",
-                  onPressed: () {
-                    Navigator.pushNamed(
-                      context,
-                      RoutePaths.insertPhoneNumPath,
-                    );
-                  },
-                  elevatedButtonheight: 48.h,
-                  elevatedButtonWidth: 343.w,
-                  color: MainColors.blueTextColor,
-                  radius: 16.r,
-                ),
-                24.ph,
-                Center(
-                  child: RichText(
-                    text: TextSpan(
-                      text: "ليس لديك حساب..!  ",
-                      style: MainTextStyle.mediumTextStyle(
-                        color: MainColors.grayTextColors,
-                        fontSize: 12,
-                      ),
+            child: Form(
+              key: cubit.formKey,
+              child: ListView(
+                children: [
+                  50.ph,
+                  SafeArea(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        TextSpan(
-                          text: "إنشاء حساب جديد",
-                          style: MainTextStyle.boldTextStyle(
-                            fontSize: 12,
-                            color: MainColors.blueTextColor,
-                          ),
-                          recognizer: TapGestureRecognizer()..onTap = () {},
+                        Text(
+                          "Eazifly",
+                          style: GoogleFonts.plusJakartaSans().copyWith(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 25.69.sp,
+                              color: const Color(0xff07070D)),
                         ),
+                        9.pw,
+                        SvgPicture.asset(MyImages.appIcon),
                       ],
                     ),
                   ),
-                ),
-                24.ph,
-              ],
+                  100.ph,
+                  Text(
+                    "مرحبًا بك !",
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 24,
+                      color: MainColors.blackText,
+                    ),
+                  ),
+                  8.ph,
+                  Text(
+                    "رحلتك التعليمية تبدأ هنا.",
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 12,
+                      color: MainColors.grayTextColors,
+                    ),
+                  ),
+                  40.ph,
+                  Text(
+                    "البريد الإلكتروني أو رقم الهاتف",
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 12,
+                      color: MainColors.blackText,
+                    ),
+                  ),
+                  8.ph,
+                  CustomTextFormField(
+                    hintText: "مثال : ",
+                    controller: cubit.emailController,
+                    validator: (val) {
+                      if (val!.isEmpty) {
+                        return "required";
+                      }
+                      return null;
+                    },
+                  ),
+                  24.ph,
+                  Text(
+                    "كلمة المرور",
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 12,
+                      color: MainColors.blackText,
+                    ),
+                  ),
+                  8.ph,
+                  BlocBuilder<LoginCubit, LoginState>(
+                    builder: (context, state) {
+                      return CustomTextFormField(
+                        isSecured: cubit.isVisible,
+                        maxLines: 1,
+                        controller: cubit.passwordController,
+                        hintText: "مثال : ",
+                        suffixIconWidget: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 12.w,
+                            vertical: 12.h,
+                          ),
+                          child: InkWell(
+                            onTap: () => cubit.changeVisibility(),
+                            child: SvgPicture.asset(
+                              MyImages.eyeOff,
+                            ),
+                          ),
+                        ),
+                        validator: (val) {
+                          if (val!.isEmpty) {
+                            return "required";
+                          }
+                          return null;
+                        },
+                      );
+                    },
+                  ),
+                  153.ph,
+                  CustomElevatedButton(
+                    text: "بدأ الإستخدام",
+                    onPressed: () {
+                      Navigator.pushNamed(
+                        context,
+                        RoutePaths.insertPhoneNumPath,
+                      );
+                    },
+                    elevatedButtonheight: 48.h,
+                    elevatedButtonWidth: 343.w,
+                    color: MainColors.blueTextColor,
+                    radius: 16.r,
+                  ),
+                  24.ph,
+                  Center(
+                    child: RichText(
+                      text: TextSpan(
+                        text: "ليس لديك حساب..!  ",
+                        style: MainTextStyle.mediumTextStyle(
+                          color: MainColors.grayTextColors,
+                          fontSize: 12,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: "إنشاء حساب جديد",
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 12,
+                              color: MainColors.blueTextColor,
+                            ),
+                            recognizer: TapGestureRecognizer()..onTap = () {},
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  24.ph,
+                ],
+              ),
             ),
           ),
         ),

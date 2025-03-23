@@ -1,11 +1,14 @@
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/courses/courese_cubit.dart';
+import 'package:eazifly/presentation/controller/create_new_delivery/createnewdelivery_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
 import 'package:eazifly/presentation/controller/notification/notification_cubit.dart';
+import 'package:eazifly/presentation/controller/settings/accountdata_cubit.dart';
 import 'package:eazifly/presentation/controller/statistics/statistics_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
 import 'package:eazifly/presentation/view/about_app/about_app.dart';
@@ -14,6 +17,7 @@ import 'package:eazifly/presentation/view/auth/insert_phone_number/insert_phone_
 import 'package:eazifly/presentation/view/auth/login/login.dart';
 import 'package:eazifly/presentation/view/chat/chats_view.dart';
 import 'package:eazifly/presentation/view/chat/messages_screen/dm_view.dart';
+import 'package:eazifly/presentation/view/create_new_delivery/create_new_delivery.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_new_test.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/chosen_questions_screen/chosen_questions_screen.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/create_test_from_begininng.dart';
@@ -55,7 +59,7 @@ class AppRouter {
       case RoutePaths.loginPath:
         return createRoute(
           BlocProvider(
-            create: (context) => LoginCubit(),
+            create: (context) => LoginCubit(sl()),
             child: const Login(),
           ),
         );
@@ -63,9 +67,19 @@ class AppRouter {
         return createRoute(
           const SettingsView(),
         );
+      case RoutePaths.createNewDeliveryPath:
+        return createRoute(
+          BlocProvider(
+            create: (context) => CreatenewdeliveryCubit(),
+            child: const CreateNewDelivery(),
+          ),
+        );
       case RoutePaths.accountDataPath:
         return createRoute(
-          const AccountData(),
+          BlocProvider(
+            create: (context) => AccountdataCubit(),
+            child: const AccountData(),
+          ),
         );
       case RoutePaths.aboutAppPath:
         return createRoute(
