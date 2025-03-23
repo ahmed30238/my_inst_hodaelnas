@@ -8,11 +8,17 @@ class StudentStats extends StatelessWidget {
   final double? horizontalPadding;
   final String? titleText;
   final Widget? downSideWidget;
+  final VoidCallback? onFirstItemTap;
+  final VoidCallback? onSecondItemTap;
+  final VoidCallback? onThirdItemTap;
   const StudentStats({
     super.key,
     this.horizontalPadding,
     this.titleText,
     this.downSideWidget,
+    this.onFirstItemTap,
+    this.onSecondItemTap,
+    this.onThirdItemTap,
   });
 
   @override
@@ -25,34 +31,41 @@ class StudentStats extends StatelessWidget {
           3,
           (index) => Padding(
             padding: EdgeInsets.symmetric(horizontal: index == 1 ? 8.w : 0),
-            child: Container(
-              height: 80.h,
-              width: 109.w,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10.r),
-                color: MainColors.veryLightGrayFormField,
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Text(
-                    titleText ?? dataList[index].evaluationTitle,
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: 12,
-                      color: MainColors.grayTextColors,
-                    ),
-                  ),
-                  downSideWidget ??
-                      Text(
-                        dataList[index].percentage,
-                        style: MainTextStyle.boldTextStyle(
-                          fontSize: 12,
-                          color: index == 2
-                              ? MainColors.blueTextColor
-                              : MainColors.blackText,
-                        ),
+            child: InkWell(
+              onTap: index == 0
+                  ? onFirstItemTap
+                  : index == 1
+                      ? onSecondItemTap
+                      : onThirdItemTap,
+              child: Container(
+                height: 80.h,
+                width: 109.w,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10.r),
+                  color: MainColors.veryLightGrayFormField,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Text(
+                      titleText ?? dataList[index].evaluationTitle,
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 12,
+                        color: MainColors.grayTextColors,
                       ),
-                ],
+                    ),
+                    downSideWidget ??
+                        Text(
+                          dataList[index].percentage,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 12,
+                            color: index == 2
+                                ? MainColors.blueTextColor
+                                : MainColors.blackText,
+                          ),
+                        ),
+                  ],
+                ),
               ),
             ),
           ),

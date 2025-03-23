@@ -2,9 +2,9 @@ import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
+import 'package:eazifly/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
-import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/improvement/improvement_cubit.dart';
@@ -14,7 +14,6 @@ import 'package:eazifly/presentation/view/layout/widgets/drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class ImprovementScreen extends StatefulWidget {
   const ImprovementScreen({super.key});
@@ -102,12 +101,7 @@ class _ImprovementScreenState extends State<ImprovementScreen>
                               widget: SearchCategoryBottomSheet(cubit: cubit),
                             );
                           },
-                          child: Padding(
-                            padding: EdgeInsets.only(left: 12.w),
-                            child: SvgPicture.asset(
-                              MyImages.formFieldMenu,
-                            ),
-                          ),
+                          child: const SuffixMenuFormField(),
                         ),
                       ),
                     )

@@ -33,6 +33,7 @@ import 'package:eazifly/presentation/view/improvement/improvement_view.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/student_data_view.dart';
 import 'package:eazifly/presentation/view/layout/appointment/appointments_view.dart';
 import 'package:eazifly/presentation/view/layout/layout.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/choose_student_delivery.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/homework_evaluation_view.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/the_exam_view.dart';
 import 'package:eazifly/presentation/view/lecture/joined_lecture_screen/joined_lecture_screen.dart';
@@ -235,6 +236,10 @@ class AppRouter {
       case RoutePaths.homeworkEvaluationPath:
         return createRoute(
           const HomeWorkEvaluationView(),
+        );
+      case RoutePaths.chooseStudentDelivery:
+        return createRoute(
+          const ChooseStudentDelivery(),
         );
       case RoutePaths.joinedLectureScreen:
         return createRoute(
