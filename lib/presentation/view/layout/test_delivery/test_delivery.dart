@@ -51,8 +51,11 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
                 },
               ),
               23.ph,
-              const StudentStats(
+              StudentStats(
                 horizontalPadding: 0,
+                onSecondItemTap: cubit.controller.index == 1
+                    ? () => Navigator.pushNamed(context, RoutePaths.chooseStudentDelivery)
+                    : () {},
               ),
               16.ph,
               cubit.body[cubit.controller.index],
