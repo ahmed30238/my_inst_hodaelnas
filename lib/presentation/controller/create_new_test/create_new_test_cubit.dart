@@ -1,7 +1,7 @@
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_state.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/create_test_from_qbank.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/publish_test/publish_test_screen.dart';
-import 'package:eazifly/presentation/view/question_bank/view/widget/first_screen.dart';
+import 'package:eazifly/presentation/view/question_bank/first_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

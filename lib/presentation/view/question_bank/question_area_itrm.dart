@@ -33,7 +33,6 @@ class QuestionAreaItem extends StatelessWidget {
             style: MainTextStyle.mediumTextStyle(
               fontSize: 12,
             ),
-            // textAlign: TextAlign.right,
           ),
         ),
       ),
