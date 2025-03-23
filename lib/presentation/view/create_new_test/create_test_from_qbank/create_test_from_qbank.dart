@@ -55,7 +55,10 @@ class CreateTestFromQuestionsBank extends StatelessWidget {
             8.ph,
             BlocBuilder<CreateNewTestCubit, CreateNewTestState>(
               builder: (context, state) {
-                return CustomStepper(cubit: cubit);
+                return CustomStepper(
+                  stepperBars: 4,
+                  stepperIndex: cubit.stepperIndex,
+                );
               },
             ),
             BlocBuilder(

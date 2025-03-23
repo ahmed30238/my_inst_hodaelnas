@@ -10,7 +10,10 @@ class TitledFormFieldItem extends StatelessWidget {
   final int? maxLines;
   final Color? enTextColor;
   final TextEditingController? controller;
- final String? Function(String?)? validator;
+  final String? Function(String?)? validator;
+  final InputBorder? border;
+  final InputBorder? enabledBorder;
+  final InputBorder? focusedBorder;
 
   final Widget? iconWidget;
   final String formfieldHintText;
@@ -22,6 +25,9 @@ class TitledFormFieldItem extends StatelessWidget {
     this.controller,
     super.key,
     this.validator,
+    this.border,
+    this.enabledBorder,
+    this.focusedBorder,
     this.enTextColor,
     required this.titleText,
     this.suffIcon,
@@ -72,7 +78,10 @@ class TitledFormFieldItem extends StatelessWidget {
         SizedBox(
           // height: formFieldheight ?? 44.h,
           child: CustomTextFormField(
-            textEditingController: controller,
+            enabledBorder: enabledBorder,
+            focusedBorder: focusedBorder,
+            border: border,
+            controller: controller,
             validator: validator,
             maxLines: maxLines,
             hintText: formfieldHintText,
@@ -83,7 +92,7 @@ class TitledFormFieldItem extends StatelessWidget {
                     formfieldEnText ?? '',
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
-                      color:enTextColor?? MainColors.formFieldgrayTextColor,
+                      color: enTextColor ?? MainColors.formFieldgrayTextColor,
                     ),
                   ),
                 ),

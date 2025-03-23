@@ -1,5 +1,6 @@
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/router.dart';
+import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/improvement/improvement_cubit.dart';
@@ -17,6 +18,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await ServiceLocator().init();
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
@@ -28,7 +30,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // var land = context.loc!;
+    // var lang = context.loc!;
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => ApplanuageCubit()..getAppLang()),
@@ -40,9 +42,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => LectureCubit()),
         // BlocProvider(create: (context) => StatisticsCubit()),
         // BlocProvider(create: (context) => HomeCubit()),
-        // BlocProvider(
-        //   create: (context) => QuestionsbankCubit(),
-        // ),
+        // BlocProvider(create: (context) => QuestionsbankCubit()),
       ],
       child: ScreenUtilInit(
         designSize: const Size(375, 812),

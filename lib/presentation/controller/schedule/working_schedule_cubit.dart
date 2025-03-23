@@ -8,7 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
-  WorkingScheduleCubit() : super(WorkingScheduleInitial()) {}
+  WorkingScheduleCubit() : super(WorkingScheduleInitial());
 
   static WorkingScheduleCubit get(context) => BlocProvider.of(context);
   bool isFreeDay = false;

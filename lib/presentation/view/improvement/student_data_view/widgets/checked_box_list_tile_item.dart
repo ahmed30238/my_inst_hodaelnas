@@ -49,7 +49,7 @@ class CheckedBoxListTileItem extends StatelessWidget {
           Expanded(
             child: PersonaListTile(
               imageContainerWidth: imageWidth ?? 59.w,
-              titleFontSize: 14,
+              titleFontSize: mainTitleFontSize ?? 14,
               subTitle: subTitle ?? 0.ph,
               verticalPadding: vPadding,
               radius: radius,

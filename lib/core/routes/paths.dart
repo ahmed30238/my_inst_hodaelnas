@@ -30,6 +30,7 @@ class RoutePaths {
       "questionSpecificationsScreenPath";
   static const chosenQuestionsScreen = "chosenQuestionsScreen";
   static const lectureView = "lectureView";
+  static const createNewDeliveryPath = "createNewDeliveryPath";
   static const lectureDetailsView = "lectureDetailsView";
   static const withdrawalRequestPath = "withdrawalRequestPath";
   static const myVisaAccountPath = "myVisaAccountPath";
