@@ -1,7 +1,9 @@
+import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/router.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/domain/use_cases/get_my_sessions_usecase.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/improvement/improvement_cubit.dart';
 import 'package:eazifly/presentation/controller/language/applanuage_cubit.dart';
@@ -22,6 +24,7 @@ void main() async {
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
+  GetMySessionsUsecase(baseRepository: sl()).call(parameter: NoParameter());
   runApp(const MyApp());
 }
 
