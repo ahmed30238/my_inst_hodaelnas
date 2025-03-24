@@ -2,7 +2,6 @@ import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
-import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
@@ -138,10 +137,7 @@ class Login extends StatelessWidget {
                   CustomElevatedButton(
                     text: "بدأ الإستخدام",
                     onPressed: () {
-                      Navigator.pushNamed(
-                        context,
-                        RoutePaths.insertPhoneNumPath,
-                      );
+                      cubit.tryToLogin(context);
                     },
                     elevatedButtonheight: 48.h,
                     elevatedButtonWidth: 343.w,

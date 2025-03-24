@@ -4,9 +4,14 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class StudentTitle extends StatelessWidget {
+  final String name;
+  final String age;
   const StudentTitle({
     super.key,
+    required this.name,
+    required this.age,
   });
 
   @override
@@ -27,7 +32,7 @@ class StudentTitle extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "محمود عمر",
+                  name,
                   overflow: TextOverflow.ellipsis,
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
@@ -36,7 +41,7 @@ class StudentTitle extends StatelessWidget {
                 ),
                 4.ph,
                 Text(
-                  "16 agee",
+                  age,
                   style: MainTextStyle.regularTextStyle(
                     fontSize: 12,
                     color: MainColors.grayTextColors,

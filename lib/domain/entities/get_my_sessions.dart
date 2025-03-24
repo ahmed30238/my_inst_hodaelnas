@@ -17,7 +17,7 @@ class GetMySessionsEntities {
   );
 }
 
-class SessionsDatumEntit {
+class SessionsDatumEntities {
   @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "instructor")
@@ -40,17 +40,17 @@ class SessionsDatumEntit {
   String? status;
   @JsonKey(name: "session_assignments")
   List<dynamic>? sessionAssignments;
-  SessionsDatumEntit({
-    this.id,
-    this.instructor,
-    this.user,
-    this.meetingUrl,
-    this.sessionDate,
-    this.sessionTime,
-    this.sessionDatetime,
-    this.duration,
-    this.program,
-    this.status,
-    this.sessionAssignments,
+  SessionsDatumEntities({
+   required this.id,
+   required this.instructor,
+   required this.user,
+   required this.meetingUrl,
+   required this.sessionDate,
+   required this.sessionTime,
+   required this.sessionDatetime,
+   required this.duration,
+   required this.program,
+   required this.status,
+   required this.sessionAssignments,
   });
 }
