@@ -14,7 +14,7 @@ class TitledFormFieldItem extends StatelessWidget {
   final InputBorder? border;
   final InputBorder? enabledBorder;
   final InputBorder? focusedBorder;
-
+  final bool? enabled;
   final Widget? iconWidget;
   final String formfieldHintText;
   final String? formfieldEnText;
@@ -24,6 +24,7 @@ class TitledFormFieldItem extends StatelessWidget {
   const TitledFormFieldItem({
     this.controller,
     super.key,
+    this.enabled,
     this.validator,
     this.border,
     this.enabledBorder,
@@ -81,6 +82,7 @@ class TitledFormFieldItem extends StatelessWidget {
             enabledBorder: enabledBorder,
             focusedBorder: focusedBorder,
             border: border,
+            enabled: enabled,
             controller: controller,
             validator: validator,
             maxLines: maxLines,

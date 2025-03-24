@@ -108,6 +108,7 @@ class ChatsCubit extends Cubit<ChatsState> {
   Future<void> close() {
     audioPlayer.dispose();
     audioRecord.dispose();
+    controller.dispose();
     return super.close();
   }
 }

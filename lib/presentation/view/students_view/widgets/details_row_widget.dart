@@ -5,11 +5,19 @@ import 'package:eazifly/presentation/view/students_view/widgets/std_title.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 class DetailsRowWidget extends StatelessWidget {
+  final String name;
+  final String age;
+  final String program;
+  final String nextAppointment;
   final VoidCallback onTap;
 
   const DetailsRowWidget({
     super.key,
     required this.onTap,
+    required this.age,
+    required this.name,
+    required this.nextAppointment,
+    required this.program,
   });
 
   @override
@@ -27,12 +35,15 @@ class DetailsRowWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const StudentTitle(),
+                   StudentTitle(
+                    name: name,
+                    age: age,
+                   ),
                   SizedBox(
                     width: 110.w,
                     child: Text(
                       textAlign: TextAlign.center,
-                      "التسويق الرقمي",
+                      program,
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 14,
                         color: MainColors.blackText,
@@ -44,7 +55,7 @@ class DetailsRowWidget extends StatelessWidget {
                     width: 110.w,
                     child: Text(
                       textAlign: TextAlign.center,
-                      "20 يناير 2024",
+                      nextAppointment,
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 14,
                         color: MainColors.blackText,

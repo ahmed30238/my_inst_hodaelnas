@@ -1,3 +1,4 @@
+import 'package:eazifly/core/network/handle_token.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
 import 'package:eazifly/domain/use_cases/usecases.dart';
@@ -6,23 +7,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginCubit extends Cubit<LoginState> {
-  LoginCubit(this.loginUsecase)
-      : super(
-          LoginInitial(),
-        );
+  LoginCubit(this.loginUsecase) : super(LoginInitial());
   static LoginCubit get(context) => BlocProvider.of(context);
   TextEditingController passwordController = TextEditingController();
   bool isVisible = true;
   void changeVisibility() {
     isVisible = !isVisible;
-    print(isVisible);
     emit(ChangePasswordVisibility());
   }
 
   LoginUsecase loginUsecase;
   TextEditingController emailController = TextEditingController();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
+//! api
   LoginEntities? entities;
   void tryToLogin(BuildContext context) async {
     if (formKey.currentState!.validate()) {
@@ -38,6 +35,7 @@ class LoginCubit extends Cubit<LoginState> {
           emit(LoginFailedState());
         },
         (r) {
+          TokenUtil.saveToken(r.data?.token ?? "");
           emit(LoginSuccessState());
           return entities = r;
         },
@@ -50,5 +48,12 @@ class LoginCubit extends Cubit<LoginState> {
         ),
       );
     }
+  }
+
+  @override
+  Future<void> close() {
+    emailController.dispose();
+    passwordController.dispose();
+    return super.close();
   }
 }

@@ -11,6 +11,7 @@ import 'package:eazifly/presentation/controller/notification/notification_cubit.
 import 'package:eazifly/presentation/controller/settings/accountdata_cubit.dart';
 import 'package:eazifly/presentation/controller/statistics/statistics_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
+import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/test_delivery/the_exam/the_exam_cubit.dart';
 import 'package:eazifly/presentation/view/about_app/about_app.dart';
 import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
@@ -47,11 +48,12 @@ import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/student_answer.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/student_data_screen.dart';
 import 'package:eazifly/presentation/view/students_view/stuents_view.dart';
-import 'package:eazifly/core/component/voice_message_widget.dart';
 import 'package:eazifly/presentation/view/working_schedule/edit_work_hours/edit_work_hours.dart';
 import 'package:eazifly/presentation/view/working_schedule/working_schedule.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+final navKey = GlobalKey<NavigatorState>();
 
 class AppRouter {
   static Route<dynamic>? onGenerateRoutes(RouteSettings settings) {
@@ -106,11 +108,21 @@ class AppRouter {
         );
       case RoutePaths.studentPath:
         return createRoute(
-          StudentsView(),
+          BlocProvider(
+            create: (context) => StudentsCubit(
+              getMyStudentsUsecase: sl(),
+              showUserProfileUsecase: sl(),
+            ),
+            child: const StudentsView(),
+          ),
         );
       case RoutePaths.studentDataScreenPath:
+        var cubit = settings.arguments as StudentsCubit;
         return createRoute(
-          const StudentDataScreen(),
+          BlocProvider.value(
+            value: cubit,
+            child: const StudentDataScreen(),
+          ),
         );
       case RoutePaths.notificationPath:
         return createRoute(
@@ -132,7 +144,10 @@ class AppRouter {
         );
       case RoutePaths.chatsViewPath:
         return createRoute(
-          const ChatsView(),
+          BlocProvider(
+            create: (context) => ChatsCubit(),
+            child: const ChatsView(),
+          ),
         );
       case RoutePaths.statisticsPath:
         return createRoute(
@@ -140,10 +155,6 @@ class AppRouter {
             create: (context) => StatisticsCubit(),
             child: const StatisticsScreen(),
           ),
-        );
-      case RoutePaths.voiceMessageWidget:
-        return createRoute(
-          const VoiceMessageWidget(),
         );
       case RoutePaths.studenChosenAnswer:
         return createRoute(
