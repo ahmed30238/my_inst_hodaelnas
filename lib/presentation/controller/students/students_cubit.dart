@@ -2,8 +2,10 @@
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
+import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/domain/use_cases/get_my_students.dart';
+import 'package:eazifly/domain/use_cases/get_user_feedback_usecase.dart';
 import 'package:eazifly/domain/use_cases/show_user_profile_usecase.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
@@ -22,6 +24,7 @@ class StudentsCubit extends Cubit<StudentsState> {
   StudentsCubit({
     required this.getMyStudentsUsecase,
     required this.showUserProfileUsecase,
+    required this.getUserFeedbackUsecase,
   }) : super(StudentsInitial());
   static StudentsCubit get(context) => BlocProvider.of(context);
   late TabController controller;
@@ -37,7 +40,8 @@ class StudentsCubit extends Cubit<StudentsState> {
         },
       );
   }
-  updateAppBar(){
+
+  updateAppBar() {
     emit(Update());
   }
 
@@ -119,6 +123,26 @@ class StudentsCubit extends Cubit<StudentsState> {
       (r) {
         emit(GetUserProfileSuccessState());
         return userProfileEntities = r;
+      },
+    );
+  }
+
+  GetUserFeedbackUsecase getUserFeedbackUsecase;
+  GetUserFeedbackEntities? getUserFeedbackEntities;
+  getUserFeedBack(int userId) async {
+    emit(GetUserFeedbackLoadingState());
+    var res = await getUserFeedbackUsecase.call(
+      parameter: GetUserFeedbackParameters(
+        userId: userId,
+      ),
+    );
+    res.fold(
+      (l) {
+        emit(GetUserFeedbackErrorState(errorMessage: l.message));
+      },
+      (r) {
+        emit(GetUserFeedbackSuccesState());
+        return getUserFeedbackEntities = r;
       },
     );
   }

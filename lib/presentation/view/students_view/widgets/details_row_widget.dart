@@ -66,7 +66,6 @@ class DetailsRowWidget extends StatelessWidget {
               ),
             ),
           ),
-          // const Divider()
         ],
       ),
     );

@@ -3,38 +3,31 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
-class NotesItem extends StatefulWidget {
+class NotesItem extends StatelessWidget {
   final int? id;
   final bool? isRead;
   final VoidCallback onTap;
+  final GetUserFeedbackEntities model;
+  final int index;
   const NotesItem({
     super.key,
     this.isRead = false,
     required this.onTap,
     this.id,
+    required this.index,
+    required this.model,
   });
-
-  @override
-  State<NotesItem> createState() => _NotesItemState();
-}
-
-class _NotesItemState extends State<NotesItem>
-    with SingleTickerProviderStateMixin {
-  @override
-  void initState() {
-    // StudentsCubit.get(context).initslidablecontroller(this);
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Slidable(
       // controller: StudentsCubit.get(context).slidablecontroller,
-      key: ValueKey(widget.id ?? 0),
+      key: ValueKey(id ?? 0),
       closeOnScroll: true,
       direction: Axis.horizontal,
       useTextDirection: false,
@@ -52,17 +45,19 @@ class _NotesItemState extends State<NotesItem>
         ],
       ),
       child: InkWell(
-        onTap: widget.onTap,
+        onTap: onTap,
         child: Container(
           height: 80.h,
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
-          color: widget.isRead! ? MainColors.lightRed : Colors.white,
+          color: isRead! ? MainColors.lightRed : Colors.white,
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       ImageContainer(
                         shape: BoxShape.circle,
@@ -72,7 +67,7 @@ class _NotesItemState extends State<NotesItem>
                       ),
                       4.pw,
                       Text(
-                        "أ/ايمن المحمدي",
+                        "أ/${model.data?[index].instructor}",
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 12,
                           color: MainColors.grayTextColors,
@@ -81,7 +76,7 @@ class _NotesItemState extends State<NotesItem>
                     ],
                   ),
                   Text(
-                    "12-2-2025",
+                    "${model.data?[index].id} date",
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
                       color: MainColors.grayTextColors,
@@ -91,7 +86,7 @@ class _NotesItemState extends State<NotesItem>
               ),
               8.ph,
               Text(
-                "الطالب بحاجة الي تحسين في حل المسائل الطبيقية في الفيزياء يفضل تقديم تماين اضافية",
+               "${model.data?[index].feedback}",
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 12,
                 ),

@@ -77,6 +77,25 @@ class AnimatedEditionItem extends StatelessWidget {
                         ),
                 ],
               ),
+              //! close icon
+              !freeDay!
+                  ? Padding(
+                      padding: EdgeInsets.only(top: 11.h),
+                      child: InkWell(
+                        onTap: () {
+                          if (cubit.dayAppointmentList[dayIndex].isNotEmpty) {
+                            cubit.removeLastItem(dayIndex);
+                          } else {
+                            cubit.changeFreeDayState();
+                          }
+                        },
+                        child: Icon(
+                          Icons.close,
+                          size: 18.r,
+                        ),
+                      ),
+                    )
+                  : 0.ph,
 
               15.pw,
               //! adding icon
