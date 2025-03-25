@@ -1,11 +1,12 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_state.dart';
 import 'package:eazifly/presentation/view/working_schedule/edit_work_hours/widget/animated_edition_item.dart';
-import 'package:eazifly/presentation/view/working_schedule/working_schedule.dart';
+import 'package:eazifly/presentation/view/working_schedule/widget/dummy_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,12 +21,12 @@ class EditWorkHours extends StatelessWidget {
       appBar: CustomAppBar(
         mainTitle: "تعديل ساعات العمل",
         leadingText: "الإعدادات",
-        onLeadinTap: () => Navigator.pop(context),
+        onLeadinTap: () =>
+            Navigator.pushReplacementNamed(context, RoutePaths.workingSchedule),
         isCenterTitle: true,
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
-        // crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           16.ph,
           Text(
@@ -44,20 +45,21 @@ class EditWorkHours extends StatelessWidget {
           BlocBuilder<WorkingScheduleCubit, WorkingScheduleState>(
             builder: (context, state) {
               return Align(
-                alignment: Alignment.topRight,
                 child: ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) => AnimatedEditionItem(
                     day: weekDaysList[index],
-                    freeDay: cubit.isFreeDay,
+                    freeDay: cubit.dayAppointmentList[index].isEmpty,
+                    dayIndex: index,
+                    // index: index,
                   ),
                   separatorBuilder: (context, index) => 5.ph,
                   itemCount: weekDaysList.length,
                 ),
               );
             },
-          )
+          ),
         ],
       ),
     );

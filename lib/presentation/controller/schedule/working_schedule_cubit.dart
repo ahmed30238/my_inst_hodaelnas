@@ -18,30 +18,77 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     emit(ChangeFreeDayState());
   }
 
-  List<Widget> scheduleRowList = [];
-  addToScheduleList(BuildContext context) {
-    scheduleRowList.add(
-      ScheduleRow(
-        isditable: true,
-        startTime: vvv(workingHoursList.isNotEmpty
-            ? workingHoursList[startTimeIndex]
-            : "00 : 00"),
-        onTap: () => showModalSheet(
-          context,
-          isFixedSize: true,
-          minHeight: 167.h,
-          maxHeight: 167.h,
-          isDismissed: true,
-          safeArea: true,
-          widget: ChangeDailyWorkingScheduleBottomSheet(cubit: this),
+  // قائمة رئيسية تحتوي على مواعيد كل يوم في الأسبوع
+  List<List<Widget>> dayAppointmentList = List.generate(7, (_) => []);
+
+// دالة لملء القائمة بالمواعيد لكل يوم
+  List<List<Widget>> fillDayList(
+    int dayIndex,
+    BuildContext context, {
+    VoidCallback? onStartTimeTap,
+    VoidCallback? onEndTimeTap,
+    bool isEditable = false,
+  }) {
+    // weekDaysList يجب أن يكون لديك قائمة بالأيام مثل
+    // scheduleRowList يجب أن يكون لديك قائمة بالـ Widgets تمثل المواعيد
+
+    // التأكد من أن الفهرس ضمن النطاق الصحيح (0-6)
+    if (dayIndex >= 0 && dayIndex < 7) {
+      dayAppointmentList[dayIndex].add(Padding(
+        padding: EdgeInsets.only(bottom: 8.h),
+        child: ScheduleRow(
+          dayIndex: dayIndex,
+          startTime: vvv(workingHoursList.isNotEmpty
+              ? workingHoursList[startTimeIndex]
+              : "00 : 00"),
+          onTap: () => showModalSheet(
+            context,
+            isFixedSize: true,
+            minHeight: 167.h,
+            maxHeight: 167.h,
+            isDismissed: true,
+            safeArea: true,
+            widget: ChangeDailyWorkingScheduleBottomSheet(cubit: this),
+          ),
+          isditable: isEditable,
         ),
-      ),
-    );
-    emit(AddToList());
+      ));
+      emit(AddToList());
+    }
+
+    return dayAppointmentList;
   }
 
-  void removeLastItem() {
-    scheduleRowList.removeLast();
+  // List<Widget> scheduleRowList = [
+  //   ScheduleRow(
+  //     onTap: () {},
+  //     isditable: true,
+  //   ),
+  // ];
+  // addToScheduleList(BuildContext context, int index) {
+  //   scheduleRowList.insert(
+  //     index,
+  //     ScheduleRow(
+  //       isditable: true,
+  //       startTime: vvv(workingHoursList.isNotEmpty
+  //           ? workingHoursList[startTimeIndex]
+  //           : "00 : 00"),
+  //       onTap: () => showModalSheet(
+  //         context,
+  //         isFixedSize: true,
+  //         minHeight: 167.h,
+  //         maxHeight: 167.h,
+  //         isDismissed: true,
+  //         safeArea: true,
+  //         widget: ChangeDailyWorkingScheduleBottomSheet(cubit: this),
+  //       ),
+  //     ),
+  //   );
+  //   emit(AddToList());
+  // }
+
+  void removeLastItem(int dayIndex) {
+    dayAppointmentList[dayIndex].removeLast();
     emit(RemoveFromList());
   }
 
