@@ -7,6 +7,7 @@ import 'package:eazifly/presentation/view/working_schedule/widget/start_time_wid
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class ChangeDailyWorkingScheduleBottomSheet extends StatelessWidget {
   final String? time;
   const ChangeDailyWorkingScheduleBottomSheet({
@@ -19,17 +20,19 @@ class ChangeDailyWorkingScheduleBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    t();
+    timeWork();
     return Container(
       width: double.infinity,
       height: 167.h,
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.r)),
       child: Column(
         children: [
+          24.ph,
           Text(
             "تغيير مواعيد العمل اليومية",
             style: MainTextStyle.boldTextStyle(fontSize: 14),
           ),
+          24.ph,
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) => SizedBox(

@@ -1,5 +1,4 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -14,10 +13,12 @@ import 'package:flutter_svg/svg.dart';
 class AnimatedEditionItem extends StatelessWidget {
   final bool? freeDay;
   final String? day;
+  final int dayIndex;
   const AnimatedEditionItem({
-    super.key,
+    super.key = const Key("0"),
     this.freeDay = false,
     this.day,
+    required this.dayIndex,
   });
 
   @override
@@ -38,63 +39,69 @@ class AnimatedEditionItem extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    width: 50.w,
-                    child: Text(
-                      day ?? "",
-                      style: MainTextStyle.boldTextStyle(
-                        fontSize: 15,
-                        color: MainColors.blackText,
+                  Padding(
+                    padding: EdgeInsets.only(top: freeDay! ? 0 : 10.h),
+                    child: SizedBox(
+                      width: 50.w,
+                      child: Text(
+                        day ?? "",
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 15,
+                          color: MainColors.blackText,
+                        ),
                       ),
                     ),
                   ),
                   15.pw,
-                  // freeDay!
-                  //     ? Text(
-                  //         "لا يوجد مواعيد",
-                  //         style: MainTextStyle.boldTextStyle(
-                  //           fontSize: 14,
-                  //           color: MainColors.blueTextColor,
-                  //         ),
-                  //       )
-                  //     :
-
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: List.generate(
-                          cubit.scheduleRowList.length,
-                          (index) => cubit.scheduleRowList[index],
-                        ).itemPadding(
-                          bottomPadding: 8.h,
+                  !freeDay!
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: List.generate(
+                                cubit.dayAppointmentList[dayIndex].length,
+                                (index) =>
+                                    cubit.dayAppointmentList[dayIndex][index],
+                              ),
+                            ),
+                            10.pw,
+                          ],
+                        )
+                      : Text(
+                          "لا يوجد مواعيد",
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 14,
+                            color: MainColors.blueTextColor,
+                          ),
                         ),
-                      ),
-                      10.pw,
-                    
-                    ],
-                  ),
                 ],
               ),
 
-              // !freeDay!
-              //     ?
-
-              // : 0.pw,
               15.pw,
               //! adding icon
-              AddingIconContainer(
-                onTap: () {
-                  cubit.addToScheduleList(context);
-                },
+              Padding(
+                padding: EdgeInsets.only(top: freeDay! ? 0 : 10.h),
+                child: AddingIconContainer(
+                  onTap: () {
+                    cubit.fillDayList(
+                      dayIndex,
+                      context,
+                      isEditable: key == const Key("0"),
+                    );
+                  },
+                ),
               ),
               15.pw,
+              //! copy icon
               !freeDay!
-                  ? InkWell(
-                      onTap: () {},
-                      child: SvgPicture.asset(
-                        MyImages.copyDocument,
+                  ? Padding(
+                      padding: EdgeInsets.only(top: 10.h),
+                      child: InkWell(
+                        onTap: () {},
+                        child: SvgPicture.asset(
+                          MyImages.copyDocument,
+                        ),
                       ),
                     )
                   : 0.pw,
@@ -106,7 +113,7 @@ class AnimatedEditionItem extends StatelessWidget {
   }
 }
 
-void t() {
+void timeWork() {
   for (int i = 0; i <= 9; i++) {
     workingHoursList.add(" 0$i : 00");
   }

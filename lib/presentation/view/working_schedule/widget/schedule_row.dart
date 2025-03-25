@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ScheduleRow extends StatelessWidget {
+  final int? dayIndex;
   final String? startTime;
   final VoidCallback onTap;
   final bool isditable;
@@ -15,26 +16,30 @@ class ScheduleRow extends StatelessWidget {
     this.startTime,
     required this.onTap,
     required this.isditable,
+    this.dayIndex,
   });
   @override
   Widget build(BuildContext context) {
     var cubit = WorkingScheduleCubit.get(context);
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         StartTimeWidget(
           startTime: startTime ?? "",
           onTap: onTap,
         ),
         12.pw,
-        const EndTimeWidget(),
+        EndTimeWidget(
+          onTap: () {},
+          startTime: startTime ?? "",
+        ),
         10.pw,
         isditable
             ? InkWell(
-                //! clse icon
+                //! close icon
                 onTap: () {
-                  if (cubit.scheduleRowList.isNotEmpty) {
-                    cubit.removeLastItem();
+                  if (cubit.dayAppointmentList[dayIndex ?? 0].isNotEmpty) {
+                    cubit.removeLastItem(dayIndex ?? 0);
                   } else {
                     cubit.changeFreeDayState();
                   }

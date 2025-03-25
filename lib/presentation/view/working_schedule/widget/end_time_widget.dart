@@ -4,8 +4,14 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 class EndTimeWidget extends StatelessWidget {
+   final String startTime;
+  final VoidCallback onTap;
+  final Color? color;
   const EndTimeWidget({
     super.key,
+    required this.onTap,
+    required this.startTime,
+    this.color,
   });
 
   @override

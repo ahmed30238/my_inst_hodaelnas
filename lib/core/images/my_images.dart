@@ -33,6 +33,7 @@ class MyImages {
   static const bookTest = "assets/icons/book.svg";
   static const community = "assets/icons/people.svg";
   static const calender = "assets/icons/calendar.svg";
+  static const walletMinus = "assets/icons/wallet-minus.svg";
   static const drawerCalender = "assets/drawer_icons/calendar.svg";
   static const drawerBook = "assets/drawer_icons/book.svg";
   static const drawerBag = "assets/drawer_icons/briefcase.svg";
