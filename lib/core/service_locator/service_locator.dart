@@ -4,6 +4,7 @@ import "package:eazifly/domain/base_repo/repo.dart";
 import "package:eazifly/domain/use_cases/get_my_sessions_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_students.dart";
 import "package:eazifly/domain/use_cases/get_programs.dart";
+import "package:eazifly/domain/use_cases/get_user_feedback_usecase.dart";
 import "package:eazifly/domain/use_cases/show_user_profile_usecase.dart";
 import "package:eazifly/domain/use_cases/usecases.dart";
 import "package:get_it/get_it.dart";
@@ -19,6 +20,9 @@ class ServiceLocator {
     sl.registerLazySingleton(() => GetMySessionsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetMyStudentsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetProgramsUseCase(baseRepository: sl()));
-    sl.registerLazySingleton(() => ShowUserProfileUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => ShowUserProfileUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => GetUserFeedbackUsecase(baseRepository: sl()));
   }
 }

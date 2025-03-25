@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:badges/badges.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
@@ -7,6 +9,7 @@ import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
 import 'package:eazifly/presentation/view/account_data/widgets/profile_image_widget.dart';
@@ -22,8 +25,13 @@ class StudentDataScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     var cubit = StudentsCubit.get(context);
+    log(" this is null data ?${cubit.userProfileEntities!}");
+    log(" this is null data ?${cubit.userProfileEntities!}");
+    log(" this is null data ?${cubit.userProfileEntities!}");
     var user = cubit.userProfileEntities?.data?.user;
+
     // var program = cubit.userProfileEntities?.data?.program;
     return BlocBuilder(
       bloc: cubit,
@@ -90,6 +98,7 @@ class StudentDataScreen extends StatelessWidget {
                       return InkWell(
                         onTap: cubit.changeNextLect,
                         child: LectureDetailsContainer(
+                          model: cubit.userProfileEntities??ShowUserProfileEntities(),
                           isNextLect: cubit.isNextLect,
                         ),
                       );

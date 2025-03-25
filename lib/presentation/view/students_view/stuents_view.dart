@@ -99,6 +99,9 @@ class _StudentsViewState extends State<StudentsView>
                               programId: cubit.studentsEntities?.data?[index]
                                       .program?.id ??
                                   0);
+                          StudentsCubit.get(context).getUserFeedBack(
+                            student?.id ?? 0,
+                          );
                           Navigator.pushNamed(
                             arguments: cubit,
                             context,

@@ -28,4 +28,14 @@ class GetUserProfileErrorState extends StudentsState {
 
 class GetUserProfileLoadingState extends StudentsState {}
 
+class GetUserFeedbackSuccesState extends StudentsState {}
+
+class GetUserFeedbackErrorState extends StudentsState {
+  final String errorMessage;
+
+  GetUserFeedbackErrorState({required this.errorMessage});
+}
+
+class GetUserFeedbackLoadingState extends StudentsState {}
+
 class Update extends StudentsState {}

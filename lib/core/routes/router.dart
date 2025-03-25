@@ -112,6 +112,7 @@ class AppRouter {
             create: (context) => StudentsCubit(
               getMyStudentsUsecase: sl(),
               showUserProfileUsecase: sl(),
+              getUserFeedbackUsecase: sl(),
             ),
             child: const StudentsView(),
           ),

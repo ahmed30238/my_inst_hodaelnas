@@ -84,14 +84,18 @@ class AccountData extends StatelessWidget {
             formfieldHintText: "",
             formfieldEnText: "Ahmed@gmail.com",
             iconWidget: Icon(
-              Icons.add,
+              Icons.done_all_outlined,
+              color: MainColors.blueMoreTextColor,
             ),
           ),
           16.ph,
           const TitledFormFieldItem(
             enabled: false,
             titleText: "كلمة المرور",
-            iconWidget: Icon(Icons.security_update_warning),
+            iconWidget: Icon(
+              Icons.done_all_outlined,
+              color: MainColors.blueMoreTextColor,
+            ),
             formfieldHintText: "Ahmed@gmail.com",
           ),
           62.ph,
