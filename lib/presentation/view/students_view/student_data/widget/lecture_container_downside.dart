@@ -10,16 +10,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class LectureDetailsContainerDownSide extends StatelessWidget {
   final bool? isNextLect;
   final ShowUserProfileEntities model;
+  final int index;
   // GetProgramsModel program;
   const LectureDetailsContainerDownSide({
     super.key,
     this.isNextLect = false,
     required this.model,
+    required this.index,
   });
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<StudentsCubit,StudentsState>(
+    return BlocBuilder<StudentsCubit, StudentsState>(
       builder: (context, state) {
         var program = model.data?.program;
         return SizedBox(
@@ -30,12 +32,15 @@ class LectureDetailsContainerDownSide extends StatelessWidget {
                 TimesItem(
                   centerItemPadding: 16.w,
                   icon: iconTextList[0].icon,
-                  text: "12-10-2024",
+                  text:
+                      "${model.data?.program?.sessions?[index].sessionDatetime?.year}-${model.data?.program?.sessions?[index].sessionDatetime?.month}-${model.data?.program?.sessions?[index].sessionDatetime?.day}",
                 ),
                 TimesItem(
                   centerItemPadding: 16.w,
                   icon: iconTextList[1].icon,
-                  text: "12:30 م",
+                  text: model.data?.program?.sessions?[index].sessionTime
+                          ?.substring(0, 5) ??
+                      "",
                 ),
                 TimesItem(
                   centerItemPadding: 16.w,

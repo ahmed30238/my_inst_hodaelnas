@@ -51,7 +51,6 @@ class StudentDataScreen extends StatelessWidget {
       bloc: cubit,
       builder: (context, state) {
         var user = cubit.userProfileEntities?.data?.user;
-
         return Scaffold(
           appBar: CustomAppBar(
             mainTitle:
@@ -60,7 +59,7 @@ class StudentDataScreen extends StatelessWidget {
             isCenterTitle: true,
             customAction: [
               InkWell(
-                onTap: () => cubit.updateAppBar(),
+                onTap: () {},
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: SvgPicture.asset(
@@ -117,6 +116,7 @@ class StudentDataScreen extends StatelessWidget {
                             onTap: cubit.changeNextLect,
                             child: LectureDetailsContainer(
                               model: cubit.userProfileEntities!,
+                              index: 0,
                               isNextLect: cubit.isNextLect,
                             ),
                           );

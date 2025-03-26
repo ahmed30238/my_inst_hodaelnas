@@ -7,6 +7,9 @@ class EndPoints {
           {required int userId, required int programId}) =>
       "user/profile?user_id=$userId&program_id=$programId";
   static String getUserFeedback({required int id}) => "user/feedback/$id";
+  static String deleteFeedback({required int id}) =>
+      "user/feedback/destroy/$id";
   static const postFeedBack = "user/feedback/store";
+  static String getquestions({required int id}) => "question/show/$id";
   static const login = "login";
 }

@@ -11,9 +11,16 @@ class GetSessionsErrorState extends HomePageState {
 }
 
 class GetSessionsSuccessState extends HomePageState {
-final  GetMySessionsEntities? getMySessionsEntities;
+  final GetMySessionsEntities? getMySessionsEntities;
 
   GetSessionsSuccessState({required this.getMySessionsEntities});
 }
 
 class GetSessionsLoadingState extends HomePageState {}
+class GetQuestionsSuccessState extends HomePageState {}
+class GetQuestionsErrorState extends HomePageState {
+  final String errorMessage;
+
+  GetQuestionsErrorState({required this.errorMessage});
+}
+class GetQuestionsLoadingState extends HomePageState {}

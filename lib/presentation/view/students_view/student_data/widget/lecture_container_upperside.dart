@@ -13,15 +13,14 @@ class LectureDetailsContainerUpperSide extends StatelessWidget {
   final bool? isNextLect;
   final ShowUserProfileEntities model;
 
-  const LectureDetailsContainerUpperSide({
-    super.key,
-    this.isNextLect = false,
-    required this.model
-  });
+  const LectureDetailsContainerUpperSide(
+      {super.key, this.isNextLect = false, required this.model});
 
   @override
   Widget build(BuildContext context) {
     var program = model.data?.program;
+    var diffTime = program?.nextSession?.compareTo(DateTime.now());
+    var diffHour = program?.nextSession?.difference(DateTime.now());
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 8.w),
       child: SizedBox(
@@ -47,13 +46,15 @@ class LectureDetailsContainerUpperSide extends StatelessWidget {
               ),
             ),
             19.pw,
-            !isNextLect! ? VoiceMessageWidget(
-              justWave: true,
-              areaWidth: 85.w,
-              width: 60.w,
-              activeSliderColor: MainColors.red,
-              noises: 16,
-            ) : const SizedBox(),
+            !isNextLect!
+                ? VoiceMessageWidget(
+                    justWave: true,
+                    areaWidth: 85.w,
+                    width: 60.w,
+                    activeSliderColor: MainColors.red,
+                    noises: 16,
+                  )
+                : const SizedBox(),
             const Spacer(),
             !isNextLect!
                 ? Padding(
@@ -79,7 +80,7 @@ class LectureDetailsContainerUpperSide extends StatelessWidget {
                       child: Text.rich(
                         TextSpan(children: [
                           TextSpan(
-                            text: "${program?.nextSession} ساعة",
+                            text: "${diffHour.toString().substring(0, 4)} ساعة",
                             style: MainTextStyle.boldTextStyle(
                               fontSize: 12,
                               color: MainColors.blueTextColor,
@@ -92,7 +93,7 @@ class LectureDetailsContainerUpperSide extends StatelessWidget {
                             ),
                           ),
                           TextSpan(
-                            text: "2 يوم",
+                            text: "$diffTime يوم",
                             style: MainTextStyle.boldTextStyle(
                               fontSize: 12,
                               color: MainColors.blueTextColor,

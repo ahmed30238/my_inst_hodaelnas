@@ -5,11 +5,13 @@ import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/network/end_points.dart';
 import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
+import 'package:eazifly/data/models/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:eazifly/data/models/get_my_sessions_model/get_my_sessions_model.dart';
 import 'package:eazifly/data/models/get_my_students_model/get_my_students_model.dart';
 import 'package:eazifly/data/models/get_programs_model/get_programs_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
 import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/feedback_models/user_feedback_model/user_feedback_model.dart';
 
@@ -22,12 +24,18 @@ abstract class BaseRemoteDataSource {
     required int userId,
     required int programId,
   });
+  Future<GetQuestionsModel> getQuestions({
+    required int programId,
+  });
   Future<GetUserFeedbackModel> getUserFeedback({
     required int userId,
   });
   Future<PostFeedbackModel> postFeedback({
     required int userId,
     required String feedback,
+  });
+  Future<DeleteFeedBackModel> deleteFeedback({
+    required int feedbackId,
   });
 }
 
@@ -157,6 +165,38 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return PostFeedbackModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<DeleteFeedBackModel> deleteFeedback({required int feedbackId}) async {
+    var response = await NetworkCall()
+        .post(path: EndPoints.deleteFeedback(id: feedbackId));
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return DeleteFeedBackModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetQuestionsModel> getQuestions({required int programId}) async {
+    var response =
+        await NetworkCall().get(path: EndPoints.getquestions(id: programId));
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetQuestionsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(
