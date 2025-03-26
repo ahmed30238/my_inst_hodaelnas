@@ -39,7 +39,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => ApplanuageCubit()..getAppLang()),
         BlocProvider(create: (context) => LayoutCubit()),
         BlocProvider(create: (context) => ImprovementCubit()),
-        BlocProvider(create: (context) => HomePageCubit(getMySessionsUsecase: sl())),
+        BlocProvider(create: (context) => HomePageCubit(getMySessionsUsecase: sl(),getQuestionsUsecase: sl())),
         // BlocProvider(create: (context) => ChatsCubit()),
         BlocProvider(create: (context) => WorkingScheduleCubit()),
         BlocProvider(create: (context) => LectureCubit()),

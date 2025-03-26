@@ -3,12 +3,14 @@ import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/data_source/remote_data_source.dart';
+import 'package:eazifly/data/models/feedback_models/delete_feed_back/delete_feedback.dart';
+import 'package:eazifly/data/models/feedback_models/user_feedback_model/user_feedback_model.dart';
 import 'package:eazifly/data/models/get_my_sessions_model/get_my_sessions_model.dart';
 import 'package:eazifly/data/models/get_my_students_model/get_my_students_model.dart';
 import 'package:eazifly/data/models/get_programs_model/get_programs_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
 import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
-import 'package:eazifly/data/models/feedback_models/user_feedback_model/user_feedback_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/post_feedback_entities.dart';
 
@@ -90,6 +92,30 @@ class Repositroy extends BaseRepository {
       {required int userId, required String feedback}) async {
     final result = await baseRemoteDataSource.postFeedback(
         userId: userId, feedback: feedback);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, DeleteFeedBackModel>> deleteFeedback(
+      {required int feedBackId}) async {
+    final result =
+        await baseRemoteDataSource.deleteFeedback(feedbackId: feedBackId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetQuestionsModel>> getQuestions(
+      {required int programId}) async {
+    final result =
+        await baseRemoteDataSource.getQuestions(programId: programId);
     try {
       return Right(result);
     } on ServerException catch (e) {

@@ -10,10 +10,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class LectureDetailsContainer extends StatelessWidget {
   final bool? isNextLect;
   final ShowUserProfileEntities model;
+  final int index;
   const LectureDetailsContainer({
     super.key,
     this.isNextLect = false,
-    required this.model
+    required this.model,
+    required this.index,
   });
 
   @override
@@ -41,6 +43,7 @@ class LectureDetailsContainer extends StatelessWidget {
           LectureDetailsContainerDownSide(
             isNextLect: isNextLect,
             model: model,
+            index: index,
           ),
         ],
       ),
