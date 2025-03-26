@@ -62,39 +62,3 @@ class LayoutCubit extends Cubit<LayoutState> {
     ),
   ];
 }
-
-
-// class Language extends StatelessWidget {
-//   const Language({
-//     super.key,
-//   });
-
-//   @override
-//   Widget build(BuildContext context) {
-//     var lang = context.loc!;
-//     return BlocBuilder<ApplanuageCubit, ApplanuageState>(
-//       builder: (context, state) => Column(
-//         mainAxisAlignment: MainAxisAlignment.center,
-//         children: [
-//           Center(
-//             child: TextButton(
-//                 onPressed: () => ApplanuageCubit().get(context).storeLanguage(
-//                     languageCode:
-//                         ApplanuageCubit().get(context).isArabic(context)
-//                             ? "en"
-//                             : "ar"),
-//                 child: const Text("ar")),
-//           ),
-//           // Center(
-//           //   child: TextButton(
-//           //       onPressed: () => ApplanuageCubit()
-//           //           .get(context)
-//           //           .storeLanguage(languageCode: "en"),
-//           //       child: const Text("en")),
-//           // ),
-//           Text(lang.helloWorld)
-//         ],
-//       ),
-//     );
-//   }
-// }

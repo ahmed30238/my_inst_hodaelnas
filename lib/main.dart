@@ -3,6 +3,7 @@ import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/router.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/improvement/improvement_cubit.dart';
 import 'package:eazifly/presentation/controller/language/applanuage_cubit.dart';
 import 'package:eazifly/presentation/controller/language/applanuage_state.dart';
@@ -38,6 +39,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => ApplanuageCubit()..getAppLang()),
         BlocProvider(create: (context) => LayoutCubit()),
         BlocProvider(create: (context) => ImprovementCubit()),
+        BlocProvider(create: (context) => HomePageCubit(getMySessionsUsecase: sl())),
         // BlocProvider(create: (context) => ChatsCubit()),
         BlocProvider(create: (context) => WorkingScheduleCubit()),
         BlocProvider(create: (context) => LectureCubit()),

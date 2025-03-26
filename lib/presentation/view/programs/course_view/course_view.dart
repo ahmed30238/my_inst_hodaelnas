@@ -1,12 +1,18 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
+import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/courses/courese_cubit.dart';
 import 'package:eazifly/presentation/controller/courses/courese_state.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/participating_student_container.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_test_view.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_stats.dart';
+import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -22,11 +28,22 @@ class _CourseViewState extends State<CourseView>
   @override
   void initState() {
     CoureseCubit.get(context).initController(this);
+    // HomePageCubit.get(context).getSessions();
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
+    List<Widget> screens = [
+      const StudentTest(),
+      TimeTable(
+        model: HomePageCubit.get(context).model,
+      ),
+      StatsArea(
+        chartData: chartData,
+        gradientColors: gradientColors,
+      ),
+    ];
     CoureseCubit cubit = CoureseCubit.get(context);
     return Scaffold(
       appBar: CustomAppBar(
@@ -63,7 +80,7 @@ class _CourseViewState extends State<CourseView>
           8.ph,
           BlocBuilder(
             bloc: cubit,
-            builder: (context, state) => cubit.screens[cubit.controller.index],
+            builder: (context, state) => screens[cubit.controller.index],
           )
         ],
       ),

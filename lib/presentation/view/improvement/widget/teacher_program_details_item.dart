@@ -2,6 +2,7 @@ import 'package:eazifly/core/component/texted_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/presentation/view/improvement/widget/dumy_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,11 +10,15 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class TeacherProgramDetailsItem extends StatelessWidget {
   final TeacherProgramDetailsModel model;
+  final GetProgramEntities? dataModel;
   final int index;
+  final int listIndex;
   const TeacherProgramDetailsItem({
     super.key,
     required this.model,
+    required this.dataModel,
     required this.index,
+    required this.listIndex,
   });
 
   @override
@@ -32,15 +37,8 @@ class TeacherProgramDetailsItem extends StatelessWidget {
           ),
           4.ph,
           index == 2
-              ? TextedContainer(
-                  width: 65.w,
-                  height: 26.h,
-                  radius: 55.r,
-                  text: "مكتمل",
-                  containerColor: MainColors.lightgreenColor,
-                  textColor: MainColors.greenTeal,
-                  fontSize: 12,
-                )
+              ? ProgramStatusWidget(
+                  state: "${dataModel?.data?[listIndex].sessionType}")
               : Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -48,8 +46,10 @@ class TeacherProgramDetailsItem extends StatelessWidget {
                     SvgPicture.asset(
                       model.icon,
                       fit: BoxFit.scaleDown,
-                      color: MainColors.blueTextColor,
-                      
+                      colorFilter: const ColorFilter.mode(
+                        MainColors.blueTextColor,
+                        BlendMode.srcIn,
+                      ),
                     ),
                     4.pw,
                     Text(
@@ -64,5 +64,49 @@ class TeacherProgramDetailsItem extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+class ProgramStatusWidget extends StatelessWidget {
+  const ProgramStatusWidget({
+    super.key,
+    required this.state,
+  });
+  final String state;
+  @override
+  Widget build(BuildContext context) {
+    switch (state) {
+      case "live":
+        return TextedContainer(
+          width: 65.w,
+          height: 26.h,
+          radius: 55.r,
+          text: "حاليا",
+          containerColor: MainColors.lightgreenColor,
+          textColor: MainColors.greenTeal,
+          fontSize: 12,
+        );
+      case "completed":
+        return TextedContainer(
+          width: 65.w,
+          height: 26.h,
+          radius: 55.r,
+          text: "مكتمل",
+          containerColor: MainColors.lightgreenColor,
+          textColor: MainColors.greenTeal,
+          fontSize: 12,
+        );
+
+      default:
+        return TextedContainer(
+          width: 65.w,
+          height: 26.h,
+          radius: 55.r,
+          text: "مشكلة",
+          containerColor: MainColors.lightgreenColor,
+          textColor: MainColors.greenTeal,
+          fontSize: 12,
+        );
+    }
   }
 }

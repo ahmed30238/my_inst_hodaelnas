@@ -1,18 +1,26 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
+import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/component/teacher_report_bottom_sheet_design.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_state.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/participating_student_container.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_bottom_sheet.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_chat.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_data_modal_sheet.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_test_view.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/sudent_delivey_view.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_stats.dart';
+import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/model/persona_model.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/widgets/persona_list_tile.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -34,6 +42,19 @@ class _StudentDataViewState extends State<StudentDataView>
 
   @override
   Widget build(BuildContext context) {
+    List<Widget> screens = [
+      TimeTable(
+        model: HomePageCubit.get(context).model,
+      ),
+      StatsArea(
+        chartData: chartData,
+        gradientColors: gradientColors,
+      ),
+      const StudentTest(),
+      const StudentDeliveries(),
+      const Text("Reports"),
+      const Chat(),
+    ];
     var cubit = StudentDataCubit.get(context);
     return Scaffold(
       appBar: CustomAppBar(
@@ -83,13 +104,18 @@ class _StudentDataViewState extends State<StudentDataView>
                     return CustomTabBar(
                       tabs: List.generate(
                         cubit.tabs.length,
-                        (index) => Text(
-                          cubit.tabs[index],
-                          style: MainTextStyle.boldTextStyle(
-                            fontSize: 12,
-                            color: MainColors.grayTextColors,
-                          ),
-                        ),
+                        (index) {
+                          bool isSelected = cubit.controller.index == index;
+                          return Text(
+                            cubit.tabs[index],
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 12,
+                              color: isSelected
+                                  ? MainColors.blueTextColor
+                                  : MainColors.grayTextColors,
+                            ),
+                          );
+                        },
                       ),
                       controller: cubit.controller,
                     );
@@ -98,8 +124,7 @@ class _StudentDataViewState extends State<StudentDataView>
                 8.ph,
                 BlocBuilder(
                   bloc: cubit,
-                  builder: (context, state) =>
-                      cubit.screens[cubit.controller.index],
+                  builder: (context, state) => screens[cubit.controller.index],
                 )
               ],
             ),
@@ -131,5 +156,3 @@ class _StudentDataViewState extends State<StudentDataView>
     );
   }
 }
-
-

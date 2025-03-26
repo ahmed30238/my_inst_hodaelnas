@@ -25,7 +25,7 @@ class CustomContainerButton extends StatelessWidget {
           width: index == 1 ? 122.w : 80.w,
           height: 26.h,
           decoration: BoxDecoration(
-            color: changeLectureTypeCases(index).buttonColor,
+            color: changeLectureTypeCases("pending").buttonColor,
             borderRadius: BorderRadius.circular(32.r),
           ),
           child: Padding(
@@ -33,7 +33,7 @@ class CustomContainerButton extends StatelessWidget {
             child: Center(
               child: FittedBox(
                 child: Text(
-                  changeLectureTypeCases(index).buttonText,
+                  changeLectureTypeCases("pending").buttonText,
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
                     color: Colors.white,

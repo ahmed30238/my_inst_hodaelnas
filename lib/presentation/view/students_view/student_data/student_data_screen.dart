@@ -1,16 +1,25 @@
 import 'package:badges/badges.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
+import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/component/under_list_container_btn.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
 import 'package:eazifly/presentation/view/account_data/widgets/profile_image_widget.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
+import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/deliveries_body.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/exam_body.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/lecture_details_container.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/notes_body.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/report_body.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/row_text.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -22,17 +31,26 @@ class StudentDataScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    List<Widget> screens = [
+      StatsArea(
+        chartData: chartData,
+        gradientColors: gradientColors,
+      ),
+      TimeTable(
+        separatorPadding: 8.h,
+        model: HomePageCubit.get(context).model,
+      ),
+      const ExamBodyWidget(),
+      const DeliveriesBodyWidget(),
+      const ReportBody(),
+      const NotesBodyWidget(),
+    ];
     var cubit = StudentsCubit.get(context);
-    // log(" this is null data ?${cubit.userProfileEntities!}");
-    // log(" this is null data ?${cubit.userProfileEntities!}");
-    // log(" this is null data ?${cubit.userProfileEntities!}");
 
     return BlocBuilder(
       bloc: cubit,
       builder: (context, state) {
         var user = cubit.userProfileEntities?.data?.user;
-        var program = cubit.userProfileEntities?.data?.program;
-      
 
         return Scaffold(
           appBar: CustomAppBar(
@@ -150,13 +168,13 @@ class StudentDataScreen extends StatelessWidget {
                       },
                     ),
                     //! tabrbar body screens
-                    8.ph,
-                    BlocBuilder<StudentsCubit, StudentsState>(
-                      bloc: cubit,
-                      builder: (context, state) {
-                        return cubit.screens[cubit.controller.index];
-                      },
-                    ),
+                    8.ph, screens[cubit.controller.index],
+                    // BlocBuilder<StudentsCubit, StudentsState>(
+                    //   bloc: cubit,
+                    //   builder: (context, state) {
+                    //     return
+                    //   },
+                    // ),
                   ],
                 ),
               ),

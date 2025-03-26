@@ -30,6 +30,7 @@ class CheckedBoxTeacherProgramContainer extends StatelessWidget {
         ),
         2.pw,
         TeacherProgramContainer(
+          index: index,
           onTap: () {},
         ),
       ],

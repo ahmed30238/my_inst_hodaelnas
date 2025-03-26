@@ -1,9 +1,4 @@
-import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/presentation/controller/courses/courese_state.dart';
-import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
-import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_test_view.dart';
-import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -28,12 +23,5 @@ class CoureseCubit extends Cubit<CoureseState> {
     "الإمتحانات",
     "الإحصائيات",
   ];
-  List<Widget> screens = [
-    const TimeTable(),
-    const StudentTest(),
-    StatsArea(
-      chartData: chartData,
-      gradientColors: gradientColors,
-    ),
-  ];
+
 }
