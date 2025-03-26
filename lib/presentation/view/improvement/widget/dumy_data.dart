@@ -1,5 +1,3 @@
-import 'package:eazifly/core/images/my_images.dart';
-
 class TeacherProgramDetailsModel {
   final String title;
   final String subTitle;
@@ -12,20 +10,4 @@ class TeacherProgramDetailsModel {
   });
 }
 
-var teacherProgramDetailsList = [
-  TeacherProgramDetailsModel(
-    title: "عدد الطلاب",
-    subTitle: "19 طالب",
-    icon: MyImages.peopleColored,
-  ),
-  TeacherProgramDetailsModel(
-    title: "سعر الساعة ",
-    subTitle: "120 ج.م",
-    icon: MyImages.cash,
-  ),
-  TeacherProgramDetailsModel(
-    title: "حالة البرنامج",
-    subTitle: "subTitle",
-    icon: MyImages.community,
-  ),
-];
+

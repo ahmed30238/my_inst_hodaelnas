@@ -41,16 +41,16 @@ class SessionsDatumEntities {
   @JsonKey(name: "session_assignments")
   List<dynamic>? sessionAssignments;
   SessionsDatumEntities({
-   required this.id,
-   required this.instructor,
-   required this.user,
-   required this.meetingUrl,
-   required this.sessionDate,
-   required this.sessionTime,
-   required this.sessionDatetime,
-   required this.duration,
-   required this.program,
-   required this.status,
-   required this.sessionAssignments,
+    required this.id,
+    required this.instructor,
+    required this.user,
+    required this.meetingUrl,
+    required this.sessionDate,
+    required this.sessionTime,
+    required this.sessionDatetime,
+    required this.duration,
+    required this.program,
+    required this.status,
+    required this.sessionAssignments,
   });
 }

@@ -4,20 +4,24 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class LectureDetailsContainerUpperSide extends StatelessWidget {
   final bool? isNextLect;
+  final ShowUserProfileEntities model;
 
   const LectureDetailsContainerUpperSide({
     super.key,
     this.isNextLect = false,
+    required this.model
   });
 
   @override
   Widget build(BuildContext context) {
+    var program = model.data?.program;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 8.w),
       child: SizedBox(
@@ -75,7 +79,7 @@ class LectureDetailsContainerUpperSide extends StatelessWidget {
                       child: Text.rich(
                         TextSpan(children: [
                           TextSpan(
-                            text: "14 ساعة",
+                            text: "${program?.nextSession} ساعة",
                             style: MainTextStyle.boldTextStyle(
                               fontSize: 12,
                               color: MainColors.blueTextColor,

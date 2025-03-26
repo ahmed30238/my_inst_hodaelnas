@@ -34,6 +34,7 @@ class LectureDetailsContainer extends StatelessWidget {
         children: [
           LectureDetailsContainerUpperSide(
             isNextLect: isNextLect,
+            model: model,
           ),
           const CustomHorizontalDivider(),
           10.ph,

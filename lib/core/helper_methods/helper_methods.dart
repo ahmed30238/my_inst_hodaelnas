@@ -8,12 +8,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 
-TimeTableModel changeLectureTypeCases(int index) {
-  switch (index) {
-    case 0:
-      return timeTableChars[index];
-    case 1:
-      return timeTableChars[index];
+TimeTableModel changeLectureTypeCases(String state) {
+  switch (state) {
+    case "pending":
+      return timeTableChars[0];
+    case "finished":
+      return timeTableChars[1];
 
     default:
       return TimeTableModel(
@@ -56,7 +56,7 @@ Future<XFile?> pickImageFromGallery() async {
   return image;
 }
 
-void back (context) => Navigator.pop(context);
+void back(context) => Navigator.pop(context);
 
 Future<List<XFile>?> pickMultiImageFromGallery() async {
   final ImagePicker picker = ImagePicker();

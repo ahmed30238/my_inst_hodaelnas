@@ -1,4 +1,5 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/view/improvement/widget/reversed_texts.dart';
 import 'package:eazifly/presentation/view/improvement/widget/show_details_container.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
@@ -38,9 +39,11 @@ class PeerSupport extends StatelessWidget {
               separatorBuilder: (context, index) => 8.ph,
               // shrinkWrap: true,
               // physics: const NeverScrollableScrollPhysics(),
-              itemBuilder: (context, index) =>
-                  LectureTimeTableContainer(index: index),
-              itemCount: 7,
+              itemBuilder: (context, index) => LectureTimeTableContainer(
+                index: index,
+                model: HomePageCubit.get(context).model,
+              ),
+              itemCount: HomePageCubit.get(context).model?.data?.length ?? 0,
             ),
           ),
         ],
@@ -48,5 +51,3 @@ class PeerSupport extends StatelessWidget {
     );
   }
 }
-
-

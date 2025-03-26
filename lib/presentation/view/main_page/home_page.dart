@@ -3,18 +3,34 @@ import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_state.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/dummy_data.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  @override
+  void initState() {
+    HomePageCubit.get(context).getSessions();
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    var cubit = HomePageCubit.get(context);
+    // var sessios = HomePageCubit.get(context).getMySessionsEntities;
     return Column(
       children: [
         16.ph,
@@ -66,41 +82,59 @@ class HomePage extends StatelessWidget {
         ),
         36.ph,
         Expanded(
-          child: ListView(
-            physics: const BouncingScrollPhysics(),
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "جدول المحاضرات",
-                      style: MainTextStyle.boldTextStyle(fontSize: 14),
+          child: BlocBuilder(
+            bloc: cubit,
+            builder: (context, state) {
+              return ListView(
+                physics: const BouncingScrollPhysics(),
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          "جدول المحاضرات",
+                          style: MainTextStyle.boldTextStyle(fontSize: 14),
+                        ),
+                        Text(
+                          "عرض الكل",
+                          style: MainTextStyle.boldTextStyle(fontSize: 12),
+                        ),
+                      ],
                     ),
-                    Text(
-                      "عرض الكل",
-                      style: MainTextStyle.boldTextStyle(fontSize: 12),
-                    ),
-                  ],
-                ),
-              ),
-              12.ph,
-              ListView.separated(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) => Column(
-                  children: [
-                    LectureTimeTableContainer(
-                      index: index,
-                    ),
-                    index == 5 ? 10.ph : 0.ph,
-                  ],
-                ),
-                separatorBuilder: (context, index) => 10.ph,
-                itemCount: 6,
-              )
-            ],
+                  ),
+                  12.ph,
+                  BlocBuilder<HomePageCubit, HomePageState>(
+                    builder: (context, state) {
+                      return state is GetSessionsSuccessState
+                          ? ListView.separated(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemBuilder: (context, index) => Column(
+                                children: [
+                                  LectureTimeTableContainer(
+                                    index: index,
+                                    model: state.getMySessionsEntities,
+                                  ),
+                                  index ==
+                                          state.getMySessionsEntities?.data
+                                              ?.length
+                                      ? 10.ph
+                                      : 0.ph,
+                                ],
+                              ),
+                              separatorBuilder: (context, index) => 10.ph,
+                              itemCount:
+                                  state.getMySessionsEntities?.data?.length ??
+                                      2,
+                            )
+                          : const Text("Loader");
+                    },
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ],

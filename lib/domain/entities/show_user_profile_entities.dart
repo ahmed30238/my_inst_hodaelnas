@@ -22,7 +22,7 @@ class UserProfileDataEntities {
   @JsonKey(name: "renew_date")
   DateTime? renewDate;
   @JsonKey(name: "program")
-  GetProgramsModel? program;
+  UserProgramsModel? program;
   UserProfileDataEntities({
     this.user,
     this.renewDate,

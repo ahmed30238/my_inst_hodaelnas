@@ -17,8 +17,4 @@ List<String> lecturetextList = [
   "مدة المحاضرة",
   "الطلاب",
 ];
-List<String> lectureDetailsList = [
-  "12:45 PM",
-  "30 دقيقة",
-  "+9",
-];
+

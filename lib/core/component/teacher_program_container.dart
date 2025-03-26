@@ -1,29 +1,53 @@
 import 'package:eazifly/core/component/image_conainer.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/presentation/view/improvement/widget/dumy_data.dart';
 import 'package:eazifly/presentation/view/improvement/widget/teacher_program_details_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TeacherProgramContainer extends StatelessWidget {
+  final GetProgramEntities? model;
   final double? width;
   final VoidCallback onTap;
   final double? elevation;
+  final int index;
   const TeacherProgramContainer({
     super.key,
     this.width,
-   required this.onTap,
+    required this.onTap,
     this.elevation,
+    this.model,
+    required this.index,
   });
 
   @override
   Widget build(BuildContext context) {
+    var teacherProgramDetailsList = [
+      TeacherProgramDetailsModel(
+        title: "عدد الطلاب",
+        subTitle: "${model?.data?[index].limitUsers} طالب",
+        icon: MyImages.peopleColored,
+      ),
+      TeacherProgramDetailsModel(
+        title: "سعر الساعة ",
+        subTitle: "${model?.data?[index].currentSubscription} ج.م",
+        icon: MyImages.cash,
+      ),
+      TeacherProgramDetailsModel(
+        title: "حالة البرنامج",
+        subTitle: "subTitle",
+        icon: MyImages.community,
+      ),
+    ];
+    var pogram = model?.data?[index];
     return InkWell(
       onTap: onTap,
       child: Material(
-        elevation:elevation?? 3.r,
+        elevation: elevation ?? 3.r,
         clipBehavior: Clip.antiAliasWithSaveLayer,
         borderRadius: BorderRadius.circular(16.r),
         color: MainColors.white,
@@ -39,7 +63,7 @@ class TeacherProgramContainer extends StatelessWidget {
           ),
           child: Column(
             children: [
-              // 20.ph, //image top pading
+              // 20.ph, //image top padding
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: SizedBox(
@@ -47,10 +71,14 @@ class TeacherProgramContainer extends StatelessWidget {
                   child: Row(
                     children: [
                       // 12.ph,
-                      const ImageContainer(),
+                      ImageContainer(
+                        image: pogram?.image,
+                        containerHeight: 32.h,
+                        containerWidth: 48.w,
+                      ),
                       8.pw,
                       Text(
-                        'الرياضيات للصف السادس الإبتدائي',
+                        model?.data?[index].slug ?? "",
                         style: MainTextStyle.boldTextStyle(
                           color: MainColors.blackText,
                           fontSize: 14,
@@ -71,6 +99,8 @@ class TeacherProgramContainer extends StatelessWidget {
                     3,
                     (index) => TeacherProgramDetailsItem(
                       model: teacherProgramDetailsList[index],
+                      dataModel: model,
+                      listIndex: this.index,
                       index: index,
                     ),
                   ),
