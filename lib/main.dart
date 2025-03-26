@@ -62,8 +62,8 @@ class MyApp extends StatelessWidget {
                       : RoutePaths.loginPath,
                   locale: const Locale("ar"),
                   supportedLocales: const [
-                    Locale("ar"), // Arabic
-                    Locale('en'), // English
+                    Locale("ar"), 
+                    Locale('en'), 
                   ],
 
                   localizationsDelegates: const [

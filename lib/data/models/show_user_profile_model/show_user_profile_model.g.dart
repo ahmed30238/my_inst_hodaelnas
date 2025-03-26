@@ -34,7 +34,7 @@ UserProfileDataModel _$UserProfileDataModelFromJson(
           : DateTime.parse(json['renew_date'] as String)
       ..program = json['program'] == null
           ? null
-          : GetProgramsModel.fromJson(json['program'] as Map<String, dynamic>);
+          : UserProgramsModel.fromJson(json['program'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$UserProfileDataModelToJson(
         UserProfileDataModel instance) =>
