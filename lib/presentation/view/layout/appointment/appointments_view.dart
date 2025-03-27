@@ -5,6 +5,7 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_state.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/view/layout/appointment/widgets/arrow_forward_backward_item.dart';
 import 'package:eazifly/presentation/view/layout/appointment/widgets/calender_item.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
@@ -87,9 +88,10 @@ class AppointmentView extends StatelessWidget {
             child: ListView.separated(
               itemBuilder: (context, index) => LectureTimeTableContainer(
                 index: index,
+                model: HomePageCubit.get(context).model,
               ),
               separatorBuilder: (context, index) => 8.ph,
-              itemCount: 6,
+              itemCount: HomePageCubit.get(context).model?.data?.length ?? 0,
             ),
           ),
         ],

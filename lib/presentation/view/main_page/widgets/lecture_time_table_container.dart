@@ -22,8 +22,8 @@ class LectureTimeTableContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     List<String> lectureDetailsList = [
-      "${model?.data?[index].sessionTime?.substring(0,5)}",
-       "${model?.data![index].duration} دقيقة",
+      "${model?.data?[index].sessionTime?.substring(0, 5)}",
+      "${model?.data![index].duration} دقيقة",
       "+9",
     ];
     return Row(
