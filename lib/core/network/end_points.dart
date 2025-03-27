@@ -11,5 +11,7 @@ class EndPoints {
       "user/feedback/destroy/$id";
   static const postFeedBack = "user/feedback/store";
   static String getquestions({required int id}) => "question/show/$id";
+  static const postQuestion = "question/store";
+  static const changeQuestionStatus = "change/question/status";
   static const login = "login";
 }

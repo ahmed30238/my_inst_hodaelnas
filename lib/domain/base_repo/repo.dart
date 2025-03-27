@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
+import 'package:eazifly/domain/entities/change_question_status_entities.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
@@ -8,6 +9,7 @@ import 'package:eazifly/domain/entities/get_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
 import 'package:eazifly/domain/entities/post_feedback_entities.dart';
+import 'package:eazifly/domain/entities/post_question_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 
 abstract class BaseRepository {
@@ -33,4 +35,61 @@ abstract class BaseRepository {
   Future<Either<Failure, GetQuestionsEntities>> getQuestions({
     required int programId,
   });
+  Future<Either<Failure, PostQuestionEntities>> postQuestions({
+    required PostQuestionToJsonData data,
+  });
+  Future<Either<Failure, ChangeQuestionStatusEntities>> changeQuestionsStatus({
+    required int questionId,
+    required String status,
+  });
+}
+
+class PostQuestionToJsonData {
+  final String type;
+  final String level;
+  final num mark;
+  final int programId;
+  final String arTitle;
+  final String enTitle;
+  final List<QuestionOptions> options;
+
+  PostQuestionToJsonData({
+    required this.type,
+    required this.level,
+    required this.mark,
+    required this.programId,
+    required this.arTitle,
+    required this.enTitle,
+    required this.options,
+  });
+
+  Map<String, dynamic> toJson() => {
+        "type": type,
+        "level": level,
+        "mark": mark,
+        "program_id": programId,
+        "ar": {"title": arTitle},
+        "en": {"title": enTitle},
+        "options": options.map((option) => option.toJson()).toList(),
+      };
+}
+
+class QuestionOptions {
+  final String optionStatus;
+  final String arTitle;
+  final String enTitle;
+
+  QuestionOptions({
+    required this.optionStatus,
+    required this.arTitle,
+    required this.enTitle,
+  });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'option_status': optionStatus,
+      'ar': {"title": arTitle},
+      'en': {"title": arTitle},
+    };
+  }
 }
