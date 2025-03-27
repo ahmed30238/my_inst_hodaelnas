@@ -40,7 +40,9 @@ class LayoutCubit extends Cubit<LayoutState> {
     ),
     BlocProvider(
       create: (context) => AppointmentsCubit(),
-      child: const AppointmentView(),
+      child: const AppointmentView(
+        
+      ),
     )
   ];
   var bottomNavigationBarItem = [

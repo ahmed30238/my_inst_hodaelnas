@@ -30,7 +30,9 @@ class _NotificationViewState extends State<NotificationView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AccountDataAppbar(),
+      appBar: AccountDataAppbar(
+        onTap: () => Navigator.pop(context),
+      ),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         children: [
