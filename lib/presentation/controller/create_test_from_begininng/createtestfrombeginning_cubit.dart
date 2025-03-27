@@ -6,13 +6,14 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   static CreateTestFromBeginningCubit get(context) => BlocProvider.of(context);
 
   List<String> chosenType = [];
-List<String> difficultyLevel = [];
+  List<String> difficultyLevel = [];
 
   int qTypeIndex = 0;
   void changeQTypeIndex(int index) {
     qTypeIndex = index;
     emit(ChangeIndexState());
   }
+
   int difficultyRateIndex = 0;
   void changeDifficultyRateIndex(int index) {
     difficultyRateIndex = index;

@@ -17,10 +17,22 @@ class GetSessionsSuccessState extends HomePageState {
 }
 
 class GetSessionsLoadingState extends HomePageState {}
+
 class GetQuestionsSuccessState extends HomePageState {}
+
 class GetQuestionsErrorState extends HomePageState {
   final String errorMessage;
 
   GetQuestionsErrorState({required this.errorMessage});
 }
+
 class GetQuestionsLoadingState extends HomePageState {}
+class PostQuestionsSuccessState extends HomePageState {}
+
+class PostQuestionsErrorState extends HomePageState {
+  final String errorMessage;
+
+  PostQuestionsErrorState({required this.errorMessage});
+}
+
+class PostQuestionsLoadingState extends HomePageState {}

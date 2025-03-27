@@ -11,9 +11,12 @@ import 'package:eazifly/data/models/get_my_sessions_model/get_my_sessions_model.
 import 'package:eazifly/data/models/get_my_students_model/get_my_students_model.dart';
 import 'package:eazifly/data/models/get_programs_model/get_programs_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/quiz/qustion/change_question_status_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
+import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/feedback_models/user_feedback_model/user_feedback_model.dart';
+import 'package:eazifly/domain/base_repo/repo.dart';
 
 abstract class BaseRemoteDataSource {
   Future<LoginModel> login(String email, String password);
@@ -26,6 +29,13 @@ abstract class BaseRemoteDataSource {
   });
   Future<GetQuestionsModel> getQuestions({
     required int programId,
+  });
+  Future<PostQuestionModel> postQuestions({
+    required PostQuestionToJsonData data,
+  });
+  Future<ChangeQuestionStatusModel> changeQuestionStatus({
+    required String status,
+    required int questionId,
   });
   Future<GetUserFeedbackModel> getUserFeedback({
     required int userId,
@@ -197,6 +207,47 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetQuestionsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<PostQuestionModel> postQuestions(
+      {required PostQuestionToJsonData data}) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.postQuestion,
+      data: FormData.fromMap(data.toJson()),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return PostQuestionModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<ChangeQuestionStatusModel> changeQuestionStatus(
+      {required String status, required int questionId}) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.changeQuestionStatus,
+      data: FormData.fromMap({
+        "status": status,
+        "question_id": questionId,
+      }),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return ChangeQuestionStatusModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

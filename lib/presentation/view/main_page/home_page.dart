@@ -107,7 +107,7 @@ class _HomePageState extends State<HomePage> {
                   12.ph,
                   BlocBuilder<HomePageCubit, HomePageState>(
                     builder: (context, state) {
-                      return state is GetSessionsSuccessState
+                      return cubit.model != null
                           ? ListView.separated(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
@@ -115,19 +115,15 @@ class _HomePageState extends State<HomePage> {
                                 children: [
                                   LectureTimeTableContainer(
                                     index: index,
-                                    model: state.getMySessionsEntities,
+                                    model: cubit.model,
                                   ),
-                                  index ==
-                                          state.getMySessionsEntities?.data
-                                              ?.length
+                                  index == cubit.model?.data?.length
                                       ? 10.ph
                                       : 0.ph,
                                 ],
                               ),
                               separatorBuilder: (context, index) => 10.ph,
-                              itemCount:
-                                  state.getMySessionsEntities?.data?.length ??
-                                      2,
+                              itemCount: cubit.model?.data?.length ?? 2,
                             )
                           : const Text("Loader");
                     },

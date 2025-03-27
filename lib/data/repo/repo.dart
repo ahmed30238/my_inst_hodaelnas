@@ -4,15 +4,17 @@ import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/data_source/remote_data_source.dart';
 import 'package:eazifly/data/models/feedback_models/delete_feed_back/delete_feedback.dart';
+import 'package:eazifly/data/models/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:eazifly/data/models/feedback_models/user_feedback_model/user_feedback_model.dart';
 import 'package:eazifly/data/models/get_my_sessions_model/get_my_sessions_model.dart';
 import 'package:eazifly/data/models/get_my_students_model/get_my_students_model.dart';
 import 'package:eazifly/data/models/get_programs_model/get_programs_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/quiz/qustion/change_question_status_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
+import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
-import 'package:eazifly/domain/entities/post_feedback_entities.dart';
 
 class Repositroy extends BaseRepository {
   BaseRemoteDataSource baseRemoteDataSource;
@@ -88,7 +90,7 @@ class Repositroy extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, PostFeedbackEntities>> postFeedback(
+  Future<Either<Failure, PostFeedbackModel>> postFeedback(
       {required int userId, required String feedback}) async {
     final result = await baseRemoteDataSource.postFeedback(
         userId: userId, feedback: feedback);
@@ -116,6 +118,31 @@ class Repositroy extends BaseRepository {
       {required int programId}) async {
     final result =
         await baseRemoteDataSource.getQuestions(programId: programId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, PostQuestionModel>> postQuestions(
+      {required PostQuestionToJsonData data}) async {
+    final result = await baseRemoteDataSource.postQuestions(data: data);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ChangeQuestionStatusModel>> changeQuestionsStatus(
+      {required int questionId, required String status}) async {
+    final result = await baseRemoteDataSource.changeQuestionStatus(
+      questionId: questionId,
+      status: status,
+    );
     try {
       return Right(result);
     } on ServerException catch (e) {

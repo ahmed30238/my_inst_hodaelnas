@@ -33,13 +33,24 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // HomePageCubit.get(context).postQuestion();
+
     // var lang = context.loc!;
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => ApplanuageCubit()..getAppLang()),
         BlocProvider(create: (context) => LayoutCubit()),
         BlocProvider(create: (context) => ImprovementCubit()),
-        BlocProvider(create: (context) => HomePageCubit(getMySessionsUsecase: sl(),getQuestionsUsecase: sl())),
+        BlocProvider(
+          create: (context) => HomePageCubit(
+            postQuestionUsecase: sl(),
+            getMySessionsUsecase: sl(),
+            getQuestionsUsecase: sl(),
+            changeQuestionStatusUsecase: sl(),
+          )
+            ..postQuestion()
+            ..changeQuestionStatus(),
+        ),
         // BlocProvider(create: (context) => ChatsCubit()),
         BlocProvider(create: (context) => WorkingScheduleCubit()),
         BlocProvider(create: (context) => LectureCubit()),
@@ -64,8 +75,8 @@ class MyApp extends StatelessWidget {
                       : RoutePaths.loginPath,
                   locale: const Locale("ar"),
                   supportedLocales: const [
-                    Locale("ar"), 
-                    Locale('en'), 
+                    Locale("ar"),
+                    Locale('en'),
                   ],
 
                   localizationsDelegates: const [
