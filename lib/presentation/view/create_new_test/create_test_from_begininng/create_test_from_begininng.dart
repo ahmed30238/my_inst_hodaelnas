@@ -12,7 +12,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CreateTestFromBegininng extends StatelessWidget {
-  const CreateTestFromBegininng({super.key});
+  // final TextEditingController controller;
+
+  const CreateTestFromBegininng({
+    super.key,
+    // required this.controller,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +44,8 @@ class CreateTestFromBegininng extends StatelessWidget {
                   btnWidth2: 50.w,
                 ),
                 8.ph,
-                const QuestionAreaItem(
+                QuestionAreaItem(
+                  controller: TextEditingController(),
                   qText:
                       "مثال :هذا النص هو مثال لنص يمكن أن يستبدل  مثال :هذا النص هو مثال لنص يمكن أن يستبدل ؟",
                 ),

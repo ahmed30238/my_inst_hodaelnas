@@ -15,6 +15,8 @@ import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
+import 'package:eazifly/domain/entities/get_program_question_entities.dart';
+import 'package:eazifly/domain/entities/update_question_entities.dart';
 
 class Repositroy extends BaseRepository {
   BaseRemoteDataSource baseRemoteDataSource;
@@ -115,9 +117,9 @@ class Repositroy extends BaseRepository {
 
   @override
   Future<Either<Failure, GetQuestionsModel>> getQuestions(
-      {required int programId}) async {
+      {required int questionId}) async {
     final result =
-        await baseRemoteDataSource.getQuestions(programId: programId);
+        await baseRemoteDataSource.getQuestions(questionId: questionId);
     try {
       return Right(result);
     } on ServerException catch (e) {
@@ -143,6 +145,30 @@ class Repositroy extends BaseRepository {
       questionId: questionId,
       status: status,
     );
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetProgramQuestionEntities>> getProgramQustions(
+      {required int programId}) async {
+    final result =
+        await baseRemoteDataSource.getProgramQuestions(programId: programId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, UpdateQuestionEntities>> updateQuestions(
+      {required PostQuestionToJsonData data, required int questionId}) async {
+    final result = await baseRemoteDataSource.updateQuestions(
+        data: data, questionId: questionId);
     try {
       return Right(result);
     } on ServerException catch (e) {

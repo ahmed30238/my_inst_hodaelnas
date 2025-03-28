@@ -12,8 +12,10 @@ import 'package:eazifly/data/models/get_my_students_model/get_my_students_model.
 import 'package:eazifly/data/models/get_programs_model/get_programs_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/change_question_status_model.dart';
+import 'package:eazifly/data/models/quiz/qustion/get_program_question_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
+import 'package:eazifly/data/models/quiz/qustion/update_question_model.dart';
 import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/feedback_models/user_feedback_model/user_feedback_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
@@ -28,10 +30,17 @@ abstract class BaseRemoteDataSource {
     required int programId,
   });
   Future<GetQuestionsModel> getQuestions({
+    required int questionId,
+  });
+  Future<GetProgramQuestionsModel> getProgramQuestions({
     required int programId,
   });
   Future<PostQuestionModel> postQuestions({
     required PostQuestionToJsonData data,
+  });
+  Future<UpdateQuestionsModel> updateQuestions({
+    required PostQuestionToJsonData data,
+    required int questionId,
   });
   Future<ChangeQuestionStatusModel> changeQuestionStatus({
     required String status,
@@ -201,9 +210,9 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetQuestionsModel> getQuestions({required int programId}) async {
+  Future<GetQuestionsModel> getQuestions({required int questionId}) async {
     var response =
-        await NetworkCall().get(path: EndPoints.getquestions(id: programId));
+        await NetworkCall().get(path: EndPoints.getquestions(id: questionId));
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetQuestionsModel.fromJson(response?.data);
@@ -248,6 +257,42 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return ChangeQuestionStatusModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetProgramQuestionsModel> getProgramQuestions(
+      {required int programId}) async {
+    var response = await NetworkCall()
+        .get(path: EndPoints.getProgramQuestionsEndPoint(programId: programId));
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetProgramQuestionsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<UpdateQuestionsModel> updateQuestions(
+      {required PostQuestionToJsonData data, required int questionId}) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.updateQuestion(questionId: questionId),
+      data: FormData.fromMap(data.toJson()),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return UpdateQuestionsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

@@ -14,4 +14,8 @@ class EndPoints {
   static const postQuestion = "question/store";
   static const changeQuestionStatus = "change/question/status";
   static const login = "login";
+  static String getProgramQuestionsEndPoint({required int programId}) =>
+      "questions/$programId";
+  static String updateQuestion({required int questionId}) =>
+      "question/update/$questionId";
 }

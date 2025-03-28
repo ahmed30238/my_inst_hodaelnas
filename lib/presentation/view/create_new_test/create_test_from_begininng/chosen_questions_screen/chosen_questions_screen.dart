@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
@@ -31,6 +33,7 @@ class ChosenQuestionsScreen extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) =>
                       ChosenQusetionAndAnswerContainer(
+                    controller: cubit.questionController,
                     difficultyLevel: cubit.difficultyLevel[index],
                     qType: cubit.chosenType[index],
                   ),
@@ -63,7 +66,10 @@ class ChosenQuestionsScreen extends StatelessWidget {
             color: MainColors.white,
             child: CustomElevatedButton(
               text: "نشر",
-              onPressed: () {},
+              onPressed: () {
+                log("tapped");
+                cubit.postQuestion();
+              },
               radius: 16,
               color: MainColors.blueTextColor,
             ),

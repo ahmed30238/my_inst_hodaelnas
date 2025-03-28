@@ -9,11 +9,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TrueFalseQuestionAreaWidget extends StatelessWidget {
   final String? symbol;
+  final TextEditingController controller;
 
   final List<Widget> choices;
   const TrueFalseQuestionAreaWidget({
     super.key,
     required this.choices,
+    required this.controller,
     this.symbol,
   });
 
@@ -28,7 +30,10 @@ class TrueFalseQuestionAreaWidget extends StatelessWidget {
           btnWidth2: 69.w,
         ),
         8.ph,
-        const QuestionAreaItem(qText: "الماء يتجمد عند درجة صفر مئوية"),
+        QuestionAreaItem(
+          qText: "الماء يتجمد عند درجة صفر مئوية",
+          controller: controller,
+        ),
         16.ph,
         const Align(alignment: Alignment.topRight, child: AnswerTextWidget()),
         8.ph,

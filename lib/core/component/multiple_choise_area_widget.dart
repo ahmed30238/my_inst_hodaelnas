@@ -8,8 +8,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class MultipleChoiseAreaWidget extends StatelessWidget {
+  final TextEditingController controller;
   const MultipleChoiseAreaWidget({
     super.key,
+    required this.controller,
     required this.choices,
   });
 
@@ -25,8 +27,9 @@ class MultipleChoiseAreaWidget extends StatelessWidget {
           btnWidth2: 90.w,
           btnWidth1: 117.w,
         ),
-        const QuestionAreaItem(
+         QuestionAreaItem(
           qText: "ما هو أكبر كوكب في المجموعة الشمسية؟",
+          controller: controller,
         ),
         16.ph,
         const Align(alignment: Alignment.topRight, child: AnswerTextWidget()),

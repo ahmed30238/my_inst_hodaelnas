@@ -4,6 +4,7 @@ import 'package:eazifly/domain/entities/change_question_status_entities.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
+import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/entities/get_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
@@ -11,6 +12,7 @@ import 'package:eazifly/domain/entities/login_entities.dart';
 import 'package:eazifly/domain/entities/post_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_question_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
+import 'package:eazifly/domain/entities/update_question_entities.dart';
 
 abstract class BaseRepository {
   Future<Either<Failure, LoginEntities>> login(
@@ -33,14 +35,21 @@ abstract class BaseRepository {
     required int feedBackId,
   });
   Future<Either<Failure, GetQuestionsEntities>> getQuestions({
-    required int programId,
+    required int questionId,
   });
   Future<Either<Failure, PostQuestionEntities>> postQuestions({
     required PostQuestionToJsonData data,
   });
+  Future<Either<Failure, UpdateQuestionEntities>> updateQuestions({
+    required PostQuestionToJsonData data,
+    required int questionId,
+  });
   Future<Either<Failure, ChangeQuestionStatusEntities>> changeQuestionsStatus({
     required int questionId,
     required String status,
+  });
+  Future<Either<Failure, GetProgramQuestionEntities>> getProgramQustions({
+    required int programId,
   });
 }
 

@@ -9,9 +9,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ChosenQusetionAndAnswerContainer extends StatelessWidget {
   final String qType;
   final String difficultyLevel;
+  final TextEditingController controller;
+
   const ChosenQusetionAndAnswerContainer({
     super.key,
     required this.difficultyLevel,
+    required this.controller,
     required this.qType,
     // required this.cubit,
   });
@@ -31,7 +34,8 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
             btnWidth1: 60.w,
             btnWidth2: 60.h,
           ),
-          const QuestionAreaItem(
+          QuestionAreaItem(
+              controller: controller,
               qText:
                   "مثال :هذا النص هو مثال لنص يمكن أن يستبدل  مثال :هذا النص هو مثال لنص يمكن أن يستبدل ؟"),
           20.ph,

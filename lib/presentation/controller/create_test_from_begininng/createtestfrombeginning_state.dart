@@ -5,3 +5,41 @@ class CreatetestfrombeginningInitial extends CreatetestfrombeginningState {}
 class ChangeIndexState extends CreatetestfrombeginningState {}
 
 class ChangeDifficultyRateIndexState extends CreatetestfrombeginningState {}
+
+class GetQuestionsErrorState extends CreatetestfrombeginningState {
+  final String errorMessage;
+
+  GetQuestionsErrorState({required this.errorMessage});
+}
+
+class GetQuestionsLoadingState extends CreatetestfrombeginningState {}
+
+class PostQuestionsSuccessState extends CreatetestfrombeginningState {}
+
+class PostQuestionsErrorState extends CreatetestfrombeginningState {
+  final String errorMessage;
+
+  PostQuestionsErrorState({required this.errorMessage});
+}
+
+class PostQuestionsLoadingState extends CreatetestfrombeginningState {}
+
+class GetProgramQuestionsSuccessState extends CreatetestfrombeginningState {}
+
+class GetProgramQuestionsErrorState extends CreatetestfrombeginningState {
+  final String errorMessage;
+
+  GetProgramQuestionsErrorState({required this.errorMessage});
+}
+
+class GetProgramQuestionsLoadingState extends CreatetestfrombeginningState {}
+
+class UpdateQuestionsLoadingState extends CreatetestfrombeginningState {}
+
+class UpdateQuestionsErrorState extends CreatetestfrombeginningState {
+  final String errorMessage;
+
+  UpdateQuestionsErrorState({required this.errorMessage});
+}
+
+class UpdateQuestionsSuccessState extends CreatetestfrombeginningState {}
