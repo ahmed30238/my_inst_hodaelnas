@@ -20,6 +20,7 @@ class GetSessionsLoadingState extends HomePageState {}
 
 class GetQuestionsSuccessState extends HomePageState {}
 
+//!  ################# Question States #################
 class GetQuestionsErrorState extends HomePageState {
   final String errorMessage;
 
@@ -27,12 +28,33 @@ class GetQuestionsErrorState extends HomePageState {
 }
 
 class GetQuestionsLoadingState extends HomePageState {}
-class PostQuestionsSuccessState extends HomePageState {}
 
-class PostQuestionsErrorState extends HomePageState {
+// class PostQuestionsSuccessState extends HomePageState {}
+
+// class PostQuestionsErrorState extends HomePageState {
+//   final String errorMessage;
+
+//   PostQuestionsErrorState({required this.errorMessage});
+// }
+
+// class PostQuestionsLoadingState extends HomePageState {}
+
+class GetProgramQuestionsSuccessState extends HomePageState {}
+
+class GetProgramQuestionsErrorState extends HomePageState {
   final String errorMessage;
 
-  PostQuestionsErrorState({required this.errorMessage});
+  GetProgramQuestionsErrorState({required this.errorMessage});
 }
 
-class PostQuestionsLoadingState extends HomePageState {}
+class GetProgramQuestionsLoadingState extends HomePageState {}
+
+// class UpdateQuestionsLoadingState extends HomePageState {}
+
+// class UpdateQuestionsErrorState extends HomePageState {
+//   final String errorMessage;
+
+//   UpdateQuestionsErrorState({required this.errorMessage});
+// }
+
+// class UpdateQuestionsSuccessState extends HomePageState {}

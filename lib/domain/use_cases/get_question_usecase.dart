@@ -15,7 +15,7 @@ class GetQuestionUsecase
   @override
   Future<Either<Failure, GetQuestionsEntities>> call(
       {required GetQuestionsParameters parameter}) async {
-    return await baseRepository.getQuestions(programId: parameter.programId);
+    return await baseRepository.getQuestions(questionId: parameter.programId);
   }
 }
 

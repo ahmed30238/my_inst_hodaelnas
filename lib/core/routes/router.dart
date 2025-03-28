@@ -187,7 +187,10 @@ class AppRouter {
       case RoutePaths.createTestFromBegininng:
         return createRoute(
           BlocProvider(
-            create: (context) => CreateTestFromBeginningCubit(),
+            create: (context) => CreateTestFromBeginningCubit(
+              postQuestionUsecase: sl(),
+              updateQuestionUsecase: sl(),
+            ),
             child: const CreateTestFromBegininng(),
           ),
         );

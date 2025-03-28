@@ -54,11 +54,12 @@ class ExamView extends StatelessWidget {
                   style: MainTextStyle.boldTextStyle(fontSize: 14),
                 ),
                 8.ph,
-                const EssayQuestionWidget(),
+                EssayQuestionWidget(controller: TextEditingController(),),
                 32.ph,
                 BlocBuilder(
                   bloc: cubit,
                   builder: (context, state) => MultipleChoiseAreaWidget(
+                    controller: TextEditingController(),
                     choices: List.generate(
                       answersSymbols.length,
                       (index) {
@@ -80,6 +81,7 @@ class ExamView extends StatelessWidget {
                 BlocBuilder(
                   bloc: cubit,
                   builder: (context, state) => TrueFalseQuestionAreaWidget(
+                    controller: TextEditingController(),
                     choices: List.generate(
                       2,
                       (index) {

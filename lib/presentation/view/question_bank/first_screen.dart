@@ -26,9 +26,12 @@ class FirstScreen extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               children: [
                 32.ph,
-                const EssayQuestionWidget(),
+                 EssayQuestionWidget(
+                  controller: TextEditingController(),
+                 ),
                 32.ph,
                 MultipleChoiseAreaWidget(
+                  controller: TextEditingController(),
                   choices: List.generate(
                     answersSymbols.length,
                     (index) {
@@ -47,6 +50,7 @@ class FirstScreen extends StatelessWidget {
                 ),
                 32.ph,
                 TrueFalseQuestionAreaWidget(
+                  controller: TextEditingController(),
                   choices: List.generate(
                     2,
                     (index) {

@@ -43,15 +43,17 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => ImprovementCubit()),
         BlocProvider(
           create: (context) => HomePageCubit(
-            postQuestionUsecase: sl(),
+            // postQuestionUsecase: sl(),
             getMySessionsUsecase: sl(),
-            getQuestionsUsecase: sl(),
-            changeQuestionStatusUsecase: sl(),
+            // getQuestionsUsecase: sl(),
+            // changeQuestionStatusUsecase: sl(),
+            getProgramQuestionUsecase: sl(),
+            // updateQuestionUsecase: sl(),
           )
-            ..postQuestion()
-            ..changeQuestionStatus(),
+            // ..postQuestion()
+            // ..changeQuestionStatus()
+            ..getProgramQuestion(),
         ),
-        // BlocProvider(create: (context) => ChatsCubit()),
         BlocProvider(create: (context) => WorkingScheduleCubit()),
         BlocProvider(create: (context) => LectureCubit()),
       ],

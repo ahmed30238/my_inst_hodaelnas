@@ -5,8 +5,10 @@ import 'package:eazifly/presentation/view/question_bank/text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 class EssayQuestionWidget extends StatelessWidget {
+  final TextEditingController controller;
   const EssayQuestionWidget({
     super.key,
+    required this.controller,
   });
 
   @override
@@ -20,12 +22,14 @@ class EssayQuestionWidget extends StatelessWidget {
           text1Btn: "مقالي",
           text2Btn: "متوسط",
         ),
-        const QuestionAreaItem(
+        QuestionAreaItem(
           qText: "ما هي أهم العوامل المؤثرة في التغير المناخي ؟",
+          controller: controller,
         ),
         16.ph,
         const AnswerTextWidget(),
-        const QuestionAreaItem(
+         QuestionAreaItem(
+          controller: controller,
           qText:
               "لتغير المناخي هو ظاهرة معقدة تتأثر بعدة عوامل رئيسية، تشمل  انبعاثات الغازات الدفيئة ....",
         ),
