@@ -107,3 +107,15 @@ var difficultAverageLIst = [
   "صعب",
   "صعب جدا",
 ];
+var qTypesListEn = [
+  "text",
+  "multiple_choice",
+  "true_false",
+];
+var difficultAverageLIstEn = [
+  "very_easy",
+  "easy",
+  "medium",
+  "hard",
+  "very_hard",
+];

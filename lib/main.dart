@@ -9,6 +9,7 @@ import 'package:eazifly/presentation/controller/language/applanuage_cubit.dart';
 import 'package:eazifly/presentation/controller/language/applanuage_state.dart';
 import 'package:eazifly/presentation/controller/layout/layout_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
+import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -55,6 +56,7 @@ class MyApp extends StatelessWidget {
             ..getProgramQuestion(),
         ),
         BlocProvider(create: (context) => WorkingScheduleCubit()),
+        BlocProvider(create: (context) => ProgramsCubit(getProgramsUseCase: sl())),
         BlocProvider(create: (context) => LectureCubit()),
       ],
       child: ScreenUtilInit(
