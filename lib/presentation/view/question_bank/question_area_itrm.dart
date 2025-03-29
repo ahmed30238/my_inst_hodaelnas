@@ -1,16 +1,17 @@
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
-import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuestionAreaItem extends StatelessWidget {
   final String qText;
   final TextEditingController controller;
+  final bool? enabled;
   final double? minHeight;
   const QuestionAreaItem({
     required this.qText,
     required this.controller,
+    this.enabled = false,
     this.minHeight,
     super.key,
   });
@@ -32,9 +33,12 @@ class QuestionAreaItem extends StatelessWidget {
           controller: controller,
           hintText: qText,
           borderColor: MainColors.transparentColor,
-          // enabledBorder: OutlineInputBorder(
-
-          // ),
+          enabledBorder: null,
+          border: null,
+          disabledBorder: null,
+          focusedBorder: null,
+          
+          enabled: enabled,
         ),
       ),
     );

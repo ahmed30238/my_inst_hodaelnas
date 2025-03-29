@@ -13,6 +13,7 @@ class EndPoints {
   static String getquestions({required int id}) => "question/show/$id";
   static const postQuestion = "question/store";
   static const changeQuestionStatus = "change/question/status";
+  static const postQuiz = "random/quiz/store";
   static const login = "login";
   static String getProgramQuestionsEndPoint({required int programId}) =>
       "questions/$programId";

@@ -25,27 +25,30 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 16.w),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          QuestionTitleItem(
-            text1Btn: qType,
-            text2Btn: difficultyLevel,
-            btnWidth1: 60.w,
-            btnWidth2: 60.h,
-          ),
-          QuestionAreaItem(
-              controller: controller,
-              qText:
-                  "مثال :هذا النص هو مثال لنص يمكن أن يستبدل  مثال :هذا النص هو مثال لنص يمكن أن يستبدل ؟"),
-          20.ph,
-          const AnswerTextWidget(),
-          8.ph,
-          const MultipleChoiceWidget(
-            symbol: "h",
-            isSelected: false,
-          ),
-        ],
+      child: Form(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            QuestionTitleItem(
+              text1Btn: qType,
+              text2Btn: difficultyLevel,
+              btnWidth1: 60.w,
+              btnWidth2: 60.h,
+            ),
+            QuestionAreaItem(
+                enabled: true,
+                controller: controller,
+                qText:
+                    "مثال :هذا النص هو مثال لنص يمكن أن يستبدل  مثال :هذا النص هو مثال لنص يمكن أن يستبدل ؟"),
+            20.ph,
+            const AnswerTextWidget(),
+            8.ph,
+            const MultipleChoiceWidget(
+              symbol: "h",
+              isSelected: false,
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -6,6 +6,7 @@ import 'package:eazifly/domain/entities/update_question_entities.dart';
 import 'package:eazifly/domain/use_cases/post_question_usecase.dart';
 import 'package:eazifly/domain/use_cases/update_question_usecase.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_state.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -17,7 +18,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   static CreateTestFromBeginningCubit get(context) => BlocProvider.of(context);
 
   List<String> chosenType = [];
-  List<String> difficultyLevel = [];
+  List<String> difficultyLevel = []; //very_easy,easy,medium,hard,very_hard
   TextEditingController questionController = TextEditingController();
 
   int qTypeIndex = 0;
@@ -32,9 +33,16 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     emit(ChangeDifficultyRateIndexState());
   }
 
+  int? programId;
+  int programIdMethod(int id) {
+    programId = id;
+    return programId ?? 0;
+  }
+
   PostQuestionUsecase postQuestionUsecase;
   PostQuestionEntities? postQuestionEntities;
   void postQuestion() async {
+    log("$programId");
     log(difficultyRateIndex == 0 ? "easy" : "hard");
     emit(PostQuestionsLoadingState());
     var res = await postQuestionUsecase.call(
@@ -44,7 +52,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
           enTitle: questionController.text, //! no place to wrie question
           level: difficultyRateIndex == 0 ? "easy" : "hard", // done
           mark: 8, //! no place to put mark
-          programId: 1, // done
+          programId: programId ?? 0, // done
           type: qTypeIndex == 0
               ? "text"
               : qTypeIndex == 1
