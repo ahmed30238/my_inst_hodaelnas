@@ -1,6 +1,5 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
@@ -21,8 +20,7 @@ class EditWorkHours extends StatelessWidget {
       appBar: CustomAppBar(
         mainTitle: "تعديل ساعات العمل",
         leadingText: "الإعدادات",
-        onLeadinTap: () =>
-            Navigator.pushReplacementNamed(context, RoutePaths.workingSchedule),
+        onLeadinTap: () => Navigator.pop(context,'تم_الحفظ'),
         isCenterTitle: true,
       ),
       body: ListView(

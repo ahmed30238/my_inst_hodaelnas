@@ -56,7 +56,8 @@ class MyApp extends StatelessWidget {
             ..getProgramQuestion(),
         ),
         BlocProvider(create: (context) => WorkingScheduleCubit()),
-        BlocProvider(create: (context) => ProgramsCubit(getProgramsUseCase: sl())),
+        BlocProvider(
+            create: (context) => ProgramsCubit(getProgramsUseCase: sl())),
         BlocProvider(create: (context) => LectureCubit()),
       ],
       child: ScreenUtilInit(
@@ -69,6 +70,7 @@ class MyApp extends StatelessWidget {
               if (state is AppLanguageCurrentState) {
                 // var langCubit = ApplanuageCubit().get(context);
                 return MaterialApp(
+                  navigatorObservers: [navigatorObservers],
                   navigatorKey: navKey,
                   theme: ThemeData(
                     scaffoldBackgroundColor: MainColors.scaffoldWhite,

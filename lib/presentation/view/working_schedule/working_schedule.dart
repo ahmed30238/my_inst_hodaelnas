@@ -10,12 +10,52 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-class WorkingSchedule extends StatelessWidget {
+class WorkingSchedule extends StatefulWidget {
   const WorkingSchedule({super.key});
 
   @override
+  State<WorkingSchedule> createState() => _WorkingScheduleState();
+}
+
+class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
+  late final RouteObserver<PageRoute> routeObserver;
+
+  @override
+  void initState() {
+    super.initState();
+    routeObserver = RouteObserver<PageRoute>();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route is PageRoute) {
+      routeObserver.subscribe(this, route);
+    }
+  }
+
+  @override
+  void dispose() {
+    routeObserver.unsubscribe(this);
+    super.dispose();
+  }
+
+  @override
+  void didPopNext() {
+    refreshData();
+    super.didPopNext();
+  }
+
+  void refreshData() {
+    setState(() {});
+    // WorkingScheduleCubit.get(context).dayAppointmentList;
+    print('يتم تحديث البيانات الآن');
+  }
+
+  @override
   Widget build(BuildContext context) {
-    var cubit  = WorkingScheduleCubit.get(context);
+    var cubit = WorkingScheduleCubit.get(context);
     return Scaffold(
       appBar: CustomAppBar(
         mainTitle: "ساعات العمل الأسبوعية",
@@ -23,9 +63,17 @@ class WorkingSchedule extends StatelessWidget {
         isCenterTitle: true,
         customAction: [
           InkWell(
-            onTap: () => Navigator.pushReplacementNamed(
+            onTap: () => Navigator.pushNamed(
               context,
               RoutePaths.editWorkHours,
+            ).then(
+              (value) {
+                if (value == 'تم_الحفظ') {
+                  // نفّذ اللوجيك هنا عند العودة
+                  refreshData();
+                  print('تم العودة مع تحديث البيانات');
+                }
+              },
             ),
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -43,12 +91,12 @@ class WorkingSchedule extends StatelessWidget {
       body: ListView.separated(
         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
         itemBuilder: (context, index) => ScheduleDayItem(
-
           noDates: cubit.dayAppointmentList[index].isEmpty,
           dayText: weekDaysList[index],
           dayIndex: index,
         ),
-        separatorBuilder: (context, index) => const SeparatedWidget(verticalPadding: 0),
+        separatorBuilder: (context, index) =>
+            const SeparatedWidget(verticalPadding: 0),
         itemCount: weekDaysList.length,
       ),
     );
