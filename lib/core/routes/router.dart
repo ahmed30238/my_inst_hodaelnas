@@ -55,7 +55,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 final navKey = GlobalKey<NavigatorState>();
-
+final RouteObserver<PageRoute> navigatorObservers = RouteObserver<PageRoute>();
 class AppRouter {
   static Route<dynamic>? onGenerateRoutes(RouteSettings settings) {
     switch (settings.name) {
