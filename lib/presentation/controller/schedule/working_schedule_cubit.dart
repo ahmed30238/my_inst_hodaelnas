@@ -29,29 +29,26 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     VoidCallback? onEndTimeTap,
     bool isEditable = false,
   }) {
+    Widget scheduleRow = ScheduleRow(
+      dayIndex: dayIndex,
+      startTime: "00 : 00",
+      endTime: "00 : 00",
+      onStartTap: () => showModalSheet(
+        context,
+        widget: ChangeDailyWorkingScheduleBottomSheet(
+          cubit: this,
+        ),
+      ),
+      isditable: isEditable,
+    );
     // weekDaysList يجب أن يكون لديك قائمة بالأيام مثل
     // scheduleRowList يجب أن يكون لديك قائمة بالـ Widgets تمثل المواعيد
 
     // التأكد من أن الفهرس ضمن النطاق الصحيح (0-6)
     if (dayIndex >= 0 && dayIndex < 7) {
       dayAppointmentList[dayIndex].add(Padding(
-        padding: EdgeInsets.only(bottom: 8.h),
-        child: ScheduleRow(
-          dayIndex: dayIndex,
-          startTime: vvv(workingHoursList.isNotEmpty
-              ? workingHoursList[startTimeIndex]
-              : "00 : 00"),
-          onTap: () => showModalSheet(
-            context,
-            isFixedSize: true,
-            minHeight: 167.h,
-            maxHeight: 167.h,
-            isDismissed: true,
-            safeArea: true,
-            widget: ChangeDailyWorkingScheduleBottomSheet(cubit: this),
-          ),
-          isditable: isEditable,
-        ),
+        padding: EdgeInsets.only(bottom: 8.0.h),
+        child: scheduleRow,
       ));
       emit(AddToList());
     }
@@ -59,33 +56,20 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     return dayAppointmentList;
   }
 
-  // List<Widget> scheduleRowList = [
-  //   ScheduleRow(
-  //     onTap: () {},
-  //     isditable: true,
-  //   ),
-  // ];
-  // addToScheduleList(BuildContext context, int index) {
-  //   scheduleRowList.insert(
-  //     index,
-  //     ScheduleRow(
-  //       isditable: true,
-  //       startTime: vvv(workingHoursList.isNotEmpty
-  //           ? workingHoursList[startTimeIndex]
-  //           : "00 : 00"),
-  //       onTap: () => showModalSheet(
-  //         context,
-  //         isFixedSize: true,
-  //         minHeight: 167.h,
-  //         maxHeight: 167.h,
-  //         isDismissed: true,
-  //         safeArea: true,
-  //         widget: ChangeDailyWorkingScheduleBottomSheet(cubit: this),
-  //       ),
-  //     ),
-  //   );
-  //   emit(AddToList());
-  // }
+  void editStartTime(BuildContext context, int dayIndex) {
+    dayAppointmentList[dayIndex].add(
+      Padding(
+        padding: EdgeInsets.only(bottom: 8.0.h),
+        child: ScheduleRow(
+          dayIndex: dayIndex,
+          startTime: vvv("55"),
+          endTime: "00 : 00",
+          isditable: true,
+        ),
+      ),
+    );
+    emit(AddToList());
+  }
 
   void removeLastItem(int dayIndex) {
     dayAppointmentList[dayIndex].removeLast();
@@ -94,11 +78,12 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
 
   String vvv(String time) {
     String selectedTime = time;
+    emit(AddToList());
     return selectedTime;
   }
 
   int startTimeIndex = 0;
-  changeStartTimeIndex(int index) {
+  void changeStartTimeIndex(int index) {
     startTimeIndex = index;
     emit(ChangeStartTimeIndex());
   }

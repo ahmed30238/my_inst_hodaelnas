@@ -48,6 +48,7 @@ class ChangeDailyWorkingScheduleBottomSheet extends StatelessWidget {
                     onTap: () {
                       cubit.changeStartTimeIndex(index);
                       cubit.vvv(workingHoursList[cubit.startTimeIndex]);
+                      print(cubit.vvv(workingHoursList[cubit.startTimeIndex]));
                     },
                   );
                 },

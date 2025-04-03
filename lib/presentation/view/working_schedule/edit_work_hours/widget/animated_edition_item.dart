@@ -24,9 +24,10 @@ class AnimatedEditionItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var cubit = WorkingScheduleCubit.get(context);
-    return AnimatedContainer(
-      duration: const Duration(microseconds: 600),
+    return Container(
+      // duration: const Duration(microseconds: 600),
       width: freeDay! ? 260.w : 343.w,
+      // color: MainColors.red,
       constraints: BoxConstraints(
         minHeight: 42.h,
       ),
@@ -133,9 +134,12 @@ class AnimatedEditionItem extends StatelessWidget {
 }
 
 void timeWork() {
-  for (int i = 0; i <= 9; i++) {
-    workingHoursList.add(" 0$i : 00");
+  workingHoursList = [];
+  if (workingHoursList.isEmpty) {
+    for (int i = 0; i <= 9; i++) {
+      workingHoursList.add(" 0$i : 00");
+    }
   }
 }
 
-List<String> workingHoursList = [];
+List<String> workingHoursList = []; //! from zero to nine

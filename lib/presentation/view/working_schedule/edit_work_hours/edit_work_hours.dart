@@ -20,7 +20,7 @@ class EditWorkHours extends StatelessWidget {
       appBar: CustomAppBar(
         mainTitle: "تعديل ساعات العمل",
         leadingText: "الإعدادات",
-        onLeadinTap: () => Navigator.pop(context,'تم_الحفظ'),
+        onLeadinTap: () => Navigator.pop(context, 'تم_الحفظ'),
         isCenterTitle: true,
       ),
       body: ListView(
@@ -47,10 +47,10 @@ class EditWorkHours extends StatelessWidget {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) => AnimatedEditionItem(
+                    
                     day: weekDaysList[index],
                     freeDay: cubit.dayAppointmentList[index].isEmpty,
                     dayIndex: index,
-                    // index: index,
                   ),
                   separatorBuilder: (context, index) => 5.ph,
                   itemCount: weekDaysList.length,

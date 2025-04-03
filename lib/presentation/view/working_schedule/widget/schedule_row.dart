@@ -6,13 +6,17 @@ import 'package:flutter/material.dart';
 class ScheduleRow extends StatelessWidget {
   final int? dayIndex;
   final String? startTime;
-  final VoidCallback onTap;
+  final String? endTime;
+  final VoidCallback? onStartTap;
+  final VoidCallback? onEndTimeTap;
   final bool isditable;
 
   const ScheduleRow({
     super.key,
     this.startTime,
-    required this.onTap,
+    this.endTime,
+    this.onStartTap,
+    this.onEndTimeTap,
     required this.isditable,
     this.dayIndex,
   });
@@ -24,12 +28,12 @@ class ScheduleRow extends StatelessWidget {
       children: [
         StartTimeWidget(
           startTime: startTime ?? "",
-          onTap: onTap,
+          onTap: onStartTap,
         ),
         12.pw,
         EndTimeWidget(
-          onTap: () {},
-          startTime: startTime ?? "",
+          onTap: onEndTimeTap,
+          endTime: endTime ?? "",
         ),
         10.pw,
       ],
