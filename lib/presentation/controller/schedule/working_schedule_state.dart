@@ -9,3 +9,7 @@ class AddToList extends WorkingScheduleState {}
 class RemoveFromList extends WorkingScheduleState {}
 
 class ChangeStartTimeIndex extends WorkingScheduleState {}
+
+class EditStartTime extends WorkingScheduleState {}
+
+class EditEndTime extends WorkingScheduleState {}

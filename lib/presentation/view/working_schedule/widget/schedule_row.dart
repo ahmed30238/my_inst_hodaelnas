@@ -2,37 +2,46 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/presentation/view/working_schedule/widget/end_time_widget.dart';
 import 'package:eazifly/presentation/view/working_schedule/widget/start_time_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+// ignore: must_be_immutable
 class ScheduleRow extends StatelessWidget {
   final int? dayIndex;
-  final String? startTime;
-  final VoidCallback onTap;
+  String? startTime;
+  String? endTime;
+  final VoidCallback? onStartTap;
+  final VoidCallback? onEndTimeTap;
   final bool isditable;
 
-  const ScheduleRow({
+  ScheduleRow({
     super.key,
     this.startTime,
-    required this.onTap,
+    this.endTime,
+    this.onStartTap,
+    this.onEndTimeTap,
     required this.isditable,
     this.dayIndex,
   });
   @override
   Widget build(BuildContext context) {
     // var cubit = WorkingScheduleCubit.get(context);
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        StartTimeWidget(
-          startTime: startTime ?? "",
-          onTap: onTap,
-        ),
-        12.pw,
-        EndTimeWidget(
-          onTap: () {},
-          startTime: startTime ?? "",
-        ),
-        10.pw,
-      ],
+    return Padding(
+      padding: EdgeInsets.only(bottom: 8.h),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          StartTimeWidget(
+            startTime: startTime ?? "",
+            onTap: onStartTap,
+          ),
+          12.pw,
+          EndTimeWidget(
+            onTap: onEndTimeTap,
+            endTime: endTime ?? "",
+          ),
+          10.pw,
+        ],
+      ),
     );
   }
 }

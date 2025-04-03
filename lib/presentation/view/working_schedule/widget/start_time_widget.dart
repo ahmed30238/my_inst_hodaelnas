@@ -6,11 +6,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StartTimeWidget extends StatelessWidget {
   final String startTime;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final Color? color;
   const StartTimeWidget({
     super.key,
-    required this.onTap,
+    this.onTap,
     required this.startTime,
     this.color,
   });
