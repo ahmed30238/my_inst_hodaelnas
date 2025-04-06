@@ -1,0 +1,37 @@
+import 'package:eazifly/core/component/custom_dialog.dart';
+import 'package:eazifly/core/component/custom_elevated_btn.dart';
+import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class PublishButton extends StatelessWidget {
+  const PublishButton({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      child: CustomElevatedButton(
+        text: "نشر",
+        onPressed: () {
+          showAdaptiveDialog(
+            context: context,
+            builder: (context) => CustomDialog(
+              title: "لا يمكن النشر ",
+              subTitle: "برجاء إختيار علي الأقل سوال وإجابة",
+              width: 298.w,
+              height: 282.h,
+              image: MyImages.randomPaperBag,
+            ),
+          );
+        },
+        radius: 16.r,
+        elevatedButtonheight: 48.h,
+        color: MainColors.blueTextColor,
+      ),
+    );
+  }
+}

@@ -8,6 +8,7 @@ import 'package:eazifly/presentation/controller/home_page/home_page_state.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/dummy_data.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
+import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -125,7 +126,7 @@ class _HomePageState extends State<HomePage> {
                               separatorBuilder: (context, index) => 10.ph,
                               itemCount: cubit.model?.data?.length ?? 2,
                             )
-                          : const Text("Loader");
+                          : const LectureTimeTableShimmer();
                     },
                   ),
                 ],
@@ -137,3 +138,5 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
+
+

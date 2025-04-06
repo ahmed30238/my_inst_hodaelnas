@@ -1,6 +1,7 @@
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -136,13 +137,18 @@ class Login extends StatelessWidget {
                   153.ph,
                   CustomElevatedButton(
                     text: "بدأ الإستخدام",
-                    onPressed: () {
-                      cubit.tryToLogin(context);
-                    },
+                    onPressed: !cubit.loginLoader
+                        ? () {
+                            cubit.tryToLogin(context);
+                          }
+                        : () {},
                     elevatedButtonheight: 48.h,
                     elevatedButtonWidth: 343.w,
                     color: MainColors.blueTextColor,
                     radius: 16.r,
+                    child: cubit.loginLoader
+                        ? const CircularProgressIndicator.adaptive().center()
+                        : null,
                   ),
                   24.ph,
                   Center(

@@ -68,6 +68,8 @@ class ExamView extends StatelessWidget {
                           child: InkWell(
                             onTap: () => cubit.changeIndex(index),
                             child: MultipleChoiceWidget(
+                                                            controller: TextEditingController(),
+
                               isSelected: cubit.solIndex == index,
                               symbol: answersSymbols[index],
                             ),
@@ -90,6 +92,7 @@ class ExamView extends StatelessWidget {
                           child: Padding(
                             padding: EdgeInsets.symmetric(vertical: 4.w),
                             child: MultipleChoiceWidget(
+                              controller: TextEditingController(),
                               symbol: answersSymbols[index],
                               isSelected: index == cubit.trueFalseIndex,
                             ),

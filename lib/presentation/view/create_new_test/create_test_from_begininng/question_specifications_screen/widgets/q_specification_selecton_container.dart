@@ -80,9 +80,6 @@ class QuestionSpecificationSelectionContainer extends StatelessWidget {
                     },
                     itemCount: label.length,
                     separatorBuilder: (context, index) => 8.ph,
-                    // (index) {
-
-                    // },
                   ),
                 ]),
               );

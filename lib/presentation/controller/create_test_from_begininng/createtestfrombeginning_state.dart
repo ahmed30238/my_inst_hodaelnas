@@ -43,3 +43,7 @@ class UpdateQuestionsErrorState extends CreatetestfrombeginningState {
 }
 
 class UpdateQuestionsSuccessState extends CreatetestfrombeginningState {}
+
+class ChangePageIndexState extends CreatetestfrombeginningState {}
+
+class ChangeAppBarState extends CreatetestfrombeginningState {}

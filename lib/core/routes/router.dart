@@ -202,14 +202,14 @@ class AppRouter {
             child: const CreateTestFromQuestionsBank(),
           ),
         );
-      case RoutePaths.chosenQuestionsScreen:
-        var cubit = settings.arguments as CreateTestFromBeginningCubit;
-        return createRoute(
-          BlocProvider.value(
-            value: cubit,
-            child: const ChosenQuestionsScreen(),
-          ),
-        );
+      // case RoutePaths.chosenQuestionsScreen:
+      //   var cubit = settings.arguments as CreateTestFromBeginningCubit;
+      //   return createRoute(
+      //     BlocProvider.value(
+      //       value: cubit,
+      //       child: const ChosenQuestionsScreen(),
+      //     ),
+      //   );
 
       case RoutePaths.dmViewPath:
         var cubit = settings.arguments as ChatsCubit;

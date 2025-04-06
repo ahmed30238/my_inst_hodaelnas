@@ -1,7 +1,5 @@
-import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/question_specifications_screen/widgets/q_specification_selecton_container.dart';
@@ -17,13 +15,7 @@ class QuestionSpecificationsScreen extends StatelessWidget {
     var cubit = CreateTestFromBeginningCubit.get(context);
     return Scaffold(
       backgroundColor: MainColors.veryLightGrayFormField,
-      appBar: CustomAppBar(
-        mainTitle: "السؤال الأول",
-        leadingText: "إنشاء إختبار",
-        leadingCustomWidth: 105.w,
-        isCenterTitle: true,
-        onLeadinTap: () => Navigator.pop(context),
-      ),
+      // appBar: cubit.appBarList[cubit.pageIndex],
       body: Column(
         children: [
           Expanded(
@@ -77,13 +69,17 @@ class QuestionSpecificationsScreen extends StatelessWidget {
                 print(cubit.difficultyRateIndex);
                 cubit.difficultyLevel
                     .add(difficultAverageLIst[cubit.difficultyRateIndex]);
+
+                cubit.essayQuestionController.add(TextEditingController());
+                print("cont length ${cubit.essayQuestionController.length}");
                 cubit.chosenType.add(qTypesList[cubit.qTypeIndex]);
                 print("diff ${cubit.difficultyLevel} type ${cubit.chosenType}");
-                Navigator.pushNamed(
-                  arguments: cubit,
-                  context,
-                  RoutePaths.chosenQuestionsScreen,
-                );
+                cubit.pageController.jumpToPage(0);
+                // Navigator.pushNamed(
+                //   arguments: cubit,
+                //   context,
+                //   RoutePaths.chosenQuestionsScreen,
+                // );
               },
               radius: 16,
               color: MainColors.blueTextColor,
@@ -106,16 +102,4 @@ var difficultAverageLIst = [
   "متوسط",
   "صعب",
   "صعب جدا",
-];
-var qTypesListEn = [
-  "text",
-  "multiple_choice",
-  "true_false",
-];
-var difficultAverageLIstEn = [
-  "very_easy",
-  "easy",
-  "medium",
-  "hard",
-  "very_hard",
 ];

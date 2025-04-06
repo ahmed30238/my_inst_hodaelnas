@@ -1,4 +1,5 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
 import 'package:eazifly/presentation/view/working_schedule/widget/end_time_widget.dart';
 import 'package:eazifly/presentation/view/working_schedule/widget/start_time_widget.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 // ignore: must_be_immutable
 class ScheduleRow extends StatelessWidget {
   final int? dayIndex;
+  final int index;
   String? startTime;
   String? endTime;
   final VoidCallback? onStartTap;
@@ -15,6 +17,7 @@ class ScheduleRow extends StatelessWidget {
 
   ScheduleRow({
     super.key,
+    required this.index,
     this.startTime,
     this.endTime,
     this.onStartTap,
@@ -24,7 +27,7 @@ class ScheduleRow extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    // var cubit = WorkingScheduleCubit.get(context);
+    var cubit = WorkingScheduleCubit.get(context);
     return Padding(
       padding: EdgeInsets.only(bottom: 8.h),
       child: Row(
@@ -40,6 +43,24 @@ class ScheduleRow extends StatelessWidget {
             endTime: endTime ?? "",
           ),
           10.pw,
+          isditable
+              ? Padding(
+                  padding: EdgeInsets.only(top: 11.h),
+                  child: InkWell(
+                    onTap: () {
+                      if (cubit.dayAppointmentList[dayIndex ?? 0].isNotEmpty) {
+                        cubit.removeLastItem(dayIndex ?? 0, index);
+                      } else {
+                        cubit.changeFreeDayState();
+                      }
+                    },
+                    child: Icon(
+                      Icons.close,
+                      size: 18.r,
+                    ),
+                  ),
+                )
+              : 0.ph,
         ],
       ),
     );

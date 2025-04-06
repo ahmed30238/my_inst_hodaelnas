@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/post_question_entities.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
@@ -7,8 +8,8 @@ import 'package:eazifly/domain/use_cases/post_question_usecase.dart';
 import 'package:eazifly/domain/use_cases/update_question_usecase.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_state.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   CreateTestFromBeginningCubit({
@@ -16,10 +17,54 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     required this.updateQuestionUsecase,
   }) : super(CreatetestfrombeginningInitial());
   static CreateTestFromBeginningCubit get(context) => BlocProvider.of(context);
+  GlobalKey<FormState> programFormKey = GlobalKey<FormState>();
+  PageController pageController = PageController(
+    initialPage: 0,
+    keepPage: true,
+  );
+  int pageIndex = 0;
+  void pageChanged(int index) {
+    pageIndex = index;
+  }
+
+  List<CustomAppBar> appBars(BuildContext context) {
+    emit(ChangeAppBarState());
+    return [
+      CustomAppBar(
+        mainTitle: "إنشاء إختبار من البداية",
+        leadingText: "عودة",
+        leadingIcon: Icons.arrow_back_ios,
+        onLeadinTap: () => Navigator.pop(context),
+      ),
+      CustomAppBar(
+        mainTitle: "السؤال الأول",
+        leadingText: "إنشاء إختبار",
+        leadingCustomWidth: 105.w,
+        isCenterTitle: true,
+        onLeadinTap: () {
+          pageController.animateToPage(
+            0,
+            duration: const Duration(microseconds: 500),
+            curve: Curves.bounceInOut,
+          );
+        },
+      )
+    ];
+  }
+
+  animteToNextPage(int index) {
+    pageController.animateToPage(
+      index,
+      duration: const Duration(microseconds: 300),
+      curve: Curves.bounceIn,
+    );
+    emit(ChangePageIndexState());
+  }
 
   List<String> chosenType = [];
   List<String> difficultyLevel = []; //very_easy,easy,medium,hard,very_hard
   TextEditingController questionController = TextEditingController();
+  List<TextEditingController> essayQuestionController = [];
 
   int qTypeIndex = 0;
   void changeQTypeIndex(int index) {
@@ -41,23 +86,34 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
 
   PostQuestionUsecase postQuestionUsecase;
   PostQuestionEntities? postQuestionEntities;
+  bool postQuestionLoader = false;
+  List<String> qDifficultyLevelEn = [
+    "very_easy",
+    "easy",
+    "medium",
+    "hard",
+    "very_hard",
+  ];
+  List<String> qTypeListEn = [
+    "text",
+    "multiple_choice",
+    "true_false",
+  ];
+  //! ##################### API ########################
   void postQuestion() async {
+    postQuestionLoader = true;
     log("$programId");
-    log(difficultyRateIndex == 0 ? "easy" : "hard");
+    log(qDifficultyLevelEn[difficultyRateIndex]);
     emit(PostQuestionsLoadingState());
     var res = await postQuestionUsecase.call(
       parameter: PostQuestionParameters(
         data: PostQuestionToJsonData(
-          arTitle: questionController.text, //! no place to write question
-          enTitle: questionController.text, //! no place to wrie question
-          level: difficultyRateIndex == 0 ? "easy" : "hard", // done
+          arTitle: questionController.text,
+          enTitle: questionController.text,
+          level: qDifficultyLevelEn[difficultyRateIndex],
           mark: 8, //! no place to put mark
-          programId: programId ?? 0, // done
-          type: qTypeIndex == 0
-              ? "text"
-              : qTypeIndex == 1
-                  ? "multiple_choice"
-                  : "true_false", // done
+          programId: programId ?? 0,
+          type: qTypeListEn[qTypeIndex],
           options: [
             QuestionOptions(
               optionStatus: "correct",
@@ -79,6 +135,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
       },
       (r) {
         postQuestionEntities = r;
+        postQuestionLoader = false;
         emit(PostQuestionsSuccessState());
       },
     );
@@ -121,5 +178,13 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
         emit(UpdateQuestionsSuccessState());
       },
     );
+  }
+
+  @override
+  Future<void> close() {
+    pageController.dispose();
+    questionController.dispose();
+    essayQuestionController.map((e) => e.dispose());
+    return super.close();
   }
 }

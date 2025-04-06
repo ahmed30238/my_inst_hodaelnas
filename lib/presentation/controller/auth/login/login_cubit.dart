@@ -20,8 +20,11 @@ class LoginCubit extends Cubit<LoginState> {
   TextEditingController emailController = TextEditingController();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 //! api
+
+  bool loginLoader = false;
   LoginEntities? entities;
   void tryToLogin(BuildContext context) async {
+    loginLoader = true;
     if (formKey.currentState!.validate()) {
       emit(LoginLoadingState());
       final data = await loginUsecase.call(
@@ -36,6 +39,7 @@ class LoginCubit extends Cubit<LoginState> {
         },
         (r) {
           TokenUtil.saveToken(r.data?.token ?? "");
+          loginLoader = true;
           emit(LoginSuccessState());
           return entities = r;
         },

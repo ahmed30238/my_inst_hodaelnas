@@ -5,6 +5,7 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 
 class TitledDropDownField extends StatelessWidget {
+ final String? Function(Object ? value)? validator;
   final String hintText;
   final String title;
   final bool? enabled;
@@ -13,6 +14,7 @@ class TitledDropDownField extends StatelessWidget {
   const TitledDropDownField({
     super.key,
     required this.hintText,
+    this.validator,
     required this.items,
     this.enabled = true,
     required this.title,
@@ -38,6 +40,7 @@ class TitledDropDownField extends StatelessWidget {
           enabled: enabled,
           onTap: onTap,
           hintText: hintText,
+          validator: validator,
           // suffixIconWidget: const Icon(Icons.add),
           items: items,
           onChanged: (val) {},

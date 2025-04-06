@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
+import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -136,6 +137,7 @@ class EditQuestionView extends StatelessWidget {
                 onTap: () {},
                 child: MultipleChoiceWidget(
                   isSelected: false,
+                  controller: TextEditingController(),
                   symbol: answersSymbols[index],
                 ),
               ),
@@ -158,10 +160,12 @@ var answersSymbols = [
 class MultipleChoiceWidget extends StatelessWidget {
   final bool isSelected;
   final String symbol;
+  final TextEditingController controller ;
   const MultipleChoiceWidget({
     super.key,
     required this.symbol,
     required this.isSelected,
+    required this.controller,
   });
 
   @override
@@ -194,14 +198,12 @@ class MultipleChoiceWidget extends StatelessWidget {
             color: isSelected
                 ? MainColors.lightblue
                 : MainColors.veryLightGrayFormField,
-            child: Padding(
-              padding: EdgeInsets.all(12.r),
-              child: Align(
-                alignment: Alignment.centerRight,
-                child: Text(
-                  "true",
-                  style: MainTextStyle.mediumTextStyle(fontSize: 12),
-                ),
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: CustomTextFormField(
+                controller: controller,
+                hintText: "اكتب الاختيار واختر الاجابة الصحيحة"
+                // style: MainTextStyle.mediumTextStyle(fontSize: 12),
               ),
             ),
           ),
