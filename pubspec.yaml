@@ -66,6 +66,7 @@ dependencies:
   json_annotation: ^4.9.0
   quick_log: ^5.5.3
   custom_calender_picker: ^0.1.1
+  shimmer: ^3.0.0
 
 dev_dependencies:
   flutter_test:

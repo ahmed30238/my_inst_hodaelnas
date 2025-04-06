@@ -37,7 +37,6 @@ class QuestionAreaItem extends StatelessWidget {
           border: null,
           disabledBorder: null,
           focusedBorder: null,
-          
           enabled: enabled,
         ),
       ),

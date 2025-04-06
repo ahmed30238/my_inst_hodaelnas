@@ -19,12 +19,14 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
 
   List<List<Widget>> fillDayList(
     int dayIndex,
+    int index,
     BuildContext context, {
     VoidCallback? onStartTimeTap,
     VoidCallback? onEndTimeTap,
     bool isEditable = true,
   }) {
     ScheduleRow scheduleRow = ScheduleRow(
+      index: index,
       dayIndex: dayIndex,
       startTime: "00 : 00",
       endTime: "00 : 00",
@@ -50,8 +52,9 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     emit(EditEndTime());
   }
 
-  void removeLastItem(int dayIndex) {
-    dayAppointmentList[dayIndex].removeLast();
+  void removeLastItem(int dayIndex, int index) {
+    dayAppointmentList[dayIndex].removeAt(index);
+    print(index);
     emit(RemoveFromList());
   }
 

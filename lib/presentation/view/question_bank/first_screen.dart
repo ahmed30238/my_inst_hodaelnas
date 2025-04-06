@@ -41,6 +41,7 @@ class FirstScreen extends StatelessWidget {
                           onTap: () => cubit.changeIndex(index),
                           child: MultipleChoiceWidget(
                             isSelected: cubit.solIndex == index,
+                            controller: TextEditingController(),
                             symbol: answersSymbols[index],
                           ),
                         ),
@@ -59,6 +60,7 @@ class FirstScreen extends StatelessWidget {
                         child: Padding(
                           padding: EdgeInsets.symmetric(vertical: 4.w),
                           child: MultipleChoiceWidget(
+                            controller: TextEditingController(),
                             symbol: answersSymbols[index],
                             isSelected: index == cubit.trueFalseIndex,
                           ),

@@ -12,7 +12,6 @@ import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,16 +32,9 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => ImprovementCubit()),
         BlocProvider(
           create: (context) => HomePageCubit(
-            // postQuestionUsecase: sl(),
             getMySessionsUsecase: sl(),
-            // getQuestionsUsecase: sl(),
-            // changeQuestionStatusUsecase: sl(),
             getProgramQuestionUsecase: sl(),
-            // updateQuestionUsecase: sl(),
-          )
-            // ..postQuestion()
-            // ..changeQuestionStatus()
-            ..getProgramQuestion(),
+          )..getProgramQuestion(),
         ),
         BlocProvider(create: (context) => WorkingScheduleCubit()),
         BlocProvider(

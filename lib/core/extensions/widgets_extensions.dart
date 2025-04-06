@@ -9,6 +9,11 @@ extension WidgetsExtensions on Widget {
         ),
         child: this,
       );
+  Widget sizedBox({double? width, double? height}) => SizedBox(
+        height: height,
+        width: width,
+        child: this,
+      );
 }
 
 extension ListPadding on List<Widget> {

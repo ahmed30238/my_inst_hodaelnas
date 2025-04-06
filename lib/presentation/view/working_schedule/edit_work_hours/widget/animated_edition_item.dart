@@ -17,11 +17,13 @@ class AnimatedEditionItem extends StatefulWidget {
   final bool? freeDay;
   final String? day;
   final int dayIndex;
+  final int index;
   const AnimatedEditionItem({
     super.key = const Key("0"),
     this.freeDay = false,
     this.day,
     required this.dayIndex,
+    required this.index,
   });
 
   @override
@@ -70,13 +72,13 @@ class _AnimatedEditionItemState extends State<AnimatedEditionItem> {
                             (index) => cubit.dayAppointmentList[widget.dayIndex]
                                 .map(
                                   (e) => ScheduleRow(
+                                    index: e.index,
                                     isditable: true,
                                     startTime: e.startTime,
                                     endTime: e.endTime,
                                     onEndTimeTap: () {
                                       showModalSheet(
                                         isFixedSize: true,
-                                        
                                         context,
                                         widget:
                                             ChangeDailyWorkingScheduleBottomSheet(
@@ -125,28 +127,7 @@ class _AnimatedEditionItemState extends State<AnimatedEditionItem> {
                           ),
                         ),
                 ],
-              ),
-              10.pw,
-              //! close icon
-              !widget.freeDay!
-                  ? Padding(
-                      padding: EdgeInsets.only(top: 11.h),
-                      child: InkWell(
-                        onTap: () {
-                          if (cubit
-                              .dayAppointmentList[widget.dayIndex].isNotEmpty) {
-                            cubit.removeLastItem(widget.dayIndex);
-                          } else {
-                            cubit.changeFreeDayState();
-                          }
-                        },
-                        child: Icon(
-                          Icons.close,
-                          size: 18.r,
-                        ),
-                      ),
-                    )
-                  : 0.ph,
+              ),         
 
               15.pw,
               //! adding icon
@@ -156,6 +137,7 @@ class _AnimatedEditionItemState extends State<AnimatedEditionItem> {
                   onTap: () {
                     cubit.fillDayList(
                       widget.dayIndex,
+                      widget.index,
                       context,
                       isEditable: true,
                     );
