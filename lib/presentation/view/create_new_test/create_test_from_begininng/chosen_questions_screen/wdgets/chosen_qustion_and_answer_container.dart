@@ -1,5 +1,5 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/create_test_from_begininng.dart';
+import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/widgets/question_answer_depending_on_question_type.dart';
 import 'package:eazifly/presentation/view/question_bank/question_area_itrm.dart';
 import 'package:eazifly/presentation/view/question_bank/question_item.dart';
 import 'package:eazifly/presentation/view/question_bank/text_widget.dart';
@@ -10,13 +10,15 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
   final String qType;
   final String difficultyLevel;
   final TextEditingController controller;
+  final String? Function(String?)? validator;
   final TextEditingController essayQuestionController;
 
   const ChosenQusetionAndAnswerContainer({
     super.key,
     required this.difficultyLevel,
     required this.controller,
-  required  this.essayQuestionController,
+    required this.essayQuestionController,
+    this.validator,
     required this.qType,
     // required this.cubit,
   });
@@ -38,6 +40,7 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
           QuestionAreaItem(
             enabled: true,
             controller: controller,
+            validator: validator,
             qText:
                 "مثال :هذا النص هو مثال لنص يمكن أن يستبدل  مثال :هذا النص هو مثال لنص يمكن أن يستبدل ؟",
           ),
@@ -46,7 +49,7 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
           8.ph,
           QuestionAnswerDependingOnQuestionType(
             qtype: qType,
-            essayQuestionConrtoller: essayQuestionController,
+            essayQuestionAnswerConrtoller: essayQuestionController,
           ),
         ],
       ),

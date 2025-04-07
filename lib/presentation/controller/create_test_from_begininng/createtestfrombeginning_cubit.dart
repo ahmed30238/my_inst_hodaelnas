@@ -52,6 +52,10 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     ];
   }
 
+  bool validateForm() {
+    return questionController.every((c) => c.text.isNotEmpty);
+  }
+
   animteToNextPage(int index) {
     pageController.animateToPage(
       index,
@@ -63,7 +67,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
 
   List<String> chosenType = [];
   List<String> difficultyLevel = []; //very_easy,easy,medium,hard,very_hard
-  TextEditingController questionController = TextEditingController();
+
   List<TextEditingController> essayQuestionController = [];
 
   int qTypeIndex = 0;
@@ -99,39 +103,63 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     "multiple_choice",
     "true_false",
   ];
-  //! ##################### API ########################
-  void postQuestion() async {
-    postQuestionLoader = true;
-    log("$programId");
-    log(qDifficultyLevelEn[difficultyRateIndex]);
-    emit(PostQuestionsLoadingState());
-    final questionData = QuestionDataToJson(questions: [
+  List<Question> questions = [];
+  List<bool> isInitialized = [];
+
+  List<TextEditingController> questionController = [];
+  void fillQuestionList(int questionIndex, String questionText) {
+    log("p id is $programId");
+    questions.add(
       Question(
-        type: "multiple_choice",
-        level: "very_easy",
-        mark: 10,
-        programId: 1,
-        ar: QuestionContent(title: "ما هو "),
-        en: QuestionContent(title: "question?"),
+        type: qTypeListEn[qTypeIndex],
+        level: qDifficultyLevelEn[difficultyRateIndex],
+        mark: 10, //! mark needed
+        programId: programId ?? -1,
+        ar: QuestionContent(title: questionText),
+        en: QuestionContent(title: questionText),
         options: [
           QuestionOption(
             optionStatus: "correct",
-            ar: QuestionContent(title: "الاجابة الصحيحة"),
+            ar: QuestionContent(title: "Ahmed Salama"),
             en: QuestionContent(title: "correct answer"),
           ),
           QuestionOption(
             optionStatus: "incorrect",
-            ar: QuestionContent(title: "الاجابة الخاطئة"),
+            ar: QuestionContent(title: "mohamed"),
             en: QuestionContent(title: "incorrect answer"),
           ),
           QuestionOption(
             optionStatus: "incorrect",
-            ar: QuestionContent(title: "الاجابة الخاطئة2"),
+            ar: QuestionContent(title: "momo"),
+            en: QuestionContent(title: "incorrect answer2"),
+          ),
+          QuestionOption(
+            optionStatus: "incorrect",
+            ar: QuestionContent(title: "momo"),
             en: QuestionContent(title: "incorrect answer2"),
           ),
         ],
       ),
-    ]);
+    );
+  }
+
+  //! Call it like this when submitting:
+  void submitQuestions() {
+    for (int i = 0; i < questionController.length; i++) {
+      final currentText = questionController[i].text;
+      if (currentText.isNotEmpty) {
+        fillQuestionList(i, currentText);
+      }
+    }
+    // Now send 'questions' to backend
+  }
+
+  //! ##################### API ########################
+  void postQuestion() async {
+    postQuestionLoader = true;
+    log(qDifficultyLevelEn[difficultyRateIndex]);
+    emit(PostQuestionsLoadingState());
+    final questionData = QuestionDataToJson(questions: questions);
     var res = await postQuestionUsecase.call(
       parameter: PostQuestionParameters(
         data: questionData,
@@ -191,7 +219,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   @override
   Future<void> close() {
     pageController.dispose();
-    questionController.dispose();
+    questionController.map((e) => e.dispose());
     essayQuestionController.map((e) => e.dispose());
     return super.close();
   }
