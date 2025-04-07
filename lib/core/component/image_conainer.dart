@@ -27,6 +27,7 @@ class ImageContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      clipBehavior: Clip.antiAliasWithSaveLayer,
       width: containerWidth ?? 48.w,
       height: containerHeight ?? 32.h,
       decoration: BoxDecoration(

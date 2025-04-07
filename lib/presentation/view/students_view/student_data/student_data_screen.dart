@@ -4,7 +4,6 @@ import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/component/under_list_container_btn.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -21,6 +20,7 @@ import 'package:eazifly/presentation/view/students_view/student_data/widget/lect
 import 'package:eazifly/presentation/view/students_view/student_data/widget/notes_body.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/report_body.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/row_text.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/row_text_loader.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -104,7 +104,7 @@ class StudentDataScreen extends StatelessWidget {
                             attendancePercent: true,
                           );
                         }
-                        return const LinearProgressIndicator().center();
+                        return const RowTextLoader();
                       },
                     ),
                     //! details container
@@ -169,12 +169,6 @@ class StudentDataScreen extends StatelessWidget {
                     ),
                     //! tabrbar body screens
                     8.ph, screens[cubit.controller.index],
-                    // BlocBuilder<StudentsCubit, StudentsState>(
-                    //   bloc: cubit,
-                    //   builder: (context, state) {
-                    //     return
-                    //   },
-                    // ),
                   ],
                 ),
               ),
