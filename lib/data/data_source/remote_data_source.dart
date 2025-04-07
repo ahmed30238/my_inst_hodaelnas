@@ -36,10 +36,10 @@ abstract class BaseRemoteDataSource {
     required int programId,
   });
   Future<PostQuestionModel> postQuestions({
-    required PostQuestionToJsonData data,
+    required QuestionDataToJson data,
   });
   Future<UpdateQuestionsModel> updateQuestions({
-    required PostQuestionToJsonData data,
+    required QuestionDataToJson data,
     required int questionId,
   });
   Future<ChangeQuestionStatusModel> changeQuestionStatus({
@@ -227,7 +227,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
   @override
   Future<PostQuestionModel> postQuestions(
-      {required PostQuestionToJsonData data}) async {
+      {required QuestionDataToJson data}) async {
     var response = await NetworkCall().post(
       path: EndPoints.postQuestion,
       data: FormData.fromMap(data.toJson()),
@@ -285,7 +285,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
   @override
   Future<UpdateQuestionsModel> updateQuestions(
-      {required PostQuestionToJsonData data, required int questionId}) async {
+      {required QuestionDataToJson data, required int questionId}) async {
     var response = await NetworkCall().post(
       path: EndPoints.updateQuestion(questionId: questionId),
       data: FormData.fromMap(data.toJson()),

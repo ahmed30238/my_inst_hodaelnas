@@ -129,7 +129,7 @@ class Repositroy extends BaseRepository {
 
   @override
   Future<Either<Failure, PostQuestionModel>> postQuestions(
-      {required PostQuestionToJsonData data}) async {
+      {required QuestionDataToJson data}) async {
     final result = await baseRemoteDataSource.postQuestions(data: data);
     try {
       return Right(result);
@@ -166,7 +166,7 @@ class Repositroy extends BaseRepository {
 
   @override
   Future<Either<Failure, UpdateQuestionEntities>> updateQuestions(
-      {required PostQuestionToJsonData data, required int questionId}) async {
+      {required QuestionDataToJson data, required int questionId}) async {
     final result = await baseRemoteDataSource.updateQuestions(
         data: data, questionId: questionId);
     try {

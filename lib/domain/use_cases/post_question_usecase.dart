@@ -20,7 +20,7 @@ class PostQuestionUsecase
 }
 
 class PostQuestionParameters {
-  final PostQuestionToJsonData data;
+  final QuestionDataToJson data;
 
   PostQuestionParameters({required this.data});
 }

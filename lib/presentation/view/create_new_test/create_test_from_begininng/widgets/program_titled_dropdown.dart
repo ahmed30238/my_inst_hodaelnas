@@ -22,7 +22,7 @@ class ProgramDropDownWidget extends StatelessWidget {
       items: List.generate(
         programs!.length,
         (index) {
-          Logger logger = const Logger("dsfsdfsdf");
+          Logger logger = const Logger("ProgramDropDownWidgetLogger");
           return DropdownMenuItem(
             onTap: () {
               logger.info(programs![index].id);
