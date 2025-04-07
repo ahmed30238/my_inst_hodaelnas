@@ -75,11 +75,6 @@ class QuestionSpecificationsScreen extends StatelessWidget {
                 cubit.chosenType.add(qTypesList[cubit.qTypeIndex]);
                 print("diff ${cubit.difficultyLevel} type ${cubit.chosenType}");
                 cubit.pageController.jumpToPage(0);
-                // Navigator.pushNamed(
-                //   arguments: cubit,
-                //   context,
-                //   RoutePaths.chosenQuestionsScreen,
-                // );
               },
               radius: 16,
               color: MainColors.blueTextColor,

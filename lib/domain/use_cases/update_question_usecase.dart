@@ -19,7 +19,7 @@ class UpdateQuestionUsecase
 }
 
 class UpdateQuestionParameters {
-  final PostQuestionToJsonData data;
+  final QuestionDataToJson data;
   final int? questionId;
 
   UpdateQuestionParameters({required this.data, this.questionId});

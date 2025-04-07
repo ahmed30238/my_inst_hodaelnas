@@ -38,10 +38,10 @@ abstract class BaseRepository {
     required int questionId,
   });
   Future<Either<Failure, PostQuestionEntities>> postQuestions({
-    required PostQuestionToJsonData data,
+    required QuestionDataToJson data,
   });
   Future<Either<Failure, UpdateQuestionEntities>> updateQuestions({
-    required PostQuestionToJsonData data,
+    required QuestionDataToJson data,
     required int questionId,
   });
   Future<Either<Failure, ChangeQuestionStatusEntities>> changeQuestionsStatus({
@@ -53,52 +53,78 @@ abstract class BaseRepository {
   });
 }
 
-class PostQuestionToJsonData {
+class QuestionDataToJson {
+  final List<Question> questions;
+
+  QuestionDataToJson({required this.questions});
+
+  Map<String, dynamic> toJson() {
+    return {
+      'questions': questions.map((question) => question.toJson()).toList(),
+    };
+  }
+}
+
+class Question {
   final String type;
   final String level;
-  final num mark;
+  final int mark;
   final int programId;
-  final String arTitle;
-  final String enTitle;
-  final List<QuestionOptions> options;
+  final QuestionContent ar;
+  final QuestionContent en;
+  final List<QuestionOption> options;
 
-  PostQuestionToJsonData({
+  Question({
     required this.type,
     required this.level,
     required this.mark,
     required this.programId,
-    required this.arTitle,
-    required this.enTitle,
+    required this.ar,
+    required this.en,
     required this.options,
   });
 
-  Map<String, dynamic> toJson() => {
-        "type": type,
-        "level": level,
-        "mark": mark,
-        "program_id": programId,
-        "ar": {"title": arTitle},
-        "en": {"title": enTitle},
-        "options": options.map((option) => option.toJson()).toList(),
-      };
+  Map<String, dynamic> toJson() {
+    return {
+      'type': type,
+      'level': level,
+      'mark': mark,
+      'program_id': programId,
+      'ar': ar.toJson(),
+      'en': en.toJson(),
+      'options': options.map((option) => option.toJson()).toList(),
+    };
+  }
 }
 
-class QuestionOptions {
-  final String optionStatus;
-  final String arTitle;
-  final String enTitle;
+class QuestionContent {
+  final String title;
 
-  QuestionOptions({
+  QuestionContent({required this.title});
+
+  Map<String, dynamic> toJson() {
+    return {
+      'title': title,
+    };
+  }
+}
+
+class QuestionOption {
+  final String optionStatus;
+  final QuestionContent ar;
+  final QuestionContent en;
+
+  QuestionOption({
     required this.optionStatus,
-    required this.arTitle,
-    required this.enTitle,
+    required this.ar,
+    required this.en,
   });
 
   Map<String, dynamic> toJson() {
     return {
       'option_status': optionStatus,
-      'ar': {"title": arTitle},
-      'en': {"title": arTitle},
+      'ar': ar.toJson(),
+      'en': en.toJson(),
     };
   }
 }

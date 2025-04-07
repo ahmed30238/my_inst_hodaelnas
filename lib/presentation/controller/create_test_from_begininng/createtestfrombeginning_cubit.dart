@@ -105,28 +105,36 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     log("$programId");
     log(qDifficultyLevelEn[difficultyRateIndex]);
     emit(PostQuestionsLoadingState());
+    final questionData = QuestionDataToJson(questions: [
+      Question(
+        type: "multiple_choice",
+        level: "very_easy",
+        mark: 10,
+        programId: 1,
+        ar: QuestionContent(title: "ما هو "),
+        en: QuestionContent(title: "question?"),
+        options: [
+          QuestionOption(
+            optionStatus: "correct",
+            ar: QuestionContent(title: "الاجابة الصحيحة"),
+            en: QuestionContent(title: "correct answer"),
+          ),
+          QuestionOption(
+            optionStatus: "incorrect",
+            ar: QuestionContent(title: "الاجابة الخاطئة"),
+            en: QuestionContent(title: "incorrect answer"),
+          ),
+          QuestionOption(
+            optionStatus: "incorrect",
+            ar: QuestionContent(title: "الاجابة الخاطئة2"),
+            en: QuestionContent(title: "incorrect answer2"),
+          ),
+        ],
+      ),
+    ]);
     var res = await postQuestionUsecase.call(
       parameter: PostQuestionParameters(
-        data: PostQuestionToJsonData(
-          arTitle: questionController.text,
-          enTitle: questionController.text,
-          level: qDifficultyLevelEn[difficultyRateIndex],
-          mark: 8, //! no place to put mark
-          programId: programId ?? 0,
-          type: qTypeListEn[qTypeIndex],
-          options: [
-            QuestionOptions(
-              optionStatus: "correct",
-              arTitle: "صحيحة",
-              enTitle: "correct",
-            ),
-            QuestionOptions(
-              optionStatus: "incorrect",
-              arTitle: "غير صحيحة",
-              enTitle: "incorrect",
-            ),
-          ],
-        ),
+        data: questionData,
       ),
     );
     res.fold(
@@ -143,42 +151,42 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
 
   UpdateQuestionEntities? updateQuestionEntities;
   UpdateQuestionUsecase? updateQuestionUsecase;
-  void updateQuestion() async {
-    emit(UpdateQuestionsLoadingState());
-    var res = await updateQuestionUsecase?.call(
-      parameter: UpdateQuestionParameters(
-        data: PostQuestionToJsonData(
-          arTitle: "العنوان عربي", //! no place to write question
-          enTitle: "title english", //! no place to wrie question
-          level: "easy", // done
-          mark: 8, //! no place to put mark
-          programId: 1, // done
-          type: "multiple_choice", // done
-          options: [
-            QuestionOptions(
-              optionStatus: "correct",
-              arTitle: "صحيحة",
-              enTitle: "correct",
-            ),
-            QuestionOptions(
-              optionStatus: "incorrect",
-              arTitle: "غير صحيحة",
-              enTitle: "incorrect",
-            ),
-          ],
-        ),
-      ),
-    );
-    res?.fold(
-      (l) {
-        emit(UpdateQuestionsErrorState(errorMessage: l.message));
-      },
-      (r) {
-        updateQuestionEntities = r;
-        emit(UpdateQuestionsSuccessState());
-      },
-    );
-  }
+  // void updateQuestion() async {
+  //   emit(UpdateQuestionsLoadingState());
+  //   var res = await updateQuestionUsecase?.call(
+  //     parameter: UpdateQuestionParameters(
+  //       data: PostQuestionToJsonData(
+  //         arTitle: "العنوان عربي", //! no place to write question
+  //         enTitle: "title english", //! no place to wrie question
+  //         level: "easy", // done
+  //         mark: 8, //! no place to put mark
+  //         programId: 1, // done
+  //         type: "multiple_choice", // done
+  //         options: [
+  //           QuestionOptions(
+  //             optionStatus: "correct",
+  //             arTitle: "صحيحة",
+  //             enTitle: "correct",
+  //           ),
+  //           QuestionOptions(
+  //             optionStatus: "incorrect",
+  //             arTitle: "غير صحيحة",
+  //             enTitle: "incorrect",
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  //   res?.fold(
+  //     (l) {
+  //       emit(UpdateQuestionsErrorState(errorMessage: l.message));
+  //     },
+  //     (r) {
+  //       updateQuestionEntities = r;
+  //       emit(UpdateQuestionsSuccessState());
+  //     },
+  //   );
+  // }
 
   @override
   Future<void> close() {
