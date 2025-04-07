@@ -20,10 +20,8 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
     required this.essayQuestionController,
     this.validator,
     required this.qType,
-    // required this.cubit,
   });
 
-  // final CreateTestFromBeginningCubit cubit;
 
   @override
   Widget build(BuildContext context) {

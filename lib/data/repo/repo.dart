@@ -10,12 +10,14 @@ import 'package:eazifly/data/models/get_my_sessions_model/get_my_sessions_model.
 import 'package:eazifly/data/models/get_my_students_model/get_my_students_model.dart';
 import 'package:eazifly/data/models/get_programs_model/get_programs_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/change_question_status_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
+import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
 
 class Repositroy extends BaseRepository {
@@ -169,6 +171,17 @@ class Repositroy extends BaseRepository {
       {required QuestionDataToJson data, required int questionId}) async {
     final result = await baseRemoteDataSource.updateQuestions(
         data: data, questionId: questionId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, PostQuizEntities>> postQuiz(
+      {required PostQuizDataToJson data}) async {
+    final result = await baseRemoteDataSource.postQuiz(data: data);
     try {
       return Right(result);
     } on ServerException catch (e) {

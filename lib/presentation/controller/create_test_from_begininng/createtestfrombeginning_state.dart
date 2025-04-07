@@ -47,3 +47,7 @@ class UpdateQuestionsSuccessState extends CreatetestfrombeginningState {}
 class ChangePageIndexState extends CreatetestfrombeginningState {}
 
 class ChangeAppBarState extends CreatetestfrombeginningState {}
+
+class ClearAfterPostQuestion extends CreatetestfrombeginningState {}
+
+class ChangeTrueFalseSolIndexIndexState extends CreatetestfrombeginningState {}

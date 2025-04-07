@@ -45,34 +45,39 @@ class QuestionsListItem extends StatelessWidget {
                     ),
                     32.ph,
                     //! added question
-                    ListView.separated(
-                      addRepaintBoundaries: true,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        if (index >= cubit.isInitialized.length ||
-                            !cubit.isInitialized[index]) {
-                          cubit.questionController.add(TextEditingController());
-                          cubit.essayQuestionController
-                              .add(TextEditingController());
-                          cubit.isInitialized.add(true); // Mark as initialized
-                        }
-                        return ChosenQusetionAndAnswerContainer(
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              return "required";
-                            }
-                            return null;
-                          },
-                          essayQuestionController:
-                              cubit.essayQuestionController[index],
-                          controller: cubit.questionController[index],
-                          difficultyLevel: cubit.difficultyLevel[index],
-                          qType: cubit.chosenType[index],
-                        );
-                      },
-                      separatorBuilder: (context, index) => 32.ph,
-                      itemCount: cubit.difficultyLevel.length,
+                    BlocBuilder(
+                      bloc: cubit,
+                      builder: (context, state) => ListView.separated(
+                        addRepaintBoundaries: true,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          if (index >= cubit.isInitialized.length ||
+                              !cubit.isInitialized[index]) {
+                            cubit.questionController
+                                .add(TextEditingController());
+                            cubit.essayQuestionController
+                                .add(TextEditingController());
+                            cubit.isInitialized
+                                .add(true); // Mark as initialized
+                          }
+                          return ChosenQusetionAndAnswerContainer(
+                            // validator: (value) {
+                            //   if (value!.isEmpty) {
+                            //     return "required";
+                            //   }
+                            //   return null;
+                            // },
+                            essayQuestionController:
+                                cubit.essayQuestionController[index],
+                            controller: cubit.questionController[index],
+                            difficultyLevel: cubit.difficultyLevel[index],
+                            qType: cubit.chosenType[index],
+                          );
+                        },
+                        separatorBuilder: (context, index) => 32.ph,
+                        itemCount: cubit.difficultyLevel.length,
+                      ),
                     ),
                     Align(
                       alignment: Alignment.centerLeft,

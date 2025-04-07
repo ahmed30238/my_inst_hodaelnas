@@ -88,6 +88,25 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     return programId ?? 0;
   }
 
+  void clearQuestionControllers() {
+    for (var controller in questionController) {
+      controller.clear();
+    }
+    questions = [];
+    chosenType = [];
+    difficultyLevel = [];
+    emit(ClearAfterPostQuestion());
+  }
+
+  //! ################### true false options #########################
+
+  List<int> trueFalseSolIndex = [];
+  void changeTrueFalseSolIndex(int questionIndex, int index) {
+    trueFalseSolIndex[questionIndex] = index;
+    emit(ChangeTrueFalseSolIndexIndexState());
+  }
+
+  ///! ################### true false options #########################
   PostQuestionUsecase postQuestionUsecase;
   PostQuestionEntities? postQuestionEntities;
   bool postQuestionLoader = false;
@@ -104,6 +123,18 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     "true_false",
   ];
   List<Question> questions = [];
+  List<QuestionOption> questionOptions = [];
+  List<QuestionOption> fillQuestionOptions() {
+    questionOptions.add(
+      QuestionOption(
+        optionStatus: trueFalseSolIndex[qTypeIndex] == 0 ? "" : "",
+        ar: QuestionContent(title: "Ahmed Salama"),
+        en: QuestionContent(title: "correct answer"),
+      ),
+    );
+    return questionOptions;
+  }
+
   List<bool> isInitialized = [];
 
   List<TextEditingController> questionController = [];
@@ -117,28 +148,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
         programId: programId ?? -1,
         ar: QuestionContent(title: questionText),
         en: QuestionContent(title: questionText),
-        options: [
-          QuestionOption(
-            optionStatus: "correct",
-            ar: QuestionContent(title: "Ahmed Salama"),
-            en: QuestionContent(title: "correct answer"),
-          ),
-          QuestionOption(
-            optionStatus: "incorrect",
-            ar: QuestionContent(title: "mohamed"),
-            en: QuestionContent(title: "incorrect answer"),
-          ),
-          QuestionOption(
-            optionStatus: "incorrect",
-            ar: QuestionContent(title: "momo"),
-            en: QuestionContent(title: "incorrect answer2"),
-          ),
-          QuestionOption(
-            optionStatus: "incorrect",
-            ar: QuestionContent(title: "momo"),
-            en: QuestionContent(title: "incorrect answer2"),
-          ),
-        ],
+        options: questionOptions,
       ),
     );
   }
@@ -219,8 +229,12 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   @override
   Future<void> close() {
     pageController.dispose();
-    questionController.map((e) => e.dispose());
-    essayQuestionController.map((e) => e.dispose());
+    for (var controller in questionController) {
+      controller.dispose();
+    }
+    for (var controller in essayQuestionController) {
+      controller.dispose();
+    }
     return super.close();
   }
 }

@@ -2,6 +2,7 @@ import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PublishButton extends StatelessWidget {
@@ -12,33 +13,43 @@ class PublishButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var cubit = CreateTestFromBeginningCubit.get(context);
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: CustomElevatedButton(
-        text: "نشر",
-        onPressed: () {
-          print(cubit.questions.length);
-          // if (cubit.questions.isEmpty) {
-          //   showAdaptiveDialog(
-          //     context: context,
-          //     builder: (context) => CustomDialog(
-          //       title: "لا يمكن النشر ",
-          //       subTitle: "برجاء إختيار علي الأقل سوال وإجابة",
-          //       width: 298.w,
-          //       height: 282.h,
-          //       image: MyImages.randomPaperBag,
-          //     ),
-          //   );
-          // } else {
-          if (cubit.programFormKey.currentState!.validate()) {
-            cubit.submitQuestions();
-            cubit.postQuestion();
-          }
-          // }
-        },
-        radius: 16.r,
-        elevatedButtonheight: 48.h,
-        color: MainColors.blueTextColor,
+    return BlocBuilder(
+      bloc: cubit,
+      builder: (context, state) => Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: CustomElevatedButton(
+          elevatedButtonWidth: 343.w,
+          text: "نشر",
+          onPressed: cubit.postQuestionLoader
+              ? () {}
+              : () {
+                  print(cubit.questions.length);
+                  // if (cubit.questions.isEmpty) {
+                  //   showAdaptiveDialog(
+                  //     context: context,
+                  //     builder: (context) => CustomDialog(
+                  //       title: "لا يمكن النشر ",
+                  //       subTitle: "برجاء إختيار علي الأقل سوال وإجابة",
+                  //       width: 298.w,
+                  //       height: 282.h,
+                  //       image: MyImages.randomPaperBag,
+                  //     ),
+                  //   );
+                  // } else {
+                  // if (cubit.programFormKey.currentState!.validate()) {
+                  // cubit.submitQuestions();
+                  // cubit.postQuestion();
+                  // cubit.clearQuestionControllers();
+
+                  // }
+                },
+          radius: 16.r,
+          elevatedButtonheight: 48.h,
+          color: MainColors.blueTextColor,
+          child: cubit.postQuestionLoader
+              ? const CircularProgressIndicator.adaptive()
+              : null,
+        ),
       ),
     );
   }
