@@ -17,8 +17,6 @@ class PublishButton extends StatelessWidget {
       child: CustomElevatedButton(
         text: "نشر",
         onPressed: () {
-          cubit.submitQuestions();
-          cubit.postQuestion();
           print(cubit.questions.length);
           // if (cubit.questions.isEmpty) {
           //   showAdaptiveDialog(
@@ -32,9 +30,10 @@ class PublishButton extends StatelessWidget {
           //     ),
           //   );
           // } else {
-          //   if (cubit.programFormKey.currentState!.validate()) {
-
-          //   }
+          if (cubit.programFormKey.currentState!.validate()) {
+            cubit.submitQuestions();
+            cubit.postQuestion();
+          }
           // }
         },
         radius: 16.r,

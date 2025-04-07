@@ -47,22 +47,7 @@ class LectureDetailsContainerDownSide extends StatelessWidget {
                   icon: iconTextList[2].icon,
                   text: "${program?.duration} دقيقة",
                 )
-              ]
-              // List.generate(
-              //   iconTextList.length,
-              //   (index) {
-              //     return TimesItem(
-              //     centerItemPadding: 16.w,
-              //     icon: iconTextList[index].icon,
-              //     text: index == 0
-              //         ? !isNextLect!
-              //             ? iconTextList[index].text
-              //             : "10-12-2024"
-              //         : iconTextList[index].text,
-              //   );
-              //   },
-              // ),
-              ),
+              ]),
         );
       },
     );

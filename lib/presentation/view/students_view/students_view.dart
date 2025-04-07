@@ -3,7 +3,6 @@ import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
@@ -11,6 +10,7 @@ import 'package:eazifly/presentation/controller/students/students_state.dart';
 import 'package:eazifly/presentation/view/layout/widgets/drawer.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
 import 'package:eazifly/presentation/view/students_view/widgets/details_row_widget.dart';
+import 'package:eazifly/presentation/view/students_view/widgets/details_row_widget_loader.dart';
 import 'package:eazifly/presentation/view/students_view/widgets/title_row_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -110,14 +110,13 @@ class _StudentsViewState extends State<StudentsView>
                         },
                       );
                     },
-                    separatorBuilder: (context, index) => const SeparatedWidget(
-                      verticalPadding: 0,
-                    ),
+                    separatorBuilder: (context, index) =>
+                        const SeparatedWidget(verticalPadding: 0),
                     itemCount: cubit.studentsEntities?.data?.length ?? 1,
                   ),
                 );
               }
-              return const CircularProgressIndicator.adaptive().center();
+              return const DetailsRowWidgetShimmer();
             },
           ),
         ],
