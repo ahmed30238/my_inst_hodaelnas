@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
+import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/domain/entities/change_question_status_entities.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
@@ -11,6 +12,7 @@ import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
 import 'package:eazifly/domain/entities/post_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_question_entities.dart';
+import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
 
@@ -50,6 +52,9 @@ abstract class BaseRepository {
   });
   Future<Either<Failure, GetProgramQuestionEntities>> getProgramQustions({
     required int programId,
+  });
+  Future<Either<Failure, PostQuizEntities>> postQuiz({
+    required PostQuizDataToJson data,
   });
 }
 

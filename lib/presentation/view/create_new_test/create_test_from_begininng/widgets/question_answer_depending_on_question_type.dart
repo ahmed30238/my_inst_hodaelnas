@@ -1,4 +1,5 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
 import 'package:eazifly/presentation/view/edit_quiz_qustions/view/edit_question_view.dart';
 import 'package:eazifly/presentation/view/question_bank/question_area_itrm.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var cubit = CreateTestFromBeginningCubit.get(context);
     switch (qtype) {
       case "سؤال مقالي":
         return QuestionAreaItem(
@@ -26,17 +28,29 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           separatorBuilder: (context, index) => 8.ph,
-          itemBuilder: (context, index) => MultipleChoiceWidget(
-            validator: (v) {
-              if (v!.isEmpty) {
-                return "required";
-              }
-              return null;
-            },
-            controller: TextEditingController(),
-            symbol: answersSymbols[index],
-            isSelected: index == 0,
-          ),
+          itemBuilder: (context, index) {
+            for (var i = 0; i <= 2; i++) {
+              cubit.trueFalseSolIndex.add(0);
+            }
+            bool isSelected =
+                index == cubit.trueFalseSolIndex[cubit.qTypeIndex];
+            return InkWell(
+              onTap: () {
+                cubit.changeTrueFalseSolIndex(cubit.qTypeIndex, index);
+              },
+              child: MultipleChoiceWidget(
+                validator: (v) {
+                  if (v!.isEmpty) {
+                    return "required";
+                  }
+                  return null;
+                },
+                controller: cubit.essayQuestionController[index],
+                symbol: answersSymbols[index],
+                isSelected: isSelected,
+              ),
+            );
+          },
           itemCount: 2,
         );
       case "إختيار من متعدد":
@@ -45,9 +59,9 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           separatorBuilder: (context, index) => 8.ph,
           itemBuilder: (context, index) => MultipleChoiceWidget(
-            controller: TextEditingController(),
+            controller: cubit.essayQuestionController[index],
             symbol: answersSymbols[index],
-            isSelected: false,
+            isSelected: true,
           ),
           itemCount: 4,
         );

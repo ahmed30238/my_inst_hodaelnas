@@ -9,6 +9,7 @@ import "package:eazifly/domain/use_cases/get_programs.dart";
 import "package:eazifly/domain/use_cases/get_question_usecase.dart";
 import "package:eazifly/domain/use_cases/get_user_feedback_usecase.dart";
 import "package:eazifly/domain/use_cases/post_question_usecase.dart";
+import "package:eazifly/domain/use_cases/post_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/show_user_profile_usecase.dart";
 import "package:eazifly/domain/use_cases/update_question_usecase.dart";
 import "package:eazifly/domain/use_cases/usecases.dart";
@@ -31,8 +32,11 @@ class ServiceLocator {
         () => GetUserFeedbackUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetQuestionUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => PostQuestionUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(() => ChangeQuestionStatusUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(() => GetProgramQuestionUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => ChangeQuestionStatusUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => GetProgramQuestionUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => UpdateQuestionUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => PostQuizUsecase(baseRepository: sl()));
   }
 }
