@@ -161,11 +161,13 @@ class MultipleChoiceWidget extends StatelessWidget {
   final bool isSelected;
   final String symbol;
   final TextEditingController controller ;
+ final String? Function(String?)? validator;
   const MultipleChoiceWidget({
     super.key,
     required this.symbol,
     required this.isSelected,
     required this.controller,
+    this.validator,
   });
 
   @override
@@ -202,6 +204,7 @@ class MultipleChoiceWidget extends StatelessWidget {
               alignment: Alignment.centerRight,
               child: CustomTextFormField(
                 controller: controller,
+                validator: validator,
                 hintText: "اكتب الاختيار واختر الاجابة الصحيحة"
                 // style: MainTextStyle.mediumTextStyle(fontSize: 12),
               ),

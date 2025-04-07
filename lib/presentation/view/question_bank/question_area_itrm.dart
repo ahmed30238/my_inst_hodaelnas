@@ -5,12 +5,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuestionAreaItem extends StatelessWidget {
   final String qText;
+  final String? Function(String? value)? validator;
   final TextEditingController controller;
   final bool? enabled;
   final double? minHeight;
   const QuestionAreaItem({
     required this.qText,
     required this.controller,
+    this.validator,
     this.enabled = false,
     this.minHeight,
     super.key,
@@ -31,6 +33,7 @@ class QuestionAreaItem extends StatelessWidget {
         ),
         child: CustomTextFormField(
           controller: controller,
+          validator: validator,
           hintText: qText,
           borderColor: MainColors.transparentColor,
           enabledBorder: null,
