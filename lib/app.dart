@@ -65,7 +65,6 @@ class MyApp extends StatelessWidget {
                     Locale("ar"),
                     Locale('en'),
                   ],
-
                   localizationsDelegates: const [
                     GlobalMaterialLocalizations.delegate,
                     GlobalWidgetsLocalizations.delegate,

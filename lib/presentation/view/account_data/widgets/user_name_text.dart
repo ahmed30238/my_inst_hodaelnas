@@ -2,8 +2,10 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 class UserNameText extends StatelessWidget {
+  final String name;
   const UserNameText({
     super.key,
+    required this.name,
   });
 
   @override
@@ -11,7 +13,7 @@ class UserNameText extends StatelessWidget {
     return Align(
       alignment: Alignment.center,
       child: Text(
-        "Ahmed Salama",
+        name,
         style: MainTextStyle.boldTextStyle(
           fontSize: 16,
           color: MainColors.blackText,

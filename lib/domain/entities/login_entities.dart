@@ -4,7 +4,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 class LoginEntities {
   @JsonKey(name: "data")
-  Data? data;
+  LoginDataModel? data;
   @JsonKey(name: "status")
   int? status;
   @JsonKey(name: "message")
