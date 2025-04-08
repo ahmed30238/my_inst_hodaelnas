@@ -137,13 +137,13 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
                 ),
               ),
               40.ph,
-              TitledFormFieldItem(
-                controller: cubit.numberOfQuestionController,
-                titleText: "أختر عدد الأسئلة",
-                formfieldHintText: "أدخل عدد الأسئلة هنا",
-                iconWidget: 0.ph,
-              ),
-              40.ph,
+              // TitledFormFieldItem(
+              //   controller: cubit.numberOfQuestionController,
+              //   titleText: "أختر عدد الأسئلة",
+              //   formfieldHintText: "أدخل عدد الأسئلة هنا",
+              //   iconWidget: 0.ph,
+              // ),
+              // 40.ph,
               TitledFormFieldItem(
                 controller: cubit.quizFinalDegreeController,
                 titleText: "الدرجة النهائية للإختبار",

@@ -9,7 +9,7 @@ part of 'login_model.dart';
 LoginModel _$LoginModelFromJson(Map<String, dynamic> json) => LoginModel(
       data: json['data'] == null
           ? null
-          : Data.fromJson(json['data'] as Map<String, dynamic>),
+          : LoginDataModel.fromJson(json['data'] as Map<String, dynamic>),
       status: (json['status'] as num?)?.toInt(),
       message: json['message'] as String?,
     );
@@ -21,27 +21,28 @@ Map<String, dynamic> _$LoginModelToJson(LoginModel instance) =>
       'message': instance.message,
     };
 
-Data _$DataFromJson(Map<String, dynamic> json) => Data(
-      id: (json['id'] as num?)?.toInt(),
-      nameEn: json['name_en'] as String?,
-      nameAr: json['name_ar'] as String?,
-      phone: json['phone'] as String?,
-      whatsApp: json['whats_app'] as String?,
-      address: json['address'] as String?,
-      age: (json['age'] as num?)?.toInt(),
-      gender: json['gender'] as String?,
-      canApproveQuestion: json['can_approve_question'] as String?,
-      image: json['image'] as String?,
-      availabilityTime: (json['AvailabilityTime'] as List<dynamic>?)
+LoginDataModel _$LoginDataModelFromJson(Map<String, dynamic> json) =>
+    LoginDataModel()
+      ..id = (json['id'] as num?)?.toInt()
+      ..nameEn = json['name_en'] as String?
+      ..nameAr = json['name_ar'] as String?
+      ..phone = json['phone'] as String?
+      ..whatsApp = json['whats_app'] as String?
+      ..address = json['address'] as String?
+      ..age = (json['age'] as num?)?.toInt()
+      ..gender = json['gender'] as String?
+      ..canApproveQuestion = json['can_approve_question'] as String?
+      ..image = json['image'] as String?
+      ..availabilityTime = (json['AvailabilityTime'] as List<dynamic>?)
           ?.map((e) => AvailabilityTime.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      specializations: (json['specializations'] as List<dynamic>?)
+          .toList()
+      ..specializations = (json['specializations'] as List<dynamic>?)
           ?.map((e) => Specialization.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      token: json['token'] as String?,
-    );
+          .toList()
+      ..token = json['token'] as String?;
 
-Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
+Map<String, dynamic> _$LoginDataModelToJson(LoginDataModel instance) =>
+    <String, dynamic>{
       'id': instance.id,
       'name_en': instance.nameEn,
       'name_ar': instance.nameAr,
@@ -60,12 +61,11 @@ Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
     };
 
 AvailabilityTime _$AvailabilityTimeFromJson(Map<String, dynamic> json) =>
-    AvailabilityTime(
-      id: (json['id'] as num?)?.toInt(),
-      day: json['day'] as String?,
-      startTime: json['start_time'] as String?,
-      endTime: json['end_time'] as String?,
-    );
+    AvailabilityTime()
+      ..id = (json['id'] as num?)?.toInt()
+      ..day = json['day'] as String?
+      ..startTime = json['start_time'] as String?
+      ..endTime = json['end_time'] as String?;
 
 Map<String, dynamic> _$AvailabilityTimeToJson(AvailabilityTime instance) =>
     <String, dynamic>{

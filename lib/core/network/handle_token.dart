@@ -1,3 +1,4 @@
+import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:get_storage/get_storage.dart';
 
 class TokenUtil {
@@ -20,6 +21,7 @@ class TokenUtil {
   }
 
   static Future<void> clearToken() async {
+    await GetStorage().remove(StorageEnum.loginModel.name);
     await GetStorage().remove(TokenEnum.token.name);
     _token = "";
   }

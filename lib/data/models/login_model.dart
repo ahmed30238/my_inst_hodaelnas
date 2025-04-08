@@ -16,36 +16,18 @@ class LoginModel extends LoginEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class Data extends DataEnities {
-  Data({
-    required super.id,
-    required super.nameEn,
-    required super.nameAr,
-    required super.phone,
-    required super.whatsApp,
-    required super.address,
-    required super.age,
-    required super.gender,
-    required super.canApproveQuestion,
-    required super.image,
-    required super.availabilityTime,
-    required super.specializations,
-    required super.token,
-  });
+class LoginDataModel extends DataEnities {
+  LoginDataModel();
 
-  factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
+  factory LoginDataModel.fromJson(Map<String, dynamic> json) =>
+      _$LoginDataModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$DataToJson(this);
+  Map<String, dynamic> toJson() => _$LoginDataModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
 class AvailabilityTime extends AvailabilityTimeEntities {
-  AvailabilityTime({
-    required super.id,
-    required super.day,
-    required super.startTime,
-    required super.endTime,
-  });
+  AvailabilityTime();
 
   factory AvailabilityTime.fromJson(Map<String, dynamic> json) =>
       _$AvailabilityTimeFromJson(json);
@@ -54,7 +36,7 @@ class AvailabilityTime extends AvailabilityTimeEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class Specialization extends SpecializationEtities{
+class Specialization extends SpecializationEtities {
   Specialization();
 
   factory Specialization.fromJson(Map<String, dynamic> json) =>

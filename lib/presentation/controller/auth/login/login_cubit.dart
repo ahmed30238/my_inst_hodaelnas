@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/network/handle_token.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
@@ -5,6 +8,7 @@ import 'package:eazifly/domain/use_cases/usecases.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
 
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit(this.loginUsecase) : super(LoginInitial());
@@ -19,7 +23,7 @@ class LoginCubit extends Cubit<LoginState> {
   LoginUsecase loginUsecase;
   TextEditingController emailController = TextEditingController();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
-//! api
+//! ##################### api ##########################
 
   bool loginLoader = false;
   LoginEntities? entities;
@@ -39,9 +43,14 @@ class LoginCubit extends Cubit<LoginState> {
         },
         (r) {
           TokenUtil.saveToken(r.data?.token ?? "");
+          GetStorage().write(
+            StorageEnum.loginModel.name,
+            jsonEncode(r.data),
+          );
           loginLoader = true;
+          entities = r;
+
           emit(LoginSuccessState());
-          return entities = r;
         },
       );
       Future.delayed(
@@ -54,6 +63,7 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
+  // 01005813001 to login
   @override
   Future<void> close() {
     emailController.dispose();

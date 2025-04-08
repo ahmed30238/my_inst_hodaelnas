@@ -1,21 +1,43 @@
+import 'dart:convert';
+
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/titled_form_field.dart';
+import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/network/handle_token.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/presentation/controller/settings/accountdata_cubit.dart';
 import 'package:eazifly/presentation/view/account_data/widgets/profile_image_widget.dart';
 import 'package:eazifly/presentation/view/account_data/widgets/user_name_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get_storage/get_storage.dart';
 
-class AccountData extends StatelessWidget {
+class AccountData extends StatefulWidget {
   const AccountData({super.key});
+
+  @override
+  State<AccountData> createState() => _AccountDataState();
+}
+
+class _AccountDataState extends State<AccountData> {
+  late LoginDataModel loginData;
+  @override
+  void initState() {
+    loginData = LoginDataModel.fromJson(
+      jsonDecode(
+        GetStorage().read(StorageEnum.loginModel.name),
+      ),
+    );
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,8 +75,8 @@ class AccountData extends StatelessWidget {
                     ? FileImage(
                         cubit.profileImage!,
                       )
-                    : const AssetImage(
-                        MyImages.persona,
+                    : NetworkImage(
+                        loginData.image ?? " ",
                       ),
               ),
               onEditTap: () {
@@ -63,27 +85,28 @@ class AccountData extends StatelessWidget {
             ),
           ),
           18.ph,
-          const UserNameText(),
+          UserNameText(name: loginData.nameEn ?? ""),
           32.ph,
-          const TitledFormFieldItem(
+          TitledFormFieldItem(
             enabled: false,
+            controller: TextEditingController(text: loginData.nameAr),
             formfieldHintText: "محمد عصام المليجي",
             titleText: "إسم المستخدم بالعربية",
           ),
           16.ph,
-          const TitledFormFieldItem(
+          TitledFormFieldItem(
             enabled: false,
             titleText: "إسم المستخدم بالإنجليزية",
             formfieldHintText: "",
-            formfieldEnText: "Ahmed Salama",
+            formfieldEnText: loginData.nameEn,
           ),
           16.ph,
-          const TitledFormFieldItem(
+          TitledFormFieldItem(
             enabled: false,
             titleText: "البريد الالكتروني",
             formfieldHintText: "",
-            formfieldEnText: "Ahmed@gmail.com",
-            iconWidget: Icon(
+            formfieldEnText: "${loginData.phone}",
+            iconWidget: const Icon(
               Icons.done_all_outlined,
               color: MainColors.blueMoreTextColor,
             ),
@@ -102,11 +125,47 @@ class AccountData extends StatelessWidget {
           CustomElevatedButton(
             text: "تسجيل خروج",
             onPressed: () async {
-              await TokenUtil.clearToken();
-              Navigator.pushNamedAndRemoveUntil(
-                context,
-                RoutePaths.loginPath,
-                (route) => false,
+              showDialog(
+                context: context,
+                builder: (context) => AlertDialog.adaptive(
+                  actions: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        CustomElevatedButton(
+                          text: "نعم",
+                          color: MainColors.red,
+                          elevatedButtonWidth: 110.w,
+                          radius: 16.r,
+                          onPressed: () async {
+                            await TokenUtil.clearToken().then(
+                              (value) {
+                                Navigator.pushNamedAndRemoveUntil(
+                                  context,
+                                  RoutePaths.loginPath,
+                                  (route) => false,
+                                );
+                              },
+                            );
+                          },
+                        ),
+                        CustomElevatedButton(
+                          radius: 16.r,
+                          text: "لا",
+                          elevatedButtonWidth: 110.w,
+                          color: MainColors.greenTeal,
+                          onPressed: () {
+                            back(context);
+                          },
+                        ),
+                      ],
+                    ),
+                  ],
+                  title: Text(
+                    "هل انت متاكد من تسجيل الخروج",
+                    style: MainTextStyle.boldTextStyle(fontSize: 18),
+                  ),
+                ),
               );
             },
             color: MainColors.blueTextColor,
