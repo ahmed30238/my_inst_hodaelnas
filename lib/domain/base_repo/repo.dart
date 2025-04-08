@@ -8,6 +8,7 @@ import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/entities/get_questions_entities.dart';
+import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
 import 'package:eazifly/domain/entities/post_feedback_entities.dart';
@@ -60,6 +61,7 @@ abstract class BaseRepository {
   Future<Either<Failure, RegenerateQuizEntities>> regenerateQuiz({
     required int quizId,
   });
+  Future<Either<Failure, GetUserAssignmentEntities>> getUserAssignment();
 }
 
 class QuestionDataToJson {

@@ -17,6 +17,7 @@ import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
+import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
@@ -194,6 +195,16 @@ class Repositroy extends BaseRepository {
   Future<Either<Failure, RegenerateQuizEntities>> regenerateQuiz(
       {required int quizId}) async {
     final result = await baseRemoteDataSource.regenerateQuiz(quizId: quizId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetUserAssignmentEntities>> getUserAssignment() async {
+    final result = await baseRemoteDataSource.getUserAssignemt();
     try {
       return Right(result);
     } on ServerException catch (e) {

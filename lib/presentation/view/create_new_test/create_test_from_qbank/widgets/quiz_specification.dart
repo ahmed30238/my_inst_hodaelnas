@@ -26,98 +26,107 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
     return Column(
       children: [
         Expanded(
-          child: ListView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            children: [
-              40.ph,
-              GestureDetector(
-                onTap: () {
-                  showModalSheet(
+          child: Form(
+            key: cubit.questionsSpecificationsForm,
+            child: ListView(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              children: [
+                40.ph,
+                GestureDetector(
+                  onTap: () {
+                    showModalSheet(
+                      isFixedSize: true,
+                      minHeight: 408.h,
+                      maxHeight: 408.h,
+                      context,
+                      widget: BlocProvider.value(
+                        value: cubit,
+                        child: const ProgramBottomSheetItem(),
+                      ),
+                    );
+                  },
+                  child: TitledFormFieldItem(
+                    enabled: false,
+                    // items: [],
+                    controller: cubit.programTitleConrtoller,
+                    suffIcon: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: SvgPicture.asset(MyImages.arrowDown),
+                    ),
+                    formfieldHintText: "أختر البرنامج",
+                    titleText: "أختر البرنامج التابع لهذا الإختبار",
+                    iconWidget: 0.ph,
+                  ),
+                ),
+                40.ph,
+                TitledFormFieldItem(
+                  controller: cubit.numberOfQuestionController,
+                  titleText: "أختر عدد الأسئلة",
+                  formfieldHintText: "أدخل عدد الأسئلة هنا",
+                  iconWidget: 0.ph,
+                ),
+                40.ph,
+                // TitledFormFieldItem(  //! this part is cancelled
+                //   controller: cubit.quizFinalDegreeController,
+                //   titleText: "الدرجة النهائية للإختبار",
+                //   formfieldHintText: "أدخل الدرجة النهائية للإختبار هنا",
+                //   iconWidget: 0.ph,
+                // ),
+                // 40.ph,
+                Text(
+                  "مدي صعوبة الأسئلة",
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 14,
+                    color: MainColors.blackText,
+                  ),
+                ),
+                8.ph,
+                BlocBuilder<CreateNewTestCubit, CreateNewTestState>(
+                  builder: (context, state) {
+                    return DifficultyLevelWidget(
+                        cubit: CreateNewTestCubit.get(context));
+                  },
+                ),
+                40.ph,
+                GestureDetector(
+                  onTap: () => showModalSheet(
+                    minHeight: 400.h,
                     isFixedSize: true,
-                    minHeight: 408.h,
-                    maxHeight: 408.h,
+                    maxHeight: 400.h,
                     context,
-                    widget: BlocProvider.value(
-                      value: cubit,
-                      child: const ProgramBottomSheetItem(),
+                    widget: CalendarDatePicker(
+                      initialDate: DateTime.now(),
+                      firstDate: DateTime.now(),
+                      lastDate: DateTime(2030),
+                      onDateChanged: (value) {
+                        var formattedDate =
+                            "${value.day}-${value.month}-${value.year}";
+                        cubit.deadLineController.text = formattedDate;
+                      },
                     ),
-                  );
-                },
-                child: TitledFormFieldItem(
-                  enabled: false,
-                  // items: [],
-                  controller: cubit.programTitleConrtoller,
-                  suffIcon: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: SvgPicture.asset(MyImages.arrowDown),
                   ),
-                  formfieldHintText: "أختر البرنامج",
-                  titleText: "أختر البرنامج التابع لهذا الإختبار",
-                  iconWidget: 0.ph,
-                ),
-              ),
-              40.ph,
-              TitledFormFieldItem(
-                controller: cubit.numberOfQuestionController,
-                titleText: "أختر عدد الأسئلة",
-                formfieldHintText: "أدخل عدد الأسئلة هنا",
-                iconWidget: 0.ph,
-              ),
-              40.ph,
-              // TitledFormFieldItem(  //! this part is cancelled
-              //   controller: cubit.quizFinalDegreeController,
-              //   titleText: "الدرجة النهائية للإختبار",
-              //   formfieldHintText: "أدخل الدرجة النهائية للإختبار هنا",
-              //   iconWidget: 0.ph,
-              // ),
-              // 40.ph,
-              Text(
-                "مدي صعوبة الأسئلة",
-                style: MainTextStyle.boldTextStyle(
-                  fontSize: 14,
-                  color: MainColors.blackText,
-                ),
-              ),
-              8.ph,
-              BlocBuilder<CreateNewTestCubit, CreateNewTestState>(
-                builder: (context, state) {
-                  return DifficultyLevelWidget(
-                      cubit: CreateNewTestCubit.get(context));
-                },
-              ),
-              40.ph,
-              GestureDetector(
-                onTap: () => showModalSheet(
-                  minHeight: 400.h,
-                  isFixedSize: true,
-                  maxHeight: 400.h,
-                  context,
-                  widget: CalendarDatePicker(
-                    initialDate: DateTime.now(),
-                    firstDate: DateTime.now(),
-                    lastDate: DateTime(2030),
-                    onDateChanged: (value) {
-                      var formattedDate =
-                          "${value.day}-${value.month}-${value.year}";
-                      cubit.deadLineController.text = formattedDate;
+                  child: TitledFormFieldItem(
+                    validator: (value) {
+                      if (value!.isEmpty) {
+                        return "required";                      
+                      }
+                      return null;
                     },
-                  ),
-                ),
-                child: TitledFormFieldItem(
-                  controller: cubit.deadLineController,
-                  enabled: false,
-                  iconWidget: 0.ph,
-                  titleText: "الموعد النهائي للتسليم",
-                  formfieldHintText: "مثال : ",
-                  suffIcon: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 12.w),
-                    child: SvgPicture.asset(
-                      MyImages.calender,
+                    controller: cubit.deadLineController,
+                    enabled: false,
+                    iconWidget: 0.ph,
+                    titleText: "الموعد النهائي للتسليم",
+                    formfieldHintText: "مثال : ",
+                    suffIcon: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12.w),
+                      child: SvgPicture.asset(
+                        MyImages.calender,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
         8.ph,

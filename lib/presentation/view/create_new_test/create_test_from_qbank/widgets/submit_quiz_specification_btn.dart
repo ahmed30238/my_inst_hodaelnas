@@ -26,13 +26,9 @@ class SubmitQuizSpecificatiobBtn extends StatelessWidget {
             text: "إختيار",
             onPressed: cubit.postQuizLoader
                 ? () {}
-                : () {
-                    cubit.postQuiz().then(
-                      (value) {
-                        CreateNewTestCubit.get(context)
-                            .incrementStepperIndex();
-                      },
-                    );
+                : () async {
+                    await cubit.postQuiz();
+                    CreateNewTestCubit.get(context).incrementStepperIndex();
                   },
             color: MainColors.blueTextColor,
             radius: 16.r,

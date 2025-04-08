@@ -6,7 +6,7 @@ import 'package:eazifly/domain/use_cases/regenerate_quiz_usecase.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_state.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/publish_test/publish_test_screen.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/quiz_specification.dart';
-import 'package:eazifly/presentation/view/question_bank/first_screen.dart';
+import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/first_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -22,8 +22,8 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
     emit(ChangeStepperInexState());
   }
 
+  GlobalKey<FormState> questionsSpecificationsForm = GlobalKey<FormState>();
   TextEditingController numberOfQuestionController = TextEditingController();
-
   TextEditingController quizFinalDegreeController = TextEditingController();
   TextEditingController deadLineController = TextEditingController();
   TextEditingController programTitleConrtoller = TextEditingController();
@@ -98,34 +98,36 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
     "hard",
     "very_hard",
   ];
-
+  //! ################# postQuiz ################
   PostQuizEntities? postQuizEntities;
   PostQuizUsecase postQuizUsecase;
   bool postQuizLoader = false;
   Future<void> postQuiz() async {
-    postQuizLoader = true;
-    emit(PostQuizLoadingState());
-    PostQuizDataToJson data = PostQuizDataToJson(
-      level: hardAverageEn[hardAverageIndex],
-      numberOfQuestions: int.parse(numberOfQuestionController.text),
-      programId: programId ?? -1,
-      questions: [1, 2],
-    );
-    var res = await postQuizUsecase.call(
-      parameter: PostQuizParameters(
-        data: data,
-      ),
-    );
-    res.fold(
-      (l) {
-        emit(PostQuizErrorState(errorMessage: l.message));
-      },
-      (r) {
-        postQuizEntities = r;
-        postQuizLoader = false;
-        emit(PostQuizSuccessState());
-      },
-    );
+    if (questionsSpecificationsForm.currentState!.validate()) {
+      postQuizLoader = true;
+      emit(PostQuizLoadingState());
+      PostQuizDataToJson data = PostQuizDataToJson(
+        level: hardAverageEn[hardAverageIndex],
+        numberOfQuestions: int.parse(numberOfQuestionController.text),
+        programId: programId ?? -1,
+        // questions: [1, 2],
+      );
+      var res = await postQuizUsecase.call(
+        parameter: PostQuizParameters(
+          data: data,
+        ),
+      );
+      res.fold(
+        (l) {
+          emit(PostQuizErrorState(errorMessage: l.message));
+        },
+        (r) {
+          postQuizEntities = r;
+          postQuizLoader = false;
+          emit(PostQuizSuccessState());
+        },
+      );
+    }
   }
 
   //! ##################### regenerate Quiz #########################
