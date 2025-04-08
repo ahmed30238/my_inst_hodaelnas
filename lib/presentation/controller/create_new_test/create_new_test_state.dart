@@ -31,3 +31,13 @@ class PostQuizErrorState extends CreateNewTestState {
 
   PostQuizErrorState({required this.errorMessage});
 }
+
+class RegenerateQuizLoadingState extends CreateNewTestState {}
+
+class RegenerateQuizSuccessState extends CreateNewTestState {}
+
+class RegenerateQuizErrorState extends CreateNewTestState {
+  final String errorMessage;
+
+  RegenerateQuizErrorState({required this.errorMessage});
+}

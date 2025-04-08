@@ -59,6 +59,8 @@ class ExamView extends StatelessWidget {
                 BlocBuilder(
                   bloc: cubit,
                   builder: (context, state) => MultipleChoiseAreaWidget(
+                    level: "صعب",
+                    type: "مقالي",
                     controller: TextEditingController(),
                     choices: List.generate(
                       answersSymbols.length,

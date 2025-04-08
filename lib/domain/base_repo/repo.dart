@@ -13,6 +13,7 @@ import 'package:eazifly/domain/entities/login_entities.dart';
 import 'package:eazifly/domain/entities/post_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_question_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
+import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
 
@@ -55,6 +56,9 @@ abstract class BaseRepository {
   });
   Future<Either<Failure, PostQuizEntities>> postQuiz({
     required PostQuizDataToJson data,
+  });
+  Future<Either<Failure, RegenerateQuizEntities>> regenerateQuiz({
+    required int quizId,
   });
 }
 

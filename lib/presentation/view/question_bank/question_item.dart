@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class QuestionTitleItem extends StatelessWidget {
+  final int? questionNumber;
   final String text1Btn;
   final String text2Btn;
   final double btnWidth1;
@@ -16,6 +17,7 @@ class QuestionTitleItem extends StatelessWidget {
   const QuestionTitleItem({
     required this.text1Btn,
     required this.text2Btn,
+    this.questionNumber,
     required this.btnWidth1,
     required this.btnWidth2,
     this.withOutBtn = false,
@@ -29,7 +31,7 @@ class QuestionTitleItem extends StatelessWidget {
         SvgPicture.asset(MyImages.note),
         8.pw,
         Text(
-          "السؤال1",
+          "السؤال$questionNumber",
           style: MainTextStyle.boldTextStyle(
             color: MainColors.blueTextColor,
             fontSize: 12,

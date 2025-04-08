@@ -9,9 +9,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class MultipleChoiseAreaWidget extends StatelessWidget {
   final TextEditingController controller;
+  final bool enabled;
+  final String level;
+  final String type;
+  final int? questionNumber;
+
   const MultipleChoiseAreaWidget({
     super.key,
     required this.controller,
+    required this.level,
+    required this.type,
+    this.questionNumber,
+    this.enabled = true,
     required this.choices,
   });
 
@@ -22,14 +31,16 @@ class MultipleChoiseAreaWidget extends StatelessWidget {
     return Column(
       children: [
         QuestionTitleItem(
-          text2Btn: "صعب جدا",
-          text1Btn: "أختيار من متعدد",
+          questionNumber: questionNumber,
+          text2Btn: level,
+          text1Btn: type,
           btnWidth2: 90.w,
           btnWidth1: 117.w,
         ),
-         QuestionAreaItem(
+        QuestionAreaItem(
           qText: "ما هو أكبر كوكب في المجموعة الشمسية؟",
           controller: controller,
+          enabled: enabled,
         ),
         16.ph,
         const Align(alignment: Alignment.topRight, child: AnswerTextWidget()),

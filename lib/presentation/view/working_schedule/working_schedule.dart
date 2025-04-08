@@ -1,7 +1,11 @@
+import 'dart:convert';
+
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
+import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
 import 'package:eazifly/presentation/view/working_schedule/widget/dummy_data.dart';
@@ -9,6 +13,7 @@ import 'package:eazifly/presentation/view/working_schedule/widget/schedule_day_i
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get_storage/get_storage.dart';
 
 class WorkingSchedule extends StatefulWidget {
   const WorkingSchedule({super.key});
@@ -19,10 +24,16 @@ class WorkingSchedule extends StatefulWidget {
 
 class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
   late final RouteObserver<PageRoute> routeObserver;
+  late final LoginDataModel loginData;
 
   @override
   void initState() {
     super.initState();
+    loginData = LoginDataModel.fromJson(
+      jsonDecode(
+        GetStorage().read(StorageEnum.loginModel.name),
+      ),
+    );
     routeObserver = RouteObserver<PageRoute>();
   }
 

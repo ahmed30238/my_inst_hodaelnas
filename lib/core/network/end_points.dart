@@ -19,4 +19,6 @@ class EndPoints {
       "questions/$programId";
   static String updateQuestion({required int questionId}) =>
       "question/update/$questionId";
+  static String regenerateQuiz({required int quizId}) =>
+      "quiz/regenerate/$quizId";
 }

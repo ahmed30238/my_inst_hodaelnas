@@ -20,57 +20,73 @@ class FirstScreen extends StatelessWidget {
       bloc: cubit,
       builder: (context, state) => Column(
         children: [
+          32.ph,
           Expanded(
-            child: ListView(
+            child: ListView.separated(
+              itemBuilder: (context, index) {
+                var questionItem =
+                    cubit.postQuizEntities?.data?.questions?[index];
+                return questionItem?.type == "text"
+                    ? EssayQuestionWidget(
+                        controller:
+                            TextEditingController(text: questionItem?.title),
+                      )
+                    : questionItem?.type == "multiple_choice"
+                        ? MultipleChoiseAreaWidget(
+                            questionNumber: index + 1,
+                            enabled: false,
+                            type: questionItem?.type ?? "",
+                            level: questionItem?.level ?? '',
+                            controller: TextEditingController(
+                                text: questionItem?.title),
+                            choices: List.generate(
+                              questionItem?.options?.length ?? 0,
+                              (index) {
+                                return Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 6.h),
+                                  child: MultipleChoiceWidget(
+                                    enabled: false,
+                                    isSelected: questionItem
+                                            ?.options?[index].optionStatus ==
+                                        "correct",
+                                    controller: TextEditingController(
+                                        text: questionItem
+                                            ?.options?[index].title),
+                                    symbol: answersSymbols[index],
+                                  ),
+                                );
+                              },
+                            ),
+                          )
+                        : TrueFalseQuestionAreaWidget(
+                            controller: TextEditingController(
+                                text: questionItem?.title),
+                            choices: List.generate(
+                              2,
+                              (index) {
+                                return InkWell(
+                                  onTap: () =>
+                                      cubit.changeTrueFalseIndex(index),
+                                  child: Padding(
+                                    padding:
+                                        EdgeInsets.symmetric(vertical: 4.w),
+                                    child: MultipleChoiceWidget(
+                                        controller: TextEditingController(),
+                                        symbol: answersSymbols[index],
+                                        isSelected: questionItem
+                                                ?.options?[index]
+                                                .optionStatus ==
+                                            "correct"),
+                                  ),
+                                );
+                              },
+                            ),
+                          );
+              },
+              itemCount: cubit.postQuizEntities?.data?.questions?.length ?? 0,
+              separatorBuilder: (context, index) => 32.ph,
               physics: const BouncingScrollPhysics(),
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              children: [
-                32.ph,
-                 EssayQuestionWidget(
-                  controller: TextEditingController(),
-                 ),
-                32.ph,
-                MultipleChoiseAreaWidget(
-                  controller: TextEditingController(),
-                  choices: List.generate(
-                    answersSymbols.length,
-                    (index) {
-                      return Padding(
-                        padding: EdgeInsets.symmetric(vertical: 6.h),
-                        child: InkWell(
-                          onTap: () => cubit.changeIndex(index),
-                          child: MultipleChoiceWidget(
-                            isSelected: cubit.solIndex == index,
-                            controller: TextEditingController(),
-                            symbol: answersSymbols[index],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                32.ph,
-                TrueFalseQuestionAreaWidget(
-                  controller: TextEditingController(),
-                  choices: List.generate(
-                    2,
-                    (index) {
-                      return InkWell(
-                        onTap:() =>  cubit.changeTrueFalseIndex(index),
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(vertical: 4.w),
-                          child: MultipleChoiceWidget(
-                            controller: TextEditingController(),
-                            symbol: answersSymbols[index],
-                            isSelected: index == cubit.trueFalseIndex,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                32.ph,
-              ],
             ),
           ),
           8.ph,
@@ -92,7 +108,9 @@ class FirstScreen extends StatelessWidget {
                 ),
                 8.pw,
                 CustomElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    cubit.regenerateQuiz(3);
+                  },
                   text: "اعادة الاختيار",
                   elevatedButtonheight: 46.h,
                   elevatedButtonWidth: 167.5,

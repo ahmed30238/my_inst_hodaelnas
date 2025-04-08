@@ -179,7 +179,7 @@ class AppRouter {
       case RoutePaths.createNewTestPath:
         return createRoute(
           BlocProvider(
-            create: (context) => CreateNewTestCubit(postQuizUsecase: sl()),
+            create: (context) => CreateNewTestCubit(postQuizUsecase: sl(),regenerateQuizUsecase: sl()),
             child: const CreateNewTest(),
           ),
         );
