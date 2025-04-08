@@ -21,3 +21,13 @@ class DecrementStepperInexState extends CreateNewTestState {}
 class CheckBoxValState extends CreateNewTestState {}
 
 class ChangeIsAllCheckedState extends CreateNewTestState {}
+
+class PostQuizLoadingState extends CreateNewTestState {}
+
+class PostQuizSuccessState extends CreateNewTestState {}
+
+class PostQuizErrorState extends CreateNewTestState {
+  final String errorMessage;
+
+  PostQuizErrorState({required this.errorMessage});
+}

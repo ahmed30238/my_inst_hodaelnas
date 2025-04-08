@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PersonaListTile extends StatelessWidget {
-  final PersonaModel model;
+  final dynamic model;
   final TextStyle? subTitleTextStyle;
   final double? subTitleFontSize;
   final double? titleFontSize;

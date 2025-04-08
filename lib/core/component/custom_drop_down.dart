@@ -17,11 +17,11 @@ class CustomizedDropdownWidget<T> extends StatelessWidget {
   final int? maxLines;
   final Widget? suffixIconWidget;
   final Color? filledColor;
-  final bool? enabled;
+  final bool enabled;
   final VoidCallback? onSuffixPressed;
   final bool? filled;
   final IconData? suffixIcon;
-  final TextEditingController? textEditingController;
+  final TextEditingController? controller;
   final bool? isSecured;
   final void Function()? onTap;
 
@@ -42,9 +42,9 @@ class CustomizedDropdownWidget<T> extends StatelessWidget {
     this.maxLines,
     this.isSecured,
     this.suffixIconWidget,
-    this.enabled,
+    this.enabled = true,
     this.filled,
-    this.textEditingController,
+    this.controller,
     this.filledColor,
     this.onTap,
   });
@@ -123,8 +123,8 @@ class CustomizedDropdownWidget<T> extends StatelessWidget {
             12.r,
           ),
         ),
-        
-        enabled: enabled ?? true,
+
+        enabled: enabled,
         filled: filled ?? true,
         fillColor: filledColor ?? MainColors.veryLightGrayFormField,
         border: OutlineInputBorder(
