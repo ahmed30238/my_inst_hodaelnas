@@ -5,6 +5,7 @@ import 'package:eazifly/presentation/controller/create_new_test/create_new_test_
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/create_test_from_qbank.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class DifficultyLevelWidget extends StatelessWidget {
   const DifficultyLevelWidget({
     super.key,
@@ -22,10 +23,11 @@ class DifficultyLevelWidget extends StatelessWidget {
         itemBuilder: (context, index) {
           var isSelected = index == cubit.hardAverageIndex;
           return InkWell(
-            onTap: () => cubit.changeHardAverageIndex(index),
+            onTap: () {
+              cubit.changeHardAverageIndex(index);
+            },
             child: TextedContainer(
-              containerColor:
-                  isSelected ? MainColors.lightblue : Colors.white,
+              containerColor: isSelected ? MainColors.lightblue : Colors.white,
               borderWidth: isSelected ? 0 : 1.w,
               borderColor: isSelected
                   ? MainColors.transparentColor

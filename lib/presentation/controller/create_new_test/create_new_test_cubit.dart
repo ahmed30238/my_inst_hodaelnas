@@ -1,16 +1,20 @@
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
+import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
 import 'package:eazifly/domain/use_cases/post_quiz_usecase.dart';
+import 'package:eazifly/domain/use_cases/regenerate_quiz_usecase.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_state.dart';
-import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/create_test_from_qbank.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/publish_test/publish_test_screen.dart';
-import 'package:eazifly/presentation/view/question_bank/first_screen.dart';
+import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/quiz_specification.dart';
+import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/first_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CreateNewTestCubit extends Cubit<CreateNewTestState> {
-  CreateNewTestCubit({required this.postQuizUsecase})
-      : super(CreateNewTestInitial());
+  CreateNewTestCubit({
+    required this.postQuizUsecase,
+    required this.regenerateQuizUsecase,
+  }) : super(CreateNewTestInitial());
   static CreateNewTestCubit get(context) => BlocProvider.of(context);
   int stepperIndex = 1;
   void changeStepperIndex(int index) {
@@ -18,8 +22,8 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
     emit(ChangeStepperInexState());
   }
 
+  GlobalKey<FormState> questionsSpecificationsForm = GlobalKey<FormState>();
   TextEditingController numberOfQuestionController = TextEditingController();
-
   TextEditingController quizFinalDegreeController = TextEditingController();
   TextEditingController deadLineController = TextEditingController();
   TextEditingController programTitleConrtoller = TextEditingController();
@@ -94,32 +98,56 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
     "hard",
     "very_hard",
   ];
-
+  //! ################# postQuiz ################
   PostQuizEntities? postQuizEntities;
   PostQuizUsecase postQuizUsecase;
   bool postQuizLoader = false;
-  void postQuiz() async {
-    postQuizLoader = true;
-    emit(PostQuizLoadingState());
-    PostQuizDataToJson data = PostQuizDataToJson(
-      level: hardAverageEn[hardAverageIndex],
-      numberOfQuestions: int.parse(numberOfQuestionController.text),
-      programId: programId ?? -1,
-      questions: [1, 2],
-    );
-    var res = await postQuizUsecase.call(
-      parameter: PostQuizParameters(
-        data: data,
-      ),
-    );
+  Future<void> postQuiz() async {
+    if (questionsSpecificationsForm.currentState!.validate()) {
+      postQuizLoader = true;
+      emit(PostQuizLoadingState());
+      PostQuizDataToJson data = PostQuizDataToJson(
+        level: hardAverageEn[hardAverageIndex],
+        numberOfQuestions: int.parse(numberOfQuestionController.text),
+        programId: programId ?? -1,
+        // questions: [1, 2],
+      );
+      var res = await postQuizUsecase.call(
+        parameter: PostQuizParameters(
+          data: data,
+        ),
+      );
+      res.fold(
+        (l) {
+          emit(PostQuizErrorState(errorMessage: l.message));
+        },
+        (r) {
+          postQuizEntities = r;
+          postQuizLoader = false;
+          emit(PostQuizSuccessState());
+        },
+      );
+    }
+  }
+
+  //! ##################### regenerate Quiz #########################
+  RegenerateQuizEntities? regenerateQuizEntities;
+  RegenerateQuizUsecase regenerateQuizUsecase;
+  bool regenerateQuizLoader = false;
+  Future<void> regenerateQuiz(int quizId) async {
+    regenerateQuizLoader = true;
+    emit(RegenerateQuizLoadingState());
+    var res = await regenerateQuizUsecase.call(
+        parameter: RegenerateQuizParamter(quizId: quizId));
     res.fold(
       (l) {
-        emit(PostQuizErrorState(errorMessage: l.message));
+        regenerateQuizLoader = false;
+        emit(RegenerateQuizErrorState(errorMessage: l.message));
       },
       (r) {
-        postQuizEntities = r;
-        postQuizLoader = false;
-        emit(PostQuizSuccessState());
+        regenerateQuizEntities = r;
+        regenerateQuizLoader = false;
+        emit(RegenerateQuizSuccessState());
       },
     );
   }

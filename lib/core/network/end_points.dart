@@ -3,6 +3,7 @@ class EndPoints {
   static const getMySesionsEndPoints = "my-sessions";
   static const getMyStudentsEndPoints = "my-students";
   static const getMyProgramsEndPoints = "my-programs";
+  static const getUserAssignment = "get/users/assignments";
   static String getUserProfileEndPoints(
           {required int userId, required int programId}) =>
       "user/profile?user_id=$userId&program_id=$programId";
@@ -19,4 +20,6 @@ class EndPoints {
       "questions/$programId";
   static String updateQuestion({required int questionId}) =>
       "question/update/$questionId";
+  static String regenerateQuiz({required int quizId}) =>
+      "quiz/regenerate/$quizId";
 }

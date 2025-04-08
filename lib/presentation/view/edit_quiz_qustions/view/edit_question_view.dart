@@ -156,11 +156,13 @@ class MultipleChoiceWidget extends StatelessWidget {
   final bool isSelected;
   final String symbol;
   final TextEditingController controller;
+  final bool enabled;
   final String? Function(String?)? validator;
   const MultipleChoiceWidget({
     super.key,
     required this.symbol,
     required this.isSelected,
+    this.enabled = true,
     required this.controller,
     this.validator,
   });
@@ -199,6 +201,7 @@ class MultipleChoiceWidget extends StatelessWidget {
               alignment: Alignment.centerRight,
               child: CustomTextFormField(
                   controller: controller,
+                  enabled: enabled,
                   filled: true,
                   filledColor: !isSelected
                       ? MainColors.formFieldgrayfillColor
