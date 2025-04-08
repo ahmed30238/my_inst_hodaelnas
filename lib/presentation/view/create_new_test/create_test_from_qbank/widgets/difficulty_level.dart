@@ -24,7 +24,6 @@ class DifficultyLevelWidget extends StatelessWidget {
           return InkWell(
             onTap: () => cubit.changeHardAverageIndex(index),
             child: TextedContainer(
-              
               containerColor:
                   isSelected ? MainColors.lightblue : Colors.white,
               borderWidth: isSelected ? 0 : 1.w,
