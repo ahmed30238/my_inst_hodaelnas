@@ -39,9 +39,7 @@ class ImageContainer extends StatelessWidget {
         ),
         image: DecorationImage(
           fit: BoxFit.cover,
-          image: AssetImage(
-            image ?? MyImages.persona,
-          ),
+          image: NetworkImage(image ?? ""),
         ),
         borderRadius: shape == null
             ? BorderRadius.circular(

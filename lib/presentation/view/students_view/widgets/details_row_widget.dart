@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class DetailsRowWidget extends StatelessWidget {
   final String name;
   final String age;
+  final String image;
   final String program;
   final String nextAppointment;
   final VoidCallback onTap;
@@ -16,6 +17,7 @@ class DetailsRowWidget extends StatelessWidget {
     required this.onTap,
     required this.age,
     required this.name,
+    required this.image,
     required this.nextAppointment,
     required this.program,
   });
@@ -36,6 +38,8 @@ class DetailsRowWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                    StudentTitle(
+                    image: image,
+
                     name: name,
                     age: age,
                    ),

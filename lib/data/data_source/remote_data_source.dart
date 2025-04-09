@@ -18,8 +18,12 @@ import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/quiz/qustion/update_question_model.dart';
 import 'package:eazifly/data/models/quiz/regenerate_quiz_model.dart';
+import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment.dart';
+import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/get_user_assignment_model.dart';
 import 'package:eazifly/data/models/sessions/assignment/show_session_assignment.dart';
+import 'package:eazifly/data/models/sessions/assignment/store_assignment.dart';
+import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
 import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/feedback_models/user_feedback_model/user_feedback_model.dart';
@@ -71,6 +75,13 @@ abstract class BaseRemoteDataSource {
   Future<GetCancelSessionReasonModel> getCancelSessionReason();
   Future<GetSessionAssignmentModel> getSessionAssignemt(
       {required int sessionId});
+  Future<CorrectUserAssignmentModel> correctUserAssignemnt({
+    required int assignmentId,
+    required CorrectUserAssignmentTojson data,
+  });
+  Future<PostSessionAssignmentModel> postSessionAssignment({
+    required PostSessionAssignmentTojson data,
+  });
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -391,6 +402,43 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetCancelSessionReasonModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<CorrectUserAssignmentModel> correctUserAssignemnt(
+      {required int assignmentId,
+      required CorrectUserAssignmentTojson data}) async {
+    var response = await NetworkCall().post(
+        path: EndPoints.correctUserAssignment(assignmentId: assignmentId),
+        data: FormData.fromMap(data.toJson()));
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return CorrectUserAssignmentModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<PostSessionAssignmentModel> postSessionAssignment(
+      {required PostSessionAssignmentTojson data}) async {
+    var response = await NetworkCall().post(
+        path: EndPoints.postSessionAssignment,
+        data: FormData.fromMap(data.tojson()));
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return PostSessionAssignmentModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(
