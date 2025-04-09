@@ -1,14 +1,17 @@
+import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PersonaListTile extends StatelessWidget {
-  final dynamic model;
+  // final dynamic model;
   final TextStyle? subTitleTextStyle;
   final double? subTitleFontSize;
   final double? titleFontSize;
-
+  final String title;
+  final String? image;
+  final String? subTitleText;
   final Widget? trailingWidget;
   final Widget? subTitle;
   final double? radius;
@@ -19,7 +22,10 @@ class PersonaListTile extends StatelessWidget {
   final IconData? trailingIcon;
   const PersonaListTile({
     super.key,
-    required this.model,
+    required this.title,
+    this.image,
+    this.subTitleText,
+    // required this.model,
     this.imageContainerHeight,
     this.trailingWidget,
     this.imageContainerWidth,
@@ -48,16 +54,18 @@ class PersonaListTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(radius ?? 15.r),
           image: DecorationImage(
             fit: BoxFit.cover,
-            image: AssetImage(
-              model.img,
-            ),
+            image: image == null
+                ? const AssetImage(
+                    MyImages.community,
+                  )
+                : NetworkImage(image ?? ""),
           ),
         ),
       ),
       title: Padding(
         padding: EdgeInsets.only(bottom: 4.h),
         child: Text(
-          model.name,
+          title,
           style: MainTextStyle.boldTextStyle(
             fontSize: titleFontSize ?? 12,
             color: MainColors.blackText,
@@ -68,7 +76,7 @@ class PersonaListTile extends StatelessWidget {
       contentPadding: EdgeInsets.symmetric(vertical: verticalPadding ?? 12.h),
       subtitle: subTitle ??
           Text(
-            model.age,
+            subTitleText ?? "",
             style: subTitleTextStyle ??
                 MainTextStyle.boldTextStyle(
                   fontSize: subTitleFontSize ?? 14,

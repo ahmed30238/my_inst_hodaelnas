@@ -1,6 +1,5 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/presentation/view/improvement/widget/adaptive_checkbox.dart';
-import 'package:eazifly/presentation/view/student_chosen_answer/model/persona_model.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/widgets/persona_list_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -53,7 +52,9 @@ class CheckedBoxListTileItem extends StatelessWidget {
               subTitle: subTitle ?? 0.ph,
               verticalPadding: vPadding,
               radius: radius,
-              model: model[1],
+              title: "محمد عصام المليجي",
+              image: "assets/images/persona.jpg",
+              subTitleText: "Mohamed.mohamed@gmail.com",
               subTitleFontSize: subTitleFontSize,
               imageContainerHeight: imageheight,
             ),

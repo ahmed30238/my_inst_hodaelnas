@@ -9,11 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class HomePageCubit extends Cubit<HomePageState> {
   HomePageCubit({
     required this.getMySessionsUsecase,
-    // required this.getQuestionsUsecase,
-    // required this.postQuestionUsecase,
-    // required this.changeQuestionStatusUsecase,
     required this.getProgramQuestionUsecase,
-    // required this.updateQuestionUsecase,
   }) : super(HomePageInitial());
   static HomePageCubit get(context) => BlocProvider.of(context);
 

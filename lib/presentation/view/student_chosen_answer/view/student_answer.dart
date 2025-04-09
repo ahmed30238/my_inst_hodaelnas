@@ -26,8 +26,11 @@ class StudentChosenAnswer extends StatelessWidget {
         20.ph,
         ...List.generate(
           model.length,
-          (index) => PersonaListTile(
-            model: model[index],
+          (index) => const PersonaListTile(
+            title:"محمد عصام المليجي" ,
+            image: "assets/images/persona.jpg",
+            subTitleText: "Mohamed.mohamed@gmail.com",
+            // model: model[index],
           ),
         ),
       ],

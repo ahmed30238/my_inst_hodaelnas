@@ -1,9 +1,9 @@
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/presentation/view/student_chosen_answer/model/persona_model.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/widgets/persona_list_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class ShowDetailsPartWidget extends StatelessWidget {
   const ShowDetailsPartWidget({
     super.key,
@@ -27,8 +27,10 @@ class ShowDetailsPartWidget extends StatelessWidget {
             SizedBox(
               width: 250.w,
               height: 70.h,
-              child: PersonaListTile(
-                model: model[1],
+              child: const PersonaListTile(
+                title: "محمد عصام المليجي",
+                image: "assets/images/persona.jpg",
+                subTitleText: "Mohamed.mohamed@gmail.com",
               ),
             ),
             InkWell(

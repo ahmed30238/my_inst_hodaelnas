@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
@@ -86,14 +88,16 @@ class _StudentsViewState extends State<StudentsView>
                     itemBuilder: (context, index) {
                       var student =
                           cubit.studentsEntities?.data?[index].student;
+                          log("this is image ${student?.image}");
                       return DetailsRowWidget(
-                        image: student?.image ?? "",
+                        image: student?.image ??
+                            "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png",
                         name: "${student?.firstName} ${student?.lastName}",
                         age: "${student?.age}",
                         nextAppointment:
                             "${cubit.studentsEntities?.data?[index].program?.nextSession?.year}-${cubit.studentsEntities?.data?[index].program?.nextSession?.month}-${cubit.studentsEntities?.data?[index].program?.nextSession?.day}",
                         program:
-                            "${cubit.studentsEntities?.data?[index].program?.title}",
+                          "${cubit.studentsEntities?.data?[index].program?.title}",
                         onTap: () {
                           cubit.getUserProfile(
                               userId: student?.id ?? 0,
