@@ -16,7 +16,9 @@ import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
+import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
+import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
@@ -205,6 +207,30 @@ class Repositroy extends BaseRepository {
   @override
   Future<Either<Failure, GetUserAssignmentEntities>> getUserAssignment() async {
     final result = await baseRemoteDataSource.getUserAssignemt();
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetSessionAssignmentEntities>> getSessionAssignment(
+      {required int sessionId}) async {
+    final result =
+        await baseRemoteDataSource.getSessionAssignemt(sessionId: sessionId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetCancelSessionReasonEntities>>
+      getCancelSessionReason() async {
+    final result = await baseRemoteDataSource.getCancelSessionReason();
+
     try {
       return Right(result);
     } on ServerException catch (e) {

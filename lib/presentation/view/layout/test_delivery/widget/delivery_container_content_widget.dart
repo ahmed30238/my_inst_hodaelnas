@@ -5,9 +5,16 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/text_delivery_content_title.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class DeliveryContainerContentWidget extends StatelessWidget {
+  final String numberOfQuestion;
+  final String titleText;
+  final String numberofStudents;
   const DeliveryContainerContentWidget({
     super.key,
+    required this.numberOfQuestion,
+    required this.titleText,
+    required this.numberofStudents,
   });
 
   @override
@@ -17,8 +24,8 @@ class DeliveryContainerContentWidget extends StatelessWidget {
       child: Column(
         children: [
           16.ph,
-          const TestAndDeliveryContentTitleLine(
-            titleText: "واجب الرياضيات للصف السادس الإبتدائي",
+          TestAndDeliveryContentTitleLine(
+            titleText: titleText,
           ),
           12.ph,
           Row(
@@ -39,7 +46,7 @@ class DeliveryContainerContentWidget extends StatelessWidget {
                     ),
                     8.ph,
                     Text(
-                      "3 سؤال",
+                      numberOfQuestion,
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 14,
                         color: MainColors.blackText,
@@ -69,6 +76,7 @@ class DeliveryContainerContentWidget extends StatelessWidget {
                       height: 32.h,
                       child: Center(
                         child: NestedAvatarContainer(
+                          number: "9",
                           avatarHeigt: 32.h,
                           avatarWidth: 32.w,
                           areaHeigt: 35.h,

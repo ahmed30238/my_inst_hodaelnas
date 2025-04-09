@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class NestedAvatarContainer extends StatelessWidget {
+  final String number;
   final double? areaWidth;
   final double? avatarWidth;
   final double? areaHeigt;
@@ -25,6 +26,7 @@ class NestedAvatarContainer extends StatelessWidget {
     this.avatar2Padding,
     this.textPadding,
     this.alignment,
+    required this.number,
     super.key,
   });
 
@@ -53,7 +55,7 @@ class NestedAvatarContainer extends StatelessWidget {
               )
             : 3.pw,
         Text(
-          "9+",
+          "$number+",
           style: MainTextStyle.boldTextStyle(
             fontSize: 16,
             color: textColors ?? MainColors.blueTextColor,

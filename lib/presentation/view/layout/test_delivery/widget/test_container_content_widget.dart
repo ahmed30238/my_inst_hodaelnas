@@ -42,6 +42,7 @@ class TestContainerContentWidget extends StatelessWidget {
                   4.ph,
                   Center(
                     child: NestedAvatarContainer(
+                      number: "9",
                       avatarHeigt: 32.h,
                       avatarWidth: 32.w,
                       areaHeigt: 35.h,

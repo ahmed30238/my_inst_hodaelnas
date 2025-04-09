@@ -6,9 +6,11 @@ class PositionedItem extends StatelessWidget {
   final double? width;
   final double? height;
   final double padding;
+  final String? image;
   const PositionedItem({
     super.key,
     required this.padding,
+    this.image,
     this.height,
     this.width,
   });

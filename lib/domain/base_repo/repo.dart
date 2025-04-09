@@ -3,11 +3,13 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/domain/entities/change_question_status_entities.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
+import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/entities/get_questions_entities.dart';
+import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
@@ -62,6 +64,10 @@ abstract class BaseRepository {
     required int quizId,
   });
   Future<Either<Failure, GetUserAssignmentEntities>> getUserAssignment();
+  Future<Either<Failure, GetSessionAssignmentEntities>> getSessionAssignment(
+      {required int sessionId});
+  Future<Either<Failure, GetCancelSessionReasonEntities>>
+      getCancelSessionReason();
 }
 
 class QuestionDataToJson {

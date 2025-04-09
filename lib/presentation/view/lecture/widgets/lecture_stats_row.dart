@@ -48,6 +48,7 @@ class LectureStats extends StatelessWidget {
                   ),
                   index == 0
                       ? NestedAvatarContainer(
+                        number: "3",
                           areaWidth: 60.w,
                           areaHeigt: 30.h,
                           alignment: MainAxisAlignment.center,
