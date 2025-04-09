@@ -22,4 +22,7 @@ class EndPoints {
       "question/update/$questionId";
   static String regenerateQuiz({required int quizId}) =>
       "quiz/regenerate/$quizId";
+  static String getSessionAssignment({required int sessionId}) =>
+      "session/assignment/show/$sessionId";
+  static String getCancelSessionReason = "reason/cancel/session";
 }
