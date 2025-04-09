@@ -21,7 +21,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var cubit = TestsAndDeliveryCubit.get(context);
+    // var cubit = TestsAndDeliveryCubit.get(context);
 
     return ListView.separated(
       shrinkWrap: true,

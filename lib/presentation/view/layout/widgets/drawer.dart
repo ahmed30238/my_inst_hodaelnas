@@ -1,18 +1,37 @@
-import 'package:dartz/dartz.dart';
-import 'package:eazifly/core/images/my_images.dart';
+import 'dart:convert';
+import 'dart:developer';
+
+import 'package:eazifly/core/enums/storage_enum.dart';
+import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
-import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/presentation/controller/layout/layout_cubit.dart';
+import 'package:eazifly/presentation/view/layout/widgets/custom_drawer_widget.dart';
+import 'package:eazifly/presentation/view/layout/widgets/drawer_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get_storage/get_storage.dart';
 
-class CustomDrawer extends StatelessWidget {
-  const CustomDrawer({
-    super.key,
-  });
+class CustomDrawer extends StatefulWidget {
+  const CustomDrawer({super.key});
+
+  @override
+  State<CustomDrawer> createState() => _CustomDrawerState();
+}
+
+class _CustomDrawerState extends State<CustomDrawer> {
+  late LoginDataModel loginData;
+  @override
+  void initState() {
+    loginData = LoginDataModel.fromJson(
+      jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
+    );
+
+    log("${loginData.image}");
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,12 +52,12 @@ class CustomDrawer extends StatelessWidget {
                 Container(
                   width: 32.w,
                   height: 32.h,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     image: DecorationImage(
                       fit: BoxFit.cover,
-                      image: AssetImage(
-                        "assets/images/gradstud.png",
+                      image: NetworkImage(
+                        loginData.image ?? "",
                       ),
                     ),
                     // color: Colors.amber,
@@ -46,7 +65,7 @@ class CustomDrawer extends StatelessWidget {
                 ),
                 12.pw,
                 Text(
-                  "ياسر عبدالرحمن",
+                  loginData.nameAr ?? "name",
                   style: MainTextStyle.boldTextStyle(fontSize: 14),
                 ),
               ],
@@ -110,7 +129,7 @@ class CustomDrawer extends StatelessWidget {
               onTap: () {
                 index == 0
                     ? LayoutCubit.get(context).changeIndex(3)
-                    : Println('s');
+                    : print("object");
                 Navigator.pushNamed(
                   arguments: index,
                   context,
@@ -169,84 +188,3 @@ class CustomDrawer extends StatelessWidget {
     );
   }
 }
-
-class CustomDrawerWidget extends StatelessWidget {
-  final DrawerListTileModel model;
-  const CustomDrawerWidget({
-    required this.model,
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        model.iconWidget,
-        8.pw,
-        Text(
-          model.lables,
-          style: MainTextStyle.boldTextStyle(
-            fontSize: 14,
-            color: const Color(
-              0xff07070D,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class DrawerListTileModel {
-  final Widget iconWidget;
-  final String lables;
-
-  DrawerListTileModel({required this.iconWidget, required this.lables});
-}
-
-var managementRoutePaths = [
-  RoutePaths.programsViewPath,
-  RoutePaths.studentPath,
-  RoutePaths.layoutPath,
-  RoutePaths.layoutPath,
-];
-
-List<DrawerListTileModel> darawerManagementItemList = [
-  DrawerListTileModel(
-    iconWidget: SvgPicture.asset(
-      MyImages.drawerBag,
-      color: MainColors.blackText,
-    ),
-    lables: "البرامج",
-  ),
-  DrawerListTileModel(
-      iconWidget: SvgPicture.asset(
-        MyImages.drawerProfile2User,
-        color: MainColors.blackText,
-      ),
-      lables: "الطلاب"),
-  DrawerListTileModel(
-      iconWidget: SvgPicture.asset(MyImages.drawerBook),
-      lables: "الإختبارات و التسليمات"),
-  DrawerListTileModel(
-      iconWidget: SvgPicture.asset(MyImages.drawerComm), lables: "مجتمعنا"),
-];
-List<DrawerListTileModel> darawerControlList = [
-  DrawerListTileModel(
-      iconWidget: SvgPicture.asset(MyImages.drawerCalender),
-      lables: "المواعيد"),
-  DrawerListTileModel(
-      iconWidget: SvgPicture.asset(MyImages.drawerStatusUp),
-      lables: "الإحصائيات"),
-  DrawerListTileModel(
-    iconWidget: SvgPicture.asset(MyImages.drawerImprove),
-    lables: "تحسين",
-  ),
-];
-List<DrawerListTileModel> personalPanelList = [
-  DrawerListTileModel(
-      iconWidget: SvgPicture.asset(MyImages.drawerSett), lables: "الإعدادات"),
-  DrawerListTileModel(
-      iconWidget: SvgPicture.asset(MyImages.drawerProfile),
-      lables: "بيانات الحساب"),
-];

@@ -1,6 +1,5 @@
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/presentation/view/improvement/widget/choose_teacher_program_bottom_sheet.dart';
-import 'package:eazifly/presentation/view/student_chosen_answer/model/persona_model.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/widgets/persona_list_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,7 +21,9 @@ class SupervisionReportsView extends StatelessWidget {
           widget: const ChooseTeacherProgramBottomSheet(),
         ),
         child: PersonaListTile(
-          model: model[3],
+          title: "محمد عصام المليجي",
+          image: "assets/images/persona.jpg",
+          subTitleText: "Mohamed.mohamed@gmail.com",
           radius: 16.r,
         ),
       ),
