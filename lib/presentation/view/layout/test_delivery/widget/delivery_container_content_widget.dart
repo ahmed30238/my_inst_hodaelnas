@@ -46,7 +46,7 @@ class DeliveryContainerContentWidget extends StatelessWidget {
                     ),
                     8.ph,
                     Text(
-                      numberOfQuestion,
+                      "$numberOfQuestion سؤال",
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 14,
                         color: MainColors.blackText,

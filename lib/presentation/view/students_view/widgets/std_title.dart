@@ -8,10 +8,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class StudentTitle extends StatelessWidget {
   final String name;
   final String age;
+  final String image;
   const StudentTitle({
     super.key,
     required this.name,
     required this.age,
+    required this.image
   });
 
   @override
@@ -22,6 +24,7 @@ class StudentTitle extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ImageContainer(
+            image: image,
             containerWidth: 40.w,
             containerHeight: 40.h,
             radius: 16.r,

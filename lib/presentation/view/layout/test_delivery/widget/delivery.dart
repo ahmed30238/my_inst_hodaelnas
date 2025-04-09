@@ -21,26 +21,26 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
 
   @override
   Widget build(BuildContext context) {
-        var cubit = TestsAndDeliveryCubit.get(context);
+    var cubit = TestsAndDeliveryCubit.get(context);
 
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (context, index) {
-        var datum = cubit.getUserAssignmentEntities?.data?[index];
+        // var datum = cubit.getUserAssignmentEntities?.data?[index];
         return InkWell(
-        onTap: () {
-          Navigator.pushNamed(context, RoutePaths.homeworkEvaluationPath);
-        },
-        child:  TestAndDeliveryScreenContainer(
-          containerChild: DeliveryContainerContentWidget(
-            titleText: "text",
-            numberOfQuestion: "3",
-            numberofStudents: "9",
-            // model: cubit.getUserAssignmentEntities?.data![index],
+          onTap: () {
+            Navigator.pushNamed(context, RoutePaths.homeworkEvaluationPath);
+          },
+          child: const TestAndDeliveryScreenContainer(
+            containerChild: DeliveryContainerContentWidget(
+              titleText: "text",
+              numberOfQuestion: "3",
+              numberofStudents: "9",
+              // model: cubit.getUserAssignmentEntities?.data![index],
+            ),
           ),
-        ),
-      );
+        );
       },
       itemCount: 5,
       separatorBuilder: (context, index) => 10.ph,

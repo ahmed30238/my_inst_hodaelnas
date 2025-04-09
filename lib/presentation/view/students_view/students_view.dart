@@ -87,6 +87,7 @@ class _StudentsViewState extends State<StudentsView>
                       var student =
                           cubit.studentsEntities?.data?[index].student;
                       return DetailsRowWidget(
+                        image: student?.image ?? "",
                         name: "${student?.firstName} ${student?.lastName}",
                         age: "${student?.age}",
                         nextAppointment:
