@@ -1,3 +1,4 @@
+import 'package:eazifly/core/component/custom_animation.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
@@ -7,12 +8,11 @@ import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_state.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/dummy_data.dart';
-import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
-import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:lottie/lottie.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -24,7 +24,9 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   @override
   void initState() {
-    HomePageCubit.get(context).getSessions();
+
+    // todo remove comment after solving api problem
+    // HomePageCubit.get(context).getSessions();
     super.initState();
   }
 
@@ -108,25 +110,37 @@ class _HomePageState extends State<HomePage> {
                   12.ph,
                   BlocBuilder<HomePageCubit, HomePageState>(
                     builder: (context, state) {
-                      return cubit.model != null
-                          ? ListView.separated(
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              itemBuilder: (context, index) => Column(
-                                children: [
-                                  LectureTimeTableContainer(
-                                    index: index,
-                                    model: cubit.model,
-                                  ),
-                                  index == cubit.model?.data?.length
-                                      ? 10.ph
-                                      : 0.ph,
-                                ],
-                              ),
-                              separatorBuilder: (context, index) => 10.ph,
-                              itemCount: cubit.model?.data?.length ?? 2,
-                            )
-                          : const LectureTimeTableShimmer();
+                      return Column(
+                        children: [
+                          50.ph,
+                          Lottie.asset(
+                            CustomAnimation.noData,
+                            height: 300.h,
+                          ),
+                        ],
+                      );
+
+                      // return cubit.model != null
+                      //     ? cubit.model!.data!.isEmpty
+                      //         ? Lottie.asset(CustomAnimation.noData)
+                      //         : ListView.separated(
+                      //             shrinkWrap: true,
+                      //             physics: const NeverScrollableScrollPhysics(),
+                      //             itemBuilder: (context, index) => Column(
+                      //               children: [
+                      //                 LectureTimeTableContainer(
+                      //                   index: index,
+                      //                   model: cubit.model,
+                      //                 ),
+                      //                 index == cubit.model?.data?.length
+                      //                     ? 10.ph
+                      //                     : 0.ph,
+                      //               ],
+                      //             ),
+                      //             separatorBuilder: (context, index) => 10.ph,
+                      //             itemCount: cubit.model?.data?.length ?? 2,
+                      //           )
+                      //     : const LectureTimeTableShimmer();
                     },
                   ),
                 ],
@@ -138,5 +152,3 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
-
-
