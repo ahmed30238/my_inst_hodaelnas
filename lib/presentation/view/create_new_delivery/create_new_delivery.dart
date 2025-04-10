@@ -51,21 +51,33 @@ class CreateNewDelivery extends StatelessWidget {
               Expanded(child: cubit.testScreens[cubit.stepperIndex]),
               8.ph,
               CustomElevatedButton(
+                elevatedButtonWidth: 343.w,
                 text: cubit.stepperIndex != 2 ? "التالي" : "نشر",
-                onPressed: () {
-                  cubit.stepperIndex != 2
-                      ? cubit.incrementStepperIndex()
-                      : showDialog(
-                          context: context,
-                          builder: (context) => const CustomDialog(
-                            title: "title",
-                            image: MyImages.community,
-                            subTitle: "subTitle",
-                          ),
-                        );
-                },
+                onPressed: cubit.postSessionAssignmentLoader
+                    ? () {}
+                    : cubit.stepperIndex == 1
+                        ? () async {
+                            await cubit.postSessionAssignment();
+                            cubit.incrementStepperIndex();
+                            cubit.clearControllers();
+                          }
+                        : () {
+                            cubit.stepperIndex != 2
+                                ? cubit.incrementStepperIndex()
+                                : showDialog(
+                                    context: context,
+                                    builder: (context) => const CustomDialog(
+                                      title: "title",
+                                      image: MyImages.community,
+                                      subTitle: "subTitle",
+                                    ),
+                                  );
+                          },
                 color: MainColors.blueTextColor,
                 radius: 16.r,
+                child: cubit.postSessionAssignmentLoader
+                    ? const CircularProgressIndicator.adaptive()
+                    : null,
               ),
               32.ph,
             ],

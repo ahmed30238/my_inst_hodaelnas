@@ -78,7 +78,7 @@ class TeacherProgramContainer extends StatelessWidget {
                       ),
                       8.pw,
                       Text(
-                        model?.data?[index].slug ?? "",
+                        model?.data?[index].title ?? "",
                         style: MainTextStyle.boldTextStyle(
                           color: MainColors.blackText,
                           fontSize: 14,

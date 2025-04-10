@@ -10,10 +10,12 @@ class DeliveryContainerContentWidget extends StatelessWidget {
   final String numberOfQuestion;
   final String titleText;
   final String numberofStudents;
+  final String status;
   const DeliveryContainerContentWidget({
     super.key,
     required this.numberOfQuestion,
     required this.titleText,
+    required this.status,
     required this.numberofStudents,
   });
 
@@ -25,6 +27,7 @@ class DeliveryContainerContentWidget extends StatelessWidget {
         children: [
           16.ph,
           TestAndDeliveryContentTitleLine(
+            status: status,
             titleText: titleText,
           ),
           12.ph,

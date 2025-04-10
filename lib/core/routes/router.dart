@@ -76,7 +76,9 @@ class AppRouter {
       case RoutePaths.createNewDeliveryPath:
         return createRoute(
           BlocProvider(
-            create: (context) => CreatenewdeliveryCubit(),
+            create: (context) => CreatenewdeliveryCubit(
+              postSessionAssignmentUsecase: sl(),
+            ),
             child: const CreateNewDelivery(),
           ),
         );
