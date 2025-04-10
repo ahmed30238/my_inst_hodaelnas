@@ -4,6 +4,11 @@ class EndPoints {
   static const getMyStudentsEndPoints = "my-students";
   static const getMyProgramsEndPoints = "my-programs";
   static const getUserAssignment = "get/users/assignments";
+  static String getUserSession({
+    required userId,
+    required programId,
+  }) =>
+      "user/get/sessions?user_id=$userId&program_id=$programId";
   static String getUserProfileEndPoints(
           {required int userId, required int programId}) =>
       "user/profile?user_id=$userId&program_id=$programId";

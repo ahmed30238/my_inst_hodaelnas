@@ -1,4 +1,4 @@
-import 'package:eazifly/data/models/get_programs_model/get_programs_model.dart';
+import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
 

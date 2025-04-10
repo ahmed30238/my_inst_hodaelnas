@@ -2,9 +2,11 @@
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
+import 'package:eazifly/domain/entities/get_user_session_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/domain/use_cases/get_my_students.dart';
 import 'package:eazifly/domain/use_cases/get_user_feedback_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_user_sessions_usecase.dart';
 import 'package:eazifly/domain/use_cases/show_user_profile_usecase.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +18,7 @@ class StudentsCubit extends Cubit<StudentsState> {
     required this.getMyStudentsUsecase,
     required this.showUserProfileUsecase,
     required this.getUserFeedbackUsecase,
+    required this.getUserSessionUsecase,
   }) : super(StudentsInitial());
   static StudentsCubit get(context) => BlocProvider.of(context);
   late TabController controller;
@@ -121,6 +124,27 @@ class StudentsCubit extends Cubit<StudentsState> {
       (r) {
         emit(GetUserFeedbackSuccesState());
         return getUserFeedbackEntities = r;
+      },
+    );
+  }
+
+  GetUserSessionsUsecase getUserSessionUsecase;
+  GetUserSessionEntities? getUserSessionsEntities;
+  getUserSessions({required int programId, required int userId}) async {
+    emit(GetUserFeedbackLoadingState());
+    var res = await getUserSessionUsecase.call(
+      parameter: GetUserSessionParameters(
+        userId: userId,
+        programId: programId,
+      ),
+    );
+    res.fold(
+      (l) {
+        emit(GetUserSessionsErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getUserSessionsEntities = r;
+        emit(GetUserSessionsSuccesState());
       },
     );
   }
