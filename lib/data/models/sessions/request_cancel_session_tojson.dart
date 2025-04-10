@@ -1,9 +1,9 @@
-class RequestCancelSessionTojson {
+class PostCancelSessionToJson {
   final int reasonId;
   final int instructorId;
   final int meetingSessionId;
 
-  RequestCancelSessionTojson({
+  PostCancelSessionToJson({
     required this.reasonId,
     required this.instructorId,
     required this.meetingSessionId,

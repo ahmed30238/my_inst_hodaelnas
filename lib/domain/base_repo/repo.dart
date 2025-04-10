@@ -3,6 +3,7 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
+import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/change_question_status_entities.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
@@ -16,6 +17,7 @@ import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
+import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/post_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_question_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
@@ -78,6 +80,8 @@ abstract class BaseRepository {
   });
   Future<Either<Failure, PostSessionAssignmentEntities>> postSessionAssignment(
       {required PostSessionAssignmentTojson data});
+  Future<Either<Failure, PostCancelSessionEntities>> postCancelSession(
+      {required PostCancelSessionToJson data});
 }
 
 class QuestionDataToJson {
