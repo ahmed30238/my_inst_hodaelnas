@@ -88,7 +88,7 @@ class _StudentsViewState extends State<StudentsView>
                     itemBuilder: (context, index) {
                       var student =
                           cubit.studentsEntities?.data?[index].student;
-                          log("this is image ${student?.image}");
+                      log("this is image ${student?.image}");
                       return DetailsRowWidget(
                         image: student?.image ??
                             "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png",
@@ -97,7 +97,7 @@ class _StudentsViewState extends State<StudentsView>
                         nextAppointment:
                             "${cubit.studentsEntities?.data?[index].program?.nextSession?.year}-${cubit.studentsEntities?.data?[index].program?.nextSession?.month}-${cubit.studentsEntities?.data?[index].program?.nextSession?.day}",
                         program:
-                          "${cubit.studentsEntities?.data?[index].program?.title}",
+                            "${cubit.studentsEntities?.data?[index].program?.title}",
                         onTap: () {
                           cubit.getUserProfile(
                               userId: student?.id ?? 0,
@@ -106,6 +106,12 @@ class _StudentsViewState extends State<StudentsView>
                                   0);
                           StudentsCubit.get(context).getUserFeedBack(
                             student?.id ?? 0,
+                          );
+                          StudentsCubit.get(context).getUserSessions(
+                            programId: cubit.studentsEntities?.data?[index]
+                                    .program?.id ??
+                                0,
+                            userId: student?.id ?? 0,
                           );
                           Navigator.pushNamed(
                             arguments: cubit,

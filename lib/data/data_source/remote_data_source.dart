@@ -7,9 +7,10 @@ import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
 import 'package:eazifly/data/models/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/feedback_models/post_feedback_model/post_feedback_model.dart';
-import 'package:eazifly/data/models/get_my_sessions_model/get_my_sessions_model.dart';
-import 'package:eazifly/data/models/get_my_students_model/get_my_students_model.dart';
-import 'package:eazifly/data/models/get_programs_model/get_programs_model.dart';
+import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
+import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_model.dart';
+import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.dart';
+import 'package:eazifly/data/models/home/get_user_session/get_user_session.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/change_question_status_model.dart';
@@ -28,7 +29,7 @@ import 'package:eazifly/data/models/sessions/assignment/update_assignment.dart';
 import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_to_cancel_session.dart';
-import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
+import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/feedback_models/user_feedback_model/user_feedback_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 
@@ -91,6 +92,10 @@ abstract class BaseRemoteDataSource {
   });
   Future<PostCancelSessionModel> postCancelSession(
       {required PostCancelSessionToJson data});
+  Future<GetUserSessionModel> getUserSessions({
+    required int programId,
+    required int userId,
+  });
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -485,6 +490,24 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return UpdateSessionAssignmentModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetUserSessionModel> getUserSessions(
+      {required int programId, required int userId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getUserSession(programId: programId, userId: userId),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetUserSessionModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

@@ -7,7 +7,6 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
 import 'package:eazifly/presentation/view/account_data/widgets/profile_image_widget.dart';
@@ -38,7 +37,7 @@ class StudentDataScreen extends StatelessWidget {
       ),
       TimeTable(
         separatorPadding: 8.h,
-        model: HomePageCubit.get(context).model,
+        model: StudentsCubit.get(context).getUserSessionsEntities,
       ),
       const ExamBodyWidget(),
       const DeliveriesBodyWidget(),

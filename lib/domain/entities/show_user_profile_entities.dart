@@ -1,5 +1,5 @@
-import 'package:eazifly/data/models/get_programs_model/get_programs_model.dart';
-import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
+import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.dart';
+import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class ShowUserProfileEntities {

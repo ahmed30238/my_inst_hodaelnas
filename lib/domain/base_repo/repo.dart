@@ -16,6 +16,7 @@ import 'package:eazifly/domain/entities/get_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
+import 'package:eazifly/domain/entities/get_user_session_entities.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/post_feedback_entities.dart';
@@ -88,6 +89,10 @@ abstract class BaseRepository {
   });
   Future<Either<Failure, PostCancelSessionEntities>> postCancelSession(
       {required PostCancelSessionToJson data});
+  Future<Either<Failure, GetUserSessionEntities>> getUserSessions({
+    required int userId,
+    required int programId,
+  });
 }
 
 class QuestionDataToJson {

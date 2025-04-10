@@ -116,6 +116,7 @@ class AppRouter {
         return createRoute(
           BlocProvider(
             create: (context) => StudentsCubit(
+              getUserSessionUsecase: sl(),
               getMyStudentsUsecase: sl(),
               showUserProfileUsecase: sl(),
               getUserFeedbackUsecase: sl(),
