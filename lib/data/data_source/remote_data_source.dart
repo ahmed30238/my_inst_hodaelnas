@@ -25,6 +25,8 @@ import 'package:eazifly/data/models/sessions/assignment/show_session_assignment.
 import 'package:eazifly/data/models/sessions/assignment/store_assignment.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
+import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
+import 'package:eazifly/data/models/sessions/request_to_cancel_session.dart';
 import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/feedback_models/user_feedback_model/user_feedback_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
@@ -82,6 +84,8 @@ abstract class BaseRemoteDataSource {
   Future<PostSessionAssignmentModel> postSessionAssignment({
     required PostSessionAssignmentTojson data,
   });
+  Future<PostCancelSessionModel> postCancelSession(
+      {required PostCancelSessionToJson data});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -439,6 +443,24 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return PostSessionAssignmentModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<PostCancelSessionModel> postCancelSession(
+      {required PostCancelSessionToJson data}) async {
+    var response = await NetworkCall().post(
+        path: EndPoints.postCancelSession,
+        data: FormData.fromMap(data.toJson()));
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return PostCancelSessionModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

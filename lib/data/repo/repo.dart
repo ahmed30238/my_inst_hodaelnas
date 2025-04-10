@@ -16,6 +16,7 @@ import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
+import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
@@ -23,6 +24,7 @@ import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart'
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
+import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
@@ -263,6 +265,17 @@ class Repositroy extends BaseRepository {
       {required PostSessionAssignmentTojson data}) async {
     final result = await baseRemoteDataSource.postSessionAssignment(data: data);
 
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, PostCancelSessionEntities>> postCancelSession(
+      {required PostCancelSessionToJson data}) async {
+    final result = await baseRemoteDataSource.postCancelSession(data: data);
     try {
       return Right(result);
     } on ServerException catch (e) {

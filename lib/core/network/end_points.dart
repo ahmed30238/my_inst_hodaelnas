@@ -28,5 +28,5 @@ class EndPoints {
   static String correctUserAssignment({required int assignmentId}) =>
       "correct/assignment/$assignmentId";
   static String postSessionAssignment = "session/assignment/store";
-  static String requestToCancelSession = "cancel/session/request";
+  static String postCancelSession = "cancel/session/request";
 }
