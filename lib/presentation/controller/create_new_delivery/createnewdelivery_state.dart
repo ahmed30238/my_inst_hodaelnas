@@ -21,3 +21,13 @@ class PostSessionAssignmentErrorState extends CreatenewdeliveryState {
 class PostSessionAssignmentSuccessState extends CreatenewdeliveryState {}
 
 class PostSessionAssignmentLoadingState extends CreatenewdeliveryState {}
+
+class UpdateSessionAssignmentErrorState extends CreatenewdeliveryState {
+  final String errorMessage;
+
+  UpdateSessionAssignmentErrorState({required this.errorMessage});
+}
+
+class UpdateSessionAssignmentSuccessState extends CreatenewdeliveryState {}
+
+class UpdateSessionAssignmentLoadingState extends CreatenewdeliveryState {}

@@ -24,6 +24,7 @@ import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_fold
 import 'package:eazifly/data/models/sessions/assignment/show_session_assignment.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
+import 'package:eazifly/data/models/sessions/assignment/update_assignment.dart';
 import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_to_cancel_session.dart';
@@ -82,6 +83,10 @@ abstract class BaseRemoteDataSource {
     required CorrectUserAssignmentTojson data,
   });
   Future<PostSessionAssignmentModel> postSessionAssignment({
+    required PostSessionAssignmentTojson data,
+  });
+  Future<UpdateSessionAssignmentModel> updateSessionAssignment({
+    required int assignmentId,
     required PostSessionAssignmentTojson data,
   });
   Future<PostCancelSessionModel> postCancelSession(
@@ -461,6 +466,25 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return PostCancelSessionModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<UpdateSessionAssignmentModel> updateSessionAssignment(
+      {required int assignmentId,
+      required PostSessionAssignmentTojson data}) async {
+    var response = await NetworkCall().post(
+        path: EndPoints.updateSessionAssignment(assignmentId: assignmentId),
+        data: FormData.fromMap(data.tojson()));
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return UpdateSessionAssignmentModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

@@ -1,6 +1,8 @@
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
+import 'package:eazifly/domain/entities/update_session_assignment_entities.dart';
 import 'package:eazifly/domain/use_cases/post_session_assignment_usecase.dart';
+import 'package:eazifly/domain/use_cases/update_session_assignment_usecase.dart';
 import 'package:eazifly/presentation/controller/create_new_delivery/createnewdelivery_state.dart';
 import 'package:eazifly/presentation/view/create_new_delivery/widgets/chosen_program_for_exam_body.dart';
 import 'package:eazifly/presentation/view/create_new_delivery/widgets/chosen_studets_for_exam_body.dart';
@@ -9,8 +11,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CreatenewdeliveryCubit extends Cubit<CreatenewdeliveryState> {
-  CreatenewdeliveryCubit({required this.postSessionAssignmentUsecase})
-      : super(CreatenewdeliveryInitial());
+  CreatenewdeliveryCubit({
+    required this.postSessionAssignmentUsecase,
+    required this.updateSessionAssignmentUsecase,
+  }) : super(CreatenewdeliveryInitial());
   static CreatenewdeliveryCubit get(context) => BlocProvider.of(context);
   int stepperIndex = 0;
   void changeStepperIndex(int index) {
@@ -82,6 +86,43 @@ class CreatenewdeliveryCubit extends Cubit<CreatenewdeliveryState> {
 
           postSessionAssignmentEntities = r;
           emit(PostSessionAssignmentSuccessState());
+        },
+      );
+    }
+  }
+
+  UpdateSessionAssignmentUsecase updateSessionAssignmentUsecase;
+  UpdateSessionAssignmentEntities? updateSessionAssignmentEntities;
+  bool updateSessionAssignmentLoader = false;
+  Future<void> updateSessionAssignment() async {
+    if (formKey.currentState!.validate()) {
+      updateSessionAssignmentLoader = true;
+      emit(UpdateSessionAssignmentLoadingState());
+      PostSessionAssignmentTojson data = PostSessionAssignmentTojson(
+        deadline: deadlineController.text,
+        meetingSessionId: 1,
+        textAr: deliveryTextController.text,
+        textEn: deliveryTextController.text,
+        titleAr: deliveryTextController.text,
+        titleEn: deliveryTextController.text,
+      );
+      var res = await updateSessionAssignmentUsecase.call(
+        parameter: UpdateSessionAssignmentParameters(
+          data: data,
+          assignmentId: 1, // todo required assignment id.
+        ),
+      );
+      res.fold(
+        (l) {
+          updateSessionAssignmentLoader = false;
+
+          emit(UpdateSessionAssignmentErrorState(errorMessage: l.message));
+        },
+        (r) {
+          updateSessionAssignmentLoader = false;
+
+          updateSessionAssignmentEntities = r;
+          emit(UpdateSessionAssignmentSuccessState());
         },
       );
     }
