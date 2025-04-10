@@ -25,6 +25,7 @@ import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
+import 'package:eazifly/domain/entities/update_session_assignment_entities.dart';
 
 abstract class BaseRepository {
   Future<Either<Failure, LoginEntities>> login(
@@ -80,6 +81,11 @@ abstract class BaseRepository {
   });
   Future<Either<Failure, PostSessionAssignmentEntities>> postSessionAssignment(
       {required PostSessionAssignmentTojson data});
+  Future<Either<Failure, UpdateSessionAssignmentEntities>>
+      updateSessionAssignment({
+    required PostSessionAssignmentTojson data,
+    required int assignmentId,
+  });
   Future<Either<Failure, PostCancelSessionEntities>> postCancelSession(
       {required PostCancelSessionToJson data});
 }

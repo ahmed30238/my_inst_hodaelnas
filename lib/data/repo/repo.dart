@@ -16,6 +16,7 @@ import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
+import 'package:eazifly/data/models/sessions/assignment/update_assignment.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/data/models/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
@@ -276,6 +277,22 @@ class Repositroy extends BaseRepository {
   Future<Either<Failure, PostCancelSessionEntities>> postCancelSession(
       {required PostCancelSessionToJson data}) async {
     final result = await baseRemoteDataSource.postCancelSession(data: data);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, UpdateSessionAssignmentModel>>
+      updateSessionAssignment(
+          {required PostSessionAssignmentTojson data,
+          required int assignmentId}) async {
+    final result = await baseRemoteDataSource.updateSessionAssignment(
+      data: data,
+      assignmentId: assignmentId,
+    );
     try {
       return Right(result);
     } on ServerException catch (e) {

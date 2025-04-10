@@ -78,6 +78,7 @@ class AppRouter {
           BlocProvider(
             create: (context) => CreatenewdeliveryCubit(
               postSessionAssignmentUsecase: sl(),
+              updateSessionAssignmentUsecase: sl()
             ),
             child: const CreateNewDelivery(),
           ),
