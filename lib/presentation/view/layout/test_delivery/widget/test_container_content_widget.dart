@@ -7,10 +7,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TestContainerContentWidget extends StatelessWidget {
+  final String status;
   final String titleText;
   const TestContainerContentWidget({
     super.key,
     required this.titleText,
+    required this.status,
   });
 
   @override
@@ -22,7 +24,10 @@ class TestContainerContentWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           16.ph,
-          TestAndDeliveryContentTitleLine(titleText: titleText),
+          TestAndDeliveryContentTitleLine(
+            titleText: titleText,
+            status: status,
+          ),
           16.ph,
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

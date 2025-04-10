@@ -14,11 +14,11 @@ class TestScreen extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (context, index) => InkWell(
         onTap: () {
-          Navigator.pushNamed(context, RoutePaths.examViewPath,
-            );
+          Navigator.pushNamed(context, RoutePaths.examViewPath);
         },
         child: const TestAndDeliveryScreenContainer(
           containerChild: TestContainerContentWidget(
+            status: "",
             titleText: "إمتحان الصف  السادس الإبتدائي",
           ),
         ),

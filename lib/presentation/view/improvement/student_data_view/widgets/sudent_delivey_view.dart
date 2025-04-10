@@ -26,6 +26,7 @@ class _StudentDeliveriesState extends State<StudentDeliveries> {
       shrinkWrap: true,
       itemBuilder: (context, index) => const TestAndDeliveryScreenContainer(
         containerChild: DeliveryContainerContentWidget(
+          status: "s",
           numberOfQuestion: "",
           numberofStudents: "",
           titleText: "",

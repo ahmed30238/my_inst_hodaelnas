@@ -46,6 +46,7 @@ class ExamView extends StatelessWidget {
               children: [
                 16.ph,
                 const TestContainerContentWidget(
+                  status: "",
                   titleText: "تفاصيل الإختبار",
                 ),
                 32.ph,

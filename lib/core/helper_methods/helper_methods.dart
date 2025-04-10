@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/enums/student_success_status.dart';
 import 'package:eazifly/core/enums/task_deliver_status.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -7,6 +9,7 @@ import 'package:flash/flash.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 
 TimeTableModel changeLectureTypeCases(String state) {
   switch (state) {
@@ -25,6 +28,26 @@ TimeTableModel changeLectureTypeCases(String state) {
   }
 }
 
+String? customValidation(String? value) {
+  if (value!.isEmpty) {
+    return 'required';
+  }
+  return null;
+}
+
+String formatDate(DateTime value) {
+  String formattedDate = "";
+
+  try {
+    DateFormat format = DateFormat("yyyy-MM-dd");
+    DateTime date = format.parse(value.toIso8601String());
+    formattedDate = date.toString();
+  } on FormatException catch (e) {
+    log('Invalid date format: $e');
+  }
+  return formattedDate;
+}
+
 Future<dynamic> showModalSheet(
   BuildContext context, {
   final bool? isDismissed,
@@ -35,14 +58,13 @@ Future<dynamic> showModalSheet(
   required Widget widget,
 }) {
   return showModalBottomSheet(
-    
     isScrollControlled: isFixedSize ?? true,
     // clipBehavior: Clip.antiAliasWithSaveLayer,
     constraints: BoxConstraints(
       minHeight: minHeight ?? 700.h,
       maxHeight: maxHeight ?? 800.h,
     ),
-    
+
     isDismissible: isDismissed ?? true,
     useSafeArea: safeArea ?? true,
     // shape: ShapeBorderClipper(shape: shape),

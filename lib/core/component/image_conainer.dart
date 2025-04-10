@@ -38,7 +38,7 @@ class ImageContainer extends StatelessWidget {
         ),
         image: DecorationImage(
           fit: BoxFit.cover,
-          image: NetworkImage(image ?? ""),
+          image: NetworkImage(image ?? "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png"),
         ),
         borderRadius: shape == null
             ? BorderRadius.circular(

@@ -53,7 +53,7 @@ class CheckedBoxListTileItem extends StatelessWidget {
               verticalPadding: vPadding,
               radius: radius,
               title: "محمد عصام المليجي",
-              image: "assets/images/persona.jpg",
+              image: "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png",
               subTitleText: "Mohamed.mohamed@gmail.com",
               subTitleFontSize: subTitleFontSize,
               imageContainerHeight: imageheight,

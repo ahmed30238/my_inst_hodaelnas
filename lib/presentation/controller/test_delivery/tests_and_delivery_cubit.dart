@@ -24,15 +24,20 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
 
   GetUserAssignmentUsecase getUserAssignmentUsecase;
   GetUserAssignmentEntities? getUserAssignmentEntities;
+  bool getAssignmentsLoader = false;
   void getUserAssignemt() async {
+    getAssignmentsLoader = true;
     emit(GetUserAssignmentLoadingState());
     var res = await getUserAssignmentUsecase.call(parameter: NoParameter());
     res.fold(
       (l) {
+        getAssignmentsLoader = false;
         emit(GetUserAssignmentErrorState(errorMessage: l.message));
       },
       (r) {
         getUserAssignmentEntities = r;
+        getAssignmentsLoader = false;
+
         emit(GetUserAssignmentSuccessState());
       },
     );

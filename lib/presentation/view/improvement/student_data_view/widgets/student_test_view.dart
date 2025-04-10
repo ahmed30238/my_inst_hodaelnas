@@ -12,7 +12,10 @@ class StudentTest extends StatelessWidget {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (context, index) => const TestAndDeliveryScreenContainer(
-        containerChild: TestContainerContentWidget(titleText: "titleText"),
+        containerChild: TestContainerContentWidget(
+          titleText: "titleText",
+          status: "",
+        ),
       ),
       itemCount: 4,
       separatorBuilder: (context, index) => 16.ph,

@@ -21,20 +21,21 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // var cubit = TestsAndDeliveryCubit.get(context);
+    var cubit = TestsAndDeliveryCubit.get(context);
 
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (context, index) {
-        // var datum = cubit.getUserAssignmentEntities?.data?[index];
+        var datum = cubit.getUserAssignmentEntities?.data?[index];
         return InkWell(
           onTap: () {
             Navigator.pushNamed(context, RoutePaths.homeworkEvaluationPath);
           },
-          child: const TestAndDeliveryScreenContainer(
+          child: TestAndDeliveryScreenContainer(
             containerChild: DeliveryContainerContentWidget(
-              titleText: "text",
+              status: datum?.status??"",
+              titleText: datum?.status ?? "",
               numberOfQuestion: "3",
               numberofStudents: "9",
               // model: cubit.getUserAssignmentEntities?.data![index],
@@ -42,7 +43,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
           ),
         );
       },
-      itemCount: 5,
+      itemCount: cubit.getUserAssignmentEntities?.data?.length ?? 0,
       separatorBuilder: (context, index) => 10.ph,
     );
   }

@@ -35,10 +35,10 @@ class _CourseViewState extends State<CourseView>
   @override
   Widget build(BuildContext context) {
     List<Widget> screens = [
-      const StudentTest(),
       TimeTable(
         model: HomePageCubit.get(context).model,
       ),
+      const StudentTest(),
       StatsArea(
         chartData: chartData,
         gradientColors: gradientColors,

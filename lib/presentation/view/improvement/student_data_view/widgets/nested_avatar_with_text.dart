@@ -27,6 +27,7 @@ class NestedAvatarWithText extends StatelessWidget {
                   containerHeight: 44.h,
                   borderColor: MainColors.white,
                   borderWidth: 1.w,
+                  image: "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png",
                   containerWidth: 44.w,
                   radius: 12.r,
                 ),
