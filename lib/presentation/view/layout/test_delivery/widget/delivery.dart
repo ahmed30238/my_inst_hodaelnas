@@ -1,9 +1,12 @@
+import 'package:eazifly/core/component/voice_message_widget.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/delivery_container_content_widget.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/test_deliver_container_decoration.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DeliveryScreen extends StatefulWidget {
   const DeliveryScreen({super.key});
@@ -23,28 +26,33 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
   Widget build(BuildContext context) {
     var cubit = TestsAndDeliveryCubit.get(context);
 
-    return ListView.separated(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemBuilder: (context, index) {
-        var datum = cubit.getUserAssignmentEntities?.data?[index];
-        return InkWell(
-          onTap: () {
-            Navigator.pushNamed(context, RoutePaths.homeworkEvaluationPath);
-          },
-          child: TestAndDeliveryScreenContainer(
-            containerChild: DeliveryContainerContentWidget(
-              status: datum?.status??"",
-              titleText: datum?.status ?? "",
-              numberOfQuestion: "3",
-              numberofStudents: "9",
-              // model: cubit.getUserAssignmentEntities?.data![index],
-            ),
-          ),
-        );
-      },
-      itemCount: cubit.getUserAssignmentEntities?.data?.length ?? 0,
-      separatorBuilder: (context, index) => 10.ph,
+    return BlocBuilder(
+      bloc: cubit,
+      builder: (context, state) => cubit.getUserAssignmentEntities != null
+          ? ListView.separated(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (context, index) {
+                var datum = cubit.getUserAssignmentEntities?.data?[index];
+                return InkWell(
+                  onTap: () {
+                    Navigator.pushNamed(
+                        context, RoutePaths.homeworkEvaluationPath);
+                  },
+                  child: TestAndDeliveryScreenContainer(
+                    containerChild: DeliveryContainerContentWidget(
+                      status: datum?.status ?? "",
+                      titleText: datum?.status ?? "",
+                      numberOfQuestion: "3",
+                      numberofStudents: "9",
+                    ),
+                  ),
+                );
+              },
+              itemCount: cubit.getUserAssignmentEntities?.data?.length ?? 0,
+              separatorBuilder: (context, index) => 10.ph,
+            )
+          : const CircularProgressIndicator.adaptive().center(),
     );
   }
 }
