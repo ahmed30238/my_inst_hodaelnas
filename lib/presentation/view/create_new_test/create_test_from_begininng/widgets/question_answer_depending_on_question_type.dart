@@ -5,11 +5,13 @@ import 'package:eazifly/presentation/view/question_bank/question_area_itrm.dart'
 import 'package:flutter/material.dart';
 
 class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
+  final int trueFalseQIndex;
   final String qtype;
   final TextEditingController essayQuestionAnswerConrtoller;
   const QuestionAnswerDependingOnQuestionType({
     super.key,
     required this.qtype,
+    required this.trueFalseQIndex,
     required this.essayQuestionAnswerConrtoller,
   });
 
@@ -29,14 +31,13 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           separatorBuilder: (context, index) => 8.ph,
           itemBuilder: (context, index) {
-            for (var i = 0; i <= 2; i++) {
-              cubit.trueFalseSolIndex.add(0);
+            for (var i = 0; i < 2; i++) {
+              cubit.optionsIndex.add(0);
             }
-            bool isSelected =
-                index == cubit.trueFalseSolIndex[cubit.qTypeIndex];
+            bool isSelected = index == cubit.optionsIndex[trueFalseQIndex];
             return InkWell(
               onTap: () {
-                cubit.changeTrueFalseSolIndex(cubit.qTypeIndex, index);
+                cubit.changeTrueFalseQuestionIndex(index, trueFalseQIndex);
               },
               child: MultipleChoiceWidget(
                 validator: (v) {
@@ -45,7 +46,7 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
                   }
                   return null;
                 },
-                controller: cubit.essayQuestionController[index],
+                controller: TextEditingController(),
                 symbol: answersSymbols[index],
                 isSelected: isSelected,
               ),
@@ -59,7 +60,7 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           separatorBuilder: (context, index) => 8.ph,
           itemBuilder: (context, index) => MultipleChoiceWidget(
-            controller: cubit.essayQuestionController[index],
+            controller: TextEditingController(),
             symbol: answersSymbols[index],
             isSelected: true,
           ),

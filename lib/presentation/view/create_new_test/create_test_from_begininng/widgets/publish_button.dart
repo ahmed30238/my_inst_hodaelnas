@@ -37,9 +37,9 @@ class PublishButton extends StatelessWidget {
                   //   );
                   // } else {
                   // if (cubit.programFormKey.currentState!.validate()) {
-                  // cubit.submitQuestions();
-                  // cubit.postQuestion();
-                  // cubit.clearQuestionControllers();
+                  cubit.submitQuestions();
+                  cubit.postQuestion();
+                  cubit.clearQuestionControllers();
 
                   // }
                 },

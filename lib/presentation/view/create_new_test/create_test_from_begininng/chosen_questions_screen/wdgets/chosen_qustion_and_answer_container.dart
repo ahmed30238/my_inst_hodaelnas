@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChosenQusetionAndAnswerContainer extends StatelessWidget {
   final String qType;
+  final int trueFalseQIndex;
   final String difficultyLevel;
   final TextEditingController controller;
   final String? Function(String?)? validator;
@@ -17,6 +18,7 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
     super.key,
     required this.difficultyLevel,
     required this.controller,
+    required this.trueFalseQIndex,
     required this.essayQuestionController,
     this.validator,
     required this.qType,
@@ -46,6 +48,7 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
           const AnswerTextWidget(),
           8.ph,
           QuestionAnswerDependingOnQuestionType(
+            trueFalseQIndex: trueFalseQIndex,
             qtype: qType,
             essayQuestionAnswerConrtoller: essayQuestionController,
           ),
