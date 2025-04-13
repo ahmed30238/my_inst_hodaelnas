@@ -6,7 +6,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/courses/courese_cubit.dart';
 import 'package:eazifly/presentation/controller/courses/courese_state.dart';
-import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
+import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/participating_student_container.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_test_view.dart';
@@ -36,7 +36,7 @@ class _CourseViewState extends State<CourseView>
   Widget build(BuildContext context) {
     List<Widget> screens = [
       TimeTable(
-        model: HomePageCubit.get(context).model,
+        model: ProgramsCubit.get(context).getSessionsUsingProgramIdEntities,
       ),
       const StudentTest(),
       StatsArea(

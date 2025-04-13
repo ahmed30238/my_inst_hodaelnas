@@ -81,8 +81,14 @@ class _ProgramsViewState extends State<ProgramsView> {
                           return TeacherProgramContainer(
                             model: cubit.getProgramEntities,
                             index: index,
-                            onTap: () => Navigator.pushNamed(
-                                context, RoutePaths.courseView),
+                            onTap: () async {
+                              await ProgramsCubit.get(context)
+                                  .getSessionsUsingProgramId(index: index);
+                              Navigator.pushNamed(
+                                context,
+                                RoutePaths.courseView,
+                              );
+                            },
                             width: double.infinity,
                             elevation: 0,
                           );

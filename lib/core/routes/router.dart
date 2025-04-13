@@ -8,7 +8,6 @@ import 'package:eazifly/presentation/controller/create_new_delivery/createnewdel
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
 import 'package:eazifly/presentation/controller/notification/notification_cubit.dart';
-import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
 import 'package:eazifly/presentation/controller/settings/accountdata_cubit.dart';
 import 'package:eazifly/presentation/controller/statistics/statistics_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
@@ -107,10 +106,7 @@ class AppRouter {
         );
       case RoutePaths.programsViewPath:
         return createRoute(
-          BlocProvider(
-            create: (context) => ProgramsCubit(getProgramsUseCase: sl()),
-            child: const ProgramsView(),
-          ),
+          const ProgramsView(),
         );
       case RoutePaths.studentPath:
         return createRoute(
