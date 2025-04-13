@@ -32,13 +32,19 @@ class LayoutCubit extends Cubit<LayoutState> {
   List<Widget> screens = [
     const HomePage(),
     BlocProvider(
-      create: (context) =>
-          TestsAndDeliveryCubit(getUserAssignmentUsecase: sl()),
+      create: (context) => TestsAndDeliveryCubit(
+        getUserAssignmentUsecase: sl(),
+        getHomeQuizzesUsecase: sl(),
+        getQuizUsecase: sl(),
+      ),
       child: const TestAndDelivery(),
     ),
     BlocProvider(
-      create: (context) =>
-          TestsAndDeliveryCubit(getUserAssignmentUsecase: sl()),
+      create: (context) => TestsAndDeliveryCubit(
+        getUserAssignmentUsecase: sl(),
+        getHomeQuizzesUsecase: sl(),
+        getQuizUsecase: sl(),
+      ),
       child: const OurCommunity(),
     ),
     BlocProvider(

@@ -8,7 +8,7 @@ import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/presentation/controller/test_delivery/the_exam/the_exam_cubit.dart';
+import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/edit_quiz_qustions/view/edit_question_view.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/test_container_content_widget.dart';
 import 'package:flutter/material.dart';
@@ -21,92 +21,109 @@ class ExamView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var cubit = TheexamCubit.get(context);
+    var cubit = TestsAndDeliveryCubit.get(context);
     return Scaffold(
-      appBar: CustomAppBar(
-        mainTitle: "إمتحان الصف  السادس الإبتدائي",
-        leadingText: "عودة",
-        isCenterTitle: true,
-        onLeadinTap: () => Navigator.pop(context),
-        customAction: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: SvgPicture.asset(
-              MyImages.verticalDots,
-            ),
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: BlocBuilder(
+          bloc: cubit,
+          builder: (BuildContext context, state) => CustomAppBar(
+            mainTitle:
+                cubit.getQuizEntities?.data?.programId.toString() ?? "no title",
+            leadingText: "عودة",
+            isCenterTitle: true,
+            onLeadinTap: () => Navigator.pop(context),
+            customAction: [
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: SvgPicture.asset(
+                  MyImages.verticalDots,
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
       body: Column(
         children: [
+          16.ph,
+          const TestContainerContentWidget(
+            status: "",
+            titleText: "تفاصيل الإختبار",
+          ),
+          32.ph,
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: Text(
+                "الاسالة والاجابات",
+                style: MainTextStyle.boldTextStyle(fontSize: 14),
+              ),
+            ),
+          ),
+          8.ph,
           Expanded(
-            child: ListView(
+            child: ListView.builder(
+              itemBuilder: (context, index) {
+                var quizItem = cubit.getQuizEntities?.data?.questions?[index];
+                return quizItem?.type == "text"
+                    ? EssayQuestionWidget(
+                        level: quizItem?.level ?? "",
+                        questionNumber: index + 1,
+                        type: quizItem?.type ?? "",
+                        controller:
+                            TextEditingController(text: quizItem?.title),
+                      )
+                    : quizItem?.type == "multiple_choice"
+                        ? MultipleChoiseAreaWidget(
+                            questionNumber: index + 1,
+                            enabled: false,
+                            type: quizItem?.type ?? "",
+                            level: quizItem?.level ?? '',
+                            controller:
+                                TextEditingController(text: quizItem?.title),
+                            choices: List.generate(
+                              quizItem?.options?.length ?? 0,
+                              (index) {
+                                return Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 6.h),
+                                  child: MultipleChoiceWidget(
+                                    enabled: false,
+                                    isSelected: quizItem
+                                            ?.options?[index].optionStatus ==
+                                        "correct",
+                                    controller: TextEditingController(
+                                        text: quizItem?.options?[index].title),
+                                    symbol: answersSymbols[index],
+                                  ),
+                                );
+                              },
+                            ),
+                          )
+                        : TrueFalseQuestionAreaWidget(
+                            controller:
+                                TextEditingController(text: quizItem?.title),
+                            choices: List.generate(
+                              2,
+                              (index) {
+                                return Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 4.w),
+                                  child: MultipleChoiceWidget(
+                                    controller: TextEditingController(),
+                                    symbol: answersSymbols[index],
+                                    isSelected: quizItem
+                                            ?.options?[index].optionStatus ==
+                                        "correct",
+                                  ),
+                                );
+                              },
+                            ),
+                          );
+              },
+              itemCount: cubit.getQuizEntities?.data?.questions?.length ?? 0,
               physics: const BouncingScrollPhysics(),
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              children: [
-                16.ph,
-                const TestContainerContentWidget(
-                  status: "",
-                  titleText: "تفاصيل الإختبار",
-                ),
-                32.ph,
-                Text(
-                  "الاسالة والاجابات",
-                  style: MainTextStyle.boldTextStyle(fontSize: 14),
-                ),
-                8.ph,
-                EssayQuestionWidget(controller: TextEditingController(),),
-                32.ph,
-                BlocBuilder(
-                  bloc: cubit,
-                  builder: (context, state) => MultipleChoiseAreaWidget(
-                    level: "صعب",
-                    type: "مقالي",
-                    controller: TextEditingController(),
-                    choices: List.generate(
-                      answersSymbols.length,
-                      (index) {
-                        return Padding(
-                          padding: EdgeInsets.symmetric(vertical: 6.h),
-                          child: InkWell(
-                            onTap: () => cubit.changeIndex(index),
-                            child: MultipleChoiceWidget(
-                                                            controller: TextEditingController(),
-
-                              isSelected: cubit.solIndex == index,
-                              symbol: answersSymbols[index],
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-                32.ph,
-                BlocBuilder(
-                  bloc: cubit,
-                  builder: (context, state) => TrueFalseQuestionAreaWidget(
-                    controller: TextEditingController(),
-                    choices: List.generate(
-                      2,
-                      (index) {
-                        return InkWell(
-                          onTap: () => cubit.changeTrueFalseIndex(index),
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: 4.w),
-                            child: MultipleChoiceWidget(
-                              controller: TextEditingController(),
-                              symbol: answersSymbols[index],
-                              isSelected: index == cubit.trueFalseIndex,
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-                8.ph,
-              ],
             ),
           ),
           8.ph,

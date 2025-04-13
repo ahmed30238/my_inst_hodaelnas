@@ -13,7 +13,7 @@ import 'package:eazifly/presentation/controller/settings/accountdata_cubit.dart'
 import 'package:eazifly/presentation/controller/statistics/statistics_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
-import 'package:eazifly/presentation/controller/test_delivery/the_exam/the_exam_cubit.dart';
+import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/about_app/about_app.dart';
 import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
 import 'package:eazifly/presentation/view/auth/insert_phone_number/insert_phone_number.dart';
@@ -55,6 +55,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 final navKey = GlobalKey<NavigatorState>();
 final RouteObserver<PageRoute> navigatorObservers = RouteObserver<PageRoute>();
+
 class AppRouter {
   static Route<dynamic>? onGenerateRoutes(RouteSettings settings) {
     switch (settings.name) {
@@ -77,9 +78,8 @@ class AppRouter {
         return createRoute(
           BlocProvider(
             create: (context) => CreatenewdeliveryCubit(
-              postSessionAssignmentUsecase: sl(),
-              updateSessionAssignmentUsecase: sl()
-            ),
+                postSessionAssignmentUsecase: sl(),
+                updateSessionAssignmentUsecase: sl()),
             child: const CreateNewDelivery(),
           ),
         );
@@ -183,7 +183,8 @@ class AppRouter {
       case RoutePaths.createNewTestPath:
         return createRoute(
           BlocProvider(
-            create: (context) => CreateNewTestCubit(postQuizUsecase: sl(),regenerateQuizUsecase: sl()),
+            create: (context) => CreateNewTestCubit(
+                postQuizUsecase: sl(), regenerateQuizUsecase: sl()),
             child: const CreateNewTest(),
           ),
         );
@@ -234,9 +235,10 @@ class AppRouter {
           const WorkingSchedule(),
         );
       case RoutePaths.examViewPath:
+        var cubit = settings.arguments as TestsAndDeliveryCubit;
         return createRoute(
-          BlocProvider(
-            create: (context) => TheexamCubit(),
+          BlocProvider.value(
+            value: cubit,
             child: const ExamView(),
           ),
         );

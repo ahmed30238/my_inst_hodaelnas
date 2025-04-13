@@ -3,10 +3,31 @@ abstract class TestsAndDeliveryState {}
 class TestsAndDeliveryInitial extends TestsAndDeliveryState {}
 
 class ChangeTapBarIndexState extends TestsAndDeliveryState {}
+
 class GetUserAssignmentLoadingState extends TestsAndDeliveryState {}
+
 class GetUserAssignmentSuccessState extends TestsAndDeliveryState {}
+
 class GetUserAssignmentErrorState extends TestsAndDeliveryState {
   final String errorMessage;
 
   GetUserAssignmentErrorState({required this.errorMessage});
+}
+class GetHomeQuizzesLoadingState extends TestsAndDeliveryState {}
+
+class GetHomeQuizzesSuccessState extends TestsAndDeliveryState {}
+
+class GetHomeQuizzesErrorState extends TestsAndDeliveryState {
+  final String errorMessage;
+
+  GetHomeQuizzesErrorState({required this.errorMessage});
+}
+class GetQuizLoadingState extends TestsAndDeliveryState {}
+
+class GetQuizSuccessState extends TestsAndDeliveryState {}
+
+class GetQuizErrorState extends TestsAndDeliveryState {
+  final String errorMessage;
+
+  GetQuizErrorState({required this.errorMessage});
 }

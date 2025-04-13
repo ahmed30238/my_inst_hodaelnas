@@ -46,6 +46,7 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
                     );
                   },
                   child: TitledFormFieldItem(
+                    validator: customValidation,
                     enabled: false,
                     // items: [],
                     controller: cubit.programTitleConrtoller,
@@ -60,6 +61,7 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
                 ),
                 40.ph,
                 TitledFormFieldItem(
+                  validator: customValidation,
                   controller: cubit.numberOfQuestionController,
                   titleText: "أختر عدد الأسئلة",
                   formfieldHintText: "أدخل عدد الأسئلة هنا",
@@ -108,7 +110,7 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
                   child: TitledFormFieldItem(
                     validator: (value) {
                       if (value!.isEmpty) {
-                        return "required";                      
+                        return "required";
                       }
                       return null;
                     },

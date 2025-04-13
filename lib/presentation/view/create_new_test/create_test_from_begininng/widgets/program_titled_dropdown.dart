@@ -18,12 +18,14 @@ class ProgramDropDownWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TitledDropDownField(
+      onChanged: (p0) {},
       validator: (value) => value == null ? 'program required' : null,
       items: List.generate(
         programs!.length,
         (index) {
           Logger logger = const Logger("ProgramDropDownWidgetLogger");
           return DropdownMenuItem(
+            enabled: true,
             onTap: () {
               logger.info(programs![index].id);
               cubit.programIdMethod(programs![index].id ?? 0);
