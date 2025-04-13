@@ -39,7 +39,7 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(create: (context) => WorkingScheduleCubit()),
         BlocProvider(
-            create: (context) => ProgramsCubit(getProgramsUseCase: sl())),
+            create: (context) => ProgramsCubit(getProgramsUseCase: sl(),getSessionsUsingProgramIdUsecase: sl())),
         BlocProvider(create: (context) => LectureCubit()),
       ],
       child: ScreenUtilInit(

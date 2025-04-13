@@ -10,6 +10,7 @@ import "package:eazifly/domain/use_cases/get_programs.dart";
 import "package:eazifly/domain/use_cases/get_question_usecase.dart";
 import "package:eazifly/domain/use_cases/get_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/get_session_assignment_usecase.dart";
+import "package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart";
 import "package:eazifly/domain/use_cases/get_user_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/get_user_feedback_usecase.dart";
 import "package:eazifly/domain/use_cases/get_user_sessions_usecase.dart";
@@ -62,5 +63,6 @@ class ServiceLocator {
         () => GetUserSessionsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetHomeQuizzesUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetQuizUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => GetSessionsUsingProgramIdUsecase(baseRepository: sl()));
   }
 }

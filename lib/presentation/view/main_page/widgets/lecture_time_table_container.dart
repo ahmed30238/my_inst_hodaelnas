@@ -2,7 +2,6 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/dummy_data.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/nested_avatar_item.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/upper_lecture_timetable_part.dart';
@@ -11,7 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LectureTimeTableContainer extends StatelessWidget {
   final int index;
-  final GetMySessionsEntities? model;
+  final dynamic model;
 
   const LectureTimeTableContainer({
     required this.index,
