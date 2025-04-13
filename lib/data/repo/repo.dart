@@ -6,9 +6,11 @@ import 'package:eazifly/data/data_source/remote_data_source.dart';
 import 'package:eazifly/data/models/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:eazifly/data/models/feedback_models/user_feedback_model/user_feedback_model.dart';
+import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
 import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
 import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_model.dart';
 import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.dart';
+import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/change_question_status_model.dart';
@@ -18,11 +20,11 @@ import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_fold
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/update_assignment.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
-import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
+import 'package:eazifly/domain/entities/get_quiz_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_session_entities.dart';
@@ -307,6 +309,27 @@ class Repositroy extends BaseRepository {
       programId: programId,
       userId: userId,
     );
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetHomeQuizzesModel>> getHomeQuizzes() async {
+    final result = await baseRemoteDataSource.getHomeQuizzes();
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetQuizEntities>> getQuiz(
+      {required int quizId}) async {
+    final result = await baseRemoteDataSource.getQuiz(quizId: quizId);
     try {
       return Right(result);
     } on ServerException catch (e) {

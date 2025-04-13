@@ -103,42 +103,43 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   PostQuizUsecase postQuizUsecase;
   bool postQuizLoader = false;
   Future<void> postQuiz() async {
-    if (questionsSpecificationsForm.currentState!.validate()) {
-      postQuizLoader = true;
-      emit(PostQuizLoadingState());
-      PostQuizDataToJson data = PostQuizDataToJson(
-        level: hardAverageEn[hardAverageIndex],
-        numberOfQuestions: int.parse(numberOfQuestionController.text),
-        programId: programId ?? -1,
-        // questions: [1, 2],
-      );
-      var res = await postQuizUsecase.call(
-        parameter: PostQuizParameters(
-          data: data,
-        ),
-      );
-      res.fold(
-        (l) {
-          emit(PostQuizErrorState(errorMessage: l.message));
-        },
-        (r) {
-          postQuizEntities = r;
-          postQuizLoader = false;
-          emit(PostQuizSuccessState());
-        },
-      );
-    }
+    // if (questionsSpecificationsForm.currentState!.validate()) {
+    postQuizLoader = true;
+    emit(PostQuizLoadingState());
+    PostQuizDataToJson data = PostQuizDataToJson(
+      level: hardAverageEn[hardAverageIndex],
+      numberOfQuestions: int.parse(numberOfQuestionController.text),
+      programId: programId ?? -1,
+      // questions: [1, 2],
+    );
+    var res = await postQuizUsecase.call(
+      parameter: PostQuizParameters(
+        data: data,
+      ),
+    );
+    res.fold(
+      (l) {
+        emit(PostQuizErrorState(errorMessage: l.message));
+      },
+      (r) {
+        postQuizEntities = r;
+        postQuizLoader = false;
+        emit(PostQuizSuccessState());
+      },
+    );
+    // }
   }
 
   //! ##################### regenerate Quiz #########################
   RegenerateQuizEntities? regenerateQuizEntities;
   RegenerateQuizUsecase regenerateQuizUsecase;
   bool regenerateQuizLoader = false;
-  Future<void> regenerateQuiz(int quizId) async {
+  Future<void> regenerateQuiz() async {
     regenerateQuizLoader = true;
     emit(RegenerateQuizLoadingState());
     var res = await regenerateQuizUsecase.call(
-        parameter: RegenerateQuizParamter(quizId: quizId));
+        parameter:
+            RegenerateQuizParamter(quizId: postQuizEntities?.data?.id ?? -1));
     res.fold(
       (l) {
         regenerateQuizLoader = false;
@@ -150,6 +151,13 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
         emit(RegenerateQuizSuccessState());
       },
     );
+  }
+
+  clearControllers() {
+    numberOfQuestionController.clear();
+    programTitleConrtoller.clear();
+    quizFinalDegreeController.clear();
+    deadLineController.clear();
   }
   //! ################ close cubit ###################
 

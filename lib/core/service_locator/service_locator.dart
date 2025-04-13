@@ -2,11 +2,13 @@ import "package:eazifly/data/data_source/remote_data_source.dart";
 import "package:eazifly/data/repo/repo.dart";
 import "package:eazifly/domain/base_repo/repo.dart";
 import "package:eazifly/domain/use_cases/change_question_status_usecase.dart";
+import "package:eazifly/domain/use_cases/get_home_quizzes_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_sessions_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_students.dart";
 import "package:eazifly/domain/use_cases/get_program_question_usecase.dart";
 import "package:eazifly/domain/use_cases/get_programs.dart";
 import "package:eazifly/domain/use_cases/get_question_usecase.dart";
+import "package:eazifly/domain/use_cases/get_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/get_session_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/get_user_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/get_user_feedback_usecase.dart";
@@ -58,5 +60,7 @@ class ServiceLocator {
         () => UpdateSessionAssignmentUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => GetUserSessionsUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => GetHomeQuizzesUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => GetQuizUsecase(baseRepository: sl()));
   }
 }

@@ -8,11 +8,13 @@ import 'package:eazifly/domain/entities/change_question_status_entities.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
+import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/entities/get_questions_entities.dart';
+import 'package:eazifly/domain/entities/get_quiz_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
@@ -87,6 +89,8 @@ abstract class BaseRepository {
     required PostSessionAssignmentTojson data,
     required int assignmentId,
   });
+  Future<Either<Failure, GetHomeQuizzesEntities>> getHomeQuizzes();
+  Future<Either<Failure, GetQuizEntities>> getQuiz({required int quizId});
   Future<Either<Failure, PostCancelSessionEntities>> postCancelSession(
       {required PostCancelSessionToJson data});
   Future<Either<Failure, GetUserSessionEntities>> getUserSessions({
