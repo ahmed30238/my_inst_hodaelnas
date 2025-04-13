@@ -30,6 +30,7 @@ class SubmitQuizSpecificatiobBtn extends StatelessWidget {
                     if (cubit.questionsSpecificationsForm.currentState!
                         .validate()) {
                       await cubit.postQuiz();
+                      cubit.clearControllers();
                       // ignore: use_build_context_synchronously
                       CreateNewTestCubit.get(context).incrementStepperIndex();
                     }

@@ -99,14 +99,21 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   }
 
   //! ################### true false options #########################
+  int optionIndex = 0;
+  List<int> optionsIndex = [];
+  void changeTrueFalseQuestionIndex(int index, int questionIndex) {
+    optionIndex = index;
+    optionsIndex[questionIndex] = index;
 
-  List<int> trueFalseSolIndex = [];
-  void changeTrueFalseSolIndex(int questionIndex, int index) {
-    trueFalseSolIndex[questionIndex] = index;
     emit(ChangeTrueFalseSolIndexIndexState());
-  }
 
-  ///! ################### true false options #########################
+    // انا محتاج اوصل للسؤال وبعدين اعمل ليستة انديكس
+    questions.map((e) => e.options.map(
+          (e) => e.optionStatus,
+        ));
+  }
+  //! ################### true false options #########################
+
   PostQuestionUsecase postQuestionUsecase;
   PostQuestionEntities? postQuestionEntities;
   bool postQuestionLoader = false;
@@ -123,11 +130,15 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     "true_false",
   ];
   List<Question> questions = [];
+  List<Question> getQuestionsList() {
+    return questions;
+  }
+
   List<QuestionOption> questionOptions = [];
   List<QuestionOption> fillQuestionOptions() {
     questionOptions.add(
       QuestionOption(
-        optionStatus: trueFalseSolIndex[qTypeIndex] == 0 ? "" : "",
+        optionStatus: "correct",
         ar: QuestionContent(title: "Ahmed Salama"),
         en: QuestionContent(title: "correct answer"),
       ),
@@ -138,6 +149,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   List<bool> isInitialized = [];
 
   List<TextEditingController> questionController = [];
+  //! Call it like this when submitting:
   void fillQuestionList(int questionIndex, String questionText) {
     log("p id is $programId");
     questions.add(
@@ -153,7 +165,6 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     );
   }
 
-  //! Call it like this when submitting:
   void submitQuestions() {
     for (int i = 0; i < questionController.length; i++) {
       final currentText = questionController[i].text;

@@ -36,7 +36,7 @@ class QuestionsListItem extends StatelessWidget {
                       builder: (context, state) {
                         return programs != null
                             ? ProgramDropDownWidget(
-                              
+
                                 programs: programs,
                                 cubit: cubit,
                               )
@@ -49,7 +49,6 @@ class QuestionsListItem extends StatelessWidget {
                     BlocBuilder(
                       bloc: cubit,
                       builder: (context, state) => ListView.separated(
-                        addRepaintBoundaries: true,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemBuilder: (context, index) {
@@ -63,6 +62,8 @@ class QuestionsListItem extends StatelessWidget {
                                 .add(true); // Mark as initialized
                           }
                           return ChosenQusetionAndAnswerContainer(
+                            trueFalseQIndex: index,
+
                             // validator: (value) {
                             //   if (value!.isEmpty) {
                             //     return "required";
