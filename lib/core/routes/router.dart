@@ -1,3 +1,4 @@
+import 'package:eazifly/core/component/loading_screen.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
@@ -256,6 +257,10 @@ class AppRouter {
       case RoutePaths.homeworkEvaluationPath:
         return createRoute(
           const HomeWorkEvaluationView(),
+        );
+      case RoutePaths.circularLoading:
+        return createRoute(
+          const CircularProgressIndicatorScreen(),
         );
       case RoutePaths.chooseStudentDelivery:
         return createRoute(

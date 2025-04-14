@@ -4,20 +4,25 @@ import 'package:eazifly/presentation/view/layout/test_delivery/widget/test_deliv
 import 'package:flutter/material.dart';
 
 class StudentTest extends StatelessWidget {
-  const StudentTest({super.key});
+  final dynamic model;
+  const StudentTest({
+    super.key,
+    required this.model,
+  });
 
   @override
   Widget build(BuildContext context) {
+    var list = model.data;
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemBuilder: (context, index) => const TestAndDeliveryScreenContainer(
+      itemBuilder: (context, index) => TestAndDeliveryScreenContainer(
         containerChild: TestContainerContentWidget(
-          titleText: "titleText",
-          status: "",
+          titleText: "${list?[index].programId ?? ""}",
+          status: "${list[0].programId ?? ""}",
         ),
       ),
-      itemCount: 4,
+      itemCount: list?.length ?? 0,
       separatorBuilder: (context, index) => 16.ph,
     );
   }

@@ -18,10 +18,18 @@ class CoureseCubit extends Cubit<CoureseState> {
       );
   }
 
+  void disposeController() {
+    controller.dispose();
+  }
+
   var tabs = [
     "المواعيد",
     "الإمتحانات",
     "الإحصائيات",
   ];
-
+  @override
+  Future<void> close() {
+    disposeController();
+    return super.close();
+  }
 }

@@ -7,6 +7,7 @@ import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
 import 'package:eazifly/data/models/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/feedback_models/post_feedback_model/post_feedback_model.dart';
+import 'package:eazifly/data/models/home/edit/program_tabs/get_program_quizzes_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_quiz_model.dart';
@@ -101,6 +102,8 @@ abstract class BaseRemoteDataSource {
   });
   Future<GetHomeQuizzesModel> getHomeQuizzes();
   Future<GetSessionUsingProgramIdModel> getSessionsUsingProgramId(
+      {required int programId});
+  Future<GetProgramQuizzesUsingProgramIdModel> getQuizzesUsingProgramId(
       {required int programId});
   Future<GetQuizModel> getQuiz({required int quizId});
 }
@@ -566,6 +569,23 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetSessionUsingProgramIdModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetProgramQuizzesUsingProgramIdModel> getQuizzesUsingProgramId(
+      {required int programId}) async {
+    var response = await NetworkCall()
+        .get(path: EndPoints.getprogramQuizUsingProgramId(programId: programId));
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetProgramQuizzesUsingProgramIdModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

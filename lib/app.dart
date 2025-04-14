@@ -35,11 +35,17 @@ class MyApp extends StatelessWidget {
             getMySessionsUsecase: sl(),
             postCancelSessionUsecase: sl(),
             getProgramQuestionUsecase: sl(),
-          )..getProgramQuestion()..postCancelSession(),
+          )
+            ..getProgramQuestion()
+            ..postCancelSession(),
         ),
         BlocProvider(create: (context) => WorkingScheduleCubit()),
         BlocProvider(
-            create: (context) => ProgramsCubit(getProgramsUseCase: sl(),getSessionsUsingProgramIdUsecase: sl())),
+            create: (context) => ProgramsCubit(
+                  getProgramsUseCase: sl(),
+                  getSessionsUsingProgramIdUsecase: sl(),
+                  getProgramQuizzesUsingProgramIdUsecase: sl(),
+                )),
         BlocProvider(create: (context) => LectureCubit()),
       ],
       child: ScreenUtilInit(

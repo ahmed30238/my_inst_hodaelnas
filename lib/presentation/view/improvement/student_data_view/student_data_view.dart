@@ -18,6 +18,7 @@ import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/sudent_delivey_view.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_stats.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
+import 'package:eazifly/presentation/view/student_chosen_answer/model/persona_model.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/widgets/persona_list_tile.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:flutter/material.dart';
@@ -49,7 +50,9 @@ class _StudentDataViewState extends State<StudentDataView>
         chartData: chartData,
         gradientColors: gradientColors,
       ),
-      const StudentTest(),
+      StudentTest(
+        model: model[0],
+      ),
       const StudentDeliveries(),
       const Text("Reports"),
       const Chat(),

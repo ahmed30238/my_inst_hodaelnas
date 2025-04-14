@@ -1,16 +1,20 @@
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
+import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/entities/get_sessions_using_program_id_entities.dart';
+import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_programs.dart';
 import 'package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart';
 import 'package:eazifly/presentation/controller/programs/programs_state.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProgramsCubit extends Cubit<ProgramsState> {
-  ProgramsCubit({
-    required this.getProgramsUseCase,
-    required this.getSessionsUsingProgramIdUsecase,
-  }) : super(ProgramsInitial());
+  ProgramsCubit(
+      {required this.getProgramsUseCase,
+      required this.getSessionsUsingProgramIdUsecase,
+      required this.getProgramQuizzesUsingProgramIdUsecase})
+      : super(ProgramsInitial());
   static ProgramsCubit get(context) => BlocProvider.of(context);
 
   GetProgramEntities? getProgramEntities;
@@ -45,5 +49,37 @@ class ProgramsCubit extends Cubit<ProgramsState> {
         emit(GetSessionUsingProgramIdSuccessState());
       },
     );
+  }
+
+  GetProgramQuizzesUsingProgramIdEntities?
+      getProgramQuizzesUsingProgramIdEntities;
+  GetProgramQuizzesUsingProgramIdUsecase getProgramQuizzesUsingProgramIdUsecase;
+  Future<void> getQuizzesUsingProgramId({required int index}) async {
+    emit(GetProgramQuizzesUsingProgramIdLoadingState());
+    var res = await getProgramQuizzesUsingProgramIdUsecase.call(
+        parameter: GetProgramQuizzesUsingProgramIdParameters(
+            programId: getProgramEntities?.data?[index].id ?? -1));
+    res.fold(
+      (l) {
+        emit(
+            GetProgramQuizzesUsingProgramIdErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getProgramQuizzesUsingProgramIdEntities = r;
+        emit(GetProgramQuizzesUsingProgramIdSuccessState());
+      },
+    );
+  }
+
+  bool isLoading = false;
+  fetchData({required BuildContext context, required int index}) async {
+    isLoading = true;
+    emit(FetchingDataState());
+    await Future.wait([
+      getSessionsUsingProgramId(index: index),
+      getQuizzesUsingProgramId(index: index),
+    ]);
+    isLoading = false;
+    emit(FetchingDataState());
   }
 }
