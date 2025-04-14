@@ -1,12 +1,16 @@
+import 'dart:convert';
+
 import 'package:eazifly/core/component/image_conainer.dart';
+import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:get_storage/get_storage.dart';
 
 class NotesItem extends StatelessWidget {
   final int? id;
@@ -25,8 +29,14 @@ class NotesItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var loginData = LoginDataModel.fromJson(
+      jsonDecode(
+        GetStorage().read(
+          StorageEnum.loginModel.name,
+        ),
+      ),
+    );
     return Slidable(
-      // controller: StudentsCubit.get(context).slidablecontroller,
       key: ValueKey(id ?? 0),
       closeOnScroll: true,
       direction: Axis.horizontal,
@@ -61,7 +71,7 @@ class NotesItem extends StatelessWidget {
                     children: [
                       ImageContainer(
                         shape: BoxShape.circle,
-                        image: MyImages.persona,
+                        image: loginData.image,
                         containerHeight: 20.h,
                         containerWidth: 20.w,
                       ),
@@ -86,7 +96,7 @@ class NotesItem extends StatelessWidget {
               ),
               8.ph,
               Text(
-               "${model.data?[index].feedback}",
+                "${model.data?[index].feedback}",
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 12,
                 ),
