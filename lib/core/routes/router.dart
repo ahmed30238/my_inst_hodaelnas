@@ -117,6 +117,7 @@ class AppRouter {
               getMyStudentsUsecase: sl(),
               showUserProfileUsecase: sl(),
               getUserFeedbackUsecase: sl(),
+              getUserQuizzesUsecase: sl()
             ),
             child: const StudentsView(),
           ),

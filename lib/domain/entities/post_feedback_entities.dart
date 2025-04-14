@@ -1,4 +1,4 @@
-import 'package:eazifly/data/models/feedback_models/post_feedback_model/post_feedback_model.dart';
+import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class PostFeedbackEntities {

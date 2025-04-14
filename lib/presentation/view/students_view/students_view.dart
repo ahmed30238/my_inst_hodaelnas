@@ -5,6 +5,7 @@ import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
@@ -30,7 +31,7 @@ class _StudentsViewState extends State<StudentsView>
     with TickerProviderStateMixin {
   @override
   void initState() {
-    StudentsCubit.get(context).initController(this);
+ 
     StudentsCubit.get(context).initslidablecontroller(this);
     StudentsCubit.get(context).getMyStudents();
     super.initState();
@@ -98,25 +99,28 @@ class _StudentsViewState extends State<StudentsView>
                             "${cubit.studentsEntities?.data?[index].program?.nextSession?.year}-${cubit.studentsEntities?.data?[index].program?.nextSession?.month}-${cubit.studentsEntities?.data?[index].program?.nextSession?.day}",
                         program:
                             "${cubit.studentsEntities?.data?[index].program?.title}",
-                        onTap: () {
-                          cubit.getUserProfile(
-                              userId: student?.id ?? 0,
-                              programId: cubit.studentsEntities?.data?[index]
-                                      .program?.id ??
-                                  0);
-                          StudentsCubit.get(context).getUserFeedBack(
-                            student?.id ?? 0,
-                          );
-                          StudentsCubit.get(context).getUserSessions(
-                            programId: cubit.studentsEntities?.data?[index]
-                                    .program?.id ??
-                                0,
-                            userId: student?.id ?? 0,
-                          );
+                        onTap: () async {
                           Navigator.pushNamed(
-                            arguments: cubit,
                             context,
-                            RoutePaths.studentDataScreenPath,
+                            RoutePaths.circularLoading,
+                          );
+                          await cubit.fetchData(
+                            index: index,
+                          );
+                          if (mounted) {
+                            back(context);
+                          }
+                          Future.delayed(
+                            Duration.zero,
+                            () {
+                              if (mounted) {
+                                Navigator.pushNamed(
+                                  arguments: cubit,
+                                  context,
+                                  RoutePaths.studentDataScreenPath,
+                                );
+                              }
+                            },
                           );
                         },
                       );
