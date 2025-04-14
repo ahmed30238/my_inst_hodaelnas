@@ -5,8 +5,8 @@ import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/network/end_points.dart';
 import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
-import 'package:eazifly/data/models/feedback_models/delete_feed_back/delete_feedback.dart';
-import 'package:eazifly/data/models/feedback_models/post_feedback_model/post_feedback_model.dart';
+import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
+import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_program_quizzes_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
@@ -34,7 +34,8 @@ import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_to_cancel_session.dart';
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
-import 'package:eazifly/data/models/feedback_models/user_feedback_model/user_feedback_model.dart';
+import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/user_feedback_model.dart';
+import 'package:eazifly/data/models/user/user_quizzes_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 
 abstract class BaseRemoteDataSource {
@@ -106,6 +107,8 @@ abstract class BaseRemoteDataSource {
   Future<GetProgramQuizzesUsingProgramIdModel> getQuizzesUsingProgramId(
       {required int programId});
   Future<GetQuizModel> getQuiz({required int quizId});
+  Future<GetUserQuizzesModel> getUserQuizzes(
+      {required int programId, required int userId});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -581,11 +584,28 @@ class RemoteDataSource extends BaseRemoteDataSource {
   @override
   Future<GetProgramQuizzesUsingProgramIdModel> getQuizzesUsingProgramId(
       {required int programId}) async {
-    var response = await NetworkCall()
-        .get(path: EndPoints.getprogramQuizUsingProgramId(programId: programId));
+    var response = await NetworkCall().get(
+        path: EndPoints.getprogramQuizUsingProgramId(programId: programId));
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetProgramQuizzesUsingProgramIdModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetUserQuizzesModel> getUserQuizzes(
+      {required int programId, required int userId}) async {
+    var response = await NetworkCall().get(
+        path: EndPoints.getUserQuizzes(userId: userId, programId: programId));
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetUserQuizzesModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

@@ -12,7 +12,6 @@ import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_test_view.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_stats.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
-import 'package:eazifly/presentation/view/student_chosen_answer/model/persona_model.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

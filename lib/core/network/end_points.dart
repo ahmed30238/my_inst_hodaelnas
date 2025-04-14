@@ -33,10 +33,14 @@ class EndPoints {
   static String correctUserAssignment({required int assignmentId}) =>
       "correct/assignment/$assignmentId";
   static String postSessionAssignment = "session/assignment/store";
-  static String postCancelSession = "cancel/session/request";
-  static String getHomeQuizzes = "home/get/quizzes";
-  static String getSessionUsingProgramId({required int programId}) => "get/program/sessions/$programId";
-  static String getprogramQuizUsingProgramId({required int programId}) => "get/program/quezzes/$programId";
+  static String getUserQuizzes({required int userId, required int programId}) =>
+      "user/get/quizzes?user_id=$userId&program_id=$programId";
+  static const postCancelSession = "cancel/session/request";
+  static const getHomeQuizzes = "home/get/quizzes";
+  static String getSessionUsingProgramId({required int programId}) =>
+      "get/program/sessions/$programId";
+  static String getprogramQuizUsingProgramId({required int programId}) =>
+      "get/program/quezzes/$programId";
   static String getQuiz({required int quizId}) =>
       "home/get/quiz/details/$quizId";
   static String updateSessionAssignment({required int assignmentId}) =>

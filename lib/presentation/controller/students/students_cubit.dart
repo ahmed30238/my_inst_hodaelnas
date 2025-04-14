@@ -1,11 +1,15 @@
 // import 'package:eazifly/presentation/controller/student_data_controller/student_data_state.dart';
+import 'dart:developer';
+
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
+import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_user_session_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/domain/use_cases/get_my_students.dart';
 import 'package:eazifly/domain/use_cases/get_user_feedback_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_user_quizzes_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_sessions_usecase.dart';
 import 'package:eazifly/domain/use_cases/show_user_profile_usecase.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
@@ -19,6 +23,7 @@ class StudentsCubit extends Cubit<StudentsState> {
     required this.showUserProfileUsecase,
     required this.getUserFeedbackUsecase,
     required this.getUserSessionUsecase,
+    required this.getUserQuizzesUsecase,
   }) : super(StudentsInitial());
   static StudentsCubit get(context) => BlocProvider.of(context);
   late TabController controller;
@@ -33,10 +38,6 @@ class StudentsCubit extends Cubit<StudentsState> {
           }
         },
       );
-  }
-
-  updateAppBar() {
-    emit(Update());
   }
 
   late SlidableController slidablecontroller;
@@ -86,7 +87,7 @@ class StudentsCubit extends Cubit<StudentsState> {
 
   ShowUserProfileUsecase showUserProfileUsecase;
   ShowUserProfileEntities? userProfileEntities;
-  void getUserProfile({
+  Future<void> getUserProfile({
     required int userId,
     required int programId,
   }) async {
@@ -110,7 +111,7 @@ class StudentsCubit extends Cubit<StudentsState> {
 
   GetUserFeedbackUsecase getUserFeedbackUsecase;
   GetUserFeedbackEntities? getUserFeedbackEntities;
-  getUserFeedBack(int userId) async {
+  Future<void> getUserFeedBack(int userId) async {
     emit(GetUserFeedbackLoadingState());
     var res = await getUserFeedbackUsecase.call(
       parameter: GetUserFeedbackParameters(
@@ -130,7 +131,8 @@ class StudentsCubit extends Cubit<StudentsState> {
 
   GetUserSessionsUsecase getUserSessionUsecase;
   GetUserSessionEntities? getUserSessionsEntities;
-  getUserSessions({required int programId, required int userId}) async {
+  Future<void> getUserSessions(
+      {required int programId, required int userId}) async {
     emit(GetUserFeedbackLoadingState());
     var res = await getUserSessionUsecase.call(
       parameter: GetUserSessionParameters(
@@ -149,10 +151,60 @@ class StudentsCubit extends Cubit<StudentsState> {
     );
   }
 
+  GetUserQuizzesUsecase getUserQuizzesUsecase;
+  GetUserQuizzesEntities? getUserQuizzesEntities;
+  Future<void> getUserQuizzes(
+      {required int programId, required int userId}) async {
+    emit(GetUserQuizzesLoadingState());
+    var res = await getUserQuizzesUsecase.call(
+      parameter: GetUserQuizzesParameters(
+        userId: userId,
+        programId: programId,
+      ),
+    );
+    res.fold(
+      (l) {
+        emit(GetUserQuizzesErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getUserQuizzesEntities = r;
+        emit(GetUserQuizzesSuccessState());
+      },
+    );
+  }
+
   @override
   Future<void> close() {
     controller.dispose();
     slidablecontroller.dispose();
     return super.close();
+  }
+
+  bool isLoading = false;
+  Future<void> fetchData({required int index}) async {
+    isLoading = true;
+    var student = studentsEntities?.data?[index].student;
+    emit(FetchingDataState());
+
+    await Future.wait([
+      getUserProfile(
+          userId: student?.id ?? 0,
+          programId: studentsEntities?.data?[index].program?.id ?? 0),
+      getUserFeedBack(
+        student?.id ?? 0,
+      ),
+      getUserSessions(
+        programId: studentsEntities?.data?[index].program?.id ?? 0,
+        userId: student?.id ?? 0,
+      ),
+      getUserQuizzes(
+        programId: studentsEntities?.data?[index].program?.id ?? 0,
+        userId: student?.id ?? 0,
+      ),
+    ]);
+    log("std ${student?.id ?? 0}");
+    log("pro ${studentsEntities?.data?[index].program?.id ?? 0}");
+    isLoading = false;
+    emit(FetchingDataState());
   }
 }

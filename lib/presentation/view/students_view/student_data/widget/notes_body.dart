@@ -3,17 +3,12 @@ import 'package:eazifly/presentation/view/students_view/student_data/widget/note
 import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
 import 'package:flutter/material.dart';
 
-class NotesBodyWidget extends StatefulWidget {
+class NotesBodyWidget extends StatelessWidget {
   const NotesBodyWidget({super.key});
 
   @override
-  State<NotesBodyWidget> createState() => _NotesBodyWidgetState();
-}
-
-class _NotesBodyWidgetState extends State<NotesBodyWidget> {
-  bool isRead = true;
-  @override
   Widget build(BuildContext context) {
+    bool isRead = true;
     var cubit = StudentsCubit.get(context);
     return ListView.separated(
       physics: const NeverScrollableScrollPhysics(),
@@ -23,9 +18,9 @@ class _NotesBodyWidgetState extends State<NotesBodyWidget> {
           index: index,
           model: cubit.getUserFeedbackEntities!,
           onTap: () {
-            setState(() {
-              isRead = !isRead;
-            });
+            // setState(() {
+            isRead = !isRead;
+            // });
           },
           id: index,
           isRead: isRead,

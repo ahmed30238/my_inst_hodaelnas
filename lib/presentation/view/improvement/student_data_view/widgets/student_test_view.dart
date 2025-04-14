@@ -13,7 +13,7 @@ class StudentTest extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var list = model.data;
-    return ListView.separated(
+    return ListView.separated(     
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (context, index) => TestAndDeliveryScreenContainer(
