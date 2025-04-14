@@ -58,4 +58,14 @@ class GetUserQuizzesErrorState extends StudentsState {
 
 class GetUserQuizzesLoadingState extends StudentsState {}
 
+class GetStudentAssignmentSuccessState extends StudentsState {}
+
+class GetStudentAssignmentErrorState extends StudentsState {
+  final String errorMessage;
+
+  GetStudentAssignmentErrorState({required this.errorMessage});
+}
+
+class GetStudentAssignmentLoadingState extends StudentsState {}
+
 class FetchingDataState extends StudentsState {}

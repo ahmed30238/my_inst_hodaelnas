@@ -3,11 +3,13 @@ import 'dart:developer';
 
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
+import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_user_session_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/domain/use_cases/get_my_students.dart';
+import 'package:eazifly/domain/use_cases/get_student_assignment_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_feedback_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_quizzes_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_sessions_usecase.dart';
@@ -23,6 +25,7 @@ class StudentsCubit extends Cubit<StudentsState> {
     required this.showUserProfileUsecase,
     required this.getUserFeedbackUsecase,
     required this.getUserSessionUsecase,
+    required this.getStudentAssignmentUsecase,
     required this.getUserQuizzesUsecase,
   }) : super(StudentsInitial());
   static StudentsCubit get(context) => BlocProvider.of(context);
@@ -173,6 +176,28 @@ class StudentsCubit extends Cubit<StudentsState> {
     );
   }
 
+  GetStudentAssignmentEntities? getStudentAssignmentEntities;
+  GetStudentAssignmentUsecase getStudentAssignmentUsecase;
+  Future<void> getStudentAssignment(
+      {required int programId, required int userId}) async {
+    emit(GetStudentAssignmentLoadingState());
+    var res = await getStudentAssignmentUsecase.call(
+      parameter: GetStudentAssignmentParameters(
+        userId: userId,
+        programId: programId,
+      ),
+    );
+    res.fold(
+      (l) {
+        emit(GetStudentAssignmentErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getStudentAssignmentEntities = r;
+        emit(GetStudentAssignmentSuccessState());
+      },
+    );
+  }
+
   @override
   Future<void> close() {
     controller.dispose();
@@ -188,8 +213,8 @@ class StudentsCubit extends Cubit<StudentsState> {
 
     await Future.wait([
       getUserProfile(
-          userId: student?.id ?? 0,
-          programId: studentsEntities?.data?[index].program?.id ?? 0),
+        userId: student?.id ?? 0,
+        programId: studentsEntities?.data?[index].program?.id ?? 0),
       getUserFeedBack(
         student?.id ?? 0,
       ),
@@ -198,6 +223,10 @@ class StudentsCubit extends Cubit<StudentsState> {
         userId: student?.id ?? 0,
       ),
       getUserQuizzes(
+        programId: studentsEntities?.data?[index].program?.id ?? 0,
+        userId: student?.id ?? 0,
+      ),
+      getStudentAssignment(
         programId: studentsEntities?.data?[index].program?.id ?? 0,
         userId: student?.id ?? 0,
       ),

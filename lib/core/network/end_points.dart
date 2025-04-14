@@ -35,6 +35,9 @@ class EndPoints {
   static String postSessionAssignment = "session/assignment/store";
   static String getUserQuizzes({required int userId, required int programId}) =>
       "user/get/quizzes?user_id=$userId&program_id=$programId";
+  static String getStudentAssignment(
+          {required int userId, required int programId}) =>
+      "user/get/assignments?user_id=$userId&program_id=$programId";
   static const postCancelSession = "cancel/session/request";
   static const getHomeQuizzes = "home/get/quizzes";
   static String getSessionUsingProgramId({required int programId}) =>

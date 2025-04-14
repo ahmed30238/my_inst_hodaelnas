@@ -28,6 +28,7 @@ import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_ent
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_sessions_using_program_id_entities.dart';
+import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_user_session_entities.dart';
@@ -368,6 +369,20 @@ class Repositroy extends BaseRepository {
   Future<Either<Failure, GetUserQuizzesEntities>> getUserQuizzes(
       {required int programId, required int userId}) async {
     final result = await baseRemoteDataSource.getUserQuizzes(
+      programId: programId,
+      userId: userId,
+    );
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetStudentAssignmentEntities>> getStudentAssignment(
+      {required int programId, required int userId}) async {
+    final result = await baseRemoteDataSource.getStudentAssignment(
       programId: programId,
       userId: userId,
     );
