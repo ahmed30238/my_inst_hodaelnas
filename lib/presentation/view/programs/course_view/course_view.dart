@@ -12,6 +12,7 @@ import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_test_view.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_stats.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
+import 'package:eazifly/presentation/view/student_chosen_answer/model/persona_model.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -28,7 +29,6 @@ class _CourseViewState extends State<CourseView>
   @override
   void initState() {
     CoureseCubit.get(context).initController(this);
-    // HomePageCubit.get(context).getSessions();
     super.initState();
   }
 
@@ -38,7 +38,9 @@ class _CourseViewState extends State<CourseView>
       TimeTable(
         model: ProgramsCubit.get(context).getSessionsUsingProgramIdEntities,
       ),
-      const StudentTest(),
+       StudentTest(
+        model: ProgramsCubit.get(context).getProgramQuizzesUsingProgramIdEntities,
+      ),
       StatsArea(
         chartData: chartData,
         gradientColors: gradientColors,
@@ -54,6 +56,7 @@ class _CourseViewState extends State<CourseView>
         onLeadinTap: () => Navigator.pop(context),
       ),
       body: ListView(
+        physics: const BouncingScrollPhysics(),
         children: [
           16.ph,
           const StudentStats(),
@@ -66,13 +69,18 @@ class _CourseViewState extends State<CourseView>
                 controller: cubit.controller,
                 tabs: List.generate(
                   cubit.tabs.length,
-                  (index) => Text(
-                    cubit.tabs[index],
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: 12,
-                      color: MainColors.grayTextColors,
-                    ),
-                  ),
+                  (index) {
+                    bool isSelected = index == cubit.controller.index;
+                    return Text(
+                      cubit.tabs[index],
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 12,
+                        color: isSelected
+                            ? MainColors.blueTextColor
+                            : MainColors.grayTextColors,
+                      ),
+                    );
+                  },
                 ),
               );
             },
@@ -81,7 +89,7 @@ class _CourseViewState extends State<CourseView>
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) => screens[cubit.controller.index],
-          )
+          ),
         ],
       ),
     );

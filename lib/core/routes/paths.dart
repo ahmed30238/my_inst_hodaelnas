@@ -8,6 +8,7 @@ class RoutePaths {
   static const appointmentsPath = "appointmentsPath";
   static const financialTransactionPath = "financialTransactionPath";
   static const notificationPath = "notificationPath";
+  static const circularLoading = "circularLoading";
   static const aboutAppPath = "aboutAppPath";
   static const voiceMessageWidget = "voiceMessageWidget";
   static const improvementPath = "improvementPath";

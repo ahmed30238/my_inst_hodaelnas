@@ -5,6 +5,7 @@ import 'package:eazifly/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly/core/component/teacher_program_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
@@ -37,69 +38,86 @@ class _ProgramsViewState extends State<ProgramsView> {
     return Scaffold(
       key: _scaffoldKey,
       drawer: const CustomDrawer(),
-      appBar: MainAppBar(
-        rightNoification: false,
-        leadingTitle: "البرامج",
-        isCentered: true,
-        onDrawerTap: () => _scaffoldKey.currentState!.openDrawer(),
-        customactions: [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 24.w),
-            child: InkWell(
-              onTap: () => Navigator.pushNamed(
-                context,
-                RoutePaths.chatsViewPath,
-              ),
-              child: IconsContainer(
-                iconWidget: SvgPicture.asset(
-                  MyImages.messages,
-                  fit: BoxFit.scaleDown,
+      appBar: cubit.isLoading
+          ? AppBar()
+          : MainAppBar(
+              rightNoification: false,
+              leadingTitle: "البرامج",
+              isCentered: true,
+              onDrawerTap: () => _scaffoldKey.currentState!.openDrawer(),
+              customactions: [
+                Padding(
+                  padding:
+                      EdgeInsets.symmetric(vertical: 16.h, horizontal: 24.w),
+                  child: InkWell(
+                    onTap: () => Navigator.pushNamed(
+                      context,
+                      RoutePaths.chatsViewPath,
+                    ),
+                    child: IconsContainer(
+                      iconWidget: SvgPicture.asset(
+                        MyImages.messages,
+                        fit: BoxFit.scaleDown,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
+              ],
+            ),
+      body: Stack(
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              children: [
+                16.ph,
+                const CustomTextFormField(
+                  hintText: "أكتب للبحث",
+                  prefixIconWidget: PrefixSearchFormField(),
+                  suffixIconWidget: SuffixMenuFormField(),
+                ),
+                24.ph,
+                Expanded(
+                  child: BlocBuilder(
+                    bloc: cubit,
+                    builder: (context, state) => cubit.getProgramEntities ==
+                            null
+                        ? const CircularProgressIndicator.adaptive().center()
+                        : ListView.separated(
+                            itemBuilder: (context, index) {
+                              return TeacherProgramContainer(
+                                model: cubit.getProgramEntities,
+                                index: index,
+                                onTap: () async {
+                                  Navigator.pushNamed(
+                                    context,
+                                    RoutePaths.circularLoading,
+                                  );
+                                  await cubit.fetchData(
+                                    context: context,
+                                    index: index,
+                                  );
+                                  back(context);
+
+                                  Navigator.pushNamed(
+                                    context,
+                                    RoutePaths.courseView,
+                                  );
+                                },
+                                width: double.infinity,
+                                elevation: 0,
+                              );
+                            },
+                            itemCount:
+                                cubit.getProgramEntities?.data?.length ?? 0,
+                            separatorBuilder: (context, index) => 12.ph,
+                          ),
+                  ),
+                )
+              ],
             ),
           ),
         ],
-      ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Column(
-          children: [
-            16.ph,
-            const CustomTextFormField(
-              hintText: "أكتب للبحث",
-              prefixIconWidget: PrefixSearchFormField(),
-              suffixIconWidget: SuffixMenuFormField(),
-            ),
-            24.ph,
-            Expanded(
-              child: BlocBuilder(
-                bloc: cubit,
-                builder: (context, state) => cubit.getProgramEntities == null
-                    ? const CircularProgressIndicator.adaptive().center()
-                    : ListView.separated(
-                        itemBuilder: (context, index) {
-                          return TeacherProgramContainer(
-                            model: cubit.getProgramEntities,
-                            index: index,
-                            onTap: () async {
-                              await ProgramsCubit.get(context)
-                                  .getSessionsUsingProgramId(index: index);
-                              Navigator.pushNamed(
-                                context,
-                                RoutePaths.courseView,
-                              );
-                            },
-                            width: double.infinity,
-                            elevation: 0,
-                          );
-                        },
-                        itemCount: cubit.getProgramEntities?.data?.length ?? 0,
-                        separatorBuilder: (context, index) => 12.ph,
-                      ),
-              ),
-            )
-          ],
-        ),
       ),
     );
   }

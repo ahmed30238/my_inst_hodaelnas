@@ -12,6 +12,7 @@ import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
+import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/entities/get_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
@@ -93,6 +94,8 @@ abstract class BaseRepository {
   Future<Either<Failure, GetHomeQuizzesEntities>> getHomeQuizzes();
   Future<Either<Failure, GetSessionsUsingProgramIdEntities>>
       getSessionsUsingProgramId({required int programId});
+  Future<Either<Failure, GetProgramQuizzesUsingProgramIdEntities>>
+      getQuizzesUsingProgramId({required int programId});
   Future<Either<Failure, GetQuizEntities>> getQuiz({required int quizId});
   Future<Either<Failure, PostCancelSessionEntities>> postCancelSession(
       {required PostCancelSessionToJson data});
