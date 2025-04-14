@@ -18,6 +18,7 @@ import 'package:eazifly/domain/entities/get_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_sessions_using_program_id_entities.dart';
+import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
@@ -98,6 +99,8 @@ abstract class BaseRepository {
   Future<Either<Failure, GetProgramQuizzesUsingProgramIdEntities>>
       getQuizzesUsingProgramId({required int programId});
   Future<Either<Failure, GetUserQuizzesEntities>> getUserQuizzes(
+      {required int programId, required int userId});
+  Future<Either<Failure, GetStudentAssignmentEntities>> getStudentAssignment(
       {required int programId, required int userId});
   Future<Either<Failure, GetQuizEntities>> getQuiz({required int quizId});
   Future<Either<Failure, PostCancelSessionEntities>> postCancelSession(

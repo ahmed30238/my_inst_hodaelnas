@@ -35,6 +35,7 @@ import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart'
 import 'package:eazifly/data/models/sessions/request_to_cancel_session.dart';
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/user_feedback_model.dart';
+import 'package:eazifly/data/models/user/get_student_assignment_model.dart';
 import 'package:eazifly/data/models/user/user_quizzes_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 
@@ -108,6 +109,8 @@ abstract class BaseRemoteDataSource {
       {required int programId});
   Future<GetQuizModel> getQuiz({required int quizId});
   Future<GetUserQuizzesModel> getUserQuizzes(
+      {required int programId, required int userId});
+  Future<GetStudentAssignmentModel> getStudentAssignment(
       {required int programId, required int userId});
 }
 
@@ -606,6 +609,23 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetUserQuizzesModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetStudentAssignmentModel> getStudentAssignment(
+      {required int programId, required int userId}) async {
+    var response = await NetworkCall().get(
+        path: EndPoints.getStudentAssignment(userId: userId, programId: programId));
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetStudentAssignmentModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(
