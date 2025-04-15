@@ -34,7 +34,7 @@ class HomePageCubit extends Cubit<HomePageState> {
       },
     );
   }
-
+//! not used
   // GetQuestionUsecase getQuestionsUsecase;
   // GetQuestionsEntities? getQuestionsEntities;
   // void getQuestions({required int questionId}) async {
@@ -54,7 +54,7 @@ class HomePageCubit extends Cubit<HomePageState> {
   //     },
   //   );
   // }
-
+//! not used
   // ChangeQuestionStatusUsecase changeQuestionStatusUsecase;
   // ChangeQuestionStatusEntities? changeQuestionStatusEntities;
   // void changeQuestionStatus() async {
@@ -75,7 +75,7 @@ class HomePageCubit extends Cubit<HomePageState> {
   //     },
   //   );
   // }
-
+//! not used
   // GetCancelSessionReasonUsecase getCancelSessionReasonUsecase;
   // GetCancelSessionReasonEntities? getCancelSessionReasonEntities;
   // getCancelSessionReason() async {
@@ -92,7 +92,7 @@ class HomePageCubit extends Cubit<HomePageState> {
   //     },
   //   );
   // }
-
+//! not used
   PostCancelSessionEntities? postCancelSessionEntities;
   PostCancelSessionUsecase postCancelSessionUsecase;
   postCancelSession() async {
@@ -117,6 +117,7 @@ class HomePageCubit extends Cubit<HomePageState> {
     );
   }
 
+//! not used
   GetProgramQuestionUsecase getProgramQuestionUsecase;
   GetProgramQuestionEntities? getProgramQuestionEntities;
   void getProgramQuestion() async {

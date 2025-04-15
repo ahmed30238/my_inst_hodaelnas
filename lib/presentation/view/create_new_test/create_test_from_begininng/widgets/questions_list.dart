@@ -36,7 +36,6 @@ class QuestionsListItem extends StatelessWidget {
                       builder: (context, state) {
                         return programs != null
                             ? ProgramDropDownWidget(
-
                                 programs: programs,
                                 cubit: cubit,
                               )
@@ -56,20 +55,13 @@ class QuestionsListItem extends StatelessWidget {
                               !cubit.isInitialized[index]) {
                             cubit.questionController
                                 .add(TextEditingController());
-                            cubit.essayQuestionController
-                                .add(TextEditingController());
+                            // cubit.essayQuestionController
+                            //     .add(TextEditingController());
                             cubit.isInitialized
                                 .add(true); // Mark as initialized
                           }
                           return ChosenQusetionAndAnswerContainer(
                             trueFalseQIndex: index,
-
-                            // validator: (value) {
-                            //   if (value!.isEmpty) {
-                            //     return "required";
-                            //   }
-                            //   return null;
-                            // },
                             essayQuestionController:
                                 cubit.essayQuestionController[index],
                             controller: cubit.questionController[index],
@@ -89,7 +81,7 @@ class QuestionsListItem extends StatelessWidget {
                           text: "أختر",
                           onPressed: () {
                             if (cubit.programFormKey.currentState!.validate()) {
-                              cubit.animteToNextPage(1);
+                              cubit.animateToPage(1);
                             }
                           },
                           radius: 8.r,

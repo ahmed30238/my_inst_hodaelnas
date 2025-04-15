@@ -12,21 +12,61 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
+  final PostQuestionUsecase postQuestionUsecase;
+  final UpdateQuestionUsecase? updateQuestionUsecase;
+
   CreateTestFromBeginningCubit({
     required this.postQuestionUsecase,
-    required this.updateQuestionUsecase,
+    this.updateQuestionUsecase,
   }) : super(CreatetestfrombeginningInitial());
+
   static CreateTestFromBeginningCubit get(context) => BlocProvider.of(context);
-  GlobalKey<FormState> programFormKey = GlobalKey<FormState>();
-  PageController pageController = PageController(
+
+  // Controllers and State Management
+  final GlobalKey<FormState> programFormKey = GlobalKey<FormState>();
+  final PageController pageController = PageController(
     initialPage: 0,
     keepPage: true,
   );
-  int pageIndex = 0;
-  void pageChanged(int index) {
-    pageIndex = index;
-  }
 
+  int pageIndex = 0;
+  int qTypeIndex = 0;
+  int difficultyRateIndex = 0;
+  int? programId;
+
+  // Question Data
+  final List<TextEditingController> questionController = [];
+  final List<TextEditingController> essayQuestionController = [];
+  final List<Question> questions = [];
+  final List<bool> isInitialized = [];
+  List<int> optionsIndex = [];
+  List<String> chosenType = [];
+  List<String> difficultyLevel = []; //very_easy,easy,medium,hard,very_hard
+
+  // Constants
+  static const List<String> qDifficultyLevelEn = [
+    "very_easy",
+    "easy",
+    "medium",
+    "hard",
+    "very_hard",
+  ];
+
+  static const List<String> qTypeListEn = [
+    "text",
+    "multiple_choice",
+    "true_false",
+  ];
+
+  // True/False Options
+  List<List<TextEditingController>> trueFalseOptionsControllers = [
+    List.generate(
+      2,
+      (index) => TextEditingController(text: index == 0 ? "صح" : "خطأ"),
+    ),
+  ];
+
+  // App Bar Management
   List<CustomAppBar> appBars(BuildContext context) {
     emit(ChangeAppBarState());
     return [
@@ -41,128 +81,99 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
         leadingText: "إنشاء إختبار",
         leadingCustomWidth: 105.w,
         isCenterTitle: true,
-        onLeadinTap: () {
-          pageController.animateToPage(
-            0,
-            duration: const Duration(microseconds: 500),
-            curve: Curves.bounceInOut,
-          );
-        },
+        onLeadinTap: () => animateToPage(0),
       )
     ];
   }
 
-  bool validateForm() {
-    return questionController.every((c) => c.text.isNotEmpty);
-  }
-
-  animteToNextPage(int index) {
-    pageController.animateToPage(
-      index,
-      duration: const Duration(microseconds: 300),
-      curve: Curves.bounceIn,
-    );
+  // Navigation Methods
+  void pageChanged(int index) {
+    pageIndex = index;
     emit(ChangePageIndexState());
   }
 
-  List<String> chosenType = [];
-  List<String> difficultyLevel = []; //very_easy,easy,medium,hard,very_hard
+  void animateToPage(int index) {
+    pageController.animateToPage(
+      index,
+      duration: const Duration(microseconds: 500),
+      curve: Curves.bounceInOut,
+    );
+    pageChanged(index);
+  }
 
-  List<TextEditingController> essayQuestionController = [];
-
-  int qTypeIndex = 0;
+  // Question Type Management
   void changeQTypeIndex(int index) {
     qTypeIndex = index;
     emit(ChangeIndexState());
   }
 
-  int difficultyRateIndex = 0;
   void changeDifficultyRateIndex(int index) {
     difficultyRateIndex = index;
     emit(ChangeDifficultyRateIndexState());
   }
 
-  int? programId;
   int programIdMethod(int id) {
     programId = id;
     return programId ?? 0;
   }
 
-  void clearQuestionControllers() {
-    for (var controller in questionController) {
-      controller.clear();
-    }
-    questions = [];
-    chosenType = [];
-    difficultyLevel = [];
-    emit(ClearAfterPostQuestion());
-  }
-
-  //! ################### true false options #########################
-  int optionIndex = 0;
-  List<int> optionsIndex = [];
+  // True/False Question Management
   void changeTrueFalseQuestionIndex(int index, int questionIndex) {
-    optionIndex = index;
-    optionsIndex[questionIndex] = index;
+    if (questionIndex >= optionsIndex.length) {
+      optionsIndex.add(index);
+    } else {
+      optionsIndex[questionIndex] = index;
+    }
 
-    emit(ChangeTrueFalseSolIndexIndexState());
-
-    // انا محتاج اوصل للسؤال وبعدين اعمل ليستة انديكس
-    questions.map((e) => e.options.map(
-          (e) => e.optionStatus,
-        ));
-  }
-  //! ################### true false options #########################
-
-  PostQuestionUsecase postQuestionUsecase;
-  PostQuestionEntities? postQuestionEntities;
-  bool postQuestionLoader = false;
-  List<String> qDifficultyLevelEn = [
-    "very_easy",
-    "easy",
-    "medium",
-    "hard",
-    "very_hard",
-  ];
-  List<String> qTypeListEn = [
-    "text",
-    "multiple_choice",
-    "true_false",
-  ];
-  List<Question> questions = [];
-  List<Question> getQuestionsList() {
-    return questions;
-  }
-
-  List<QuestionOption> questionOptions = [];
-  List<QuestionOption> fillQuestionOptions() {
-    questionOptions.add(
-      QuestionOption(
-        optionStatus: "correct",
-        ar: QuestionContent(title: "Ahmed Salama"),
-        en: QuestionContent(title: "correct answer"),
+    final options = List.generate(
+      2,
+      (i) => QuestionOption(
+        optionStatus: i == index ? "correct" : "incorrect",
+        ar: QuestionContent(
+            title: trueFalseOptionsControllers[questionIndex][i].text),
+        en: QuestionContent(
+            title: trueFalseOptionsControllers[questionIndex][i].text),
       ),
     );
-    return questionOptions;
+
+    emit(ChangeTrueFalseSolIndexIndexState());
   }
 
-  List<bool> isInitialized = [];
+  // Question Management
+  bool validateForm() {
+    return questionController.every((c) => c.text.isNotEmpty);
+  }
 
-  List<TextEditingController> questionController = [];
-  //! Call it like this when submitting:
   void fillQuestionList(int questionIndex, String questionText) {
-    log("p id is $programId");
+    log("Program ID is $programId");
+
     questions.add(
       Question(
         type: qTypeListEn[qTypeIndex],
         level: qDifficultyLevelEn[difficultyRateIndex],
-        mark: 10, //! mark needed
+        mark: 10, // Default mark, can be made configurable
         programId: programId ?? -1,
         ar: QuestionContent(title: questionText),
         en: QuestionContent(title: questionText),
-        options: questionOptions,
+        options: _getQuestionOptions(),
       ),
     );
+  }
+
+  List<QuestionOption> _getQuestionOptions() {
+    if (qTypeIndex == 2) {
+      // True/False question
+      return List.generate(
+        2,
+        (i) => QuestionOption(
+          optionStatus: i == optionsIndex.last ? "correct" : "incorrect",
+          ar: QuestionContent(title: trueFalseOptionsControllers.last[i].text),
+          en: QuestionContent(title: trueFalseOptionsControllers.last[i].text),
+        ),
+      );
+    }
+    // Add logic for other question types here
+    return [];
   }
 
   void submitQuestions() {
@@ -172,70 +183,41 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
         fillQuestionList(i, currentText);
       }
     }
-    // Now send 'questions' to backend
   }
 
-  //! ##################### API ########################
-  void postQuestion() async {
+  PostQuestionEntities? postQuestionEntities;
+  bool postQuestionLoader = false;
+  // API Operations
+  Future<void> postQuestion() async {
     postQuestionLoader = true;
-    log(qDifficultyLevelEn[difficultyRateIndex]);
     emit(PostQuestionsLoadingState());
+
     final questionData = QuestionDataToJson(questions: questions);
-    var res = await postQuestionUsecase.call(
-      parameter: PostQuestionParameters(
-        data: questionData,
-      ),
+    final result = await postQuestionUsecase.call(
+      parameter: PostQuestionParameters(data: questionData),
     );
-    res.fold(
-      (l) {
-        emit(PostQuestionsErrorState(errorMessage: l.message));
-      },
-      (r) {
-        postQuestionEntities = r;
+
+    result.fold(
+      (failure) {
         postQuestionLoader = false;
+        emit(PostQuestionsErrorState(errorMessage: failure.message));
+      },
+      (success) {
+        postQuestionLoader = false;
+        postQuestionEntities = success;
         emit(PostQuestionsSuccessState());
+        clearQuestionControllers();
       },
     );
   }
 
-  UpdateQuestionEntities? updateQuestionEntities;
-  UpdateQuestionUsecase? updateQuestionUsecase;
-  // void updateQuestion() async {
-  //   emit(UpdateQuestionsLoadingState());
-  //   var res = await updateQuestionUsecase?.call(
-  //     parameter: UpdateQuestionParameters(
-  //       data: PostQuestionToJsonData(
-  //         arTitle: "العنوان عربي", //! no place to write question
-  //         enTitle: "title english", //! no place to wrie question
-  //         level: "easy", // done
-  //         mark: 8, //! no place to put mark
-  //         programId: 1, // done
-  //         type: "multiple_choice", // done
-  //         options: [
-  //           QuestionOptions(
-  //             optionStatus: "correct",
-  //             arTitle: "صحيحة",
-  //             enTitle: "correct",
-  //           ),
-  //           QuestionOptions(
-  //             optionStatus: "incorrect",
-  //             arTitle: "غير صحيحة",
-  //             enTitle: "incorrect",
-  //           ),
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  //   res?.fold(
-  //     (l) {
-  //       emit(UpdateQuestionsErrorState(errorMessage: l.message));
-  //     },
-  //     (r) {
-  //       updateQuestionEntities = r;
-  //       emit(UpdateQuestionsSuccessState());
-  //     },
-  //   );
-  // }
+  void clearQuestionControllers() {
+    for (var controller in questionController) {
+      controller.clear();
+    }
+    questions.clear();
+    emit(ClearAfterPostQuestion());
+  }
 
   @override
   Future<void> close() {
@@ -245,6 +227,11 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     }
     for (var controller in essayQuestionController) {
       controller.dispose();
+    }
+    for (var controllerList in trueFalseOptionsControllers) {
+      for (var controller in controllerList) {
+        controller.dispose();
+      }
     }
     return super.close();
   }
