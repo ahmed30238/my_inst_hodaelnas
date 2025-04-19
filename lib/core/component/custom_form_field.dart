@@ -1,6 +1,7 @@
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomTextFormField extends StatelessWidget {
@@ -19,15 +20,18 @@ class CustomTextFormField extends StatelessWidget {
   final IconData? suffixIcon;
   final TextEditingController? controller;
   final bool? isSecured;
+  final TextInputType? keyboardType;
   final InputBorder? border;
   final InputBorder? enabledBorder;
   final InputBorder? focusedBorder;
   final InputBorder? disabledBorder;
+  final List<TextInputFormatter>? inputFormatters;
 
   const CustomTextFormField({
     required this.hintText,
     this.suffixText,
     this.prefixText,
+    this.keyboardType,
     this.validator,
     this.onSuffixPressed,
     this.suffixIcon,
@@ -43,6 +47,7 @@ class CustomTextFormField extends StatelessWidget {
     this.enabled,
     this.filled,
     this.controller,
+    this.inputFormatters,
     this.filledColor,
     super.key,
   });
@@ -50,6 +55,9 @@ class CustomTextFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      inputFormatters: inputFormatters,
+      keyboardType: keyboardType,
       maxLines: maxLines,
       validator: validator,
       obscureText: isSecured ?? false,

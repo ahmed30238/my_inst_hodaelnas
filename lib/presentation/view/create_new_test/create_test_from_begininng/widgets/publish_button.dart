@@ -19,30 +19,50 @@ class PublishButton extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: CustomElevatedButton(
           elevatedButtonWidth: 343.w,
-          text: "نشر",
-          onPressed: cubit.postQuestionLoader
-              ? () {}
-              : () {
-                  print(cubit.questions.length);
-                  // if (cubit.questions.isEmpty) {
-                  //   showAdaptiveDialog(
-                  //     context: context,
-                  //     builder: (context) => CustomDialog(
-                  //       title: "لا يمكن النشر ",
-                  //       subTitle: "برجاء إختيار علي الأقل سوال وإجابة",
-                  //       width: 298.w,
-                  //       height: 282.h,
-                  //       image: MyImages.randomPaperBag,
-                  //     ),
-                  //   );
-                  // } else {
-                  // if (cubit.programFormKey.currentState!.validate()) {
-                  cubit.submitQuestions();
-                  cubit.postQuestion();
-                  cubit.clearQuestionControllers();
+          text: "بدء وضع الأسئلة",
+          onPressed: cubit.stepperIndex == 1
+              ? () {
+                  if (cubit.generalQuestionSpecificationFormKey.currentState!
+                      .validate()) {
+                    cubit.incrementStepperIndex();
+                  }
+                }
+              : cubit.stepperIndex == 2
+                  ? () async {
+                      if (cubit.questionListFormKey.currentState!.validate()) {
+                        cubit.submitQuestions();
+                        await cubit.postQuestion().then(
+                          (value) {
+                            cubit.incrementStepperIndex();
+                          },
+                        );
+                      }
+                    }
+                  : () {},
 
-                  // }
-                },
+          //  cubit.postQuestionLoader
+          //     ? () {}
+          //     : () async {
+          //         print(cubit.questions.length);
+          //         // if (cubit.questions.isEmpty) {
+          //         //   showAdaptiveDialog(
+          //         //     context: context,
+          //         //     builder: (context) => CustomDialog(
+          //         //       title: "لا يمكن النشر ",
+          //         //       subTitle: "برجاء إختيار علي الأقل سوال وإجابة",
+          //         //       width: 298.w,
+          //         //       height: 282.h,
+          //         //       image: MyImages.randomPaperBag,
+          //         //     ),
+          //         //   );
+          //         // } else {
+          //         // if (cubit.programFormKey.currentState!.validate()) {
+          //         cubit.submitQuestions();
+          //         await cubit.postQuestion();
+          //         cubit.clearQuestionControllers();
+
+          //         // }
+          //       },
           radius: 16.r,
           elevatedButtonheight: 48.h,
           color: MainColors.blueTextColor,

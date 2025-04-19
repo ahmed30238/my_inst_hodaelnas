@@ -3,11 +3,13 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TitledFormFieldItem extends StatelessWidget {
   final String titleText;
   final int? maxLines;
+  final TextInputType? keyboardType;
   final Color? enTextColor;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
@@ -19,16 +21,19 @@ class TitledFormFieldItem extends StatelessWidget {
   final String formfieldHintText;
   final String? formfieldEnText;
   final double? formFieldheight;
+  final List<TextInputFormatter>? inputFormatters;
 
   final Widget? suffIcon;
   const TitledFormFieldItem({
     this.controller,
     super.key,
     this.enabled,
+    this.keyboardType,
     this.validator,
     this.border,
     this.enabledBorder,
     this.focusedBorder,
+    this.inputFormatters,
     this.enTextColor,
     required this.titleText,
     this.suffIcon,
@@ -79,6 +84,8 @@ class TitledFormFieldItem extends StatelessWidget {
         SizedBox(
           // height: formFieldheight ?? 44.h,
           child: CustomTextFormField(
+            keyboardType: keyboardType,
+            inputFormatters: inputFormatters,
             enabledBorder: enabledBorder,
             focusedBorder: focusedBorder,
             border: border,

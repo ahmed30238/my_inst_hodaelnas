@@ -33,7 +33,6 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
         
       case "صح و خطأ":
         _ensureTrueFalseControllers(cubit, trueFalseQIndex);
-        
         return ListView.separated(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -73,7 +72,7 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
 
   // دالة لتهيئة optionsIndex بطريقة آمنة
   void _initializeOptionsIndex(CreateTestFromBeginningCubit cubit, int questionIndex) {
-    if (cubit.optionsIndex is! List<int> || cubit.optionsIndex.isEmpty) {
+    if (cubit.optionsIndex.isEmpty) {
       cubit.optionsIndex = List.filled(questionIndex + 1, 0);
     } else if (cubit.optionsIndex.length <= questionIndex) {
       cubit.optionsIndex = List.from(cubit.optionsIndex)..addAll(

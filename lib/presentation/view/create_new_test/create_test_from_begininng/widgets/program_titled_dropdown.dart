@@ -19,7 +19,7 @@ class ProgramDropDownWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return TitledDropDownField(
       onChanged: (p0) {},
-      validator: (value) => value == null ? 'program required' : null,
+      // validator: (value) => value == null ? 'program required' : null,
       items: List.generate(
         programs!.length,
         (index) {

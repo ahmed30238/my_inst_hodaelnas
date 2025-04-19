@@ -72,7 +72,7 @@ class QuestionSpecificationsScreen extends StatelessWidget {
                 cubit.essayQuestionController.add(TextEditingController());
                 // print("cont length ${cubit.essayQuestionController.length}");
                 cubit.chosenType.add(qTypesList[cubit.qTypeIndex]);
-                // print("diff ${cubit.difficultyLevel} type ${cubit.chosenType}");
+                print("diff ${cubit.difficultyRateIndex} type ${cubit.qTypeIndex}");
                 cubit.pageController.jumpToPage(0);
               },
               radius: 16,
