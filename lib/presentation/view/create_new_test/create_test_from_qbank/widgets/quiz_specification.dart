@@ -41,14 +41,15 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
                       context,
                       widget: BlocProvider.value(
                         value: cubit,
-                        child: const ProgramBottomSheetItem(),
+                        child: ProgramBottomSheetItem(
+                          cubit: cubit,
+                        ),
                       ),
                     );
                   },
                   child: TitledFormFieldItem(
                     validator: customValidation,
                     enabled: false,
-                    // items: [],
                     controller: cubit.programTitleConrtoller,
                     suffIcon: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),

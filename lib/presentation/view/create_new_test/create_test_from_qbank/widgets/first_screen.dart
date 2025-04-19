@@ -115,7 +115,6 @@ class FirstScreen extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                   ),
                 ),
-                const Spacer(),
           8.ph,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),

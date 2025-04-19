@@ -1,8 +1,10 @@
+import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_state.dart';
 import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/question_specifications_screen/question_specifications_screen.dart';
-import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/widgets/questions_list.dart';
+import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/widgets/publish_button.dart';
+import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/custom_stepper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -34,23 +36,58 @@ class _CreateTestFromBegininngState extends State<CreateTestFromBegininng> {
           builder: (context, state) => cubit.appBars(context)[cubit.pageIndex],
         ),
       ),
-      body: PageView.builder(
-        itemCount: createTestPageViewScreens.length,
-        onPageChanged: (value) {
-          cubit.pageChanged(value);
+      body: BlocBuilder(
+        bloc: cubit,
+        builder: (context, state) {
+          return Column(
+            children: [
+              //! Stepper
+              BlocBuilder(
+                bloc: cubit,
+                builder: (context, state) {
+                  return CustomStepper(
+                    stepperBars: 4,
+                    stepperIndex: cubit.stepperIndex,
+                  );
+                },
+              ),
+              Expanded(
+                child: PageView.builder(
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: createTestPageViewScreens(context: context).length,
+                  onPageChanged: (value) {
+                    cubit.pageChanged(value);
+                  },
+                  controller: cubit.pageController,
+                  itemBuilder: (context, index) =>
+                      createTestPageViewScreens(context: context)[index],
+                ),
+              ),
+              
+              if (cubit.pageIndex == 0) ...{
+                8.ph,
+                const PublishButton(),
+              },
+              32.ph,
+            ],
+          );
         },
-        controller: cubit.pageController,
-        itemBuilder: (context, index) => createTestPageViewScreens[index],
       ),
     );
   }
 }
 
-var createTestPageViewScreens = [
-  const QuestionsListItem(),
-  const QuestionSpecificationsScreen(),
-];
-
-
-
-
+List<Widget> createTestPageViewScreens({
+  required BuildContext context,
+}) {
+  List<Widget> createTestPageViewScreens = [
+    BlocBuilder<CreateTestFromBeginningCubit, CreatetestfrombeginningState>(
+      bloc: CreateTestFromBeginningCubit.get(context),
+      builder: (context, state) =>
+          CreateTestFromBeginningCubit.get(context).createTestScreenList[
+              CreateTestFromBeginningCubit.get(context).stepperIndex],
+    ),
+    const QuestionSpecificationsScreen(),
+  ];
+  return createTestPageViewScreens;
+}

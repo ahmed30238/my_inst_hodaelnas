@@ -4,18 +4,20 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ProgramBottomSheetItem extends StatelessWidget {
+  final dynamic cubit;
   const ProgramBottomSheetItem({
     super.key,
+    required this.cubit,
   });
 
   @override
   Widget build(BuildContext context) {
-    var cubit = CreateNewTestCubit.get(context);
+    
+    // var cubit = CreateNewTestCubit.get(context);
     var model = ProgramsCubit.get(context).getProgramEntities?.data;
     return Container(
       decoration: BoxDecoration(

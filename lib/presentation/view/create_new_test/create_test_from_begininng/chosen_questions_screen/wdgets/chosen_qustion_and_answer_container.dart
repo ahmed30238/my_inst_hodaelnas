@@ -10,6 +10,7 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
   final String qType;
   final int trueFalseQIndex;
   final String difficultyLevel;
+  final int questionNumber;
   final TextEditingController controller;
   final String? Function(String?)? validator;
   final TextEditingController essayQuestionController;
@@ -19,6 +20,7 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
     required this.difficultyLevel,
     required this.controller,
     required this.trueFalseQIndex,
+    required this.questionNumber,
     required this.essayQuestionController,
     this.validator,
     required this.qType,
@@ -27,33 +29,32 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Form(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          QuestionTitleItem(
-            text1Btn: qType,
-            text2Btn: difficultyLevel,
-            btnWidth1: 60.w,
-            btnWidth2: 60.h,
-          ),
-          QuestionAreaItem(
-            enabled: true,
-            controller: controller,
-            validator: validator,
-            qText:
-                "مثال :هذا النص هو مثال لنص يمكن أن يستبدل  مثال :هذا النص هو مثال لنص يمكن أن يستبدل ؟",
-          ),
-          20.ph,
-          const AnswerTextWidget(),
-          8.ph,
-          QuestionAnswerDependingOnQuestionType(
-            trueFalseQIndex: trueFalseQIndex,
-            qtype: qType,
-            essayQuestionAnswerConrtoller: essayQuestionController,
-          ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        QuestionTitleItem(
+          text1Btn: qType,
+          questionNumber: questionNumber,
+          text2Btn: difficultyLevel,
+          btnWidth1: 60.w,
+          btnWidth2: 60.h,
+        ),
+        QuestionAreaItem(
+          enabled: true,
+          controller: controller,
+          validator: validator,
+          qText:
+              "مثال :هذا النص هو مثال لنص يمكن أن يستبدل  مثال :هذا النص هو مثال لنص يمكن أن يستبدل ؟",
+        ),
+        20.ph,
+        const AnswerTextWidget(),
+        8.ph,
+        QuestionAnswerDependingOnQuestionType(
+          trueFalseQIndex: trueFalseQIndex,
+          qtype: qType,
+          essayQuestionAnswerConrtoller: essayQuestionController,
+        ),
+      ],
     );
   }
 }

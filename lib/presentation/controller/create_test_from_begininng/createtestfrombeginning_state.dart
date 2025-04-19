@@ -53,3 +53,14 @@ class ClearAfterPostQuestion extends CreatetestfrombeginningState {}
 class ChangeTrueFalseSolIndexIndexState extends CreatetestfrombeginningState {}
 
 class FillQuestionAndOptionsState extends CreatetestfrombeginningState {}
+
+class QuestionChangedState extends CreatetestfrombeginningState {}
+
+class QuestionAddedState extends CreatetestfrombeginningState {}
+
+class QuestionUpdatedState extends CreatetestfrombeginningState {}
+
+class ChangeStepperInexState extends CreatetestfrombeginningState {}
+
+class IncrementStepperInexState extends CreatetestfrombeginningState {}
+class DecrementStepperInexState extends CreatetestfrombeginningState {}
