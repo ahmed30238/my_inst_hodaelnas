@@ -40,6 +40,8 @@ class EndPoints {
       "user/get/assignments?user_id=$userId&program_id=$programId";
   static const postCancelSession = "cancel/session/request";
   static const getHomeQuizzes = "home/get/quizzes";
+  static String destryAvailabilityTime({required int timeSlotId}) =>
+      "availability/time/destroy/1";
   static String getSessionUsingProgramId({required int programId}) =>
       "get/program/sessions/$programId";
   static String getprogramQuizUsingProgramId({required int programId}) =>

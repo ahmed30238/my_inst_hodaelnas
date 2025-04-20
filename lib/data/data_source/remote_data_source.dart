@@ -5,8 +5,7 @@ import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/network/end_points.dart';
 import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
-import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
-import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
+import 'package:eazifly/data/models/destroy_availibilty_time_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_program_quizzes_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
@@ -15,6 +14,7 @@ import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_m
 import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_model.dart';
 import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.dart';
 import 'package:eazifly/data/models/home/get_user_session/get_user_session.dart';
+import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/change_question_status_model.dart';
@@ -33,11 +33,11 @@ import 'package:eazifly/data/models/sessions/assignment/update_assignment.dart';
 import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_to_cancel_session.dart';
-import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
+import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
+import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/user_feedback_model.dart';
 import 'package:eazifly/data/models/user/get_student_assignment_model.dart';
 import 'package:eazifly/data/models/user/user_quizzes_model.dart';
-import 'package:eazifly/domain/base_repo/repo.dart';
 
 abstract class BaseRemoteDataSource {
   Future<LoginModel> login(String email, String password);
@@ -112,6 +112,8 @@ abstract class BaseRemoteDataSource {
       {required int programId, required int userId});
   Future<GetStudentAssignmentModel> getStudentAssignment(
       {required int programId, required int userId});
+  Future<DestroyAvailabilityTimeModel> destroyAvailabilityTime(
+      {required int timeSlotId});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -622,10 +624,28 @@ class RemoteDataSource extends BaseRemoteDataSource {
   Future<GetStudentAssignmentModel> getStudentAssignment(
       {required int programId, required int userId}) async {
     var response = await NetworkCall().get(
-        path: EndPoints.getStudentAssignment(userId: userId, programId: programId));
+        path: EndPoints.getStudentAssignment(
+            userId: userId, programId: programId));
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetStudentAssignmentModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<DestroyAvailabilityTimeModel> destroyAvailabilityTime(
+      {required int timeSlotId}) async {
+    var response = await NetworkCall()
+        .get(path: EndPoints.destryAvailabilityTime(timeSlotId: timeSlotId));
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return DestroyAvailabilityTimeModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

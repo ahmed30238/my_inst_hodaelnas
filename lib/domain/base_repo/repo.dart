@@ -1,12 +1,14 @@
 import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
+import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/change_question_status_entities.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
+import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
@@ -109,80 +111,7 @@ abstract class BaseRepository {
     required int userId,
     required int programId,
   });
+  Future<Either<Failure, DestroyAvailabilityTimeEntities>>
+      destroyAvailabilityTime({required int timeSlotId});
 }
 
-class QuestionDataToJson {
-  final List<Question> questions;
-
-  QuestionDataToJson({required this.questions});
-
-  Map<String, dynamic> toJson() {
-    return {
-      'questions': questions.map((question) => question.toJson()).toList(),
-    };
-  }
-}
-
-class Question {
-  final String type;
-  final String level;
-  final int mark;
-  final int programId;
-  final QuestionContent ar;
-  final QuestionContent en;
-  final List<QuestionOption> options;
-
-  Question({
-    required this.type,
-    required this.level,
-    required this.mark,
-    required this.programId,
-    required this.ar,
-    required this.en,
-    required this.options,
-  });
-
-  Map<String, dynamic> toJson() {
-    return {
-      'type': type,
-      'level': level,
-      'mark': mark,
-      'program_id': programId,
-      'ar': ar.toJson(),
-      'en': en.toJson(),
-      'options': options.map((option) => option.toJson()).toList(),
-    };
-  }
-}
-
-class QuestionContent {
-  final String title;
-
-  QuestionContent({required this.title});
-
-  Map<String, dynamic> toJson() {
-    return {
-      'title': title,
-    };
-  }
-}
-
-class QuestionOption {
-  final String optionStatus;
-  final QuestionContent ar;
-  final QuestionContent en;
-
-  QuestionOption({
-    required this.optionStatus,
-    required this.ar,
-    required this.en,
-  });
-
-  Map<String, dynamic> toJson() {
-    return {
-      'option_status': optionStatus,
-      'ar': ar.toJson(),
-      'en': en.toJson(),
-    };
-  }
-}

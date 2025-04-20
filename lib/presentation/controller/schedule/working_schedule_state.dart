@@ -13,3 +13,9 @@ class ChangeStartTimeIndex extends WorkingScheduleState {}
 class EditStartTime extends WorkingScheduleState {}
 
 class EditEndTime extends WorkingScheduleState {}
+class DestroyAvailabilityTimeErrorState extends WorkingScheduleState {
+  final String error;
+
+  DestroyAvailabilityTimeErrorState(this.error);
+}
+class DestroyAvailabilityTimeSuccessState extends WorkingScheduleState {}

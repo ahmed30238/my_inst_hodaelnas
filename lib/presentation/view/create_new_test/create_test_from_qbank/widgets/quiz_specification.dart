@@ -10,6 +10,7 @@ import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/program_bottom_sheet.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/submit_quiz_specification_btn.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -66,6 +67,10 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
                   controller: cubit.numberOfQuestionController,
                   titleText: "أختر عدد الأسئلة",
                   formfieldHintText: "أدخل عدد الأسئلة هنا",
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly
+                  ],
                   iconWidget: 0.ph,
                 ),
                 40.ph,

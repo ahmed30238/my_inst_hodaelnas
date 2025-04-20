@@ -32,3 +32,78 @@ class PostQuestionOptionModel extends PostQuestionOPtionEntities{
   Map<String, dynamic> toJson() => _$PostQuestionOptionModelToJson(this);
 }
 
+class QuestionDataToJson {
+  final List<Question> questions;
+
+  QuestionDataToJson({required this.questions});
+
+  Map<String, dynamic> toJson() {
+    return {
+      'questions': questions.map((question) => question.toJson()).toList(),
+    };
+  }
+}
+
+class Question {
+  final String type;
+  final String level;
+  final int mark;
+  final int programId;
+  final QuestionContent ar;
+  final QuestionContent en;
+  final List<QuestionOption> options;
+
+  Question({
+    required this.type,
+    required this.level,
+    required this.mark,
+    required this.programId,
+    required this.ar,
+    required this.en,
+    required this.options,
+  });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'type': type,
+      'level': level,
+      'mark': mark,
+      'program_id': programId,
+      'ar': ar.toJson(),
+      'en': en.toJson(),
+      'options': options.map((option) => option.toJson()).toList(),
+    };
+  }
+}
+
+class QuestionContent {
+  final String title;
+
+  QuestionContent({required this.title});
+
+  Map<String, dynamic> toJson() {
+    return {
+      'title': title,
+    };
+  }
+}
+
+class QuestionOption {
+  final String optionStatus;
+  final QuestionContent ar;
+  final QuestionContent en;
+
+  QuestionOption({
+    required this.optionStatus,
+    required this.ar,
+    required this.en,
+  });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'option_status': optionStatus,
+      'ar': ar.toJson(),
+      'en': en.toJson(),
+    };
+  }
+}
