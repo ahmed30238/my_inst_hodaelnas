@@ -2,6 +2,7 @@ import "package:eazifly/data/data_source/remote_data_source.dart";
 import "package:eazifly/data/repo/repo.dart";
 import "package:eazifly/domain/base_repo/repo.dart";
 import "package:eazifly/domain/use_cases/change_question_status_usecase.dart";
+import "package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart";
 import "package:eazifly/domain/use_cases/get_home_quizzes_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_sessions_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_students.dart";
@@ -73,5 +74,7 @@ class ServiceLocator {
     sl.registerLazySingleton(() => GetUserQuizzesUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => GetStudentAssignmentUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => DestroyAvailabilityTimeUsecase(baseRepository: sl()));
   }
 }

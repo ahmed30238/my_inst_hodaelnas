@@ -29,7 +29,7 @@ class FirstScreen extends StatelessWidget {
           32.ph,
           cubit.postQuizEntities!.data!.questions!.isEmpty
               ? Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Lottie.asset(CustomAnimation.noData),
                     Text(
@@ -115,6 +115,9 @@ class FirstScreen extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                   ),
                 ),
+          if (cubit.postQuizEntities!.data!.questions!.isEmpty) ...{
+            const Spacer(),
+          },
           8.ph,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),

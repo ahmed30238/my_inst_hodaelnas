@@ -1,3 +1,5 @@
+import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
+import 'package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_state.dart';
 import 'package:eazifly/presentation/view/working_schedule/edit_work_hours/widget/animated_edition_item.dart';
 import 'package:eazifly/presentation/view/working_schedule/widget/schedule_row.dart';
@@ -5,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
-  WorkingScheduleCubit() : super(WorkingScheduleInitial());
+  WorkingScheduleCubit({
+    required this.destroyAvailabilityTimeUsecase,
+  }) : super(WorkingScheduleInitial());
 
   static WorkingScheduleCubit get(context) => BlocProvider.of(context);
   bool isFreeDay = false;
@@ -68,5 +72,28 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
   void changeStartTimeIndex(int index) {
     startTimeIndex = index;
     emit(ChangeStartTimeIndex());
+  }
+
+  DestroyAvailabilityTimeEntities? destroyAvailabilityTimeEntities;
+  DestroyAvailabilityTimeUsecase destroyAvailabilityTimeUsecase;
+  void destroyAvailabilityTime() {
+    destroyAvailabilityTimeUsecase
+        .call(
+      parameter: DestroyAvailabilityTimeParameters(
+        timeSlotId: 2,
+        // timeSlotId: dayAppointmentList[dayIndex][index].timeSlotId,
+      ),
+    )
+        .then((value) {
+      value.fold(
+        (failure) {
+          emit(DestroyAvailabilityTimeErrorState(failure.message));
+        },
+        (data) {
+          destroyAvailabilityTimeEntities = data;
+          emit(DestroyAvailabilityTimeSuccessState());
+        },
+      );
+    });
   }
 }
