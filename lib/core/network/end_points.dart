@@ -1,6 +1,8 @@
 class EndPoints {
   EndPoints._();
   static const getMySesionsEndPoints = "my-sessions";
+  static String getMySesionsByDateEndPoints({String? date}) =>
+      "my-sessions?date=$date";
   static const getMyStudentsEndPoints = "my-students";
   static const getMyProgramsEndPoints = "my-programs";
   static const getUserAssignment = "get/users/assignments";

@@ -48,7 +48,9 @@ class LayoutCubit extends Cubit<LayoutState> {
       child: const OurCommunity(),
     ),
     BlocProvider(
-      create: (context) => AppointmentsCubit(),
+      create: (context) => AppointmentsCubit(
+        getMySessionsUsecase: sl(),
+      ),
       child: const AppointmentView(),
     )
   ];

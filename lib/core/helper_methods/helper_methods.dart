@@ -145,7 +145,18 @@ BtnColors studentStatus(StudentStatus state) {
           text: "جديد");
   }
 }
+List<DateTime> getNext7Days() {
+  final today = DateTime.now();
+  return List.generate(7, (index) => today.add(Duration(days: index)));
+}
 
+List<String> getNext7DayNames() {
+  final today = DateTime.now();
+  return List.generate(7, (index) {
+    final day = today.add(Duration(days: index));
+    return DateFormat('EEEE').format(day);
+  });
+}
 DeliverStatusModel deliveryState(DeliverStatus state) {
   switch (state) {
     case DeliverStatus.deliverDone:

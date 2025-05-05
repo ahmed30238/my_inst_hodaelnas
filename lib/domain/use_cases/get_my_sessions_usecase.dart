@@ -5,12 +5,17 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 
 class GetMySessionsUsecase
-    extends BaseUsecase<GetMySessionsEntities, NoParameter> {
+    extends BaseUsecase<GetMySessionsEntities, GetMySessionsParameters> {
   BaseRepository baseRepository;
   GetMySessionsUsecase({required this.baseRepository});
   @override
   Future<Either<Failure, GetMySessionsEntities>> call(
-      {required NoParameter parameter}) async {
-    return await baseRepository.getMySession();
+      {required GetMySessionsParameters parameter}) async {
+    return await baseRepository.getMySession(date: parameter.date);
   }
+}
+
+class GetMySessionsParameters {
+  String? date;
+  GetMySessionsParameters({this.date});
 }

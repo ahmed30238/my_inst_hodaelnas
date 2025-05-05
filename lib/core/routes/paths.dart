@@ -21,6 +21,7 @@ class RoutePaths {
   static const studentDataScreenPath = "studentDataScreenPath";
   static const joinedLectureScreen = "joinedLectureScreen";
   static const courseView = "courseView";
+  static const lectureReportView = "lectureReportView";
   static const workingSchedule = "workingSchedule";
   static const editWorkHours = "editWorkHours";
   static const createTestFromQuestionsBank = "createTestFromQuestionsBank";

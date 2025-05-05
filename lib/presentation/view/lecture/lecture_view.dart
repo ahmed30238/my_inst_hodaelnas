@@ -1,8 +1,6 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
-import 'package:eazifly/core/component/teacher_report_bottom_sheet_design.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
@@ -75,12 +73,13 @@ class _LectureViewState extends State<LectureView>
                   ? "كتابة التقرير"
                   : "التوجهة الي المحاضرة",
               onPressed: widget.isFinishedLecture!
-                  ? () => showModalSheet(
-                        isFixedSize: true,
-                        minHeight: 552.h,
-                        context,
-                        widget: const TeacherReportBottomSheetDesign(),
-                      )
+                  ? () => Navigator.pushNamed(context,RoutePaths.lectureReportView)
+                  // showModalSheet(
+                  //       isFixedSize: true,
+                  //       minHeight: 552.h,
+                  //       context,
+                  //       widget: const TeacherReportBottomSheetDesign(),
+                  //     )
                   : () => Navigator.pushNamed(
                       context, RoutePaths.lectureDetailsView),
               elevatedButtonheight: 42.h,

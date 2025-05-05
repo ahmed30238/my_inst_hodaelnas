@@ -12,6 +12,7 @@ class MyImages {
   static const statusUp = "assets/icons/status-up.svg";
   static const menu = "assets/icons/menu.svg";
   static const notification = "assets/icons/notification.svg";
+  static const settingNotification = "assets/icons/setting-notification.svg";
   static const playIcon = "assets/icons/play-icon.svg";
   static const home = "assets/icons/home.svg";
   static const bankLogo = "assets/icons/Bank Logo.svg";

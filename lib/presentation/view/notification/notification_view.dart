@@ -6,6 +6,7 @@ import 'package:eazifly/presentation/controller/notification/notification_cubit.
 import 'package:eazifly/presentation/controller/notification/notification_state.dart';
 import 'package:eazifly/presentation/view/notification/widgets/bottom_sheet_message_type.dart';
 import 'package:eazifly/presentation/view/notification/widgets/notification_list_tile.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -42,10 +43,10 @@ class _NotificationViewState extends State<NotificationView> {
               var cubit = NotificationCubit.get(context);
               return Column(
                 children: List.generate(
-                  3,
+                  1,
                   (index) => InkWell(
                     onTap: () {
-                      if (index != 0) {
+                      if (index == 0) {
                         showModalBottomSheet(
                           context: context,
                           builder: (context) => const CustomBottomSheetDesign(),
@@ -62,7 +63,7 @@ class _NotificationViewState extends State<NotificationView> {
                       //           children: List.generate(
                       //             3,
                       //             (index) => const Expanded(
-                      //               child: WhatsAppContainer(),
+                      //               child: Text("dsfsd"),
                       //             ),
                       //           ),
                       //         ),
@@ -70,13 +71,22 @@ class _NotificationViewState extends State<NotificationView> {
                       //     : 0.ph,
                       controller: ValueNotifier(false),
                       isTurned: cubit.turnedOn,
-                      iconWidget: index != 0
-                          ? Icon(
-                              Icons.arrow_forward_ios,
-                              size: 15.r,
+                      iconWidget: index == 0
+                          ? Row(
+                              children: [
+                                CupertinoSwitch(
+                                  value: cubit.turnedOn,
+                                  onChanged: (value) =>
+                                      cubit.changeSwitchState(),
+                                ),
+                                Icon(
+                                  Icons.arrow_forward_ios,
+                                  size: 15.r,
+                                ),
+                              ],
                             )
                           : null,
-                      icon: MyImages.drawerCalender,
+                      icon: MyImages.settingNotification,
                       title: index == 2 ? "إختيار نوع المراسلة" : "الاشعارات",
                       isWhats: index == 2,
                       subTitle: "بيانات",
