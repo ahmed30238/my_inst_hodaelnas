@@ -6,6 +6,7 @@ class MainColors {
   static const redWaveColor = Color(0xFFC75266);
   static const blueMoreTextColor = Color(0xFF0E49CA);
   static const checkBoxBorderGray = Color(0xFF3D5066);
+  static const starColor = Color(0xFFFFCF3D);
   static const transparentColor = Colors.transparent;
 
   static const lightblue = Color(0xFFEAF0FD);

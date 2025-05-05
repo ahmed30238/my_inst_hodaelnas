@@ -7,18 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-class FillingDataBody extends StatefulWidget {
+class FillingDataBody extends StatelessWidget {
   const FillingDataBody({super.key});
-
-  @override
-  State<FillingDataBody> createState() => _FillingDataBodyState();
-}
-
-class _FillingDataBodyState extends State<FillingDataBody> {
-  @override
-  void initState() {
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {

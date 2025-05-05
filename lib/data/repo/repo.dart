@@ -58,8 +58,8 @@ class Repositroy extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetMySessionsModel>> getMySession() async {
-    final result = await baseRemoteDataSource.getMySesions();
+  Future<Either<Failure, GetMySessionsModel>> getMySession({String? date}) async {
+    final result = await baseRemoteDataSource.getMySesions(date: date);
     try {
       return Right(result);
     } on ServerException catch (e) {

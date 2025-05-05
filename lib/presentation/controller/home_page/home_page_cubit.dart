@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
@@ -23,17 +22,22 @@ class HomePageCubit extends Cubit<HomePageState> {
   GetMySessionsEntities? model;
   void getSessions() async {
     emit(GetSessionsLoadingState());
-    var res = await getMySessionsUsecase.call(parameter: NoParameter());
+    var res =
+        await getMySessionsUsecase.call(parameter: GetMySessionsParameters());
     res.fold(
       (l) {
         emit(GetSessionsErrorState(errorMessage: l.message));
       },
       (r) {
         model = r;
+        // model?.data?[0].
         emit(GetSessionsSuccessState(getMySessionsEntities: r));
       },
     );
   }
+
+
+
 //! not used
   // GetQuestionUsecase getQuestionsUsecase;
   // GetQuestionsEntities? getQuestionsEntities;
@@ -75,7 +79,7 @@ class HomePageCubit extends Cubit<HomePageState> {
   //     },
   //   );
   // }
-//! not used 
+//! not used
   // GetCancelSessionReasonUsecase getCancelSessionReasonUsecase;
   // GetCancelSessionReasonEntities? getCancelSessionReasonEntities;
   // getCancelSessionReason() async {

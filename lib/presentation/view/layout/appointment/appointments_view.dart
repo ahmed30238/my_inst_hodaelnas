@@ -1,21 +1,38 @@
 import 'package:eazifly/core/component/custom_form_field.dart';
+import 'package:eazifly/core/component/no_data_animated_image_widget.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/texted_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_state.dart';
-import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/view/layout/appointment/widgets/arrow_forward_backward_item.dart';
 import 'package:eazifly/presentation/view/layout/appointment/widgets/calender_item.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
+import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
-class AppointmentView extends StatelessWidget {
+class AppointmentView extends StatefulWidget {
   const AppointmentView({super.key});
+
+  @override
+  State<AppointmentView> createState() => _AppointmentViewState();
+}
+
+class _AppointmentViewState extends State<AppointmentView> {
+  @override
+  void initState() {
+    var date = DateTime.now();
+    formatDate(date);
+    AppointmentsCubit.get(context).getSessionsByDate(
+      date: date.toString().substring(0, 11),
+    );
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,8 +84,13 @@ class AppointmentView extends StatelessWidget {
                           itemBuilder: (context, index) {
                             bool isSelected = cubit.index == index;
                             return InkWell(
-                              onTap: () => cubit.changCalenderIndex(index),
+                              // onTap: () {
+                         
+                              //   // HomePageCubit.get(context)
+                              //   //     .getSessionsByDate(date: "2025-03-28");
+                              // },
                               child: CalenderTimeTableItem(
+                                index: index,
                                 isSelected: isSelected,
                               ),
                             );
@@ -84,14 +106,25 @@ class AppointmentView extends StatelessWidget {
               12.ph,
             ],
           ),
-          Expanded(
-            child: ListView.separated(
-              itemBuilder: (context, index) => LectureTimeTableContainer(
-                index: index,
-                model: HomePageCubit.get(context).model,
-              ),
-              separatorBuilder: (context, index) => 8.ph,
-              itemCount: HomePageCubit.get(context).model?.data?.length ?? 0,
+          BlocBuilder(
+            bloc: cubit,
+            builder: (context, state) => Expanded(
+              child: cubit.getMySessionsEntities != null
+                  ? cubit.getMySessionsEntities!.data!.isNotEmpty
+                      ? ListView.separated(
+                          itemBuilder: (context, index) =>
+                              LectureTimeTableContainer(
+                            index: index,
+                            model: cubit.getMySessionsEntities,
+                          ),
+                          separatorBuilder: (context, index) => 8.ph,
+                          itemCount:
+                              cubit.getMySessionsEntities?.data?.length ?? 0,
+                        )
+                      : const NoDataAnimatedImageWidget(
+                          message: "No Data Available",
+                        )
+                  : const LectureTimeTableShimmer(),
             ),
           ),
         ],

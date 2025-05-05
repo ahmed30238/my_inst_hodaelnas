@@ -90,25 +90,6 @@ class CustomNotificationListTile extends StatelessWidget {
                     value: isTurned,
                     onChanged: onChanged,
                   ),
-              // AdvancedSwitch(
-              //   key: const Key("ar"),
-              //   activeColor: MainColors.greenTeal,
-              //   inactiveColor: MainColors.formFieldGrayBorderColor,
-              //   width: 40.w,
-              //   height: 22.w,
-              //   controller: NotificationCubit.get(context).controller00,
-              //   thumb: ValueListenableBuilder<bool>(
-              //     valueListenable:
-              //         NotificationCubit.get(context).controller00,
-              //     builder: (_, value, __) {
-              //       return Icon(
-              //         value ? Icons.circle : Icons.circle,
-              //         size: 20.r,
-              //         color: MainColors.white,
-              //       );
-              //     },
-              //   ),
-              // ),
             ],
           ),
         ],

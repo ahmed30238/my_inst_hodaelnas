@@ -8,6 +8,7 @@ import 'package:eazifly/presentation/controller/courses/courese_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_delivery/createnewdelivery_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
+import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_cubit.dart';
 import 'package:eazifly/presentation/controller/notification/notification_cubit.dart';
 import 'package:eazifly/presentation/controller/settings/accountdata_cubit.dart';
 import 'package:eazifly/presentation/controller/statistics/statistics_cubit.dart';
@@ -39,6 +40,7 @@ import 'package:eazifly/presentation/view/layout/test_delivery/widget/homework_e
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/the_exam_view.dart';
 import 'package:eazifly/presentation/view/lecture/joined_lecture_screen/joined_lecture_screen.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_details_view/lecture_details_view.dart';
+import 'package:eazifly/presentation/view/lecture/lecture_report_view/lecture_report_view.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_view.dart';
 import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:eazifly/presentation/view/programs/course_view/course_view.dart';
@@ -97,7 +99,9 @@ class AppRouter {
       case RoutePaths.appointmentsPath:
         return createRoute(
           BlocProvider(
-            create: (context) => AppointmentsCubit(),
+            create: (context) => AppointmentsCubit(
+              getMySessionsUsecase: sl(),
+            ),
             child: const AppointmentView(),
           ),
         );
@@ -113,13 +117,12 @@ class AppRouter {
         return createRoute(
           BlocProvider(
             create: (context) => StudentsCubit(
-              getStudentAssignmentUsecase: sl(),
-              getUserSessionUsecase: sl(),
-              getMyStudentsUsecase: sl(),
-              showUserProfileUsecase: sl(),
-              getUserFeedbackUsecase: sl(),
-              getUserQuizzesUsecase: sl()
-            ),
+                getStudentAssignmentUsecase: sl(),
+                getUserSessionUsecase: sl(),
+                getMyStudentsUsecase: sl(),
+                showUserProfileUsecase: sl(),
+                getUserFeedbackUsecase: sl(),
+                getUserQuizzesUsecase: sl()),
             child: const StudentsView(),
           ),
         );
@@ -255,6 +258,13 @@ class AppRouter {
       case RoutePaths.lectureDetailsView:
         return createRoute(
           const LectureDetailsView(),
+        );
+      case RoutePaths.lectureReportView:
+        return createRoute(
+          BlocProvider(
+            create: (context) => LecturereportCubit(),
+            child: const LectureReportView(),
+          ),
         );
       case RoutePaths.homeworkEvaluationPath:
         return createRoute(
