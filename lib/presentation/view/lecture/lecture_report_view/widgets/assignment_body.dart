@@ -1,14 +1,11 @@
-import 'package:eazifly/core/component/custom_checkbox.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/titled_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
-import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -21,36 +18,7 @@ class LectureAssignment extends StatelessWidget {
     return Column(
       children: [
         24.ph,
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            BlocBuilder(
-              bloc: cubit,
-              builder: (context, state) => CustomCheckbox(
-                value: cubit.addAssignment,
-                onChanged: (value) => cubit.onAddAssignment(value ?? false),
-              ),
-            ),
-            Text(
-              "هل تود اضافة تسليم",
-              style: MainTextStyle.boldTextStyle(
-                fontSize: 16,
-              ),
-            ),
-          ],
-        ),
-        BlocBuilder(
-          bloc: cubit,
-          builder: (context, state) => AnimatedContainer(
-            constraints: BoxConstraints(
-              maxHeight: cubit.addAssignment ? 452.h : 0,
-            ),
-            width: double.infinity,
-            color: MainColors.veryLightGrayFormField,
-            duration: const Duration(
-              milliseconds: 300,
-            ),
-            child: Column(
+        Column(
               children: [
                 24.ph,
                 TitledFormFieldItem(
@@ -107,8 +75,6 @@ class LectureAssignment extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ),
         const Spacer(),
         CustomElevatedButton(
           text: "التالي",
@@ -117,7 +83,8 @@ class LectureAssignment extends StatelessWidget {
           },
           color: MainColors.blueTextColor,
           radius: 16.r,
-        )
+        ),
+        32.ph,
       ],
     );
   }

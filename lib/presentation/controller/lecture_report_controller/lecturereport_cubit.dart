@@ -2,6 +2,7 @@ import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_state.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_report_view/widgets/assignment_body.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_report_view/widgets/report_form_body.dart';
+import 'package:eazifly/presentation/view/lecture/lecture_report_view/widgets/student_evaluation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -10,9 +11,9 @@ class LecturereportCubit extends Cubit<LecturereportState> {
 
   static LecturereportCubit get(context) => BlocProvider.of(context);
   int stepperIndex = 0;
-  incrementStepperIndex() {
+  incrementStepperIndex({bool? noAssignment = false}) {
     if (stepperIndex < bodiesList.length) {
-      stepperIndex++;
+      noAssignment! ? stepperIndex += 2 : stepperIndex += 1;
     }
     emit(IncrementStepperIndexState());
   }
@@ -46,6 +47,6 @@ class LecturereportCubit extends Cubit<LecturereportState> {
   List<Widget> bodiesList = [
     const ReportFormBody(),
     const LectureAssignment(),
-    Text("data"),
+    const StudentEvaluation(),
   ];
 }

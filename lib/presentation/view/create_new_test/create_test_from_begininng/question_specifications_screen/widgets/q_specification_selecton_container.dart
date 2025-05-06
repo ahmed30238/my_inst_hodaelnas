@@ -10,7 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class QuestionSpecificationSelectionContainer extends StatelessWidget {
   final String title;
   final int myIndex;
-  final List<String> label;
+  final List<Widget> label;
   final double? areaHeight;
   final bool? isSelected;
   final double? titleWidth;
@@ -63,20 +63,10 @@ class QuestionSpecificationSelectionContainer extends StatelessWidget {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
-                      bool isDificultyLevelSelected =
-                          index == cubit.difficultyRateIndex;
-                      bool isQTypeSelected = index == cubit.qTypeIndex;
-                      return InkWell(
-                        onTap: () => myIndex == 0
-                            ? cubit.changeQTypeIndex(index)
-                            : cubit.changeDifficultyRateIndex(index),
-                        child: ChooseLabelContainer(
-                          isSelected: myIndex == 0
-                              ? isQTypeSelected
-                              : isDificultyLevelSelected,
-                          label: label[index],
-                        ),
-                      );
+                      // bool isDificultyLevelSelected =
+                      //     index == cubit.difficultyRateIndex;
+                      // bool isQTypeSelected = index == cubit.qTypeIndex;
+                      return label.elementAt(index);
                     },
                     itemCount: label.length,
                     separatorBuilder: (context, index) => 8.ph,

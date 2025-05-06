@@ -1,6 +1,8 @@
 import 'dart:developer';
 
 import 'package:eazifly/core/component/custom_appbar.dart';
+import 'package:eazifly/core/enums/question_difficulity_enum.dart';
+import 'package:eazifly/core/enums/question_type_enum.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/domain/entities/post_question_entities.dart';
 import 'package:eazifly/domain/use_cases/post_question_usecase.dart';
@@ -36,8 +38,9 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
 
   // State Variables
   int pageIndex = 0;
-  int qTypeIndex = 0;
-  int difficultyRateIndex = 0;
+QuestionType questionType = QuestionType.text;
+  // int difficultyRateIndex = 0;
+  QuestionDifficulityEnum questionDifficulityEnum = QuestionDifficulityEnum.easy;
   int? programId;
   String? programTitle;
   bool postQuestionLoader = false;
@@ -47,9 +50,11 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   final List<Question> questions = [];
   final List<bool> isInitialized = [];
   List<int> optionsIndex = [];
-  final List<String> chosenType = [];
-  final List<String> difficultyLevel = [];
+  final List<QuestionType> chosenType = [];
+  final List<QuestionDifficulityEnum> difficultyLevel = [];
   final List<QuestionData> questionsData = [];
+
+
   int currentQuestionIndex = 0;
 
   // Constants
@@ -120,19 +125,19 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   }
 
   // Question Type Management
-  void changeQTypeIndex(int index) {
-    if (currentQuestionIndex < questionsData.length) {
-      questionsData[currentQuestionIndex].typeIndex = index;
-    }
-    qTypeIndex = index;
+  void changeQTypeIndex(QuestionType type) {
+    // if (currentQuestionIndex < questionsData.length) {
+    //   questionsData[currentQuestionIndex].typeIndex = type;
+    // }
+    questionType = type;
     emit(ChangeIndexState());
   }
 
-  void changeDifficultyRateIndex(int index) {
-    if (currentQuestionIndex < questionsData.length) {
-      questionsData[currentQuestionIndex].difficultyIndex = index;
-    }
-    difficultyRateIndex = index;
+  void changeDifficultyRateIndex(QuestionDifficulityEnum difficulityEnum) {
+    // if (currentQuestionIndex < questionsData.length) {
+    //   questionsData[currentQuestionIndex].difficultyIndex = index;
+    // }
+    questionDifficulityEnum = difficulityEnum;
     emit(ChangeDifficultyRateIndexState());
   }
 
@@ -145,14 +150,14 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     emit(ChangeTrueFalseSolIndexIndexState());
   }
 
-  void changeQuestion(int index) {
-    currentQuestionIndex = index;
-    if (index < questionsData.length) {
-      qTypeIndex = questionsData[index].typeIndex;
-      difficultyRateIndex = questionsData[index].difficultyIndex;
-    }
-    emit(QuestionChangedState());
-  }
+  // void changeQuestion(int index) {
+  //   currentQuestionIndex = index;
+  //   if (index < questionsData.length) {
+  //     qTypeIndex = questionsData[index].typeIndex;
+  //     difficultyRateIndex = questionsData[index].difficultyIndex;
+  //   }
+  //   emit(QuestionChangedState());
+  // }
 
   // Question Data Management
   int programIdMethod(int id) {
@@ -173,23 +178,24 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     required String type,
   }) {
     log("Program ID is ${programId ?? 'not set'}");
-
     questions.add(
       Question(
         type: type,
         level: level,
         mark: 10,
         programId: programId ?? 0,
-        ar: QuestionContent(title: "$questionText (AR)"),
-        en: QuestionContent(title: "$questionText (EN)"),
-        options: _getQuestionOptions(),
+        ar: QuestionContent(title: questionText),
+        en: QuestionContent(title: questionText),
+        options: _getQuestionOptions(
+          type: type,
+        ),
       ),
     );
   }
 
-  List<QuestionOption> _getQuestionOptions() {
-    switch (qTypeIndex) {
-      case 2: // True/False
+  List<QuestionOption> _getQuestionOptions({required String type}) {
+    switch (type) {
+      case "true_false": // True/False
         return List.generate(
             2,
             (i) => QuestionOption(
@@ -201,16 +207,17 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
                       title: trueFalseOptionsControllers.last[i].text),
                 ));
 
-      case 0: // Text
+      case "text": // Text
         return List.generate(
-            2,
-            (i) => QuestionOption(
-                  optionStatus: "incorrect",
-                  ar: QuestionContent(title: "text"),
-                  en: QuestionContent(title: "text"),
-                ));
+          2,
+          (i) => QuestionOption(
+            optionStatus: "incorrect",
+            ar: QuestionContent(title: "text"),
+            en: QuestionContent(title: "text"),
+          ),
+        );
 
-      case 1: // Multiple choice
+      case "multiple_choice": // Multiple choice
         return List.generate(
             4,
             (i) => QuestionOption(
@@ -241,14 +248,14 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   void submitQuestions() {
     for (int i = 0; i < questionController.length; i++) {
       final currentText = questionController[i].text;
-      final currentLevel = hhh[i][difficultyRateIndex];
-      final currentType = ty[i][qTypeIndex];
+      final currentLevel = difficultyLevel.elementAt(i);
+      final currentType = chosenType.elementAt(i);
       if (currentText.isNotEmpty) {
         fillQuestionList(
           questionIndex: i,
           questionText: currentText,
-          level: currentLevel,
-          type: currentType,
+          level: currentLevel.requestValue,
+          type: currentType.requestValue,
         );
       }
     }
@@ -256,6 +263,8 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
 
   // API Operations
   Future<void> postQuestion() async {
+    // log("$questions");
+    // return;
     postQuestionLoader = true;
     emit(PostQuestionsLoadingState());
     final questionData = QuestionDataToJson(questions: questions);

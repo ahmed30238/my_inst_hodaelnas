@@ -1,10 +1,11 @@
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
-import 'package:eazifly/core/component/stars_widget.dart';
 import 'package:eazifly/core/component/titled_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/extensions/widgets_extensions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_cubit.dart';
+import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -20,25 +21,7 @@ class ReportFormBody extends StatelessWidget {
     return Column(
       children: [
         24.ph,
-        SizedBox(
-          height: 91.h,
-          child: Container(
-            height: 59.h,
-            width: 250.w,
-            decoration: BoxDecoration(
-              borderRadius: 20.cr,
-              color: MainColors.lightblue,
-              border: Border.all(
-                color: MainColors.blueTextColor,
-              ),
-            ),
-            child: StarsWidget(
-              rating: cubit.rate,
-              starSize: 40,
-              onRatingUpdate: cubit.onUpdateRate,
-            ).center(),
-          ).center(),
-        ),
+
         16.ph,
         TitledFormFieldItem(
           titleText: "سؤال 1",
@@ -66,7 +49,60 @@ class ReportFormBody extends StatelessWidget {
           radius: 16.r,
           text: "التالي",
           onPressed: () {
-            cubit.incrementStepperIndex();
+            showModalSheet(
+              isFixedSize: true,
+              minHeight: 161.h,
+              maxHeight: 162.h,
+              context,
+              widget: CustomBottomSheetDesign(
+                height: 161.h,
+                widget: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    24.ph,
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24.w),
+                      child: Text(
+                        "هل تريد إنشاء تسليم ؟",
+                        style: MainTextStyle.boldTextStyle(
+                            fontSize: 14, color: MainColors.blackText),
+                      ),
+                    ),
+                    12.ph,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CustomElevatedButton(
+                          color: MainColors.blueTextColor,
+                          radius: 16.r,
+                          elevatedButtonWidth: 167.5.w,
+                          text: "نعم",
+                          onPressed: () {
+                            back(context);
+                            cubit.incrementStepperIndex(
+                              // noAssignment: true,
+                            );
+                          },
+                        ),
+                        8.pw,
+                        CustomElevatedButton(
+                          color: MainColors.blueTextColor,
+                          radius: 16.r,
+                          elevatedButtonWidth: 167.5.w,
+                          text: "لا",
+                          onPressed: () {
+                            back(context);
+                            cubit.incrementStepperIndex(
+                              noAssignment: true,
+                            );
+                          },
+                        ),
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            );
           },
         ),
         32.ph,

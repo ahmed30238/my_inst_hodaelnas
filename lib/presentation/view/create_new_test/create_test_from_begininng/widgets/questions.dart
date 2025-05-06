@@ -1,4 +1,6 @@
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
+import 'package:eazifly/core/enums/question_difficulity_enum.dart';
+import 'package:eazifly/core/enums/question_type_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -76,8 +78,8 @@ class QuestionsScreen extends StatelessWidget {
                   trueFalseQIndex: index,
                   essayQuestionController: cubit.essayQuestionController[index],
                   controller: cubit.questionController[index],
-                  difficultyLevel: cubit.difficultyLevel[index],
-                  qType: cubit.chosenType[index],
+                  difficultyLevel: cubit.difficultyLevel[index].title,
+                  qType: cubit.chosenType[index].title,
                 );
               },
               separatorBuilder: (context, index) => 32.ph,

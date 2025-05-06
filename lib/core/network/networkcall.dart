@@ -6,11 +6,14 @@ import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/router.dart';
 
 import 'package:quick_log/quick_log.dart';
+import 'package:requests_inspector/requests_inspector.dart';
 
 class NetworkCall {
   final Dio _dio = Dio();
 
-  NetworkCall._();
+  NetworkCall._(){
+    _dio.interceptors.add(RequestsInspectorInterceptor());
+  }
 
   static final _instance = NetworkCall._();
 
