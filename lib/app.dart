@@ -37,8 +37,10 @@ class MyApp extends StatelessWidget {
                   getProgramQuestionUsecase: sl(),
                 )),
         BlocProvider(
-            create: (context) =>
-                WorkingScheduleCubit(destroyAvailabilityTimeUsecase: sl())),
+            create: (context) => WorkingScheduleCubit(
+                  destroyAvailabilityTimeUsecase: sl(),
+                  instructorAvailabilityUsecase: sl(),
+                )),
         BlocProvider(
             create: (context) => ProgramsCubit(
                   getProgramsUseCase: sl(),

@@ -19,3 +19,10 @@ class DestroyAvailabilityTimeErrorState extends WorkingScheduleState {
   DestroyAvailabilityTimeErrorState(this.error);
 }
 class DestroyAvailabilityTimeSuccessState extends WorkingScheduleState {}
+class InstructorAvailabilityErrorState extends WorkingScheduleState {
+  final String error;
+
+  InstructorAvailabilityErrorState(this.error);
+}
+class InstructorAvailabilityLoadingState extends WorkingScheduleState {}
+class InstructorAvailabilitySuccessState extends WorkingScheduleState {}
