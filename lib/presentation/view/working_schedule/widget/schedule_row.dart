@@ -1,4 +1,6 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
 import 'package:eazifly/presentation/view/working_schedule/widget/end_time_widget.dart';
 import 'package:eazifly/presentation/view/working_schedule/widget/start_time_widget.dart';
@@ -14,6 +16,8 @@ class ScheduleRow extends StatelessWidget {
   final VoidCallback? onStartTap;
   final VoidCallback? onEndTimeTap;
   final bool isditable;
+  final bool isValid;
+  final bool overlapValidation;
 
   ScheduleRow({
     super.key,
@@ -24,43 +28,73 @@ class ScheduleRow extends StatelessWidget {
     this.onEndTimeTap,
     required this.isditable,
     this.dayIndex,
+    required this.isValid,
+    required this.overlapValidation,
   });
   @override
   Widget build(BuildContext context) {
     var cubit = WorkingScheduleCubit.get(context);
     return Padding(
       padding: EdgeInsets.only(bottom: 8.h),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+      child: Column(
         children: [
-          StartTimeWidget(
-            startTime: startTime ?? "",
-            onTap: onStartTap,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              StartTimeWidget(
+                hasOverlap: overlapValidation,
+                startTime: startTime ?? "",
+                onTap: onStartTap,
+              ),
+              12.pw,
+              EndTimeWidget(
+                hasOverlap: overlapValidation,
+                isValid: isValid,
+                onTap: onEndTimeTap,
+                endTime: "$endTime",
+              ),
+              10.pw,
+              isditable
+                  ? Padding(
+                      padding: EdgeInsets.only(top: 0.h),
+                      child: InkWell(
+                        onTap: () {
+                          if (cubit
+                              .dayAppointmentList[dayIndex ?? 0].isNotEmpty) {
+                            cubit.removeLastItem(dayIndex ?? 0, index);
+                          } else {
+                            cubit.changeFreeDayState();
+                          }
+                        },
+                        child: Icon(
+                          Icons.close,
+                          size: 18.r,
+                        ),
+                      ),
+                    )
+                  : 0.ph,
+            ],
           ),
-          12.pw,
-          EndTimeWidget(
-            onTap: onEndTimeTap,
-            endTime: endTime ?? "",
-          ),
-          10.pw,
-          isditable
-              ? Padding(
-                  padding: EdgeInsets.only(top: 11.h),
-                  child: InkWell(
-                    onTap: () {
-                      if (cubit.dayAppointmentList[dayIndex ?? 0].isNotEmpty) {
-                        cubit.removeLastItem(dayIndex ?? 0, index);
-                      } else {
-                        cubit.changeFreeDayState();
-                      }
-                    },
-                    child: Icon(
-                      Icons.close,
-                      size: 18.r,
-                    ),
-                  ),
-                )
-              : 0.ph,
+          if (!isValid) ...{
+            4.ph,
+            Text(
+              "يجب أن يكون وقت الانتهاء بعد وقت البدء",
+              style: MainTextStyle.mediumTextStyle(
+                fontSize: 11,
+                color: MainColors.red,
+              ),
+            ),
+          },
+          if (overlapValidation) ...{
+            4.ph,
+            Text(
+              "هناك تداخل بين هذه الأوقات وأوقات أخرى",
+              style: MainTextStyle.mediumTextStyle(
+                fontSize: 11,
+                color: MainColors.red,
+              ),
+            ),
+          }
         ],
       ),
     );

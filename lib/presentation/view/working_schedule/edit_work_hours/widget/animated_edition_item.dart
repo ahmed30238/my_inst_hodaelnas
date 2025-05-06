@@ -1,19 +1,19 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_state.dart';
 import 'package:eazifly/presentation/view/working_schedule/edit_work_hours/widget/adding_icon_container.dart';
-import 'package:eazifly/presentation/view/working_schedule/edit_work_hours/widget/change_daily_work_hours_bottom_sheet.dart';
+import 'package:eazifly/presentation/view/working_schedule/edit_work_hours/widget/functions.dart';
+import 'package:eazifly/presentation/view/working_schedule/edit_work_hours/widget/overlap.dart';
 import 'package:eazifly/presentation/view/working_schedule/widget/schedule_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
-class AnimatedEditionItem extends StatefulWidget {
+class AnimatedEditionItem extends StatelessWidget {
   final bool? freeDay;
   final String? day;
   final int dayIndex;
@@ -27,16 +27,10 @@ class AnimatedEditionItem extends StatefulWidget {
   });
 
   @override
-  State<AnimatedEditionItem> createState() => _AnimatedEditionItemState();
-}
-
-class _AnimatedEditionItemState extends State<AnimatedEditionItem> {
-  @override
   Widget build(BuildContext context) {
     var cubit = WorkingScheduleCubit.get(context);
     return Container(
-      // duration: const Duration(microseconds: 600),
-      width: widget.freeDay! ? 260.w : 343.w,
+      width: freeDay! ? 260.w : 343.w,
       // color: MainColors.red,
       constraints: BoxConstraints(
         minHeight: 42.h,
@@ -51,11 +45,11 @@ class _AnimatedEditionItemState extends State<AnimatedEditionItem> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: EdgeInsets.only(top: widget.freeDay! ? 0 : 10.h),
+                    padding: EdgeInsets.only(top: freeDay! ? 0 : 10.h),
                     child: SizedBox(
                       width: 50.w,
                       child: Text(
-                        widget.day ?? "",
+                        day ?? "",
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 15,
                           color: MainColors.blackText,
@@ -64,59 +58,56 @@ class _AnimatedEditionItemState extends State<AnimatedEditionItem> {
                     ),
                   ),
                   15.pw,
-                  !widget.freeDay!
+                  !freeDay!
                       ? Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: List.generate(
-                            cubit.dayAppointmentList[widget.dayIndex].length,
-                            (index) => cubit.dayAppointmentList[widget.dayIndex]
-                                .map(
-                                  (e) => ScheduleRow(
-                                    index: e.index,
+                            cubit.dayAppointmentList[dayIndex].length,
+                            (index) {
+                              final currentAppointment =
+                                  cubit.dayAppointmentList[dayIndex][index];
+                              return cubit.dayAppointmentList[dayIndex].map(
+                                (e) {
+                                  return ScheduleRow(
+                                    overlapValidation:
+                                        TimeSlotValidator.hasOverlap(
+                                      currentIndex: index,
+                                      existingAppointments:
+                                          cubit.dayAppointmentList[dayIndex],
+                                      newStartTime: e.startTime ?? "",
+                                      newEndTime: e.endTime ?? "",
+                                    ),
+                                    isValid: timeDiffValidation(
+                                        startTime:
+                                            currentAppointment.startTime ?? "",
+                                        endTime:
+                                            currentAppointment.endTime ?? ""),
+                                    index: index,
                                     isditable: true,
-                                    startTime: e.startTime,
-                                    endTime: e.endTime,
+                                    startTime:
+                                        "${currentAppointment.startTime}",
+                                    endTime: currentAppointment.endTime,
                                     onEndTimeTap: () {
-                                      showModalSheet(
-                                        isFixedSize: true,
-                                        context,
-                                        widget:
-                                            ChangeDailyWorkingScheduleBottomSheet(
-                                          cubit: cubit,
-                                        ),
-                                      ).then(
-                                        (value) {
-                                          cubit.editEndTime(
-                                            // ignore: use_build_context_synchronously
-                                            context,
-                                            widget.dayIndex,
-                                            index,
-                                          );
-                                        },
+                                      onEndSlotTapped(
+                                        context: context,
+                                        cubit: cubit,
+                                        dayIndex: dayIndex,
+                                        index: index,
                                       );
                                     },
                                     onStartTap: () {
-                                      showModalSheet(
-                                        context,
-                                        widget:
-                                            ChangeDailyWorkingScheduleBottomSheet(
-                                          cubit: cubit,
-                                        ),
-                                      ).then(
-                                        (value) {
-                                          cubit.editStartTime(
-                                            // ignore: use_build_context_synchronously
-                                            context,
-                                            widget.dayIndex,
-                                            index,
-                                          );
-                                        },
+                                      onStartSlotTapped(
+                                        context: context,
+                                        cubit: cubit,
+                                        index: index,
+                                        dayIndex: dayIndex,
                                       );
                                     },
-                                    dayIndex: widget.dayIndex,
-                                  ),
-                                )
-                                .toList()[index],
+                                    dayIndex: dayIndex,
+                                  );
+                                },
+                              ).toList()[index];
+                            },
                           ),
                         )
                       : Text(
@@ -127,17 +118,17 @@ class _AnimatedEditionItemState extends State<AnimatedEditionItem> {
                           ),
                         ),
                 ],
-              ),         
+              ),
 
               15.pw,
               //! adding icon
               Padding(
-                padding: EdgeInsets.only(top: widget.freeDay! ? 0 : 10.h),
+                padding: EdgeInsets.only(top: freeDay! ? 0 : 10.h),
                 child: AddingIconContainer(
                   onTap: () {
                     cubit.fillDayList(
-                      widget.dayIndex,
-                      widget.index,
+                      dayIndex,
+                      index,
                       context,
                       isEditable: true,
                     );
@@ -146,7 +137,7 @@ class _AnimatedEditionItemState extends State<AnimatedEditionItem> {
               ),
               15.pw,
               //! copy icon
-              !widget.freeDay!
+              !freeDay!
                   ? Padding(
                       padding: EdgeInsets.only(top: 10.h),
                       child: InkWell(
@@ -165,13 +156,15 @@ class _AnimatedEditionItemState extends State<AnimatedEditionItem> {
   }
 }
 
-void timeWork() {
-  workingHoursList = [];
-  if (workingHoursList.isEmpty) {
-    for (int i = 0; i <= 9; i++) {
-      workingHoursList.add(" 0$i : 00");
-    }
-  }
-}
+bool timeDiffValidation({required String startTime, required String endTime}) {
+  String timeString = startTime;
+  List<String> parts = timeString.split(':');
+  String e = endTime;
+  List<String> eParts = e.split(':');
+  DateTime start = DateTime(DateTime.now().year, DateTime.now().month,
+      DateTime.now().day, int.parse(parts[0]), int.parse(parts[1]));
+  DateTime end = DateTime(DateTime.now().year, DateTime.now().month,
+      DateTime.now().day, int.parse(eParts[0]), int.parse(eParts[1]));
 
-List<String> workingHoursList = []; //! from zero to nine
+  return end.isAfter(start);
+}

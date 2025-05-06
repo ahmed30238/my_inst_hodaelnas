@@ -19,7 +19,7 @@ class QuestionsScreen extends StatelessWidget {
       child: ListView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         children: [
-        20.ph,
+          20.ph,
           Text(
             "تم اضافة ${cubit.chosenType.length} سؤال من ${cubit.numberOfQuestion.text}",
             style: MainTextStyle.boldTextStyle(fontSize: 14),
@@ -84,8 +84,10 @@ class QuestionsScreen extends StatelessWidget {
               itemCount: cubit.chosenType.length,
             ),
           ),
+
           if (cubit.chosenType.length !=
               int.parse(cubit.numberOfQuestion.text)) ...{
+            16.ph,
             Align(
               alignment: Alignment.center,
               child: CustomElevatedButton(

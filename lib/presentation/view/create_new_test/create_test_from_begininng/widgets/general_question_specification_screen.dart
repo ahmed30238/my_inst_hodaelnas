@@ -28,7 +28,6 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
                 child: ListView(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   children: [
-                    
                     40.ph,
                     GestureDetector(
                       onTap: () {
@@ -83,9 +82,10 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
                           firstDate: DateTime.now(),
                           lastDate: DateTime(2030),
                           onDateChanged: (value) {
-                            var formattedDate =
-                                "${value.day}-${value.month}-${value.year}";
-                            cubit.deadlineController.text = formattedDate;
+                            var date = formatDate(value);
+
+                            cubit.deadlineController.text =
+                                date.toString().substring(0, 11);
                           },
                         ),
                       ),

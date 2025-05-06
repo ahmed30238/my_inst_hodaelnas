@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+
 class EditWorkHours extends StatelessWidget {
   const EditWorkHours({super.key});
 
@@ -47,7 +48,7 @@ class EditWorkHours extends StatelessWidget {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) => AnimatedEditionItem(
-                    index: index, // should be item index not day index 
+                    index: index, // should be item index not day index
                     day: weekDaysList[index],
                     freeDay: cubit.dayAppointmentList[index].isEmpty,
                     dayIndex: index,

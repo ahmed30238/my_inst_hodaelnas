@@ -145,6 +145,7 @@ BtnColors studentStatus(StudentStatus state) {
           text: "جديد");
   }
 }
+
 List<DateTime> getNext7Days() {
   final today = DateTime.now();
   return List.generate(7, (index) => today.add(Duration(days: index)));
@@ -157,6 +158,19 @@ List<String> getNext7DayNames() {
     return DateFormat('EEEE').format(day);
   });
 }
+
+List<String> generateTimeSlots24Hour() {
+  List<String> slots = [];
+  for (int hour = 0; hour < 24; hour++) {
+    for (int minute = 0; minute < 60; minute += 15) {
+      slots.add(
+        '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}'
+      );
+    }
+  }
+  return slots;
+}
+
 DeliverStatusModel deliveryState(DeliverStatus state) {
   switch (state) {
     case DeliverStatus.deliverDone:
