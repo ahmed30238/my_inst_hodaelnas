@@ -8,11 +8,15 @@ class StartTimeWidget extends StatelessWidget {
   final String startTime;
   final VoidCallback? onTap;
   final Color? color;
+  final bool isValid;
+  final bool hasOverlap;
   const StartTimeWidget({
     super.key,
     this.onTap,
     required this.startTime,
     this.color,
+    this.isValid = true,
+    required this.hasOverlap
   });
 
   @override
@@ -23,8 +27,12 @@ class StartTimeWidget extends StatelessWidget {
         width: 71.w,
         height: 42.h,
         decoration: BoxDecoration(
-            color: color ?? MainColors.grayBorderColor,
-            borderRadius: BorderRadius.circular(8.r)),
+          border: Border.all(
+            color: isValid && !hasOverlap ? MainColors.transparentColor : MainColors.red,
+          ),
+          color: isValid && !hasOverlap ? MainColors.grayBorderColor : MainColors.white,
+          borderRadius: BorderRadius.circular(8.r),
+        ),
         child: Text(
           startTime,
           style: MainTextStyle.boldTextStyle(

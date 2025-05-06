@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
@@ -102,6 +101,7 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
       body: ListView.separated(
         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
         itemBuilder: (context, index) => ScheduleDayItem(
+          
           noDates: cubit.dayAppointmentList[index].isEmpty,
           dayText: weekDaysList[index],
           dayIndex: index,

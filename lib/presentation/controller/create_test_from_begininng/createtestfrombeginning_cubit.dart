@@ -18,7 +18,8 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   final UpdateQuestionUsecase? updateQuestionUsecase;
 
   // Controllers
-  final GlobalKey<FormState> generalQuestionSpecificationFormKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> generalQuestionSpecificationFormKey =
+      GlobalKey<FormState>();
   final GlobalKey<FormState> questionListFormKey = GlobalKey<FormState>();
   final PageController pageController = PageController(initialPage: 0);
   final TextEditingController programTitleController = TextEditingController();
@@ -97,10 +98,10 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
       ];
 
   List<Widget> createTestScreenList = [
-    Text("data"),
+    const SizedBox(),
     const GeneralQuestionSpecificationScreen(),
     const QuestionsScreen(),
-    Text("data2"),
+    const SizedBox(),
   ];
 
   // Navigation Methods

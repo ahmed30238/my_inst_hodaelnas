@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
@@ -26,16 +28,14 @@ class PublishButton extends StatelessWidget {
                       .validate()) {
                     cubit.incrementStepperIndex();
                   }
+                  log("${cubit.deadlineController.text} ${cubit.numberOfQuestion.text}");
                 }
               : cubit.stepperIndex == 2
                   ? () async {
                       if (cubit.questionListFormKey.currentState!.validate()) {
                         cubit.submitQuestions();
-                        await cubit.postQuestion().then(
-                          (value) {
-                            cubit.incrementStepperIndex();
-                          },
-                        );
+                        await cubit.postQuestion();
+                        cubit.incrementStepperIndex();
                       }
                     }
                   : () {},
