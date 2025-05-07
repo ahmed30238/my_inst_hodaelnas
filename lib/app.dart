@@ -37,15 +37,19 @@ class MyApp extends StatelessWidget {
                   getProgramQuestionUsecase: sl(),
                 )),
         BlocProvider(
-            create: (context) =>
-                WorkingScheduleCubit(destroyAvailabilityTimeUsecase: sl())),
+            create: (context) => WorkingScheduleCubit(
+                  destroyAvailabilityTimeUsecase: sl(),
+                  instructorAvailabilityUsecase: sl(),
+                )),
         BlocProvider(
             create: (context) => ProgramsCubit(
                   getProgramsUseCase: sl(),
                   getSessionsUsingProgramIdUsecase: sl(),
                   getProgramQuizzesUsingProgramIdUsecase: sl(),
                 )),
-        BlocProvider(create: (context) => LectureCubit()),
+        BlocProvider(
+          create: (context) => LectureCubit(),
+        ),
       ],
       child: ScreenUtilInit(
         designSize: const Size(375, 812),

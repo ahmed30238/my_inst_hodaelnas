@@ -3,6 +3,7 @@ import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/data_source/remote_data_source.dart';
+import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/user_feedback_model.dart';
@@ -33,6 +34,7 @@ import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_user_session_entities.dart';
+import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
@@ -58,7 +60,8 @@ class Repositroy extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetMySessionsModel>> getMySession({String? date}) async {
+  Future<Either<Failure, GetMySessionsModel>> getMySession(
+      {String? date}) async {
     final result = await baseRemoteDataSource.getMySesions(date: date);
     try {
       return Right(result);
@@ -399,6 +402,19 @@ class Repositroy extends BaseRepository {
       destroyAvailabilityTime({required int timeSlotId}) async {
     final result = await baseRemoteDataSource.destroyAvailabilityTime(
         timeSlotId: timeSlotId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, InstructorAvailabilityEntities>>
+      instructorAvailability(
+          {required PostAvailabilityTimeDataToJson data}) async {
+    final result =
+        await baseRemoteDataSource.instructorAvailabilityTime(data: data);
     try {
       return Right(result);
     } on ServerException catch (e) {

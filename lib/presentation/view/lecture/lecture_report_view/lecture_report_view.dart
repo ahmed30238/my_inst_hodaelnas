@@ -13,11 +13,23 @@ class LectureReportView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var cubit = LecturereportCubit.get(context);
+    var appBarTitles = [
+      "تقرير المعلم عن المحاضرة",
+      "انشاء تسليم",
+      "تقييم الطالب"
+    ];
     return Scaffold(
-      appBar: CustomAppBar(
-        mainTitle: "تقرير المعلم عن المحاضرة",
-        leadingText: "عودة",
-        onLeadinTap: () => cubit.decrementStepperIndex(context),
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: BlocBuilder(
+          bloc: cubit,
+          builder: (context, state) => CustomAppBar(
+            isCenterTitle: true,
+            mainTitle: appBarTitles[cubit.stepperIndex],
+            leadingText: "عودة",
+            onLeadinTap: () => cubit.decrementStepperIndex(context),
+          ),
+        ),
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(

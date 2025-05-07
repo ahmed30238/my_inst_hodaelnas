@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
+import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment_tojson.dart';
@@ -25,6 +26,7 @@ import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_user_session_entities.dart';
+import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/post_feedback_entities.dart';
@@ -113,5 +115,7 @@ abstract class BaseRepository {
   });
   Future<Either<Failure, DestroyAvailabilityTimeEntities>>
       destroyAvailabilityTime({required int timeSlotId});
+  Future<Either<Failure, InstructorAvailabilityEntities>>
+      instructorAvailability({required PostAvailabilityTimeDataToJson data});
 }
 

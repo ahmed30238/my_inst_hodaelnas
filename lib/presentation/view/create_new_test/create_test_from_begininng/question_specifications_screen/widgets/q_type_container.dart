@@ -5,31 +5,36 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ChooseLabelContainer extends StatelessWidget {
   final bool isSelected;
   final String label;
+  final VoidCallback onTap;
   const ChooseLabelContainer({
     super.key,
     required this.label,
     this.isSelected = false,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 32.w),
-      width: double.infinity,
-      height: 48.h,
-      decoration: BoxDecoration(
-        color: !isSelected
-            ? MainColors.formFieldgrayfillColor
-            : MainColors.lightblue,
-        borderRadius: BorderRadius.circular(16.r),
-      ),
-      child: Align(
-        alignment: Alignment.centerRight,
-        child: Text(
-          label,
-          style: MainTextStyle.boldTextStyle(
-            fontSize: 14,
-            color: isSelected ? MainColors.blueTextColor : MainColors.blackText,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 32.w),
+        width: double.infinity,
+        height: 48.h,
+        decoration: BoxDecoration(
+          color: !isSelected
+              ? MainColors.formFieldgrayfillColor
+              : MainColors.lightblue,
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: Align(
+          alignment: Alignment.centerRight,
+          child: Text(
+            label,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 14,
+              color: isSelected ? MainColors.blueTextColor : MainColors.blackText,
+            ),
           ),
         ),
       ),

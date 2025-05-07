@@ -2,15 +2,14 @@ import 'package:eazifly/core/component/texted_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
-import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/question_specifications_screen/widgets/q_type_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuestionSpecificationSelectionContainer extends StatelessWidget {
   final String title;
-  final int myIndex;
-  final List<String> label;
+  // final int myIndex;
+  final List<Widget> label;
   final double? areaHeight;
   final bool? isSelected;
   final double? titleWidth;
@@ -18,7 +17,7 @@ class QuestionSpecificationSelectionContainer extends StatelessWidget {
     super.key,
     required this.title,
     required this.label,
-    required this.myIndex,
+    // required this.myIndex,
     this.isSelected,
     this.areaHeight,
     this.titleWidth,
@@ -58,30 +57,19 @@ class QuestionSpecificationSelectionContainer extends StatelessWidget {
             builder: (context, state) {
               return Padding(
                 padding: EdgeInsets.symmetric(vertical: 16.h),
-                child: Column(children: [
-                  ListView.separated(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      bool isDificultyLevelSelected =
-                          index == cubit.difficultyRateIndex;
-                      bool isQTypeSelected = index == cubit.qTypeIndex;
-                      return InkWell(
-                        onTap: () => myIndex == 0
-                            ? cubit.changeQTypeIndex(index)
-                            : cubit.changeDifficultyRateIndex(index),
-                        child: ChooseLabelContainer(
-                          isSelected: myIndex == 0
-                              ? isQTypeSelected
-                              : isDificultyLevelSelected,
-                          label: label[index],
-                        ),
-                      );
-                    },
-                    itemCount: label.length,
-                    separatorBuilder: (context, index) => 8.ph,
-                  ),
-                ]),
+                child: Column(
+                  children: [
+                    ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        return label.elementAt(index);
+                      },
+                      itemCount: label.length,
+                      separatorBuilder: (context, index) => 8.ph,
+                    ),
+                  ],
+                ),
               );
             },
           ),

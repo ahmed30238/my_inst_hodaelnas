@@ -1,3 +1,4 @@
+import 'package:eazifly/core/component/shimmer_widget.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -60,6 +61,50 @@ class NestedAvatarContainer extends StatelessWidget {
             fontSize: 16,
             color: textColors ?? MainColors.blueTextColor,
           ),
+        ),
+      ],
+    );
+  }
+}
+
+class NestedAvatarContainerShimmer extends StatelessWidget {
+  const NestedAvatarContainerShimmer({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        SizedBox(
+          width: 50.w,
+          height: 24.h,
+          child: Stack(
+            children: List.generate(
+              3,
+              (index) => Positioned(
+                right: index * 15.w,
+                child: Container(
+                  padding: EdgeInsets.zero,
+                  width: 24.w,
+                  height: 24.h,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      width: 1.w,
+                      color: Colors.white,
+                    ),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const ShimmerWidget(),
+                ),
+              ),
+            ),
+          ),
+        ),
+        3.pw,
+        SizedBox(
+          width: 15.w,
+          height: 21.h,
+          child: const ShimmerWidget(),
         ),
       ],
     );

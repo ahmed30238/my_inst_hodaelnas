@@ -188,7 +188,7 @@ class MultipleChoiceWidget extends StatelessWidget {
             ),
           ),
         ),
-        8.pw,
+        7.pw,
         Material(
           elevation: 1,
           child: Container(

@@ -36,6 +36,7 @@ class PublishButton extends StatelessWidget {
                         cubit.submitQuestions();
                         await cubit.postQuestion();
                         cubit.incrementStepperIndex();
+                        
                       }
                     }
                   : () {},

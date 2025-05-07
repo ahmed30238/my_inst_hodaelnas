@@ -1,4 +1,8 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
+import 'package:eazifly/core/enums/question_difficulity_enum.dart';
+import 'package:eazifly/core/enums/question_type_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -52,20 +56,9 @@ class QuestionsScreen extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
-                if (index >= cubit.isInitialized.length ||
-                    !cubit.isInitialized[index]) {
-                  cubit.questionController.add(TextEditingController());
-                  cubit.hhh.add(
-                    ["very_easy", "easy", "medium", "hard", "very_hard"],
-                  );
-                  cubit.ty.add(
-                    ["text", "multiple_choice", "true_false"],
-                  );
-                  // cubit.levelController.add(TextEditingController());
-                  cubit.essayQuestionController.add(TextEditingController());
-                  cubit.isInitialized.add(true); // Mark as initialized
-                }
+                initVarsBeforeBuildList(context, index, cubit);
                 return ChosenQusetionAndAnswerContainer(
+                  onMultipleChoiceTap: () {},
                   questionNumber: index + 1,
                   validator: (value) {
                     if (value!.isEmpty) {
@@ -76,8 +69,8 @@ class QuestionsScreen extends StatelessWidget {
                   trueFalseQIndex: index,
                   essayQuestionController: cubit.essayQuestionController[index],
                   controller: cubit.questionController[index],
-                  difficultyLevel: cubit.difficultyLevel[index],
-                  qType: cubit.chosenType[index],
+                  difficultyLevel: cubit.difficultyLevel[index].title,
+                  qType: cubit.chosenType[index].title,
                 );
               },
               separatorBuilder: (context, index) => 32.ph,
@@ -104,5 +97,30 @@ class QuestionsScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+initVarsBeforeBuildList(
+  BuildContext context,
+  int index,
+  CreateTestFromBeginningCubit cubit,
+) {
+  if (index >= cubit.isInitialized.length || !cubit.isInitialized[index]) {
+    cubit.questionController.add(TextEditingController());
+    cubit.essayQuestionController.add(TextEditingController());
+    cubit.isInitialized.add(true); // Mark as initialized
+    for (var i = 0; i < int.parse(cubit.numberOfQuestion.text); i++) {
+      if (cubit.questionType.name == "multipleChoice") {
+        cubit.multiOptionsIndex.add(0);
+        cubit.multipleChoicesControllers.add(
+          List.generate(
+            4,
+            (index) => TextEditingController(),
+          ),
+        );
+
+        log("m");
+      }
+    }
   }
 }

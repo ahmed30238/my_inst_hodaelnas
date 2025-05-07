@@ -1,9 +1,14 @@
 import 'dart:developer';
 
 import 'package:eazifly/core/component/custom_appbar.dart';
+import 'package:eazifly/core/enums/question_difficulity_enum.dart';
+import 'package:eazifly/core/enums/question_type_enum.dart';
+import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/domain/entities/post_question_entities.dart';
+import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/use_cases/post_question_usecase.dart';
+import 'package:eazifly/domain/use_cases/post_quiz_usecase.dart';
 import 'package:eazifly/domain/use_cases/update_question_usecase.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_state.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/widgets/general_question_specification_screen.dart';
@@ -29,50 +34,44 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   // Question Data
   final List<TextEditingController> questionController = [];
   final List<TextEditingController> essayQuestionController = [];
+  final List<List<TextEditingController>> multipleChoicesControllers = [];
   List<List<TextEditingController>> trueFalseOptionsControllers = [
     List.generate(
-        2, (index) => TextEditingController(text: index == 0 ? "صح" : "خطأ")),
+      2,
+      (index) => TextEditingController(
+        text: index == 0 ? "صح" : "خطأ",
+      ),
+    ),
   ];
 
   // State Variables
   int pageIndex = 0;
-  int qTypeIndex = 0;
-  int difficultyRateIndex = 0;
+  // int difficultyRateIndex = 0;
+  QuestionType questionType = QuestionType.text;
+  QuestionDifficulityEnum questionDifficulityEnum =
+      QuestionDifficulityEnum.easy;
   int? programId;
   String? programTitle;
   bool postQuestionLoader = false;
   PostQuestionEntities? postQuestionEntities;
 
   // Question Management
-  final List<Question> questions = [];
+  List<Question> questions = [];
   final List<bool> isInitialized = [];
   List<int> optionsIndex = [];
-  final List<String> chosenType = [];
-  final List<String> difficultyLevel = [];
+  List<int> changeMultibleChoiceQuestionIndex = [];
+  List<QuestionType> chosenType = [];
+  final List<QuestionDifficulityEnum> difficultyLevel = [];
   final List<QuestionData> questionsData = [];
-  int currentQuestionIndex = 0;
-
-  // Constants
-  static const List<String> qDifficultyLevelEn = [
-    "very_easy",
-    "easy",
-    "medium",
-    "hard",
-    "very_hard"
-  ];
-
-  static const List<String> qTypeListEn = [
-    "text",
-    "multiple_choice",
-    "true_false"
-  ];
 
   CreateTestFromBeginningCubit({
     required this.postQuestionUsecase,
+    required this.postQuizUsecase,
     this.updateQuestionUsecase,
   }) : super(CreatetestfrombeginningInitial());
 
   static CreateTestFromBeginningCubit get(context) => BlocProvider.of(context);
+
   void decrementStepperIndex() {
     stepperIndex--;
     emit(DecrementStepperInexState());
@@ -119,24 +118,17 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     pageChanged(index);
   }
 
-  // Question Type Management
-  void changeQTypeIndex(int index) {
-    if (currentQuestionIndex < questionsData.length) {
-      questionsData[currentQuestionIndex].typeIndex = index;
-    }
-    qTypeIndex = index;
+  void changeQType(QuestionType type) {
+    questionType = type;
     emit(ChangeIndexState());
   }
 
-  void changeDifficultyRateIndex(int index) {
-    if (currentQuestionIndex < questionsData.length) {
-      questionsData[currentQuestionIndex].difficultyIndex = index;
-    }
-    difficultyRateIndex = index;
+  void changeDifficultyRate(QuestionDifficulityEnum difficulityEnum) {
+    questionDifficulityEnum = difficulityEnum;
     emit(ChangeDifficultyRateIndexState());
   }
 
-  void changeTrueFalseQuestionIndex(int index, int questionIndex) {
+  changeTrueFalseQuestionIndex(int index, int questionIndex) {
     if (questionIndex >= optionsIndex.length) {
       optionsIndex.add(index);
     } else {
@@ -145,13 +137,10 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     emit(ChangeTrueFalseSolIndexIndexState());
   }
 
-  void changeQuestion(int index) {
-    currentQuestionIndex = index;
-    if (index < questionsData.length) {
-      qTypeIndex = questionsData[index].typeIndex;
-      difficultyRateIndex = questionsData[index].difficultyIndex;
-    }
-    emit(QuestionChangedState());
+  List<int> multiOptionsIndex = [];
+  changeMultiOptionIndex(int index, {required int qIndex}) {
+    multiOptionsIndex[qIndex] = index;
+    emit(ChangeMultiOptionsIndexState());
   }
 
   // Question Data Management
@@ -173,56 +162,60 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     required String type,
   }) {
     log("Program ID is ${programId ?? 'not set'}");
-
     questions.add(
       Question(
         type: type,
         level: level,
         mark: 10,
         programId: programId ?? 0,
-        ar: QuestionContent(title: "$questionText (AR)"),
-        en: QuestionContent(title: "$questionText (EN)"),
-        options: _getQuestionOptions(),
+        ar: QuestionContent(title: questionText),
+        en: QuestionContent(title: questionText),
+        options: _getQuestionOptions(type: type, qIndex: questionIndex),
       ),
     );
   }
 
-  List<QuestionOption> _getQuestionOptions() {
-    switch (qTypeIndex) {
-      case 2: // True/False
-        return List.generate(
-            2,
-            (i) => QuestionOption(
-                  optionStatus:
-                      i == optionsIndex.last ? "correct" : "incorrect",
-                  ar: QuestionContent(
-                      title: trueFalseOptionsControllers.last[i].text),
-                  en: QuestionContent(
-                      title: trueFalseOptionsControllers.last[i].text),
-                ));
-
-      case 0: // Text
-        return List.generate(
-            2,
-            (i) => QuestionOption(
-                  optionStatus: "incorrect",
-                  ar: QuestionContent(title: "text"),
-                  en: QuestionContent(title: "text"),
-                ));
-
-      case 1: // Multiple choice
-        return List.generate(
-            4,
-            (i) => QuestionOption(
-                  optionStatus:
-                      i == optionsIndex.last ? "correct" : "incorrect",
-                  ar: QuestionContent(title: questionController[i].text),
-                  en: QuestionContent(title: questionController[i].text),
-                ));
-
-      default:
-        return [];
-    }
+  List<QuestionOption> _getQuestionOptions(
+      {required String type, required int qIndex}) {
+    return switch (type) {
+      "true_false" => // True/False
+        List.generate(
+          2,
+          (i) => QuestionOption(
+            optionStatus: i == changeTrueFalseQuestionIndex(i, qIndex)
+                ? "correct"
+                : "incorrect",
+            ar: QuestionContent(
+                title: trueFalseOptionsControllers[qIndex][i].text),
+            en: QuestionContent(
+                title: trueFalseOptionsControllers[qIndex][i].text),
+          ),
+        ),
+      "text" => // Text
+        List.generate(
+          2,
+          (i) => QuestionOption(
+            optionStatus: "incorrect",
+            ar: QuestionContent(title: essayQuestionController[qIndex].text),
+            en: QuestionContent(title: essayQuestionController[qIndex].text),
+          ),
+        ),
+      "multiple_choice" => List.generate(
+          4,
+          (i) {
+            return QuestionOption(
+              optionStatus: i == changeMultiOptionIndex(i, qIndex: qIndex)
+                  ? "correct"
+                  : "incorrect",
+              ar: QuestionContent(
+                  title: multipleChoicesControllers[qIndex][i].text),
+              en: QuestionContent(
+                  title: multipleChoicesControllers[qIndex][i].text),
+            );
+          },
+        ),
+      _ => []
+    };
   }
 
   int stepperIndex = 1;
@@ -236,19 +229,17 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     emit(IncrementStepperInexState());
   }
 
-  List<List<String>> hhh = [];
-  List<List<String>> ty = [];
   void submitQuestions() {
     for (int i = 0; i < questionController.length; i++) {
       final currentText = questionController[i].text;
-      final currentLevel = hhh[i][difficultyRateIndex];
-      final currentType = ty[i][qTypeIndex];
+      final currentLevel = difficultyLevel.elementAt(i);
+      final currentType = chosenType.elementAt(i);
       if (currentText.isNotEmpty) {
         fillQuestionList(
           questionIndex: i,
           questionText: currentText,
-          level: currentLevel,
-          type: currentType,
+          level: currentLevel.requestValue,
+          type: currentType.requestValue,
         );
       }
     }
@@ -256,6 +247,8 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
 
   // API Operations
   Future<void> postQuestion() async {
+    // log("$questions");
+    // return;
     postQuestionLoader = true;
     emit(PostQuestionsLoadingState());
     final questionData = QuestionDataToJson(questions: questions);
@@ -274,6 +267,10 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
         emit(PostQuestionsSuccessState());
       },
     );
+    await postQuiz(questionData.questions[0].level);
+    questions = [];
+    chosenType = [];
+    log("Quiz Posted");
     clearQuestionControllers();
   }
 
@@ -285,8 +282,45 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     emit(ClearAfterPostQuestion());
   }
 
+  //! ################ post quiz from Beginning ################
+  PostQuizEntities? postQuizEntities;
+  PostQuizUsecase postQuizUsecase;
+  bool postQuizLoader = false;
+  Future<void> postQuiz(String level) async {
+    // if (questionsSpecificationsForm.currentState!.validate()) {
+    postQuizLoader = true;
+    emit(PostQuizLoadingState());
+    PostQuizDataToJson data = PostQuizDataToJson(
+      level: level,
+      numberOfQuestions: int.parse(numberOfQuestion.text),
+      programId: programId ?? -1,
+      questions: postQuestionEntities?.data,
+    );
+    var res = await postQuizUsecase.call(
+      parameter: PostQuizParameters(
+        data: data,
+      ),
+    );
+    res.fold(
+      (l) {
+        emit(PostQuizErrorState(errorMessage: l.message));
+      },
+      (r) {
+        postQuizEntities = r;
+        postQuizLoader = false;
+        emit(PostQuizSuccessState());
+      },
+    );
+    // }
+  }
+
   @override
   Future<void> close() {
+    for (var controllerList in multipleChoicesControllers) {
+      for (var controller in controllerList) {
+        controller.dispose();
+      }
+    }
     pageController.dispose();
     programTitleController.dispose();
     numberOfQuestion.dispose();

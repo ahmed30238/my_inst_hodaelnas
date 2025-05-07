@@ -19,14 +19,18 @@ class ProgramsCubit extends Cubit<ProgramsState> {
 
   GetProgramEntities? getProgramEntities;
   GetProgramsUseCase getProgramsUseCase;
+  bool getProgramsLoader = false;
   void getPrograms() async {
+    getProgramsLoader = true;
     emit(GetProgramsLoadingState());
     var res = await getProgramsUseCase.call(parameter: NoParameter());
     res.fold(
       (l) {
+        getProgramsLoader = false;
         emit(GetProgramsErrorState(errorMessage: l.message));
       },
       (r) {
+        getProgramsLoader = false;
         getProgramEntities = r;
         emit(GetProgramsSuccessState());
       },

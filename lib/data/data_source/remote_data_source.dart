@@ -15,6 +15,7 @@ import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_m
 import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.dart';
 import 'package:eazifly/data/models/home/get_user_session/get_user_session.dart';
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
+import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/change_question_status_model.dart';
@@ -114,6 +115,8 @@ abstract class BaseRemoteDataSource {
       {required int programId, required int userId});
   Future<DestroyAvailabilityTimeModel> destroyAvailabilityTime(
       {required int timeSlotId});
+  Future<InstructorAvailabilityModel> instructorAvailabilityTime(
+      {required PostAvailabilityTimeDataToJson data});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -648,6 +651,26 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return DestroyAvailabilityTimeModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<InstructorAvailabilityModel> instructorAvailabilityTime(
+      {required PostAvailabilityTimeDataToJson data}) async {
+    var response = await NetworkCall().post(
+        path: EndPoints.instructorAvailability,
+        data: FormData.fromMap(
+          data.toJson(),
+        ));
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return InstructorAvailabilityModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

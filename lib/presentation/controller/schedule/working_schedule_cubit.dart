@@ -1,14 +1,23 @@
+import 'dart:convert';
+
+import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
+import 'package:eazifly/data/models/instructor_availability_model.dart';
+import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
+import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';
 import 'package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart';
+import 'package:eazifly/domain/use_cases/instructor_availability_usecase.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_state.dart';
 import 'package:eazifly/presentation/view/working_schedule/widget/schedule_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
 
 class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
   WorkingScheduleCubit({
     required this.destroyAvailabilityTimeUsecase,
+    required this.instructorAvailabilityUsecase,
   }) : super(WorkingScheduleInitial());
 
   static WorkingScheduleCubit get(context) => BlocProvider.of(context);
@@ -75,6 +84,48 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
   void changeStartTimeIndex(int index) {
     startTimeIndex = index;
     emit(ChangeStartTimeIndex());
+  }
+
+  //! ########################## API ###############################
+
+  InstructorAvailabilityEntities? instructorAvailabilityEntities;
+  InstructorAvailabilityUsecase instructorAvailabilityUsecase;
+  void instructorAvailabilty() {
+    var loginData = LoginDataModel.fromJson(
+      jsonDecode(
+        GetStorage().read(StorageEnum.loginModel.name),
+      ),
+    );
+    emit(InstructorAvailabilityLoadingState());
+    List<TimeSlotToJson> timeSlots = [
+      TimeSlotToJson(
+        startTime: "09:00",
+        endTime: "12:00",
+      ),
+    ];
+    List<DayAvailabilityToJson> availability = [
+      DayAvailabilityToJson(day: "Monday", timeSlots: timeSlots),
+    ];
+    instructorAvailabilityUsecase
+        .call(
+      parameter: InstructorAvailabilityParameters(
+        data: PostAvailabilityTimeDataToJson(
+          availability: availability,
+          instructorId: loginData.id ?? 0,
+        ),
+      ),
+    )
+        .then((value) {
+      value.fold(
+        (failure) {
+          emit(InstructorAvailabilityErrorState(failure.message));
+        },
+        (data) {
+          instructorAvailabilityEntities = data;
+          emit(InstructorAvailabilitySuccessState());
+        },
+      );
+    });
   }
 
   DestroyAvailabilityTimeEntities? destroyAvailabilityTimeEntities;

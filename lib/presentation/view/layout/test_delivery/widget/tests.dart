@@ -1,11 +1,12 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/test_and_delivery_screen_container_shimmer.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/test_container_content_widget.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/test_deliver_container_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TestScreen extends StatefulWidget {
   const TestScreen({super.key});
@@ -35,11 +36,13 @@ class _TestScreenState extends State<TestScreen> {
                 return InkWell(
                   onTap: () async {
                     await cubit.getQuiz(quizIndex: index);
-                    Navigator.pushNamed(
-                      arguments: cubit,
-                      context,
-                      RoutePaths.examViewPath,
-                    );
+                    if (mounted) {
+                      Navigator.pushNamed(
+                        arguments: cubit,
+                        context,
+                        RoutePaths.examViewPath,
+                      );
+                    }
                   },
                   child: TestAndDeliveryScreenContainer(
                     containerChild: TestContainerContentWidget(
@@ -52,7 +55,15 @@ class _TestScreenState extends State<TestScreen> {
               itemCount: cubit.getHomeQuizzesEntities?.data?.length ?? 0,
               separatorBuilder: (context, index) => 10.ph,
             )
-          : const CircularProgressIndicator.adaptive().center(),
+          : SizedBox(
+            height: 600.h,
+            child: ListView.separated(
+                itemBuilder: (context, index) =>
+                    const TestAndDeliveryScreenContainerShimmer(),
+                separatorBuilder: (context, index) => 10.ph,
+                itemCount: 4,
+              ),
+          ),
     );
   }
 }
