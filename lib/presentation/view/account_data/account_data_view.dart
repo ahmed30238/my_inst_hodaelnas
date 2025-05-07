@@ -61,67 +61,73 @@ class _AccountDataState extends State<AccountData> {
         ],
         leadingIcon: Icons.arrow_back_ios,
       ),
-      body: ListView(
-        physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
+      body: Column(
         children: [
-          24.ph,
-          BlocBuilder(
-            bloc: cubit,
-            builder: (context, state) => ProfileImageWidget(
-              decorationImage: DecorationImage(
-                fit: BoxFit.cover,
-                image: cubit.profileImage != null
-                    ? FileImage(
-                        cubit.profileImage!,
-                      )
-                    : NetworkImage(
-                        loginData.image ?? " ",
-                      ),
-              ),
-              onEditTap: () {
-                cubit.pickProfileImageFroGallery();
-              },
+          Expanded(
+            child: ListView(
+              physics: const BouncingScrollPhysics(),
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              children: [
+                24.ph,
+                BlocBuilder(
+                  bloc: cubit,
+                  builder: (context, state) => ProfileImageWidget(
+                    decorationImage: DecorationImage(
+                      fit: BoxFit.cover,
+                      image: cubit.profileImage != null
+                          ? FileImage(
+                              cubit.profileImage!,
+                            )
+                          : NetworkImage(
+                              loginData.image ?? " ",
+                            ),
+                    ),
+                    onEditTap: () {
+                      cubit.pickProfileImageFroGallery();
+                    },
+                  ),
+                ),
+                18.ph,
+                UserNameText(name: loginData.nameEn ?? ""),
+                32.ph,
+                TitledFormFieldItem(
+                  enabled: false,
+                  controller: TextEditingController(text: loginData.nameAr),
+                  formfieldHintText: "محمد عصام المليجي",
+                  titleText: "إسم المستخدم بالعربية",
+                ),
+                16.ph,
+                TitledFormFieldItem(
+                  enabled: false,
+                  titleText: "إسم المستخدم بالإنجليزية",
+                  formfieldHintText: "",
+                  formfieldEnText: loginData.nameEn,
+                ),
+                16.ph,
+                TitledFormFieldItem(
+                  enabled: false,
+                  titleText: "البريد الالكتروني",
+                  formfieldHintText: "",
+                  formfieldEnText: "${loginData.phone}",
+                  iconWidget: const Icon(
+                    Icons.done_all_outlined,
+                    color: MainColors.blueMoreTextColor,
+                  ),
+                ),
+                16.ph,
+                const TitledFormFieldItem(
+                  enabled: false,
+                  titleText: "كلمة المرور",
+                  iconWidget: Icon(
+                    Icons.done_all_outlined,
+                    color: MainColors.blueMoreTextColor,
+                  ),
+                  formfieldHintText: "Ahmed@gmail.com",
+                ),
+              ],
             ),
           ),
-          18.ph,
-          UserNameText(name: loginData.nameEn ?? ""),
-          32.ph,
-          TitledFormFieldItem(
-            enabled: false,
-            controller: TextEditingController(text: loginData.nameAr),
-            formfieldHintText: "محمد عصام المليجي",
-            titleText: "إسم المستخدم بالعربية",
-          ),
-          16.ph,
-          TitledFormFieldItem(
-            enabled: false,
-            titleText: "إسم المستخدم بالإنجليزية",
-            formfieldHintText: "",
-            formfieldEnText: loginData.nameEn,
-          ),
-          16.ph,
-          TitledFormFieldItem(
-            enabled: false,
-            titleText: "البريد الالكتروني",
-            formfieldHintText: "",
-            formfieldEnText: "${loginData.phone}",
-            iconWidget: const Icon(
-              Icons.done_all_outlined,
-              color: MainColors.blueMoreTextColor,
-            ),
-          ),
-          16.ph,
-          const TitledFormFieldItem(
-            enabled: false,
-            titleText: "كلمة المرور",
-            iconWidget: Icon(
-              Icons.done_all_outlined,
-              color: MainColors.blueMoreTextColor,
-            ),
-            formfieldHintText: "Ahmed@gmail.com",
-          ),
-          62.ph,
+          40.ph,
           CustomElevatedButton(
             text: "تسجيل خروج",
             onPressed: () async {
@@ -173,6 +179,7 @@ class _AccountDataState extends State<AccountData> {
             elevatedButtonheight: 48.h,
             elevatedButtonWidth: 343.w,
           ),
+          32.ph,
         ],
       ),
     );

@@ -47,7 +47,9 @@ class MyApp extends StatelessWidget {
                   getSessionsUsingProgramIdUsecase: sl(),
                   getProgramQuizzesUsingProgramIdUsecase: sl(),
                 )),
-        BlocProvider(create: (context) => LectureCubit()),
+        BlocProvider(
+          create: (context) => LectureCubit(),
+        ),
       ],
       child: ScreenUtilInit(
         designSize: const Size(375, 812),

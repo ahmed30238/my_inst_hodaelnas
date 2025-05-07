@@ -4,13 +4,12 @@ import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly/core/component/teacher_program_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/extensions/widgets_extensions.dart';
-import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
 import 'package:eazifly/presentation/view/layout/widgets/drawer.dart';
+import 'package:eazifly/presentation/view/programs/widgets/teacher_program_container_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -38,32 +37,29 @@ class _ProgramsViewState extends State<ProgramsView> {
     return Scaffold(
       key: _scaffoldKey,
       drawer: const CustomDrawer(),
-      appBar: cubit.isLoading
-          ? AppBar()
-          : MainAppBar(
-              rightNoification: false,
-              leadingTitle: "البرامج",
-              isCentered: true,
-              onDrawerTap: () => _scaffoldKey.currentState!.openDrawer(),
-              customactions: [
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(vertical: 16.h, horizontal: 24.w),
-                  child: InkWell(
-                    onTap: () => Navigator.pushNamed(
-                      context,
-                      RoutePaths.chatsViewPath,
-                    ),
-                    child: IconsContainer(
-                      iconWidget: SvgPicture.asset(
-                        MyImages.messages,
-                        fit: BoxFit.scaleDown,
-                      ),
-                    ),
-                  ),
+      appBar: MainAppBar(
+        rightNoification: false,
+        leadingTitle: "البرامج",
+        isCentered: true,
+        onDrawerTap: () => _scaffoldKey.currentState!.openDrawer(),
+        customactions: [
+          Padding(
+            padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 24.w),
+            child: InkWell(
+              onTap: () => Navigator.pushNamed(
+                context,
+                RoutePaths.chatsViewPath,
+              ),
+              child: IconsContainer(
+                iconWidget: SvgPicture.asset(
+                  MyImages.messages,
+                  fit: BoxFit.scaleDown,
                 ),
-              ],
+              ),
             ),
+          ),
+        ],
+      ),
       body: Stack(
         children: [
           Padding(
@@ -80,25 +76,27 @@ class _ProgramsViewState extends State<ProgramsView> {
                 Expanded(
                   child: BlocBuilder(
                     bloc: cubit,
-                    builder: (context, state) => cubit.getProgramEntities ==
-                            null
-                        ? const CircularProgressIndicator.adaptive().center()
+                    builder: (context, state) => cubit.getProgramsLoader
+                        ? SizedBox(
+                            height: 600.h,
+                            child: ListView.separated(
+                              itemBuilder: (context, index) {
+                                return const TeacherProgramContainerShimmer();
+                              },
+                              itemCount: 4,
+                              separatorBuilder: (context, index) => 12.ph,
+                            ),
+                          )
                         : ListView.separated(
                             itemBuilder: (context, index) {
                               return TeacherProgramContainer(
                                 model: cubit.getProgramEntities,
                                 index: index,
                                 onTap: () async {
-                                  Navigator.pushNamed(
-                                    context,
-                                    RoutePaths.circularLoading,
-                                  );
                                   await cubit.fetchData(
                                     context: context,
                                     index: index,
                                   );
-                                  back(context);
-
                                   Navigator.pushNamed(
                                     context,
                                     RoutePaths.courseView,

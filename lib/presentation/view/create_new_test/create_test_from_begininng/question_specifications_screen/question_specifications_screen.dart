@@ -18,7 +18,6 @@ class QuestionSpecificationsScreen extends StatelessWidget {
     var cubit = CreateTestFromBeginningCubit.get(context);
     return Scaffold(
       backgroundColor: MainColors.veryLightGrayFormField,
-      // appBar: cubit.appBarList[cubit.pageIndex],
       body: Column(
         children: [
           Expanded(
@@ -28,18 +27,11 @@ class QuestionSpecificationsScreen extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 children: [
                   17.ph,
-
                   QuestionSpecificationSelectionContainer(
-                    // areaHeight: 304.h,
-                    // titleWidth: 185.w,
-                    myIndex: 0, // 0,1,2
-                    // : cubit.difficultyRateIndex, //0,1,2,3,4
-                    label: List.generate(QuestionType.values.length,
-                        (index) {
+                    label: List.generate(QuestionType.values.length, (index) {
                       final element = QuestionType.values[index];
-
                       return ChooseLabelContainer(
-                        onTap: () => cubit.changeQTypeIndex(element),
+                        onTap: () => cubit.changeQType(element),
                         isSelected: element == cubit.questionType,
                         label: element.title,
                       );
@@ -49,61 +41,18 @@ class QuestionSpecificationsScreen extends StatelessWidget {
                   QuestionSpecificationSelectionContainer(
                     areaHeight: 304.h,
                     titleWidth: 185.w,
-                    myIndex: 1, // 0,1,2
-                    // : cubit.difficultyRateIndex, //0,1,2,3,4
+                    // myIndex: 1, // 0,1,2
                     label: List.generate(QuestionDifficulityEnum.values.length,
                         (index) {
                       final element = QuestionDifficulityEnum.values[index];
-
                       return ChooseLabelContainer(
-                        onTap: () => cubit.changeDifficultyRateIndex(element),
+                        onTap: () => cubit.changeDifficultyRate(element),
                         isSelected: element == cubit.questionDifficulityEnum,
                         label: element.title,
                       );
                     }).toList(),
                     title: "أختر درجة صعوبة السؤال",
                   ),
-
-                  // ListView.separated(
-                  //   physics: const NeverScrollableScrollPhysics(),
-                  //   shrinkWrap: true,
-                  //   itemBuilder: (context, index) {
-                  //     return Column(
-                  //       children: [
-                  //         QuestionSpecificationSelectionContainer(
-                  //           areaHeight: index == 0 ? null : 304.h,
-                  //           titleWidth: index == 0 ? null : 185.w,
-                  //           myIndex: index, // 0,1,2
-                  //           // : cubit.difficultyRateIndex, //0,1,2,3,4
-                  //           label: index == 0
-                  //               ? []
-                  //               : List.generate(
-                  //                   QuestionDifficulityEnum.values.length,
-                  //                   (index) {
-                  //                     final element = QuestionDifficulityEnum.values[index];
-
-                  //                     return ChooseLabelContainer(
-                  //                     onTap: () => myIndex == 0
-                  //                         ? cubit.changeQTypeIndex(index)
-                  //                         : cubit.changeDifficultyRateIndex(
-                  //                             index),
-                  //                       isSelected: myIndex == 0
-                  //                           ? isQTypeSelected
-                  //                           : isDificultyLevelSelected,
-                  //                       label: label[index],
-                  //                     );
-                  //                   }).toList(),
-                  //           title: index == 0
-                  //               ? "أختر نوع السؤال"
-                  //               : "أختر درجة صعوبة السؤال",
-                  //         ),
-                  //         24.ph,
-                  //       ],
-                  //     );
-                  //   },
-                  //   separatorBuilder: (context, index) => 8.ph,
-                  //   itemCount: 2,
-                  // )
                 ],
               ),
             ),
@@ -120,14 +69,10 @@ class QuestionSpecificationsScreen extends StatelessWidget {
             child: CustomElevatedButton(
               text: "إختيار",
               onPressed: () {
-                // print(cubit.qTypeIndex);
-                // print(cubit.difficultyRateIndex);
                 cubit.difficultyLevel.add(cubit.questionDifficulityEnum);
                 cubit.essayQuestionController.add(TextEditingController());
-                // print("cont length ${cubit.essayQuestionController.length}");
                 cubit.chosenType.add(cubit.questionType);
-                // print(
-                //     "diff ${cubit.difficultyRateIndex} type ${cubit.qTypeIndex}");
+
                 cubit.pageController.jumpToPage(0);
               },
               radius: 16,
@@ -139,16 +84,3 @@ class QuestionSpecificationsScreen extends StatelessWidget {
     );
   }
 }
-
-// var qTypesList = [
-//   "سؤال مقالي",
-//   "إختيار من متعدد",
-//   "صح و خطأ",
-// ];
-// var difficultAverageLIst = [
-//   "سهل جدا",
-//   "سهل",
-//   "متوسط",
-//   "صعب",
-//   "صعب جدا",
-// ];

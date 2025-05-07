@@ -196,6 +196,7 @@ class AppRouter {
             create: (context) => CreateTestFromBeginningCubit(
               postQuestionUsecase: sl(),
               updateQuestionUsecase: sl(),
+              postQuizUsecase: sl(),
             ),
             child: const CreateTestFromBegininng(),
           ),
@@ -251,8 +252,22 @@ class AppRouter {
       case RoutePaths.lectureView:
         bool isFinishedLecture = settings.arguments as bool;
         return createRoute(
-          LectureView(
-            isFinishedLecture: isFinishedLecture,
+          MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (BuildContext context) => StudentsCubit(
+                  getMyStudentsUsecase: sl(),
+                  getStudentAssignmentUsecase: sl(),
+                  getUserFeedbackUsecase: sl(),
+                  getUserQuizzesUsecase: sl(),
+                  getUserSessionUsecase: sl(),
+                  showUserProfileUsecase: sl(),
+                ),
+              ),
+            ],
+            child: LectureView(
+              isFinishedLecture: isFinishedLecture,
+            ),
           ),
         );
       case RoutePaths.lectureDetailsView:

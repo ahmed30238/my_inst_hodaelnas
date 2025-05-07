@@ -14,6 +14,9 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
   final TextEditingController controller;
   final String? Function(String?)? validator;
   final TextEditingController essayQuestionController;
+  // final TextEditingController multipleChoicesControllers;
+  final VoidCallback onMultipleChoiceTap;
+
 
   const ChosenQusetionAndAnswerContainer({
     super.key,
@@ -22,7 +25,10 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
     required this.trueFalseQIndex,
     required this.questionNumber,
     required this.essayQuestionController,
+    // required this.multipleChoicesControllers,
+
     this.validator,
+    required this.onMultipleChoiceTap,
     required this.qType,
   });
 
@@ -50,9 +56,11 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
         const AnswerTextWidget(),
         8.ph,
         QuestionAnswerDependingOnQuestionType(
-          trueFalseQIndex: trueFalseQIndex,
+          questionIndex: trueFalseQIndex,
           qtype: qType,
           essayQuestionAnswerConrtoller: essayQuestionController,
+          // multipleChoicesControllers: multipleChoicesControllers,
+          onMultipleChoiceTap: onMultipleChoiceTap,
         ),
       ],
     );

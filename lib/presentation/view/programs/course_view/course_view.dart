@@ -58,7 +58,9 @@ class _CourseViewState extends State<CourseView>
         physics: const BouncingScrollPhysics(),
         children: [
           16.ph,
-          const StudentStats(),
+          const StudentStats(
+            horizontalPadding: 0,
+          ),
           16.ph,
           const ParticpatingStudentContainer(),
           16.ph,
