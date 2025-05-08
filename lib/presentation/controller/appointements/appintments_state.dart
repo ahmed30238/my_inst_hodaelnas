@@ -15,3 +15,7 @@ class GetSessionsErrorState extends AppintmentsState {
 }
 
 class GetSessionsLoadingState extends AppintmentsState {}
+
+class IncrementCalIndexState extends AppintmentsState {}
+
+class DecrementCalIndexState extends AppintmentsState {}

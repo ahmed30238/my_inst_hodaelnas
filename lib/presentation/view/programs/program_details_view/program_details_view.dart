@@ -33,7 +33,6 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
 
   @override
   Widget build(BuildContext context) {
-
     ProgramDetailsCubit cubit = ProgramDetailsCubit.get(context);
     return Scaffold(
       appBar: PreferredSize(
@@ -41,7 +40,7 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
         child: BlocBuilder(
           bloc: cubit,
           builder: (context, state) => CustomAppBar(
-            mainTitle: "الرياضيات للصف السادس الإبتدائي",
+            mainTitle: cubit.getProgramDetailsEntities?.data?.title ?? "",
             leadingText: "البرامج",
             isCenterTitle: true,
             leadingIcon: Icons.arrow_back_ios,
@@ -84,7 +83,8 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
           8.ph,
           BlocBuilder(
             bloc: cubit,
-            builder: (context, state) => cubit.screens(context)[cubit.controller.index],
+            builder: (context, state) =>
+                cubit.screens(context)[cubit.controller.index],
           ),
         ],
       ),

@@ -82,8 +82,12 @@ class Repositroy extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetProgramsModel>> getPrograms() async {
-    final result = await baseRemoteDataSource.getPrograms();
+  Future<Either<Failure, GetProgramsModel>> getPrograms(
+      {required bool isFilter, String? title}) async {
+    final result = await baseRemoteDataSource.getPrograms(
+      isFilter: isFilter,
+      title: title
+    );
     try {
       return Right(result);
     } on ServerException catch (e) {

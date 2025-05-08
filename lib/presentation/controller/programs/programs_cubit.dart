@@ -1,4 +1,3 @@
-import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
@@ -17,14 +16,21 @@ class ProgramsCubit extends Cubit<ProgramsState> {
       required this.getProgramQuizzesUsingProgramIdUsecase})
       : super(ProgramsInitial());
   static ProgramsCubit get(context) => BlocProvider.of(context);
-
+  final TextEditingController searchController = TextEditingController();
   GetProgramEntities? getProgramEntities;
   GetProgramsUseCase getProgramsUseCase;
   bool getProgramsLoader = false;
-  void getPrograms() async {
+  void getPrograms({
+    required bool isFilter,
+    String? title,
+  }) async {
     getProgramsLoader = true;
     emit(GetProgramsLoadingState());
-    var res = await getProgramsUseCase.call(parameter: NoParameter());
+    var res = await getProgramsUseCase.call(
+        parameter: GetProgramsParameters(
+      isFilter: isFilter,
+      title: title,
+    ));
     res.fold(
       (l) {
         getProgramsLoader = false;

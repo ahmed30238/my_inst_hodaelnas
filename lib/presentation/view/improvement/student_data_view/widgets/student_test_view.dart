@@ -19,7 +19,7 @@ class StudentTest extends StatelessWidget {
       itemBuilder: (context, index) => TestAndDeliveryScreenContainer(
         containerChild: TestContainerContentWidget(
           titleText: "${list?[index].programId ?? ""}",
-          status: "${list[0].programId ?? ""}",
+          status: "${list[index].programId ?? ""}",
         ),
       ),
       itemCount: list?.length ?? 0,

@@ -21,7 +21,9 @@ class CreateTestFromBegininng extends StatefulWidget {
 class _CreateTestFromBegininngState extends State<CreateTestFromBegininng> {
   @override
   void initState() {
-    ProgramsCubit.get(context).getPrograms();
+    ProgramsCubit.get(context).getPrograms(
+      isFilter: false,
+    );
     super.initState();
   }
 

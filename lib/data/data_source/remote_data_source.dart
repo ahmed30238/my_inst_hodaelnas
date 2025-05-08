@@ -45,7 +45,7 @@ abstract class BaseRemoteDataSource {
   Future<LoginModel> login(String email, String password);
   Future<GetMySessionsModel> getMySesions({String? date});
   Future<GetMyStudentsModel> getMyStudents();
-  Future<GetProgramsModel> getPrograms();
+  Future<GetProgramsModel> getPrograms({required bool isFilter, String? title});
   Future<GetProgramDetailsModel> getProgramDetails({required int programId});
   Future<ShowUserProfileModel> showUserProfile({
     required int userId,
@@ -179,9 +179,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetProgramsModel> getPrograms() async {
+  Future<GetProgramsModel> getPrograms(
+      {required bool isFilter, String? title}) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getMyProgramsEndPoints,
+      path: EndPoints.getMyProgramsEndPoints(isFilter: isFilter, title: title),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");

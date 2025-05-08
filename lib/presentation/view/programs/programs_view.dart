@@ -26,7 +26,7 @@ class _ProgramsViewState extends State<ProgramsView> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   @override
   void initState() {
-    ProgramsCubit.get(context).getPrograms();
+    ProgramsCubit.get(context).getPrograms(isFilter: false);
     super.initState();
   }
 
@@ -65,10 +65,14 @@ class _ProgramsViewState extends State<ProgramsView> {
         child: Column(
           children: [
             16.ph,
-            const CustomTextFormField(
+            CustomTextFormField(
               hintText: "أكتب للبحث",
-              prefixIconWidget: PrefixSearchFormField(),
-              suffixIconWidget: SuffixMenuFormField(),
+              prefixIconWidget: const PrefixSearchFormField(),
+              suffixIconWidget: const SuffixMenuFormField(),
+              onChanged: (value) {
+                cubit.getPrograms(isFilter: true, title: value);
+              },
+              controller: cubit.searchController,
             ),
             24.ph,
             Expanded(

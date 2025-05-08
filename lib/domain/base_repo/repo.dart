@@ -44,7 +44,9 @@ abstract class BaseRepository {
       {required String email, required String password});
   Future<Either<Failure, GetMySessionsEntities>> getMySession({String? date});
   Future<Either<Failure, GetMyStudentsEntities>> getMyStudents();
-  Future<Either<Failure, GetProgramEntities>> getPrograms();
+  Future<Either<Failure, GetProgramEntities>> getPrograms(
+     {required bool isFilter, String? title}
+  );
   Future<Either<Failure, GetProgramDetailsEntities>> getProgramDetails({required int programId});
   Future<Either<Failure, ShowUserProfileEntities>> showUserProfile({
     required int userId,

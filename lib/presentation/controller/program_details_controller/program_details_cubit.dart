@@ -41,7 +41,7 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
         model: ProgramsCubit.get(context).getSessionsUsingProgramIdEntities,
       ),
       StudentTest(
-        model: getProgramDetailsEntities?.data?.quizzes,
+        model: ProgramsCubit.get(context).getProgramQuizzesUsingProgramIdEntities
       ),
       StatsArea(
         chartData: chartData,

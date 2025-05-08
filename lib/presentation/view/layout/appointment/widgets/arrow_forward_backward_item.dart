@@ -4,8 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ArrowsForwardAndBackward extends StatelessWidget {
+  final VoidCallback nextTap;
+  final VoidCallback prevTap;
   const ArrowsForwardAndBackward({
     super.key,
+    required this.nextTap,
+    required this.prevTap,
   });
 
   @override
@@ -19,7 +23,7 @@ class ArrowsForwardAndBackward extends StatelessWidget {
           width: 44.w,
           child: IconButton(
             padding: EdgeInsets.zero,
-            onPressed: () {},
+            onPressed: prevTap,
             icon: const Icon(
               Icons.arrow_back_ios_sharp,
               color: MainColors.blueMoreTextColor,
@@ -32,7 +36,7 @@ class ArrowsForwardAndBackward extends StatelessWidget {
           width: 44.w,
           child: IconButton(
             padding: EdgeInsets.zero,
-            onPressed: () {},
+            onPressed: nextTap,
             icon: const Icon(
               Icons.arrow_forward_ios_sharp,
               color: MainColors.blueMoreTextColor,
