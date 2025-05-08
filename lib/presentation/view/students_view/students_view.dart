@@ -5,7 +5,6 @@ import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
@@ -100,16 +99,16 @@ class _StudentsViewState extends State<StudentsView>
                         program:
                             "${cubit.studentsEntities?.data?[index].program?.title}",
                         onTap: () async {
-                          Navigator.pushNamed(
-                            context,
-                            RoutePaths.circularLoading,
-                          );
+                          // Navigator.pushNamed(
+                          //   context,
+                          //   RoutePaths.circularLoading,
+                          // );
                           await cubit.fetchData(
                             index: index,
                           );
-                          if (mounted) {
-                            back(context);
-                          }
+                          // if (mounted) {
+                          //   back(context);
+                          // }
                           Future.delayed(
                             Duration.zero,
                             () {

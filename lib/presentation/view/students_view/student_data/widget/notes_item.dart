@@ -7,6 +7,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
+import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
@@ -29,6 +30,8 @@ class NotesItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var cubit = StudentsCubit.get(context);
+
     var loginData = LoginDataModel.fromJson(
       jsonDecode(
         GetStorage().read(
@@ -42,12 +45,14 @@ class NotesItem extends StatelessWidget {
       direction: Axis.horizontal,
       useTextDirection: false,
       startActionPane: ActionPane(
-        extentRatio: .20,
+        extentRatio: .30,
         motion: const ScrollMotion(),
         children: [
           SlidableAction(
             autoClose: true,
-            onPressed: (context) {},
+            onPressed: (context) {
+              cubit.openSlidable();
+            },
             backgroundColor: MainColors.white,
             foregroundColor: MainColors.blueTextColor,
             label: 'مقروءة',
@@ -59,7 +64,7 @@ class NotesItem extends StatelessWidget {
         child: Container(
           height: 80.h,
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
-          color: isRead! ? MainColors.lightRed : Colors.white,
+          color: !isRead! ? MainColors.lightRed : Colors.white,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

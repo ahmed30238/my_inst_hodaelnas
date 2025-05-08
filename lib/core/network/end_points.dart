@@ -49,6 +49,8 @@ class EndPoints {
       "get/program/sessions/$programId";
   static String getprogramQuizUsingProgramId({required int programId}) =>
       "get/program/quezzes/$programId";
+  static String getProgramDetails({required int programId}) =>
+      "program/program$programId";
   static String getQuiz({required int quizId}) =>
       "home/get/quiz/details/$quizId";
   static String updateSessionAssignment({required int assignmentId}) =>

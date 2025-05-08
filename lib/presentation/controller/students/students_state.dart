@@ -18,6 +18,8 @@ class GetMyStudentsErrorState extends StudentsState {
 
 class GetMyStudentsLoadingState extends StudentsState {}
 
+class ChangeIsReadNoteState extends StudentsState {}
+
 class GetUserProfileSuccessState extends StudentsState {}
 
 class GetUserProfileErrorState extends StudentsState {

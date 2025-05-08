@@ -1,4 +1,5 @@
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
+import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/entities/get_sessions_using_program_id_entities.dart';
@@ -31,6 +32,7 @@ class ProgramsCubit extends Cubit<ProgramsState> {
       },
       (r) {
         getProgramsLoader = false;
+        // r.data[0].
         getProgramEntities = r;
         emit(GetProgramsSuccessState());
       },
@@ -85,5 +87,10 @@ class ProgramsCubit extends Cubit<ProgramsState> {
     ]);
     isLoading = false;
     emit(FetchingDataState());
+    Navigator.pushNamed(
+      arguments: getProgramEntities?.data?[index].id ?? -1,
+      context,
+      RoutePaths.programDetails,
+    );
   }
 }

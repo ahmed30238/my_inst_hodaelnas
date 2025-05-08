@@ -2,6 +2,7 @@
 import 'dart:developer';
 
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
+import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
@@ -15,8 +16,16 @@ import 'package:eazifly/domain/use_cases/get_user_quizzes_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_sessions_usecase.dart';
 import 'package:eazifly/domain/use_cases/show_user_profile_usecase.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
+import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/deliveries_body.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/exam_body.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/notes_body.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/report_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
 class StudentsCubit extends Cubit<StudentsState> {
@@ -30,6 +39,7 @@ class StudentsCubit extends Cubit<StudentsState> {
   }) : super(StudentsInitial());
   static StudentsCubit get(context) => BlocProvider.of(context);
   late TabController controller;
+  List<bool> isReadNote = [];
 
   void initController(TickerProvider vsync) {
     controller = TabController(length: tabs.length, vsync: vsync)
@@ -49,11 +59,29 @@ class StudentsCubit extends Cubit<StudentsState> {
   }
 
   Future<void> openSlidable() async {
-    await slidablecontroller.openTo(.2);
+    await slidablecontroller.openTo(.3);
   }
 
   Future<void> closeSlidable() async {
     await slidablecontroller.close();
+  }
+
+  List<Widget> screens(BuildContext context) {
+    List<Widget> screens = [
+      StatsArea(
+        chartData: chartData,
+        gradientColors: gradientColors,
+      ),
+      TimeTable(
+        separatorPadding: 8.h,
+        model: StudentsCubit.get(context).getUserSessionsEntities,
+      ),
+      const ExamBodyWidget(),
+      const DeliveriesBodyWidget(),
+      const ReportBody(),
+      const NotesBodyWidget(),
+    ];
+    return screens;
   }
 
   var tabs = [
@@ -69,6 +97,13 @@ class StudentsCubit extends Cubit<StudentsState> {
   void changeNextLect() {
     isNextLect = !isNextLect;
     emit(ChangeNextLectState());
+  }
+
+  void changeIsReadNote(int index) {
+    if (isReadNote[index] == false) {
+      isReadNote[index] = true;
+    }
+    emit(ChangeIsReadNoteState());
   }
 
   //! ################################ Api #############################
@@ -213,8 +248,8 @@ class StudentsCubit extends Cubit<StudentsState> {
 
     await Future.wait([
       getUserProfile(
-        userId: student?.id ?? 0,
-        programId: studentsEntities?.data?[index].program?.id ?? 0),
+          userId: student?.id ?? 0,
+          programId: studentsEntities?.data?[index].program?.id ?? 0),
       getUserFeedBack(
         student?.id ?? 0,
       ),
