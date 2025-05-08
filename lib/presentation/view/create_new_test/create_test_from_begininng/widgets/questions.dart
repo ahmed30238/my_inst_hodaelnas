@@ -29,26 +29,26 @@ class QuestionsScreen extends StatelessWidget {
             style: MainTextStyle.boldTextStyle(fontSize: 14),
           ),
           16.ph,
-          if (cubit.chosenType.length !=
-              int.parse(cubit.numberOfQuestion.text)) ...{
-            Align(
-              alignment: Alignment.centerLeft,
-              child: SizedBox(
-                width: 62.w,
-                child: CustomMaterialButton(
-                  text: "أختر",
-                  onPressed: () {
-                    cubit.animateToPage(1);
-                  },
-                  radius: 8.r,
-                  width: 62.w,
-                  height: 29.h,
-                  color: MainColors.lightblue,
-                  textColor: MainColors.blueTextColor,
-                ),
-              ),
-            ),
-          },
+          // if (cubit.chosenType.length !=
+          //     int.parse(cubit.numberOfQuestion.text)) ...{
+          //   Align(
+          //     alignment: Alignment.centerLeft,
+          //     child: SizedBox(
+          //       width: 62.w,
+          //       child: CustomMaterialButton(
+          //         text: "أختر",
+          //         onPressed: () {
+                   
+          //         },
+          //         radius: 8.r,
+          //         width: 62.w,
+          //         height: 29.h,
+          //         color: MainColors.lightblue,
+          //         textColor: MainColors.blueTextColor,
+          //       ),
+          //     ),
+          //   ),
+          // },
           //! added question
           BlocBuilder(
             bloc: cubit,
@@ -89,8 +89,10 @@ class QuestionsScreen extends StatelessWidget {
                 color: MainColors.blueTextColor,
                 textSize: 16,
                 radius: 16.r,
-                text: "أضافة سوال أخر",
-                onPressed: () {},
+                text: "أضافة سوال",
+                onPressed: () {
+                   cubit.animateToPage(1);
+                },
               ),
             ),
           }

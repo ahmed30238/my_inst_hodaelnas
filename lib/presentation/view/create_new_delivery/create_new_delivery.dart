@@ -21,7 +21,7 @@ class CreateNewDelivery extends StatelessWidget {
       bloc: cubit,
       builder: (context, state) => Scaffold(
         appBar: CustomAppBar(
-          mainTitle: "إنشاء إختبار  جديد",
+          mainTitle: "إنشاء تسليم  جديد",
           leadingText: "الإختبارات",
           isCenterTitle: true,
           onLeadinTap: cubit.stepperIndex > 0

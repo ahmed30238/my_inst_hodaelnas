@@ -19,62 +19,62 @@ class LectureAssignment extends StatelessWidget {
       children: [
         24.ph,
         Column(
-              children: [
-                24.ph,
-                TitledFormFieldItem(
-                  titleText: "عنوان التسليم",
-                  formfieldHintText: "مثال : ",
-                  controller: cubit.assignmentAddressController,
-                  iconWidget: 0.ph,
-                  validator: customValidation,
-                  enabledBorder: const UnderlineInputBorder(),
-                  focusedBorder: const UnderlineInputBorder(),
-                ),
-                20.ph,
-                TitledFormFieldItem(
-                  maxLines: 4,
-                  titleText: "نص التسليم",
-                  formfieldHintText: "مثال : ",
-                  iconWidget: 0.ph,
-                  validator: customValidation,
-                  // controller: cubit.assignmentTextController,
-                  enabledBorder: const UnderlineInputBorder(),
-                  focusedBorder: const UnderlineInputBorder(),
-                ),
-                20.ph,
-                TitledFormFieldItem(
-                  // enabled: false,
-                  titleText: "الموعد النهائي للتسليم",
-                  formfieldHintText: "مثال : ",
-                  controller: cubit.deadlineController,
-                  validator: customValidation,
-                  iconWidget: 0.ph,
-                  suffIcon: InkWell(
-                    onTap: () {
-                      showModalSheet(
-                        context,
-                        widget: CalendarDatePicker(
-                          initialDate: DateTime.now(),
-                          firstDate: DateTime.now(),
-                          lastDate: DateTime(2030),
-                          onDateChanged: (value) {
-                            var formattedDate = formatDate(value);
-                            cubit.deadlineController.text =
-                                formattedDate.toString().substring(0, 11);
-                          },
-                        ),
-                      );
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: SvgPicture.asset(
-                        MyImages.calender,
-                      ),
+          children: [
+            24.ph,
+            TitledFormFieldItem(
+              titleText: "عنوان التسليم",
+              formfieldHintText: "مثال : ",
+              controller: cubit.assignmentAddressController,
+              iconWidget: 0.ph,
+              validator: customValidation,
+              enabledBorder: const UnderlineInputBorder(),
+              focusedBorder: const UnderlineInputBorder(),
+            ),
+            20.ph,
+            TitledFormFieldItem(
+              maxLines: 4,
+              titleText: "نص التسليم",
+              formfieldHintText: "مثال : ",
+              iconWidget: 0.ph,
+              validator: customValidation,
+              // controller: cubit.assignmentTextController,
+              enabledBorder: const UnderlineInputBorder(),
+              focusedBorder: const UnderlineInputBorder(),
+            ),
+            20.ph,
+            TitledFormFieldItem(
+              // enabled: false,
+              titleText: "الموعد النهائي للتسليم",
+              formfieldHintText: "مثال : ",
+              controller: cubit.deadlineController,
+              validator: customValidation,
+              iconWidget: 0.ph,
+              suffIcon: InkWell(
+                onTap: () {
+                  showModalSheet(
+                    context,
+                    widget: CalendarDatePicker(
+                      initialDate: DateTime.now(),
+                      firstDate: DateTime.now(),
+                      lastDate: DateTime(2030),
+                      onDateChanged: (value) {
+                        var formattedDate = formatDate(value);
+                        cubit.deadlineController.text =
+                            formattedDate.toString().substring(0, 11);
+                      },
                     ),
+                  );
+                },
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: SvgPicture.asset(
+                    MyImages.calender,
                   ),
                 ),
-              ],
+              ),
             ),
+          ],
+        ),
         const Spacer(),
         CustomElevatedButton(
           text: "التالي",
