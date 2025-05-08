@@ -6,6 +6,7 @@ import 'package:eazifly/core/network/end_points.dart';
 import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
 import 'package:eazifly/data/models/destroy_availibilty_time_model.dart';
+import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_program_quizzes_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
@@ -44,7 +45,8 @@ abstract class BaseRemoteDataSource {
   Future<LoginModel> login(String email, String password);
   Future<GetMySessionsModel> getMySesions({String? date});
   Future<GetMyStudentsModel> getMyStudents();
-  Future<GetProgramsModel> getPrograms();
+  Future<GetProgramsModel> getPrograms({required bool isFilter, String? title});
+  Future<GetProgramDetailsModel> getProgramDetails({required int programId});
   Future<ShowUserProfileModel> showUserProfile({
     required int userId,
     required int programId,
@@ -177,9 +179,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetProgramsModel> getPrograms() async {
+  Future<GetProgramsModel> getPrograms(
+      {required bool isFilter, String? title}) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getMyProgramsEndPoints,
+      path: EndPoints.getMyProgramsEndPoints(isFilter: isFilter, title: title),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
@@ -671,6 +674,24 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return InstructorAvailabilityModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetProgramDetailsModel> getProgramDetails(
+      {required int programId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getProgramDetails(programId: programId),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetProgramDetailsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

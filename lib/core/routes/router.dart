@@ -4,7 +4,7 @@ import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
-import 'package:eazifly/presentation/controller/courses/courese_cubit.dart';
+import 'package:eazifly/presentation/controller/program_details_controller/program_details_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_delivery/createnewdelivery_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
@@ -43,7 +43,7 @@ import 'package:eazifly/presentation/view/lecture/lecture_details_view/lecture_d
 import 'package:eazifly/presentation/view/lecture/lecture_report_view/lecture_report_view.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_view.dart';
 import 'package:eazifly/presentation/view/notification/notification_view.dart';
-import 'package:eazifly/presentation/view/programs/course_view/course_view.dart';
+import 'package:eazifly/presentation/view/programs/program_details_view/program_details_view.dart';
 import 'package:eazifly/presentation/view/programs/programs_view.dart';
 import 'package:eazifly/presentation/view/settings/settings.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
@@ -145,11 +145,16 @@ class AppRouter {
         return createRoute(
           const ImprovementScreen(),
         );
-      case RoutePaths.courseView:
+      case RoutePaths.programDetails:
+        int programId = settings.arguments as int;
         return createRoute(
           BlocProvider(
-            create: (context) => CoureseCubit(),
-            child: const CourseView(),
+            create: (context) => ProgramDetailsCubit(
+              getProgramDetailsUsecase: sl(),
+            ),
+            child: ProgramDetailsView(
+              programId: programId,
+            ),
           ),
         );
       case RoutePaths.chatsViewPath:

@@ -1,5 +1,4 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:flutter/material.dart';
@@ -19,16 +18,11 @@ class CalenderTimeTableItem extends StatelessWidget {
   Widget build(BuildContext context) {
     var cubit = AppointmentsCubit.get(context);
 
-    final next7Days = getNext7Days();
-    final next7DayNames = getNext7DayNames();
     return InkWell(
       onTap: () {
         cubit.changCalenderIndex(index);
         cubit.getSessionsByDate(
-          date: next7Days[index].toString().substring(
-                0,
-                11,
-              ),
+          date: cubit.next7Days[index].toString().substring(0, 11),
         );
       },
       child: Container(
@@ -45,7 +39,7 @@ class CalenderTimeTableItem extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              next7DayNames[index].substring(0, 3),
+              cubit.next7DayNames[index].substring(0, 3),
               style: GoogleFonts.tajawal().copyWith(
                 fontSize: 11,
                 color: isSelected
@@ -56,7 +50,7 @@ class CalenderTimeTableItem extends StatelessWidget {
             ),
             2.ph,
             Text(
-              "${next7Days[index].day}",
+              "${cubit.next7Days[index].day}",
               style: GoogleFonts.tajawal().copyWith(
                 fontSize: 14,
                 color: isSelected

@@ -22,7 +22,9 @@ class _CreateTestFromQuestionsBankState
     extends State<CreateTestFromQuestionsBank> {
   @override
   void initState() {
-    ProgramsCubit.get(context).getPrograms();
+    ProgramsCubit.get(context).getPrograms(
+      isFilter: false
+    );
     super.initState();
   }
 

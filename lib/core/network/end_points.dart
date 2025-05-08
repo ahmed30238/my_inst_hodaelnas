@@ -4,7 +4,9 @@ class EndPoints {
   static String getMySesionsByDateEndPoints({String? date}) =>
       "my-sessions?date=$date";
   static const getMyStudentsEndPoints = "my-students";
-  static const getMyProgramsEndPoints = "my-programs";
+  static String getMyProgramsEndPoints(
+          {String? title, required bool isFilter}) =>
+      !isFilter ? "my-programs" : "my-programs?title=$title";
   static const getUserAssignment = "get/users/assignments";
   static String getUserSession({
     required userId,
@@ -49,6 +51,8 @@ class EndPoints {
       "get/program/sessions/$programId";
   static String getprogramQuizUsingProgramId({required int programId}) =>
       "get/program/quezzes/$programId";
+  static String getProgramDetails({required int programId}) =>
+      "program/program$programId";
   static String getQuiz({required int quizId}) =>
       "home/get/quiz/details/$quizId";
   static String updateSessionAssignment({required int assignmentId}) =>

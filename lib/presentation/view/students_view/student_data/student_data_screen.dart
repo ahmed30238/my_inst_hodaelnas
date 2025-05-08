@@ -1,6 +1,5 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
-import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/component/under_list_container_btn.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
@@ -8,14 +7,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
-import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
-import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/student_profile_image.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/deliveries_body.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/exam_body.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/notes_body.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/report_body.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/row_text.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/row_text_loader.dart';
 import 'package:flutter/material.dart' hide Badge;
@@ -43,20 +35,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
     var cubit = StudentsCubit.get(context);
     var user = cubit.userProfileEntities?.data?.user;
 
-    List<Widget> screens = [
-      StatsArea(
-        chartData: chartData,
-        gradientColors: gradientColors,
-      ),
-      TimeTable(
-        separatorPadding: 8.h,
-        model: StudentsCubit.get(context).getUserSessionsEntities,
-      ),
-      const ExamBodyWidget(),
-      const DeliveriesBodyWidget(),
-      const ReportBody(),
-      const NotesBodyWidget(),
-    ];
+
 
     return Scaffold(
       appBar: CustomAppBar(
@@ -154,7 +133,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                 8.ph,
                 BlocBuilder(
                   bloc: cubit,
-                  builder: (context, state) => screens[cubit.controller.index],
+                  builder: (context, state) => cubit.screens(context)[cubit.controller.index],
                 ),
               ],
             ),

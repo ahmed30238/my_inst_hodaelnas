@@ -60,7 +60,10 @@ class _AppointmentViewState extends State<AppointmentView> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const ArrowsForwardAndBackward(),
+                   ArrowsForwardAndBackward(
+                    nextTap: () => cubit.incrementCalenderIndex(),
+                    prevTap: () => cubit.decrementCalenderIndex(),
+                   ),
                   TextedContainer(
                     radius: 16.r,
                     width: 86.w,
@@ -84,11 +87,11 @@ class _AppointmentViewState extends State<AppointmentView> {
                           itemBuilder: (context, index) {
                             bool isSelected = cubit.index == index;
                             return InkWell(
-                              // onTap: () {
+                              onTap: () {
                          
-                              //   // HomePageCubit.get(context)
-                              //   //     .getSessionsByDate(date: "2025-03-28");
-                              // },
+                                // HomePageCubit.get(context)
+                                //     .getSessionsByDate(date: "2025-03-28");
+                              },
                               child: CalenderTimeTableItem(
                                 index: index,
                                 isSelected: isSelected,

@@ -14,6 +14,7 @@ import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart'
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
+import 'package:eazifly/domain/entities/get_program_details_entities.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
@@ -43,7 +44,10 @@ abstract class BaseRepository {
       {required String email, required String password});
   Future<Either<Failure, GetMySessionsEntities>> getMySession({String? date});
   Future<Either<Failure, GetMyStudentsEntities>> getMyStudents();
-  Future<Either<Failure, GetProgramEntities>> getPrograms();
+  Future<Either<Failure, GetProgramEntities>> getPrograms(
+     {required bool isFilter, String? title}
+  );
+  Future<Either<Failure, GetProgramDetailsEntities>> getProgramDetails({required int programId});
   Future<Either<Failure, ShowUserProfileEntities>> showUserProfile({
     required int userId,
     required int programId,
@@ -117,5 +121,6 @@ abstract class BaseRepository {
       destroyAvailabilityTime({required int timeSlotId});
   Future<Either<Failure, InstructorAvailabilityEntities>>
       instructorAvailability({required PostAvailabilityTimeDataToJson data});
+
 }
 

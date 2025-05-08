@@ -26,7 +26,7 @@ class _ProgramsViewState extends State<ProgramsView> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   @override
   void initState() {
-    ProgramsCubit.get(context).getPrograms();
+    ProgramsCubit.get(context).getPrograms(isFilter: false);
     super.initState();
   }
 
@@ -60,62 +60,57 @@ class _ProgramsViewState extends State<ProgramsView> {
           ),
         ],
       ),
-      body: Stack(
-        children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              children: [
-                16.ph,
-                const CustomTextFormField(
-                  hintText: "أكتب للبحث",
-                  prefixIconWidget: PrefixSearchFormField(),
-                  suffixIconWidget: SuffixMenuFormField(),
-                ),
-                24.ph,
-                Expanded(
-                  child: BlocBuilder(
-                    bloc: cubit,
-                    builder: (context, state) => cubit.getProgramsLoader
-                        ? SizedBox(
-                            height: 600.h,
-                            child: ListView.separated(
-                              itemBuilder: (context, index) {
-                                return const TeacherProgramContainerShimmer();
-                              },
-                              itemCount: 4,
-                              separatorBuilder: (context, index) => 12.ph,
-                            ),
-                          )
-                        : ListView.separated(
-                            itemBuilder: (context, index) {
-                              return TeacherProgramContainer(
-                                model: cubit.getProgramEntities,
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: Column(
+          children: [
+            16.ph,
+            CustomTextFormField(
+              hintText: "أكتب للبحث",
+              prefixIconWidget: const PrefixSearchFormField(),
+              suffixIconWidget: const SuffixMenuFormField(),
+              onChanged: (value) {
+                cubit.getPrograms(isFilter: true, title: value);
+              },
+              controller: cubit.searchController,
+            ),
+            24.ph,
+            Expanded(
+              child: BlocBuilder(
+                bloc: cubit,
+                builder: (context, state) => cubit.getProgramsLoader
+                    ? SizedBox(
+                        height: 600.h,
+                        child: ListView.separated(
+                          itemBuilder: (context, index) {
+                            return const TeacherProgramContainerShimmer();
+                          },
+                          itemCount: 4,
+                          separatorBuilder: (context, index) => 12.ph,
+                        ),
+                      )
+                    : ListView.separated(
+                        itemBuilder: (context, index) {
+                          return TeacherProgramContainer(
+                            model: cubit.getProgramEntities,
+                            index: index,
+                            onTap: () async {
+                              await cubit.fetchData(
+                                context: context,
                                 index: index,
-                                onTap: () async {
-                                  await cubit.fetchData(
-                                    context: context,
-                                    index: index,
-                                  );
-                                  Navigator.pushNamed(
-                                    context,
-                                    RoutePaths.courseView,
-                                  );
-                                },
-                                width: double.infinity,
-                                elevation: 0,
                               );
                             },
-                            itemCount:
-                                cubit.getProgramEntities?.data?.length ?? 0,
-                            separatorBuilder: (context, index) => 12.ph,
-                          ),
-                  ),
-                )
-              ],
-            ),
-          ),
-        ],
+                            width: double.infinity,
+                            elevation: 0,
+                          );
+                        },
+                        itemCount: cubit.getProgramEntities?.data?.length ?? 0,
+                        separatorBuilder: (context, index) => 12.ph,
+                      ),
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
