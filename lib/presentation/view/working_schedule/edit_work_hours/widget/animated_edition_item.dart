@@ -1,3 +1,6 @@
+import 'dart:developer';
+
+import 'package:eazifly/core/enums/week_days_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -68,6 +71,15 @@ class AnimatedEditionItem extends StatelessWidget {
                                   cubit.dayAppointmentList[dayIndex][index];
                               return cubit.dayAppointmentList[dayIndex].map(
                                 (e) {
+                                  log(WeekDaysEnum
+                                      .values[dayIndex].requestValue);
+                                  // log("current appointment ${currentAppointment.startTime} ${currentAppointment.endTime}"
+                                  // cubit.fillAvailability(
+                                  //     day: WeekDaysEnum
+                                  //         .values[dayIndex].requestValue,
+                                  //     dayIndex: dayIndex,
+                                  //     startTime: e.startTime ?? "",
+                                  //     endTime: e.endTime ?? "");
                                   return ScheduleRow(
                                     overlapValidation:
                                         TimeSlotValidator.hasOverlap(
@@ -132,6 +144,13 @@ class AnimatedEditionItem extends StatelessWidget {
                       context,
                       isEditable: true,
                     );
+                    cubit.fillAvailability(
+                      day: WeekDaysEnum.values[dayIndex].requestValue,
+                      dayIndex: dayIndex,
+                      slotIndex: index,
+                      // startTime: startTime,
+                      // endTime: endTime,
+                    );
                   },
                 ),
               ),
@@ -156,7 +175,10 @@ class AnimatedEditionItem extends StatelessWidget {
   }
 }
 
-bool timeDiffValidation({required String startTime, required String endTime}) {
+bool timeDiffValidation({
+  required String startTime,
+  required String endTime,
+}) {
   String timeString = startTime;
   List<String> parts = timeString.split(':');
   String e = endTime;

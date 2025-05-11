@@ -1,11 +1,11 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
+import 'package:eazifly/core/enums/week_days_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_state.dart';
 import 'package:eazifly/presentation/view/working_schedule/edit_work_hours/widget/animated_edition_item.dart';
-import 'package:eazifly/presentation/view/working_schedule/widget/dummy_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -49,12 +49,12 @@ class EditWorkHours extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) => AnimatedEditionItem(
                     index: index, // should be item index not day index
-                    day: weekDaysList[index],
+                    day: WeekDaysEnum.values[index].title,
                     freeDay: cubit.dayAppointmentList[index].isEmpty,
                     dayIndex: index,
                   ),
                   separatorBuilder: (context, index) => 5.ph,
-                  itemCount: weekDaysList.length,
+                  itemCount: WeekDaysEnum.values.length,
                 ),
               );
             },
