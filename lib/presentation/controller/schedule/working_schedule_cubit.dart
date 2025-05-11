@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -13,6 +14,7 @@ import 'package:eazifly/presentation/view/working_schedule/widget/schedule_row.d
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:quick_log/quick_log.dart';
 
 class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
   WorkingScheduleCubit({
@@ -38,6 +40,7 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     VoidCallback? onEndTimeTap,
     bool isEditable = true,
   }) {
+    log("$dayIndex");
     ScheduleRow scheduleRow = ScheduleRow(
       overlapValidation: false,
       isValid: true,
@@ -55,38 +58,37 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     return dayAppointmentList;
   }
 
-  void editStartTime(BuildContext context, int dayIndex, int index) {
-    var times = generateTimeSlots24Hour();
-    dayAppointmentList[dayIndex][index].startTime = vvv(times[startTimeIndex]);
-    emit(EditStartTime());
-  }
-
-  void editEndTime(BuildContext context, int dayIndex, int index) {
-    var times = generateTimeSlots24Hour();
-
-    dayAppointmentList[dayIndex][index].endTime = vvv(times[startTimeIndex]);
-    emit(EditEndTime());
-  }
-
-  void removeLastItem(int dayIndex, int index) {
-    dayAppointmentList[dayIndex].removeAt(index);
-    print(index);
-    emit(RemoveFromList());
-  }
-
-  String vvv(String time) {
-    String selectedTime = time;
-    emit(AddToList());
-    return selectedTime;
-  }
-
-  int startTimeIndex = 0;
-  void changeStartTimeIndex(int index) {
-    startTimeIndex = index;
-    emit(ChangeStartTimeIndex());
-  }
-
+  Logger logger = const Logger("schedule Logger");
   //! ########################## API ###############################
+  List<DayAvailabilityToJson> availability = [];
+  List<TimeSlotToJson> timeSlots = [];
+  fillTimeSlots() {
+    timeSlots.add(
+      TimeSlotToJson(
+        startTime: "startTime",
+        endTime: "endTime",
+      ),
+    );
+  }
+
+  fillAvailability({
+    required String day,
+    required int dayIndex,
+    required int slotIndex,
+  }) {
+    availability.add(
+      DayAvailabilityToJson(
+        day: day,
+        timeSlots: List.generate(
+          dayAppointmentList[dayIndex].length,
+          (index) => TimeSlotToJson(
+            startTime: dayAppointmentList[dayIndex][slotIndex].startTime ?? "e",
+            endTime: dayAppointmentList[dayIndex][slotIndex].startTime ?? "e",
+          ),
+        ),
+      ),
+    );
+  }
 
   InstructorAvailabilityEntities? instructorAvailabilityEntities;
   InstructorAvailabilityUsecase instructorAvailabilityUsecase;
@@ -96,16 +98,9 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
         GetStorage().read(StorageEnum.loginModel.name),
       ),
     );
+
     emit(InstructorAvailabilityLoadingState());
-    List<TimeSlotToJson> timeSlots = [
-      TimeSlotToJson(
-        startTime: "09:00",
-        endTime: "12:00",
-      ),
-    ];
-    List<DayAvailabilityToJson> availability = [
-      DayAvailabilityToJson(day: "Monday", timeSlots: timeSlots),
-    ];
+
     instructorAvailabilityUsecase
         .call(
       parameter: InstructorAvailabilityParameters(
@@ -128,6 +123,36 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     });
   }
 
+  void editStartTime(BuildContext context, int dayIndex, int index) {
+    var times = generateTimeSlots24Hour();
+    dayAppointmentList[dayIndex][index].startTime = vvv(times[startTimeIndex]);
+    emit(EditStartTime());
+  }
+
+  void editEndTime(BuildContext context, int dayIndex, int index) {
+    var times = generateTimeSlots24Hour();
+    dayAppointmentList[dayIndex][index].endTime = vvv(times[startTimeIndex]);
+    emit(EditEndTime());
+  }
+
+  void removeLastItem(int dayIndex, int index) {
+    dayAppointmentList[dayIndex].removeAt(index);
+    print(index);
+    emit(RemoveFromList());
+  }
+
+  String vvv(String time) {
+    String selectedTime = time;
+    emit(AddToList());
+    return selectedTime;
+  }
+
+  int startTimeIndex = 0;
+  void changeStartTimeIndex(int index) {
+    startTimeIndex = index;
+    emit(ChangeStartTimeIndex());
+  }
+
   DestroyAvailabilityTimeEntities? destroyAvailabilityTimeEntities;
   DestroyAvailabilityTimeUsecase destroyAvailabilityTimeUsecase;
   void destroyAvailabilityTime() {
@@ -135,7 +160,6 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
         .call(
       parameter: DestroyAvailabilityTimeParameters(
         timeSlotId: 2,
-        // timeSlotId: dayAppointmentList[dayIndex][index].timeSlotId,
       ),
     )
         .then((value) {
@@ -149,5 +173,11 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
         },
       );
     });
+  }
+
+  @override
+  Future<void> close() {
+    // TODO: implement close
+    return super.close();
   }
 }
