@@ -75,13 +75,13 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     availability.clear(); // مهم جداً تنظف الأول
 
     List<String> weekDays = [
+      "Saturday",
+      "Sunday",
       "Monday",
       "Tuesday",
       "Wednesday",
       "Thursday",
       "Friday",
-      "Saturday",
-      "Sunday"
     ];
 
     for (int i = 0; i < dayAppointmentList.length; i++) {
