@@ -60,9 +60,9 @@ Future<dynamic> studentDataTitleBottomSheet(BuildContext context) {
               child: CustomElevatedButton(
                 text: "عرض",
                 color: MainColors.blueTextColor,
-                elevatedButtonheight: 48.h,
+                height: 48.h,
                 radius: 16.r,
-                elevatedButtonWidth: 311.w,
+                width: 311.w,
                 onPressed: () {},
               ),
             ),

@@ -4,12 +4,15 @@ import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
+import 'package:eazifly/presentation/view/lecture/widgets/cancel_session_bottom_sheet_widget.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_data_item.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_link_item.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_stats_row.dart';
@@ -38,6 +41,7 @@ class _LectureViewState extends State<LectureView>
   fetchData() async {
     StudentsCubit.get(context).initController(this);
     StudentsCubit.get(context).initslidablecontroller(this);
+
     // HomePageCubit.get(context).getSessions();
     // var student =  StudentsCubit.get(context).studentsEntities?.data;
     // await StudentsCubit.get(context).getUserProfile(
@@ -65,6 +69,7 @@ class _LectureViewState extends State<LectureView>
     );
     fetchData();
     LectureCubit.get(context).initController(this);
+    LectureCubit.get(context).getCancelSessionReason();
 
     super.initState();
   }
@@ -103,26 +108,56 @@ class _LectureViewState extends State<LectureView>
           ),
           16.ph,
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: CustomElevatedButton(
-              text: widget.isFinishedLecture!
-                  ? "كتابة التقرير"
-                  : "التوجهة الي المحاضرة",
-              onPressed: widget.isFinishedLecture!
-                  ? () =>
-                      Navigator.pushNamed(context, RoutePaths.lectureReportView)
-                  // showModalSheet(
-                  //       isFixedSize: true,
-                  //       minHeight: 552.h,
-                  //       context,
-                  //       widget: const TeacherReportBottomSheetDesign(),
-                  //     )
-                  : () => Navigator.pushNamed(
-                      context, RoutePaths.lectureDetailsView),
-              elevatedButtonheight: 42.h,
-              color: MainColors.blueTextColor,
-              radius: 16.r,
-            ),
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            child: !widget.isFinishedLecture!
+                ? Row(
+                    children: [
+                      CustomElevatedButton(
+                        text: "الغاء المحاضرة",
+                        borderColor: MainColors.blueTextColor,
+                        onPressed: () async {
+                          showModalSheet(
+                            isFixedSize: true,
+                            minHeight: 405.h,
+                            context,
+                            widget: BlocProvider.value(
+                              value: cubit,
+                              child:
+                                  CancelSessionBottomSheetWidget(cubit: cubit),
+                            ),
+                          );
+                        },
+                        textStyle: MainTextStyle.mediumTextStyle(
+                          fontSize: 14,
+                          color: MainColors.blueTextColor,
+                        ),
+                        height: 42.h,
+                        width: 123.w,
+                        color: MainColors.white,
+                        radius: 16.r,
+                      ),
+                      12.pw,
+                      CustomElevatedButton(
+                        width: 208.w,
+                        text: "التوجهة الي المحاضرة",
+                        onPressed: () => Navigator.pushNamed(
+                          context,
+                          RoutePaths.lectureDetailsView,
+                        ),
+                        height: 42.h,
+                        color: MainColors.blueTextColor,
+                        radius: 16.r,
+                      ),
+                    ],
+                  )
+                : CustomElevatedButton(
+                    text: "كتابة التقرير",
+                    onPressed: () => Navigator.pushNamed(
+                        context, RoutePaths.lectureReportView),
+                    height: 42.h,
+                    color: MainColors.blueTextColor,
+                    radius: 16.r,
+                  ),
           ),
           20.ph,
           const StudentsChangeItem(),

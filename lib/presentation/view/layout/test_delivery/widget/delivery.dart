@@ -43,8 +43,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
                     containerChild: DeliveryContainerContentWidget(
                       status: datum?.status ?? "",
                       titleText: datum?.status ?? "",
-                      numberOfQuestion: "3",
-                      numberofStudents: "9",
+                      studentName: "اسم الطالب",
                     ),
                   ),
                 );

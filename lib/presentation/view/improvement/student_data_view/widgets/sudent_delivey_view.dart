@@ -27,8 +27,9 @@ class _StudentDeliveriesState extends State<StudentDeliveries> {
       itemBuilder: (context, index) => const TestAndDeliveryScreenContainer(
         containerChild: DeliveryContainerContentWidget(
           status: "s",
-          numberOfQuestion: "",
-          numberofStudents: "",
+          studentName: "اسم الطالب",
+          // numberOfQuestion: "",
+          // numberofStudents: "",
           titleText: "",
         ),
       ),

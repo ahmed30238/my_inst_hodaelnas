@@ -66,8 +66,8 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
         Align(
           alignment: Alignment.bottomCenter,
           child: CustomElevatedButton(
-            elevatedButtonWidth: 188.w,
-            elevatedButtonheight: 39.h,
+            width: 188.w,
+            height: 39.h,
             text: "",
             radius: 32.r,
             onPressed: cubit.controller.index == 0

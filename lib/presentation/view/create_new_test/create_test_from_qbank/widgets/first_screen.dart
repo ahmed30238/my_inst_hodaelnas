@@ -129,8 +129,8 @@ class FirstScreen extends StatelessWidget {
                     cubit.incrementStepperIndex();
                   },
                   text: "التالي",
-                  elevatedButtonheight: 46.h,
-                  elevatedButtonWidth: 167.5,
+                  height: 46.h,
+                  width: 167.5,
                   color: MainColors.blueTextColor,
                   textColor: Colors.white,
                   radius: 16.r,
@@ -141,8 +141,8 @@ class FirstScreen extends StatelessWidget {
                     cubit.regenerateQuiz();
                   },
                   text: "اعادة الاختيار",
-                  elevatedButtonheight: 46.h,
-                  elevatedButtonWidth: 167.5,
+                  height: 46.h,
+                  width: 167.5,
                   color: MainColors.white,
                   textColor: MainColors.blueTextColor,
                   radius: 16.r,

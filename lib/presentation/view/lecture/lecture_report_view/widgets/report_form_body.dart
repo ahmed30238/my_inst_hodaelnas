@@ -44,8 +44,8 @@ class ReportFormBody extends StatelessWidget {
         const Spacer(),
         CustomElevatedButton(
           color: MainColors.blueTextColor,
-          elevatedButtonWidth: 343.w,
-          elevatedButtonheight: 48.h,
+          width: 343.w,
+          height: 48.h,
           radius: 16.r,
           text: "التالي",
           onPressed: () {
@@ -75,7 +75,7 @@ class ReportFormBody extends StatelessWidget {
                         CustomElevatedButton(
                           color: MainColors.blueTextColor,
                           radius: 16.r,
-                          elevatedButtonWidth: 167.5.w,
+                          width: 167.5.w,
                           text: "نعم",
                           onPressed: () {
                             back(context);
@@ -88,7 +88,7 @@ class ReportFormBody extends StatelessWidget {
                         CustomElevatedButton(
                           color: MainColors.blueTextColor,
                           radius: 16.r,
-                          elevatedButtonWidth: 167.5.w,
+                          width: 167.5.w,
                           text: "لا",
                           onPressed: () {
                             back(context);

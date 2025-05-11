@@ -21,7 +21,7 @@ class CreateNewDelivery extends StatelessWidget {
       bloc: cubit,
       builder: (context, state) => Scaffold(
         appBar: CustomAppBar(
-          mainTitle: "إنشاء إختبار  جديد",
+          mainTitle: "إنشاء تسليم  جديد",
           leadingText: "الإختبارات",
           isCenterTitle: true,
           onLeadinTap: cubit.stepperIndex > 0
@@ -51,7 +51,7 @@ class CreateNewDelivery extends StatelessWidget {
               Expanded(child: cubit.testScreens[cubit.stepperIndex]),
               8.ph,
               CustomElevatedButton(
-                elevatedButtonWidth: 343.w,
+                width: 343.w,
                 text: cubit.stepperIndex != 2 ? "التالي" : "نشر",
                 onPressed: cubit.postSessionAssignmentLoader
                     ? () {}

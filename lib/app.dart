@@ -33,7 +33,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(
             create: (context) => HomePageCubit(
                   getMySessionsUsecase: sl(),
-                  postCancelSessionUsecase: sl(),
+                  // postCancelSessionUsecase: sl(),
                   getProgramQuestionUsecase: sl(),
                 )),
         BlocProvider(
@@ -48,7 +48,10 @@ class MyApp extends StatelessWidget {
                   getProgramQuizzesUsingProgramIdUsecase: sl(),
                 )),
         BlocProvider(
-          create: (context) => LectureCubit(),
+          create: (context) => LectureCubit(
+            getCancelSessionReasonUsecase: sl(),
+            postCancelSessionUsecase: sl(),
+          ),
         ),
       ],
       child: ScreenUtilInit(
