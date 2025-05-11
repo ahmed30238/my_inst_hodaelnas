@@ -141,7 +141,7 @@ class _AccountDataState extends State<AccountData> {
                         CustomElevatedButton(
                           text: "نعم",
                           color: MainColors.red,
-                          elevatedButtonWidth: 110.w,
+                          width: 110.w,
                           radius: 16.r,
                           onPressed: () async {
                             await TokenUtil.clearToken().then(
@@ -158,7 +158,7 @@ class _AccountDataState extends State<AccountData> {
                         CustomElevatedButton(
                           radius: 16.r,
                           text: "لا",
-                          elevatedButtonWidth: 110.w,
+                          width: 110.w,
                           color: MainColors.greenTeal,
                           onPressed: () {
                             back(context);
@@ -176,8 +176,8 @@ class _AccountDataState extends State<AccountData> {
             },
             color: MainColors.blueTextColor,
             radius: 16.r,
-            elevatedButtonheight: 48.h,
-            elevatedButtonWidth: 343.w,
+            height: 48.h,
+            width: 343.w,
           ),
           32.ph,
         ],

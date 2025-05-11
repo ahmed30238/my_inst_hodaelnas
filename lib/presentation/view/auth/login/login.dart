@@ -142,8 +142,8 @@ class Login extends StatelessWidget {
                             cubit.tryToLogin(context);
                           }
                         : () {},
-                    elevatedButtonheight: 48.h,
-                    elevatedButtonWidth: 343.w,
+                    height: 48.h,
+                    width: 343.w,
                     color: MainColors.blueTextColor,
                     radius: 16.r,
                     child: cubit.loginLoader

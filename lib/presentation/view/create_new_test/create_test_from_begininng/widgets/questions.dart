@@ -84,8 +84,8 @@ class QuestionsScreen extends StatelessWidget {
             Align(
               alignment: Alignment.center,
               child: CustomElevatedButton(
-                elevatedButtonWidth: 149.w,
-                elevatedButtonheight: 40.h,
+                width: 149.w,
+                height: 40.h,
                 color: MainColors.blueTextColor,
                 textSize: 16,
                 radius: 16.r,

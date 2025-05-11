@@ -1,5 +1,16 @@
+import 'dart:convert';
+import 'dart:developer';
+
+import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/component/stats_area.dart';
+import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
+import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
+import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
+import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
+import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
+import 'package:eazifly/domain/use_cases/post_cancel_session_entities.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
@@ -12,9 +23,13 @@ import 'package:eazifly/presentation/view/students_view/student_data/widget/repo
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get_storage/get_storage.dart';
 
 class LectureCubit extends Cubit<LectureState> {
-  LectureCubit() : super(LectureInitial());
+  LectureCubit({
+    required this.getCancelSessionReasonUsecase,
+    required this.postCancelSessionUsecase,
+  }) : super(LectureInitial());
   static LectureCubit get(context) => BlocProvider.of(context);
   late TabController controller;
   void initController(TickerProvider vsync) {
@@ -38,7 +53,7 @@ class LectureCubit extends Cubit<LectureState> {
         create: (context) => HomePageCubit(
           getMySessionsUsecase: sl(),
           getProgramQuestionUsecase: sl(),
-          postCancelSessionUsecase: sl(),
+          // postCancelSessionUsecase: sl(),
         )..getSessions(),
         child: TimeTable(
           model: HomePageCubit.get(context).model,
@@ -61,4 +76,58 @@ class LectureCubit extends Cubit<LectureState> {
     "التقارير",
     "ملاحظات",
   ];
+  int cancelReasonIndex = 0;
+  changeCancelReasonIndex(int index) {
+    cancelReasonIndex = index;
+    emit(CancelReasonIndexState());
+  }
+
+  //! api
+  GetCancelSessionReasonUsecase getCancelSessionReasonUsecase;
+  GetCancelSessionReasonEntities? getCancelSessionReasonEntities;
+  void getCancelSessionReason() async {
+    emit(GetProgramQuestionsLoadingState());
+    var res =
+        await getCancelSessionReasonUsecase.call(parameter: NoParameter());
+    res.fold(
+      (l) {
+        emit(GetProgramQuestionsErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getCancelSessionReasonEntities = r;
+        emit(GetProgramQuestionsSuccessState());
+      },
+    );
+  }
+
+//! not used
+  PostCancelSessionEntities? postCancelSessionEntities;
+  PostCancelSessionUsecase postCancelSessionUsecase;
+  postCancelSession() async {
+    var loginData = LoginDataModel.fromJson(
+      jsonDecode(
+        GetStorage().read(StorageEnum.loginModel.name),
+      ),
+    );
+    PostCancelSessionToJson data = PostCancelSessionToJson(
+      instructorId: loginData.id ?? -1,
+      meetingSessionId: 1,
+      reasonId:
+          getCancelSessionReasonEntities?.data?[cancelReasonIndex].id ?? -1,
+    );
+    emit(GetProgramQuestionsLoadingState());
+    var res = await postCancelSessionUsecase.call(
+        parameter: PostCancelSessionParameters(data: data));
+    res.fold(
+      (l) {
+        log("cancel session error");
+        emit(GetProgramQuestionsErrorState(errorMessage: l.message));
+      },
+      (r) {
+        postCancelSessionEntities = r;
+        log("cancel session success");
+        emit(GetProgramQuestionsSuccessState());
+      },
+    );
+  }
 }

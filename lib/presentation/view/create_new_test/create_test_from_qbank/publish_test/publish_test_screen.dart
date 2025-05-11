@@ -85,7 +85,7 @@ class PublishTest extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: CustomElevatedButton(
-            elevatedButtonheight: 48.h,
+            height: 48.h,
             text: "نشر",
             onPressed: () {
               showAdaptiveDialog(

@@ -3,6 +3,7 @@ import "package:eazifly/data/repo/repo.dart";
 import "package:eazifly/domain/base_repo/repo.dart";
 import "package:eazifly/domain/use_cases/change_question_status_usecase.dart";
 import "package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart";
+import "package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart";
 import "package:eazifly/domain/use_cases/get_home_quizzes_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_sessions_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_students.dart";
@@ -82,5 +83,7 @@ class ServiceLocator {
         () => InstructorAvailabilityUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => GetProgramDetailsUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => GetCancelSessionReasonUsecase(baseRepository: sl()));
   }
 }

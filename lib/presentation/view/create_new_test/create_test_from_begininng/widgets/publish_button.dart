@@ -20,7 +20,7 @@ class PublishButton extends StatelessWidget {
       builder: (context, state) => Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: CustomElevatedButton(
-          elevatedButtonWidth: 343.w,
+          width: 343.w,
           text: "بدء وضع الأسئلة",
           onPressed: cubit.stepperIndex == 1
               ? () {
@@ -65,7 +65,7 @@ class PublishButton extends StatelessWidget {
           //         // }
           //       },
           radius: 16.r,
-          elevatedButtonheight: 48.h,
+          height: 48.h,
           color: MainColors.blueTextColor,
           child: cubit.postQuestionLoader
               ? const CircularProgressIndicator.adaptive()

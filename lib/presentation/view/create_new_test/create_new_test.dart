@@ -55,7 +55,7 @@ class CreateNewTest extends StatelessWidget {
             CustomElevatedButton(
               text: "إختيار",
               onPressed: () {},
-              elevatedButtonheight: 48.h,
+              height: 48.h,
               color: MainColors.blueTextColor,
               radius: 16.r,
             ),

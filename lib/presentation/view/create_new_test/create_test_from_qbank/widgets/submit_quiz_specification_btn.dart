@@ -21,8 +21,8 @@ class SubmitQuizSpecificatiobBtn extends StatelessWidget {
         bloc: cubit,
         builder: (context, state) {
           return CustomElevatedButton(
-            elevatedButtonWidth: 343.w,
-            elevatedButtonheight: 48.h,
+            width: 343.w,
+            height: 48.h,
             text: "إختيار",
             onPressed: cubit.postQuizLoader
                 ? () {}

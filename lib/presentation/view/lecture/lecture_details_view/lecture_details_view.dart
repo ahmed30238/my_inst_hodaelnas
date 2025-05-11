@@ -22,6 +22,7 @@ class LectureDetailsView extends StatelessWidget {
         children: [
           24.ph,
           const LectureStats(
+            horizontalPadding: 0,
             state: LectureStatesEnum.ongoing,
           ),
           12.ph,

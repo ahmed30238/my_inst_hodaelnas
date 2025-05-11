@@ -21,8 +21,8 @@ class AddAnotherAccountButton extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 32.h),
       child: CustomElevatedButton(
         color: MainColors.lightblue,
-        elevatedButtonheight: 37.h,
-        elevatedButtonWidth: 168.w,
+        height: 37.h,
+        width: 168.w,
         radius: 32.r,
         text: "",
         onPressed: () {

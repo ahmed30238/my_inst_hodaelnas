@@ -136,8 +136,8 @@ class _StudentDataViewState extends State<StudentDataView>
           Padding(
             padding: EdgeInsets.only(top: 16.h, bottom: 32.h),
             child: CustomElevatedButton(
-              elevatedButtonWidth: 121.w,
-              elevatedButtonheight: 37.h,
+              width: 121.w,
+              height: 37.h,
               radius: 32.r,
               text: "تقديم شكوي",
               onPressed: () {

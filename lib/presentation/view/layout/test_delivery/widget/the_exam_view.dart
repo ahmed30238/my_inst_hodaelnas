@@ -130,8 +130,8 @@ class ExamView extends StatelessWidget {
           CustomElevatedButton(
             text: "عرض",
             color: MainColors.blueTextColor,
-            elevatedButtonWidth: 343.w,
-            elevatedButtonheight: 48.h,
+            width: 343.w,
+            height: 48.h,
             radius: 16.r,
             onPressed: () {
               Navigator.pushNamed(context, RoutePaths.homeworkEvaluationPath);
