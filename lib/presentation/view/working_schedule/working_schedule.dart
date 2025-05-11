@@ -60,7 +60,7 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
 
   void refreshData() {
     setState(() {});
-    WorkingScheduleCubit.get(context).instructorAvailabilty();
+    WorkingScheduleCubit.get(context).sendAvailabilityData();
     // WorkingScheduleCubit.get(context).dayAppointmentList;
     print('يتم تحديث البيانات الآن');
   }

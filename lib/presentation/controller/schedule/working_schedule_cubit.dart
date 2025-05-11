@@ -71,23 +71,36 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     );
   }
 
-  fillAvailability({
-    required String day,
-    required int dayIndex,
-    required int slotIndex,
-  }) {
-    availability.add(
-      DayAvailabilityToJson(
-        day: day,
-        timeSlots: List.generate(
-          dayAppointmentList[dayIndex].length,
-          (index) => TimeSlotToJson(
-            startTime: dayAppointmentList[dayIndex][slotIndex].startTime ?? "e",
-            endTime: dayAppointmentList[dayIndex][slotIndex].startTime ?? "e",
+  void fillAvailability() {
+    availability.clear(); // مهم جداً تنظف الأول
+
+    List<String> weekDays = [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ];
+
+    for (int i = 0; i < dayAppointmentList.length; i++) {
+      if (dayAppointmentList[i].isNotEmpty) {
+        List<TimeSlotToJson> slots = dayAppointmentList[i].map((row) {
+          return TimeSlotToJson(
+            startTime: row.startTime ?? "00:00",
+            endTime: row.endTime ?? "00:00",
+          );
+        }).toList();
+
+        availability.add(
+          DayAvailabilityToJson(
+            day: weekDays[i],
+            timeSlots: slots,
           ),
-        ),
-      ),
-    );
+        );
+      }
+    }
   }
 
   InstructorAvailabilityEntities? instructorAvailabilityEntities;
@@ -121,6 +134,11 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
         },
       );
     });
+  }
+
+  void sendAvailabilityData() {
+    fillAvailability();
+    instructorAvailabilty();
   }
 
   void editStartTime(BuildContext context, int dayIndex, int index) {

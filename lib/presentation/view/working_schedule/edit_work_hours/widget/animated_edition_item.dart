@@ -144,13 +144,7 @@ class AnimatedEditionItem extends StatelessWidget {
                       context,
                       isEditable: true,
                     );
-                    cubit.fillAvailability(
-                      day: WeekDaysEnum.values[dayIndex].requestValue,
-                      dayIndex: dayIndex,
-                      slotIndex: index,
-                      // startTime: startTime,
-                      // endTime: endTime,
-                    );
+                    cubit.fillAvailability();
                   },
                 ),
               ),
