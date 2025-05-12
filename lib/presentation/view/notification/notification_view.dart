@@ -54,9 +54,7 @@ class _NotificationViewState extends State<NotificationView> {
                       }
                     },
                     child: CustomNotificationListTile(
-                      onChanged: (p0) {
-                        cubit.changeSwitchState();
-                      },
+                      onChanged: cubit.changeSwitchState,
                       // widget: cubit.turnedOn
                       //     ? SizedBox(
                       //         child: Row(
@@ -69,15 +67,13 @@ class _NotificationViewState extends State<NotificationView> {
                       //         ),
                       //       )
                       //     : 0.ph,
-                      controller: ValueNotifier(false),
                       isTurned: cubit.turnedOn,
                       iconWidget: index == 0
                           ? Row(
                               children: [
                                 CupertinoSwitch(
                                   value: cubit.turnedOn,
-                                  onChanged: (value) =>
-                                      cubit.changeSwitchState(),
+                                  onChanged: cubit.changeSwitchState,
                                 ),
                                 Icon(
                                   Icons.arrow_forward_ios,

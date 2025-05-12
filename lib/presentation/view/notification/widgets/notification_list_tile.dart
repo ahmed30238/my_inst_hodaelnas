@@ -3,6 +3,7 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -16,13 +17,13 @@ class CustomNotificationListTile extends StatelessWidget {
   final Widget? iconWidget;
   final Widget? widget;
   final Function(bool)? onChanged;
-  final ValueNotifier<bool>? controller;
+  // final ValueNotifier<bool>? controller;
   const CustomNotificationListTile({
     super.key,
     required this.icon,
     this.height,
     required this.title,
-    this.controller,
+    // this.controller,
     required this.subTitle,
     this.isWhats = false,
     this.iconWidget,
@@ -86,7 +87,7 @@ class CustomNotificationListTile extends StatelessWidget {
                   : 0.pw,
               8.pw,
               iconWidget ??
-                  CupertinoSwitch(
+                 Switch.adaptive(
                     value: isTurned,
                     onChanged: onChanged,
                   ),

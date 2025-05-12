@@ -53,15 +53,18 @@ class CreateNewDelivery extends StatelessWidget {
               CustomElevatedButton(
                 width: 343.w,
                 text: cubit.stepperIndex != 2 ? "التالي" : "نشر",
-                onPressed: cubit.postSessionAssignmentLoader
-                    ? () {}
-                    : cubit.stepperIndex == 1
-                        ? () async {
-                            await cubit.postSessionAssignment();
-                            cubit.incrementStepperIndex();
-                            cubit.clearControllers();
-                          }
-                        : () {
+                onPressed: 
+                // (){}
+                // cubit.postSessionAssignmentLoader
+                //     ? () {}
+                //     : cubit.stepperIndex == 1
+                //         ? () async {
+                //             await cubit.postSessionAssignment();
+                //             cubit.incrementStepperIndex();
+                //             cubit.clearControllers();
+                //           }
+                        // : 
+                        () {
                             cubit.stepperIndex != 2
                                 ? cubit.incrementStepperIndex()
                                 : showDialog(
@@ -75,9 +78,9 @@ class CreateNewDelivery extends StatelessWidget {
                           },
                 color: MainColors.blueTextColor,
                 radius: 16.r,
-                child: cubit.postSessionAssignmentLoader
-                    ? const CircularProgressIndicator.adaptive()
-                    : null,
+                // child: cubit.postSessionAssignmentLoader
+                //     ? const CircularProgressIndicator.adaptive()
+                //     : null,
               ),
               32.ph,
             ],
