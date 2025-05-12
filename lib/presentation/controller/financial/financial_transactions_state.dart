@@ -8,3 +8,10 @@ class GetMyRequestsErrorState extends FinancialTransactionsState {
 
   GetMyRequestsErrorState({required this.errorMessage});
 }
+class WithdrawRequestSuccessState extends FinancialTransactionsState {}
+class WithdrawRequestLoadingState extends FinancialTransactionsState {}
+class WithdrawRequestErrorState extends FinancialTransactionsState {
+  final String errorMessage;
+
+  WithdrawRequestErrorState({required this.errorMessage});
+}

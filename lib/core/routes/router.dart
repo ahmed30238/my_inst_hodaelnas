@@ -111,6 +111,7 @@ class AppRouter {
           BlocProvider(
             create: (context) => FinancialTransactionsCubit(
               getMyRequestsUsecase: sl(),
+              postWithdrawRequestUsecase: sl(),
             ),
             child: const FinancialTransaction(),
           ),
@@ -323,8 +324,12 @@ class AppRouter {
           const TransferBillScreen(),
         );
       case RoutePaths.withdrawalRequestPath:
+        var cubit = settings.arguments as FinancialTransactionsCubit;
         return createRoute(
-          const WithdrawalRequestScreen(),
+          BlocProvider.value(
+            value: cubit,
+            child: const WithdrawalRequestScreen(),
+          ),
         );
       default:
         return createRoute(

@@ -6,6 +6,8 @@ import 'package:eazifly/core/network/end_points.dart';
 import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
 import 'package:eazifly/data/models/balance/get_my_requests_model.dart';
+import 'package:eazifly/data/models/balance/post_withdraw_request_model.dart';
+import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/destroy_availibilty_time_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_program_quizzes_model.dart';
@@ -121,6 +123,8 @@ abstract class BaseRemoteDataSource {
   Future<InstructorAvailabilityModel> instructorAvailabilityTime(
       {required PostAvailabilityTimeDataToJson data});
   Future<GetMyRequestsModel> getMyRequests();
+  Future<PostWithdrawRequestModel> postWithdrawRequest(
+      {required PostWithdrawRequestToJson data});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -711,6 +715,25 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetMyRequestsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<PostWithdrawRequestModel> postWithdrawRequest(
+      {required PostWithdrawRequestToJson data}) async {
+    var response = await NetworkCall().post(
+      data: FormData.fromMap(data.toJson()),
+      path: EndPoints.postWithdrawRequest,
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return PostWithdrawRequestModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

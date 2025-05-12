@@ -26,6 +26,7 @@ import "package:eazifly/domain/use_cases/post_cancel_session_entities.dart";
 import "package:eazifly/domain/use_cases/post_question_usecase.dart";
 import "package:eazifly/domain/use_cases/post_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/post_session_assignment_usecase.dart";
+import "package:eazifly/domain/use_cases/post_withdraw_request_usecase.dart";
 import "package:eazifly/domain/use_cases/regenerate_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/show_user_profile_usecase.dart";
 import "package:eazifly/domain/use_cases/update_question_usecase.dart";
@@ -88,5 +89,7 @@ class ServiceLocator {
         () => GetCancelSessionReasonUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => GetMyRequestsUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => PostWithdrawRequestUsecase(baseRepository: sl()));
   }
 }
