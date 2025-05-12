@@ -1,10 +1,11 @@
 import 'package:eazifly/core/component/texted_container.dart';
-import 'package:eazifly/core/enums/transaction_states.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class TransactionWidget extends StatelessWidget {
-  final TransactionState state;
+  final String state;
   const TransactionWidget({
     super.key,
     required this.state,
@@ -13,14 +14,14 @@ class TransactionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     switch (state) {
-      case TransactionState.underreview:
+      case "pending":
         return TextedContainer(
           text: "جاري المراجعة",
           radius: 55.r,
           width: 102.w,
           fontSize: 12,
         );
-      case TransactionState.succeeded:
+      case "succeeded":
         return TextedContainer(
           text: "نجح",
           radius: 55.r,
@@ -30,7 +31,7 @@ class TransactionWidget extends StatelessWidget {
           textColor: MainColors.greenTeal,
           fontSize: 12,
         );
-      case TransactionState.failed:
+      case "failed":
         return TextedContainer(
           text: "فشل",
           radius: 55.r,
@@ -41,7 +42,13 @@ class TransactionWidget extends StatelessWidget {
           textColor: MainColors.red,
         );
       default:
-        return const Text("Error");
+        return Text(
+          "Error",
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 11,
+            color: MainColors.red,
+          ),
+        );
     }
   }
 }

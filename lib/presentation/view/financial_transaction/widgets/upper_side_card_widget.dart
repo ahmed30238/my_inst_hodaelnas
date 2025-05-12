@@ -38,7 +38,7 @@ class UpperSideCardWidget extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              4.ph,
+              3.ph,
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
