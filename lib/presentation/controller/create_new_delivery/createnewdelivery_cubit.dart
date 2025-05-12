@@ -1,7 +1,5 @@
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
-import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/update_session_assignment_entities.dart';
-import 'package:eazifly/domain/use_cases/post_session_assignment_usecase.dart';
 import 'package:eazifly/domain/use_cases/update_session_assignment_usecase.dart';
 import 'package:eazifly/presentation/controller/create_new_delivery/createnewdelivery_state.dart';
 import 'package:eazifly/presentation/view/create_new_delivery/widgets/chosen_program_for_exam_body.dart';
@@ -12,7 +10,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CreatenewdeliveryCubit extends Cubit<CreatenewdeliveryState> {
   CreatenewdeliveryCubit({
-    required this.postSessionAssignmentUsecase,
     required this.updateSessionAssignmentUsecase,
   }) : super(CreatenewdeliveryInitial());
   static CreatenewdeliveryCubit get(context) => BlocProvider.of(context);
@@ -58,38 +55,6 @@ class CreatenewdeliveryCubit extends Cubit<CreatenewdeliveryState> {
 
   //! ############# API #############
 
-  PostSessionAssignmentUsecase postSessionAssignmentUsecase;
-  PostSessionAssignmentEntities? postSessionAssignmentEntities;
-  bool postSessionAssignmentLoader = false;
-  Future<void> postSessionAssignment() async {
-    if (formKey.currentState!.validate()) {
-      postSessionAssignmentLoader = true;
-      emit(PostSessionAssignmentLoadingState());
-      PostSessionAssignmentTojson data = PostSessionAssignmentTojson(
-        deadline: deadlineController.text,
-        meetingSessionId: 1,
-        textAr: deliveryTextController.text,
-        textEn: deliveryTextController.text,
-        titleAr: deliveryTextController.text,
-        titleEn: deliveryTextController.text,
-      );
-      var res = await postSessionAssignmentUsecase.call(
-          parameter: PostSessionAssignmentParameters(data: data));
-      res.fold(
-        (l) {
-          postSessionAssignmentLoader = false;
-
-          emit(PostSessionAssignmentErrorState(errorMessage: l.message));
-        },
-        (r) {
-          postSessionAssignmentLoader = false;
-
-          postSessionAssignmentEntities = r;
-          emit(PostSessionAssignmentSuccessState());
-        },
-      );
-    }
-  }
 
   UpdateSessionAssignmentUsecase updateSessionAssignmentUsecase;
   UpdateSessionAssignmentEntities? updateSessionAssignmentEntities;

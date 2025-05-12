@@ -80,7 +80,7 @@ class AppRouter {
         return createRoute(
           BlocProvider(
             create: (context) => CreatenewdeliveryCubit(
-                postSessionAssignmentUsecase: sl(),
+                // postSessionAssignmentUsecase: sl(),
                 updateSessionAssignmentUsecase: sl()),
             child: const CreateNewDelivery(),
           ),
@@ -282,7 +282,9 @@ class AppRouter {
       case RoutePaths.lectureReportView:
         return createRoute(
           BlocProvider(
-            create: (context) => LecturereportCubit(),
+            create: (context) => LecturereportCubit(
+              postSessionAssignmentUsecase: sl(),
+            ),
             child: const LectureReportView(),
           ),
         );

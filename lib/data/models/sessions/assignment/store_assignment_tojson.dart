@@ -23,7 +23,7 @@ class PostSessionAssignmentTojson {
         },
         "en": {
           "title": titleEn,
-          "text": titleEn,
+          "text": textEn,
         }
       };
 }
