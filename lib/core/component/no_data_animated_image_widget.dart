@@ -5,19 +5,24 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
 
 class NoDataAnimatedImageWidget extends StatelessWidget {
+  final double? height;
+  final double? width;
   final String message;
   const NoDataAnimatedImageWidget({
     super.key,
     required this.message,
+    this.height,
+    this.width,
   });
 
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         LottieBuilder.asset(
-          height: 300.h,
-          width: 300.w,
+          height: height ?? 300.h,
+          width: width ?? 300.w,
           CustomAnimation.noData,
         ),
         Text(

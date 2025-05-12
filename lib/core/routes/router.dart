@@ -4,6 +4,7 @@ import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
+import 'package:eazifly/presentation/controller/financial/financial_transactions_cubit.dart';
 import 'package:eazifly/presentation/controller/program_details_controller/program_details_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_delivery/createnewdelivery_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
@@ -107,7 +108,12 @@ class AppRouter {
         );
       case RoutePaths.financialTransactionPath:
         return createRoute(
-          const FinancialTransaction(),
+          BlocProvider(
+            create: (context) => FinancialTransactionsCubit(
+              getMyRequestsUsecase: sl(),
+            ),
+            child: const FinancialTransaction(),
+          ),
         );
       case RoutePaths.programsViewPath:
         return createRoute(

@@ -26,6 +26,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
+import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
@@ -85,9 +86,7 @@ class Repositroy extends BaseRepository {
   Future<Either<Failure, GetProgramsModel>> getPrograms(
       {required bool isFilter, String? title}) async {
     final result = await baseRemoteDataSource.getPrograms(
-      isFilter: isFilter,
-      title: title
-    );
+        isFilter: isFilter, title: title);
     try {
       return Right(result);
     } on ServerException catch (e) {
@@ -432,6 +431,16 @@ class Repositroy extends BaseRepository {
       {required int programId}) async {
     final result =
         await baseRemoteDataSource.getProgramDetails(programId: programId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetMyRequestsEntities>> getMyRequests() async {
+    final result = await baseRemoteDataSource.getMyRequests();
     try {
       return Right(result);
     } on ServerException catch (e) {

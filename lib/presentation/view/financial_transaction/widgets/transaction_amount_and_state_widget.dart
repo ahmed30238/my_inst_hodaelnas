@@ -1,14 +1,15 @@
-import 'package:eazifly/core/enums/transaction_states.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/financial_transaction/widgets/transaction_state_btn_widget.dart';
 import 'package:flutter/material.dart';
 class TransactionAmountAndStateWidget extends StatelessWidget {
-  final TransactionState state;
+  final num amount;
+  final String state;
   const TransactionAmountAndStateWidget({
     super.key,
     required this.state,
+    required this.amount,
   });
 
   @override
@@ -18,7 +19,7 @@ class TransactionAmountAndStateWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Text(
-          "2000 ج.م",
+          "$amount ج.م",
           style: MainTextStyle.boldTextStyle(
             fontSize: 15,
             color: MainColors.blackText,

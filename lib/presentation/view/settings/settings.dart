@@ -10,7 +10,7 @@ import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/data/models/login_model.dart';
-import 'package:eazifly/presentation/controller/layout/layout_cubit.dart';
+import 'package:eazifly/presentation/view/layout/widgets/drawer.dart';
 import 'package:eazifly/presentation/view/settings/widgets/dummy_data.dart';
 import 'package:eazifly/presentation/view/settings/widgets/setting_item_widget.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/widgets/persona_list_tile.dart';
@@ -27,6 +27,8 @@ class SettingsView extends StatefulWidget {
 }
 
 class _SettingsViewState extends State<SettingsView> {
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
   late final LoginDataModel loginDataModel;
   @override
   initState() {
@@ -39,9 +41,11 @@ class _SettingsViewState extends State<SettingsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: _scaffoldKey,
+      drawer: const CustomDrawer(),
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        onLeadinTap: () => Navigator.pop(context),
+        onLeadinTap: () => _scaffoldKey.currentState!.openDrawer(),
         mainTitle: "الإعدادات",
         mainTitleFontSize: 18,
         leadingText: "",
@@ -81,15 +85,14 @@ class _SettingsViewState extends State<SettingsView> {
           ...List.generate(
             6,
             (index) => InkWell(
-              onTap: () {
-                if (index == 1) {
-                  LayoutCubit.get(context).changeIndex(3);
-                }
-                Navigator.pushNamed(
-                  context,
-                  settingsScreensPaths[index],
-                );
-              },
+              onTap: index == 4
+                  ? () {}
+                  : () {
+                      Navigator.pushNamed(
+                        context,
+                        settingsScreensPaths[index],
+                      );
+                    },
               child: Padding(
                 padding: EdgeInsets.only(bottom: 4.h),
                 child: SettingItemWidget(

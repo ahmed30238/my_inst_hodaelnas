@@ -1,6 +1,7 @@
 class EndPoints {
   EndPoints._();
   static const getMySesionsEndPoints = "my-sessions";
+  static const getMyRequests = "withdrawal/request";
   static String getMySesionsByDateEndPoints({String? date}) =>
       "my-sessions?date=$date";
   static const getMyStudentsEndPoints = "my-students";

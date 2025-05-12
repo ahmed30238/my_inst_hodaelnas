@@ -5,6 +5,7 @@ import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/network/end_points.dart';
 import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
+import 'package:eazifly/data/models/balance/get_my_requests_model.dart';
 import 'package:eazifly/data/models/destroy_availibilty_time_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_program_quizzes_model.dart';
@@ -119,6 +120,7 @@ abstract class BaseRemoteDataSource {
       {required int timeSlotId});
   Future<InstructorAvailabilityModel> instructorAvailabilityTime(
       {required PostAvailabilityTimeDataToJson data});
+  Future<GetMyRequestsModel> getMyRequests();
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -692,6 +694,23 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetProgramDetailsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetMyRequestsModel> getMyRequests() async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getMyRequests,
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetMyRequestsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

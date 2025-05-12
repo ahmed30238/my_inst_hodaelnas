@@ -1,4 +1,3 @@
-import 'package:eazifly/core/enums/transaction_states.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/images/my_images.dart';
@@ -9,12 +8,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 class FinancialTransactionHistoryRowWidget extends StatelessWidget {
-  final TransactionState state;
+  final String state;
   final VoidCallback? onTap;
+  final num amount;
   const FinancialTransactionHistoryRowWidget({
     super.key,
     required this.state,
     this.onTap,
+    required this.amount,
   });
 
   @override
@@ -66,6 +67,7 @@ class FinancialTransactionHistoryRowWidget extends StatelessWidget {
             const Spacer(),
             TransactionAmountAndStateWidget(
               state: state,
+              amount: amount,
             ),
           ],
         ).center(),
