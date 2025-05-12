@@ -13,20 +13,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 List<String> messageTypeList = ["SMS", "Whatsapp"];
 
-class NotificationView extends StatefulWidget {
+class NotificationView extends StatelessWidget {
   const NotificationView({super.key});
-
-  @override
-  State<NotificationView> createState() => _NotificationViewState();
-}
-
-class _NotificationViewState extends State<NotificationView> {
-  @override
-  void initState() {
-    super.initState();
-
-    NotificationCubit.get(context).initController();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,60 +29,99 @@ class _NotificationViewState extends State<NotificationView> {
           BlocBuilder<NotificationCubit, NotificationState>(
             builder: (context, state) {
               var cubit = NotificationCubit.get(context);
-              return Column(
-                children: List.generate(
-                  1,
-                  (index) => InkWell(
-                    onTap: () {
-                      if (index == 0) {
-                        showModalBottomSheet(
-                          context: context,
-                          builder: (context) => const CustomBottomSheetDesign(),
-                        );
-                      }
-                    },
-                    child: CustomNotificationListTile(
-                      onChanged: cubit.changeSwitchState,
-                      // widget: cubit.turnedOn
-                      //     ? SizedBox(
-                      //         child: Row(
-                      //           children: List.generate(
-                      //             3,
-                      //             (index) => const Expanded(
-                      //               child: Text("dsfsd"),
-                      //             ),
-                      //           ),
-                      //         ),
-                      //       )
-                      //     : 0.ph,
-                      isTurned: cubit.turnedOn,
-                      iconWidget: index == 0
-                          ? Row(
-                              children: [
-                                CupertinoSwitch(
-                                  value: cubit.turnedOn,
-                                  onChanged: cubit.changeSwitchState,
-                                ),
-                                Icon(
-                                  Icons.arrow_forward_ios,
-                                  size: 15.r,
-                                ),
-                              ],
-                            )
-                          : null,
-                      icon: MyImages.settingNotification,
-                      title: index == 2 ? "إختيار نوع المراسلة" : "الاشعارات",
-                      isWhats: index == 2,
-                      subTitle: "بيانات",
+              return Column(children: [
+                InkWell(
+                  onTap: () {
+                    showModalBottomSheet(
+                      context: context,
+                      builder: (context) => BlocProvider.value(
+                        value: cubit,
+                        child: NotificationBottomSheet(
+                          onSmsTap: cubit.changeSmsState,
+                          onwhatsappTap: cubit.changeWhatsAppState,
+                        ),
+                      ),
+                    );
+                  },
+                  child: CustomNotificationListTile(
+                    onChanged: cubit.changeSwitchState,
+                    isTurned: cubit.turnedOn,
+                    iconWidget: Row(
+                      children: [
+                        CupertinoSwitch(
+                          value: cubit.turnedOn,
+                          onChanged: cubit.changeSwitchState,
+                        ),
+                        Icon(
+                          Icons.arrow_forward_ios,
+                          size: 15.r,
+                        ),
+                      ],
                     ),
+                    icon: MyImages.settingNotification,
+                    title: "الاشعارات",
+                    subTitle: "بيانات",
                   ),
                 ),
-              );
+              ]);
             },
           ),
         ],
       ),
     );
+  }
+}
+
+class NotificationBottomSheet extends StatelessWidget {
+  final Function(bool)? onSmsTap;
+  final Function(bool)? onwhatsappTap;
+  const NotificationBottomSheet({
+    super.key,
+    required this.onSmsTap,
+    required this.onwhatsappTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    var cubit = NotificationCubit.get(context);
+    return CustomBottomSheetDesign(
+        widget: BlocBuilder(
+      builder: (context, state) => ListView(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        children: [
+          24.ph,
+          Align(
+              alignment: Alignment.center,
+              child: Text(
+                "نوع المراسلة",
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 14,
+                ),
+              )),
+          20.ph,
+          Text(
+            "أختر الطريقة المناسبة",
+            style: MainTextStyle.mediumTextStyle(
+              fontSize: 12,
+            ),
+          ),
+          16.ph,
+          ...List.generate(
+            messageTypeList.length,
+            (index) => Padding(
+              padding: EdgeInsets.only(bottom: 8.w),
+              child: BottomSheetMessageTypeRow(
+                messageData: "بيانات",
+                messageType: messageTypeList[index],
+                onChange: index == 0 ? onSmsTap : onwhatsappTap,
+                switchValue: index == 0 ? cubit.isSms : cubit.isWhatsApp,
+              ),
+            ),
+          ),
+        ],
+      ),
+      bloc: cubit,
+    ));
   }
 }
 
@@ -124,41 +151,7 @@ class CustomBottomSheetDesign extends StatelessWidget {
         ),
         color: Colors.white,
       ),
-      child: widget ??
-          ListView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            children: [
-              24.ph,
-              Align(
-                  alignment: Alignment.center,
-                  child: Text(
-                    "نوع المراسلة",
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: 14,
-                    ),
-                  )),
-              20.ph,
-              Text(
-                "أختر الطريقة المناسبة",
-                style: MainTextStyle.mediumTextStyle(
-                  fontSize: 12,
-                ),
-              ),
-              16.ph,
-              ...List.generate(
-                messageTypeList.length,
-                (index) => Padding(
-                  padding: EdgeInsets.only(bottom: 8.w),
-                  child: BottomSheetMessageTypeRow(
-                    messageData: "بيانات",
-                    messageType: messageTypeList[index],
-                    onChange: (p0) {},
-                    switchValue: true,
-                  ),
-                ),
-              ),
-            ],
-          ),
+      child: widget,
     );
   }
 }
