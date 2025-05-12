@@ -3,6 +3,7 @@ import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/data_source/remote_data_source.dart';
+import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
 import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
@@ -40,6 +41,7 @@ import 'package:eazifly/domain/entities/instructor_availability_time_entities.da
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
+import 'package:eazifly/domain/entities/post_withdraw_request_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
 
@@ -441,6 +443,17 @@ class Repositroy extends BaseRepository {
   @override
   Future<Either<Failure, GetMyRequestsEntities>> getMyRequests() async {
     final result = await baseRemoteDataSource.getMyRequests();
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, PostWithdrawRequestEntities>> postWithdrawRequest(
+      {required PostWithdrawRequestToJson data}) async {
+    final result = await baseRemoteDataSource.postWithdrawRequest(data: data);
     try {
       return Right(result);
     } on ServerException catch (e) {

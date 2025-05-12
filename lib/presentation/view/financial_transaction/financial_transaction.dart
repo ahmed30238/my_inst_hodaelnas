@@ -47,7 +47,10 @@ class _FinancialTransactionState extends State<FinancialTransaction> {
           16.ph,
           const FinanciaOperationRowWdget(),
           20.ph,
-          const MonthlyAutomaticTransactionRowWidget(),
+         MonthlyAutomaticTransactionRowWidget(
+          value: false,
+          onChanged: (v){},
+         ),
           24.ph,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),

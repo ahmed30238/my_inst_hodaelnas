@@ -5,8 +5,12 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 class MonthlyAutomaticTransactionRowWidget extends StatelessWidget {
+  final void Function(bool)? onChanged;
+  final bool value;
   const MonthlyAutomaticTransactionRowWidget({
     super.key,
+    required this.onChanged,
+    required this.value,
   });
 
   @override
@@ -21,9 +25,9 @@ class MonthlyAutomaticTransactionRowWidget extends StatelessWidget {
           ),
           const Spacer(),
           Switch.adaptive(
-            value: true,
+            value: value,
             applyCupertinoTheme: Platform.isIOS ? true : false,
-            onChanged: (value) {},
+            onChanged: onChanged,
             thumbColor: const WidgetStatePropertyAll(MainColors.white),
             activeColor: MainColors.greenTeal,
           ),

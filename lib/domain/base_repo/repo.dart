@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
+import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
@@ -35,6 +36,7 @@ import 'package:eazifly/domain/entities/post_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_question_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
+import 'package:eazifly/domain/entities/post_withdraw_request_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
@@ -123,4 +125,7 @@ abstract class BaseRepository {
   Future<Either<Failure, InstructorAvailabilityEntities>>
       instructorAvailability({required PostAvailabilityTimeDataToJson data});
   Future<Either<Failure, GetMyRequestsEntities>> getMyRequests();
+  Future<Either<Failure, PostWithdrawRequestEntities>> postWithdrawRequest({
+    required PostWithdrawRequestToJson data,
+  });
 }

@@ -11,11 +11,13 @@ class FinancialTransactionHistoryRowWidget extends StatelessWidget {
   final String state;
   final VoidCallback? onTap;
   final num amount;
+  final String day;
   const FinancialTransactionHistoryRowWidget({
     super.key,
     required this.state,
     this.onTap,
     required this.amount,
+    required this.day,
   });
 
   @override
@@ -56,7 +58,7 @@ class FinancialTransactionHistoryRowWidget extends StatelessWidget {
                 ),
                 8.ph,
                 Text(
-                  "اليوم, 8:10 PM ",
+                  day,
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 12,
                     color: MainColors.grayTextColors,
