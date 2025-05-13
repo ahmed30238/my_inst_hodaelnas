@@ -54,8 +54,8 @@ GetStudentAssignmentStudenAssignment
         GetStudentAssignmentStudenAssignment()
           ..id = (json['id'] as num?)?.toInt()
           ..status = json['status'] as String?
-          ..mark = (json['mark'] as num?)?.toInt()
-          ..userId = (json['user_id'] as num?)?.toInt()
+          ..mark = json['mark'] as String?
+          ..userId = json['user_id'] as String?
           ..fileType = json['file_type'] as String?
           ..file = json['file'] as String?
           ..voiceNote = json['voice_note'] as String?

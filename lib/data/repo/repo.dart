@@ -38,6 +38,7 @@ import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_user_session_entities.dart';
 import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';
+import 'package:eazifly/domain/entities/make_feedback_read_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
@@ -454,6 +455,16 @@ class Repositroy extends BaseRepository {
   Future<Either<Failure, PostWithdrawRequestEntities>> postWithdrawRequest(
       {required PostWithdrawRequestToJson data}) async {
     final result = await baseRemoteDataSource.postWithdrawRequest(data: data);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, MakeFeedbackReadEntities>> makeFeedBackRead({required int feedbackId}) async {
+     final result = await baseRemoteDataSource.makeFeedBackRead(feedbackId: feedbackId);
     try {
       return Right(result);
     } on ServerException catch (e) {

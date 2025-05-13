@@ -124,12 +124,14 @@ class AppRouter {
         return createRoute(
           BlocProvider(
             create: (context) => StudentsCubit(
-                getStudentAssignmentUsecase: sl(),
-                getUserSessionUsecase: sl(),
-                getMyStudentsUsecase: sl(),
-                showUserProfileUsecase: sl(),
-                getUserFeedbackUsecase: sl(),
-                getUserQuizzesUsecase: sl()),
+              getStudentAssignmentUsecase: sl(),
+              getUserSessionUsecase: sl(),
+              getMyStudentsUsecase: sl(),
+              showUserProfileUsecase: sl(),
+              getUserFeedbackUsecase: sl(),
+              getUserQuizzesUsecase: sl(),
+              makeFeedbackReadUsecase: sl(),
+            ),
             child: const StudentsView(),
           ),
         );
@@ -274,6 +276,7 @@ class AppRouter {
                   getUserQuizzesUsecase: sl(),
                   getUserSessionUsecase: sl(),
                   showUserProfileUsecase: sl(),
+                  makeFeedbackReadUsecase: sl(),
                 ),
               ),
             ],

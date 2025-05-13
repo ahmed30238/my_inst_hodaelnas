@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:eazifly/core/component/image_conainer.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/data/models/login_model.dart';
@@ -39,6 +40,7 @@ class NotesItem extends StatelessWidget {
         ),
       ),
     );
+    var formattedDate = formatDate(model.data![index].date ?? DateTime.now());
     return Slidable(
       key: ValueKey(id ?? 0),
       closeOnScroll: true,
@@ -91,7 +93,7 @@ class NotesItem extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    "${model.data?[index].id} date",
+                    formattedDate.substring(0, 11),
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
                       color: MainColors.grayTextColors,

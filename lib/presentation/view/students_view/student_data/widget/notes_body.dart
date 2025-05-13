@@ -24,9 +24,8 @@ class NotesBodyWidget extends StatelessWidget {
           return NotesItem(
             index: index,
             model: cubit.getUserFeedbackEntities!,
-            onTap: () async{
-            //  await cubit.openSlidable();
-              cubit.changeIsReadNote(index);
+            onTap: () {
+              cubit.makeFeedbackRead(index);
             },
             id: index,
             isRead: cubit.isReadNote[index],
