@@ -70,4 +70,14 @@ class GetStudentAssignmentErrorState extends StudentsState {
 
 class GetStudentAssignmentLoadingState extends StudentsState {}
 
+class MakeFeedBackReadSuccessState extends StudentsState {}
+
+class MakeFeedBackReadErrorState extends StudentsState {
+  final String errorMessage;
+
+  MakeFeedBackReadErrorState({required this.errorMessage});
+}
+
+class MakeFeedBackReadLoadingState extends StudentsState {}
+
 class FetchingDataState extends StudentsState {}

@@ -8,12 +8,14 @@ import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_user_session_entities.dart';
+import 'package:eazifly/domain/entities/make_feedback_read_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/domain/use_cases/get_my_students.dart';
 import 'package:eazifly/domain/use_cases/get_student_assignment_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_feedback_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_quizzes_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_sessions_usecase.dart';
+import 'package:eazifly/domain/use_cases/make_feedback_read_usecase.dart';
 import 'package:eazifly/domain/use_cases/show_user_profile_usecase.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
@@ -29,14 +31,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
 class StudentsCubit extends Cubit<StudentsState> {
-  StudentsCubit({
-    required this.getMyStudentsUsecase,
-    required this.showUserProfileUsecase,
-    required this.getUserFeedbackUsecase,
-    required this.getUserSessionUsecase,
-    required this.getStudentAssignmentUsecase,
-    required this.getUserQuizzesUsecase,
-  }) : super(StudentsInitial());
+  StudentsCubit(
+      {required this.getMyStudentsUsecase,
+      required this.showUserProfileUsecase,
+      required this.getUserFeedbackUsecase,
+      required this.getUserSessionUsecase,
+      required this.getStudentAssignmentUsecase,
+      required this.getUserQuizzesUsecase,
+      required this.makeFeedbackReadUsecase})
+      : super(StudentsInitial());
   static StudentsCubit get(context) => BlocProvider.of(context);
   late TabController controller;
   List<bool> isReadNote = [];
@@ -99,14 +102,45 @@ class StudentsCubit extends Cubit<StudentsState> {
     emit(ChangeNextLectState());
   }
 
-  void changeIsReadNote(int index) {
+  // void changeIsReadNote(int index) {
+  //   if (isReadNote[index] == false) {
+  //     isReadNote[index] = true;
+  //   }
+  //   emit(ChangeIsReadNoteState());
+  // }
+
+  void initIsReadList() {
+    final list = getUserFeedbackEntities?.data ?? [];
+    isReadNote = list.map((e) => e.isRead ?? false).toList();
+  }
+  //! ################################ Api #############################
+
+  MakeFeedbackReadEntities? makeFeedbackReadEntities;
+  MakeFeedbackReadUsecase makeFeedbackReadUsecase;
+  void makeFeedbackRead(int index) async {
     if (isReadNote[index] == false) {
       isReadNote[index] = true;
     }
-    emit(ChangeIsReadNoteState());
+    emit(MakeFeedBackReadLoadingState());
+    final result = await makeFeedbackReadUsecase.call(
+      parameter: MakeFeedbackReadParameters(
+        feedbackId: getUserFeedbackEntities?.data?[index].id ?? -1,
+      ),
+    );
+    result.fold(
+      (l) {
+        isReadNote[index] = false;
+        emit(
+          MakeFeedBackReadErrorState(errorMessage: l.message),
+        );
+      },
+      (r) {
+        makeFeedbackReadEntities = r;
+        emit(MakeFeedBackReadSuccessState());
+      },
+    );
   }
 
-  //! ################################ Api #############################
   GetMyStudentsUsecase getMyStudentsUsecase;
   GetMyStudentsEntities? studentsEntities;
   void getMyStudents() async {
@@ -161,8 +195,9 @@ class StudentsCubit extends Cubit<StudentsState> {
         emit(GetUserFeedbackErrorState(errorMessage: l.message));
       },
       (r) {
+        getUserFeedbackEntities = r;
+        initIsReadList();
         emit(GetUserFeedbackSuccesState());
-        return getUserFeedbackEntities = r;
       },
     );
   }
@@ -251,9 +286,9 @@ class StudentsCubit extends Cubit<StudentsState> {
         userId: student?.id ?? 0,
         programId: studentsEntities?.data?[index].program?.id ?? 0,
       ),
-      // getUserFeedBack(
-      //   student?.id ?? 0,
-      // ),
+      getUserFeedBack(
+        student?.id ?? 0,
+      ),
       getUserSessions(
         programId: studentsEntities?.data?[index].program?.id ?? 0,
         userId: student?.id ?? 0,
@@ -262,10 +297,10 @@ class StudentsCubit extends Cubit<StudentsState> {
         programId: studentsEntities?.data?[index].program?.id ?? 0,
         userId: student?.id ?? 0,
       ),
-      // getStudentAssignment(
-      //   programId: studentsEntities?.data?[index].program?.id ?? 0,
-      //   userId: student?.id ?? 0,
-      // ),
+      getStudentAssignment(
+        programId: studentsEntities?.data?[index].program?.id ?? 0,
+        userId: student?.id ?? 0,
+      ),
     ]);
     log("std ${student?.id ?? 0}");
     log("pro ${studentsEntities?.data?[index].program?.id ?? 0}");

@@ -39,6 +39,7 @@ import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_to_cancel_session.dart';
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
+import 'package:eazifly/data/models/user/feedback_models/make_feedback_read/make_feedback_read.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/user_feedback_model.dart';
 import 'package:eazifly/data/models/user/get_student_assignment_model.dart';
@@ -125,6 +126,9 @@ abstract class BaseRemoteDataSource {
   Future<GetMyRequestsModel> getMyRequests();
   Future<PostWithdrawRequestModel> postWithdrawRequest(
       {required PostWithdrawRequestToJson data});
+  Future<MakeFeedbackReadModel> makeFeedBackRead({
+    required int feedbackId,
+  });
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -638,8 +642,11 @@ class RemoteDataSource extends BaseRemoteDataSource {
   Future<GetStudentAssignmentModel> getStudentAssignment(
       {required int programId, required int userId}) async {
     var response = await NetworkCall().get(
-        path: EndPoints.getStudentAssignment(
-            userId: userId, programId: programId));
+      path: EndPoints.getStudentAssignment(
+        userId: userId,
+        programId: programId,
+      ),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetStudentAssignmentModel.fromJson(response?.data);
@@ -734,6 +741,29 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return PostWithdrawRequestModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<MakeFeedbackReadModel> makeFeedBackRead(
+      {required int feedbackId}) async {
+    var response = await NetworkCall().post(
+      data: FormData.fromMap(
+        {
+          "feedback_id": feedbackId,
+        },
+      ),
+      path: EndPoints.makeFeedbackRead,
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return MakeFeedbackReadModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

@@ -3,6 +3,7 @@ class EndPoints {
   static const getMySesionsEndPoints = "my-sessions";
   static const getMyRequests = "withdrawal/request";
   static const postWithdrawRequest = "withdrawal/request";
+  static const makeFeedbackRead = "read/feedback";
   static String getMySesionsByDateEndPoints({String? date}) =>
       "my-sessions?date=$date";
   static const getMyStudentsEndPoints = "my-students";

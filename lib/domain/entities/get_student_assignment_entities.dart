@@ -8,6 +8,11 @@ class GetStudentAssignmentEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
+  GetStudentAssignmentEntities({
+    this.data,
+    this.status,
+    this.message,
+  });
 }
 
 class GetStudentAssignmentDatumEntities {
@@ -36,9 +41,9 @@ class GetStudentAssignmentStudenAssignmentEntities {
   @JsonKey(name: "status")
   String? status;
   @JsonKey(name: "mark")
-  int? mark;
+  String? mark;
   @JsonKey(name: "user_id")
-  int? userId;
+  String? userId;
   @JsonKey(name: "file_type")
   String? fileType;
   @JsonKey(name: "file")

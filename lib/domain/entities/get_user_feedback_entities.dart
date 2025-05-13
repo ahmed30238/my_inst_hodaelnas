@@ -24,10 +24,16 @@ class GetUserFeedbackDatumEntities {
   String? user;
   @JsonKey(name: "feedback")
   String? feedback;
+  @JsonKey(name: "date")
+  DateTime? date;
+  @JsonKey(name: "is_read")
+  bool? isRead;
   GetUserFeedbackDatumEntities({
     this.id,
     this.instructor,
     this.user,
     this.feedback,
+    this.date,
+    this.isRead,
   });
 }

@@ -31,6 +31,7 @@ import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_user_session_entities.dart';
 import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
+import 'package:eazifly/domain/entities/make_feedback_read_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/post_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_question_entities.dart';
@@ -127,5 +128,8 @@ abstract class BaseRepository {
   Future<Either<Failure, GetMyRequestsEntities>> getMyRequests();
   Future<Either<Failure, PostWithdrawRequestEntities>> postWithdrawRequest({
     required PostWithdrawRequestToJson data,
+  });
+  Future<Either<Failure, MakeFeedbackReadEntities>> makeFeedBackRead({
+    required int feedbackId,
   });
 }
