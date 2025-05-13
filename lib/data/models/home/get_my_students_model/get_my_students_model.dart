@@ -73,13 +73,3 @@ class StudentModel extends StudentEntities{
 
   Map<String, dynamic> toJson() => _$StudentModelToJson(this);
 }
-
-@JsonSerializable()
-class FeedbackModel extends FeedbackEntities{
-  FeedbackModel();
-
-  factory FeedbackModel.fromJson(Map<String, dynamic> json) =>
-      _$FeedbackModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$FeedbackModelToJson(this);
-}

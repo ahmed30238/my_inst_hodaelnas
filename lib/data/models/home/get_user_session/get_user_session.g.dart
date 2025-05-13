@@ -37,7 +37,7 @@ GetUserSessionDatumModel _$GetUserSessionDatumModelFromJson(
       ..sessionDatetime = json['session_datetime'] == null
           ? null
           : DateTime.parse(json['session_datetime'] as String)
-      ..duration = (json['duration'] as num?)?.toInt()
+      ..duration = json['duration'] as String?
       ..program = json['program'] as String?
       ..status = json['status'] as String?
       ..sessionAssignments = (json['session_assignments'] as List<dynamic>?)
@@ -92,11 +92,12 @@ GetUserStudentAssignmentModel _$GetUserStudentAssignmentModelFromJson(
     GetUserStudentAssignmentModel()
       ..id = (json['id'] as num?)?.toInt()
       ..status = json['status'] as String?
-      ..mark = (json['mark'] as num?)?.toInt()
+      ..mark = json['mark'] as String?
+      ..userId = json['user_id'] as String?
       ..fileType = json['file_type'] as String?
       ..file = json['file'] as String?
       ..voiceNote = json['voice_note'] as String?
-      ..instructorNote = json['instructor_note'] as String?
+      ..instructorNote = json['instructor_note']
       ..instructorVoiceNote = json['instructor_voice_note'];
 
 Map<String, dynamic> _$GetUserStudentAssignmentModelToJson(
@@ -105,6 +106,7 @@ Map<String, dynamic> _$GetUserStudentAssignmentModelToJson(
       'id': instance.id,
       'status': instance.status,
       'mark': instance.mark,
+      'user_id': instance.userId,
       'file_type': instance.fileType,
       'file': instance.file,
       'voice_note': instance.voiceNote,

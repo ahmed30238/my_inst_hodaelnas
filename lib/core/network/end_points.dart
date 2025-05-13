@@ -11,8 +11,8 @@ class EndPoints {
       !isFilter ? "my-programs" : "my-programs?title=$title";
   static const getUserAssignment = "get/users/assignments";
   static String getUserSession({
-    required userId,
-    required programId,
+    required int userId,
+    required int programId,
   }) =>
       "user/get/sessions?user_id=$userId&program_id=$programId";
   static String getUserProfileEndPoints(
@@ -54,7 +54,7 @@ class EndPoints {
   static String getprogramQuizUsingProgramId({required int programId}) =>
       "get/program/quezzes/$programId";
   static String getProgramDetails({required int programId}) =>
-      "program/program$programId";
+      "program/$programId";
   static String getQuiz({required int quizId}) =>
       "home/get/quiz/details/$quizId";
   static String updateSessionAssignment({required int assignmentId}) =>

@@ -34,8 +34,6 @@ class GetUserSessionAssignmentModel extends GetUserSessionAssignmentEntities {
 
 @JsonSerializable(explicitToJson: true)
 class GetUserStudentAssignmentModel extends GetUserStudentAssignmentEntities{
-
-
   GetUserStudentAssignmentModel();
 
   factory GetUserStudentAssignmentModel.fromJson(Map<String, dynamic> json) =>

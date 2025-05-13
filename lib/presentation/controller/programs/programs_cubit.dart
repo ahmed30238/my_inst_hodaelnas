@@ -10,11 +10,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProgramsCubit extends Cubit<ProgramsState> {
-  ProgramsCubit(
-      {required this.getProgramsUseCase,
-      required this.getSessionsUsingProgramIdUsecase,
-      required this.getProgramQuizzesUsingProgramIdUsecase})
-      : super(ProgramsInitial());
+  ProgramsCubit({
+    required this.getProgramsUseCase,
+    required this.getSessionsUsingProgramIdUsecase,
+    required this.getProgramQuizzesUsingProgramIdUsecase,
+  }) : super(ProgramsInitial());
+
   static ProgramsCubit get(context) => BlocProvider.of(context);
   final TextEditingController searchController = TextEditingController();
   GetProgramEntities? getProgramEntities;
@@ -38,7 +39,6 @@ class ProgramsCubit extends Cubit<ProgramsState> {
       },
       (r) {
         getProgramsLoader = false;
-        // r.data[0].
         getProgramEntities = r;
         emit(GetProgramsSuccessState());
       },

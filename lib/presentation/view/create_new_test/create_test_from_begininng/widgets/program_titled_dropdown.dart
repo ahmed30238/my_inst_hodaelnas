@@ -12,7 +12,7 @@ class ProgramDropDownWidget extends StatelessWidget {
     required this.cubit,
   });
 
-  final List<ProgramDatum>? programs;
+  final List<GetProgramDatumModel>? programs;
   final CreateTestFromBeginningCubit cubit;
 
   @override

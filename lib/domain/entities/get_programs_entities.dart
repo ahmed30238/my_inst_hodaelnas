@@ -3,7 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 class GetProgramEntities {
   @JsonKey(name: "data")
-  List<ProgramDatum>? data;
+  List<GetProgramDatumModel>? data;
   @JsonKey(name: "status")
   int? status;
   @JsonKey(name: "message")
@@ -16,7 +16,7 @@ class GetProgramEntities {
   });
 }
 
-class Programntities {
+class GetProgramDatumEntities {
   @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "title")
@@ -26,7 +26,7 @@ class Programntities {
   @JsonKey(name: "description")
   String? description;
   @JsonKey(name: "duration")
-  int? duration;
+  String? duration;
   @JsonKey(name: "renew")
   String? renew;
   @JsonKey(name: "session_type")
@@ -54,10 +54,14 @@ class Programntities {
   @JsonKey(name: "image")
   dynamic image;
   @JsonKey(name: "next_session")
-  DateTime? nextSession;
+  dynamic nextSession;
   @JsonKey(name: "sessions")
   List<ProgramSessionModel>? sessions;
-  Programntities({
+  @JsonKey(name: "program_type")
+  String? programType;
+  @JsonKey(name: "special_for")
+  String? specialFor;
+  GetProgramDatumEntities({
     this.id,
     this.title,
     this.label,
@@ -78,6 +82,8 @@ class Programntities {
     this.image,
     this.nextSession,
     this.sessions,
+    this.programType,
+    this.specialFor,
   });
 }
 
@@ -97,7 +103,7 @@ class ProgramSessionEntities {
   @JsonKey(name: "session_datetime")
   DateTime? sessionDatetime;
   @JsonKey(name: "duration")
-  int? duration;
+  String? duration;
   @JsonKey(name: "program")
   String? program;
   @JsonKey(name: "status")
@@ -145,7 +151,9 @@ class ProgramStudenAssignmentEntities {
   @JsonKey(name: "status")
   String? status;
   @JsonKey(name: "mark")
-  int? mark;
+  String? mark;
+  @JsonKey(name: "user_id")
+  String? userId;
   @JsonKey(name: "file_type")
   String? fileType;
   @JsonKey(name: "file")
@@ -153,13 +161,14 @@ class ProgramStudenAssignmentEntities {
   @JsonKey(name: "voice_note")
   String? voiceNote;
   @JsonKey(name: "instructor_note")
-  String? instructorNote;
+  dynamic instructorNote;
   @JsonKey(name: "instructor_voice_note")
   dynamic instructorVoiceNote;
   ProgramStudenAssignmentEntities({
     this.id,
     this.status,
     this.mark,
+    this.userId,
     this.fileType,
     this.file,
     this.voiceNote,

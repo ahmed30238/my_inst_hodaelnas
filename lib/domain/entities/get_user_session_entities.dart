@@ -31,7 +31,7 @@ class GetUserSessionDatumEntities {
   @JsonKey(name: "session_datetime")
   DateTime? sessionDatetime;
   @JsonKey(name: "duration")
-  int? duration;
+  String? duration;
   @JsonKey(name: "program")
   String? program;
   @JsonKey(name: "status")
@@ -79,7 +79,9 @@ class GetUserStudentAssignmentEntities {
   @JsonKey(name: "status")
   String? status;
   @JsonKey(name: "mark")
-  int? mark;
+  String? mark;
+  @JsonKey(name: "user_id")
+  String? userId;
   @JsonKey(name: "file_type")
   String? fileType;
   @JsonKey(name: "file")
@@ -87,13 +89,14 @@ class GetUserStudentAssignmentEntities {
   @JsonKey(name: "voice_note")
   String? voiceNote;
   @JsonKey(name: "instructor_note")
-  String? instructorNote;
+  dynamic instructorNote;
   @JsonKey(name: "instructor_voice_note")
   dynamic instructorVoiceNote;
   GetUserStudentAssignmentEntities({
     this.id,
     this.status,
     this.mark,
+    this.userId,
     this.fileType,
     this.file,
     this.voiceNote,

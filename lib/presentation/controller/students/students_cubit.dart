@@ -248,11 +248,12 @@ class StudentsCubit extends Cubit<StudentsState> {
 
     await Future.wait([
       getUserProfile(
-          userId: student?.id ?? 0,
-          programId: studentsEntities?.data?[index].program?.id ?? 0),
-      getUserFeedBack(
-        student?.id ?? 0,
+        userId: student?.id ?? 0,
+        programId: studentsEntities?.data?[index].program?.id ?? 0,
       ),
+      // getUserFeedBack(
+      //   student?.id ?? 0,
+      // ),
       getUserSessions(
         programId: studentsEntities?.data?[index].program?.id ?? 0,
         userId: student?.id ?? 0,
@@ -261,10 +262,10 @@ class StudentsCubit extends Cubit<StudentsState> {
         programId: studentsEntities?.data?[index].program?.id ?? 0,
         userId: student?.id ?? 0,
       ),
-      getStudentAssignment(
-        programId: studentsEntities?.data?[index].program?.id ?? 0,
-        userId: student?.id ?? 0,
-      ),
+      // getStudentAssignment(
+      //   programId: studentsEntities?.data?[index].program?.id ?? 0,
+      //   userId: student?.id ?? 0,
+      // ),
     ]);
     log("std ${student?.id ?? 0}");
     log("pro ${studentsEntities?.data?[index].program?.id ?? 0}");
