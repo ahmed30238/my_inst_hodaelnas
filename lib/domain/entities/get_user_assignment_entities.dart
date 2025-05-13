@@ -8,7 +8,6 @@ class GetUserAssignmentEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-
   GetUserAssignmentEntities({
     this.data,
     this.status,
@@ -19,44 +18,26 @@ class GetUserAssignmentEntities {
 class GetUserAssignmentDatumEntities {
   @JsonKey(name: "id")
   int? id;
-  @JsonKey(name: "session_assignment_id")
-  int? sessionAssignmentId;
-  @JsonKey(name: "user_id")
-  int? userId;
+  @JsonKey(name: "title")
+  String? title;
+  @JsonKey(name: "text")
+  String? text;
+  @JsonKey(name: "deadline")
+  DateTime? deadline;
   @JsonKey(name: "status")
   String? status;
-  @JsonKey(name: "mark")
-  int? mark;
-  @JsonKey(name: "file_type")
-  String? fileType;
-  @JsonKey(name: "file")
-  String? file;
-  @JsonKey(name: "voice_note")
-  String? voiceNote;
-  @JsonKey(name: "instructor_note")
-  String? instructorNote;
-  @JsonKey(name: "instructor_voice_note")
-  dynamic instructorVoiceNote;
-  @JsonKey(name: "tenant_id")
-  int? tenantId;
-  @JsonKey(name: "created_at")
-  dynamic createdAt;
-  @JsonKey(name: "updated_at")
-  DateTime? updatedAt;
+  @JsonKey(name: "number_of_users")
+  int? numberOfUsers;
+  @JsonKey(name: "user_name")
+  String? userName;
 
   GetUserAssignmentDatumEntities({
     this.id,
-    this.sessionAssignmentId,
-    this.userId,
+    this.title,
+    this.text,
+    this.deadline,
     this.status,
-    this.mark,
-    this.fileType,
-    this.file,
-    this.voiceNote,
-    this.instructorNote,
-    this.instructorVoiceNote,
-    this.tenantId,
-    this.createdAt,
-    this.updatedAt,
+    this.numberOfUsers,
+    this.userName,
   });
 }

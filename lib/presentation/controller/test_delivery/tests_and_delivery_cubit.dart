@@ -29,22 +29,7 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
     emit(ChangeTapBarIndexState());
   }
 
-  /**
 
-  void getSessions() async {
-    emit(GetSessionsLoadingState());
-    var res = await getMySessionsUsecase.call(parameter: NoParameter());
-    res.fold(
-      (l) {
-        emit(GetSessionsErrorState(errorMessage: l.message));
-      },
-      (r) {
-        model = r;
-        emit(GetSessionsSuccessState(getMySessionsEntities: r));
-      },
-    );
-  }
-   */
 
   List<Widget> body = [
     const TestScreen(),

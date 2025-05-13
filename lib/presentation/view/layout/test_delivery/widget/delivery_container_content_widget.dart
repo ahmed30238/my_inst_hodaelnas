@@ -8,15 +8,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class DeliveryContainerContentWidget extends StatelessWidget {
   final String studentName;
   final String titleText;
-  // final String numberofStudents;
   final String status;
   const DeliveryContainerContentWidget({
     super.key,
-    // required this.numberOfQuestion,
     required this.titleText,
     required this.studentName,
     required this.status,
-    // required this.numberofStudents,
   });
 
   @override
@@ -47,7 +44,7 @@ class DeliveryContainerContentWidget extends StatelessWidget {
                 ),
                 8.ph,
                 SizedBox(
-                  width: 85.w,
+                  // width: 85.w,
                   height: 32.h,
                   child: Center(
                     child: Text(

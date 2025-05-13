@@ -21,3 +21,4 @@ class GetUserAssignmentDatumModel extends GetUserAssignmentDatumEntities {
 
   Map<String, dynamic> toJson() => _$GetUserAssignmentDatumModelToJson(this);
 }
+
