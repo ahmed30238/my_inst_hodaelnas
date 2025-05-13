@@ -30,7 +30,6 @@ class _StudentsViewState extends State<StudentsView>
     with TickerProviderStateMixin {
   @override
   void initState() {
- 
     StudentsCubit.get(context).initslidablecontroller(this);
     StudentsCubit.get(context).getMyStudents();
     super.initState();
@@ -99,16 +98,9 @@ class _StudentsViewState extends State<StudentsView>
                         program:
                             "${cubit.studentsEntities?.data?[index].program?.title}",
                         onTap: () async {
-                          // Navigator.pushNamed(
-                          //   context,
-                          //   RoutePaths.circularLoading,
-                          // );
                           await cubit.fetchData(
                             index: index,
                           );
-                          // if (mounted) {
-                          //   back(context);
-                          // }
                           Future.delayed(
                             Duration.zero,
                             () {

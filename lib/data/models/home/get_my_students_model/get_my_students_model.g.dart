@@ -48,7 +48,7 @@ GetMyStudentProgramModel _$GetMyStudentProgramModelFromJson(
       ..title = json['title'] as String?
       ..label = json['label'] as String?
       ..description = json['description'] as String?
-      ..duration = (json['duration'] as num?)?.toInt()
+      ..duration = json['duration'] as String?
       ..renew = json['renew'] as String?
       ..sessionType = json['session_type'] as String?
       ..relationType = json['relation_type'] as String?
@@ -62,13 +62,13 @@ GetMyStudentProgramModel _$GetMyStudentProgramModelFromJson(
       ..category = json['category'] as String?
       ..currentSubscription = (json['current_subscription'] as num?)?.toInt()
       ..image = json['image']
-      ..nextSession = json['next_session'] == null
-          ? null
-          : DateTime.parse(json['next_session'] as String)
+      ..nextSession = json['next_session']
       ..sessions = (json['sessions'] as List<dynamic>?)
           ?.map((e) =>
               GetMyStudentsSessionModel.fromJson(e as Map<String, dynamic>))
-          .toList();
+          .toList()
+      ..programType = json['program_type'] as String?
+      ..specialFor = json['special_for'] as String?;
 
 Map<String, dynamic> _$GetMyStudentProgramModelToJson(
         GetMyStudentProgramModel instance) =>
@@ -91,8 +91,10 @@ Map<String, dynamic> _$GetMyStudentProgramModelToJson(
       'category': instance.category,
       'current_subscription': instance.currentSubscription,
       'image': instance.image,
-      'next_session': instance.nextSession?.toIso8601String(),
+      'next_session': instance.nextSession,
       'sessions': instance.sessions?.map((e) => e.toJson()).toList(),
+      'program_type': instance.programType,
+      'special_for': instance.specialFor,
     };
 
 GetMyStudentsSessionModel _$GetMyStudentsSessionModelFromJson(
@@ -109,7 +111,7 @@ GetMyStudentsSessionModel _$GetMyStudentsSessionModelFromJson(
       ..sessionDatetime = json['session_datetime'] == null
           ? null
           : DateTime.parse(json['session_datetime'] as String)
-      ..duration = (json['duration'] as num?)?.toInt()
+      ..duration = json['duration'] as String?
       ..program = json['program'] as String?
       ..status = json['status'] as String?
       ..sessionAssignments = (json['session_assignments'] as List<dynamic>?)
@@ -164,11 +166,12 @@ StudenAssignmentModel _$StudenAssignmentModelFromJson(
     StudenAssignmentModel()
       ..id = (json['id'] as num?)?.toInt()
       ..status = json['status'] as String?
-      ..mark = (json['mark'] as num?)?.toInt()
+      ..mark = json['mark'] as String?
+      ..userId = json['user_id'] as String?
       ..fileType = json['file_type'] as String?
       ..file = json['file'] as String?
       ..voiceNote = json['voice_note'] as String?
-      ..instructorNote = json['instructor_note'] as String?
+      ..instructorNote = json['instructor_note']
       ..instructorVoiceNote = json['instructor_voice_note'];
 
 Map<String, dynamic> _$StudenAssignmentModelToJson(
@@ -177,6 +180,7 @@ Map<String, dynamic> _$StudenAssignmentModelToJson(
       'id': instance.id,
       'status': instance.status,
       'mark': instance.mark,
+      'user_id': instance.userId,
       'file_type': instance.fileType,
       'file': instance.file,
       'voice_note': instance.voiceNote,
@@ -196,12 +200,11 @@ StudentModel _$StudentModelFromJson(Map<String, dynamic> json) => StudentModel()
   ..gender = json['gender'] as String?
   ..parentName = json['parent_name']
   ..userCoupon = json['user_coupon'] as String?
-  ..bonus = (json['bonus'] as num?)?.toInt()
-  ..age = (json['age'] as num?)?.toInt()
-  ..feedback = (json['feedback'] as List<dynamic>?)
-      ?.map((e) => FeedbackModel.fromJson(e as Map<String, dynamic>))
-      .toList()
-  ..token = json['token'];
+  ..bonus = json['bonus'] as String?
+  ..age = json['age'] as String?
+  ..feedback = json['feedback'] as List<dynamic>?
+  ..token = json['token']
+  ..fcmToken = json['fcm_token'];
 
 Map<String, dynamic> _$StudentModelToJson(StudentModel instance) =>
     <String, dynamic>{
@@ -218,21 +221,7 @@ Map<String, dynamic> _$StudentModelToJson(StudentModel instance) =>
       'user_coupon': instance.userCoupon,
       'bonus': instance.bonus,
       'age': instance.age,
-      'feedback': instance.feedback?.map((e) => e.toJson()).toList(),
-      'token': instance.token,
-    };
-
-FeedbackModel _$FeedbackModelFromJson(Map<String, dynamic> json) =>
-    FeedbackModel()
-      ..id = (json['id'] as num?)?.toInt()
-      ..instructor = json['instructor'] as String?
-      ..user = json['user'] as String?
-      ..feedback = json['feedback'] as String?;
-
-Map<String, dynamic> _$FeedbackModelToJson(FeedbackModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'instructor': instance.instructor,
-      'user': instance.user,
       'feedback': instance.feedback,
+      'token': instance.token,
+      'fcm_token': instance.fcmToken,
     };

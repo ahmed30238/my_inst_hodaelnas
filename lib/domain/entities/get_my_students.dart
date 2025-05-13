@@ -8,6 +8,7 @@ class GetMyStudentsEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
+
   GetMyStudentsEntities({
     this.data,
     this.message,
@@ -20,9 +21,10 @@ class GetMySudentsDatumEntities {
   StudentModel? student;
   @JsonKey(name: "program")
   GetMyStudentProgramModel? program;
+
   GetMySudentsDatumEntities({
-   required this.program,
-   required this.student,
+    required this.program,
+    required this.student,
   });
 }
 
@@ -36,7 +38,7 @@ class GetMyStudentsProgramEntities {
   @JsonKey(name: "description")
   String? description;
   @JsonKey(name: "duration")
-  int? duration;
+  String? duration;
   @JsonKey(name: "renew")
   String? renew;
   @JsonKey(name: "session_type")
@@ -64,9 +66,13 @@ class GetMyStudentsProgramEntities {
   @JsonKey(name: "image")
   dynamic image;
   @JsonKey(name: "next_session")
-  DateTime? nextSession;
+  dynamic nextSession;
   @JsonKey(name: "sessions")
   List<GetMyStudentsSessionModel>? sessions;
+  @JsonKey(name: "program_type")
+  String? programType;
+  @JsonKey(name: "special_for")
+  String? specialFor;
   GetMyStudentsProgramEntities({
     this.id,
     this.title,
@@ -107,7 +113,7 @@ class GetMyStudentsSessionsEntities {
   @JsonKey(name: "session_datetime")
   DateTime? sessionDatetime;
   @JsonKey(name: "duration")
-  int? duration;
+  String? duration;
   @JsonKey(name: "program")
   String? program;
   @JsonKey(name: "status")
@@ -156,7 +162,9 @@ class StudentAssignmentsEntities {
   @JsonKey(name: "status")
   String? status;
   @JsonKey(name: "mark")
-  int? mark;
+  String? mark;
+  @JsonKey(name: "user_id")
+  String? userId;
   @JsonKey(name: "file_type")
   String? fileType;
   @JsonKey(name: "file")
@@ -164,13 +172,14 @@ class StudentAssignmentsEntities {
   @JsonKey(name: "voice_note")
   String? voiceNote;
   @JsonKey(name: "instructor_note")
-  String? instructorNote;
+  dynamic instructorNote;
   @JsonKey(name: "instructor_voice_note")
   dynamic instructorVoiceNote;
   StudentAssignmentsEntities({
     this.id,
     this.status,
     this.mark,
+    this.userId,
     this.fileType,
     this.file,
     this.voiceNote,
@@ -203,13 +212,15 @@ class StudentEntities {
   @JsonKey(name: "user_coupon")
   String? userCoupon;
   @JsonKey(name: "bonus")
-  int? bonus;
+  String? bonus;
   @JsonKey(name: "age")
-  int? age;
+  String? age;
   @JsonKey(name: "feedback")
-  List<FeedbackModel>? feedback;
+  List<dynamic>? feedback;
   @JsonKey(name: "token")
   dynamic token;
+  @JsonKey(name: "fcm_token")
+  dynamic fcmToken;
   StudentEntities({
     this.id,
     this.firstName,
@@ -226,6 +237,7 @@ class StudentEntities {
     this.age,
     this.feedback,
     this.token,
+    this.fcmToken,
   });
 }
 

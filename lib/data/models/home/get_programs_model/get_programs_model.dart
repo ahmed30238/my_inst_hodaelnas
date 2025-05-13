@@ -13,13 +13,13 @@ class GetProgramsModel extends GetProgramEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class ProgramDatum extends Programntities {
-  ProgramDatum();
+class GetProgramDatumModel extends GetProgramDatumEntities {
+  GetProgramDatumModel();
 
-  factory ProgramDatum.fromJson(Map<String, dynamic> json) =>
-      _$ProgramDatumFromJson(json);
+  factory GetProgramDatumModel.fromJson(Map<String, dynamic> json) =>
+      _$GetProgramDatumModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ProgramDatumToJson(this);
+  Map<String, dynamic> toJson() => _$GetProgramDatumModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
