@@ -78,10 +78,10 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
                     );
                   }
                 : () {
-                    Navigator.pushNamed(
-                      context,
-                      RoutePaths.createNewDeliveryPath,
-                    );
+                    // Navigator.pushNamed(
+                    //   context,
+                    //   RoutePaths.createNewDeliveryPath,
+                    // );
                   },
             color: MainColors.lightblue,
             child: Row(

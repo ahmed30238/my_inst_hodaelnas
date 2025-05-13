@@ -28,35 +28,23 @@ GetUserAssignmentDatumModel _$GetUserAssignmentDatumModelFromJson(
         Map<String, dynamic> json) =>
     GetUserAssignmentDatumModel()
       ..id = (json['id'] as num?)?.toInt()
-      ..sessionAssignmentId = (json['session_assignment_id'] as num?)?.toInt()
-      ..userId = (json['user_id'] as num?)?.toInt()
-      ..status = json['status'] as String?
-      ..mark = (json['mark'] as num?)?.toInt()
-      ..fileType = json['file_type'] as String?
-      ..file = json['file'] as String?
-      ..voiceNote = json['voice_note'] as String?
-      ..instructorNote = json['instructor_note'] as String?
-      ..instructorVoiceNote = json['instructor_voice_note']
-      ..tenantId = (json['tenant_id'] as num?)?.toInt()
-      ..createdAt = json['created_at']
-      ..updatedAt = json['updated_at'] == null
+      ..title = json['title'] as String?
+      ..text = json['text'] as String?
+      ..deadline = json['deadline'] == null
           ? null
-          : DateTime.parse(json['updated_at'] as String);
+          : DateTime.parse(json['deadline'] as String)
+      ..status = json['status'] as String?
+      ..numberOfUsers = (json['number_of_users'] as num?)?.toInt()
+      ..userName = json['user_name'] as String?;
 
 Map<String, dynamic> _$GetUserAssignmentDatumModelToJson(
         GetUserAssignmentDatumModel instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'session_assignment_id': instance.sessionAssignmentId,
-      'user_id': instance.userId,
+      'title': instance.title,
+      'text': instance.text,
+      'deadline': instance.deadline?.toIso8601String(),
       'status': instance.status,
-      'mark': instance.mark,
-      'file_type': instance.fileType,
-      'file': instance.file,
-      'voice_note': instance.voiceNote,
-      'instructor_note': instance.instructorNote,
-      'instructor_voice_note': instance.instructorVoiceNote,
-      'tenant_id': instance.tenantId,
-      'created_at': instance.createdAt,
-      'updated_at': instance.updatedAt?.toIso8601String(),
+      'number_of_users': instance.numberOfUsers,
+      'user_name': instance.userName,
     };
