@@ -287,10 +287,11 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   PostQuizUsecase postQuizUsecase;
   bool postQuizLoader = false;
   Future<void> postQuiz(String level) async {
-    // if (questionsSpecificationsForm.currentState!.validate()) {
     postQuizLoader = true;
     emit(PostQuizLoadingState());
     PostQuizDataToJson data = PostQuizDataToJson(
+      deadline: "static deadline",
+      title: "static title",
       level: level,
       numberOfQuestions: int.parse(numberOfQuestion.text),
       programId: programId ?? -1,

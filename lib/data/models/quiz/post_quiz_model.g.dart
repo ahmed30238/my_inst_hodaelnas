@@ -23,6 +23,8 @@ Map<String, dynamic> _$PostQuizModelToJson(PostQuizModel instance) =>
 
 PostQuizDataModel _$PostQuizDataModelFromJson(Map<String, dynamic> json) =>
     PostQuizDataModel()
+      ..title = json['title'] as String?
+      ..deadline = json['deadline'] as String?
       ..id = (json['id'] as num?)?.toInt()
       ..level = json['level'] as String?
       ..numberOfQuestions = (json['number_of_questions'] as num?)?.toInt()
@@ -35,6 +37,8 @@ PostQuizDataModel _$PostQuizDataModelFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$PostQuizDataModelToJson(PostQuizDataModel instance) =>
     <String, dynamic>{
+      'title': instance.title,
+      'deadline': instance.deadline,
       'id': instance.id,
       'level': instance.level,
       'number_of_questions': instance.numberOfQuestions,

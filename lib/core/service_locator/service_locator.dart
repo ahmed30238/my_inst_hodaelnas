@@ -3,6 +3,7 @@ import "package:eazifly/data/repo/repo.dart";
 import "package:eazifly/domain/base_repo/repo.dart";
 import "package:eazifly/domain/use_cases/change_question_status_usecase.dart";
 import "package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart";
+import "package:eazifly/domain/use_cases/get_avalability_usecase.dart";
 import "package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart";
 import "package:eazifly/domain/use_cases/get_home_quizzes_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_requests_usecase.dart";
@@ -30,6 +31,7 @@ import "package:eazifly/domain/use_cases/post_session_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/post_withdraw_request_usecase.dart";
 import "package:eazifly/domain/use_cases/regenerate_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/show_user_profile_usecase.dart";
+import "package:eazifly/domain/use_cases/update_fcm_token_usecase.dart";
 import "package:eazifly/domain/use_cases/update_question_usecase.dart";
 import "package:eazifly/domain/use_cases/update_session_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/usecases.dart";
@@ -88,11 +90,12 @@ class ServiceLocator {
         () => GetProgramDetailsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => GetCancelSessionReasonUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(
-        () => GetMyRequestsUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => GetMyRequestsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => PostWithdrawRequestUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => MakeFeedbackReadUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => GetAvalabilityUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => UpdateFcmTokenUsecase(baseRepository: sl()));
   }
 }

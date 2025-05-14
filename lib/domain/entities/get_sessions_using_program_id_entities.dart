@@ -31,7 +31,7 @@ class GetSessionsUsingProgramIdDatumEntities {
   @JsonKey(name: "session_datetime")
   DateTime? sessionDatetime;
   @JsonKey(name: "duration")
-  int? duration;
+  String? duration;
   @JsonKey(name: "program")
   String? program;
   @JsonKey(name: "status")
@@ -91,7 +91,7 @@ class GetSessionUsingProgramIdStudenAssignmentEntities {
   @JsonKey(name: "status")
   String? status;
   @JsonKey(name: "mark")
-  int? mark;
+  String? mark;
   @JsonKey(name: "user_id")
   int? userId;
   @JsonKey(name: "file_type")

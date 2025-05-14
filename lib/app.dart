@@ -22,9 +22,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // HomePageCubit.get(context).postQuestion();
-
-    // var lang = context.loc!;
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => ApplanuageCubit()..getAppLang()),
@@ -33,11 +30,13 @@ class MyApp extends StatelessWidget {
         BlocProvider(
             create: (context) => HomePageCubit(
                   getMySessionsUsecase: sl(),
+                  updateFcmTokenUsecase: sl(),
                   // postCancelSessionUsecase: sl(),
                   getProgramQuestionUsecase: sl(),
                 )),
         BlocProvider(
             create: (context) => WorkingScheduleCubit(
+                  getAvalabilityUsecase: sl(),
                   destroyAvailabilityTimeUsecase: sl(),
                   instructorAvailabilityUsecase: sl(),
                 )),

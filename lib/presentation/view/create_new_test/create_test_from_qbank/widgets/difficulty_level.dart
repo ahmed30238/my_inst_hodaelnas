@@ -1,8 +1,8 @@
 import 'package:eazifly/core/component/texted_container.dart';
+import 'package:eazifly/core/enums/question_difficulity_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
-import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/create_test_from_qbank.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -37,12 +37,12 @@ class DifficultyLevelWidget extends StatelessWidget {
                 minWidth: 70.w,
                 maxHeight: 45.h,
               ),
-              text: hardAverage[index],
+              text: QuestionDifficulityEnum.values[index].title,
             ),
           );
         },
         separatorBuilder: (context, index) => 8.pw,
-        itemCount: hardAverage.length,
+        itemCount: QuestionDifficulityEnum.values.length,
       ),
     );
   }

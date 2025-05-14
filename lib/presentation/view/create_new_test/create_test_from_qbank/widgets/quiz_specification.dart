@@ -64,6 +64,14 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
                 40.ph,
                 TitledFormFieldItem(
                   validator: customValidation,
+                  controller: cubit.quizTitleController,
+                  titleText: "عنوان الاختبار",
+                  formfieldHintText: "أدخل عنوان الاختبار هنا",
+                  iconWidget: 0.ph,
+                ),
+                40.ph,
+                TitledFormFieldItem(
+                  validator: customValidation,
                   controller: cubit.numberOfQuestionController,
                   titleText: "أختر عدد الأسئلة",
                   formfieldHintText: "أدخل عدد الأسئلة هنا",

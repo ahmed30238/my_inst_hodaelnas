@@ -71,11 +71,3 @@ class _CreateTestFromQuestionsBankState
     );
   }
 }
-
-var hardAverage = [
-  "سهل جدا",
-  "سهل",
-  "متوسط",
-  "صعب ",
-  "صعب جدا",
-];

@@ -11,6 +11,7 @@ import 'package:eazifly/domain/entities/change_question_status_entities.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
+import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
@@ -40,6 +41,7 @@ import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/post_withdraw_request_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
+import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
 import 'package:eazifly/domain/entities/update_session_assignment_entities.dart';
 
@@ -132,4 +134,6 @@ abstract class BaseRepository {
   Future<Either<Failure, MakeFeedbackReadEntities>> makeFeedBackRead({
     required int feedbackId,
   });
+  Future<Either<Failure, GetAvailabilityEntities>> getAvailability();
+  Future<Either<Failure, UpdateFcmTokenEntity>> updateFcmToken({required String fcmToken});
 }

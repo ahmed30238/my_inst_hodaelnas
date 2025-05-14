@@ -26,3 +26,10 @@ class InstructorAvailabilityErrorState extends WorkingScheduleState {
 }
 class InstructorAvailabilityLoadingState extends WorkingScheduleState {}
 class InstructorAvailabilitySuccessState extends WorkingScheduleState {}
+class GetAvalabilityErrorState extends WorkingScheduleState {
+  final String error;
+
+  GetAvalabilityErrorState(this.error);
+}
+class GetAvalabilityLoadingState extends WorkingScheduleState {}
+class GetAvalabilitySuccessState extends WorkingScheduleState {}

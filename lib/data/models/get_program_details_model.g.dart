@@ -108,7 +108,7 @@ GetProgramDetailsInstructorModel _$GetProgramDetailsInstructorModelFromJson(
       ..phone = json['phone'] as String?
       ..whatsApp = json['whats_app'] as String?
       ..address = json['address'] as String?
-      ..age = (json['age'] as num?)?.toInt()
+      ..age = json['age'] as String?
       ..gender = json['gender'] as String?
       ..canApproveQuestion = json['can_approve_question'] as String?
       ..image = json['image'] as String?

@@ -53,6 +53,7 @@ class LectureCubit extends Cubit<LectureState> {
         create: (context) => HomePageCubit(
           getMySessionsUsecase: sl(),
           getProgramQuestionUsecase: sl(),
+          updateFcmTokenUsecase: sl(),
           // postCancelSessionUsecase: sl(),
         )..getSessions(),
         child: TimeTable(

@@ -1,7 +1,9 @@
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
+import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
 import 'package:eazifly/domain/use_cases/get_my_sessions_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_question_usecase.dart';
+import 'package:eazifly/domain/use_cases/update_fcm_token_usecase.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -9,6 +11,7 @@ class HomePageCubit extends Cubit<HomePageState> {
   HomePageCubit({
     required this.getMySessionsUsecase,
     required this.getProgramQuestionUsecase,
+    required this.updateFcmTokenUsecase,
     // required this.postCancelSessionUsecase,
   }) : super(HomePageInitial());
   static HomePageCubit get(context) => BlocProvider.of(context);
@@ -30,8 +33,6 @@ class HomePageCubit extends Cubit<HomePageState> {
       },
     );
   }
-
-
 
 //! not used
   // GetQuestionUsecase getQuestionsUsecase;
@@ -75,7 +76,6 @@ class HomePageCubit extends Cubit<HomePageState> {
   //   );
   // }
 
-
 //! not used
   GetProgramQuestionUsecase getProgramQuestionUsecase;
   GetProgramQuestionEntities? getProgramQuestionEntities;
@@ -93,6 +93,24 @@ class HomePageCubit extends Cubit<HomePageState> {
       (r) {
         getProgramQuestionEntities = r;
         emit(GetProgramQuestionsSuccessState());
+      },
+    );
+  }
+
+  UpdateFcmTokenEntity? updateFcmTokenEntity;
+  UpdateFcmTokenUsecase updateFcmTokenUsecase;
+  void updateFcmToken({required String fcmToken}) async {
+    emit(UpdateFcmTokenLoadingState());
+    final res = await updateFcmTokenUsecase.call(
+      parameter: UpdateFcmTokenParameter(fcmToken: fcmToken),
+    );
+    res.fold(
+      (l) {
+        emit(UpdateFcmTokenErrorState(errorMessage: l.message));
+      },
+      (r) {
+        updateFcmTokenEntity = r;
+        emit(UpdateFcmTokenSuccessState());
       },
     );
   }
