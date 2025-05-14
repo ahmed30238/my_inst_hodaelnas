@@ -1,13 +1,16 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
+import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';
 import 'package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_avalability_usecase.dart';
 import 'package:eazifly/domain/use_cases/instructor_availability_usecase.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_state.dart';
 import 'package:eazifly/presentation/view/working_schedule/widget/schedule_row.dart';
@@ -20,6 +23,7 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
   WorkingScheduleCubit({
     required this.destroyAvailabilityTimeUsecase,
     required this.instructorAvailabilityUsecase,
+    required this.getAvalabilityUsecase,
   }) : super(WorkingScheduleInitial());
 
   static WorkingScheduleCubit get(context) => BlocProvider.of(context);
@@ -139,7 +143,26 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
   void sendAvailabilityData() {
     fillAvailability();
     instructorAvailabilty();
+    getAvailability();
   }
+
+  GetAvailabilityEntities? getAvailablityEntities;
+  GetAvalabilityUsecase getAvalabilityUsecase;
+  void getAvailability() async {
+    emit(GetAvalabilityLoadingState());
+
+    final res = await getAvalabilityUsecase.call(parameter: NoParameter());
+    res.fold(
+      (l) {
+        emit(GetAvalabilityErrorState(l.message));
+      },
+      (r) {
+        getAvailablityEntities = r;
+        emit(GetAvalabilitySuccessState());
+      },
+    );
+  }
+  //! ########################## API ###############################
 
   void editStartTime(BuildContext context, int dayIndex, int index) {
     var times = generateTimeSlots24Hour();

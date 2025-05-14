@@ -9,6 +9,7 @@ import 'package:eazifly/data/models/balance/get_my_requests_model.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_model.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/destroy_availibilty_time_model.dart';
+import 'package:eazifly/data/models/get_availability_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_program_quizzes_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
@@ -38,6 +39,7 @@ import 'package:eazifly/data/models/sessions/assignment/update_assignment.dart';
 import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_to_cancel_session.dart';
+import 'package:eazifly/data/models/update_fcm_token_model.dart';
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/user/feedback_models/make_feedback_read/make_feedback_read.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
@@ -129,6 +131,8 @@ abstract class BaseRemoteDataSource {
   Future<MakeFeedbackReadModel> makeFeedBackRead({
     required int feedbackId,
   });
+  Future<GetAvailabilityModel> getAvailability();
+  Future<UpdateFcmTokenModel> updateFcmToken({required String fcmToken});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -764,6 +768,43 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return MakeFeedbackReadModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetAvailabilityModel> getAvailability() async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getAvailability,
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetAvailabilityModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<UpdateFcmTokenModel> updateFcmToken({required String fcmToken}) async {
+    var response = await NetworkCall().post(
+      data: FormData.fromMap({
+        "fcm_token": fcmToken,
+      }),
+      path: EndPoints.updateFcmToken,
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return UpdateFcmTokenModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

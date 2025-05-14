@@ -6,6 +6,7 @@ import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
 import 'package:eazifly/domain/use_cases/usecases.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_state.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_storage/get_storage.dart';
@@ -47,6 +48,8 @@ class LoginCubit extends Cubit<LoginState> {
             StorageEnum.loginModel.name,
             jsonEncode(r.data),
           );
+          HomePageCubit.get(context).updateFcmToken(
+              fcmToken: GetStorage().read(StorageEnum.fcmToken.name));
           loginLoader = true;
           entities = r;
 

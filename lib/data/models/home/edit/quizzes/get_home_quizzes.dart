@@ -21,3 +21,13 @@ class GetHomeQuizzesDatumModel extends GetHomeQuizzesDatumEntities {
 
   Map<String, dynamic> toJson() => _$GetHomeQuizzesDatumModelToJson(this);
 }
+
+@JsonSerializable(explicitToJson: true)
+class HomeGetQuizzesStudentModel extends HomeGetQuizzesStudentEntities {
+  HomeGetQuizzesStudentModel();
+
+  factory HomeGetQuizzesStudentModel.fromJson(Map<String, dynamic> json) =>
+      _$HomeGetQuizzesStudentModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$HomeGetQuizzesStudentModelToJson(this);
+}

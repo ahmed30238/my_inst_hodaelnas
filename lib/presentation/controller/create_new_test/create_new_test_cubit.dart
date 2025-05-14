@@ -1,3 +1,4 @@
+import 'package:eazifly/core/enums/question_difficulity_enum.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
@@ -27,6 +28,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   TextEditingController quizFinalDegreeController = TextEditingController();
   TextEditingController deadLineController = TextEditingController();
   TextEditingController programTitleConrtoller = TextEditingController();
+  TextEditingController quizTitleController = TextEditingController();
 
   int hardAverageIndex = 0;
   void changeHardAverageIndex(int index) {
@@ -91,13 +93,6 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
     return programTitle = title;
   }
 
-  List<String> hardAverageEn = [
-    "very_easy",
-    "easy",
-    "medium",
-    "hard",
-    "very_hard",
-  ];
   //! ################# postQuiz ################
   PostQuizEntities? postQuizEntities;
   PostQuizUsecase postQuizUsecase;
@@ -107,7 +102,9 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
     postQuizLoader = true;
     emit(PostQuizLoadingState());
     PostQuizDataToJson data = PostQuizDataToJson(
-      level: hardAverageEn[hardAverageIndex],
+      deadline: deadLineController.text,
+      level: QuestionDifficulityEnum.values[hardAverageIndex].requestValue,
+      title: quizTitleController.text,
       numberOfQuestions: int.parse(numberOfQuestionController.text),
       programId: programId ?? -1,
       // questions: [1, 2],

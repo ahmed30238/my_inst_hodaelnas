@@ -26,6 +26,7 @@ import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/use
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
+import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
@@ -44,6 +45,7 @@ import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/post_withdraw_request_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
+import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
 
 class Repositroy extends BaseRepository {
@@ -463,8 +465,32 @@ class Repositroy extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, MakeFeedbackReadEntities>> makeFeedBackRead({required int feedbackId}) async {
-     final result = await baseRemoteDataSource.makeFeedBackRead(feedbackId: feedbackId);
+  Future<Either<Failure, MakeFeedbackReadEntities>> makeFeedBackRead(
+      {required int feedbackId}) async {
+    final result =
+        await baseRemoteDataSource.makeFeedBackRead(feedbackId: feedbackId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetAvailabilityEntities>> getAvailability() async {
+    final result = await baseRemoteDataSource.getAvailability();
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, UpdateFcmTokenEntity>> updateFcmToken(
+      {required String fcmToken}) async {
+    final result =
+        await baseRemoteDataSource.updateFcmToken(fcmToken: fcmToken);
     try {
       return Right(result);
     } on ServerException catch (e) {

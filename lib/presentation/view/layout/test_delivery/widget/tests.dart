@@ -47,7 +47,7 @@ class _TestScreenState extends State<TestScreen> {
                   child: TestAndDeliveryScreenContainer(
                     containerChild: TestContainerContentWidget(
                       status: quiz?[index].status ?? "",
-                      titleText: quiz?[index].programTitle ?? "error",
+                      titleText: quiz?[index].title ?? "no title yet",
                     ),
                   ),
                 );

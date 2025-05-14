@@ -45,18 +45,24 @@ class PostQuizOptionModel extends PostQuizOptionEntities {
 class PostQuizDataToJson {
   final int programId;
   final String level;
+  final String title;
+  final String deadline;
   final List<int>? questions;
   final int numberOfQuestions;
 
   PostQuizDataToJson({
     required this.programId,
     required this.level,
+    required this.deadline,
     this.questions,
     required this.numberOfQuestions,
+    required this.title,
   });
 
    Map<String, dynamic> toJson() {
     return {
+      "deadline": deadline,
+      "title" : title,
       'program_id': programId,
       'level': level,
       'number_of_questions': numberOfQuestions,

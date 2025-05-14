@@ -29,7 +29,7 @@ LoginDataModel _$LoginDataModelFromJson(Map<String, dynamic> json) =>
       ..phone = json['phone'] as String?
       ..whatsApp = json['whats_app'] as String?
       ..address = json['address'] as String?
-      ..age = (json['age'] as num?)?.toInt()
+      ..age = json['age'] as String?
       ..gender = json['gender'] as String?
       ..canApproveQuestion = json['can_approve_question'] as String?
       ..image = json['image'] as String?
@@ -39,7 +39,9 @@ LoginDataModel _$LoginDataModelFromJson(Map<String, dynamic> json) =>
       ..specializations = (json['specializations'] as List<dynamic>?)
           ?.map((e) => Specialization.fromJson(e as Map<String, dynamic>))
           .toList()
-      ..token = json['token'] as String?;
+      ..token = json['token'] as String?
+      ..instructorPaymentMethodId =
+          (json['instructor_payment_method_id'] as num?)?.toInt();
 
 Map<String, dynamic> _$LoginDataModelToJson(LoginDataModel instance) =>
     <String, dynamic>{
@@ -58,6 +60,7 @@ Map<String, dynamic> _$LoginDataModelToJson(LoginDataModel instance) =>
       'specializations':
           instance.specializations?.map((e) => e.toJson()).toList(),
       'token': instance.token,
+      'instructor_payment_method_id': instance.instructorPaymentMethodId,
     };
 
 AvailabilityTime _$AvailabilityTimeFromJson(Map<String, dynamic> json) =>

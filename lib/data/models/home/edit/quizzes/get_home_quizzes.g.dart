@@ -27,17 +27,57 @@ GetHomeQuizzesDatumModel _$GetHomeQuizzesDatumModelFromJson(
         Map<String, dynamic> json) =>
     GetHomeQuizzesDatumModel()
       ..id = (json['id'] as num?)?.toInt()
+      ..title = json['title'] as String?
       ..programTitle = json['program_title'] as String?
       ..status = json['status'] as String?
       ..programId = (json['program_id'] as num?)?.toInt()
-      ..students = json['students'] as List<dynamic>?;
+      ..students = (json['students'] as List<dynamic>?)
+          ?.map((e) =>
+              HomeGetQuizzesStudentModel.fromJson(e as Map<String, dynamic>))
+          .toList();
 
 Map<String, dynamic> _$GetHomeQuizzesDatumModelToJson(
         GetHomeQuizzesDatumModel instance) =>
     <String, dynamic>{
       'id': instance.id,
+      'title': instance.title,
       'program_title': instance.programTitle,
       'status': instance.status,
       'program_id': instance.programId,
-      'students': instance.students,
+      'students': instance.students?.map((e) => e.toJson()).toList(),
+    };
+
+HomeGetQuizzesStudentModel _$HomeGetQuizzesStudentModelFromJson(
+        Map<String, dynamic> json) =>
+    HomeGetQuizzesStudentModel()
+      ..id = (json['id'] as num?)?.toInt()
+      ..firstName = json['first_name'] as String?
+      ..lastName = json['last_name'] as String?
+      ..userName = json['user_name'] as String?
+      ..email = json['email'] as String?
+      ..phone = json['phone'] as String?
+      ..whatsApp = json['whats_app'] as String?
+      ..image = json['image'] as String?
+      ..gender = json['gender'] as String?
+      ..parentName = json['parent_name']
+      ..userCoupon = json['user_coupon'] as String?
+      ..bonus = json['bonus'] as String?
+      ..age = json['age'] as String?;
+
+Map<String, dynamic> _$HomeGetQuizzesStudentModelToJson(
+        HomeGetQuizzesStudentModel instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+      'user_name': instance.userName,
+      'email': instance.email,
+      'phone': instance.phone,
+      'whats_app': instance.whatsApp,
+      'image': instance.image,
+      'gender': instance.gender,
+      'parent_name': instance.parentName,
+      'user_coupon': instance.userCoupon,
+      'bonus': instance.bonus,
+      'age': instance.age,
     };

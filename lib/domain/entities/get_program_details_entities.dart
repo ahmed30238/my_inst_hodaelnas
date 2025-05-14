@@ -120,7 +120,7 @@ class GetProgramDetailsInstructorEntities {
   @JsonKey(name: "address")
   String? address;
   @JsonKey(name: "age")
-  int? age;
+  String? age;
   @JsonKey(name: "gender")
   String? gender;
   @JsonKey(name: "can_approve_question")

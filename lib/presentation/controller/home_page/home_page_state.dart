@@ -48,6 +48,15 @@ class GetProgramQuestionsErrorState extends HomePageState {
 }
 
 class GetProgramQuestionsLoadingState extends HomePageState {}
+class UpdateFcmTokenSuccessState extends HomePageState {}
+
+class UpdateFcmTokenErrorState extends HomePageState {
+  final String errorMessage;
+
+  UpdateFcmTokenErrorState({required this.errorMessage});
+}
+
+class UpdateFcmTokenLoadingState extends HomePageState {}
 
 // class UpdateQuestionsLoadingState extends HomePageState {}
 

@@ -16,6 +16,10 @@ class PostQuizEntities {
 }
 
 class PostQuizDataEntities {
+  @JsonKey(name: "title")
+  String? title;
+  @JsonKey(name: "deadline")
+  String? deadline;
   @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "level")
@@ -32,9 +36,11 @@ class PostQuizDataEntities {
     this.id,
     this.level,
     this.numberOfQuestions,
+    this.title,
     this.programId,
     this.instructorId,
     this.questions,
+    this.deadline,
   });
 }
 

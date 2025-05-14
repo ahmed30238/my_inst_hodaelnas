@@ -1,4 +1,3 @@
-
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -31,7 +30,7 @@ class DataEnities {
   @JsonKey(name: "address")
   String? address;
   @JsonKey(name: "age")
-  int? age;
+  String? age;
   @JsonKey(name: "gender")
   String? gender;
   @JsonKey(name: "can_approve_question")
@@ -44,21 +43,25 @@ class DataEnities {
   List<Specialization>? specializations;
   @JsonKey(name: "token")
   String? token;
+  @JsonKey(name: "instructor_payment_method_id")
+  int? instructorPaymentMethodId;
 
-  DataEnities(
-      {this.id,
-      this.nameEn,
-      this.nameAr,
-      this.phone,
-      this.whatsApp,
-      this.address,
-      this.age,
-      this.gender,
-      this.canApproveQuestion,
-      this.image,
-      this.availabilityTime,
-      this.specializations,
-      this.token});
+  DataEnities({
+    this.id,
+    this.nameEn,
+    this.nameAr,
+    this.phone,
+    this.whatsApp,
+    this.address,
+    this.age,
+    this.gender,
+    this.canApproveQuestion,
+    this.image,
+    this.availabilityTime,
+    this.specializations,
+    this.instructorPaymentMethodId,
+    this.token,
+  });
 }
 
 class AvailabilityTimeEntities {
