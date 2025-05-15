@@ -3,12 +3,12 @@ import 'dart:developer';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/enums/question_difficulity_enum.dart';
 import 'package:eazifly/core/enums/question_type_enum.dart';
-import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
+import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/domain/entities/post_question_entities.dart';
-import 'package:eazifly/domain/entities/post_quiz_entities.dart';
+import 'package:eazifly/domain/entities/post_quiz_with_new_question_entities.dart';
 import 'package:eazifly/domain/use_cases/post_question_usecase.dart';
-import 'package:eazifly/domain/use_cases/post_quiz_usecase.dart';
+import 'package:eazifly/domain/use_cases/post_quiz_with_new_question_usecase.dart';
 import 'package:eazifly/domain/use_cases/update_question_usecase.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_state.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/widgets/general_question_specification_screen.dart';
@@ -30,6 +30,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   final TextEditingController programTitleController = TextEditingController();
   final TextEditingController numberOfQuestion = TextEditingController();
   final TextEditingController deadlineController = TextEditingController();
+  final TextEditingController titleController = TextEditingController();
 
   // Question Data
   final List<TextEditingController> questionController = [];
@@ -66,7 +67,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
 
   CreateTestFromBeginningCubit({
     required this.postQuestionUsecase,
-    required this.postQuizUsecase,
+    required this.postQuizWithNewQuestionUsecase,
     this.updateQuestionUsecase,
   }) : super(CreatetestfrombeginningInitial());
 
@@ -204,7 +205,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
           4,
           (i) {
             return QuestionOption(
-              optionStatus: i == changeMultiOptionIndex(i, qIndex: qIndex)
+              optionStatus: i == multiOptionsIndex[qIndex]
                   ? "correct"
                   : "incorrect",
               ar: QuestionContent(
@@ -245,34 +246,75 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     }
   }
 
-  // API Operations
-  Future<void> postQuestion() async {
-    // log("$questions");
-    // return;
+  PostQuizWithNewQuestionEntities? postQuizWithNewQuestionEntities;
+  PostQuizWithNewQuestionUsecase postQuizWithNewQuestionUsecase;
+  postQuizWithNewQuestion() async {
     postQuestionLoader = true;
-    emit(PostQuestionsLoadingState());
-    final questionData = QuestionDataToJson(questions: questions);
-    final result = await postQuestionUsecase.call(
-      parameter: PostQuestionParameters(data: questionData),
+    emit(PostQuizWithNewQuestionLoadingState());
+    final quizData = PostQuizWithNewQuestionTojson(
+      deadline: deadlineController.text,
+      numberOfQuestions: int.parse(numberOfQuestion.text),
+      title: titleController.text,
+      programId: programId ?? -1,
+      questions: questions,
+    );
+    final result = await postQuizWithNewQuestionUsecase.call(
+      parameter: PostQuizWithNewQuestionParameters(
+        data: quizData,
+      ),
     );
 
     result.fold(
       (failure) {
         postQuestionLoader = false;
-        emit(PostQuestionsErrorState(errorMessage: failure.message));
+        emit(PostQuizWithNewQuestionErrorState(errorMessage: failure.message));
       },
       (success) {
         postQuestionLoader = false;
-        postQuestionEntities = success;
-        emit(PostQuestionsSuccessState());
+        postQuizWithNewQuestionEntities = success;
+        incrementStepperIndex();
+        emit(PostQuizWithNewQuestionSuccessState());
       },
     );
-    await postQuiz(questionData.questions[0].level);
     questions = [];
     chosenType = [];
     log("Quiz Posted");
     clearQuestionControllers();
   }
+
+  Future<void> initPostQuizCycle() async {
+    submitQuestions();
+    await postQuizWithNewQuestion();
+  }
+
+  // API Operations
+  //! not used
+  // Future<void> postQuestion() async {
+  //   // log("$questions");
+  //   // return;
+  //   postQuestionLoader = true;
+  //   emit(PostQuestionsLoadingState());
+  //   final questionData = QuestionDataToJson(questions: questions);
+  //   final result = await postQuestionUsecase.call(
+  //     parameter: PostQuestionParameters(data: questionData),
+  //   );
+
+  //   result.fold(
+  //     (failure) {
+  //       postQuestionLoader = false;
+  //       emit(PostQuestionsErrorState(errorMessage: failure.message));
+  //     },
+  //     (success) {
+  //       postQuestionLoader = false;
+  //       postQuestionEntities = success;
+  //       emit(PostQuestionsSuccessState());
+  //     },
+  //   );
+  //   questions = [];
+  //   chosenType = [];
+  //   log("Quiz Posted");
+  //   clearQuestionControllers();
+  // }
 
   void clearQuestionControllers() {
     for (var controller in questionController) {
@@ -282,39 +324,6 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     emit(ClearAfterPostQuestion());
   }
 
-  //! ################ post quiz from Beginning ################
-  PostQuizEntities? postQuizEntities;
-  PostQuizUsecase postQuizUsecase;
-  bool postQuizLoader = false;
-  Future<void> postQuiz(String level) async {
-    postQuizLoader = true;
-    emit(PostQuizLoadingState());
-    PostQuizDataToJson data = PostQuizDataToJson(
-      deadline: "static deadline",
-      title: "static title",
-      level: level,
-      numberOfQuestions: int.parse(numberOfQuestion.text),
-      programId: programId ?? -1,
-      questions: postQuestionEntities?.data,
-    );
-    var res = await postQuizUsecase.call(
-      parameter: PostQuizParameters(
-        data: data,
-      ),
-    );
-    res.fold(
-      (l) {
-        emit(PostQuizErrorState(errorMessage: l.message));
-      },
-      (r) {
-        postQuizEntities = r;
-        postQuizLoader = false;
-        emit(PostQuizSuccessState());
-      },
-    );
-    // }
-  }
-
   @override
   Future<void> close() {
     for (var controllerList in multipleChoicesControllers) {
@@ -322,6 +331,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
         controller.dispose();
       }
     }
+    titleController.dispose();
     pageController.dispose();
     programTitleController.dispose();
     numberOfQuestion.dispose();

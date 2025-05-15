@@ -36,8 +36,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
                 var datum = cubit.getUserAssignmentEntities?.data?[index];
                 return InkWell(
                   onTap: () {
-                    Navigator.pushNamed(
-                        context, RoutePaths.homeworkEvaluationPath);
+                    cubit.getAssignemtDetails(index: index, context: context);
                   },
                   child: TestAndDeliveryScreenContainer(
                     containerChild: DeliveryContainerContentWidget(

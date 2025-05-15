@@ -1,9 +1,8 @@
-import 'package:eazifly/core/component/animated_loader.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+
 class CustomDialog extends StatelessWidget {
   final String title;
   final String subTitle;
@@ -11,6 +10,7 @@ class CustomDialog extends StatelessWidget {
   final bool? loader;
   final double? width;
   final double? height;
+  final Widget? button;
 
   const CustomDialog({
     super.key,
@@ -20,6 +20,7 @@ class CustomDialog extends StatelessWidget {
     this.height,
     this.image,
     this.loader = false,
+    this.button,
   });
 
   @override
@@ -27,8 +28,8 @@ class CustomDialog extends StatelessWidget {
     return Dialog(
       insetPadding: EdgeInsets.zero,
       child: Container(
-        height:height?? 220.h,
-        width:width?? 298.w,
+        height: height ?? 220.h,
+        width: width ?? 298.w,
         decoration: BoxDecoration(
             color: MainColors.white, borderRadius: BorderRadius.circular(20.r)),
         child: Padding(
@@ -49,7 +50,8 @@ class CustomDialog extends StatelessWidget {
                   color: MainColors.grayTextColors,
                 ),
               ),
-              loader! ? const AnimatedLoader() : SvgPicture.asset(image ?? ""),
+              // loader! ? const AnimatedLoader() : SvgPicture.asset(image ?? ""),
+              if (button != null) ...{button!}
             ],
           ),
         ),

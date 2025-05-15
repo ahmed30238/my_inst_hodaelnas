@@ -30,7 +30,7 @@ void main() async {
 
   //! onForeground notification
   FirebaseMessaging.onMessage.listen((event) {
-    logger.debug("This is notification ${event.data.toString()}");
+    logger.debug("This is notification ${event.data}");
   });
   //! onNotification Clicked notification
   FirebaseMessaging.onMessageOpenedApp.listen((event) {

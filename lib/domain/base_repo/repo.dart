@@ -3,6 +3,7 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
+import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
@@ -11,6 +12,7 @@ import 'package:eazifly/domain/entities/change_question_status_entities.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
+import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
@@ -37,6 +39,7 @@ import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/post_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_question_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
+import 'package:eazifly/domain/entities/post_quiz_with_new_question_entities.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/post_withdraw_request_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
@@ -135,5 +138,10 @@ abstract class BaseRepository {
     required int feedbackId,
   });
   Future<Either<Failure, GetAvailabilityEntities>> getAvailability();
-  Future<Either<Failure, UpdateFcmTokenEntity>> updateFcmToken({required String fcmToken});
+  Future<Either<Failure, UpdateFcmTokenEntity>> updateFcmToken(
+      {required String fcmToken});
+  Future<Either<Failure, PostQuizWithNewQuestionEntities>>
+      postQuizWithNewQuestion({required PostQuizWithNewQuestionTojson data});
+  Future<Either<Failure, GetAssignmentDetailsEntities>> getAssignmentDetails(
+      {required int assignmentId});
 }

@@ -208,9 +208,9 @@ class AppRouter {
         return createRoute(
           BlocProvider(
             create: (context) => CreateTestFromBeginningCubit(
+              postQuizWithNewQuestionUsecase: sl(),
               postQuestionUsecase: sl(),
               updateQuestionUsecase: sl(),
-              postQuizUsecase: sl(),
             ),
             child: const CreateTestFromBegininng(),
           ),
@@ -299,8 +299,12 @@ class AppRouter {
           ),
         );
       case RoutePaths.homeworkEvaluationPath:
+        var cubit = settings.arguments as TestsAndDeliveryCubit;
         return createRoute(
-          const HomeWorkEvaluationView(),
+          BlocProvider.value(
+            value: cubit,
+            child: const HomeWorkEvaluationView(),
+          ),
         );
       case RoutePaths.circularLoading:
         return createRoute(

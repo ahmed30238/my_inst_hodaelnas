@@ -11,8 +11,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 //
 class QuestionAndSolutionContainer extends StatelessWidget {
+  final String mark;
+  final String question;
   const QuestionAndSolutionContainer({
     super.key,
+    required this.mark,
+    required this.question,
   });
 
   @override
@@ -40,7 +44,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
                   ),
                 ),
                 TextedContainer(
-                  text: "10 : 8",
+                  text: "10 : $mark",
                   radius: 16.r,
                   width: 85.w,
                   height: 29.h,
@@ -51,10 +55,10 @@ class QuestionAndSolutionContainer extends StatelessWidget {
           // 12.ph,
           SizedBox(
             height: 44.h,
-            child: const CustomTextFormField(
-              hintText: "مثال ما هو أكبر كوكب في المجموعة الشمسية؟",
+            child:  CustomTextFormField(
+              hintText: question,
               enabled: false,
-              disabledBorder: UnderlineInputBorder(),
+              disabledBorder: const UnderlineInputBorder(),
             ),
           ),
           16.ph,
@@ -73,7 +77,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
             children: List.generate(
               3,
               (index) => Padding(
-                padding: EdgeInsets.symmetric(horizontal: index == 1 ? 8.w : 0),
+                padding: EdgeInsets.symmetric(horizontal: index == 1 ? 6.w : 0),
                 child: TextedContainer(
                   text: "المريخ",
                   containerColor: index == 1 ? null : MainColors.white,

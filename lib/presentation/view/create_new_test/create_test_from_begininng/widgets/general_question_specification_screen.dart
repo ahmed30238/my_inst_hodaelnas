@@ -59,13 +59,8 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
                     ),
                     12.ph,
                     TitledFormFieldItem(
-                      keyboardType: TextInputType.number,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                      ],
                       validator: customValidation,
-                      // enabled: false,
-                      // controller: cubit.numberOfQuestion,
+                      controller: cubit.titleController,
                       formfieldHintText: "اكتب اسم الاختبار هنا",
                       titleText: "اسم الاختبار",
                       iconWidget: 0.ph,

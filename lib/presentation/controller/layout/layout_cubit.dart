@@ -33,6 +33,7 @@ class LayoutCubit extends Cubit<LayoutState> {
     const HomePage(),
     BlocProvider(
       create: (context) => TestsAndDeliveryCubit(
+        getAssignmentDetailsUsecase: sl(),
         getUserAssignmentUsecase: sl(),
         getHomeQuizzesUsecase: sl(),
         getQuizUsecase: sl(),
@@ -41,6 +42,7 @@ class LayoutCubit extends Cubit<LayoutState> {
     ),
     BlocProvider(
       create: (context) => TestsAndDeliveryCubit(
+        getAssignmentDetailsUsecase: sl(),
         getUserAssignmentUsecase: sl(),
         getHomeQuizzesUsecase: sl(),
         getQuizUsecase: sl(),

@@ -67,12 +67,12 @@ class ChangeStepperInexState extends CreatetestfrombeginningState {}
 class IncrementStepperInexState extends CreatetestfrombeginningState {}
 
 class DecrementStepperInexState extends CreatetestfrombeginningState {}
-class PostQuizSuccessState extends CreatetestfrombeginningState {}
+class PostQuizWithNewQuestionSuccessState extends CreatetestfrombeginningState {}
 
-class PostQuizErrorState extends CreatetestfrombeginningState {
+class PostQuizWithNewQuestionErrorState extends CreatetestfrombeginningState {
   final String errorMessage;
 
-  PostQuizErrorState({required this.errorMessage});
+  PostQuizWithNewQuestionErrorState({required this.errorMessage});
 }
 
-class PostQuizLoadingState extends CreatetestfrombeginningState {}
+class PostQuizWithNewQuestionLoadingState extends CreatetestfrombeginningState {}
