@@ -33,10 +33,7 @@ class PublishButton extends StatelessWidget {
               : cubit.stepperIndex == 2
                   ? () async {
                       if (cubit.questionListFormKey.currentState!.validate()) {
-                        cubit.submitQuestions();
-                        await cubit.postQuestion();
-                        cubit.incrementStepperIndex();
-                        
+                       await cubit.initPostQuizCycle();
                       }
                     }
                   : () {},

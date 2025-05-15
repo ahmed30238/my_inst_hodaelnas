@@ -88,21 +88,19 @@ class FirstScreen extends StatelessWidget {
                                   choices: List.generate(
                                     2,
                                     (index) {
-                                      return InkWell(
-                                        onTap: () =>
-                                            cubit.changeTrueFalseIndex(index),
-                                        child: Padding(
-                                          padding: EdgeInsets.symmetric(
-                                              vertical: 4.w),
-                                          child: MultipleChoiceWidget(
-                                              controller:
-                                                  TextEditingController(),
-                                              symbol: answersSymbols[index],
-                                              isSelected: questionItem
-                                                      ?.options?[index]
-                                                      .optionStatus ==
-                                                  "correct"),
-                                        ),
+                                      return Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: 4.w),
+                                        child: MultipleChoiceWidget(
+                                            enabled: false,
+                                            controller: TextEditingController(
+                                                text: questionItem
+                                                    ?.options?[index].title),
+                                            symbol: answersSymbols[index],
+                                            isSelected: questionItem
+                                                    ?.options?[index]
+                                                    .optionStatus ==
+                                                "correct"),
                                       );
                                     },
                                   ),

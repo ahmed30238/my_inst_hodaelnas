@@ -54,7 +54,7 @@ PostQuizQuestionModel _$PostQuizQuestionModelFromJson(
       ..title = json['title'] as String?
       ..type = json['type'] as String?
       ..level = json['level'] as String?
-      ..mark = (json['mark'] as num?)?.toInt()
+      ..mark = json['mark'] as String?
       ..status = json['status'] as String?
       ..options = (json['options'] as List<dynamic>?)
           ?.map((e) => PostQuizOptionModel.fromJson(e as Map<String, dynamic>))

@@ -27,13 +27,7 @@ class SubmitQuizSpecificatiobBtn extends StatelessWidget {
             onPressed: cubit.postQuizLoader
                 ? () {}
                 : () async {
-                    if (cubit.questionsSpecificationsForm.currentState!
-                        .validate()) {
-                      await cubit.postQuiz();
-                      cubit.clearControllers();
-                      // ignore: use_build_context_synchronously
-                      CreateNewTestCubit.get(context).incrementStepperIndex();
-                    }
+                    await cubit.postQuiz(context);
                   },
             color: MainColors.blueTextColor,
             radius: 16.r,

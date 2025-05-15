@@ -6,6 +6,8 @@ class EndPoints {
   static const makeFeedbackRead = "read/feedback";
   static const getAvailability = "availability/time";
   static const updateFcmToken = "update/fcm";
+  static const postQuizWithNewQuestions = "quiz/store";
+  static String getAssignmentDetails({required int assignmentId}) => "get/users/assignments/$assignmentId";
   static String getMySesionsByDateEndPoints({String? date}) =>
       "my-sessions?date=$date";
   static const getMyStudentsEndPoints = "my-students";

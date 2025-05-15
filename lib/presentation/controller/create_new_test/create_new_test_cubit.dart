@@ -1,4 +1,10 @@
+import 'dart:developer';
+
+import 'package:eazifly/core/component/custom_dialog.dart';
+import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/enums/question_difficulity_enum.dart';
+import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
@@ -6,10 +12,11 @@ import 'package:eazifly/domain/use_cases/post_quiz_usecase.dart';
 import 'package:eazifly/domain/use_cases/regenerate_quiz_usecase.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_state.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/publish_test/publish_test_screen.dart';
-import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/quiz_specification.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/first_screen.dart';
+import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/quiz_specification.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   CreateNewTestCubit({
@@ -46,19 +53,19 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
     emit(DecrementStepperInexState());
   }
 
-  int solIndex = 0;
+  // int solIndex = 0;
 
-  void changeIndex(int index) {
-    solIndex = index;
-    emit(ChangeIndexState());
-  }
+  // void changeIndex(int index) {
+  //   solIndex = index;
+  //   emit(ChangeIndexState());
+  // }
 
-  int trueFalseIndex = 0;
+  // int trueFalseIndex = 0;
 
-  void changeTrueFalseIndex(int index) {
-    trueFalseIndex = index;
-    emit(ChangeTrueFalseIndexState());
-  }
+  // void changeTrueFalseIndex(int index) {
+  //   trueFalseIndex = index;
+  //   emit(ChangeTrueFalseIndexState());
+  // }
 
   List<Widget> screens = [
     const SizedBox(),
@@ -97,34 +104,59 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   PostQuizEntities? postQuizEntities;
   PostQuizUsecase postQuizUsecase;
   bool postQuizLoader = false;
-  Future<void> postQuiz() async {
-    // if (questionsSpecificationsForm.currentState!.validate()) {
-    postQuizLoader = true;
-    emit(PostQuizLoadingState());
-    PostQuizDataToJson data = PostQuizDataToJson(
-      deadline: deadLineController.text,
-      level: QuestionDifficulityEnum.values[hardAverageIndex].requestValue,
-      title: quizTitleController.text,
-      numberOfQuestions: int.parse(numberOfQuestionController.text),
-      programId: programId ?? -1,
-      // questions: [1, 2],
-    );
-    var res = await postQuizUsecase.call(
-      parameter: PostQuizParameters(
-        data: data,
-      ),
-    );
-    res.fold(
-      (l) {
-        emit(PostQuizErrorState(errorMessage: l.message));
-      },
-      (r) {
-        postQuizEntities = r;
-        postQuizLoader = false;
-        emit(PostQuizSuccessState());
-      },
-    );
-    // }
+  Future<void> postQuiz(BuildContext context) async {
+    if (questionsSpecificationsForm.currentState!.validate()) {
+      postQuizLoader = true;
+      emit(PostQuizLoadingState());
+      PostQuizDataToJson data = PostQuizDataToJson(
+        deadline: deadLineController.text,
+        level: QuestionDifficulityEnum.values[hardAverageIndex].requestValue,
+        title: quizTitleController.text,
+        numberOfQuestions: int.parse(numberOfQuestionController.text),
+        programId: programId ?? -1,
+        // questions: [1, 2],
+      );
+      var res = await postQuizUsecase.call(
+        parameter: PostQuizParameters(
+          data: data,
+        ),
+      );
+      res.fold(
+        (l) {
+          postQuizLoader = false;
+          log("Error Message => ${l.message}");
+          showAdaptiveDialog(
+            context: context,
+            builder: (context) => CustomDialog(
+              title: l.message,
+              subTitle: "هل تريد انشاء اختبار بشكل يدوي؟",
+              button: CustomElevatedButton(
+                color: MainColors.blueTextColor,
+                width: 200.w,
+                radius: 16.r,
+                text: "انشاء اختبار من البداية",
+                onPressed: () {
+                  Navigator.pushNamed(
+                    context,
+                    RoutePaths.createTestFromBegininng,
+                  );
+                },
+              ),
+            ),
+          );
+
+          emit(PostQuizErrorState(errorMessage: l.message));
+        },
+        (r) {
+          log("su");
+          postQuizEntities = r;
+          postQuizLoader = false;
+          incrementStepperIndex();
+          clearControllers();
+          emit(PostQuizSuccessState());
+        },
+      );
+    }
   }
 
   //! ##################### regenerate Quiz #########################
@@ -150,7 +182,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
     );
   }
 
-  clearControllers() {
+  void clearControllers() {
     numberOfQuestionController.clear();
     programTitleConrtoller.clear();
     quizFinalDegreeController.clear();

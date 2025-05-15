@@ -13,6 +13,7 @@ import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profi
 import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
+import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
 import 'package:eazifly/data/models/quiz/qustion/change_question_status_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
@@ -26,6 +27,7 @@ import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/use
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
+import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
@@ -42,6 +44,7 @@ import 'package:eazifly/domain/entities/instructor_availability_time_entities.da
 import 'package:eazifly/domain/entities/make_feedback_read_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
+import 'package:eazifly/domain/entities/post_quiz_with_new_question_entities.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/post_withdraw_request_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
@@ -210,10 +213,11 @@ class Repositroy extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, PostQuizEntities>> postQuiz(
-      {required PostQuizDataToJson data}) async {
-    final result = await baseRemoteDataSource.postQuiz(data: data);
+  Future<Either<Failure, PostQuizEntities>> postQuiz({
+    required PostQuizDataToJson data,
+  }) async {
     try {
+      final result = await baseRemoteDataSource.postQuiz(data: data);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
@@ -223,8 +227,8 @@ class Repositroy extends BaseRepository {
   @override
   Future<Either<Failure, RegenerateQuizEntities>> regenerateQuiz(
       {required int quizId}) async {
-    final result = await baseRemoteDataSource.regenerateQuiz(quizId: quizId);
     try {
+      final result = await baseRemoteDataSource.regenerateQuiz(quizId: quizId);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
@@ -491,6 +495,31 @@ class Repositroy extends BaseRepository {
       {required String fcmToken}) async {
     final result =
         await baseRemoteDataSource.updateFcmToken(fcmToken: fcmToken);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, PostQuizWithNewQuestionEntities>>
+      postQuizWithNewQuestion(
+          {required PostQuizWithNewQuestionTojson data}) async {
+    final result =
+        await baseRemoteDataSource.postQuizWithNewQuestion(data: data);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetAssignmentDetailsEntities>> getAssignmentDetails(
+      {required int assignmentId}) async {
+    final result = await baseRemoteDataSource.getAssignmentDetails(
+        assignmentId: assignmentId);
     try {
       return Right(result);
     } on ServerException catch (e) {

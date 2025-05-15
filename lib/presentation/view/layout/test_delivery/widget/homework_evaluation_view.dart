@@ -4,25 +4,38 @@ import 'package:eazifly/core/component/question_an_sol_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
-import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/student_change_item.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeWorkEvaluationView extends StatelessWidget {
-  const HomeWorkEvaluationView({super.key});
+  const HomeWorkEvaluationView({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
+    var cubit = TestsAndDeliveryCubit.get(context);
+    var model = cubit.getAssignmentDetailsEntities?.data?[0];
+
     return Scaffold(
-      appBar: CustomAppBar(
-        mainTitleFontSize: 15,
-        mainTitle: "واجب الرياضيات للصف السادس الإبتدائي",
-        leadingText: "الإختبارات",
-        customTitleWidth: 169.w,
-        onLeadinTap: () => back(context),
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: BlocBuilder(
+          bloc: cubit,
+          builder: (context, state) => CustomAppBar(
+            mainTitleFontSize: 15,
+            mainTitle: model?.title ?? "",
+            leadingText: "الإختبارات",
+            // customTitleWidth: 169.w,
+            isCenterTitle: true,
+            onLeadinTap: () => back(context),
+          ),
+        ),
       ),
       body: Column(
         children: [
@@ -34,8 +47,10 @@ class HomeWorkEvaluationView extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
@@ -56,15 +71,18 @@ class HomeWorkEvaluationView extends StatelessWidget {
                               children: [
                                 ImageContainer(
                                   shape: BoxShape.circle,
-                                  image: MyImages.persona,
+                                  image:
+                                      "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png",
                                   containerHeight: 24.h,
                                   containerWidth: 24.w,
                                 ),
                                 8.pw,
-                                Text(
-                                  "أحمد أيمن",
-                                  style:
-                                      MainTextStyle.boldTextStyle(fontSize: 12),
+                                Expanded(
+                                  child: Text(
+                                    model?.user ?? "",
+                                    style: MainTextStyle.boldTextStyle(
+                                        fontSize: 12),
+                                  ),
                                 ),
                               ],
                             ),
@@ -89,7 +107,7 @@ class HomeWorkEvaluationView extends StatelessWidget {
                           8.ph,
                           SizedBox(
                             child: Text(
-                              "واجب الرياضيات للصف السادس الإبتدائي",
+                              model?.title ?? "",
                               style: MainTextStyle.boldTextStyle(fontSize: 12),
                             ),
                           ),
@@ -104,13 +122,9 @@ class HomeWorkEvaluationView extends StatelessWidget {
                   style: MainTextStyle.boldTextStyle(fontSize: 14),
                 ).symPadding(horizontal: 16.w),
                 12.ph,
-                ListView.separated(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemBuilder: (context, index) =>
-                      const QuestionAndSolutionContainer(),
-                  separatorBuilder: (context, index) => 16.ph,
-                  itemCount: 2,
+                QuestionAndSolutionContainer(
+                  mark: model?.mark ?? "",
+                  question: model?.text ?? "",
                 ),
               ],
             ),

@@ -54,7 +54,7 @@ class PostQuizQuestionEntities {
   @JsonKey(name: "level")
   String? level;
   @JsonKey(name: "mark")
-  int? mark;
+  String? mark;
   @JsonKey(name: "status")
   String? status;
   @JsonKey(name: "options")

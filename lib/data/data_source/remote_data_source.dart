@@ -23,6 +23,8 @@ import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profi
 import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
+import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_model.dart';
+import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
 import 'package:eazifly/data/models/quiz/qustion/change_question_status_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/get_program_question_model.dart';
 import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
@@ -31,6 +33,7 @@ import 'package:eazifly/data/models/quiz/qustion/update_question_model.dart';
 import 'package:eazifly/data/models/quiz/regenerate_quiz_model.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment_tojson.dart';
+import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/get_assignment_details.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/get_user_assignment_model.dart';
 import 'package:eazifly/data/models/sessions/assignment/show_session_assignment.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment.dart';
@@ -133,6 +136,10 @@ abstract class BaseRemoteDataSource {
   });
   Future<GetAvailabilityModel> getAvailability();
   Future<UpdateFcmTokenModel> updateFcmToken({required String fcmToken});
+  Future<CreateQuizWithNewQuestionModel> postQuizWithNewQuestion(
+      {required PostQuizWithNewQuestionTojson data});
+  Future<GetAssignmentDetailsModel> getAssignmentDetails(
+      {required int assignmentId});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -388,13 +395,21 @@ class RemoteDataSource extends BaseRemoteDataSource {
       path: EndPoints.postQuiz,
       data: FormData.fromMap(data.toJson()),
     );
-    if (response?.statusCode == 200) {
+
+    if (response?.statusCode == 200 && response?.data['data'] != null) {
       log("${response?.data}");
-      return PostQuizModel.fromJson(response?.data);
+      return PostQuizModel.fromJson(
+          response?.data['data']); // ✅ فقط البيانات مش الرسالة كلها
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
         ),
       );
     }
@@ -813,4 +828,59 @@ class RemoteDataSource extends BaseRemoteDataSource {
       );
     }
   }
+
+  @override
+  Future<CreateQuizWithNewQuestionModel> postQuizWithNewQuestion(
+      {required PostQuizWithNewQuestionTojson data}) async {
+    var response = await NetworkCall().post(
+      data: FormData.fromMap(data.toJson()),
+      path: EndPoints.postQuizWithNewQuestions,
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return CreateQuizWithNewQuestionModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetAssignmentDetailsModel> getAssignmentDetails(
+      {required int assignmentId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getAssignmentDetails(assignmentId: assignmentId),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetAssignmentDetailsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+}
+
+String _extractErrorMessage(dynamic message) {
+  if (message == null) return "حدث خطأ غير متوقع";
+
+  if (message is String) return message;
+
+  if (message is Map<String, dynamic>) {
+    for (var value in message.values) {
+      if (value is List && value.isNotEmpty) {
+        return value.first.toString(); // أول خطأ في أول قائمة
+      } else if (value is String) {
+        return value;
+      }
+    }
+  }
+
+  return "حدث خطأ غير متوقع";
 }
