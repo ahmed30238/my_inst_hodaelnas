@@ -1,4 +1,6 @@
+import 'package:badges/badges.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -19,16 +21,20 @@ class MainAppBar extends AppBar {
   final double? appIconHeight;
   final Widget? titleWidget;
   final Function()? onTap;
+  final Function()? onNotificationTap;
   final Function()? onDrawerTap;
   final bool rightNoification;
+  final bool showBadge;
   final List<Widget>? customactions;
   MainAppBar({
     super.key,
     this.customTitle,
+    this.showBadge = false,
     this.customLeading,
     this.titleWidget,
     this.appIconWidth,
     this.appIconHeight,
+    this.onNotificationTap,
     this.appTitlesize,
     this.leadingTitle,
     required this.rightNoification,
@@ -64,7 +70,10 @@ class MainAppBar extends AppBar {
                     ),
                     16.pw,
                     rightNoification
-                        ? const AppbarIconWidget()
+                        ? CustomNotificationIcon(
+                            showBadge: showBadge,
+                            onTap: onNotificationTap,
+                          )
                         : Text(
                             leadingTitle ?? "",
                             style: MainTextStyle.boldTextStyle(fontSize: 18),
@@ -95,45 +104,84 @@ class MainAppBar extends AppBar {
 
 class AppbarIconWidget extends StatelessWidget {
   final Widget? iconWidget;
+  final VoidCallback? onTap;
   const AppbarIconWidget({
     super.key,
     this.iconWidget,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 40.w,
-      height: 40.h,
-      decoration: BoxDecoration(
-        color: MainColors.veryLightGrayFormField,
-        borderRadius: BorderRadius.circular(15.r),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 40.w,
+        height: 40.h,
+        decoration: BoxDecoration(
+          color: MainColors.veryLightGrayFormField,
+          borderRadius: BorderRadius.circular(15.r),
+        ),
+        child: iconWidget ??
+            SvgPicture.asset(
+              MyImages.notification,
+              fit: BoxFit.scaleDown,
+            ),
       ),
-      child: iconWidget ??
-          SvgPicture.asset(
-            MyImages.notification,
-            fit: BoxFit.scaleDown,
-          ),
     );
   }
 }
 
-// Badge(
-                    //   position:
-                    //       BadgePosition.topStart(start: -3.w, top: -0.h),
-                    //   onTap: () {},
-                    //   showBadge: true,
-                    //   badgeStyle: const BadgeStyle(
-                    //     borderSide: BorderSide(
-                    //       color: Colors.green,
-                    //     ),
-                    //   ),
-                    //   badgeAnimation: const BadgeAnimation.fade(
-                    //     curve: Curves.easeOut,
-                    //   ),
-                    //   child: const Center(
-                    //     child: Icon(
-                    //       Icons.notification_add_outlined,
-                    //     ),
-                    //   ),
-                    // ),
+class CustomNotificationIcon extends StatelessWidget {
+  final VoidCallback? onTap;
+  final bool showBadge;
+  const CustomNotificationIcon({
+    super.key,
+    required this.showBadge,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 40.w,
+        height: 40.h,
+        decoration: BoxDecoration(
+          color: MainColors.veryLightGrayFormField,
+          borderRadius: BorderRadius.circular(15.r),
+        ),
+        child: Badge(
+          badgeContent: Container(
+            width: 5.w,
+            height: 5.h,
+            decoration: BoxDecoration(
+              color: MainColors.red,
+              borderRadius: BorderRadius.circular(4.r),
+            ),
+          ),
+          position: BadgePosition.topStart(
+            start: 10.w,
+            top: 10.h,
+          ),
+          onTap: () {},
+          showBadge: showBadge,
+          badgeStyle: const BadgeStyle(
+            padding: EdgeInsets.zero,
+            borderSide: BorderSide(
+              color: MainColors.transparentColor,
+            ),
+          ),
+          badgeAnimation: const BadgeAnimation.fade(
+            curve: Curves.easeOut,
+          ),
+          child: const Icon(
+            Icons.notifications,
+            color: MainColors.grayTextColors,
+          ).center(),
+        ),
+      ),
+    );
+  }
+}
