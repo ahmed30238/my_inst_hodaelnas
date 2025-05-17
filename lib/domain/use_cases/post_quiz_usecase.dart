@@ -6,11 +6,11 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 
 class PostQuizUsecase
-    extends BaseUsecase<PostQuizEntities, PostQuizParameters> {
+    extends BaseUsecase<PostQuizDataEntities, PostQuizParameters> {
   BaseRepository baseRepository;
   PostQuizUsecase({required this.baseRepository});
   @override
-  Future<Either<Failure, PostQuizEntities>> call(
+  Future<Either<Failure, PostQuizDataEntities>> call(
       {required PostQuizParameters parameter}) async {
     return await baseRepository.postQuiz(data: parameter.data);
   }

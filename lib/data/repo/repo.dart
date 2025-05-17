@@ -213,7 +213,7 @@ class Repositroy extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, PostQuizEntities>> postQuiz({
+  Future<Either<Failure, PostQuizDataEntities>> postQuiz({
     required PostQuizDataToJson data,
   }) async {
     try {

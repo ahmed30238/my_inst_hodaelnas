@@ -87,7 +87,7 @@ abstract class BaseRemoteDataSource {
   Future<DeleteFeedBackModel> deleteFeedback({
     required int feedbackId,
   });
-  Future<PostQuizModel> postQuiz({
+  Future<PostQuizDataModel> postQuiz({
     required PostQuizDataToJson data,
   });
   Future<RegenerateQuizModel> regenerateQuiz({
@@ -390,7 +390,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<PostQuizModel> postQuiz({required PostQuizDataToJson data}) async {
+  Future<PostQuizDataModel> postQuiz({required PostQuizDataToJson data}) async {
     var response = await NetworkCall().post(
       path: EndPoints.postQuiz,
       data: FormData.fromMap(data.toJson()),
@@ -398,7 +398,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
     if (response?.statusCode == 200 && response?.data['data'] != null) {
       log("${response?.data}");
-      return PostQuizModel.fromJson(
+      return PostQuizDataModel.fromJson(
           response?.data['data']); // ✅ فقط البيانات مش الرسالة كلها
     } else if (response?.statusCode == 422) {
       throw ServerException(

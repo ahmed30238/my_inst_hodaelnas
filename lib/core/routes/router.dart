@@ -252,14 +252,14 @@ class AppRouter {
         return createRoute(
           const WorkingSchedule(),
         );
-      case RoutePaths.examViewPath:
-        var cubit = settings.arguments as TestsAndDeliveryCubit;
-        return createRoute(
-          BlocProvider.value(
-            value: cubit,
-            child: const ExamView(),
-          ),
-        );
+      // case RoutePaths.examViewPath:
+      //   var cubit = settings.arguments as TestsAndDeliveryCubit;
+      //   return createRoute(
+      //     BlocProvider.value(
+      //       value: cubit,
+      //       child: const ExamView(),
+      //     ),
+      //   );
       case RoutePaths.editWorkHours:
         return createRoute(
           const EditWorkHours(),
