@@ -26,7 +26,7 @@ class GetProgramDetailsDataEntities {
   @JsonKey(name: "description")
   String? description;
   @JsonKey(name: "duration")
-  int? duration;
+  String? duration;
   @JsonKey(name: "renew")
   String? renew;
   @JsonKey(name: "session_type")

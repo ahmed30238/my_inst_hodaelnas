@@ -31,7 +31,7 @@ GetProgramDetailsDataModel _$GetProgramDetailsDataModelFromJson(
       ..title = json['title'] as String?
       ..label = json['label'] as String?
       ..description = json['description'] as String?
-      ..duration = (json['duration'] as num?)?.toInt()
+      ..duration = json['duration'] as String?
       ..renew = json['renew'] as String?
       ..sessionType = json['session_type'] as String?
       ..relationType = json['relation_type'] as String?

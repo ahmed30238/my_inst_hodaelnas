@@ -20,6 +20,8 @@ class GetProgramQuizzesUsingProgramIdDatumEntities {
   int? id;
   @JsonKey(name: "level")
   String? level;
+  @JsonKey(name: "title")
+  String? title;
   @JsonKey(name: "number_of_questions")
   String? numberOfQuestions;
   @JsonKey(name: "program_id")
@@ -51,7 +53,7 @@ class GetProgramQuizzesUsingProgramIdQuestionEntities {
   @JsonKey(name: "level")
   String? level;
   @JsonKey(name: "mark")
-  int? mark;
+  String? mark;
   @JsonKey(name: "status")
   String? status;
   @JsonKey(name: "options")
