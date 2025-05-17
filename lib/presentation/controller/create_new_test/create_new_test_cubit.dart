@@ -101,7 +101,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   }
 
   //! ################# postQuiz ################
-  PostQuizEntities? postQuizEntities;
+  PostQuizDataEntities? postQuizEntities;
   PostQuizUsecase postQuizUsecase;
   bool postQuizLoader = false;
   Future<void> postQuiz(BuildContext context) async {
@@ -150,10 +150,16 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
         (r) {
           log("su");
           postQuizEntities = r;
+          log("filled ${postQuizEntities?.numberOfQuestions}");
           postQuizLoader = false;
-          incrementStepperIndex();
           clearControllers();
           emit(PostQuizSuccessState());
+          Future.delayed(
+            const Duration(
+              milliseconds: 500,
+            ),
+            () => incrementStepperIndex(),
+          );
         },
       );
     }
@@ -168,7 +174,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
     emit(RegenerateQuizLoadingState());
     var res = await regenerateQuizUsecase.call(
         parameter:
-            RegenerateQuizParamter(quizId: postQuizEntities?.data?.id ?? -1));
+            RegenerateQuizParamter(quizId: postQuizEntities?.id ?? -1));
     res.fold(
       (l) {
         regenerateQuizLoader = false;

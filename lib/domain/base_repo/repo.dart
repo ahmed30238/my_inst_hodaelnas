@@ -88,7 +88,7 @@ abstract class BaseRepository {
   Future<Either<Failure, GetProgramQuestionEntities>> getProgramQustions({
     required int programId,
   });
-  Future<Either<Failure, PostQuizEntities>> postQuiz({
+  Future<Either<Failure, PostQuizDataEntities>> postQuiz({
     required PostQuizDataToJson data,
   });
   Future<Either<Failure, RegenerateQuizEntities>> regenerateQuiz({

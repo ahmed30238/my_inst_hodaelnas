@@ -76,9 +76,7 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
                   titleText: "أختر عدد الأسئلة",
                   formfieldHintText: "أدخل عدد الأسئلة هنا",
                   keyboardType: TextInputType.number,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly
-                  ],
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   iconWidget: 0.ph,
                 ),
                 40.ph,
@@ -115,8 +113,7 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
                       firstDate: DateTime.now(),
                       lastDate: DateTime(2030),
                       onDateChanged: (value) {
-                        var formattedDate =
-                            "${value.day}-${value.month}-${value.year}";
+                        var formattedDate = formatDate(value).substring(0, 11);
                         cubit.deadLineController.text = formattedDate;
                       },
                     ),

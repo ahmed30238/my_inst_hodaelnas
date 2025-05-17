@@ -10,12 +10,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class TrueFalseQuestionAreaWidget extends StatelessWidget {
   final String? symbol;
   final TextEditingController controller;
-
+  final String type;
+  final String level;
+  final int index;
   final List<Widget> choices;
   const TrueFalseQuestionAreaWidget({
     super.key,
     required this.choices,
+    required this.type,
+    required this.level,
     required this.controller,
+    required this.index,
     this.symbol,
   });
 
@@ -24,8 +29,9 @@ class TrueFalseQuestionAreaWidget extends StatelessWidget {
     return Column(
       children: [
         QuestionTitleItem(
-          text1Btn: "صح وخطأ",
-          text2Btn: "صعب ",
+          questionNumber: index + 1,
+          text1Btn: type,
+          text2Btn: level,
           btnWidth1: 88.w,
           btnWidth2: 69.w,
         ),

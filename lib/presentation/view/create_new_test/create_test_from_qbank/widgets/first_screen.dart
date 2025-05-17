@@ -21,13 +21,13 @@ class FirstScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var cubit = CreateNewTestCubit.get(context);
-    log("${cubit.postQuizEntities?.data?.questions?.length ?? 0}");
+    log("${cubit.postQuizEntities?.questions?.length ?? 0}");
     return BlocBuilder(
       bloc: cubit,
       builder: (context, state) => Column(
         children: [
           32.ph,
-          cubit.postQuizEntities!.data!.questions!.isEmpty
+          cubit.postQuizEntities!.questions!.isEmpty
               ? Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -44,7 +44,7 @@ class FirstScreen extends StatelessWidget {
                   child: ListView.separated(
                     itemBuilder: (context, index) {
                       var questionItem =
-                          cubit.postQuizEntities?.data?.questions?[index];
+                          cubit.postQuizEntities?.questions?[index];
                       return questionItem?.type == "text"
                           ? EssayQuestionWidget(
                               questionNumber: index + 1,
@@ -83,14 +83,17 @@ class FirstScreen extends StatelessWidget {
                                   ),
                                 )
                               : TrueFalseQuestionAreaWidget(
+                                  index: index,
+                                  level: questionItem?.level ?? "",
+                                  type: questionItem?.type ?? "",
                                   controller: TextEditingController(
                                       text: questionItem?.title),
                                   choices: List.generate(
                                     2,
                                     (index) {
                                       return Padding(
-                                        padding: EdgeInsets.symmetric(
-                                            vertical: 4.w),
+                                        padding:
+                                            EdgeInsets.symmetric(vertical: 4.w),
                                         child: MultipleChoiceWidget(
                                             enabled: false,
                                             controller: TextEditingController(
@@ -106,14 +109,13 @@ class FirstScreen extends StatelessWidget {
                                   ),
                                 );
                     },
-                    itemCount:
-                        cubit.postQuizEntities?.data?.questions?.length ?? 0,
+                    itemCount: cubit.postQuizEntities?.questions?.length ?? 0,
                     separatorBuilder: (context, index) => 32.ph,
                     physics: const BouncingScrollPhysics(),
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                   ),
                 ),
-          if (cubit.postQuizEntities!.data!.questions!.isEmpty) ...{
+          if (cubit.postQuizEntities!.questions!.isEmpty) ...{
             const Spacer(),
           },
           8.ph,
