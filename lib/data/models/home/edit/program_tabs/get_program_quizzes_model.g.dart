@@ -30,6 +30,7 @@ GetProgramQuizzesUsingProgramIdModelDatum
         GetProgramQuizzesUsingProgramIdModelDatum()
           ..id = (json['id'] as num?)?.toInt()
           ..level = json['level'] as String?
+          ..title = json['title'] as String?
           ..numberOfQuestions = json['number_of_questions'] as String?
           ..programId = (json['program_id'] as num?)?.toInt()
           ..instructorId = (json['instructor_id'] as num?)?.toInt()
@@ -45,6 +46,7 @@ Map<String, dynamic> _$GetProgramQuizzesUsingProgramIdModelDatumToJson(
     <String, dynamic>{
       'id': instance.id,
       'level': instance.level,
+      'title': instance.title,
       'number_of_questions': instance.numberOfQuestions,
       'program_id': instance.programId,
       'instructor_id': instance.instructorId,
@@ -60,7 +62,7 @@ GetProgramQuizzesUsingProgramIdQuestionModel
           ..title = json['title'] as String?
           ..type = json['type'] as String?
           ..level = json['level'] as String?
-          ..mark = (json['mark'] as num?)?.toInt()
+          ..mark = json['mark'] as String?
           ..status = json['status'] as String?
           ..options = (json['options'] as List<dynamic>?)
               ?.map((e) => GetProgramQuizzesUsingProgramIdOptionModel.fromJson(

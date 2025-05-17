@@ -93,7 +93,7 @@ class GetSessionUsingProgramIdStudenAssignmentEntities {
   @JsonKey(name: "mark")
   String? mark;
   @JsonKey(name: "user_id")
-  int? userId;
+  String? userId;
   @JsonKey(name: "file_type")
   String? fileType;
   @JsonKey(name: "file")
