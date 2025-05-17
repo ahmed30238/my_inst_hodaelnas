@@ -1,5 +1,4 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/delivery_container_content_widget.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/test_and_delivery_screen_container_shimmer.dart';

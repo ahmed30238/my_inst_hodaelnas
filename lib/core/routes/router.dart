@@ -35,6 +35,7 @@ import 'package:eazifly/presentation/view/financial_transaction/withdrawal_reque
 import 'package:eazifly/presentation/view/improvement/improvement_view.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/student_data_view.dart';
 import 'package:eazifly/presentation/view/layout/appointment/appointments_view.dart';
+import 'package:eazifly/presentation/view/layout/home_notification_view.dart/home_notofication_view.dart';
 import 'package:eazifly/presentation/view/layout/layout.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/choose_student_delivery.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/homework_evaluation_view.dart';
@@ -288,6 +289,10 @@ class AppRouter {
       case RoutePaths.lectureDetailsView:
         return createRoute(
           const LectureDetailsView(),
+        );
+      case RoutePaths.homeNotificationView:
+        return createRoute(
+          const HomeNotificationView(),
         );
       case RoutePaths.lectureReportView:
         return createRoute(

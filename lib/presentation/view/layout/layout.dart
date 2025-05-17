@@ -26,6 +26,11 @@ class Layout extends StatelessWidget {
           appBar: cubit.index == 0
               ? MainAppBar(
                   rightNoification: true,
+                  showBadge: false,
+                  onNotificationTap: () => Navigator.pushNamed(
+                    context,
+                    RoutePaths.homeNotificationView,
+                  ),
                 )
               : MainAppBar(
                   rightNoification: false,

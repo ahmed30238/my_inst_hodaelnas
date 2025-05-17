@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/app.dart';
 import 'package:eazifly/core/fire_base_helper/init.dart';
 import 'package:eazifly/core/network/handle_token.dart';
@@ -12,7 +14,7 @@ import 'package:requests_inspector/requests_inspector.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // لو فيه إشعار وصلك في الخلفية
-  print('🔕 Background Notification: ${message.notification?.title}');
+  log('🔕 Background Notification: ${message.notification?.title}');
 }
 
 void main() async {
