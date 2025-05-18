@@ -11,9 +11,18 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class HomeNotificationItem extends StatelessWidget {
   final VoidCallback onTap;
+  final String title;
+  final String message;
+  final String createdAt;
+  final int index;
+
   const HomeNotificationItem({
     super.key,
     required this.onTap,
+    required this.title,
+    required this.message,
+    required this.createdAt,
+    required this.index,
   });
 
   @override
@@ -50,13 +59,19 @@ class HomeNotificationItem extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                "محاضرة ",
+                                title,
                                 style: MainTextStyle.boldTextStyle(
                                   fontSize: 15,
                                 ),
                               ),
                               Text(
-                                "12ق",
+                                "$index",
+                                style: MainTextStyle.boldTextStyle(
+                                  fontSize: 15,
+                                ),
+                              ),
+                              Text(
+                                createdAt,
                                 style: MainTextStyle.mediumTextStyle(
                                   fontSize: 12,
                                   color: MainColors.blueTextColor,
@@ -68,7 +83,7 @@ class HomeNotificationItem extends StatelessWidget {
                         4.ph,
                         Text(
                           // overflow: TextOverflow.ellipsis,
-                          "مثال :هذا النص هو جزء من عملية تحسين تجربة المستخدم من خلال النص.",
+                         message,
                           style: MainTextStyle.mediumTextStyle(
                             fontSize: 12,
                             color: MainColors.grayTextColors,

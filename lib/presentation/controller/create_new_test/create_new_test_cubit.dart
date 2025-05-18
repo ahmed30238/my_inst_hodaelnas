@@ -156,7 +156,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
           emit(PostQuizSuccessState());
           Future.delayed(
             const Duration(
-              milliseconds: 500,
+              microseconds: 200,
             ),
             () => incrementStepperIndex(),
           );

@@ -4,13 +4,13 @@ import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
-import 'package:eazifly/presentation/controller/financial/financial_transactions_cubit.dart';
-import 'package:eazifly/presentation/controller/program_details_controller/program_details_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_delivery/createnewdelivery_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
+import 'package:eazifly/presentation/controller/financial/financial_transactions_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_cubit.dart';
 import 'package:eazifly/presentation/controller/notification/notification_cubit.dart';
+import 'package:eazifly/presentation/controller/program_details_controller/program_details_cubit.dart';
 import 'package:eazifly/presentation/controller/settings/accountdata_cubit.dart';
 import 'package:eazifly/presentation/controller/statistics/statistics_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
@@ -39,7 +39,6 @@ import 'package:eazifly/presentation/view/layout/home_notification_view.dart/hom
 import 'package:eazifly/presentation/view/layout/layout.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/choose_student_delivery.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/homework_evaluation_view.dart';
-import 'package:eazifly/presentation/view/layout/test_delivery/widget/the_exam_view.dart';
 import 'package:eazifly/presentation/view/lecture/joined_lecture_screen/joined_lecture_screen.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_details_view/lecture_details_view.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_report_view/lecture_report_view.dart';
@@ -170,7 +169,11 @@ class AppRouter {
       case RoutePaths.chatsViewPath:
         return createRoute(
           BlocProvider(
-            create: (context) => ChatsCubit(),
+            create: (context) => ChatsCubit(
+              sendMessagesUsecase : sl(),
+              getMessagesUsecase: sl(),
+              getMyStudentsUsecase: sl(),
+            )..getMessages(),
             child: const ChatsView(),
           ),
         );

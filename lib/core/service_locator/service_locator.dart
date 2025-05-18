@@ -7,6 +7,8 @@ import "package:eazifly/domain/use_cases/get_assignment_details_usecase.dart";
 import "package:eazifly/domain/use_cases/get_avalability_usecase.dart";
 import "package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart";
 import "package:eazifly/domain/use_cases/get_home_quizzes_usecase.dart";
+import "package:eazifly/domain/use_cases/get_latest_notification_usecase.dart";
+import "package:eazifly/domain/use_cases/get_messages_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_requests_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_sessions_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_students.dart";
@@ -32,6 +34,7 @@ import "package:eazifly/domain/use_cases/post_quiz_with_new_question_usecase.dar
 import "package:eazifly/domain/use_cases/post_session_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/post_withdraw_request_usecase.dart";
 import "package:eazifly/domain/use_cases/regenerate_quiz_usecase.dart";
+import "package:eazifly/domain/use_cases/send_messages_usecase.dart";
 import "package:eazifly/domain/use_cases/show_user_profile_usecase.dart";
 import "package:eazifly/domain/use_cases/update_fcm_token_usecase.dart";
 import "package:eazifly/domain/use_cases/update_question_usecase.dart";
@@ -103,5 +106,11 @@ class ServiceLocator {
         () => PostQuizWithNewQuestionUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => GetAssignmentDetailsUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => GetLatestNotificationUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => GetMessagesUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => SendMessagesUsecase(baseRepository: sl()));
   }
 }

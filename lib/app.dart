@@ -3,6 +3,7 @@ import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/router.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/presentation/controller/home_notification/home_notification_cubit.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/improvement/improvement_cubit.dart';
 import 'package:eazifly/presentation/controller/language/applanuage_cubit.dart';
@@ -18,7 +19,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_storage/get_storage.dart';
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final HomeNotificationCubit homeNotificationCubit;
+  const MyApp({super.key,required this.homeNotificationCubit});
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +29,11 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => ApplanuageCubit()..getAppLang()),
         BlocProvider(create: (context) => LayoutCubit()),
         BlocProvider(create: (context) => ImprovementCubit()),
+        BlocProvider(
+          create: (context) => HomeNotificationCubit(
+            getLatestNotificationsUsecase: sl(),
+          ),
+        ),
         BlocProvider(
             create: (context) => HomePageCubit(
                   getMySessionsUsecase: sl(),

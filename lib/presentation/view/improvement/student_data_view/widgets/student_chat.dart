@@ -17,6 +17,10 @@ class Chat extends StatelessWidget {
       itemBuilder: (context, index) => Column(
         children: [
           ChatItem(
+            lastMessageContent: "",
+            name: "",
+            profileAvatar: "",
+            time: "",
             onTap: () {
               Navigator.pushNamed(
                 arguments: ChatsCubit.get(context),
