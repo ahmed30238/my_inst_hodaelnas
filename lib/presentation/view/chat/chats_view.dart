@@ -11,6 +11,7 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
 import 'package:eazifly/presentation/view/chat/widgets/chat_item.dart';
+import 'package:eazifly/presentation/view/chat/widgets/chat_item_shimmer.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
 import 'package:flutter/material.dart';
@@ -29,6 +30,9 @@ class _ChatsViewState extends State<ChatsView>
     with SingleTickerProviderStateMixin {
   @override
   void initState() {
+    ChatsCubit.get(context).initializeRecordVars();
+    ChatsCubit.get(context).getMyStudents();
+
     ChatsCubit.get(context).initController(this);
 
     super.initState();
@@ -92,30 +96,49 @@ class _ChatsViewState extends State<ChatsView>
             },
           ),
           4.ph,
-          SizedBox(
+          BlocBuilder(
+            bloc: cubit,
+            builder: (context, state) => SizedBox(
               height: 600.h,
               child: TabBarView(
                 controller: cubit.controller,
                 children: [
-                  ListView.separated(
-                    physics: const BouncingScrollPhysics(),
-                    itemCount: 8,
-                    separatorBuilder: (context, index) => SeparatedWidget(
-                      dividerColor: MainColors.lightGray,
-                      verticalPadding: 8.h,
-                    ),
-                    itemBuilder: (context, index) => ChatItem(
-                      onTap: () => Navigator.pushNamed(
-                        arguments: cubit,
-                        context,
-                        RoutePaths.dmViewPath,
-                      ),
-                    ),
+                  BlocBuilder(
+                    builder: (context, state) => cubit.studentsEntities != null
+                        ? ListView.separated(
+                            physics: const BouncingScrollPhysics(),
+                            itemCount:
+                                cubit.studentsEntities?.data?.length ?? 0,
+                            separatorBuilder: (context, index) =>
+                                SeparatedWidget(
+                              dividerColor: MainColors.lightGray,
+                              verticalPadding: 8.h,
+                            ),
+                            itemBuilder: (context, index) {
+                              var user =
+                                  cubit.studentsEntities?.data?[index].student;
+                              return ChatItem(
+                                lastMessageContent: "user.message",
+                                profileAvatar: user?.image ?? "",
+                                name: "${user?.firstName} ${user?.lastName}",
+                                time: "user.createdAt",
+                                onTap: () => Navigator.pushNamed(
+                                  arguments: cubit,
+                                  context,
+                                  RoutePaths.dmViewPath,
+                                ),
+                              );
+                            },
+                          )
+                        : const ChatItemShimmerList(),
+                    bloc: cubit,
                   ),
                   const Text("data"),
                   const Text("data"),
                 ],
-              ))
+              ),
+            ),
+          ),
         ],
       ),
     );

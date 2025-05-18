@@ -1,136 +1,176 @@
-// import 'dart:async';
+import 'dart:async';
+import 'dart:developer';
 
-// import 'package:firebase_messaging/firebase_messaging.dart';
-// import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:eazifly/core/enums/storage_enum.dart';
+import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
+import 'package:eazifly/firebase_options.dart';
+import 'package:eazifly/presentation/controller/home_notification/home_notification_cubit.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:get_storage/get_storage.dart';
 
-// @pragma('vm:entry-point')
-// Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-//   await NotificationService.instance.setupFlutterNotifications();
-//   await NotificationService.instance.showNotification(message);
-// }
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await NotificationService.instance.setupFlutterNotifications();
+  await NotificationService.instance.showNotification(message);
+}
 
-// class NotificationService {
-//   NotificationService._();
-//   static final NotificationService instance = NotificationService._();
+class NotificationService {
+  NotificationService._();
+  static final NotificationService instance = NotificationService._();
 
-//   final _messaging = FirebaseMessaging.instance;
-//   final _localNotifications = FlutterLocalNotificationsPlugin();
-//   bool _isFlutterLocalNotificationsInitialized = false;
+  HomeNotificationCubit? _notificationCubit;
 
-//   Future<void> initialize() async {
-//     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  void setCubit(HomeNotificationCubit cubit) {
+    _notificationCubit = cubit;
+  }
 
-//     // Request permission
-//     await _requestPermission();
+  // var _messaging = FirebaseMessaging.instance;
+  final _localNotifications = FlutterLocalNotificationsPlugin();
+  bool _isFlutterLocalNotificationsInitialized = false;
+  late FirebaseMessaging _messaging;
+  Future<void> initializeFirebase() async {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+    _messaging = FirebaseMessaging.instance;
+  }
 
-//     // Setup message handlers
-//     await _setupMessageHandlers();
+  Future<String?> getFcmToken() async {
+    String? token = '';
+    try {
+      token = await _messaging.getToken();
+      GetStorage().write(StorageEnum.fcmToken.name, token);
+    } catch (error) {
+      log(error.toString());
+    }
+    return token;
+  }
 
-//     //  Get FCM token
-//     //  final token = await _messaging.getToken();
-//     //  print('FCM Token: $token');
-//   }
+  Future<void> initialize() async {
+    await initializeFirebase();
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
-//   Future<void> _requestPermission() async {
-//     // ignore: unused_local_variable
-//     final settings = await _messaging.requestPermission(
-//       alert: true,
-//       badge: true,
-//       sound: true,
-//       provisional: false,
-//       announcement: false,
-//       carPlay: false,
-//       criticalAlert: false,
-//     );
-//   }
+    // Request permission
+    await _requestPermission();
+    _messaging = FirebaseMessaging.instance;
 
-//   Future<void> setupFlutterNotifications() async {
-//     if (_isFlutterLocalNotificationsInitialized) {
-//       return;
-//     }
+    // Setup message handlers
+    await _setupMessageHandlers();
+  }
 
-//     // android setup
-//     const channel = AndroidNotificationChannel(
-//       'high_importance_channel',
-//       'High Importance Notifications',
-//       description: 'This channel is used for important notifications.',
-//       importance: Importance.high,
-//     );
+  Future<void> _requestPermission() async {
+    // ignore: unused_local_variable
 
-//     await _localNotifications
-//         .resolvePlatformSpecificImplementation<
-//             AndroidFlutterLocalNotificationsPlugin>()
-//         ?.createNotificationChannel(channel);
+    final settings = await _messaging.requestPermission(
+      alert: true,
+      badge: true,
+      sound: true,
+      provisional: false,
+      announcement: false,
+      carPlay: false,
+      criticalAlert: false,
+    );
+  }
 
-//     const initializationSettingsAndroid =
-//         AndroidInitializationSettings('@mipmap/ic_launcher');
+  Future<void> setupFlutterNotifications() async {
+    if (_isFlutterLocalNotificationsInitialized) {
+      return;
+    }
 
-//     // ios setup
-//     // ignore: prefer_const_constructors
-//     final initializationSettingsDarwin = DarwinInitializationSettings();
+    // android setup
+    const channel = AndroidNotificationChannel(
+      'high_importance_channel',
+      'High Importance Notifications',
+      description: 'This channel is used for important notifications.',
+      importance: Importance.high,
+    );
 
-//     final initializationSettings = InitializationSettings(
-//       android: initializationSettingsAndroid,
-//       iOS: initializationSettingsDarwin,
-//     );
+    await _localNotifications
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+        ?.createNotificationChannel(channel);
 
-//     // flutter notification setup
-//     await _localNotifications.initialize(
-//       initializationSettings,
-//       onDidReceiveNotificationResponse: (details) {},
-//     );
+    const initializationSettingsAndroid =
+        AndroidInitializationSettings('@mipmap/ic_launcher');
 
-//     _isFlutterLocalNotificationsInitialized = true;
-//   }
+    // ios setup
+    // ignore: prefer_const_constructors
+    final initializationSettingsDarwin = DarwinInitializationSettings();
 
-//   Future<void> showNotification(RemoteMessage message) async {
-//     RemoteNotification? notification = message.notification;
-//     AndroidNotification? android = message.notification?.android;
-//     if (notification != null && android != null) {
-//       await _localNotifications.show(
-//         notification.hashCode,
-//         notification.title,
-//         notification.body,
-//         const NotificationDetails(
-//           android: AndroidNotificationDetails(
-//             'high_importance_channel',
-//             'High Importance Notifications',
-//             channelDescription:
-//                 'This channel is used for important notifications.',
-//             importance: Importance.high,
-//             priority: Priority.high,
-//             icon: '@mipmap/ic_launcher',
-//           ),
-//           iOS: DarwinNotificationDetails(
-//             presentAlert: true,
-//             presentBadge: true,
-//             presentSound: true,
-//           ),
-//         ),
-//         payload: message.data.toString(),
-//       );
-//     }
-//   }
+    final initializationSettings = InitializationSettings(
+      android: initializationSettingsAndroid,
+      iOS: initializationSettingsDarwin,
+    );
 
-//   Future<void> _setupMessageHandlers() async {
-//     //foreground message
-//     FirebaseMessaging.onMessage.listen((message) {
-//       showNotification(message);
-//     });
+    // flutter notification setup
+    await _localNotifications.initialize(
+      initializationSettings,
+      onDidReceiveNotificationResponse: (details) {},
+    );
 
-//     // background message
-//     FirebaseMessaging.onMessageOpenedApp.listen(_handleBackgroundMessage);
+    _isFlutterLocalNotificationsInitialized = true;
+  }
 
-//     // opened app
-//     final initialMessage = await _messaging.getInitialMessage();
-//     if (initialMessage != null) {
-//       _handleBackgroundMessage(initialMessage);
-//     }
-//   }
+  Future<void> showNotification(RemoteMessage message) async {
+    RemoteNotification? notification = message.notification;
+    AndroidNotification? android = message.notification?.android;
+    if (notification != null && android != null) {
+      await _localNotifications.show(
+        notification.hashCode,
+        notification.title,
+        notification.body,
+        const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'high_importance_channel',
+            'High Importance Notifications',
+            channelDescription:
+                'This channel is used for important notifications.',
+            importance: Importance.high,
+            priority: Priority.high,
+            icon: '@mipmap/ic_launcher',
+          ),
+          iOS: DarwinNotificationDetails(
+            presentAlert: true,
+            presentBadge: true,
+            presentSound: true,
+          ),
+        ),
+        payload: message.data.toString(),
+      );
+    }
+  }
 
-//   void _handleBackgroundMessage(RemoteMessage message) {
-//     if (message.data['type'] == 'chat') {
-//       // open chat screen
-//     }
-//   }
-// }
+  Future<void> _setupMessageHandlers() async {
+    //foreground message
+    FirebaseMessaging.onMessage.listen((message) {
+      log("this is notification${message.data.toString()}");
+      showNotification(message);
+      final notification = GetLatestNotificationDatumEntities(
+        id: DateTime.now().millisecondsSinceEpoch,
+        title: message.notification?.title ?? '',
+        message: message.notification?.body ?? '',
+        read: false,
+        type: message.data['type'] ?? 'info',
+      );
+
+      _notificationCubit?.addRealTimeNotification(notification);
+    });
+
+    // background message
+    FirebaseMessaging.onMessageOpenedApp.listen(_handleBackgroundMessage);
+
+    // opened app
+    final initialMessage = await _messaging.getInitialMessage();
+    if (initialMessage != null) {
+      _handleBackgroundMessage(initialMessage);
+    }
+  }
+
+  void _handleBackgroundMessage(RemoteMessage message) {
+    if (message.data['type'] == 'chat') {
+      // open chat screen
+    }
+  }
+}

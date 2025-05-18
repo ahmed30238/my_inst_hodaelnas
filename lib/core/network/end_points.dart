@@ -7,13 +7,21 @@ class EndPoints {
   static const getAvailability = "availability/time";
   static const updateFcmToken = "update/fcm";
   static const postQuizWithNewQuestions = "quiz/store";
-  static String getAssignmentDetails({required int assignmentId}) => "get/users/assignments/$assignmentId";
+  static String getMessages({required int chatId,required int offset}) => "chat/get-message/16?offset=$offset&chat_id=$chatId"; // remove 16 ufter update
+  // chat/get-message/16?offset=1&chat_id=1
+  static const sendMessages= "chat/send-message"; // remove 16 ufter update
+  static String readNotification({required int notificationID}) =>  "notifications/read/$notificationID";
+  static String getAssignmentDetails({required int assignmentId}) =>
+      "get/users/assignments/$assignmentId";
   static String getMySesionsByDateEndPoints({String? date}) =>
       "my-sessions?date=$date";
   static const getMyStudentsEndPoints = "my-students";
   static String getMyProgramsEndPoints(
           {String? title, required bool isFilter}) =>
       !isFilter ? "my-programs" : "my-programs?title=$title";
+  static String getLatestNotification(
+          {required String type, required int offset}) =>
+      "notifications?type=$type&offset=$offset";
   static const getUserAssignment = "get/users/assignments";
   static String getUserSession({
     required int userId,

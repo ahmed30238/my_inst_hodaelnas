@@ -8,6 +8,9 @@ import 'package:eazifly/core/network/networkcall.dart';
 import 'package:eazifly/data/models/balance/get_my_requests_model.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_model.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
+import 'package:eazifly/data/models/chat_model/get_messages_model.dart';
+import 'package:eazifly/data/models/chat_model/send_messages_model.dart';
+import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/destroy_availibilty_time_model.dart';
 import 'package:eazifly/data/models/get_availability_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
@@ -22,6 +25,8 @@ import 'package:eazifly/data/models/home/get_user_session/get_user_session.dart'
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/notification/get_latest_notification_model.dart';
+import 'package:eazifly/data/models/notification/read_notification_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
@@ -140,6 +145,16 @@ abstract class BaseRemoteDataSource {
       {required PostQuizWithNewQuestionTojson data});
   Future<GetAssignmentDetailsModel> getAssignmentDetails(
       {required int assignmentId});
+  Future<GetLatestNotificationModel> getLatestNotification(
+      {required int offset, required String type});
+  Future<ReadNotificationModel> readNotification({required int notificationId});
+  Future<GetMessagesModel> getMessages({
+    required int chatId,
+    required int offset,
+  });
+  Future<SendMessagesModel> sendMessages({
+    required SendMessagesTojson data,
+  });
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -857,6 +872,79 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetAssignmentDetailsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetLatestNotificationModel> getLatestNotification(
+      {required int offset, required String type}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getLatestNotification(type: type, offset: offset),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetLatestNotificationModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<ReadNotificationModel> readNotification(
+      {required int notificationId}) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.readNotification(notificationID: notificationId),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return ReadNotificationModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetMessagesModel> getMessages(
+      {required int chatId, required int offset}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getMessages(chatId: chatId, offset: offset),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetMessagesModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<SendMessagesModel> sendMessages(
+      {required SendMessagesTojson data}) async {
+    var response = await NetworkCall().post(
+      data: FormData.fromMap(data.toJson()),
+      path: EndPoints.sendMessages,
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return SendMessagesModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

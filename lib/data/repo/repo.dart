@@ -4,6 +4,7 @@ import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/data_source/remote_data_source.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
+import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
 import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
@@ -30,6 +31,8 @@ import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart'
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
+import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
+import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
@@ -47,7 +50,9 @@ import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_with_new_question_entities.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/post_withdraw_request_entities.dart';
+import 'package:eazifly/domain/entities/read_notification_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
+import 'package:eazifly/domain/entities/send_messages_entities.dart';
 import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
 
@@ -520,6 +525,55 @@ class Repositroy extends BaseRepository {
       {required int assignmentId}) async {
     final result = await baseRemoteDataSource.getAssignmentDetails(
         assignmentId: assignmentId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetLatestNotificationsEntities>> getLatestNotification(
+      {required String type, required int offset}) async {
+    final result = await baseRemoteDataSource.getLatestNotification(
+        type: type, offset: offset);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ReadNotificationEntities>> readNotification(
+      {required int notificationId}) async {
+    final result = await baseRemoteDataSource.readNotification(
+        notificationId: notificationId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetMessagesEntities>> getMessages(
+      {required int chatId, required int offset}) async {
+    final result = await baseRemoteDataSource.getMessages(
+      chatId: chatId,
+      offset: offset,
+    );
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, SendMessagesEntities>> sendMessages(
+      {required SendMessagesTojson data}) async {
+    final result = await baseRemoteDataSource.sendMessages(data: data);
     try {
       return Right(result);
     } on ServerException catch (e) {

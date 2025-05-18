@@ -22,7 +22,7 @@ class DmView extends StatefulWidget {
 class _DmViewState extends State<DmView> {
   @override
   void initState() {
-    ChatsCubit.get(context).initializeRecordVars();
+    
     super.initState();
   }
 

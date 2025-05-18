@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
+import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
@@ -16,6 +17,8 @@ import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
+import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
+import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
@@ -42,7 +45,9 @@ import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_with_new_question_entities.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/post_withdraw_request_entities.dart';
+import 'package:eazifly/domain/entities/read_notification_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
+import 'package:eazifly/domain/entities/send_messages_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
@@ -144,4 +149,12 @@ abstract class BaseRepository {
       postQuizWithNewQuestion({required PostQuizWithNewQuestionTojson data});
   Future<Either<Failure, GetAssignmentDetailsEntities>> getAssignmentDetails(
       {required int assignmentId});
+  Future<Either<Failure, GetLatestNotificationsEntities>> getLatestNotification(
+      {required String type, required int offset});
+  Future<Either<Failure, ReadNotificationEntities>> readNotification(
+      {required int notificationId});
+  Future<Either<Failure, GetMessagesEntities>> getMessages(
+      {required int chatId, required int offset});
+  Future<Either<Failure, SendMessagesEntities>> sendMessages(
+      {required SendMessagesTojson data});
 }
