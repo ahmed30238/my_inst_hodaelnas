@@ -58,6 +58,7 @@ class NotificationService {
 
     // Setup message handlers
     await _setupMessageHandlers();
+    await getFcmToken();
   }
 
   Future<void> _requestPermission() async {

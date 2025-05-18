@@ -1,3 +1,4 @@
+import "package:eazifly/core/general_failure/crashlytics_services.dart";
 import "package:eazifly/data/data_source/remote_data_source.dart";
 import "package:eazifly/data/repo/repo.dart";
 import "package:eazifly/domain/base_repo/repo.dart";
@@ -40,12 +41,14 @@ import "package:eazifly/domain/use_cases/update_fcm_token_usecase.dart";
 import "package:eazifly/domain/use_cases/update_question_usecase.dart";
 import "package:eazifly/domain/use_cases/update_session_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/usecases.dart";
+import "package:eazifly/presentation/controller/crash_test_controller/crashtest_cubit.dart";
+import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:get_it/get_it.dart";
 
 GetIt sl = GetIt.instance;
 
 class ServiceLocator {
-  init() {
+  Future<void> init() async {
     sl.registerLazySingleton<BaseRemoteDataSource>(() => RemoteDataSource());
     sl.registerLazySingleton<BaseRepository>(
         () => Repositroy(baseRemoteDataSource: sl()));
@@ -108,9 +111,58 @@ class ServiceLocator {
         () => GetAssignmentDetailsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => GetLatestNotificationUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(
-        () => GetMessagesUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(
-        () => SendMessagesUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => GetMessagesUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => SendMessagesUsecase(baseRepository: sl()));
+
+    //! Firebase Crashlytics
+    sl.registerLazySingleton(() => FirebaseCrashlytics.instance);
+
+    // Core services
+    sl.registerLazySingleton(() => CrashlyticsService(sl()));
+
+    // Cubits
+    sl.registerFactory(() => CrashtestCubit(sl()));
   }
 }
+
+final useCases = [
+  LoginUsecase,
+  GetMySessionsUsecase,
+  GetMyStudentsUsecase,
+  GetProgramsUseCase,
+  ShowUserProfileUsecase,
+  GetUserFeedbackUsecase,
+  GetQuestionUsecase,
+  PostQuestionUsecase,
+  ChangeQuestionStatusUsecase,
+  GetProgramQuestionUsecase,
+  UpdateQuestionUsecase,
+  PostQuizUsecase,
+  RegenerateQuizUsecase,
+  GetUserAssignmentUsecase,
+  GetSessionAssignmentUsecase,
+  PostSessionAssignmentUsecase,
+  PostCancelSessionUsecase,
+  UpdateSessionAssignmentUsecase,
+  GetUserSessionsUsecase,
+  GetHomeQuizzesUsecase,
+  GetQuizUsecase,
+  GetSessionsUsingProgramIdUsecase,
+  GetProgramQuizzesUsingProgramIdUsecase,
+  GetUserQuizzesUsecase,
+  GetStudentAssignmentUsecase,
+  DestroyAvailabilityTimeUsecase,
+  InstructorAvailabilityUsecase,
+  GetProgramDetailsUsecase,
+  GetCancelSessionReasonUsecase,
+  GetMyRequestsUsecase,
+  PostWithdrawRequestUsecase,
+  MakeFeedbackReadUsecase,
+  GetAvalabilityUsecase,
+  UpdateFcmTokenUsecase,
+  PostQuizWithNewQuestionUsecase,
+  GetAssignmentDetailsUsecase,
+  GetLatestNotificationUsecase,
+  GetMessagesUsecase,
+  SendMessagesUsecase,
+];
