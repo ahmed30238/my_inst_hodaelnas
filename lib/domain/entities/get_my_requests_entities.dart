@@ -19,7 +19,7 @@ class GetMyRequestsDatumEntities {
   @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "amount")
-  int? amount;
+  String? amount;
   @JsonKey(name: "instructor")
   String? instructor;
   @JsonKey(name: "instructor_payment_method_")
@@ -28,6 +28,8 @@ class GetMyRequestsDatumEntities {
   String? status;
   @JsonKey(name: "note")
   String? note;
+  @JsonKey(name: "created_at")
+  DateTime? createdAt;
   GetMyRequestsDatumEntities({
     this.id,
     this.amount,
@@ -35,5 +37,6 @@ class GetMyRequestsDatumEntities {
     this.instructorPaymentMethod,
     this.status,
     this.note,
+    this.createdAt,
   });
 }

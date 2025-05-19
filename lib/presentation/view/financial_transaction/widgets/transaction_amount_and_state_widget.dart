@@ -4,7 +4,7 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/financial_transaction/widgets/transaction_state_btn_widget.dart';
 import 'package:flutter/material.dart';
 class TransactionAmountAndStateWidget extends StatelessWidget {
-  final num amount;
+  final String amount;
   final String state;
   const TransactionAmountAndStateWidget({
     super.key,

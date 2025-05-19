@@ -1,3 +1,5 @@
+import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
+
 abstract class ChatsState {}
 
 class ChatsInitial extends ChatsState {}
@@ -19,7 +21,14 @@ class StopRecordState extends ChatsState {}
 class StopPlayingRecordState extends ChatsState {}
 
 class PlayRecordState extends ChatsState {}
+
 class GetMesssagesSuccesState extends ChatsState {}
+
+class GetUiMesssagesSuccesState extends ChatsState {
+  final List<MessageUIModel> uiMessages;
+
+  GetUiMesssagesSuccesState({required this.uiMessages});
+}
 
 class GetMesssagesLoadingState extends ChatsState {}
 
@@ -28,6 +37,7 @@ class GetMessagesErrorState extends ChatsState {
 
   GetMessagesErrorState({required this.errorMessage});
 }
+
 class SendMesssagesSuccesState extends ChatsState {}
 
 class SendMesssagesLoadingState extends ChatsState {}
@@ -37,6 +47,7 @@ class SendMessagesErrorState extends ChatsState {
 
   SendMessagesErrorState({required this.errorMessage});
 }
+
 class GetMyStudentsSuccessState extends ChatsState {}
 
 class GetMyStudentsLoadingState extends ChatsState {}

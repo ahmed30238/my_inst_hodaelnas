@@ -122,11 +122,20 @@ class _ChatsViewState extends State<ChatsView>
                                 profileAvatar: user?.image ?? "",
                                 name: "${user?.firstName} ${user?.lastName}",
                                 time: "user.createdAt",
-                                onTap: () => Navigator.pushNamed(
-                                  arguments: cubit,
-                                  context,
-                                  RoutePaths.dmViewPath,
-                                ),
+                                onTap: () {
+                                  cubit.fillCurrentStudent(index);
+                                  int studentId = cubit.studentsEntities
+                                          ?.data?[index].student?.id ??
+                                      0;
+                                  Navigator.pushNamed(
+                                    arguments: {
+                                      "studentId": studentId,
+                                      "cubit": cubit
+                                    },
+                                    context,
+                                    RoutePaths.dmViewPath,
+                                  );
+                                },
                               );
                             },
                           )

@@ -1,4 +1,4 @@
-import 'package:eazifly/core/component/image_conainer.dart';
+import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -9,6 +9,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomAppBar extends AppBar {
   final String mainTitle;
+  final String? dmTitle;
+  final String? dmImageUrl;
   final String leadingText;
   final VoidCallback? onLeadinTap;
   final IconData? leadingIcon;
@@ -28,6 +30,8 @@ class CustomAppBar extends AppBar {
     this.onLeadinTap,
     this.leadingCustomWidth,
     this.mainTitleFontSize,
+    this.dmTitle,
+    this.dmImageUrl,
     this.customElevation,
     this.customLeading,
     this.isDmView = false,
@@ -63,14 +67,15 @@ class CustomAppBar extends AppBar {
                           ),
                         ]
                       : [
-                          ImageContainer(
+                          AvatarImage(
+                            height: 28.h,
+                            width: 28.w,
                             shape: BoxShape.circle,
-                            containerHeight: 28.h,
-                            containerWidth: 28.w,
+                            imageUrl: dmImageUrl,
                           ),
                           8.pw,
                           Text(
-                            "ياسر  محمود",
+                            dmTitle ?? "",
                             style: MainTextStyle.boldTextStyle(
                               fontSize: mainTitleFontSize ?? 15,
                             ),

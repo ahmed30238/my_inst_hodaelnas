@@ -7,7 +7,7 @@ class EndPoints {
   static const getAvailability = "availability/time";
   static const updateFcmToken = "update/fcm";
   static const postQuizWithNewQuestions = "quiz/store";
-  static String getMessages({required int chatId,required int offset}) => "chat/get-message/16?offset=$offset&chat_id=$chatId"; // remove 16 ufter update
+  static String getMessages({required int chatId,required int offset}) => "chat/get-message/?offset=$offset&chat_id=$chatId"; // remove 16 ufter update
   // chat/get-message/16?offset=1&chat_id=1
   static const sendMessages= "chat/send-message"; // remove 16 ufter update
   static String readNotification({required int notificationID}) =>  "notifications/read/$notificationID";

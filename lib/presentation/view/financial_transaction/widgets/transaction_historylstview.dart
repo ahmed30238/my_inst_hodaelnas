@@ -46,10 +46,10 @@ class TransactionHistoryListView extends StatelessWidget {
                       var transactionRequest =
                           cubit.getMyRequestsEntities?.data?[index];
                       return FinancialTransactionHistoryRowWidget(
-                        amount: transactionRequest?.amount ?? -1,
+                        amount: transactionRequest?.amount ?? "",
                         onTap: onTap,
                         state: transactionRequest?.status ?? "",
-                        day:" transactionRequest.day",
+                        day: " transactionRequest.day",
                       );
                     },
                     separatorBuilder: (context, index) => const SeparatedWidget(

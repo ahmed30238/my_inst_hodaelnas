@@ -1,7 +1,10 @@
 import 'dart:convert';
 
+import 'package:delightful_toast/delight_toast.dart';
+import 'package:delightful_toast/toast/components/toast_card.dart';
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
@@ -25,7 +28,7 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
   PostWithdrawRequestEntities? postWithdrawRequestEntities;
   PostWithdrawRequestUsecase postWithdrawRequestUsecase;
   bool postWithdrawLoader = false;
-  void postWithdrawRequest() async {
+  void postWithdrawRequest(BuildContext context) async {
     if (withdrawFormKey.currentState!.validate()) {
       var loginData = LoginDataModel.fromJson(
         jsonDecode(
@@ -50,14 +53,36 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
           emit(
             WithdrawRequestErrorState(errorMessage: l.message),
           );
+          DelightToastBar(
+            builder: (context) => ToastCard(
+              leading: Icon(
+                Icons.flutter_dash,
+                size: 28,
+              ),
+              title: Text(
+                l.message,
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
+                ),
+              ),
+            ),
+          ).show(context);
         },
         (r) {
           postWithdrawLoader = false;
           postWithdrawRequestEntities = r;
+          clearControllers();
+          delightfulToast(context: context, message: r.message ?? "");
           emit(WithdrawRequestSuccessState());
         },
       );
     }
+  }
+
+  clearControllers() {
+    withdrawAmountController.clear();
+    noteController.clear();
   }
 
   GetMyRequestsEntities? getMyRequestsEntities;
@@ -80,5 +105,12 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
         emit(GetMyRequestsSuccessState());
       },
     );
+  }
+
+  @override
+  Future<void> close() {
+    noteController.dispose();
+    withdrawAmountController.dispose();
+    return super.close();
   }
 }

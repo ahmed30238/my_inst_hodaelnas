@@ -17,7 +17,8 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
   @override
   void initState() {
     super.initState();
-    HomeNotificationCubit.get(context).fetchNotifications();
+    HomeNotificationCubit.get(context).fetchNotifications(isInitial: true);
+    HomeNotificationCubit.get(context).scrollControllerMethod();
   }
 
   @override
@@ -34,21 +35,37 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
         bloc: cubit,
         builder: (context, state) {
           return ListView.builder(
+            controller: cubit.scrollController,
             padding: EdgeInsets.only(
               top: 16.h,
             ),
             physics: const BouncingScrollPhysics(),
             itemBuilder: (context, index) {
+              for (var i = 0; i < cubit.notifications.length -1 + (cubit.hasMore ? 1 : 0); i++) {
+                cubit.isRead.add(false);
+              }
               var notificationItem = cubit.notifications[index];
+              if (index >= cubit.notifications.length) {
+                // Show loader at the bottom
+                return Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  child: const Center(child: CircularProgressIndicator()),
+                );
+              }
               return HomeNotificationItem(
                 index: index,
+                isRead: cubit.isRead[index],
+                //  notificationItem.read ?? false,
                 title: notificationItem.title ?? "",
                 createdAt: "notificationItem.createdAt",
                 message: notificationItem.message ?? "",
-                onTap: () {},
+                onTap: () async {
+                  cubit.makeNotificationRead(index);
+                  // await cubit.readNotification(index);
+                },
               );
             },
-            itemCount: cubit.notifications.length,
+            itemCount: cubit.notifications.length + (cubit.hasMore ? 1 : 0),
           );
         },
       ),
