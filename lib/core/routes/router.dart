@@ -170,10 +170,10 @@ class AppRouter {
         return createRoute(
           BlocProvider(
             create: (context) => ChatsCubit(
-              sendMessagesUsecase : sl(),
+              sendMessagesUsecase: sl(),
               getMessagesUsecase: sl(),
               getMyStudentsUsecase: sl(),
-            )..getMessages(),
+            ),
             child: const ChatsView(),
           ),
         );
@@ -237,11 +237,16 @@ class AppRouter {
       //   );
 
       case RoutePaths.dmViewPath:
-        var cubit = settings.arguments as ChatsCubit;
+        // var cubit = settings.arguments as ChatsCubit;
+        // var studentId = settings.arguments as int;
+        var arguemtns = settings.arguments as Map<String, dynamic>;
+
         return createRoute(
           BlocProvider.value(
-            value: cubit,
-            child: const DmView(),
+            value: arguemtns['cubit'] as ChatsCubit,
+            child:  DmView(
+              studentId: arguemtns['studentId'] as int,
+            ),
           ),
         );
       case RoutePaths.studentDataViewPath:

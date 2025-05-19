@@ -10,7 +10,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 class FinancialTransactionHistoryRowWidget extends StatelessWidget {
   final String state;
   final VoidCallback? onTap;
-  final num amount;
+  final String amount;
   final String day;
   const FinancialTransactionHistoryRowWidget({
     super.key,
@@ -48,6 +48,7 @@ class FinancialTransactionHistoryRowWidget extends StatelessWidget {
             12.pw,
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   "إيزيفلاي",

@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/enums/question_difficulity_enum.dart';
 import 'package:eazifly/core/enums/question_type_enum.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/domain/entities/post_question_entities.dart';
@@ -248,7 +249,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
 
   PostQuizWithNewQuestionEntities? postQuizWithNewQuestionEntities;
   PostQuizWithNewQuestionUsecase postQuizWithNewQuestionUsecase;
-  postQuizWithNewQuestion() async {
+  postQuizWithNewQuestion(BuildContext context) async {
     postQuestionLoader = true;
     emit(PostQuizWithNewQuestionLoadingState());
     final quizData = PostQuizWithNewQuestionTojson(
@@ -272,6 +273,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
       (success) {
         postQuestionLoader = false;
         postQuizWithNewQuestionEntities = success;
+        delightfulToast(message: success.message??"", context: context);
         incrementStepperIndex();
         emit(PostQuizWithNewQuestionSuccessState());
       },
@@ -282,9 +284,9 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     clearQuestionControllers();
   }
 
-  Future<void> initPostQuizCycle() async {
+  Future<void> initPostQuizCycle(BuildContext context) async {
     submitQuestions();
-    await postQuizWithNewQuestion();
+    await postQuizWithNewQuestion(context);
   }
 
   // API Operations

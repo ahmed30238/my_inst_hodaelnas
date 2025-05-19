@@ -23,6 +23,7 @@ void main() async {
   await TokenUtil.loadTokenToMemory();
   var notificationCubit = HomeNotificationCubit(
     getLatestNotificationsUsecase: sl(),
+    readNotificationUsecase: sl(),
   ); // حط اليوزكيس بتاعك هنا
 
   NotificationService.instance.setCubit(notificationCubit);

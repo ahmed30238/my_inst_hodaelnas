@@ -1,4 +1,4 @@
-import 'package:eazifly/core/component/image_conainer.dart';
+import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -23,10 +23,10 @@ class StudentTitle extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ImageContainer(
-            image: image,
-            containerWidth: 40.w,
-            containerHeight: 40.h,
+          AvatarImage(
+            height: 40.h,
+            width: 40.w,
+            imageUrl: image,
             radius: 16.r,
           ),
           8.pw,

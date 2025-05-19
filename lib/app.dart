@@ -34,6 +34,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) => HomeNotificationCubit(
             getLatestNotificationsUsecase: sl(),
+            readNotificationUsecase: sl(),
           ),
         ),
         BlocProvider(

@@ -12,6 +12,7 @@ import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/custom_list_tile.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -51,6 +52,10 @@ class _WithdrawalRequestScreenState extends State<WithdrawalRequestScreen> {
                     formfieldHintText: "12000",
                     controller: cubit.withdrawAmountController,
                     formfieldEnText: "ج.م",
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly
+                    ],
                     validator: customValidation,
                     enTextColor: MainColors.blackText,
                     iconWidget: 0.ph,
@@ -139,7 +144,7 @@ class _WithdrawalRequestScreenState extends State<WithdrawalRequestScreen> {
                 onPressed: cubit.postWithdrawLoader
                     ? () {}
                     : () {
-                        cubit.postWithdrawRequest();
+                        cubit.postWithdrawRequest(context);
                       },
                 color: MainColors.blueTextColor,
                 width: 343.w,

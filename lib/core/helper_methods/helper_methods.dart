@@ -1,5 +1,8 @@
 import 'dart:developer';
 
+import 'package:delightful_toast/delight_toast.dart';
+import 'package:delightful_toast/toast/components/toast_card.dart';
+import 'package:delightful_toast/toast/utils/enums.dart';
 import 'package:eazifly/core/enums/student_success_status.dart';
 import 'package:eazifly/core/enums/task_deliver_status.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -33,6 +36,30 @@ String? customValidation(String? value) {
     return 'required';
   }
   return null;
+}
+
+delightfulToast({
+  required String message,
+  required BuildContext context,
+}) {
+  DelightToastBar(
+    autoDismiss: true,
+    position: DelightSnackbarPosition.top,
+    // snackbarDuration: Duration(microseconds: 400),
+    builder: (context) => ToastCard(
+      leading: const Icon(
+        Icons.flutter_dash,
+        size: 28,
+      ),
+      title: Text(
+       message,
+        style: const TextStyle(
+          fontWeight: FontWeight.w700,
+          fontSize: 14,
+        ),
+      ),
+    ),
+  ).show(context);
 }
 
 String formatDate(DateTime value) {
@@ -164,8 +191,7 @@ List<String> generateTimeSlots24Hour() {
   for (int hour = 0; hour < 24; hour++) {
     for (int minute = 0; minute < 60; minute += 15) {
       slots.add(
-        '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}'
-      );
+          '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}');
     }
   }
   return slots;
