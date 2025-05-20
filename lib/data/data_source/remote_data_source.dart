@@ -9,6 +9,7 @@ import 'package:eazifly/data/models/balance/get_my_requests_model.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_model.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/chat_model/get_messages_model.dart';
+import 'package:eazifly/data/models/chat_model/get_old_chats_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/destroy_availibilty_time_model.dart';
@@ -154,6 +155,9 @@ abstract class BaseRemoteDataSource {
   });
   Future<SendMessagesModel> sendMessages({
     required SendMessagesTojson data,
+  });
+  Future<GetOldChatsModel> getOldChats({
+    required String type,
   });
 }
 
@@ -945,6 +949,23 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return SendMessagesModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetOldChatsModel> getOldChats({required String type}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getOldChats(type: type),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetOldChatsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

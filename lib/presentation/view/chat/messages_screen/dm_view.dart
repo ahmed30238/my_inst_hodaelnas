@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:eazifly/core/component/custom_appbar.dart';
-import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/enums/message_type_enum.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
@@ -10,7 +9,8 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
-import 'package:eazifly/presentation/view/chat/messages_screen/message_item.dart';
+import 'package:eazifly/presentation/view/chat/messages_screen/widgets/message_item.dart';
+import 'package:eazifly/presentation/view/chat/messages_screen/widgets/writing_message_area.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -38,7 +38,7 @@ class _DmViewState extends State<DmView> {
     );
     ChatsCubit.get(context).getMessages(isInitial: true);
     ChatsCubit.get(context).initScorllController();
-
+    ChatsCubit.get(context).startPolling();
     super.initState();
   }
 
@@ -97,7 +97,7 @@ class _DmViewState extends State<DmView> {
                           (cubit.uiMessages.isEmpty)) {
                         return const Center(child: CircularProgressIndicator());
                       }
-                  
+
                       if (state is GetMessagesErrorState &&
                           (cubit.uiMessages.isEmpty)) {
                         return Center(
@@ -115,36 +115,36 @@ class _DmViewState extends State<DmView> {
                           ),
                         );
                       }
-                  
+
                       final messages = cubit.uiMessages;
-                      return SizedBox(
-                        // height: 600.h,
-                        child: ListView.builder(
-                          shrinkWrap: true,
-                          physics: const BouncingScrollPhysics(),
-                          controller: cubit.scrollController,
-                          reverse: true,
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          itemCount: messages.length + (cubit.hasMore ? 1 : 0),
-                          itemBuilder: (context, index) {
-                            if (index == messages.length) {
-                              // Show bottom loader when more data is available
-                              return const Padding(
-                                padding: EdgeInsets.all(8.0),
-                                child: Center(child: CircularProgressIndicator()),
-                              );
-                            }
-                  
-                            final message = messages[index];
-                            return TextMessageItem(
-                              messageModel: Message(
-                                  type: MessageTypeEnum.text,
-                                  content: message.message.message ?? "",
-                                  isSender: message.message.senderType == "Instructor"),
-                              messageSenderAvatar: loginData.image ?? "",
+                      return ListView.builder(
+                        shrinkWrap: true,
+                        reverse: true,
+                        physics: const BouncingScrollPhysics(),
+                        controller: cubit.scrollController,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        itemCount: messages.length + (cubit.hasMore ? 1 : 0),
+                        itemBuilder: (context, index) {
+                          if (index == messages.length) {
+                            // Show bottom loader when more data is available
+                            return const Padding(
+                              padding: EdgeInsets.all(8.0),
+                              child: Center(child: CircularProgressIndicator()),
                             );
-                          },
-                        ),
+                          }
+                          bool isLastElement = index == messages.length - 1;
+                          final message = messages[index];
+                          return TextMessageItem(
+                            isLastMesage: isLastElement,
+                            messageModel: Message(
+                              type: MessageTypeEnum.text,
+                              content: message.message.message ?? "",
+                              isSender:
+                                  message.message.senderType == "Instructor",
+                            ),
+                            messageSenderAvatar: loginData.image ?? "",
+                          );
+                        },
                       );
                     },
                   ),
@@ -172,63 +172,7 @@ class _DmViewState extends State<DmView> {
               ],
             ),
           ),
-          BlocBuilder<ChatsCubit, ChatsState>(
-            bloc: cubit,
-            builder: (context, state) {
-              return Container(
-                color: MainColors.veryLightGrayFormField,
-                padding: EdgeInsets.only(bottom: 20.h, top: 8.h),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Row(
-                    children: [
-                      InkWell(
-                        onTap: () {
-                          if (cubit.messageController.text.isNotEmpty) {
-                            cubit.sendMessages();
-                          }
-                          // cubit.isRecording
-                          //     ? cubit.stopRecording()
-                          //     : cubit.startRecording();
-                        },
-                        child: SizedBox(
-                          height: 40.h,
-                          width: 40.w,
-                          child: SvgPicture.asset(
-                            MyImages.microphone,
-                            fit: BoxFit.scaleDown,
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: CustomTextFormField(
-                          filledColor: MainColors.white,
-                          controller: cubit.messageController,
-                          hintText: "أكتب رسالتك",
-                          // onFieldSubmitted: (value) {
-                          //   if (value.isNotEmpty) {
-                          //     cubit.sendMessages();
-                          //   }
-                          // },
-                        ),
-                      ),
-                      InkWell(
-                        onTap: () => cubit.pickImages(),
-                        child: SizedBox(
-                          height: 40.h,
-                          width: 40.w,
-                          child: SvgPicture.asset(
-                            MyImages.gallery,
-                            fit: BoxFit.scaleDown,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          ),
+          const WritingMessageArea(),
         ],
       ),
     );

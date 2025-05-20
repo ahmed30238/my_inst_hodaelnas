@@ -2,9 +2,10 @@ import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/component/voice_message_widget.dart';
 import 'package:eazifly/core/enums/message_type_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
+import 'package:eazifly/presentation/view/chat/messages_screen/widgets/images_area.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -26,9 +27,9 @@ class TextMessageItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var cubit = ChatsCubit.get(context);
     return Directionality(
-      textDirection: messageModel.isSender ? TextDirection.rtl : TextDirection.ltr,
+      textDirection:
+          messageModel.isSender ? TextDirection.rtl : TextDirection.ltr,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,9 +47,14 @@ class TextMessageItem extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 constraints: BoxConstraints(
                   minHeight: 40.h,
                   minWidth: 100.w,
+                  // نزيل maxWidth لجعل الحاوية تتمدد مع محتوى الرسالة
+                  maxWidth: messageModel.type == MessageTypeEnum.text 
+                      ? 280.w // حد أقصى للعرض بنسبة من عرض الشاشة
+                      : 100.w,
                 ),
                 decoration: BoxDecoration(
                   color: messageModel.isSender
@@ -64,57 +70,25 @@ class TextMessageItem extends StatelessWidget {
                     bottomRight: Radius.circular(16.r),
                   ),
                 ),
-                child: Center(
-                  child: Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                    child: _buildMessageContent(messageModel),
-                  ),
-                ),
+                child: _buildMessageContent(messageModel).center(),
               ),
               8.ph,
-              isThereImages!
-                  ? SizedBox(
-                      height: 104.h,
-                      width: 261.w,
-                      child: ListView.separated(
-                        physics: const BouncingScrollPhysics(),
-                        scrollDirection: Axis.horizontal,
-                        itemBuilder: (context, index) {
-                          var pickedFile = (cubit.images)[index];
-                          return Container(
-                            height: 84.h,
-                            width: 104.w,
-                            clipBehavior: Clip.antiAlias,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
-                            child: Image.file(
-                              pickedFile,
-                              height: 84.h,
-                              width: 104.w,
-                              fit: BoxFit.cover,
-                            ),
-                          );
-                        },
-                        separatorBuilder: (context, index) => 8.pw,
-                        itemCount: cubit.images.length,
-                      ),
-                    )
-                  : 0.ph,
+              if (isThereImages == true) ...{
+                const ImagesArea(),
+              },
               8.ph,
-              isLastMesage!
-                  ? Text(
-                      '12/2/2024',
-                      textAlign: TextAlign.center,
-                      style: MainTextStyle.regularTextStyle(
-                        color: MainColors.grayTextColors,
-                        fontSize: 11,
-                      ),
-                    )
-                  : 0.ph,
+              if (isLastMesage == true) ...{
+                Text(
+                  '12/2/2024',
+                  textAlign: TextAlign.center,
+                  style: MainTextStyle.regularTextStyle(
+                    color: MainColors.grayTextColors,
+                    fontSize: 11,
+                  ),
+                )
+              }
             ],
-          )
+          ),
         ],
       ),
     );
@@ -130,6 +104,9 @@ Widget _buildMessageContent(Message message) {
           color: message.isSender ? MainColors.white : MainColors.blackText,
           fontSize: 12,
         ),
+        softWrap: true, // يسمح بالتفاف النص
+        maxLines: null, // بدون حد لعدد السطور
+        overflow: TextOverflow.visible, // يظهر كل النص
       );
     case MessageTypeEnum.image:
       return Image.network(

@@ -1,0 +1,47 @@
+import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
+import 'package:json_annotation/json_annotation.dart';
+part 'get_old_chats_model.g.dart';
+
+@JsonSerializable(explicitToJson: true)
+class GetOldChatsModel extends GetOldChatsEntities {
+  GetOldChatsModel();
+
+  factory GetOldChatsModel.fromJson(Map<String, dynamic> json) =>
+      _$GetOldChatsModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GetOldChatsModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class GetOldChatsDatumModel extends GetOldChatsDatumEntities {
+  GetOldChatsDatumModel();
+
+  factory GetOldChatsDatumModel.fromJson(Map<String, dynamic> json) =>
+      _$GetOldChatsDatumModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GetOldChatsDatumModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class GetOldChatsLatestMessageModel extends GetOldChatsLatestMessageEntities {
+
+
+  GetOldChatsLatestMessageModel();
+
+  factory GetOldChatsLatestMessageModel.fromJson(Map<String, dynamic> json) =>
+      _$GetOldChatsLatestMessageModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GetOldChatsLatestMessageModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class GetOldChatsParticipantModel extends GetOldChatsParticipantEntities {
+
+
+  GetOldChatsParticipantModel();
+
+  factory GetOldChatsParticipantModel.fromJson(Map<String, dynamic> json) =>
+      _$GetOldChatsParticipantModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GetOldChatsParticipantModelToJson(this);
+}

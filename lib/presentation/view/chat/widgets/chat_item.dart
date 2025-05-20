@@ -42,7 +42,6 @@ class ChatItem extends StatelessWidget {
                     shape: BoxShape.circle,
                     imageUrl: profileAvatar,
                   ),
-
                   12.pw,
                   Expanded(
                     child: Column(
@@ -87,10 +86,6 @@ class ChatItem extends StatelessWidget {
               ),
             ),
           ),
-          // Divider(
-          //   thickness: 1,
-          //   color: MainColors.lightGray,
-          // )
         ],
       ),
     );

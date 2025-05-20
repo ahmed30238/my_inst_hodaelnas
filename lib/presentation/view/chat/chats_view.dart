@@ -32,9 +32,7 @@ class _ChatsViewState extends State<ChatsView>
   void initState() {
     ChatsCubit.get(context).initializeRecordVars();
     ChatsCubit.get(context).getMyStudents();
-
     ChatsCubit.get(context).initController(this);
-
     super.initState();
   }
 
@@ -76,11 +74,11 @@ class _ChatsViewState extends State<ChatsView>
           BlocBuilder<ChatsCubit, ChatsState>(
             builder: (BuildContext context, ChatsState state) {
               return CustomTabBar(
-                controller: cubit.controller,
+                controller: cubit.controller!,
                 tabs: List.generate(
                   cubit.tabs.length,
                   (index) {
-                    bool isSelected = index == cubit.controller.index;
+                    bool isSelected = index == cubit.controller?.index;
                     return Text(
                       cubit.tabs[index],
                       style: MainTextStyle.boldTextStyle(

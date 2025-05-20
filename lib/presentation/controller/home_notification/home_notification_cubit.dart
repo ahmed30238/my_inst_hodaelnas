@@ -1,3 +1,4 @@
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
 import 'package:eazifly/domain/entities/read_notification_entities.dart';
 import 'package:eazifly/domain/use_cases/get_latest_notification_usecase.dart';
@@ -35,6 +36,11 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
     emit(NotificationSuccess());
   }
 
+  void initIsReadList() {
+    final list = _notifications;
+    _isRead = list.map((e) => e.read ?? false).toList();
+  }
+
   int _offset = 0;
   final int _limit = 10;
   bool _isFetching = false;
@@ -51,8 +57,12 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
     if (isInitial) {
       emit(NotificationLoading());
       _notifications.clear();
+      _isRead.clear(); // Clear read status when refreshing
       _offset = 0;
       hasMore = true;
+    } else {
+      // Emit loading more state when paginating
+      emit(NotificationLoadingMore());
     }
 
     try {
@@ -69,11 +79,14 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
         },
         (entities) {
           final newItems = entities.data;
-
           if (newItems != null && newItems.isNotEmpty) {
             _notifications.addAll(newItems);
+            // Initialize read status for new items
+            initIsReadList();
+            _isRead.addAll(List.filled(newItems.length, false));
             _offset += newItems.length;
-            hasMore = newItems.length == _limit;
+            hasMore = newItems.length >=
+                _limit; // Changed to >= for better pagination
           } else {
             hasMore = false;
           }
@@ -88,17 +101,15 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
     }
   }
 
-  final List<bool> _isRead = [];
+  List<bool> _isRead = [];
   List<bool> get isRead => _isRead;
-  makeNotificationRead(int index) {
-    if (_isRead[index] == false) {
-      _isRead[index] = true;
-      emit(NotificationSuccess());
-    }
-  }
+
   ReadNotificationEntities? readNotificationEntities;
   ReadNotificationUsecase readNotificationUsecase;
-  Future<void> readNotification(int index) async {
+  Future<void> readNotification(int index, BuildContext context) async {
+    if (_isRead[index] == false) {
+      _isRead[index] = true;
+    }
     emit(ReadNotificationLoadingState());
 
     final result = await readNotificationUsecase.call(
@@ -108,12 +119,24 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
     );
     result.fold(
       (l) {
+        isRead[index] = false;
+        delightfulToast(
+          message: "حدث خطأ",
+          context: context,
+        );
         emit(ReadNotificationErrorState(errorMessage: l.message));
       },
       (r) {
+        readNotificationEntities = r;
         emit(ReadNotificationSuccessState());
       },
     );
+  }
+
+  bool isAllRead() {
+    bool val = _isRead.any((element) => element == false);
+    emit(AllReadState());
+    return val;
   }
 
   void reset() {
