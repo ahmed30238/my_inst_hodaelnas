@@ -22,7 +22,10 @@ class StopPlayingRecordState extends ChatsState {}
 
 class PlayRecordState extends ChatsState {}
 
-class GetMesssagesSuccesState extends ChatsState {}
+class GetMesssagesSuccesState extends ChatsState {
+  final List<MessageUIModel> uiMessages;
+  GetMesssagesSuccesState({required this.uiMessages});
+}
 
 class GetUiMesssagesSuccesState extends ChatsState {
   final List<MessageUIModel> uiMessages;
@@ -56,4 +59,14 @@ class GetMyStudentsErrorState extends ChatsState {
   final String errorMessage;
 
   GetMyStudentsErrorState({required this.errorMessage});
+}
+
+class GetOldChatsSuccessState extends ChatsState {}
+
+class GetOldChatsLoadingState extends ChatsState {}
+
+class GetOldChatsErrorState extends ChatsState {
+  final String errorMessage;
+
+  GetOldChatsErrorState({required this.errorMessage});
 }

@@ -34,6 +34,7 @@ import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart'
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
+import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
@@ -574,6 +575,17 @@ class Repositroy extends BaseRepository {
   Future<Either<Failure, SendMessagesEntities>> sendMessages(
       {required SendMessagesTojson data}) async {
     final result = await baseRemoteDataSource.sendMessages(data: data);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetOldChatsEntities>> getOldChats(
+      {required String type}) async {
+    final result = await baseRemoteDataSource.getOldChats(type: type);
     try {
       return Right(result);
     } on ServerException catch (e) {

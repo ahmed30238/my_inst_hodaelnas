@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
@@ -11,9 +12,11 @@ import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_m
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
+import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
 import 'package:eazifly/domain/entities/send_messages_entities.dart';
 import 'package:eazifly/domain/use_cases/get_messages_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_my_students.dart';
+import 'package:eazifly/domain/use_cases/get_old_chats_usecase.dart';
 import 'package:eazifly/domain/use_cases/send_messages_usecase.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
 import 'package:flutter/material.dart';
@@ -28,16 +31,17 @@ class ChatsCubit extends Cubit<ChatsState> {
     required this.getMessagesUsecase,
     required this.getMyStudentsUsecase,
     required this.sendMessagesUsecase,
+    required this.getOldChatsUsecase,
   }) : super(ChatsInitial());
 
   static ChatsCubit get(context) => BlocProvider.of(context);
-  late TabController controller;
+  TabController? controller;
   TextEditingController messageController = TextEditingController();
   void initController(TickerProvider vsync) {
     controller = TabController(length: tabs.length, vsync: vsync)
       ..addListener(
         () {
-          if (controller.indexIsChanging) {
+          if (controller!.indexIsChanging) {
             emit(ChangeTapbarState());
           }
         },
@@ -125,6 +129,26 @@ class ChatsCubit extends Cubit<ChatsState> {
   }
 
 //! ###################### API #######################
+  GetOldChatsEntities? getOldChatsEntities;
+  GetOldChatsUsecase getOldChatsUsecase;
+  getOldChats() async {
+    emit(GetOldChatsLoadingState());
+    final result = await getOldChatsUsecase.call(
+      parameter: GetOldChatsParameter(
+        type: "instructor",
+      ),
+    );
+    result.fold(
+      (l) {
+        emit(GetOldChatsErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getOldChatsEntities = r;
+        emit(GetOldChatsSuccessState());
+      },
+    );
+  }
+
   GetMessagesEntities? getMessagesEntities;
   GetMessagesUsecase getMessagesUsecase;
   // List<GetMessagesDatumModel>? messages = [];
@@ -134,17 +158,38 @@ class ChatsCubit extends Cubit<ChatsState> {
   bool _isFetching = false;
   // List<GetMessagesEntities>? messages = [];
 
-  Future<void> getMessages({bool isInitial = false}) async {
-    if (_isFetching || !hasMore) return;
+  Timer? _pollingTimer;
 
-    _isFetching = true;
+  void startPolling() {
+    _pollingTimer?.cancel(); // إلغاء أي Timer سابق
 
+    _pollingTimer = Timer.periodic(const Duration(seconds: 3), (timer) async {
+      // if (!_isFetching && hasMore) {
+      log("getMessages");
+      await getMessages();
+      // } else {
+      print('Skipped polling: isFetching=$_isFetching, hasMore=$hasMore');
+      // }
+    });
+  }
+
+Future<void> getMessages({bool isInitial = false}) async {
+  log("Fetching messages | isInitial: $isInitial | Offset: $_offset");
+  
+  if (_isFetching || !hasMore) {
+    log("Skipped: isFetching=$_isFetching, hasMore=$hasMore");
+    return;
+  }
+
+  _isFetching = true;
+
+  try {
     if (isInitial) {
       emit(GetMesssagesLoadingState());
       uiMessages.clear();
-      // messages?.clear();
       _offset = 0;
       hasMore = true;
+      log("Initial fetch started");
     }
 
     final result = await getMessagesUsecase.call(
@@ -155,39 +200,34 @@ class ChatsCubit extends Cubit<ChatsState> {
     );
 
     result.fold(
-      (l) {
-        emit(GetMessagesErrorState(errorMessage: l.message));
+      (failure) {
+        log("Fetch failed: ${failure.message}");
+        emit(GetMessagesErrorState(errorMessage: failure.message));
       },
-      (r) {
-        getMessagesEntities = r;
-        final newMessages = r.data ?? [];
+      (response) {
+        final newMessages = response.data ?? [];
+        log("Received ${newMessages.length} new messages");
 
-        if (isInitial) {
-          // messages = newMessages;
-          uiMessages = newMessages
-              .map(
-                (e) => MessageUIModel(message: e),
-              )
-              .toList();
-        } else {
-          final newUiMessages = r.data
-                  ?.map((message) => MessageUIModel(message: message))
-                  .toList() ??
-              [];
-
-          uiMessages.addAll(newUiMessages);
-          // messages?.addAll(newMessages);
-        }
-
+        // إضافة الرسائل الجديدة في البداية (الأحدث أولاً)
+        uiMessages.insertAll(0, 
+          newMessages.map((e) => MessageUIModel(message: e)).toList()
+        );
+        
         _offset += newMessages.length;
-        hasMore = newMessages.length == _limit;
-
-        emit(GetMesssagesSuccesState());
+        hasMore = newMessages.length >= _limit; // تعديل الشرط
+        
+        log("Total messages now: ${uiMessages.length}");
+        emit(GetMesssagesSuccesState(uiMessages: List.from(uiMessages))); // إرسال نسخة جديدة
       },
     );
-
+  } catch (e) {
+    log("Unexpected error: $e");
+    emit(GetMessagesErrorState(errorMessage: "حدث خطأ غير متوقع"));
+  } finally {
     _isFetching = false;
+    log("Fetch completed");
   }
+}
 
   final ScrollController _scrollController = ScrollController();
   ScrollController get scrollController => _scrollController;
@@ -309,7 +349,8 @@ class ChatsCubit extends Cubit<ChatsState> {
   Future<void> close() {
     audioPlayer.dispose();
     audioRecord.dispose();
-    controller.dispose();
+    controller?.dispose();
+    _pollingTimer?.cancel();
     messageController.dispose();
     return super.close();
   }

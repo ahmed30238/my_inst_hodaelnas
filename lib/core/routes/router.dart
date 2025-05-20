@@ -173,6 +173,7 @@ class AppRouter {
               sendMessagesUsecase: sl(),
               getMessagesUsecase: sl(),
               getMyStudentsUsecase: sl(),
+              getOldChatsUsecase: sl(),
             ),
             child: const ChatsView(),
           ),

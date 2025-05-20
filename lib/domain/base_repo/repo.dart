@@ -22,6 +22,7 @@ import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
+import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
 import 'package:eazifly/domain/entities/get_program_details_entities.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
@@ -157,4 +158,6 @@ abstract class BaseRepository {
       {required int chatId, required int offset});
   Future<Either<Failure, SendMessagesEntities>> sendMessages(
       {required SendMessagesTojson data});
+  Future<Either<Failure, GetOldChatsEntities>> getOldChats(
+      {required String type});
 }

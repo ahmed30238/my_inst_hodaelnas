@@ -75,12 +75,6 @@ class HomeNotificationItem extends StatelessWidget {
                                     ),
                                   ),
                                   Text(
-                                    "$index",
-                                    style: MainTextStyle.boldTextStyle(
-                                      fontSize: 15,
-                                    ),
-                                  ),
-                                  Text(
                                     createdAt,
                                     style: MainTextStyle.mediumTextStyle(
                                       fontSize: 12,

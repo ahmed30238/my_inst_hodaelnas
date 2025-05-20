@@ -45,9 +45,7 @@ class _LayoutState extends State<Layout> {
                     builder: (context, state) {
                       return MainAppBar(
                         rightNoification: true,
-                        showBadge: HomeNotificationCubit.get(context)
-                            .notifications
-                            .any((element) => element.read == false),
+                        showBadge: HomeNotificationCubit.get(context).isAllRead(),
                         onNotificationTap: () => Navigator.pushNamed(
                           context,
                           RoutePaths.homeNotificationView,

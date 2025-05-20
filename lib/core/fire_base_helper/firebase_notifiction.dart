@@ -26,7 +26,6 @@ class NotificationService {
     _notificationCubit = cubit;
   }
 
-  // var _messaging = FirebaseMessaging.instance;
   final _localNotifications = FlutterLocalNotificationsPlugin();
   bool _isFlutterLocalNotificationsInitialized = false;
   late FirebaseMessaging _messaging;
@@ -62,8 +61,6 @@ class NotificationService {
   }
 
   Future<void> _requestPermission() async {
-    // ignore: unused_local_variable
-
     final settings = await _messaging.requestPermission(
       alert: true,
       badge: true,
@@ -93,6 +90,10 @@ class NotificationService {
             AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(channel);
 
+    // .resolvePlatformSpecificImplementation<
+    //     AndroidFlutterLocalNotificationsPlugin>()
+    // ?.createNotificationChannel(channel);
+
     const initializationSettingsAndroid =
         AndroidInitializationSettings('@mipmap/ic_launcher');
 
@@ -113,7 +114,6 @@ class NotificationService {
 
     _isFlutterLocalNotificationsInitialized = true;
   }
-
   Future<void> showNotification(RemoteMessage message) async {
     RemoteNotification? notification = message.notification;
     AndroidNotification? android = message.notification?.android;
@@ -147,6 +147,8 @@ class NotificationService {
     //foreground message
     FirebaseMessaging.onMessage.listen((message) {
       log("this is notification${message.data.toString()}");
+      log("${message.data["type"]}");
+      log("${message.data["chat_id"]}");
       showNotification(message);
       final notification = GetLatestNotificationDatumEntities(
         id: DateTime.now().millisecondsSinceEpoch,
