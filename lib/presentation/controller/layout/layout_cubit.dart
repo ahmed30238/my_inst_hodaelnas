@@ -1,7 +1,6 @@
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
-import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/layout/layout_state.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/layout/appointment/appointments_view.dart';
@@ -41,24 +40,7 @@ class LayoutCubit extends Cubit<LayoutState> {
       ),
       child: const TestAndDelivery(),
     ),
-    MultiBlocProvider(providers: [
-      BlocProvider(
-        create: (context) => TestsAndDeliveryCubit(
-          getAssignmentDetailsUsecase: sl(),
-          getUserAssignmentUsecase: sl(),
-          getHomeQuizzesUsecase: sl(),
-          getQuizUsecase: sl(),
-        ),
-      ),
-      BlocProvider(
-        create: (context) => ChatsCubit(
-          getMessagesUsecase: sl(),
-          getMyStudentsUsecase: sl(),
-          sendMessagesUsecase: sl(),
-          getOldChatsUsecase: sl(),
-        ),
-      ),
-    ], child: const OurCommunity()),
+    const OurCommunity(),
     BlocProvider(
       create: (context) => AppointmentsCubit(
         getMySessionsUsecase: sl(),

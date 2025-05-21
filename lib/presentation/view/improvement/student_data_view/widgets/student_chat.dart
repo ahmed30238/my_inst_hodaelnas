@@ -1,6 +1,5 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
-import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/view/chat/widgets/chat_item.dart';
 import 'package:flutter/material.dart';
 
@@ -23,7 +22,7 @@ class Chat extends StatelessWidget {
             time: "",
             onTap: () {
               Navigator.pushNamed(
-                arguments: ChatsCubit.get(context),
+                // arguments: ChatsCubit.get(context),
                 context,
                 RoutePaths.dmViewPath,
               );

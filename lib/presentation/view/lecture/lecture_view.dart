@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';

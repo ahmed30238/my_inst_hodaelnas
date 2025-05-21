@@ -17,19 +17,18 @@ class OurCommunity extends StatefulWidget {
 }
 
 class _OurCommunityState extends State<OurCommunity> {
+  late ChatsCubit cubit;
   @override
   void initState() {
-    ChatsCubit.get(context).getMyStudents();
-    ChatsCubit.get(context).getOldChats();
-    ChatsCubit.get(context).initializeRecordVars();
-    // ChatsCubit.get(context).initController();
+    cubit = ChatsCubit.get(context); // نفس النسخة التي زودها BlocProvider
+    cubit.getMyStudents();
+    cubit.getOldChats();
+    cubit.initializeRecordVars();
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    ChatsCubit cubit = ChatsCubit.get(context);
-
     return Scaffold(
       body: Column(
         children: [
@@ -58,13 +57,12 @@ class _OurCommunityState extends State<OurCommunity> {
                               "",
                           onTap: () {
                             cubit.fillCurrentStudent(index);
-                            int studentId = cubit.studentsEntities?.data?[index]
-                                    .student?.id ??
-                                0;
+                            int chatId =
+                                cubit.getOldChatsEntities?.data?[index].id ??
+                                    -1;
                             Navigator.pushNamed(
                               arguments: {
-                                "studentId": studentId,
-                                "cubit": cubit
+                                "chatId": chatId.toString(),
                               },
                               context,
                               RoutePaths.dmViewPath,

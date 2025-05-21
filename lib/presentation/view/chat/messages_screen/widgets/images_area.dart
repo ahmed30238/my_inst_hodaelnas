@@ -1,4 +1,5 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,7 +9,7 @@ class ImagesArea extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var cubit = ChatsCubit.get(context);
+    var cubit = sl<ChatsCubit>();
 
     return SizedBox(
       height: 104.h,

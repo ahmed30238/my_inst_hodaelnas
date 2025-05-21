@@ -28,17 +28,18 @@ class ChatsView extends StatefulWidget {
 
 class _ChatsViewState extends State<ChatsView>
     with SingleTickerProviderStateMixin {
+  late final ChatsCubit cubit;
   @override
   void initState() {
-    ChatsCubit.get(context).initializeRecordVars();
-    ChatsCubit.get(context).getMyStudents();
-    ChatsCubit.get(context).initController(this);
+    cubit = ChatsCubit.get(context);
+    cubit.initializeRecordVars();
+    cubit.getMyStudents();
+    cubit.initController(this);
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    ChatsCubit cubit = ChatsCubit.get(context);
     return Scaffold(
       appBar: CustomAppBar(
         mainTitle: "الرسائل",
@@ -122,13 +123,13 @@ class _ChatsViewState extends State<ChatsView>
                                 time: "user.createdAt",
                                 onTap: () {
                                   cubit.fillCurrentStudent(index);
-                                  int studentId = cubit.studentsEntities
-                                          ?.data?[index].student?.id ??
-                                      0;
+                                  //         ?.data?[index].student?.id ??
+                                  //     0;
                                   Navigator.pushNamed(
                                     arguments: {
-                                      "studentId": studentId,
-                                      "cubit": cubit
+                                      "chatId": cubit
+                                          .getOldChatsEntities?.data?[index].id
+                                          .toString(),
                                     },
                                     context,
                                     RoutePaths.dmViewPath,

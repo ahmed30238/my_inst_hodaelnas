@@ -3,7 +3,6 @@ import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
-import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_delivery/createnewdelivery_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
@@ -47,6 +46,7 @@ import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:eazifly/presentation/view/programs/program_details_view/program_details_view.dart';
 import 'package:eazifly/presentation/view/programs/programs_view.dart';
 import 'package:eazifly/presentation/view/settings/settings.dart';
+import 'package:eazifly/presentation/view/splash_screen/splash_view.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/student_answer.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/student_data_screen.dart';
@@ -168,15 +168,7 @@ class AppRouter {
         );
       case RoutePaths.chatsViewPath:
         return createRoute(
-          BlocProvider(
-            create: (context) => ChatsCubit(
-              sendMessagesUsecase: sl(),
-              getMessagesUsecase: sl(),
-              getMyStudentsUsecase: sl(),
-              getOldChatsUsecase: sl(),
-            ),
-            child: const ChatsView(),
-          ),
+          const ChatsView(),
         );
       case RoutePaths.statisticsPath:
         return createRoute(
@@ -188,6 +180,10 @@ class AppRouter {
       case RoutePaths.studenChosenAnswer:
         return createRoute(
           const StudentChosenAnswer(),
+        );
+      case RoutePaths.splashScreen:
+        return createRoute(
+          const SplashScreen(),
         );
       case RoutePaths.questionSpecificationsScreen:
         var cubit = settings.arguments as CreateTestFromBeginningCubit;
@@ -243,11 +239,8 @@ class AppRouter {
         var arguemtns = settings.arguments as Map<String, dynamic>;
 
         return createRoute(
-          BlocProvider.value(
-            value: arguemtns['cubit'] as ChatsCubit,
-            child:  DmView(
-              studentId: arguemtns['studentId'] as int,
-            ),
+          DmView(
+            chatId: arguemtns['chatId'] as String,
           ),
         );
       case RoutePaths.studentDataViewPath:

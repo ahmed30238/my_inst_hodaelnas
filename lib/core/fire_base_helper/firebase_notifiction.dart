@@ -2,8 +2,11 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:eazifly/core/enums/storage_enum.dart';
+import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/core/routes/router.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
 import 'package:eazifly/firebase_options.dart';
+import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/home_notification/home_notification_cubit.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -21,9 +24,13 @@ class NotificationService {
   static final NotificationService instance = NotificationService._();
 
   HomeNotificationCubit? _notificationCubit;
-
   void setCubit(HomeNotificationCubit cubit) {
     _notificationCubit = cubit;
+  }
+
+  ChatsCubit? _chatsCubit;
+  void setChatsCubit(ChatsCubit cubit) {
+    _chatsCubit = cubit;
   }
 
   final _localNotifications = FlutterLocalNotificationsPlugin();
@@ -114,6 +121,7 @@ class NotificationService {
 
     _isFlutterLocalNotificationsInitialized = true;
   }
+
   Future<void> showNotification(RemoteMessage message) async {
     RemoteNotification? notification = message.notification;
     AndroidNotification? android = message.notification?.android;
@@ -149,7 +157,18 @@ class NotificationService {
       log("this is notification${message.data.toString()}");
       log("${message.data["type"]}");
       log("${message.data["chat_id"]}");
+      log("${message.data["chat_id"] is String}");
+
       showNotification(message);
+
+      if (message.data['type'] == 'chat') {
+        log("Get message From Notif Service");
+        final chatId = message.data["chat_id"];
+
+        log("id in notif ${message.data["chat_id"]}");
+        _chatsCubit?.getMessages(chatId: chatId, isInitial: true,showLoader: false);
+      }
+
       final notification = GetLatestNotificationDatumEntities(
         id: DateTime.now().millisecondsSinceEpoch,
         title: message.notification?.title ?? '',
@@ -174,6 +193,15 @@ class NotificationService {
   void _handleBackgroundMessage(RemoteMessage message) {
     if (message.data['type'] == 'chat') {
       // open chat screen
+      final String chatId = message.data['chat_id'];
+      // log(chatId)
+      log("navigating");
+      navKey.currentState?.pushNamed(
+        RoutePaths.dmViewPath,
+        arguments: {
+          "chatId": chatId,
+        },
+      );
     }
   }
 }

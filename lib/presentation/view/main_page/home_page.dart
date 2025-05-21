@@ -119,6 +119,15 @@ class _HomePageState extends State<HomePage> {
                                   itemBuilder: (context, index) => Column(
                                     children: [
                                       LectureTimeTableContainer(
+                                        onTap: () {
+                                          Navigator.pushNamed(
+                                            context,
+                                            arguments: cubit.model?.data?[index]
+                                                    .status ==
+                                                "finished",
+                                            RoutePaths.lectureView,
+                                          );
+                                        },
                                         index: index,
                                         model: cubit.model,
                                       ),

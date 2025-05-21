@@ -34,7 +34,7 @@ class ChatsCubit extends Cubit<ChatsState> {
     required this.getOldChatsUsecase,
   }) : super(ChatsInitial());
 
-  static ChatsCubit get(context) => BlocProvider.of(context);
+  static ChatsCubit get(BuildContext context) => BlocProvider.of(context);
   TabController? controller;
   TextEditingController messageController = TextEditingController();
   void initController(TickerProvider vsync) {
@@ -151,96 +151,98 @@ class ChatsCubit extends Cubit<ChatsState> {
 
   GetMessagesEntities? getMessagesEntities;
   GetMessagesUsecase getMessagesUsecase;
-  // List<GetMessagesDatumModel>? messages = [];
   int _offset = 0;
   final int _limit = 20;
   bool hasMore = true;
   bool _isFetching = false;
-  // List<GetMessagesEntities>? messages = [];
 
-  Timer? _pollingTimer;
-
-  void startPolling() {
-    _pollingTimer?.cancel(); // إلغاء أي Timer سابق
-
-    _pollingTimer = Timer.periodic(const Duration(seconds: 3), (timer) async {
-      // if (!_isFetching && hasMore) {
-      log("getMessages");
-      await getMessages();
-      // } else {
-      print('Skipped polling: isFetching=$_isFetching, hasMore=$hasMore');
-      // }
-    });
+  final ScrollController _scrollController = ScrollController();
+  ScrollController get scrollController => _scrollController;
+  //
+  void initScorllController(String chatId) {
+    _scrollController.addListener(
+      () {
+        if (_scrollController.position.pixels >=
+            _scrollController.position.maxScrollExtent - 100) {
+          getMessages(chatId: chatId);
+        }
+      },
+    );
   }
 
-Future<void> getMessages({bool isInitial = false}) async {
-  log("Fetching messages | isInitial: $isInitial | Offset: $_offset");
-  
-  if (_isFetching || !hasMore) {
-    log("Skipped: isFetching=$_isFetching, hasMore=$hasMore");
-    return;
-  }
+  // Stream للتعامل مع الإشعارات الجديدة
+//   final StreamController<List<MessageUIModel>> _messagesStreamController =
+//       StreamController<List<MessageUIModel>>.broadcast();
+//   Stream<List<MessageUIModel>> get messagesStream =>
+//       _messagesStreamController.stream;
 
-  _isFetching = true;
+// // دالة لتحديث Stream كلما تغيرت الرسائل
+//   void _updateMessagesStream() {
+//     if (!_messagesStreamController.isClosed) {
+//       _messagesStreamController.add(List.from(uiMessages));
+//     }
+//   }
 
-  try {
+  Future<void> getMessages(
+      {bool isInitial = false,
+      required String chatId,
+      bool showLoader = true}) async {
+    if (_isFetching || !hasMore) return;
+
+    _isFetching = true;
+
     if (isInitial) {
-      emit(GetMesssagesLoadingState());
+      if (showLoader) emit(GetMesssagesLoadingState());
       uiMessages.clear();
+      // messages?.clear();
       _offset = 0;
       hasMore = true;
-      log("Initial fetch started");
     }
 
     final result = await getMessagesUsecase.call(
       parameter: GetMessagesParameters(
-        chatId: sendMessagesEntities?.data?.chatId ?? 2,
+        chatId: int.parse(chatId),
         offset: _offset,
       ),
     );
 
     result.fold(
-      (failure) {
-        log("Fetch failed: ${failure.message}");
-        emit(GetMessagesErrorState(errorMessage: failure.message));
+      (l) {
+        emit(GetMessagesErrorState(errorMessage: l.message));
       },
-      (response) {
-        final newMessages = response.data ?? [];
-        log("Received ${newMessages.length} new messages");
+      (r) {
+        getMessagesEntities = r;
+        final newMessages = r.data ?? [];
 
-        // إضافة الرسائل الجديدة في البداية (الأحدث أولاً)
-        uiMessages.insertAll(0, 
-          newMessages.map((e) => MessageUIModel(message: e)).toList()
-        );
-        
-        _offset += newMessages.length;
-        hasMore = newMessages.length >= _limit; // تعديل الشرط
-        
-        log("Total messages now: ${uiMessages.length}");
-        emit(GetMesssagesSuccesState(uiMessages: List.from(uiMessages))); // إرسال نسخة جديدة
-      },
-    );
-  } catch (e) {
-    log("Unexpected error: $e");
-    emit(GetMessagesErrorState(errorMessage: "حدث خطأ غير متوقع"));
-  } finally {
-    _isFetching = false;
-    log("Fetch completed");
-  }
-}
+        if (isInitial) {
+          log("is init");
+          uiMessages.clear();
+          uiMessages = newMessages
+              .map(
+                (e) => MessageUIModel(message: e),
+              )
+              .toList();
+          emit(GetMesssagesSuccesState(uiMessages: uiMessages));
+        } else {
+          final newUiMessages = r.data
+                  ?.map((message) => MessageUIModel(message: message))
+                  .toList() ??
+              [];
 
-  final ScrollController _scrollController = ScrollController();
-  ScrollController get scrollController => _scrollController;
-  //
-  initScorllController() {
-    _scrollController.addListener(
-      () {
-        if (_scrollController.position.pixels >=
-            _scrollController.position.maxScrollExtent - 100) {
-          getMessages();
+          uiMessages.addAll(newUiMessages);
+          // messages?.addAll(newMessages);
         }
+
+        _offset += newMessages.length;
+        hasMore = newMessages.length == _limit;
+
+        emit(GetMesssagesSuccesState(uiMessages: uiMessages));
+        // emit(GetUiMesssagesSuccesState(uiMessages: uiMessages));
+        // _updateMessagesStream();
       },
     );
+
+    _isFetching = false;
   }
 
   SendMessagesEntities? sendMessagesEntities;
@@ -279,7 +281,7 @@ Future<void> getMessages({bool isInitial = false}) async {
     emit(GetUiMesssagesSuccesState(uiMessages: uiMessages)); // عرض فوري
 
     emit(SendMesssagesLoadingState());
-
+    log("message");
     final result = await sendMessagesUsecase.call(
       parameter: SendMessagesParameters(
         data: SendMessagesTojson(
@@ -291,6 +293,7 @@ Future<void> getMessages({bool isInitial = false}) async {
         ),
       ),
     );
+    log("$result");
 
     result.fold(
       (l) {
@@ -302,7 +305,7 @@ Future<void> getMessages({bool isInitial = false}) async {
         uiMessages[0] = failed;
 
         emit(SendMessagesErrorState(errorMessage: l.message));
-        emit(GetUiMesssagesSuccesState(uiMessages: uiMessages));
+        // emit(GetUiMesssagesSuccesState(uiMessages: uiMessages));
       },
       (r) {
         // نجح الإرسال، استبدل الرسالة المؤقتة باللي جاية من السيرفر
@@ -315,7 +318,8 @@ Future<void> getMessages({bool isInitial = false}) async {
         }
         sendMessagesEntities = r;
         emit(SendMesssagesSuccesState());
-        emit(GetUiMesssagesSuccesState(uiMessages: uiMessages));
+        // emit(GetUiMesssagesSuccesState(uiMessages: uiMessages));
+        // _updateMessagesStream(); // تحديث الـ Stream
       },
     );
   }
@@ -347,10 +351,10 @@ Future<void> getMessages({bool isInitial = false}) async {
 
   @override
   Future<void> close() {
+    // _messagesStreamController.close();
     audioPlayer.dispose();
     audioRecord.dispose();
     controller?.dispose();
-    _pollingTimer?.cancel();
     messageController.dispose();
     return super.close();
   }

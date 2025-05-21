@@ -50,11 +50,11 @@ class TextMessageItem extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 constraints: BoxConstraints(
                   minHeight: 40.h,
-                  minWidth: 100.w,
+                  minWidth: 120.w,
                   // نزيل maxWidth لجعل الحاوية تتمدد مع محتوى الرسالة
-                  maxWidth: messageModel.type == MessageTypeEnum.text 
+                  maxWidth: messageModel.content.length > 40
                       ? 280.w // حد أقصى للعرض بنسبة من عرض الشاشة
-                      : 100.w,
+                      : 140.w,
                 ),
                 decoration: BoxDecoration(
                   color: messageModel.isSender
@@ -98,15 +98,33 @@ class TextMessageItem extends StatelessWidget {
 Widget _buildMessageContent(Message message) {
   switch (message.type) {
     case MessageTypeEnum.text:
-      return Text(
-        message.content,
-        style: MainTextStyle.boldTextStyle(
-          color: message.isSender ? MainColors.white : MainColors.blackText,
-          fontSize: 12,
-        ),
-        softWrap: true, // يسمح بالتفاف النص
-        maxLines: null, // بدون حد لعدد السطور
-        overflow: TextOverflow.visible, // يظهر كل النص
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(
+            child: Text(
+              message.content,
+              style: MainTextStyle.boldTextStyle(
+                color: message.isSender
+                    ? MainColors.white
+                    : MainColors.grayTextColors,
+                fontSize: 12,
+              ),
+              softWrap: true, // يسمح بالتفاف النص
+              maxLines: null, // بدون حد لعدد السطور
+              overflow: TextOverflow.visible, // يظهر كل النص
+            ),
+          ),
+          8.pw,
+          Text(
+            "7:00 pm",
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 11,
+              color: MainColors.black,
+            ),
+          ),
+        ],
       );
     case MessageTypeEnum.image:
       return Image.network(
