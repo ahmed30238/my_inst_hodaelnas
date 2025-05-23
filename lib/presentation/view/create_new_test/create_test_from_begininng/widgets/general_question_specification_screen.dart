@@ -75,7 +75,7 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
                       // enabled: false,
                       controller: cubit.numberOfQuestion,
                       formfieldHintText: "اكتب عدد الأسئلة هنا",
-                      titleText: "عدد الاسالة",
+                      titleText: "عدد الأسئلة",
                       iconWidget: 0.ph,
                     ),
                     12.ph,

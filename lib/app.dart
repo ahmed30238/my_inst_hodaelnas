@@ -1,8 +1,8 @@
-import 'package:eazifly/core/network/handle_token.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/router.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/crash_test_controller/crashtest_cubit.dart';
 import 'package:eazifly/presentation/controller/home_notification/home_notification_cubit.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
@@ -17,11 +17,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get_storage/get_storage.dart';
 
 class MyApp extends StatelessWidget {
-  final HomeNotificationCubit homeNotificationCubit;
-  const MyApp({super.key, required this.homeNotificationCubit});
+  // final HomeNotificationCubit notificationCubit;
+  // final ChatsCubit chatsCubit;
+  const MyApp({
+    // required this.notificationCubit,
+    // required this.chatsCubit,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +33,14 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => ApplanuageCubit()..getAppLang()),
         BlocProvider(create: (context) => LayoutCubit()),
+        BlocProvider(
+          create: (context) => ChatsCubit(
+            getMessagesUsecase: sl(),
+            getMyStudentsUsecase: sl(),
+            sendMessagesUsecase: sl(),
+            getOldChatsUsecase: sl(),
+          ),
+        ),
         BlocProvider(create: (context) => ImprovementCubit()),
         BlocProvider(create: (context) => sl<CrashtestCubit>()),
         BlocProvider(
@@ -75,13 +87,12 @@ class MyApp extends StatelessWidget {
                 return MaterialApp(
                   navigatorObservers: [navigatorObservers],
                   navigatorKey: navKey,
+
                   theme: ThemeData(
                     scaffoldBackgroundColor: MainColors.scaffoldWhite,
                   ),
                   onGenerateRoute: AppRouter.onGenerateRoutes,
-                  initialRoute: GetStorage().hasData(TokenEnum.token.name)
-                      ? RoutePaths.layoutPath
-                      : RoutePaths.loginPath,
+                  initialRoute: RoutePaths.splashScreen,
                   locale: const Locale("ar"),
                   supportedLocales: const [
                     Locale("ar"),

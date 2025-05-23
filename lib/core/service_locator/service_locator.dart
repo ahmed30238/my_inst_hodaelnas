@@ -43,7 +43,9 @@ import "package:eazifly/domain/use_cases/update_fcm_token_usecase.dart";
 import "package:eazifly/domain/use_cases/update_question_usecase.dart";
 import "package:eazifly/domain/use_cases/update_session_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/usecases.dart";
+import "package:eazifly/presentation/controller/chats/chats_cubit.dart";
 import "package:eazifly/presentation/controller/crash_test_controller/crashtest_cubit.dart";
+import "package:eazifly/presentation/controller/home_notification/home_notification_cubit.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:get_it/get_it.dart";
 
@@ -115,7 +117,8 @@ class ServiceLocator {
         () => GetLatestNotificationUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetMessagesUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => SendMessagesUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(() => ReadNotificationUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => ReadNotificationUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetOldChatsUsecase(baseRepository: sl()));
 
     //! Firebase Crashlytics
@@ -126,6 +129,20 @@ class ServiceLocator {
 
     // Cubits
     sl.registerFactory(() => CrashtestCubit(sl()));
+    sl.registerFactory(
+      () => ChatsCubit(
+        getMessagesUsecase: sl(),
+        getMyStudentsUsecase: sl(),
+        getOldChatsUsecase: sl(),
+        sendMessagesUsecase: sl(),
+      ),
+    );
+    sl.registerFactory(
+      () => HomeNotificationCubit(
+        getLatestNotificationsUsecase: sl(),
+        readNotificationUsecase: sl(),
+      ),
+    );
   }
 }
 

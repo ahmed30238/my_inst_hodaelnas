@@ -11,6 +11,7 @@ class ChatItem extends StatelessWidget {
   final String lastMessageContent;
   final String time;
   final VoidCallback onTap;
+  final bool isFirstChat;
   const ChatItem({
     super.key,
     required this.onTap,
@@ -18,6 +19,7 @@ class ChatItem extends StatelessWidget {
     required this.name,
     required this.lastMessageContent,
     required this.time,
+    this.isFirstChat = false,
   });
 
   @override
@@ -32,8 +34,12 @@ class ChatItem extends StatelessWidget {
               height: 72.h,
               width: double.infinity,
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: !isFirstChat
+                    ? CrossAxisAlignment.start
+                    : CrossAxisAlignment.center,
+                mainAxisAlignment: !isFirstChat
+                    ? MainAxisAlignment.center
+                    : MainAxisAlignment.start,
                 children: [
                   AvatarImage(
                     height: 48.h,
@@ -43,45 +49,54 @@ class ChatItem extends StatelessWidget {
                     imageUrl: profileAvatar,
                   ),
                   12.pw,
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              name,
-                              style: MainTextStyle.boldTextStyle(
-                                color: MainColors.blackText,
-                                fontSize: 15,
+                  !isFirstChat
+                      ? Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    name,
+                                    style: MainTextStyle.boldTextStyle(
+                                      color: MainColors.blackText,
+                                      fontSize: 15,
+                                    ),
+                                  ),
+                                  Text(
+                                    time,
+                                    textAlign: TextAlign.right,
+                                    style: MainTextStyle.regularTextStyle(
+                                      color: MainColors.grayTextColors,
+                                      fontSize: 12,
+                                    ),
+                                  )
+                                ],
                               ),
-                            ),
-                            Text(
-                              time,
-                              textAlign: TextAlign.right,
-                              style: MainTextStyle.regularTextStyle(
-                                color: MainColors.grayTextColors,
-                                fontSize: 12,
-                              ),
-                            )
-                          ],
-                        ),
-                        4.ph,
-                        Expanded(
-                          child: Text(
-                            lastMessageContent,
-                            style: MainTextStyle.regularTextStyle(
-                              color: MainColors.grayTextColors,
-                              fontSize: 12,
-                            ),
+                              4.ph,
+                              Expanded(
+                                child: Text(
+                                  lastMessageContent,
+                                  style: MainTextStyle.regularTextStyle(
+                                    color: MainColors.grayTextColors,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              )
+                            ],
                           ),
                         )
-                      ],
-                    ),
-                  )
+                      : Text(
+                          name,
+                          style: MainTextStyle.boldTextStyle(
+                            color: MainColors.blackText,
+                            fontSize: 15,
+                          ),
+                        ),
                 ],
               ),
             ),

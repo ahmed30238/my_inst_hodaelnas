@@ -22,6 +22,10 @@ class StopPlayingRecordState extends ChatsState {}
 
 class PlayRecordState extends ChatsState {}
 
+class ReceivingNewMessageState extends ChatsState {}
+
+class MessageTextChanged extends ChatsState {}
+
 class GetMesssagesSuccesState extends ChatsState {
   final List<MessageUIModel> uiMessages;
   GetMesssagesSuccesState({required this.uiMessages});

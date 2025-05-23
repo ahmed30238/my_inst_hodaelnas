@@ -13,37 +13,16 @@ class InstructorAvailabilityModel extends InstructorAvailabilityEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class InstructorAvailabilityDataModel extends InstructorAvailabilityDataEntities{
-  InstructorAvailabilityDataModel();
+class InstructorAvailabilityDatumModel
+    extends InstructorAvailabilityDatumEntities {
+  InstructorAvailabilityDatumModel();
 
-  factory InstructorAvailabilityDataModel.fromJson(Map<String, dynamic> json) =>
-      _$InstructorAvailabilityDataModelFromJson(json);
+  factory InstructorAvailabilityDatumModel.fromJson(
+          Map<String, dynamic> json) =>
+      _$InstructorAvailabilityDatumModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
-      _$InstructorAvailabilityDataModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class InstructorAvailabilityTimeModel extends InstructorAvailabilityTimeEntities {
-
-  InstructorAvailabilityTimeModel();
-
-  factory InstructorAvailabilityTimeModel.fromJson(Map<String, dynamic> json) =>
-      _$InstructorAvailabilityTimeModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$InstructorAvailabilityTimeModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class InstructorSpecializationModel extends InstructorSpecializationEntities{
-
-
-  InstructorSpecializationModel();
-
-  factory InstructorSpecializationModel.fromJson(Map<String, dynamic> json) =>
-      _$InstructorSpecializationModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$InstructorSpecializationModelToJson(this);
+      _$InstructorAvailabilityDatumModelToJson(this);
 }
 
 class PostAvailabilityTimeDataToJson {

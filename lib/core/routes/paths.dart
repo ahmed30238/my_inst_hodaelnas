@@ -5,11 +5,13 @@ class RoutePaths {
   static const accountDataPath = "accountDataPath";
   static const settingsPath = "settingsPath";
   static const statisticsPath = "statisticsPath";
+  static const viewAllStudents = "viewAllStudents";
   static const appointmentsPath = "appointmentsPath";
   static const financialTransactionPath = "financialTransactionPath";
   static const notificationPath = "notificationPath";
   static const circularLoading = "circularLoading";
   static const aboutAppPath = "aboutAppPath";
+  static const splashScreen = "splashScreen";
   static const voiceMessageWidget = "voiceMessageWidget";
   static const improvementPath = "improvementPath";
   static const studentDataViewPath = "studentDataViewPath";
@@ -42,4 +44,6 @@ class RoutePaths {
   static const myVisaAccountPath = "myVisaAccountPath";
   static const addNewCardPath = "addNewCardPath";
   static const transferBillScreen = "transferBillScreen";
+  static const lectureReportDetailsView = "lectureReportDetailsView";
+  static const editProfile = "editProfile";
 }

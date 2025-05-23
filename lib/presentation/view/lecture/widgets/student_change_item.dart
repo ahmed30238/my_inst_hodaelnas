@@ -7,12 +7,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class StudentsChangeItem extends StatelessWidget {
   final Color? containerColor;
+  final MainAxisAlignment? alignment;
 
   final double? height;
 
   const StudentsChangeItem({
     super.key,
     this.containerColor,
+    this.alignment,
     this.height,
   });
 
@@ -28,7 +30,7 @@ class StudentsChangeItem extends StatelessWidget {
           color: containerColor ?? MainColors.veryLightGrayFormField,
         ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: alignment ?? MainAxisAlignment.spaceBetween,
           children: [
             SvgPicture.asset(MyImages.filledArrowRight),
             Column(

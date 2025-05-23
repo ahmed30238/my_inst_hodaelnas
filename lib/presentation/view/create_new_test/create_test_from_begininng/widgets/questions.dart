@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/enums/question_difficulity_enum.dart';
 import 'package:eazifly/core/enums/question_type_enum.dart';
@@ -29,26 +27,24 @@ class QuestionsScreen extends StatelessWidget {
             style: MainTextStyle.boldTextStyle(fontSize: 14),
           ),
           16.ph,
-          // if (cubit.chosenType.length !=
-          //     int.parse(cubit.numberOfQuestion.text)) ...{
-          //   Align(
-          //     alignment: Alignment.centerLeft,
-          //     child: SizedBox(
-          //       width: 62.w,
-          //       child: CustomMaterialButton(
-          //         text: "أختر",
-          //         onPressed: () {
-                   
-          //         },
-          //         radius: 8.r,
-          //         width: 62.w,
-          //         height: 29.h,
-          //         color: MainColors.lightblue,
-          //         textColor: MainColors.blueTextColor,
-          //       ),
-          //     ),
-          //   ),
-          // },
+          BlocBuilder(
+            builder: (context, state) {
+              if (cubit.chosenType.length >
+                  int.parse(cubit.numberOfQuestion.text)) {
+                return Text(
+                  "يجب حذف بعض الاسئلة",
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 14,
+                    color: MainColors.red,
+                  ),
+                );
+              }
+              return const SizedBox.shrink();
+            },
+            bloc: cubit,
+          ),
+
+          16.ph,
           //! added question
           BlocBuilder(
             bloc: cubit,
@@ -57,20 +53,40 @@ class QuestionsScreen extends StatelessWidget {
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
                 initVarsBeforeBuildList(context, index, cubit);
-                return ChosenQusetionAndAnswerContainer(
-                  onMultipleChoiceTap: () {},
-                  questionNumber: index + 1,
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return "برجاء إدخال السؤال";
-                    }
-                    return null;
-                  },
-                  trueFalseQIndex: index,
-                  essayQuestionController: cubit.essayQuestionController[index],
-                  controller: cubit.questionController[index],
-                  difficultyLevel: cubit.difficultyLevel[index].title,
-                  qType: cubit.chosenType[index].title,
+                return Row(
+
+                  children: [
+                    if (cubit.chosenType.length >
+                        int.parse(cubit.numberOfQuestion.text)) ...{
+                      IconButton(
+                        color: MainColors.red,
+                        padding: EdgeInsets.zero,
+                        onPressed: () {
+                          cubit.deleteQuestion(index);
+                        },
+                        icon: const Icon(Icons.remove),
+                      ),
+                    },
+                    8.pw,
+                    Expanded(
+                      child: ChosenQusetionAndAnswerContainer(
+                        onMultipleChoiceTap: () {},
+                        questionNumber: index + 1,
+                        validator: (value) {
+                          if (value!.isEmpty) {
+                            return "برجاء إدخال السؤال";
+                          }
+                          return null;
+                        },
+                        trueFalseQIndex: index,
+                        essayQuestionController:
+                            cubit.essayQuestionController[index],
+                        controller: cubit.questionController[index],
+                        difficultyLevel: cubit.difficultyLevel[index].title,
+                        qType: cubit.chosenType[index].title,
+                      ),
+                    ),
+                  ],
                 );
               },
               separatorBuilder: (context, index) => 32.ph,
@@ -78,8 +94,10 @@ class QuestionsScreen extends StatelessWidget {
             ),
           ),
 
-          if (cubit.chosenType.length !=
+          if (cubit.chosenType.length ==
               int.parse(cubit.numberOfQuestion.text)) ...{
+            const SizedBox.shrink()
+          } else ...{
             16.ph,
             Align(
               alignment: Alignment.center,
@@ -89,9 +107,9 @@ class QuestionsScreen extends StatelessWidget {
                 color: MainColors.blueTextColor,
                 textSize: 16,
                 radius: 16.r,
-                text: "أضافة سوال",
+                text: "إضافة  سؤال",
                 onPressed: () {
-                   cubit.animateToPage(1);
+                  cubit.animateToPage(1);
                 },
               ),
             ),
@@ -120,8 +138,6 @@ initVarsBeforeBuildList(
             (index) => TextEditingController(),
           ),
         );
-
-        log("m");
       }
     }
   }

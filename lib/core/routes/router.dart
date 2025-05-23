@@ -3,7 +3,6 @@ import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
-import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_delivery/createnewdelivery_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
@@ -18,6 +17,7 @@ import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/about_app/about_app.dart';
 import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
+import 'package:eazifly/presentation/view/account_data/edit_profile_view/edit_profile_view.dart';
 import 'package:eazifly/presentation/view/auth/insert_phone_number/insert_phone_number.dart';
 import 'package:eazifly/presentation/view/auth/login/login.dart';
 import 'package:eazifly/presentation/view/chat/chats_view.dart';
@@ -39,14 +39,18 @@ import 'package:eazifly/presentation/view/layout/home_notification_view.dart/hom
 import 'package:eazifly/presentation/view/layout/layout.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/choose_student_delivery.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/homework_evaluation_view.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/the_exam_view.dart';
 import 'package:eazifly/presentation/view/lecture/joined_lecture_screen/joined_lecture_screen.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_details_view/lecture_details_view.dart';
+import 'package:eazifly/presentation/view/lecture/lecture_report_details_view/lecture_report_details_view.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_report_view/lecture_report_view.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_view.dart';
 import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:eazifly/presentation/view/programs/program_details_view/program_details_view.dart';
 import 'package:eazifly/presentation/view/programs/programs_view.dart';
+import 'package:eazifly/presentation/view/programs/view_all_students/view_all_students.dart';
 import 'package:eazifly/presentation/view/settings/settings.dart';
+import 'package:eazifly/presentation/view/splash_screen/splash_view.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/student_answer.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/student_data_screen.dart';
@@ -76,6 +80,22 @@ class AppRouter {
       case RoutePaths.settingsPath:
         return createRoute(
           const SettingsView(),
+        );
+      case RoutePaths.viewAllStudents:
+        return createRoute(
+          const ViewAllStudents(),
+        );
+      case RoutePaths.editProfile:
+        var cubit = settings.arguments as AccountdataCubit;
+        return createRoute(
+          BlocProvider.value(
+            value: cubit,
+            child: EditProfile(),
+          ),
+        );
+      case RoutePaths.lectureReportDetailsView:
+        return createRoute(
+          const LectureReportDetailsView(),
         );
       case RoutePaths.createNewDeliveryPath:
         return createRoute(
@@ -168,15 +188,7 @@ class AppRouter {
         );
       case RoutePaths.chatsViewPath:
         return createRoute(
-          BlocProvider(
-            create: (context) => ChatsCubit(
-              sendMessagesUsecase: sl(),
-              getMessagesUsecase: sl(),
-              getMyStudentsUsecase: sl(),
-              getOldChatsUsecase: sl(),
-            ),
-            child: const ChatsView(),
-          ),
+          const ChatsView(),
         );
       case RoutePaths.statisticsPath:
         return createRoute(
@@ -188,6 +200,10 @@ class AppRouter {
       case RoutePaths.studenChosenAnswer:
         return createRoute(
           const StudentChosenAnswer(),
+        );
+      case RoutePaths.splashScreen:
+        return createRoute(
+          const SplashScreen(),
         );
       case RoutePaths.questionSpecificationsScreen:
         var cubit = settings.arguments as CreateTestFromBeginningCubit;
@@ -228,26 +244,12 @@ class AppRouter {
             child: const CreateTestFromQuestionsBank(),
           ),
         );
-      // case RoutePaths.chosenQuestionsScreen:
-      //   var cubit = settings.arguments as CreateTestFromBeginningCubit;
-      //   return createRoute(
-      //     BlocProvider.value(
-      //       value: cubit,
-      //       child: const ChosenQuestionsScreen(),
-      //     ),
-      //   );
 
       case RoutePaths.dmViewPath:
-        // var cubit = settings.arguments as ChatsCubit;
-        // var studentId = settings.arguments as int;
         var arguemtns = settings.arguments as Map<String, dynamic>;
-
         return createRoute(
-          BlocProvider.value(
-            value: arguemtns['cubit'] as ChatsCubit,
-            child:  DmView(
-              studentId: arguemtns['studentId'] as int,
-            ),
+          DmView(
+            chatId: arguemtns['chatId'] as String,
           ),
         );
       case RoutePaths.studentDataViewPath:
@@ -261,14 +263,14 @@ class AppRouter {
         return createRoute(
           const WorkingSchedule(),
         );
-      // case RoutePaths.examViewPath:
-      //   var cubit = settings.arguments as TestsAndDeliveryCubit;
-      //   return createRoute(
-      //     BlocProvider.value(
-      //       value: cubit,
-      //       child: const ExamView(),
-      //     ),
-      //   );
+      case RoutePaths.examViewPath:
+        var cubit = settings.arguments as TestsAndDeliveryCubit;
+        return createRoute(
+          BlocProvider.value(
+            value: cubit,
+            child: const ExamView(),
+          ),
+        );
       case RoutePaths.editWorkHours:
         return createRoute(
           const EditWorkHours(),

@@ -16,11 +16,6 @@ class NotesBodyWidget extends StatelessWidget {
         physics: const NeverScrollableScrollPhysics(),
         shrinkWrap: true,
         itemBuilder: (context, index) {
-          for (var i = 0;
-              i < cubit.getUserFeedbackEntities!.data!.length;
-              i++) {
-            cubit.isReadNote.add(false);
-          }
           return NotesItem(
             index: index,
             model: cubit.getUserFeedbackEntities!,

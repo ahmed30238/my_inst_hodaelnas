@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/enums/message_type_enum.dart';
@@ -19,10 +20,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_storage/get_storage.dart';
 
 class DmView extends StatefulWidget {
-  final int studentId;
+  final String chatId;
   const DmView({
     super.key,
-    required this.studentId,
+    required this.chatId,
   });
 
   @override
@@ -31,20 +32,22 @@ class DmView extends StatefulWidget {
 
 class _DmViewState extends State<DmView> {
   late LoginDataModel loginData;
+  // StreamSubscription? _messageSubscription;
+  late ChatsCubit cubit;
+
   @override
   void initState() {
+    cubit = ChatsCubit.get(context);
     loginData = LoginDataModel.fromJson(
       jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
     );
-    ChatsCubit.get(context).getMessages(isInitial: true);
-    ChatsCubit.get(context).initScorllController();
-    ChatsCubit.get(context).startPolling();
+    cubit.getMessages(isInitial: true, chatId: widget.chatId);
+    cubit.initScorllController(widget.chatId);
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    var cubit = ChatsCubit.get(context);
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kTextTabBarHeight.h),
@@ -88,16 +91,83 @@ class _DmViewState extends State<DmView> {
                   color: MainColors.lightGray,
                 ),
                 40.ph,
+                // Expanded(
+                //   child: StreamBuilder<List<MessageUIModel>>(
+                //     stream: cubit.messagesStream,
+                //     initialData: cubit.uiMessages,
+                //     builder: (context, snapshot) {
+                //       // if (state is GetMesssagesLoadingState &&
+                //       //     snapshot.data == null) {
+                //       //   return const Center(child: CircularProgressIndicator());
+                //       // }
+                //       // if (state is GetMessagesErrorState &&
+                //       //     (snapshot.data == null || snapshot.data!.isEmpty)) {
+                //       //   return Center(
+                //       //     child: Column(
+                //       //       mainAxisAlignment: MainAxisAlignment.center,
+                //       //       children: [
+                //       //         Text(state.errorMessage),
+                //       //         const SizedBox(height: 8),
+                //       //         ElevatedButton(
+                //       //           onPressed: () => cubit.getMessages(
+                //       //               isInitial: true, chatId: widget.chatId),
+                //       //           child: const Text("Retry"),
+                //       //         ),
+                //       //       ],
+                //       //     ),
+                //       //   );
+                //       // }
+
+                //       final messages = snapshot.data ?? [];
+                //       log("StreamBuilder rebuilding with ${messages.length} messages");
+
+                //       return ListView.builder(
+                //         shrinkWrap: true,
+                //         reverse: true,
+                //         physics: const BouncingScrollPhysics(),
+                //         controller: cubit.scrollController,
+                //         padding: const EdgeInsets.symmetric(vertical: 16),
+                //         itemCount: messages.length + (cubit.hasMore ? 1 : 0),
+                //         itemBuilder: (context, index) {
+                //           if (index == messages.length) {
+                //             // Show bottom loader when more data is available
+                //             return const Padding(
+                //               padding: EdgeInsets.all(8.0),
+                //               child: Center(child: CircularProgressIndicator()),
+                //             );
+                //           }
+                //           bool isLastElement = index == 0;
+                //           final message = messages[index];
+                //           log("building message: ${message.message.message}");
+
+                //           return TextMessageItem(
+                //             isLastMesage: isLastElement,
+                //             messageModel: Message(
+                //               type: MessageTypeEnum.text,
+                //               content: message.message.message ?? "",
+                //               isSender:
+                //                   message.message.senderType == "Instructor",
+                //             ),
+                //             messageSenderAvatar:
+                //                 message.message.senderType == "Instructor"
+                //                     ? loginData.image ?? ""
+                //                     : cubit.studentsEntities?.data?[0].student
+                //                             ?.image ??
+                //                         "",
+                //           );
+                //         },
+                //       );
+                //     },
+                //   ),
+                // ),
 
                 Expanded(
-                  child: BlocBuilder(
-                    bloc: cubit,
+                  child: BlocBuilder<ChatsCubit, ChatsState>(
                     builder: (context, state) {
                       if (state is GetMesssagesLoadingState &&
                           (cubit.uiMessages.isEmpty)) {
                         return const Center(child: CircularProgressIndicator());
                       }
-
                       if (state is GetMessagesErrorState &&
                           (cubit.uiMessages.isEmpty)) {
                         return Center(
@@ -107,15 +177,14 @@ class _DmViewState extends State<DmView> {
                               Text(state.errorMessage),
                               const SizedBox(height: 8),
                               ElevatedButton(
-                                onPressed: () =>
-                                    cubit.getMessages(isInitial: true),
+                                onPressed: () => cubit.getMessages(
+                                    isInitial: true, chatId: widget.chatId),
                                 child: const Text("Retry"),
                               ),
                             ],
                           ),
                         );
                       }
-
                       final messages = cubit.uiMessages;
                       return ListView.builder(
                         shrinkWrap: true,
@@ -134,6 +203,8 @@ class _DmViewState extends State<DmView> {
                           }
                           bool isLastElement = index == messages.length - 1;
                           final message = messages[index];
+                          log("building message: ${message.message.message}");
+
                           return TextMessageItem(
                             isLastMesage: isLastElement,
                             messageModel: Message(

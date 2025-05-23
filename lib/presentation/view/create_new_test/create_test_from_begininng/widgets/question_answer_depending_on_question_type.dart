@@ -1,4 +1,5 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
 import 'package:eazifly/presentation/view/edit_quiz_qustions/view/edit_question_view.dart';
 import 'package:eazifly/presentation/view/question_bank/question_area_itrm.dart';
@@ -31,6 +32,7 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
       case "سؤال مقالي":
         return QuestionAreaItem(
           qText: "الاجابة",
+          validator: customValidation,
           enabled: true,
           controller: essayQuestionAnswerConrtoller,
         );
@@ -47,6 +49,7 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
               onTap: () =>
                   cubit.changeTrueFalseQuestionIndex(index, questionIndex),
               child: MultipleChoiceWidget(
+                
                 validator: (v) => v?.isEmpty ?? true ? "مطلوب" : null,
                 controller: cubit.trueFalseOptionsControllers[questionIndex]
                     [index],
@@ -69,6 +72,7 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
               onTap: () => cubit.changeMultiOptionIndex(index,qIndex: questionIndex),
               child: MultipleChoiceWidget(
                 enabled: true,
+                validator: customValidation,
                 controller: cubit.multipleChoicesControllers[questionIndex][index],
                 symbol: answersSymbols[index],
                 isSelected: isSelcted,

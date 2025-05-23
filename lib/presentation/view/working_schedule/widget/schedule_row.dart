@@ -61,7 +61,7 @@ class ScheduleRow extends StatelessWidget {
                         onTap: () {
                           if (cubit
                               .dayAppointmentList[dayIndex ?? 0].isNotEmpty) {
-                            cubit.removeLastItem(dayIndex ?? 0, index);
+                            cubit.removeItem(dayIndex ?? 0, index);
                           } else {
                             cubit.changeFreeDayState();
                           }
