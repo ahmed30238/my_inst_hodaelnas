@@ -35,7 +35,7 @@ onStartSlotTapped({
       (index) => PopupMenuItem(
         onTap: () {
           cubit.changeStartTimeIndex(index);
-          cubit.vvv(generateTimeSlots24Hour()[index]);
+          cubit.selectedTime(generateTimeSlots24Hour()[index]);
         },
         value: generateTimeSlots24Hour()[index],
         child: Text(
@@ -85,7 +85,7 @@ onEndSlotTapped({
       (index) => PopupMenuItem(
         onTap: () {
           cubit.changeStartTimeIndex(index);
-          cubit.vvv(generateTimeSlots24Hour()[index]);
+          cubit.selectedTime(generateTimeSlots24Hour()[index]);
         },
         value: generateTimeSlots24Hour()[index],
         child: Text(

@@ -1,10 +1,11 @@
 import 'package:eazifly/core/fire_base_helper/firebase_notifiction.dart';
 import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/core/network/handle_token.dart';
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/home_notification/home_notification_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:flutter_svg/svg.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -37,10 +38,19 @@ class _SplashScreenState extends State<SplashScreen>
 
     // الانتقال للشاشة التالية بعد انتهاء المؤقت
     Future.delayed(const Duration(seconds: 3), () {
-      Navigator.pushReplacementNamed(
-        context,
-        RoutePaths.layoutPath,
-      );
+      final String token = TokenUtil.getTokenFromMemory();
+      if (token.isEmpty) {
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          RoutePaths.loginPath,
+          (route) => false,
+        );
+      } else {
+        Navigator.pushReplacementNamed(
+          context,
+          RoutePaths.layoutPath,
+        );
+      }
     });
   }
 

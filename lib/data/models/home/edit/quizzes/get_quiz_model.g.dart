@@ -23,6 +23,7 @@ Map<String, dynamic> _$GetQuizModelToJson(GetQuizModel instance) =>
 GetQuizDataModel _$GetQuizDataModelFromJson(Map<String, dynamic> json) =>
     GetQuizDataModel()
       ..id = (json['id'] as num?)?.toInt()
+      ..title = json['title'] as String?
       ..level = json['level'] as String?
       ..numberOfQuestions = json['number_of_questions'] as String?
       ..programId = (json['program_id'] as num?)?.toInt()
@@ -30,11 +31,12 @@ GetQuizDataModel _$GetQuizDataModelFromJson(Map<String, dynamic> json) =>
       ..questions = (json['questions'] as List<dynamic>?)
           ?.map((e) => GetQuizQuestionModel.fromJson(e as Map<String, dynamic>))
           .toList()
-      ..deadline = json['deadline'];
+      ..deadline = json['deadline'] as String?;
 
 Map<String, dynamic> _$GetQuizDataModelToJson(GetQuizDataModel instance) =>
     <String, dynamic>{
       'id': instance.id,
+      'title': instance.title,
       'level': instance.level,
       'number_of_questions': instance.numberOfQuestions,
       'program_id': instance.programId,
@@ -50,7 +52,7 @@ GetQuizQuestionModel _$GetQuizQuestionModelFromJson(
       ..title = json['title'] as String?
       ..type = json['type'] as String?
       ..level = json['level'] as String?
-      ..mark = (json['mark'] as num?)?.toInt()
+      ..mark = json['mark'] as String?
       ..status = json['status'] as String?
       ..options = (json['options'] as List<dynamic>?)
           ?.map((e) => GetQuizOptionModel.fromJson(e as Map<String, dynamic>))

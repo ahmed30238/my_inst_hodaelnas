@@ -6,6 +6,7 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_state.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
+import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,7 +26,7 @@ class TimeTable extends StatelessWidget {
     var cubit = HomePageCubit.get(context);
     return BlocBuilder<HomePageCubit, HomePageState>(
       builder: (context, state) => cubit.model == null
-          ? const LinearProgressIndicator().center()
+          ? const LectureTimeTableShimmer()
           : model!.data!.isEmpty
               ? Column(
                   children: [

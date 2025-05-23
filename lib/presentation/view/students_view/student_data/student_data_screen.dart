@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/component/under_list_container_btn.dart';
@@ -34,8 +36,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
   Widget build(BuildContext context) {
     var cubit = StudentsCubit.get(context);
     var user = cubit.userProfileEntities?.data?.user;
-
-
+    log("my id ${user?.id ?? 0}");
 
     return Scaffold(
       appBar: CustomAppBar(
@@ -110,11 +111,11 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                   bloc: cubit,
                   builder: (context, state) {
                     return CustomTabBar(
-                      controller: cubit.controller,
+                      controller: cubit.controller!,
                       tabs: List.generate(
                         cubit.tabs.length,
                         (index) {
-                          bool isSelected = cubit.controller.index == index;
+                          bool isSelected = cubit.controller?.index == index;
                           return Text(
                             cubit.tabs[index],
                             style: MainTextStyle.boldTextStyle(
@@ -133,12 +134,15 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                 8.ph,
                 BlocBuilder(
                   bloc: cubit,
-                  builder: (context, state) => cubit.screens(context)[cubit.controller.index],
+                  builder: (context, state) =>
+                      cubit.screens(context)[cubit.controller!.index],
                 ),
               ],
             ),
           ),
-          const UnderListContainer(),
+          UnderListContainer(
+            userId: user?.id ?? 0,
+          ),
         ],
       ),
     );

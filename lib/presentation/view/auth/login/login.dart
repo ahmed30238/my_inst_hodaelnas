@@ -2,6 +2,7 @@ import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -88,14 +89,15 @@ class Login extends StatelessWidget {
                   ),
                   8.ph,
                   CustomTextFormField(
+                    focusNode: cubit.emailFocusNode,
                     hintText: "مثال : ",
                     controller: cubit.emailController,
-                    validator: (val) {
-                      if (val!.isEmpty) {
-                        return "required";
-                      }
-                      return null;
+                    onFieldSubmitted: (value) {
+                      FocusScope.of(context)
+                          .requestFocus(cubit.passwordFocusNode);
                     },
+                    keyboardType: TextInputType.emailAddress,
+                    validator: customValidation,
                   ),
                   24.ph,
                   Text(
@@ -109,8 +111,11 @@ class Login extends StatelessWidget {
                   BlocBuilder<LoginCubit, LoginState>(
                     builder: (context, state) {
                       return CustomTextFormField(
+                        focusNode: cubit.passwordFocusNode,
                         isSecured: cubit.isVisible,
                         maxLines: 1,
+                        enabled: !cubit.loginLoader,
+                        onFieldSubmitted: (value) => cubit.tryToLogin(context),
                         controller: cubit.passwordController,
                         hintText: "مثال : ",
                         suffixIconWidget: Padding(
@@ -125,23 +130,18 @@ class Login extends StatelessWidget {
                             ),
                           ),
                         ),
-                        validator: (val) {
-                          if (val!.isEmpty) {
-                            return "required";
-                          }
-                          return null;
-                        },
+                        validator: customValidation,
                       );
                     },
                   ),
                   153.ph,
                   CustomElevatedButton(
                     text: "بدأ الإستخدام",
-                    onPressed: !cubit.loginLoader
-                        ? () {
+                    onPressed: cubit.loginLoader
+                        ? () {}
+                        : () {
                             cubit.tryToLogin(context);
-                          }
-                        : () {},
+                          },
                     height: 48.h,
                     width: 343.w,
                     color: MainColors.blueTextColor,

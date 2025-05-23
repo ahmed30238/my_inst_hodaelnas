@@ -117,14 +117,13 @@ class _ChatsViewState extends State<ChatsView>
                               var user =
                                   cubit.studentsEntities?.data?[index].student;
                               return ChatItem(
-                                lastMessageContent: "user.message",
+                                isFirstChat: true,
+                                lastMessageContent: "",
                                 profileAvatar: user?.image ?? "",
                                 name: "${user?.firstName} ${user?.lastName}",
-                                time: "user.createdAt",
+                                time: "",
                                 onTap: () {
                                   cubit.fillCurrentStudent(index);
-                                  //         ?.data?[index].student?.id ??
-                                  //     0;
                                   Navigator.pushNamed(
                                     arguments: {
                                       "chatId": cubit

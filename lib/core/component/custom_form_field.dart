@@ -25,6 +25,7 @@ class CustomTextFormField extends StatelessWidget {
   final InputBorder? enabledBorder;
   final InputBorder? focusedBorder;
   final InputBorder? disabledBorder;
+  final FocusNode? focusNode;
   final List<TextInputFormatter>? inputFormatters;
   final Function(String value)? onChanged;
   final Function(String value)? onFieldSubmitted;
@@ -34,6 +35,7 @@ class CustomTextFormField extends StatelessWidget {
     this.onChanged,
     this.suffixText,
     this.prefixText,
+    this.focusNode,
     this.keyboardType,
     this.onFieldSubmitted,
     this.validator,
@@ -59,6 +61,7 @@ class CustomTextFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      focusNode: focusNode,
       onChanged: onChanged,
       onFieldSubmitted: onFieldSubmitted,
       autovalidateMode: AutovalidateMode.onUserInteraction,

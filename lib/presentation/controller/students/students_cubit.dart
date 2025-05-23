@@ -41,14 +41,14 @@ class StudentsCubit extends Cubit<StudentsState> {
       required this.makeFeedbackReadUsecase})
       : super(StudentsInitial());
   static StudentsCubit get(context) => BlocProvider.of(context);
-  late TabController controller;
+   TabController? controller;
   List<bool> isReadNote = [];
 
   void initController(TickerProvider vsync) {
     controller = TabController(length: tabs.length, vsync: vsync)
       ..addListener(
         () {
-          if (controller.indexIsChanging) {
+          if (controller!.indexIsChanging) {
             emit(InitControllerState());
             //todo do something
           }
@@ -102,13 +102,6 @@ class StudentsCubit extends Cubit<StudentsState> {
     emit(ChangeNextLectState());
   }
 
-  // void changeIsReadNote(int index) {
-  //   if (isReadNote[index] == false) {
-  //     isReadNote[index] = true;
-  //   }
-  //   emit(ChangeIsReadNoteState());
-  // }
-
   void initIsReadList() {
     final list = getUserFeedbackEntities?.data ?? [];
     isReadNote = list.map((e) => e.isRead ?? false).toList();
@@ -120,6 +113,8 @@ class StudentsCubit extends Cubit<StudentsState> {
   void makeFeedbackRead(int index) async {
     if (isReadNote[index] == false) {
       isReadNote[index] = true;
+    } else {
+      return;
     }
     emit(MakeFeedBackReadLoadingState());
     final result = await makeFeedbackReadUsecase.call(
@@ -195,6 +190,7 @@ class StudentsCubit extends Cubit<StudentsState> {
         emit(GetUserFeedbackErrorState(errorMessage: l.message));
       },
       (r) {
+        isReadNote.addAll(List.filled(r.data?.length ?? 0, false));
         getUserFeedbackEntities = r;
         initIsReadList();
         emit(GetUserFeedbackSuccesState());
@@ -270,7 +266,7 @@ class StudentsCubit extends Cubit<StudentsState> {
 
   @override
   Future<void> close() {
-    controller.dispose();
+    controller!.dispose();
     slidablecontroller.dispose();
     return super.close();
   }

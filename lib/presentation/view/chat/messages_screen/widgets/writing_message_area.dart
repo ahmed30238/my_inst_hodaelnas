@@ -8,10 +8,21 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-class WritingMessageArea extends StatelessWidget {
+class WritingMessageArea extends StatefulWidget {
   const WritingMessageArea({
     super.key,
   });
+
+  @override
+  State<WritingMessageArea> createState() => _WritingMessageAreaState();
+}
+
+class _WritingMessageAreaState extends State<WritingMessageArea> {
+  @override
+  void initState() {
+    ChatsCubit.get(context).initMessageListener();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,19 +38,24 @@ class WritingMessageArea extends StatelessWidget {
             child: Row(
               children: [
                 InkWell(
-                  onTap: () {
-                    if (cubit.messageController.text.isNotEmpty) {
-                      cubit.sendMessages();
-                    }
-                    // cubit.isRecording
-                    //     ? cubit.stopRecording()
-                    //     : cubit.startRecording();
-                  },
+                  onTap: cubit.isMessageNotEmpty
+                      ? () {
+                          // if (cubit.messageController.text.isNotEmpty) {
+                          cubit.sendMessages();
+                          // }
+                        }
+                      : () {
+                          cubit.isRecording
+                              ? cubit.stopRecording()
+                              : cubit.startRecording();
+                        },
                   child: SizedBox(
                     height: 40.h,
                     width: 40.w,
                     child: SvgPicture.asset(
-                      MyImages.microphone,
+                      cubit.isMessageNotEmpty
+                          ? MyImages.search
+                          : MyImages.microphone,
                       fit: BoxFit.scaleDown,
                     ),
                   ),
@@ -49,11 +65,6 @@ class WritingMessageArea extends StatelessWidget {
                     filledColor: MainColors.white,
                     controller: cubit.messageController,
                     hintText: "أكتب رسالتك",
-                    // onFieldSubmitted: (value) {
-                    //   if (value.isNotEmpty) {
-                    //     cubit.sendMessages();
-                    //   }
-                    // },
                   ),
                 ),
                 InkWell(

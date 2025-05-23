@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
@@ -50,11 +49,20 @@ class _AccountDataState extends State<AccountData> {
         leadingText: "الاعدادات",
         isCenterTitle: true,
         customAction: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: const AppbarIconWidget(
-              iconWidget: Icon(
-                Icons.edit,
+          InkWell(
+            onTap: () {
+              Navigator.pushNamed(
+                arguments: cubit,
+                context,
+                RoutePaths.editProfile,
+              );
+            },
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: const AppbarIconWidget(
+                iconWidget: Icon(
+                  Icons.edit,
+                ),
               ),
             ),
           )

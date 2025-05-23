@@ -1,8 +1,10 @@
 import 'dart:convert';
 
 import 'package:eazifly/core/enums/storage_enum.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/network/handle_token.dart';
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
 import 'package:eazifly/domain/use_cases/usecases.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_state.dart';
@@ -20,6 +22,9 @@ class LoginCubit extends Cubit<LoginState> {
     isVisible = !isVisible;
     emit(ChangePasswordVisibility());
   }
+
+  final FocusNode emailFocusNode = FocusNode();
+  final FocusNode passwordFocusNode = FocusNode();
 
   LoginUsecase loginUsecase;
   TextEditingController emailController = TextEditingController();
@@ -40,28 +45,43 @@ class LoginCubit extends Cubit<LoginState> {
       );
       data.fold(
         (l) {
+          loginLoader = false;
           emit(LoginFailedState());
+          return;
         },
         (r) {
-          TokenUtil.saveToken(r.data?.token ?? "");
-          GetStorage().write(
-            StorageEnum.loginModel.name,
-            jsonEncode(r.data),
-          );
-          HomePageCubit.get(context).updateFcmToken(
-              fcmToken: GetStorage().read(StorageEnum.fcmToken.name));
-          loginLoader = true;
-          entities = r;
-
-          emit(LoginSuccessState());
+          if (r.data != null) {
+            TokenUtil.saveToken(r.data?.token ?? "");
+            GetStorage().write(
+              StorageEnum.loginModel.name,
+              jsonEncode(r.data),
+            );
+            HomePageCubit.get(context).updateFcmToken(
+              fcmToken: GetStorage().read(
+                StorageEnum.fcmToken.name,
+              ),
+            );
+            loginLoader = false;
+            entities = r;
+            emit(LoginSuccessState());
+            delightfulToast(message: r.message ?? "", context: context);
+            Future.delayed(
+              Duration.zero,
+              () => Navigator.pushNamed(
+                context,
+                RoutePaths.layoutPath,
+              ),
+            );
+          } else {
+            loginLoader = false;
+            emit(LoginFailedState());
+            delightfulToast(
+              message: r.message ?? "",
+              context: context,
+              toastColor: MainColors.red,
+            );
+          }
         },
-      );
-      Future.delayed(
-        Duration.zero,
-        () => Navigator.pushNamed(
-          context,
-          RoutePaths.insertPhoneNumPath,
-        ),
       );
     }
   }

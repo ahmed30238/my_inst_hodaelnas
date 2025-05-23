@@ -13,13 +13,36 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+List<TimeTableModel> timeTableChars = [
+  TimeTableModel(
+      buttonText: "إعادة دخول",
+      lineColor: MainColors.greenTeal,
+      containerColor: MainColors.lightgreenTeal,
+      buttonColor: MainColors.greenTeal),
+  TimeTableModel(
+    buttonText: "12 ساعة : 30 دقيقة",
+    lineColor: Colors.red,
+    containerColor: MainColors.lightRed,
+    buttonColor: Colors.red,
+  ),
+  TimeTableModel(
+    buttonText: "تقرير المحاضرة",
+    lineColor: MainColors.blueTextColor,
+    containerColor: MainColors.lightblue,
+    buttonColor: MainColors.blueTextColor,
+  ),
+];
 
 TimeTableModel changeLectureTypeCases(String state) {
   switch (state) {
     case "pending":
-      return timeTableChars[0];
-    case "finished":
       return timeTableChars[1];
+    case "finished":
+      return timeTableChars[0];
+    case "started":
+      return timeTableChars[0];
+    case "ended":
+      return timeTableChars[0];
 
     default:
       return TimeTableModel(
@@ -41,18 +64,20 @@ String? customValidation(String? value) {
 delightfulToast({
   required String message,
   required BuildContext context,
+  Color? toastColor,
 }) {
   DelightToastBar(
     autoDismiss: true,
     position: DelightSnackbarPosition.top,
     // snackbarDuration: Duration(microseconds: 400),
     builder: (context) => ToastCard(
+      color: toastColor,
       leading: const Icon(
         Icons.flutter_dash,
         size: 28,
       ),
       title: Text(
-       message,
+        message,
         style: const TextStyle(
           fontWeight: FontWeight.w700,
           fontSize: 14,

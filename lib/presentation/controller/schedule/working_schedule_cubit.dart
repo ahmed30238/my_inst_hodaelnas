@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:developer';
-
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -50,8 +49,8 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
       isValid: true,
       index: index,
       dayIndex: dayIndex,
-      startTime: vvv(generateTimeSlots24Hour()[startTimeIndex + 2]),
-      endTime: vvv(generateTimeSlots24Hour()[startTimeIndex + 4]),
+      startTime: selectedTime(generateTimeSlots24Hour()[startTimeIndex + 2]),
+      endTime: selectedTime(generateTimeSlots24Hour()[startTimeIndex + 4]),
       isditable: isEditable,
     );
     if (dayIndex >= 0 && dayIndex < 7) {
@@ -76,8 +75,7 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
   }
 
   void fillAvailability() {
-    availability.clear(); // مهم جداً تنظف الأول
-
+    availability.clear();
     List<String> weekDays = [
       "Saturday",
       "Sunday",
@@ -141,7 +139,7 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
   }
 
   void sendAvailabilityData() {
-    fillAvailability();
+    // fillAvailability();
     instructorAvailabilty();
     getAvailability();
   }
@@ -166,23 +164,25 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
 
   void editStartTime(BuildContext context, int dayIndex, int index) {
     var times = generateTimeSlots24Hour();
-    dayAppointmentList[dayIndex][index].startTime = vvv(times[startTimeIndex]);
+    dayAppointmentList[dayIndex][index].startTime =
+        selectedTime(times[startTimeIndex]);
     emit(EditStartTime());
   }
 
   void editEndTime(BuildContext context, int dayIndex, int index) {
     var times = generateTimeSlots24Hour();
-    dayAppointmentList[dayIndex][index].endTime = vvv(times[startTimeIndex]);
+    dayAppointmentList[dayIndex][index].endTime =
+        selectedTime(times[startTimeIndex]);
     emit(EditEndTime());
   }
 
-  void removeLastItem(int dayIndex, int index) {
+  void removeItem(int dayIndex, int index) {
     dayAppointmentList[dayIndex].removeAt(index);
     print(index);
     emit(RemoveFromList());
   }
 
-  String vvv(String time) {
+  String selectedTime(String time) {
     String selectedTime = time;
     emit(AddToList());
     return selectedTime;
@@ -218,7 +218,6 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
 
   @override
   Future<void> close() {
-    // TODO: implement close
     return super.close();
   }
 }

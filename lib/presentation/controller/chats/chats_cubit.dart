@@ -35,6 +35,18 @@ class ChatsCubit extends Cubit<ChatsState> {
   }) : super(ChatsInitial());
 
   static ChatsCubit get(BuildContext context) => BlocProvider.of(context);
+  bool isMessageNotEmpty = false;
+
+  void initMessageListener() {
+    messageController.addListener(() {
+      final isNotEmpty = messageController.text.isNotEmpty;
+      if (isNotEmpty != isMessageNotEmpty) {
+        isMessageNotEmpty = isNotEmpty;
+        emit(MessageTextChanged());
+      }
+    });
+  }
+
   TabController? controller;
   TextEditingController messageController = TextEditingController();
   void initController(TickerProvider vsync) {
@@ -170,19 +182,6 @@ class ChatsCubit extends Cubit<ChatsState> {
     );
   }
 
-  // Stream للتعامل مع الإشعارات الجديدة
-//   final StreamController<List<MessageUIModel>> _messagesStreamController =
-//       StreamController<List<MessageUIModel>>.broadcast();
-//   Stream<List<MessageUIModel>> get messagesStream =>
-//       _messagesStreamController.stream;
-
-// // دالة لتحديث Stream كلما تغيرت الرسائل
-//   void _updateMessagesStream() {
-//     if (!_messagesStreamController.isClosed) {
-//       _messagesStreamController.add(List.from(uiMessages));
-//     }
-//   }
-
   Future<void> getMessages(
       {bool isInitial = false,
       required String chatId,
@@ -251,7 +250,7 @@ class ChatsCubit extends Cubit<ChatsState> {
 
   // List<GetMessagesDatumModel>? messages = [];
 
-  Future<void> sendMessages() async {
+  Future<void> sendMessages({int? userId}) async {
     late LoginDataModel loginData;
     loginData = LoginDataModel.fromJson(
       jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
@@ -260,12 +259,13 @@ class ChatsCubit extends Cubit<ChatsState> {
     final String textToSend = messageController.text;
     messageController.clear();
 
-    // 1. أنشئ رسالة مؤقتة
     final tempMessage = SendMessagesTojson(
       message: textToSend,
       senderId: loginData.id.toString(),
       senderType: "Instructor",
-      receiverId: currentStudent?.id.toString() ?? "",
+      receiverId: userId != null
+          ? userId.toString()
+          : currentStudent?.id.toString() ?? "0",
       receiverType: "User",
       // createdAt: DateTime.now().toIso8601String(),
     );
@@ -278,15 +278,14 @@ class ChatsCubit extends Cubit<ChatsState> {
         isSending: true,
       ),
     );
-    emit(GetUiMesssagesSuccesState(uiMessages: uiMessages)); // عرض فوري
-
     emit(SendMesssagesLoadingState());
-    log("message");
     final result = await sendMessagesUsecase.call(
       parameter: SendMessagesParameters(
         data: SendMessagesTojson(
           message: textToSend,
-          receiverId: currentStudent?.id.toString() ?? "",
+          receiverId: userId != null
+              ? userId.toString()
+              : currentStudent?.id.toString() ?? "0",
           receiverType: "User",
           senderType: "Instructor",
           senderId: loginData.id.toString(),

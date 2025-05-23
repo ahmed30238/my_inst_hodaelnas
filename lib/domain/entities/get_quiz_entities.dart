@@ -16,22 +16,25 @@ class GetQuizEntities {
 }
 
 class GetQuizDataEntities {
-  @JsonKey(name: "id")
-  int? id;
-  @JsonKey(name: "level")
-  String? level;
-  @JsonKey(name: "number_of_questions")
-  String? numberOfQuestions;
-  @JsonKey(name: "program_id")
-  int? programId;
-  @JsonKey(name: "instructor_id")
-  int? instructorId;
-  @JsonKey(name: "questions")
-  List<GetQuizQuestionModel>? questions;
-  @JsonKey(name: "deadline")
-  dynamic deadline;
+    @JsonKey(name: "id")
+    int? id;
+    @JsonKey(name: "title")
+    String? title;
+    @JsonKey(name: "level")
+    String? level;
+    @JsonKey(name: "number_of_questions")
+    String? numberOfQuestions;
+    @JsonKey(name: "program_id")
+    int? programId;
+    @JsonKey(name: "instructor_id")
+    int? instructorId;
+    @JsonKey(name: "questions")
+    List<GetQuizQuestionModel>? questions;
+    @JsonKey(name: "deadline")
+    String? deadline;
   GetQuizDataEntities({
     this.id,
+    this.title,
     this.level,
     this.numberOfQuestions,
     this.programId,
@@ -51,7 +54,7 @@ class GetQuizQuestionEntities {
   @JsonKey(name: "level")
   String? level;
   @JsonKey(name: "mark")
-  int? mark;
+  String? mark;
   @JsonKey(name: "status")
   String? status;
   @JsonKey(name: "options")

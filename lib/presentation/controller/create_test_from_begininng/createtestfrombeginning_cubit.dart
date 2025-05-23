@@ -12,6 +12,7 @@ import 'package:eazifly/domain/use_cases/post_question_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_quiz_with_new_question_usecase.dart';
 import 'package:eazifly/domain/use_cases/update_question_usecase.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_state.dart';
+import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/widgets/choose_studens_body.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/widgets/general_question_specification_screen.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/widgets/questions.dart';
 import 'package:flutter/material.dart';
@@ -102,8 +103,20 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     const SizedBox(),
     const GeneralQuestionSpecificationScreen(),
     const QuestionsScreen(),
-    const SizedBox(),
+    const ChooseStudensBody(),
   ];
+  List<bool> checked = [];
+  bool isAllChecked = false;
+
+  void changeAllCheckedValue() {
+    isAllChecked = !isAllChecked;
+    emit(ChangeIsAllCheckedState());
+  }
+
+  changeCheckBoxVal(int btnNum) {
+    checked[btnNum] = !checked[btnNum];
+    emit(CheckBoxValState());
+  }
 
   // Navigation Methods
   void pageChanged(int index) {
@@ -118,6 +131,15 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
       curve: Curves.bounceInOut,
     );
     pageChanged(index);
+  }
+
+  deleteQuestion(int index) {
+    chosenType.removeAt(index);
+    difficultyLevel.removeAt(index);
+    isInitialized.removeAt(index);
+    questionController.removeAt(index);
+    essayQuestionController.removeAt(index);
+    emit(DeleteQuestionState());
   }
 
   void changeQType(QuestionType type) {
@@ -206,9 +228,8 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
           4,
           (i) {
             return QuestionOption(
-              optionStatus: i == multiOptionsIndex[qIndex]
-                  ? "correct"
-                  : "incorrect",
+              optionStatus:
+                  i == multiOptionsIndex[qIndex] ? "correct" : "incorrect",
               ar: QuestionContent(
                   title: multipleChoicesControllers[qIndex][i].text),
               en: QuestionContent(
@@ -273,7 +294,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
       (success) {
         postQuestionLoader = false;
         postQuizWithNewQuestionEntities = success;
-        delightfulToast(message: success.message??"", context: context);
+        delightfulToast(message: success.message ?? "", context: context);
         incrementStepperIndex();
         emit(PostQuizWithNewQuestionSuccessState());
       },

@@ -12,7 +12,13 @@ class GetQuestionsErrorState extends CreatetestfrombeginningState {
   GetQuestionsErrorState({required this.errorMessage});
 }
 
+class CheckBoxValState extends CreatetestfrombeginningState {}
+
 class GetQuestionsLoadingState extends CreatetestfrombeginningState {}
+
+class ChangeIsAllCheckedState extends CreatetestfrombeginningState {}
+
+class DeleteQuestionState extends CreatetestfrombeginningState {}
 
 class ChangeMultiOptionsIndexState extends CreatetestfrombeginningState {}
 
@@ -67,7 +73,9 @@ class ChangeStepperInexState extends CreatetestfrombeginningState {}
 class IncrementStepperInexState extends CreatetestfrombeginningState {}
 
 class DecrementStepperInexState extends CreatetestfrombeginningState {}
-class PostQuizWithNewQuestionSuccessState extends CreatetestfrombeginningState {}
+
+class PostQuizWithNewQuestionSuccessState
+    extends CreatetestfrombeginningState {}
 
 class PostQuizWithNewQuestionErrorState extends CreatetestfrombeginningState {
   final String errorMessage;
@@ -75,4 +83,5 @@ class PostQuizWithNewQuestionErrorState extends CreatetestfrombeginningState {
   PostQuizWithNewQuestionErrorState({required this.errorMessage});
 }
 
-class PostQuizWithNewQuestionLoadingState extends CreatetestfrombeginningState {}
+class PostQuizWithNewQuestionLoadingState
+    extends CreatetestfrombeginningState {}

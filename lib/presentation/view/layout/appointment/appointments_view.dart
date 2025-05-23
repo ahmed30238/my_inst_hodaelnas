@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/no_data_animated_image_widget.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
@@ -60,15 +62,23 @@ class _AppointmentViewState extends State<AppointmentView> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                   ArrowsForwardAndBackward(
+                  ArrowsForwardAndBackward(
                     nextTap: () => cubit.incrementCalenderIndex(),
                     prevTap: () => cubit.decrementCalenderIndex(),
-                   ),
-                  TextedContainer(
-                    radius: 16.r,
-                    width: 86.w,
-                    height: 28.h,
-                    text: "عرض اليوم",
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      cubit.changCalenderIndex(0);
+                      log(DateTime.now().toString().substring(0, 11));
+                      cubit.getSessionsByDate(
+                          date: DateTime.now().toString().substring(0, 11));
+                    },
+                    child: TextedContainer(
+                      radius: 16.r,
+                      width: 86.w,
+                      height: 28.h,
+                      text: "عرض اليوم",
+                    ),
                   ),
                 ],
               ),
@@ -88,7 +98,6 @@ class _AppointmentViewState extends State<AppointmentView> {
                             bool isSelected = cubit.index == index;
                             return InkWell(
                               onTap: () {
-                         
                                 // HomePageCubit.get(context)
                                 //     .getSessionsByDate(date: "2025-03-28");
                               },

@@ -1,9 +1,11 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/nested_avatar_with_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class ParticpatingStudentContainer extends StatelessWidget {
   const ParticpatingStudentContainer({
     super.key,
@@ -34,7 +36,9 @@ class ParticpatingStudentContainer extends StatelessWidget {
                 ),
               ),
               GestureDetector(
-                onTap: () {},
+                onTap: () {
+                  Navigator.pushNamed(context, RoutePaths.viewAllStudents);
+                },
                 child: Text(
                   "عرض الكل",
                   style: MainTextStyle.boldTextStyle(
