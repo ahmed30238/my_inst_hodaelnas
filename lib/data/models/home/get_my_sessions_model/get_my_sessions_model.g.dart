@@ -25,10 +25,10 @@ SessionsDatumModel _$SessionsDatumModelFromJson(Map<String, dynamic> json) =>
     SessionsDatumModel()
       ..id = (json['id'] as num?)?.toInt()
       ..instructor = json['instructor'] as String?
-      ..users = json['users'] == null
-          ? null
-          : GetMySessionsUsersModel.fromJson(
-              json['users'] as Map<String, dynamic>)
+      ..users = (json['users'] as List<dynamic>?)
+          ?.map((e) =>
+              GetMySessionsUsersModel.fromJson(e as Map<String, dynamic>))
+          .toList()
       ..meetingUrl = json['meeting_url'] as String?
       ..sessionDate = json['session_date'] == null
           ? null
@@ -45,7 +45,7 @@ Map<String, dynamic> _$SessionsDatumModelToJson(SessionsDatumModel instance) =>
     <String, dynamic>{
       'id': instance.id,
       'instructor': instance.instructor,
-      'users': instance.users?.toJson(),
+      'users': instance.users?.map((e) => e.toJson()).toList(),
       'meeting_url': instance.meetingUrl,
       'session_date': instance.sessionDate?.toIso8601String(),
       'session_time': instance.sessionTime,

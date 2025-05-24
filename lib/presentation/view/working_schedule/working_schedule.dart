@@ -1,5 +1,6 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
+import 'package:eazifly/core/enums/week_days_enum.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
@@ -103,38 +104,39 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
                 },
                 separatorBuilder: (context, index) =>
                     const SeparatedWidget(verticalPadding: 0),
-                itemCount: 7
+                itemCount: 1
                 // weekDaysList.length,
                 )
             : ListView.separated(
                 padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
                 itemBuilder: (context, index) {
                   var availabilityItem =
-                      cubit.getAvailablityEntities?.data?[index];
+                      cubit.getAvailablityEntities?.data?.friday;
                   var availabilityList = cubit.getAvailablityEntities?.data;
                   return ScheduleDayItem(
-                    noDates: availabilityList?.isEmpty,
+                    noDates: availabilityList?.friday?.isEmpty,
                     availableDates: List.generate(
-                      availabilityList?.length ?? 0,
+                      availabilityList?.friday?.length ?? 0,
                       (index) => ScheduleRow(
                         index: index,
                         isditable: false,
                         startTime:
-                            availabilityItem?.startTime?.substring(0, 5) ?? "",
+                            availabilityItem?[index].startTime?.substring(0, 5),
                         endTime:
-                            availabilityItem?.endTime?.substring(0, 5) ?? "",
+                            availabilityItem?[index].endTime?.substring(0, 5),
                         dayIndex: index,
                         isValid: true,
                         overlapValidation: false,
                       ),
                     ),
-                    dayText: availabilityItem?.day?.substring(0, 3) ?? "",
+                    dayText: WeekDaysEnum.values[index].title,
                     dayIndex: index,
                   );
                 },
                 separatorBuilder: (context, index) =>
                     const SeparatedWidget(verticalPadding: 0),
-                itemCount: cubit.getAvailablityEntities?.data?.length ?? 0
+                itemCount: 1
+                // cubit.getAvailablityEntities?.data?.length ?? 0
                 ),
       ),
     );

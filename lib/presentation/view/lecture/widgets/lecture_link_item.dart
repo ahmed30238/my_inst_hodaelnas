@@ -10,13 +10,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 class LectureLink extends StatelessWidget {
   final MainAxisAlignment? linkAlignment;
   final double? width;
-  final bool? isFinishedLecture;
+  final String? state;
   final String? url;
   const LectureLink({
     super.key,
     this.width,
     this.linkAlignment,
-    this.isFinishedLecture = false,
+    this.state,
     this.url,
   });
 
@@ -52,7 +52,7 @@ class LectureLink extends StatelessWidget {
                 width: 20.w,
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.mode(
-                  isFinishedLecture!
+                  state == "finished"
                       ? MainColors.grayTextColors
                       : MainColors.blueTextColor,
                   BlendMode.srcIn,
@@ -69,12 +69,12 @@ class LectureLink extends StatelessWidget {
                   "Zoom Link",
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 14,
-                    color: isFinishedLecture!
+                    color: state == "finished"
                         ? MainColors.grayTextColors
                         : MainColors.blueTextColor,
                   ).copyWith(
                     decoration: TextDecoration.underline,
-                    decorationColor: isFinishedLecture!
+                    decorationColor: state == "finished"
                         ? MainColors.grayTextColors
                         : MainColors.blueTextColor,
                   ),

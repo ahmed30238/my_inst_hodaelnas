@@ -12,3 +12,11 @@ class GetProgramQuestionsErrorState extends LectureState {
   GetProgramQuestionsErrorState({required this.errorMessage});
 }
 class GetProgramQuestionsSuccessState extends LectureState {}
+
+class GetSessionDetailsLoadingState extends LectureState {}
+class GetSessionDetailsErrorState extends LectureState {
+  final String errorMessage;
+
+  GetSessionDetailsErrorState({required this.errorMessage});
+}
+class GetSessionDetailsSuccessState extends LectureState {}

@@ -8,8 +8,11 @@ import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
+import 'package:eazifly/domain/entities/get_my_sessions.dart';
+import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_session_details_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_cancel_session_entities.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
@@ -26,10 +29,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_storage/get_storage.dart';
 
 class LectureCubit extends Cubit<LectureState> {
-  LectureCubit({
-    required this.getCancelSessionReasonUsecase,
-    required this.postCancelSessionUsecase,
-  }) : super(LectureInitial());
+  LectureCubit(
+      {required this.getCancelSessionReasonUsecase,
+      required this.postCancelSessionUsecase,
+      required this.getSessionDetailsUsecase})
+      : super(LectureInitial());
   static LectureCubit get(context) => BlocProvider.of(context);
   late TabController controller;
   void initController(TickerProvider vsync) {
@@ -97,6 +101,30 @@ class LectureCubit extends Cubit<LectureState> {
       (r) {
         getCancelSessionReasonEntities = r;
         emit(GetProgramQuestionsSuccessState());
+      },
+    );
+  }
+
+  GetSessionDetailsEntities? getMySessionsEntities;
+  GetSessionDetailsUsecase getSessionDetailsUsecase;
+  bool getSessionDetailsLoading = false;
+  void getSessionDetails({required int sessionId}) async {
+    log("started");
+    getSessionDetailsLoading = true;
+    emit(GetSessionDetailsLoadingState());
+    var res = await getSessionDetailsUsecase.call(
+        parameter: GetSessionDetailsParameters(sessionId));
+    res.fold(
+      (l) {
+        getSessionDetailsLoading = true;
+        log("left");
+        emit(GetSessionDetailsErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getMySessionsEntities = r;
+        log("right");
+        getSessionDetailsLoading = true;
+        emit(GetSessionDetailsSuccessState());
       },
     );
   }

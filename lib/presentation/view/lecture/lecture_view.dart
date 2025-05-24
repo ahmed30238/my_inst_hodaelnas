@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:developer';
+
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
@@ -24,11 +26,8 @@ import 'package:get_storage/get_storage.dart';
 
 class LectureView extends StatefulWidget {
   final int sessionId;
-  final bool? isFinishedLecture;
-
   const LectureView({
     super.key,
-    this.isFinishedLecture,
     required this.sessionId,
   });
 
@@ -38,46 +37,51 @@ class LectureView extends StatefulWidget {
 
 class _LectureViewState extends State<LectureView>
     with TickerProviderStateMixin {
+  late LectureCubit cubit;
   late LoginDataModel loginData;
-  fetchData() async {
-    StudentsCubit.get(context).initController(this);
-    StudentsCubit.get(context).initslidablecontroller(this);
+  // fetchData() async {
+  //   StudentsCubit.get(context).initController(this);
+  //   StudentsCubit.get(context).initslidablecontroller(this);
 
-    // HomePageCubit.get(context).getSessions();
-    // var student =  StudentsCubit.get(context).studentsEntities?.data;
-    // await StudentsCubit.get(context).getUserProfile(
-    //     userId: 3,
-    //     programId: studentsEntities?.data?[index].program?.id ?? 0);
-    await StudentsCubit.get(context).getUserFeedBack(3);
-    // await StudentsCubit.get(context).getUserSessions(
-    //   programId: studentsEntities?.data?[index].program?.id ?? 0,
-    //   userId: student?.id ?? 0,
-    // );
-    await StudentsCubit.get(context).getUserQuizzes(
-      programId: 1,
-      userId: 3,
-    );
-    await StudentsCubit.get(context)
-        .getStudentAssignment(programId: 1, userId: 3);
-  }
+  //   // HomePageCubit.get(context).getSessions();
+  //   // var student =  StudentsCubit.get(context).studentsEntities?.data;
+  //   // await StudentsCubit.get(context).getUserProfile(
+  //   //     userId: 3,
+  //   //     programId: studentsEntities?.data?[index].program?.id ?? 0);
+  //   await StudentsCubit.get(context).getUserFeedBack(3);
+  //   // await StudentsCubit.get(context).getUserSessions(
+  //   //   programId: studentsEntities?.data?[index].program?.id ?? 0,
+  //   //   userId: student?.id ?? 0,
+  //   // );
+  //   await StudentsCubit.get(context).getUserQuizzes(
+  //     programId: 1,
+  //     userId: 3,
+  //   );
+  //   await StudentsCubit.get(context)
+  //       .getStudentAssignment(programId: 1, userId: 3);
+  // }
 
   @override
   void initState() {
+    cubit = LectureCubit.get(context);
+
     loginData = LoginDataModel.fromJson(
       jsonDecode(
         GetStorage().read(StorageEnum.loginModel.name),
       ),
     );
-    fetchData();
-    LectureCubit.get(context).initController(this);
-    LectureCubit.get(context).getCancelSessionReason();
+    // fetchData();
+
+    cubit.initController(this);
+    log("${widget.sessionId}");
+    cubit.getSessionDetails(sessionId: widget.sessionId);
+    cubit.getCancelSessionReason();
 
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    var cubit = LectureCubit.get(context);
     return Scaffold(
       appBar: CustomAppBar(
         mainTitle: "محاضرة رياضيات للصف السادس",
@@ -90,11 +94,9 @@ class _LectureViewState extends State<LectureView>
         physics: const BouncingScrollPhysics(),
         children: [
           10.ph,
-          LectureStats(
+          const LectureStats(
             horizontalPadding: 0,
-            state: widget.isFinishedLecture!
-                ? LectureStatesEnum.finished
-                : LectureStatesEnum.pending,
+            state: "",
           ),
           24.ph,
           Row(
@@ -102,8 +104,8 @@ class _LectureViewState extends State<LectureView>
             children: [
               const LectureData(),
               16.pw,
-              LectureLink(
-                isFinishedLecture: widget.isFinishedLecture,
+              const LectureLink(
+                state: "ended",
                 url: "https://www.facebook.com/",
               ),
             ],
@@ -111,7 +113,7 @@ class _LectureViewState extends State<LectureView>
           16.ph,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 15.w),
-            child: !widget.isFinishedLecture!
+            child: widget.sessionId == 0
                 ? Row(
                     children: [
                       CustomElevatedButton(

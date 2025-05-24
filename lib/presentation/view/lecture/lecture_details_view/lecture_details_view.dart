@@ -23,7 +23,7 @@ class LectureDetailsView extends StatelessWidget {
           24.ph,
           const LectureStats(
             horizontalPadding: 0,
-            state: LectureStatesEnum.pending,
+            state: "pending",
           ),
           12.ph,
           const LectureDataPlusLinkRow(),

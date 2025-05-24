@@ -51,7 +51,7 @@ class _HomePageState extends State<HomePage> {
             4,
             (index) => InkWell(
               onTap: () => Navigator.pushNamed(
-                arguments: false,
+                arguments: 1,
                 context,
                 index == 0
                     ? RoutePaths.lectureView
@@ -118,13 +118,13 @@ class _HomePageState extends State<HomePage> {
                                   physics: const NeverScrollableScrollPhysics(),
                                   itemBuilder: (context, index) => Column(
                                     children: [
-                                      LectureTimeTableContainer(         
+                                      LectureTimeTableContainer(
                                         onTap: () {
                                           Navigator.pushNamed(
                                             context,
-                                            arguments: cubit.model?.data?[index]
-                                                    .status ==
-                                                "finished",
+                                            arguments:
+                                                cubit.model?.data?[index].id ??
+                                                    -1,
                                             RoutePaths.lectureView,
                                           );
                                         },

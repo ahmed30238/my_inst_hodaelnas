@@ -9,7 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class LectureStats extends StatelessWidget {
   final double? horizontalPadding;
   final String? titleText;
-  final LectureStatesEnum state;
+  final String state;
   final Widget? downSideWidget;
   const LectureStats({
     super.key,
@@ -83,9 +83,9 @@ enum LectureStatesEnum {
   pending,
 }
 
-Widget lectureStates(LectureStatesEnum state) {
+Widget lectureStates(String state) {
   switch (state) {
-    case LectureStatesEnum.started:
+    case "started":
       return TextedContainer(
         text: "منذ 3 دقائق",
         height: 28.h,
@@ -95,7 +95,7 @@ Widget lectureStates(LectureStatesEnum state) {
         containerColor: MainColors.lightRed,
         textColor: MainColors.red,
       );
-    case LectureStatesEnum.pending:
+    case "pending":
       return Text(
         lectureStatsSubTitles[1],
         style: MainTextStyle.boldTextStyle(
@@ -103,7 +103,7 @@ Widget lectureStates(LectureStatesEnum state) {
           color: MainColors.blackText,
         ),
       );
-    case LectureStatesEnum.finished:
+    case "ended":
       return TextedContainer(
         text: "انتهت",
         height: 28.h,

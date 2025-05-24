@@ -23,6 +23,7 @@ import "package:eazifly/domain/use_cases/get_programs.dart";
 import "package:eazifly/domain/use_cases/get_question_usecase.dart";
 import "package:eazifly/domain/use_cases/get_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/get_session_assignment_usecase.dart";
+import "package:eazifly/domain/use_cases/get_session_details_usecase.dart";
 import "package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart";
 import "package:eazifly/domain/use_cases/get_student_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/get_user_assignment_usecase.dart";
@@ -122,8 +123,12 @@ class ServiceLocator {
     sl.registerLazySingleton(
         () => ReadNotificationUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetOldChatsUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(() => GetInstructorPaymentMethodUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(() => AssignPaymentMethodUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => GetInstructorPaymentMethodUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => AssignPaymentMethodUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => GetSessionDetailsUsecase(baseRepository: sl()));
 
     //! Firebase Crashlytics
     sl.registerLazySingleton(() => FirebaseCrashlytics.instance);

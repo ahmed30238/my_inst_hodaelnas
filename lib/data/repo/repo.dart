@@ -5,6 +5,7 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/data_source/remote_data_source.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
+import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
@@ -611,6 +612,18 @@ class Repositroy extends BaseRepository {
   Future<Either<Failure, AssignPaymentMethodModel>> assignPaymentMethod(
       {required AssignPaymentMethodTojson data}) async {
     final result = await baseRemoteDataSource.assignPaymentMethod(data: data);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetSessionDetailsModel>> getSessionDetails(
+      {required int sessionId}) async {
+    final result =
+        await baseRemoteDataSource.getSessionDetails(sessionId: sessionId);
     try {
       return Right(result);
     } on ServerException catch (e) {
