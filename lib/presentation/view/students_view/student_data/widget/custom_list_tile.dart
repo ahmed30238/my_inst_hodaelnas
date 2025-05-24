@@ -19,6 +19,7 @@ class CustomListTile extends StatelessWidget {
   final bool isDoubleText;
   final bool isDoubleSubTitle;
   final bool isFavourite;
+  final VoidCallback? onTap;
 
   const CustomListTile({
     super.key,
@@ -33,75 +34,79 @@ class CustomListTile extends StatelessWidget {
     this.isFavourite = false,
     this.isDoubleText = false,
     this.isDoubleSubTitle = false,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w),
-      child: Row(
-        children: [
-          IconsContainer(
-            height: 40.h,
-            width: 40.w,
-            iconWidget: SvgPicture.asset(
-              icon ?? "",
+    return GestureDetector(
+      onTap: onTap,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 24.w),
+        child: Row(
+          children: [
+            IconsContainer(
+              height: 40.h,
+              width: 40.w,
+              iconWidget: SvgPicture.asset(
+                icon ?? "",
+              ),
+              containerColor: iconContainerColor ?? MainColors.lightblue,
             ),
-            containerColor: iconContainerColor ?? MainColors.lightblue,
-          ),
-          16.pw,
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    title ?? "",
-                    style: MainTextStyle.boldTextStyle(fontSize: 14),
-                  ),
-                  8.pw,
-                  if (isDoubleText)
+            16.pw,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
                     Text(
-                      secondTitle ?? "",
+                      title ?? "",
                       style: MainTextStyle.boldTextStyle(fontSize: 14),
                     ),
-                  if (isFavourite)
-                    TextedContainer(
-                      text: "مفضل",
-                      width: 46.w,
-                    )
-                ],
-              ),
-              4.ph,
-              Row(
-                children: [
-                  Text(
-                    subTitle ?? "",
-                    style: MainTextStyle.mediumTextStyle(
-                      fontSize: 12,
-                      color: MainColors.grayTextColors,
-                    ),
-                  ),
-                  8.pw,
-                  if (isDoubleSubTitle)
+                    8.pw,
+                    if (isDoubleText)
+                      Text(
+                        secondTitle ?? "",
+                        style: MainTextStyle.boldTextStyle(fontSize: 14),
+                      ),
+                    if (isFavourite)
+                      TextedContainer(
+                        text: "مفضل",
+                        width: 46.w,
+                      )
+                  ],
+                ),
+                4.ph,
+                Row(
+                  children: [
                     Text(
-                      secondSubTitle ?? "",
+                      subTitle ?? "",
                       style: MainTextStyle.mediumTextStyle(
                         fontSize: 12,
                         color: MainColors.grayTextColors,
                       ),
                     ),
-                ],
-              ),
-            ],
-          ),
-          const Spacer(),
-          trailing ??
-              Text(
-                trailingText ?? "",
-                style: MainTextStyle.boldTextStyle(fontSize: 14),
-              )
-        ],
+                    8.pw,
+                    if (isDoubleSubTitle)
+                      Text(
+                        secondSubTitle ?? "",
+                        style: MainTextStyle.mediumTextStyle(
+                          fontSize: 12,
+                          color: MainColors.grayTextColors,
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+            const Spacer(),
+            trailing ??
+                Text(
+                  trailingText ?? "",
+                  style: MainTextStyle.boldTextStyle(fontSize: 14),
+                )
+          ],
+        ),
       ),
     );
   }

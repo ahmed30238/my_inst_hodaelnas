@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/component/under_list_container_btn.dart';
@@ -18,7 +19,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class StudentDataScreen extends StatefulWidget {
-  const StudentDataScreen({super.key});
+  final int index;
+  const StudentDataScreen({super.key, required this.index});
 
   @override
   State<StudentDataScreen> createState() => _StudentDataScreenState();
@@ -26,36 +28,45 @@ class StudentDataScreen extends StatefulWidget {
 
 class _StudentDataScreenState extends State<StudentDataScreen>
     with SingleTickerProviderStateMixin {
+  late StudentsCubit cubit;
+
   @override
   void initState() {
-    StudentsCubit.get(context).initController(this);
+    cubit = StudentsCubit.get(context);
+    cubit.initController(this);
+    cubit.fetchData(index: widget.index);
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    var cubit = StudentsCubit.get(context);
     var user = cubit.userProfileEntities?.data?.user;
     log("my id ${user?.id ?? 0}");
 
     return Scaffold(
-      appBar: CustomAppBar(
-        mainTitle: user != null ? "${user.firstName} ${user.lastName}" : "null",
-        leadingText: "الطلاب",
-        isCenterTitle: true,
-        customAction: [
-          InkWell(
-            onTap: () {},
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: SvgPicture.asset(
-                MyImages.verticalDots,
-                fit: BoxFit.scaleDown,
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(kToolbarHeight.h),
+        child: BlocBuilder(
+          bloc: cubit,
+          builder: (context, state) => CustomAppBar(
+            mainTitle: user != null ? "${user.firstName} ${user.lastName}" : "",
+            leadingText: "الطلاب",
+            isCenterTitle: true,
+            customAction: [
+              InkWell(
+                onTap: () {},
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: SvgPicture.asset(
+                    MyImages.verticalDots,
+                    fit: BoxFit.scaleDown,
+                  ),
+                ),
               ),
-            ),
+            ],
+            onLeadinTap: () => Navigator.pop(context),
           ),
-        ],
-        onLeadinTap: () => Navigator.pop(context),
+        ),
       ),
       body: Column(
         children: [
@@ -65,11 +76,17 @@ class _StudentDataScreenState extends State<StudentDataScreen>
               children: [
                 24.ph,
                 //! student profile image
-                StudentProfileImage(user: user),
+                AvatarImage(
+                  width: 100.w,
+                  height: 100.h,
+                  imageUrl: user?.image ?? "",
+                  shape: BoxShape.circle,
+                ),
                 const RowTexts(staticData: true),
                 BlocBuilder(
                   bloc: cubit,
                   builder: (context, state) {
+                    log(user?.image ?? "no img");
                     if (state is GetMyStudentsErrorState) {
                       return Text("message: ${state.errorMessage}");
                     }

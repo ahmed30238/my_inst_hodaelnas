@@ -39,7 +39,7 @@ class LectureData extends StatelessWidget {
                 ),
               ),
               TextedContainer(
-                text: "بعد 2 دقيقة ",
+                text: "بعد 2 دقيقة",
                 containerColor: MainColors.lightYellow,
                 textColor: MainColors.yellow,
                 radius: 16.r,

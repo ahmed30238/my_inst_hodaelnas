@@ -38,39 +38,34 @@ class LectureView extends StatefulWidget {
 class _LectureViewState extends State<LectureView>
     with TickerProviderStateMixin {
   late LectureCubit cubit;
+  late StudentsCubit studentsCubit;
   late LoginDataModel loginData;
-  // fetchData() async {
-  //   StudentsCubit.get(context).initController(this);
-  //   StudentsCubit.get(context).initslidablecontroller(this);
+  // late SessionsDetailsDatumEntities model;
 
-  //   // HomePageCubit.get(context).getSessions();
-  //   // var student =  StudentsCubit.get(context).studentsEntities?.data;
-  //   // await StudentsCubit.get(context).getUserProfile(
-  //   //     userId: 3,
-  //   //     programId: studentsEntities?.data?[index].program?.id ?? 0);
-  //   await StudentsCubit.get(context).getUserFeedBack(3);
-  //   // await StudentsCubit.get(context).getUserSessions(
-  //   //   programId: studentsEntities?.data?[index].program?.id ?? 0,
-  //   //   userId: student?.id ?? 0,
-  //   // );
-  //   await StudentsCubit.get(context).getUserQuizzes(
-  //     programId: 1,
-  //     userId: 3,
-  //   );
-  //   await StudentsCubit.get(context)
-  //       .getStudentAssignment(programId: 1, userId: 3);
-  // }
+  fetchData() async {
+    studentsCubit.initController(this);
+    studentsCubit.initslidablecontroller(this);
+
+    await studentsCubit.getUserFeedBack(3);
+
+    await studentsCubit.getUserQuizzes(
+      programId: 1,
+      userId: 3,
+    );
+    await studentsCubit.getStudentAssignment(programId: 1, userId: 3);
+  }
 
   @override
   void initState() {
     cubit = LectureCubit.get(context);
+    studentsCubit = StudentsCubit.get(context);
 
     loginData = LoginDataModel.fromJson(
       jsonDecode(
         GetStorage().read(StorageEnum.loginModel.name),
       ),
     );
-    // fetchData();
+    fetchData();
 
     cubit.initController(this);
     log("${widget.sessionId}");
@@ -94,77 +89,113 @@ class _LectureViewState extends State<LectureView>
         physics: const BouncingScrollPhysics(),
         children: [
           10.ph,
-          const LectureStats(
-            horizontalPadding: 0,
-            state: "",
+          BlocBuilder(
+            builder: (context, state) {
+              var model = cubit.getSessionDetailsEntities?.data;
+
+              if (model == null) {
+                return const CircularProgressIndicator();
+              }
+              return LectureStats(
+                horizontalPadding: 0,
+                subscribedStudents: model.users?.length.toString() ?? "0",
+                state: model.status ?? "",
+              );
+            },
+            bloc: cubit,
           ),
           24.ph,
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const LectureData(),
-              16.pw,
-              const LectureLink(
-                state: "ended",
-                url: "https://www.facebook.com/",
-              ),
-            ],
+          BlocBuilder(
+            bloc: cubit,
+            builder: (context, state) {
+              var model = cubit.getSessionDetailsEntities?.data;
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const LectureData(),
+                  16.pw,
+                  LectureLink(
+                    state: model?.status ?? "",
+                    url: "https://www.facebook.com/",
+                  ),
+                ],
+              );
+            },
           ),
           16.ph,
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            child: widget.sessionId == 0
-                ? Row(
-                    children: [
-                      CustomElevatedButton(
-                        text: "الغاء المحاضرة",
-                        borderColor: MainColors.blueTextColor,
-                        onPressed: () async {
-                          showModalSheet(
-                            isFixedSize: true,
-                            minHeight: 405.h,
-                            context,
-                            widget: BlocProvider.value(
-                              value: cubit,
-                              child:
-                                  CancelSessionBottomSheetWidget(cubit: cubit),
+          BlocBuilder(
+            bloc: cubit,
+            builder: (context, state) {
+              var model = cubit.getSessionDetailsEntities?.data;
+              if (model == null) {
+                return const LinearProgressIndicator();
+              }
+              return Padding(
+                padding: EdgeInsets.symmetric(horizontal: 15.w),
+                child: model.status != "ended"
+                    ? Row(
+                        children: [
+                          CustomElevatedButton(
+                            text: "الغاء المحاضرة",
+                            borderColor: MainColors.blueTextColor,
+                            onPressed: () async {
+                              showModalSheet(
+                                isFixedSize: true,
+                                minHeight: 405.h,
+                                context,
+                                widget: BlocProvider.value(
+                                  value: cubit,
+                                  child: CancelSessionBottomSheetWidget(
+                                      cubit: cubit),
+                                ),
+                              );
+                            },
+                            textStyle: MainTextStyle.mediumTextStyle(
+                              fontSize: 14,
+                              color: MainColors.blueTextColor,
                             ),
-                          );
-                        },
-                        textStyle: MainTextStyle.mediumTextStyle(
-                          fontSize: 14,
-                          color: MainColors.blueTextColor,
-                        ),
-                        height: 42.h,
-                        width: 123.w,
-                        color: MainColors.white,
-                        radius: 16.r,
-                      ),
-                      12.pw,
-                      CustomElevatedButton(
-                        width: 208.w,
-                        text: "التوجهة الي المحاضرة",
+                            height: 42.h,
+                            width: 123.w,
+                            color: MainColors.white,
+                            radius: 16.r,
+                          ),
+                          12.pw,
+                          CustomElevatedButton(
+                            width: 208.w,
+                            text: "التوجهة الي المحاضرة",
+                            onPressed: () => Navigator.pushNamed(
+                              context,
+                              RoutePaths.lectureDetailsView,
+                            ),
+                            height: 42.h,
+                            color: MainColors.blueTextColor,
+                            radius: 16.r,
+                          ),
+                        ],
+                      )
+                    : CustomElevatedButton(
+                        text: "كتابة التقرير",
                         onPressed: () => Navigator.pushNamed(
-                          context,
-                          RoutePaths.lectureDetailsView,
-                        ),
+                            context, RoutePaths.lectureReportView),
                         height: 42.h,
                         color: MainColors.blueTextColor,
                         radius: 16.r,
                       ),
-                    ],
-                  )
-                : CustomElevatedButton(
-                    text: "كتابة التقرير",
-                    onPressed: () => Navigator.pushNamed(
-                        context, RoutePaths.lectureReportView),
-                    height: 42.h,
-                    color: MainColors.blueTextColor,
-                    radius: 16.r,
-                  ),
+              );
+            },
           ),
           20.ph,
-          const StudentsChangeItem(),
+          BlocBuilder(
+            bloc: cubit,
+            builder: (context, state) {
+              var model = cubit.getSessionDetailsEntities?.data;
+              return StudentsChangeItem(
+                studentName: model?.users?[0].userName ?? "",
+                allStudentLength: model?.users?.length ?? 0,
+                currentStudent: model?.users?.length ?? 0,
+              );
+            },
+          ),
           1.ph,
           BlocBuilder<LectureCubit, LectureState>(
             builder: (context, state) {

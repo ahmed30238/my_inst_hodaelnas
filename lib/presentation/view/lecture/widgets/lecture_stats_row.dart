@@ -9,10 +9,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class LectureStats extends StatelessWidget {
   final double? horizontalPadding;
   final String? titleText;
+  final String subscribedStudents;
   final String state;
   final Widget? downSideWidget;
   const LectureStats({
     super.key,
+    required this.subscribedStudents,
     this.horizontalPadding,
     required this.state,
     this.titleText,
@@ -48,7 +50,7 @@ class LectureStats extends StatelessWidget {
                   ),
                   index == 0
                       ? NestedAvatarContainer(
-                          number: "3",
+                          number: subscribedStudents,
                           areaWidth: 60.w,
                           areaHeigt: 30.h,
                           alignment: MainAxisAlignment.center,
@@ -76,12 +78,12 @@ class LectureStats extends StatelessWidget {
   }
 }
 
-enum LectureStatesEnum {
-  finished,
-  ended,
-  started,
-  pending,
-}
+// enum LectureStatesEnum {
+//   finished,
+//   ended,
+//   started,
+//   pending,
+// }
 
 Widget lectureStates(String state) {
   switch (state) {
@@ -104,6 +106,26 @@ Widget lectureStates(String state) {
         ),
       );
     case "ended":
+      return TextedContainer(
+        text: "تقرير المحاضرة",
+        height: 28.h,
+        width: 83.w,
+        fontSize: 12,
+        radius: 16.r,
+        containerColor: MainColors.lightRed,
+        textColor: MainColors.red,
+      );
+    case "finished":
+      return TextedContainer(
+        text: "انتهت",
+        height: 28.h,
+        width: 83.w,
+        fontSize: 12,
+        radius: 16.r,
+        containerColor: MainColors.lightRed,
+        textColor: MainColors.red,
+      );
+    case "cancelled":
       return TextedContainer(
         text: "انتهت",
         height: 28.h,

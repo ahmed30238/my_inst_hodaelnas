@@ -3,8 +3,10 @@ import 'package:eazifly/core/component/no_data_animated_image_widget.dart';
 import 'package:eazifly/core/enums/student_success_status.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
+import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/custom_list_tile.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/exam_body_training.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +26,7 @@ class ExamBodyWidget extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemBuilder: (context, index) => CustomListTile(
+              onTap: () {},
               iconContainerColor: MainColors.white,
               title: cubit.getUserQuizzesEntities?.data?[index].level,
               subTitle: cubit

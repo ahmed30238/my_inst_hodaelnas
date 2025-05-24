@@ -8,7 +8,6 @@ import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
-import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
@@ -105,10 +104,10 @@ class LectureCubit extends Cubit<LectureState> {
     );
   }
 
-  GetSessionDetailsEntities? getMySessionsEntities;
+  GetSessionDetailsEntities? getSessionDetailsEntities;
   GetSessionDetailsUsecase getSessionDetailsUsecase;
   bool getSessionDetailsLoading = false;
-  void getSessionDetails({required int sessionId}) async {
+  Future<void> getSessionDetails({required int sessionId}) async {
     log("started");
     getSessionDetailsLoading = true;
     emit(GetSessionDetailsLoadingState());
@@ -121,7 +120,7 @@ class LectureCubit extends Cubit<LectureState> {
         emit(GetSessionDetailsErrorState(errorMessage: l.message));
       },
       (r) {
-        getMySessionsEntities = r;
+        getSessionDetailsEntities = r;
         log("right");
         getSessionDetailsLoading = true;
         emit(GetSessionDetailsSuccessState());

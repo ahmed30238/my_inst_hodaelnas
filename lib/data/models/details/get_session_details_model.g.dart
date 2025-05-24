@@ -11,7 +11,8 @@ GetSessionDetailsModel _$GetSessionDetailsModelFromJson(
     GetSessionDetailsModel()
       ..data = json['data'] == null
           ? null
-          : Data.fromJson(json['data'] as Map<String, dynamic>)
+          : GetSessionDetailsDataModel.fromJson(
+              json['data'] as Map<String, dynamic>)
       ..status = (json['status'] as num?)?.toInt()
       ..message = json['message'] as String?;
 
@@ -23,25 +24,30 @@ Map<String, dynamic> _$GetSessionDetailsModelToJson(
       'message': instance.message,
     };
 
-Data _$DataFromJson(Map<String, dynamic> json) => Data()
-  ..id = (json['id'] as num?)?.toInt()
-  ..instructor = json['instructor'] as String?
-  ..users = (json['users'] as List<dynamic>?)
-      ?.map((e) => User.fromJson(e as Map<String, dynamic>))
-      .toList()
-  ..meetingUrl = json['meeting_url'] as String?
-  ..sessionDate = json['session_date'] == null
-      ? null
-      : DateTime.parse(json['session_date'] as String)
-  ..sessionTime = json['session_time'] as String?
-  ..sessionDatetime = json['session_datetime'] == null
-      ? null
-      : DateTime.parse(json['session_datetime'] as String)
-  ..duration = json['duration'] as String?
-  ..program = json['program'] as String?
-  ..status = json['status'] as String?;
+GetSessionDetailsDataModel _$GetSessionDetailsDataModelFromJson(
+        Map<String, dynamic> json) =>
+    GetSessionDetailsDataModel()
+      ..id = (json['id'] as num?)?.toInt()
+      ..instructor = json['instructor'] as String?
+      ..users = (json['users'] as List<dynamic>?)
+          ?.map((e) =>
+              GetSessionDetailsUserModel.fromJson(e as Map<String, dynamic>))
+          .toList()
+      ..meetingUrl = json['meeting_url'] as String?
+      ..sessionDate = json['session_date'] == null
+          ? null
+          : DateTime.parse(json['session_date'] as String)
+      ..sessionTime = json['session_time'] as String?
+      ..sessionDatetime = json['session_datetime'] == null
+          ? null
+          : DateTime.parse(json['session_datetime'] as String)
+      ..duration = json['duration'] as String?
+      ..program = json['program'] as String?
+      ..status = json['status'] as String?;
 
-Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
+Map<String, dynamic> _$GetSessionDetailsDataModelToJson(
+        GetSessionDetailsDataModel instance) =>
+    <String, dynamic>{
       'id': instance.id,
       'instructor': instance.instructor,
       'users': instance.users?.map((e) => e.toJson()).toList(),
@@ -54,11 +60,15 @@ Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
       'status': instance.status,
     };
 
-User _$UserFromJson(Map<String, dynamic> json) => User()
-  ..id = (json['id'] as num?)?.toInt()
-  ..userName = json['user_name'] as String?;
+GetSessionDetailsUserModel _$GetSessionDetailsUserModelFromJson(
+        Map<String, dynamic> json) =>
+    GetSessionDetailsUserModel()
+      ..id = (json['id'] as num?)?.toInt()
+      ..userName = json['user_name'] as String?;
 
-Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
+Map<String, dynamic> _$GetSessionDetailsUserModelToJson(
+        GetSessionDetailsUserModel instance) =>
+    <String, dynamic>{
       'id': instance.id,
       'user_name': instance.userName,
     };

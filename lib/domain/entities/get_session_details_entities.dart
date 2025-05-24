@@ -3,7 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 class GetSessionDetailsEntities {
   @JsonKey(name: "data")
-  Data? data;
+  GetSessionDetailsDataModel? data;
   @JsonKey(name: "status")
   int? status;
   @JsonKey(name: "message")
@@ -22,7 +22,7 @@ class SessionsDetailsDatumEntities {
   @JsonKey(name: "instructor")
   String? instructor;
   @JsonKey(name: "users")
-  List<User>? users;
+  List<GetSessionDetailsUserModel>? users;
   @JsonKey(name: "meeting_url")
   String? meetingUrl;
   @JsonKey(name: "session_date")

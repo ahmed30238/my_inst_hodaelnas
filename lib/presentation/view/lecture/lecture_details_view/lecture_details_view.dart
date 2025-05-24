@@ -23,6 +23,7 @@ class LectureDetailsView extends StatelessWidget {
           24.ph,
           const LectureStats(
             horizontalPadding: 0,
+            subscribedStudents: "45",
             state: "pending",
           ),
           12.ph,

@@ -8,12 +8,21 @@ import 'package:flutter_svg/flutter_svg.dart';
 class StudentsChangeItem extends StatelessWidget {
   final Color? containerColor;
   final MainAxisAlignment? alignment;
-
   final double? height;
+  final String studentName;
+  final VoidCallback? onNextTap;
+  final VoidCallback? onPreviousTap;
+  final int currentStudent;
+  final int allStudentLength;
 
   const StudentsChangeItem({
     super.key,
     this.containerColor,
+    required this.studentName,
+    required this.currentStudent,
+    required this.allStudentLength,
+    this.onNextTap,
+    this.onPreviousTap,
     this.alignment,
     this.height,
   });
@@ -32,21 +41,25 @@ class StudentsChangeItem extends StatelessWidget {
         child: Row(
           mainAxisAlignment: alignment ?? MainAxisAlignment.spaceBetween,
           children: [
-            SvgPicture.asset(MyImages.filledArrowRight),
+            GestureDetector(
+                onTap: onNextTap,
+                child: SvgPicture.asset(MyImages.filledArrowRight)),
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  "أحمد ياسر",
+                  studentName,
                   style: MainTextStyle.boldTextStyle(fontSize: 12),
                 ),
                 Text(
-                  "5/2",
+                  "$allStudentLength/$currentStudent",
                   style: MainTextStyle.boldTextStyle(fontSize: 14),
                 ),
               ],
             ),
-            SvgPicture.asset(MyImages.filledArrowLeft),
+            GestureDetector(
+                onTap: onPreviousTap,
+                child: SvgPicture.asset(MyImages.filledArrowLeft)),
           ],
         ),
       ),

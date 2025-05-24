@@ -125,6 +125,9 @@ class LectureReportDetailsView extends StatelessWidget {
           ),
           const StudentsChangeItem(
             alignment: MainAxisAlignment.spaceEvenly,
+            allStudentLength: 5,
+            currentStudent: 4,
+            studentName: "الاسم",
           ),
         ],
       ),
