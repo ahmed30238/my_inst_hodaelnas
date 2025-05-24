@@ -30,36 +30,65 @@ class RowTexts extends StatelessWidget {
           children: [
             ...List.generate(
               4,
-              (index) => SizedBox(
-                width: 76.75.w,
-                child: Center(
-                  child: Text(
-                    overflow: TextOverflow.ellipsis,
-                    staticData
-                        ? index == 0
-                            ? titles.name
-                            : index == 1
-                                ? titles.age
-                                : index == 2
-                                    ? titles.renewalDate
-                                    : titles.attendancePrecent
-                        : index == 0
-                            ? "${user?.firstName} ${user?.lastName}"
-                            : index == 1
-                                ? "${user?.age}"
-                                : index == 2
-                                    ? "${userProfileModel?.renewDate?.toUtc().year}-${userProfileModel?.renewDate?.toUtc().month}-${userProfileModel?.renewDate?.toUtc().day}"
-                                    : "78 %",
-                    style: style?.copyWith(
-                          color: index == 3 ? MainColors.blueTextColor : null,
-                        ) ??
-                        MainTextStyle.mediumTextStyle(
-                          fontSize: 12,
-                          color: MainColors.grayTextColors,
-                        ),
+              (index) {
+                String text;
+                if (staticData) {
+                  switch (index) {
+                    case 0:
+                      text = titles.name;
+                      break;
+                    case 1:
+                      text = titles.age;
+                      break;
+                    case 2:
+                      text = titles.renewalDate;
+                      break;
+                    case 3:
+                    default:
+                      text = titles.attendancePrecent;
+                      break;
+                  }
+                } else {
+                  switch (index) {
+                    case 0:
+                      text = "${user?.firstName ?? ''} ${user?.lastName ?? ''}";
+                      break;
+                    case 1:
+                      text = user?.age ?? '';
+                      break;
+                    case 2:
+                      text = userProfileModel?.renewDate != null
+                          ? userProfileModel!.renewDate!
+                              .toIso8601String()
+                              .substring(0, 9)
+                          : '';
+                      break;
+                    case 3:
+                    default:
+                      text = "78 %";
+                      break;
+                  }
+                }
+
+                return SizedBox(
+                  width: 76.75.w,
+                  child: Center(
+                    child: Text(
+                      text,
+                      overflow: TextOverflow.visible,
+                      maxLines: 1,
+                      textAlign: TextAlign.center,
+                      style: style?.copyWith(
+                            color: index == 3 ? MainColors.blueTextColor : null,
+                          ) ??
+                          MainTextStyle.mediumTextStyle(
+                            fontSize: 12,
+                            color: MainColors.grayTextColors,
+                          ),
+                    ),
                   ),
-                ),
-              ),
+                );
+              },
             ),
           ],
         ),

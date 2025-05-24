@@ -98,20 +98,16 @@ class _StudentsViewState extends State<StudentsView>
                         program:
                             "${cubit.studentsEntities?.data?[index].program?.title}",
                         onTap: () async {
-                          await cubit.fetchData(
-                            index: index,
-                          );
-                          Future.delayed(
-                            Duration.zero,
-                            () {
-                              if (mounted) {
-                                Navigator.pushNamed(
-                                  arguments: cubit,
-                                  context,
-                                  RoutePaths.studentDataScreenPath,
-                                );
-                              }
+                          // await cubit.fetchData(
+                          //   index: index,
+                          // );
+                          Navigator.pushNamed(
+                            arguments: {
+                              "cubit": cubit,
+                              "index": index,
                             },
+                            context,
+                            RoutePaths.studentDataScreenPath,
                           );
                         },
                       );

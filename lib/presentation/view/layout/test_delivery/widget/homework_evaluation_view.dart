@@ -132,6 +132,9 @@ class HomeWorkEvaluationView extends StatelessWidget {
           8.ph,
           StudentsChangeItem(
             height: 75.h,
+            allStudentLength: 4,
+            currentStudent: 5,
+            studentName: "محمود",
             containerColor: MainColors.formFieldgrayfillColor,
           ),
         ],

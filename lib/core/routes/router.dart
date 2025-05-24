@@ -158,11 +158,15 @@ class AppRouter {
           ),
         );
       case RoutePaths.studentDataScreenPath:
-        var cubit = settings.arguments as StudentsCubit;
+        var arguemtns = settings.arguments as Map<String, dynamic>;
+        var cubit = arguemtns["cubit"] as StudentsCubit;
+        int index = arguemtns["index"] as int;
         return createRoute(
           BlocProvider.value(
             value: cubit,
-            child: const StudentDataScreen(),
+            child: StudentDataScreen(
+              index: index,
+            ),
           ),
         );
       case RoutePaths.notificationPath:
