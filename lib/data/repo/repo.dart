@@ -6,13 +6,17 @@ import 'package:eazifly/data/data_source/remote_data_source.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
+import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
 import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
 import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_model.dart';
 import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.dart';
+import 'package:eazifly/data/models/home/get_user_session/get_user_session.dart';
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/payment_methods/assign_payment_method_model.dart';
+import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
 import 'package:eazifly/data/models/quiz/qustion/change_question_status_model.dart';
@@ -31,6 +35,7 @@ import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart'
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
+import 'package:eazifly/domain/entities/get_instructor_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
@@ -39,11 +44,9 @@ import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
-import 'package:eazifly/domain/entities/get_sessions_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
-import 'package:eazifly/domain/entities/get_user_session_entities.dart';
 import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/make_feedback_read_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
@@ -330,7 +333,7 @@ class Repositroy extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetUserSessionEntities>> getUserSessions(
+  Future<Either<Failure, GetUserSessionModel>> getUserSessions(
       {required int userId, required int programId}) async {
     final result = await baseRemoteDataSource.getUserSessions(
       programId: programId,
@@ -365,7 +368,7 @@ class Repositroy extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetSessionsUsingProgramIdEntities>>
+  Future<Either<Failure, GetSessionUsingProgramIdModel>>
       getSessionsUsingProgramId({required int programId}) async {
     final result = await baseRemoteDataSource.getSessionsUsingProgramId(
         programId: programId);
@@ -586,6 +589,28 @@ class Repositroy extends BaseRepository {
   Future<Either<Failure, GetOldChatsEntities>> getOldChats(
       {required String type}) async {
     final result = await baseRemoteDataSource.getOldChats(type: type);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetInstructorPaymentMethodEntities>>
+      getInstructorPaymentMethod() async {
+    final result = await baseRemoteDataSource.getInstructorPaymentMethod();
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, AssignPaymentMethodModel>> assignPaymentMethod(
+      {required AssignPaymentMethodTojson data}) async {
+    final result = await baseRemoteDataSource.assignPaymentMethod(data: data);
     try {
       return Right(result);
     } on ServerException catch (e) {

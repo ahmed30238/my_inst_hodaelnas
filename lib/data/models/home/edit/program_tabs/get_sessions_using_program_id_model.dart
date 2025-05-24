@@ -1,9 +1,10 @@
-import 'package:eazifly/domain/entities/get_sessions_using_program_id_entities.dart';
+import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
+import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:json_annotation/json_annotation.dart';
 part 'get_sessions_using_program_id_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
-class GetSessionUsingProgramIdModel extends GetSessionsUsingProgramIdEntities {
+class GetSessionUsingProgramIdModel extends GetMySessionsEntities {
   GetSessionUsingProgramIdModel();
 
   factory GetSessionUsingProgramIdModel.fromJson(Map<String, dynamic> json) =>
@@ -14,7 +15,7 @@ class GetSessionUsingProgramIdModel extends GetSessionsUsingProgramIdEntities {
 
 @JsonSerializable(explicitToJson: true)
 class GetSessionsUsingProgramIdDatumModel
-    extends GetSessionsUsingProgramIdDatumEntities {
+    extends SessionsDatumEntities {
   GetSessionsUsingProgramIdDatumModel();
 
   factory GetSessionsUsingProgramIdDatumModel.fromJson(
@@ -25,28 +26,13 @@ class GetSessionsUsingProgramIdDatumModel
       _$GetSessionsUsingProgramIdDatumModelToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
-class GetSessionUsingProgramIdSessionAssignmentModel
-    extends GetSessionUsingProgramIdSessionAssignmentEntities {
-  GetSessionUsingProgramIdSessionAssignmentModel();
-
-  factory GetSessionUsingProgramIdSessionAssignmentModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$GetSessionUsingProgramIdSessionAssignmentModelFromJson(json);
-
-  Map<String, dynamic> toJson() =>
-      _$GetSessionUsingProgramIdSessionAssignmentModelToJson(this);
-}
 
 @JsonSerializable(explicitToJson: true)
-class GetSessionUsingProgramIdStudenAssignmentModel
-    extends GetSessionUsingProgramIdStudenAssignmentEntities {
-  GetSessionUsingProgramIdStudenAssignmentModel();
+class GetSessionUsingProgramIdUserModel extends GetMySessionsUsersEntities {
+    GetSessionUsingProgramIdUserModel();
 
-  factory GetSessionUsingProgramIdStudenAssignmentModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$GetSessionUsingProgramIdStudenAssignmentModelFromJson(json);
+    factory GetSessionUsingProgramIdUserModel.fromJson(Map<String, dynamic> json) => _$GetSessionUsingProgramIdUserModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$GetSessionUsingProgramIdStudenAssignmentModelToJson(this);
+    Map<String, dynamic> toJson() => _$GetSessionUsingProgramIdUserModelToJson(this);
 }
+

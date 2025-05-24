@@ -1,9 +1,10 @@
-import 'package:eazifly/domain/entities/get_user_session_entities.dart';
+import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
+import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:json_annotation/json_annotation.dart';
 part 'get_user_session.g.dart';
 
 @JsonSerializable(explicitToJson: true)
-class GetUserSessionModel extends GetUserSessionEntities {
+class GetUserSessionModel extends GetMySessionsEntities {
   GetUserSessionModel();
 
   factory GetUserSessionModel.fromJson(Map<String, dynamic> json) =>
@@ -13,7 +14,7 @@ class GetUserSessionModel extends GetUserSessionEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetUserSessionDatumModel extends GetUserSessionDatumEntities {
+class GetUserSessionDatumModel extends SessionsDatumEntities {
   GetUserSessionDatumModel();
 
   factory GetUserSessionDatumModel.fromJson(Map<String, dynamic> json) =>
@@ -23,21 +24,11 @@ class GetUserSessionDatumModel extends GetUserSessionDatumEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetUserSessionAssignmentModel extends GetUserSessionAssignmentEntities {
-  GetUserSessionAssignmentModel();
+class GetUserSessionUserModel extends GetMySessionsUsersEntities {
+  GetUserSessionUserModel();
 
-  factory GetUserSessionAssignmentModel.fromJson(Map<String, dynamic> json) =>
-      _$GetUserSessionAssignmentModelFromJson(json);
+  factory GetUserSessionUserModel.fromJson(Map<String, dynamic> json) =>
+      _$GetUserSessionUserModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetUserSessionAssignmentModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class GetUserStudentAssignmentModel extends GetUserStudentAssignmentEntities{
-  GetUserStudentAssignmentModel();
-
-  factory GetUserStudentAssignmentModel.fromJson(Map<String, dynamic> json) =>
-      _$GetUserStudentAssignmentModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$GetUserStudentAssignmentModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetUserSessionUserModelToJson(this);
 }

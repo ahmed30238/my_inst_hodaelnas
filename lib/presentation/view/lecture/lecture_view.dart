@@ -23,11 +23,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_storage/get_storage.dart';
 
 class LectureView extends StatefulWidget {
+  final int sessionId;
   final bool? isFinishedLecture;
 
   const LectureView({
     super.key,
     this.isFinishedLecture,
+    required this.sessionId,
   });
 
   @override
@@ -92,7 +94,7 @@ class _LectureViewState extends State<LectureView>
             horizontalPadding: 0,
             state: widget.isFinishedLecture!
                 ? LectureStatesEnum.finished
-                : LectureStatesEnum.dated,
+                : LectureStatesEnum.pending,
           ),
           24.ph,
           Row(
@@ -102,6 +104,7 @@ class _LectureViewState extends State<LectureView>
               16.pw,
               LectureLink(
                 isFinishedLecture: widget.isFinishedLecture,
+                url: "https://www.facebook.com/",
               ),
             ],
           ),

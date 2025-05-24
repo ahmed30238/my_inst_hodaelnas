@@ -1,7 +1,7 @@
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
-import 'package:eazifly/domain/entities/get_sessions_using_program_id_entities.dart';
 import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_programs.dart';
 import 'package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart';
@@ -45,7 +45,7 @@ class ProgramsCubit extends Cubit<ProgramsState> {
     );
   }
 
-  GetSessionsUsingProgramIdEntities? getSessionsUsingProgramIdEntities;
+  GetMySessionsEntities? getSessionsUsingProgramIdEntities;
   GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUsecase;
   Future<void> getSessionsUsingProgramId({required int index}) async {
     emit(GetSessionUsingProgramIdLoadingState());

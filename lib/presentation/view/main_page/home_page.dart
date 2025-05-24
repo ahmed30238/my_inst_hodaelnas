@@ -118,7 +118,7 @@ class _HomePageState extends State<HomePage> {
                                   physics: const NeverScrollableScrollPhysics(),
                                   itemBuilder: (context, index) => Column(
                                     children: [
-                                      LectureTimeTableContainer(
+                                      LectureTimeTableContainer(         
                                         onTap: () {
                                           Navigator.pushNamed(
                                             context,
@@ -129,7 +129,7 @@ class _HomePageState extends State<HomePage> {
                                           );
                                         },
                                         index: index,
-                                        model: cubit.model,
+                                        model: cubit.model!,
                                       ),
                                       index == cubit.model?.data?.length
                                           ? 10.ph

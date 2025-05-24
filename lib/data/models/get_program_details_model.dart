@@ -23,63 +23,11 @@ class GetProgramDetailsDataModel extends GetProgramDetailsDataEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetProgramDetailsInstructorModel
-    extends GetProgramDetailsInstructorEntities {
-  GetProgramDetailsInstructorModel();
+class GetProgramDetailsUserModel extends GetProgramDetailsUserEntities {
+  GetProgramDetailsUserModel();
 
-  factory GetProgramDetailsInstructorModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$GetProgramDetailsInstructorModelFromJson(json);
+  factory GetProgramDetailsUserModel.fromJson(Map<String, dynamic> json) =>
+      _$GetProgramDetailsUserModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$GetProgramDetailsInstructorModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class GetProgramDetailsAvailabilityTimeModel
-    extends GetProgramDetailsAvailabilityTimeEntities {
-  GetProgramDetailsAvailabilityTimeModel();
-
-  factory GetProgramDetailsAvailabilityTimeModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$GetProgramDetailsAvailabilityTimeModelFromJson(json);
-
-  Map<String, dynamic> toJson() =>
-      _$GetProgramDetailsAvailabilityTimeModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class GetProgramDetailsSpecializationModel
-    extends GetProgramDetailsSpecializationEntities {
-  GetProgramDetailsSpecializationModel();
-
-  factory GetProgramDetailsSpecializationModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$GetProgramDetailsSpecializationModelFromJson(json);
-
-  Map<String, dynamic> toJson() =>
-      _$GetProgramDetailsSpecializationModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class GetProgramDetailsPaymentMethodModel
-    extends GetProgramDetailsPaymentMethodEntities {
-  GetProgramDetailsPaymentMethodModel();
-
-  factory GetProgramDetailsPaymentMethodModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$GetProgramDetailsPaymentMethodModelFromJson(json);
-
-  Map<String, dynamic> toJson() =>
-      _$GetProgramDetailsPaymentMethodModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class GetProgramDetailsQuizModel extends GetProgramDetailsQuizEntities {
-  GetProgramDetailsQuizModel();
-
-  factory GetProgramDetailsQuizModel.fromJson(Map<String, dynamic> json) =>
-      _$GetProgramDetailsQuizModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$GetProgramDetailsQuizModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetProgramDetailsUserModelToJson(this);
 }
