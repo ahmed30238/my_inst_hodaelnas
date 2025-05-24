@@ -13,6 +13,7 @@ import 'package:eazifly/data/models/chat_model/get_old_chats_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/destroy_availibilty_time_model.dart';
+import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/get_availability_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_program_quizzes_model.dart';
@@ -158,6 +159,9 @@ abstract class BaseRemoteDataSource {
   Future<GetMessagesModel> getMessages({
     required int chatId,
     required int offset,
+  });
+  Future<GetSessionDetailsModel> getSessionDetails({
+    required int sessionId,
   });
   Future<SendMessagesModel> sendMessages({
     required SendMessagesTojson data,
@@ -1002,12 +1006,29 @@ class RemoteDataSource extends BaseRemoteDataSource {
   Future<AssignPaymentMethodModel> assignPaymentMethod(
       {required AssignPaymentMethodTojson data}) async {
     var response = await NetworkCall().post(
-      path: EndPoints.assignPaymentMethod,
-      data: FormData.fromMap(data.toJson())
-    );
+        path: EndPoints.assignPaymentMethod,
+        data: FormData.fromMap(data.toJson()));
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return AssignPaymentMethodModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetSessionDetailsModel> getSessionDetails(
+      {required int sessionId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getSessionDetails(sessionId: sessionId),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetSessionDetailsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

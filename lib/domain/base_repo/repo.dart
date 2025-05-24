@@ -33,6 +33,7 @@ import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/entities/get_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
+import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
@@ -118,8 +119,10 @@ abstract class BaseRepository {
     required int assignmentId,
   });
   Future<Either<Failure, GetHomeQuizzesEntities>> getHomeQuizzes();
-  Future<Either<Failure, GetMySessionsEntities>>
-      getSessionsUsingProgramId({required int programId});
+  Future<Either<Failure, GetSessionDetailsEntities>> getSessionDetails(
+      {required int sessionId});
+  Future<Either<Failure, GetMySessionsEntities>> getSessionsUsingProgramId(
+      {required int programId});
   Future<Either<Failure, GetProgramQuizzesUsingProgramIdEntities>>
       getQuizzesUsingProgramId({required int programId});
   Future<Either<Failure, GetUserQuizzesEntities>> getUserQuizzes(
@@ -133,8 +136,10 @@ abstract class BaseRepository {
     required int userId,
     required int programId,
   });
-  Future<Either<Failure, GetInstructorPaymentMethodEntities>> getInstructorPaymentMethod();
-  Future<Either<Failure, AssignPaymentMethodEntities>> assignPaymentMethod({required AssignPaymentMethodTojson data});
+  Future<Either<Failure, GetInstructorPaymentMethodEntities>>
+      getInstructorPaymentMethod();
+  Future<Either<Failure, AssignPaymentMethodEntities>> assignPaymentMethod(
+      {required AssignPaymentMethodTojson data});
   Future<Either<Failure, DestroyAvailabilityTimeEntities>>
       destroyAvailabilityTime({required int timeSlotId});
   Future<Either<Failure, InstructorAvailabilityEntities>>

@@ -1,7 +1,6 @@
 import 'package:eazifly/core/component/loading_screen.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
-import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_delivery/createnewdelivery_cubit.dart';
@@ -91,7 +90,7 @@ class AppRouter {
         return createRoute(
           BlocProvider.value(
             value: cubit,
-            child: EditProfile(),
+            child: const EditProfile(),
           ),
         );
       case RoutePaths.lectureReportDetailsView:
@@ -279,8 +278,7 @@ class AppRouter {
           const EditWorkHours(),
         );
       case RoutePaths.lectureView:
-        GetMySessionsEntities sessionModel = settings.arguments as GetMySessionsEntities;
-        bool isFinishedLecture = settings.arguments as bool;
+        int sessionId = settings.arguments as int;
         return createRoute(
           MultiBlocProvider(
             providers: [
@@ -297,8 +295,7 @@ class AppRouter {
               ),
             ],
             child: LectureView(
-              isFinishedLecture: isFinishedLecture,
-              sessionId: 1, // TODO: get from db
+              sessionId: sessionId,
             ),
           ),
         );

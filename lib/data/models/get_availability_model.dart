@@ -13,11 +13,21 @@ class GetAvailabilityModel extends GetAvailabilityEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetAvailabilityDatumModel extends GetAvailabilityDatumEntities {
-  GetAvailabilityDatumModel();
+class GetAvailabilityDataModel extends GetAvailabilityDataEntities {
+  GetAvailabilityDataModel();
 
-  factory GetAvailabilityDatumModel.fromJson(Map<String, dynamic> json) =>
-      _$GetAvailabilityDatumModelFromJson(json);
+  factory GetAvailabilityDataModel.fromJson(Map<String, dynamic> json) =>
+      _$GetAvailabilityDataModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetAvailabilityDatumModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetAvailabilityDataModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class GetAvailabilityDayModel extends GetAvailabilityDayEntities {
+  GetAvailabilityDayModel();
+
+  factory GetAvailabilityDayModel.fromJson(Map<String, dynamic> json) =>
+      _$GetAvailabilityDayModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GetAvailabilityDayModelToJson(this);
 }

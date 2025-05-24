@@ -5,7 +5,6 @@ part 'get_my_sessions_model.g.dart';
 @JsonSerializable(explicitToJson: true)
 class GetMySessionsModel extends GetMySessionsEntities {
   GetMySessionsModel();
-
   factory GetMySessionsModel.fromJson(Map<String, dynamic> json) =>
       _$GetMySessionsModelFromJson(json);
 
@@ -24,9 +23,9 @@ class SessionsDatumModel extends SessionsDatumEntities {
 
 @JsonSerializable(explicitToJson: true)
 class GetMySessionsUsersModel extends GetMySessionsUsersEntities {
-    GetMySessionsUsersModel();
+  GetMySessionsUsersModel();
+  factory GetMySessionsUsersModel.fromJson(Map<String, dynamic> json) =>
+      _$GetMySessionsUsersModelFromJson(json);
 
-    factory GetMySessionsUsersModel.fromJson(Map<String, dynamic> json) => _$GetMySessionsUsersModelFromJson(json);
-
-    Map<String, dynamic> toJson() => _$GetMySessionsUsersModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetMySessionsUsersModelToJson(this);
 }

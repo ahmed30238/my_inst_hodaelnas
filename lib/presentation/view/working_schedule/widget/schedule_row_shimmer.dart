@@ -21,14 +21,6 @@ class ScheduleRowShimmer extends StatelessWidget {
                 width: 71.w,
                 height: 42.h,
                 decoration: BoxDecoration(
-                  // border: Border.all(
-                  //   color: isValid && !hasOverlap
-                  //       ? MainColors.transparentColor
-                  //       : MainColors.red,
-                  // ),
-                  // color: isValid && !hasOverlap
-                  //     ? MainColors.grayBorderColor
-                  //     : MainColors.white,
                   borderRadius: 8.cr,
                 ),
                 child: const ShimmerWidget().center(),
@@ -38,37 +30,11 @@ class ScheduleRowShimmer extends StatelessWidget {
                 width: 71.w,
                 height: 42.h,
                 decoration: BoxDecoration(
-                  // border: Border.all(
-                  //     color: isValid && !hasOverlap
-                  //         ? MainColors.transparentColor
-                  //         : MainColors.red),
-                  // color: isValid && !hasOverlap
-                  //     ? MainColors.grayBorderColor
-                  //     : MainColors.white,
                   borderRadius: 8.cr,
                 ),
                 child: const ShimmerWidget().center(),
               ),
               10.pw,
-              // isditable
-              //     ? Padding(
-              //         padding: EdgeInsets.only(top: 0.h),
-              //         child: InkWell(
-              //           onTap: () {
-              //             if (cubit
-              //                 .dayAppointmentList[dayIndex ?? 0].isNotEmpty) {
-              //               cubit.removeLastItem(dayIndex ?? 0, index);
-              //             } else {
-              //               cubit.changeFreeDayState();
-              //             }
-              //           },
-              //           child: Icon(
-              //             Icons.close,
-              //             size: 18.r,
-              //           ),
-              //         ),
-              //       )
-              //     : 0.ph,
             ],
           ),
         ],

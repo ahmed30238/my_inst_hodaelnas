@@ -3,7 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 class GetAvailabilityEntities {
   @JsonKey(name: "data")
-  List<GetAvailabilityDatumModel>? data;
+  GetAvailabilityDataModel? data;
   @JsonKey(name: "status")
   int? status;
   @JsonKey(name: "message")
@@ -16,18 +16,39 @@ class GetAvailabilityEntities {
   });
 }
 
-class GetAvailabilityDatumEntities {
-  @JsonKey(name: "id")
-  int? id;
-  @JsonKey(name: "day")
-  String? day;
+class GetAvailabilityDataEntities {
+  @JsonKey(name: "Friday")
+  List<GetAvailabilityDayModel>? friday;
+  @JsonKey(name: "Monday")
+  List<GetAvailabilityDayModel>? monday;
+  @JsonKey(name: "Saturday")
+  List<GetAvailabilityDayModel>? saturday;
+  @JsonKey(name: "Sunday")
+  List<GetAvailabilityDayModel>? sunday;
+  @JsonKey(name: "Thursday")
+  List<GetAvailabilityDayModel>? thursday;
+  @JsonKey(name: "Tuesday")
+  List<GetAvailabilityDayModel>? tuesday;
+  @JsonKey(name: "Wednesday")
+  List<GetAvailabilityDayModel>? wednesday;
+
+  GetAvailabilityDataEntities({
+    this.friday,
+    this.monday,
+    this.saturday,
+    this.sunday,
+    this.thursday,
+    this.tuesday,
+    this.wednesday,
+  });
+}
+
+class GetAvailabilityDayEntities {
   @JsonKey(name: "start_time")
   String? startTime;
   @JsonKey(name: "end_time")
   String? endTime;
-  GetAvailabilityDatumEntities({
-    this.id,
-    this.day,
+  GetAvailabilityDayEntities({
     this.startTime,
     this.endTime,
   });
