@@ -23,27 +23,10 @@ class SessionsDatumModel extends SessionsDatumEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetMySessionSessionAssignmentModel
-    extends GetMySessionSessionAssignmentEntities {
-  GetMySessionSessionAssignmentModel();
+class GetMySessionsUsersModel extends GetMySessionsUsersEntities {
+    GetMySessionsUsersModel();
 
-  factory GetMySessionSessionAssignmentModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$GetMySessionSessionAssignmentModelFromJson(json);
+    factory GetMySessionsUsersModel.fromJson(Map<String, dynamic> json) => _$GetMySessionsUsersModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$GetMySessionSessionAssignmentModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class GetMySessionsStudenAssignmentModel
-    extends GetMySessionsStudenAssignmentEntities {
-  GetMySessionsStudenAssignmentModel();
-
-  factory GetMySessionsStudenAssignmentModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$GetMySessionsStudenAssignmentModelFromJson(json);
-
-  Map<String, dynamic> toJson() =>
-      _$GetMySessionsStudenAssignmentModelToJson(this);
+    Map<String, dynamic> toJson() => _$GetMySessionsUsersModelToJson(this);
 }

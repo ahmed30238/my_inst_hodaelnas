@@ -2,12 +2,14 @@ import "package:eazifly/core/general_failure/crashlytics_services.dart";
 import "package:eazifly/data/data_source/remote_data_source.dart";
 import "package:eazifly/data/repo/repo.dart";
 import "package:eazifly/domain/base_repo/repo.dart";
+import "package:eazifly/domain/use_cases/assign_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/change_question_status_usecase.dart";
 import "package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart";
 import "package:eazifly/domain/use_cases/get_assignment_details_usecase.dart";
 import "package:eazifly/domain/use_cases/get_avalability_usecase.dart";
 import "package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart";
 import "package:eazifly/domain/use_cases/get_home_quizzes_usecase.dart";
+import "package:eazifly/domain/use_cases/get_instructor_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/get_latest_notification_usecase.dart";
 import "package:eazifly/domain/use_cases/get_messages_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_requests_usecase.dart";
@@ -120,6 +122,8 @@ class ServiceLocator {
     sl.registerLazySingleton(
         () => ReadNotificationUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetOldChatsUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => GetInstructorPaymentMethodUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => AssignPaymentMethodUsecase(baseRepository: sl()));
 
     //! Firebase Crashlytics
     sl.registerLazySingleton(() => FirebaseCrashlytics.instance);

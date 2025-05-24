@@ -1,6 +1,7 @@
 import 'package:eazifly/core/component/loading_screen.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
+import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_delivery/createnewdelivery_cubit.dart';
@@ -130,8 +131,10 @@ class AppRouter {
         return createRoute(
           BlocProvider(
             create: (context) => FinancialTransactionsCubit(
+              getInstructorPaymentMethodUsecase: sl(),
               getMyRequestsUsecase: sl(),
               postWithdrawRequestUsecase: sl(),
+              assignPaymentMethodUsecase: sl(),
             ),
             child: const FinancialTransaction(),
           ),
@@ -276,6 +279,7 @@ class AppRouter {
           const EditWorkHours(),
         );
       case RoutePaths.lectureView:
+        GetMySessionsEntities sessionModel = settings.arguments as GetMySessionsEntities;
         bool isFinishedLecture = settings.arguments as bool;
         return createRoute(
           MultiBlocProvider(
@@ -294,6 +298,7 @@ class AppRouter {
             ],
             child: LectureView(
               isFinishedLecture: isFinishedLecture,
+              sessionId: 1, // TODO: get from db
             ),
           ),
         );
@@ -335,8 +340,12 @@ class AppRouter {
           const JoinedLectureScreen(),
         );
       case RoutePaths.myVisaAccountPath:
+        var cubit = settings.arguments as FinancialTransactionsCubit;
         return createRoute(
-          const MyVisaAccountsScreen(),
+          BlocProvider.value(
+            value: cubit,
+            child: const MyVisaAccountsScreen(),
+          ),
         );
       case RoutePaths.addNewCardPath:
         return createRoute(

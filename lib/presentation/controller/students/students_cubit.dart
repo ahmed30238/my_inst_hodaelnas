@@ -3,11 +3,11 @@ import 'dart:developer';
 
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/component/stats_area.dart';
+import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
-import 'package:eazifly/domain/entities/get_user_session_entities.dart';
 import 'package:eazifly/domain/entities/make_feedback_read_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/domain/use_cases/get_my_students.dart';
@@ -199,7 +199,7 @@ class StudentsCubit extends Cubit<StudentsState> {
   }
 
   GetUserSessionsUsecase getUserSessionUsecase;
-  GetUserSessionEntities? getUserSessionsEntities;
+  GetMySessionsEntities? getUserSessionsEntities;
   Future<void> getUserSessions(
       {required int programId, required int userId}) async {
     emit(GetUserFeedbackLoadingState());

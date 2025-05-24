@@ -42,7 +42,7 @@ class GetProgramDetailsDataEntities {
   @JsonKey(name: "limit_users")
   String? limitUsers;
   @JsonKey(name: "why_us")
-  List<dynamic>? whyUs;
+  String? whyUs;
   @JsonKey(name: "learning_track")
   String? learningTrack;
   @JsonKey(name: "program_type")
@@ -55,24 +55,12 @@ class GetProgramDetailsDataEntities {
   String? category;
   @JsonKey(name: "image")
   dynamic image;
-  @JsonKey(name: "faqs")
-  List<dynamic>? faqs;
   @JsonKey(name: "specialization")
   String? specialization;
-  @JsonKey(name: "instructors")
-  List<GetProgramDetailsInstructorModel>? instructors;
+  @JsonKey(name: "number of students")
+  int? numberOfStudents;
   @JsonKey(name: "users")
-  List<dynamic>? users;
-  @JsonKey(name: "sessions")
-  List<dynamic>? sessions;
-  @JsonKey(name: "quizzes")
-  List<GetProgramDetailsQuizModel>? quizzes;
-  @JsonKey(name: "next_session")
-  dynamic nextSession;
-  @JsonKey(name: "payment_methods")
-  List<GetProgramDetailsPaymentMethodModel>? paymentMethods;
-  @JsonKey(name: "program_content")
-  List<dynamic>? programContent;
+  List<GetProgramDetailsUserModel>? users;
 
   GetProgramDetailsDataEntities({
     this.id,
@@ -94,133 +82,25 @@ class GetProgramDetailsDataEntities {
     this.installment,
     this.category,
     this.image,
-    this.faqs,
     this.specialization,
-    this.instructors,
+    this.numberOfStudents,
     this.users,
-    this.sessions,
-    this.quizzes,
-    this.nextSession,
-    this.paymentMethods,
-    this.programContent,
   });
 }
 
-class GetProgramDetailsInstructorEntities {
+class GetProgramDetailsUserEntities {
   @JsonKey(name: "id")
   int? id;
-  @JsonKey(name: "name_en")
-  String? nameEn;
-  @JsonKey(name: "name_ar")
-  String? nameAr;
-  @JsonKey(name: "phone")
-  String? phone;
-  @JsonKey(name: "whats_app")
-  String? whatsApp;
-  @JsonKey(name: "address")
-  String? address;
-  @JsonKey(name: "age")
-  String? age;
-  @JsonKey(name: "gender")
-  String? gender;
-  @JsonKey(name: "can_approve_question")
-  String? canApproveQuestion;
+  @JsonKey(name: "name")
+  String? name;
+  @JsonKey(name: "email")
+  String? email;
   @JsonKey(name: "image")
   String? image;
-  @JsonKey(name: "AvailabilityTime")
-  List<GetProgramDetailsAvailabilityTimeModel>? availabilityTime;
-  @JsonKey(name: "specializations")
-  List<GetProgramDetailsSpecializationModel>? specializations;
-  @JsonKey(name: "token")
-  dynamic token;
-  GetProgramDetailsInstructorEntities({
+  GetProgramDetailsUserEntities({
     this.id,
-    this.nameEn,
-    this.nameAr,
-    this.phone,
-    this.whatsApp,
-    this.address,
-    this.age,
-    this.gender,
-    this.canApproveQuestion,
+    this.name,
+    this.email,
     this.image,
-    this.availabilityTime,
-    this.specializations,
-    this.token,
-  });
-}
-
-class GetProgramDetailsAvailabilityTimeEntities {
-  @JsonKey(name: "id")
-  int? id;
-  @JsonKey(name: "day")
-  String? day;
-  @JsonKey(name: "start_time")
-  String? startTime;
-  @JsonKey(name: "end_time")
-  String? endTime;
-  GetProgramDetailsAvailabilityTimeEntities({
-    this.id,
-    this.day,
-    this.startTime,
-    this.endTime,
-  });
-}
-
-class GetProgramDetailsSpecializationEntities {
-  @JsonKey(name: "id")
-  int? id;
-  @JsonKey(name: "title")
-  String? title;
-
-  GetProgramDetailsSpecializationEntities({
-    this.id,
-    this.title,
-  });
-}
-
-class GetProgramDetailsPaymentMethodEntities {
-  @JsonKey(name: "id")
-  int? id;
-  @JsonKey(name: "title")
-  String? title;
-  @JsonKey(name: "description")
-  String? description;
-  @JsonKey(name: "image")
-  dynamic image;
-  @JsonKey(name: "pay_on")
-  String? payOn;
-  GetProgramDetailsPaymentMethodEntities({
-    this.id,
-    this.title,
-    this.description,
-    this.image,
-    this.payOn,
-  });
-}
-
-class GetProgramDetailsQuizEntities {
-  @JsonKey(name: "id")
-  int? id;
-  @JsonKey(name: "level")
-  String? level;
-  @JsonKey(name: "number_of_questions")
-  String? numberOfQuestions;
-  @JsonKey(name: "program_id")
-  int? programId;
-  @JsonKey(name: "instructor_id")
-  int? instructorId;
-  @JsonKey(name: "questions")
-  List<dynamic>? questions;
-  @JsonKey(name: "deadline")
-  dynamic deadline;
-  GetProgramDetailsQuizEntities({
-    this.id,
-    this.level,
-    this.numberOfQuestions,
-    this.programId,
-    this.instructorId,
-    this.questions,
-    this.deadline,
   });
 }

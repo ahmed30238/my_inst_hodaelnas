@@ -7,8 +7,7 @@ class EndPoints {
   static const getAvailability = "availability/time";
   static const updateFcmToken = "update/fcm";
   static const postQuizWithNewQuestions = "quiz/store";
-  static String getOldChats({required String type}) =>
-      "get/chats?type=$type";
+  static String getOldChats({required String type}) => "get/chats?type=$type";
   static String getMessages({required int chatId, required int offset}) =>
       "chat/get-message/?offset=$offset&chat_id=$chatId"; // remove 16 ufter update
   // chat/get-message/16?offset=1&chat_id=1
@@ -53,6 +52,7 @@ class EndPoints {
   static String getSessionAssignment({required int sessionId}) =>
       "session/assignment/show/$sessionId";
   static String getCancelSessionReason = "reason/cancel/session";
+  static String assignPaymentMethod = "assign/assign/payment/method";
   static String correctUserAssignment({required int assignmentId}) =>
       "correct/assignment/$assignmentId";
   static String postSessionAssignment = "session/assignment/store";
@@ -72,6 +72,7 @@ class EndPoints {
       "get/program/quezzes/$programId";
   static String getProgramDetails({required int programId}) =>
       "program/$programId";
+  static const getInstructorPaymentMethod = "available/payment/method";
   static String getQuiz({required int quizId}) =>
       "home/get/quiz/details/$quizId";
   static String updateSessionAssignment({required int assignmentId}) =>

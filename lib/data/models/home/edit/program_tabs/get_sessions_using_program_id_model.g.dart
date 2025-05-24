@@ -10,8 +10,7 @@ GetSessionUsingProgramIdModel _$GetSessionUsingProgramIdModelFromJson(
         Map<String, dynamic> json) =>
     GetSessionUsingProgramIdModel()
       ..data = (json['data'] as List<dynamic>?)
-          ?.map((e) => GetSessionsUsingProgramIdDatumModel.fromJson(
-              e as Map<String, dynamic>))
+          ?.map((e) => SessionsDatumModel.fromJson(e as Map<String, dynamic>))
           .toList()
       ..status = (json['status'] as num?)?.toInt()
       ..message = json['message'] as String?;
@@ -29,7 +28,10 @@ GetSessionsUsingProgramIdDatumModel
         GetSessionsUsingProgramIdDatumModel()
           ..id = (json['id'] as num?)?.toInt()
           ..instructor = json['instructor'] as String?
-          ..user = json['user'] as String?
+          ..users = json['users'] == null
+              ? null
+              : GetMySessionsUsersModel.fromJson(
+                  json['users'] as Map<String, dynamic>)
           ..meetingUrl = json['meeting_url'] as String?
           ..sessionDate = json['session_date'] == null
               ? null
@@ -40,19 +42,14 @@ GetSessionsUsingProgramIdDatumModel
               : DateTime.parse(json['session_datetime'] as String)
           ..duration = json['duration'] as String?
           ..program = json['program'] as String?
-          ..status = json['status'] as String?
-          ..sessionAssignments = (json['session_assignments'] as List<dynamic>?)
-              ?.map((e) =>
-                  GetSessionUsingProgramIdSessionAssignmentModel.fromJson(
-                      e as Map<String, dynamic>))
-              .toList();
+          ..status = json['status'] as String?;
 
 Map<String, dynamic> _$GetSessionsUsingProgramIdDatumModelToJson(
         GetSessionsUsingProgramIdDatumModel instance) =>
     <String, dynamic>{
       'id': instance.id,
       'instructor': instance.instructor,
-      'user': instance.user,
+      'users': instance.users?.toJson(),
       'meeting_url': instance.meetingUrl,
       'session_date': instance.sessionDate?.toIso8601String(),
       'session_time': instance.sessionTime,
@@ -60,61 +57,17 @@ Map<String, dynamic> _$GetSessionsUsingProgramIdDatumModelToJson(
       'duration': instance.duration,
       'program': instance.program,
       'status': instance.status,
-      'session_assignments':
-          instance.sessionAssignments?.map((e) => e.toJson()).toList(),
     };
 
-GetSessionUsingProgramIdSessionAssignmentModel
-    _$GetSessionUsingProgramIdSessionAssignmentModelFromJson(
-            Map<String, dynamic> json) =>
-        GetSessionUsingProgramIdSessionAssignmentModel()
-          ..id = (json['id'] as num?)?.toInt()
-          ..title = json['title'] as String?
-          ..text = json['text'] as String?
-          ..deadline = json['deadline'] == null
-              ? null
-              : DateTime.parse(json['deadline'] as String)
-          ..studenAssignment = (json['studen_assignment'] as List<dynamic>?)
-              ?.map((e) =>
-                  GetSessionUsingProgramIdStudenAssignmentModel.fromJson(
-                      e as Map<String, dynamic>))
-              .toList();
+GetSessionUsingProgramIdUserModel _$GetSessionUsingProgramIdUserModelFromJson(
+        Map<String, dynamic> json) =>
+    GetSessionUsingProgramIdUserModel()
+      ..id = (json['id'] as num?)?.toInt()
+      ..userName = json['user_name'] as String?;
 
-Map<String, dynamic> _$GetSessionUsingProgramIdSessionAssignmentModelToJson(
-        GetSessionUsingProgramIdSessionAssignmentModel instance) =>
+Map<String, dynamic> _$GetSessionUsingProgramIdUserModelToJson(
+        GetSessionUsingProgramIdUserModel instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'title': instance.title,
-      'text': instance.text,
-      'deadline': instance.deadline?.toIso8601String(),
-      'studen_assignment':
-          instance.studenAssignment?.map((e) => e.toJson()).toList(),
-    };
-
-GetSessionUsingProgramIdStudenAssignmentModel
-    _$GetSessionUsingProgramIdStudenAssignmentModelFromJson(
-            Map<String, dynamic> json) =>
-        GetSessionUsingProgramIdStudenAssignmentModel()
-          ..id = (json['id'] as num?)?.toInt()
-          ..status = json['status'] as String?
-          ..mark = json['mark'] as String?
-          ..userId = json['user_id'] as String?
-          ..fileType = json['file_type'] as String?
-          ..file = json['file'] as String?
-          ..voiceNote = json['voice_note'] as String?
-          ..instructorNote = json['instructor_note']
-          ..instructorVoiceNote = json['instructor_voice_note'];
-
-Map<String, dynamic> _$GetSessionUsingProgramIdStudenAssignmentModelToJson(
-        GetSessionUsingProgramIdStudenAssignmentModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'status': instance.status,
-      'mark': instance.mark,
-      'user_id': instance.userId,
-      'file_type': instance.fileType,
-      'file': instance.file,
-      'voice_note': instance.voiceNote,
-      'instructor_note': instance.instructorNote,
-      'instructor_voice_note': instance.instructorVoiceNote,
+      'user_name': instance.userName,
     };

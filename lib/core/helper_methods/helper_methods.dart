@@ -13,36 +13,44 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-List<TimeTableModel> timeTableChars = [
-  TimeTableModel(
-      buttonText: "إعادة دخول",
-      lineColor: MainColors.greenTeal,
-      containerColor: MainColors.lightgreenTeal,
-      buttonColor: MainColors.greenTeal),
-  TimeTableModel(
-    buttonText: "12 ساعة : 30 دقيقة",
-    lineColor: Colors.red,
-    containerColor: MainColors.lightRed,
-    buttonColor: Colors.red,
-  ),
-  TimeTableModel(
-    buttonText: "تقرير المحاضرة",
-    lineColor: MainColors.blueTextColor,
-    containerColor: MainColors.lightblue,
-    buttonColor: MainColors.blueTextColor,
-  ),
-];
+import 'package:url_launcher/url_launcher.dart';
 
 TimeTableModel changeLectureTypeCases(String state) {
   switch (state) {
     case "pending":
-      return timeTableChars[1];
+      return TimeTableModel(
+        buttonText: "12 ساعة : 30 دقيقة",
+        lineColor: MainColors.blueTextColor,
+        containerColor: MainColors.lightblue,
+        buttonColor: MainColors.blueTextColor,
+      );
     case "finished":
-      return timeTableChars[0];
+      return TimeTableModel(
+        buttonText: "انتهت",
+        lineColor: MainColors.red,
+        containerColor: MainColors.lightRed,
+        buttonColor: MainColors.red,
+      );
     case "started":
-      return timeTableChars[0];
+      return TimeTableModel(
+          buttonText: "إعادة دخول",
+          lineColor: MainColors.greenTeal,
+          containerColor: MainColors.lightgreenTeal,
+          buttonColor: MainColors.greenTeal);
     case "ended":
-      return timeTableChars[0];
+      return TimeTableModel(
+        buttonText: "تقرير المحاضرة",
+        lineColor: MainColors.grayTextColors,
+        containerColor: MainColors.veryLightGrayFormField,
+        buttonColor: MainColors.grayTextColors,
+      );
+    case "canceled":
+      return TimeTableModel(
+        buttonText: "تم الغاءها",
+        lineColor: MainColors.yellow,
+        containerColor: MainColors.lightYellow,
+        buttonColor: MainColors.yellow,
+      );
 
     default:
       return TimeTableModel(
@@ -249,5 +257,15 @@ DeliverStatusModel deliveryState(DeliverStatus state) {
         color: Colors.red,
         textColor: Colors.white,
       );
+  }
+}
+
+Future<void> openUrl(String url) async {
+  final Uri uri = Uri.parse(url);
+
+  if (await canLaunchUrl(uri)) {
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  } else {
+    throw 'لا يمكن فتح الرابط: $url';
   }
 }

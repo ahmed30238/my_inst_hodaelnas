@@ -10,6 +10,7 @@ class GetMySessionsEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
+
   GetMySessionsEntities({
     this.data,
     this.status,
@@ -22,8 +23,8 @@ class SessionsDatumEntities {
   int? id;
   @JsonKey(name: "instructor")
   String? instructor;
-  @JsonKey(name: "user")
-  String? user;
+  @JsonKey(name: "users")
+  GetMySessionsUsersModel? users;
   @JsonKey(name: "meeting_url")
   String? meetingUrl;
   @JsonKey(name: "session_date")
@@ -38,12 +39,10 @@ class SessionsDatumEntities {
   String? program;
   @JsonKey(name: "status")
   String? status;
-  @JsonKey(name: "session_assignments")
-  List<GetMySessionSessionAssignmentModel>? sessionAssignments;
   SessionsDatumEntities({
     this.id,
     this.instructor,
-    this.user,
+    this.users,
     this.meetingUrl,
     this.sessionDate,
     this.sessionTime,
@@ -51,58 +50,16 @@ class SessionsDatumEntities {
     this.duration,
     this.program,
     this.status,
-    this.sessionAssignments,
   });
 }
 
-class GetMySessionSessionAssignmentEntities {
+class GetMySessionsUsersEntities {
   @JsonKey(name: "id")
   int? id;
-  @JsonKey(name: "title")
-  String? title;
-  @JsonKey(name: "text")
-  String? text;
-  @JsonKey(name: "deadline")
-  DateTime? deadline;
-  @JsonKey(name: "studen_assignment")
-  List<GetMySessionsStudenAssignmentModel>? studenAssignment;
-  GetMySessionSessionAssignmentEntities({
+  @JsonKey(name: "user_name")
+  String? userName;
+  GetMySessionsUsersEntities({
     this.id,
-    this.title,
-    this.text,
-    this.deadline,
-    this.studenAssignment,
-  });
-}
-
-class GetMySessionsStudenAssignmentEntities {
-  @JsonKey(name: "id")
-  int? id;
-  @JsonKey(name: "status")
-  String? status;
-  @JsonKey(name: "mark")
-  String? mark;
-  @JsonKey(name: "user_id")
-  String? userId;
-  @JsonKey(name: "file_type")
-  String? fileType;
-  @JsonKey(name: "file")
-  String? file;
-  @JsonKey(name: "voice_note")
-  String? voiceNote;
-  @JsonKey(name: "instructor_note")
-  dynamic instructorNote;
-  @JsonKey(name: "instructor_voice_note")
-  dynamic instructorVoiceNote;
-  GetMySessionsStudenAssignmentEntities({
-    this.id,
-    this.status,
-    this.mark,
-    this.userId,
-    this.fileType,
-    this.file,
-    this.voiceNote,
-    this.instructorNote,
-    this.instructorVoiceNote,
+    this.userName,
   });
 }

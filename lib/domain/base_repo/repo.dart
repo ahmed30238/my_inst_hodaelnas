@@ -3,12 +3,14 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
+import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
+import 'package:eazifly/domain/entities/assign_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/change_question_status_entities.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
@@ -17,6 +19,7 @@ import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
+import 'package:eazifly/domain/entities/get_instructor_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
@@ -30,12 +33,10 @@ import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/entities/get_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
-import 'package:eazifly/domain/entities/get_sessions_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
-import 'package:eazifly/domain/entities/get_user_session_entities.dart';
 import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
 import 'package:eazifly/domain/entities/make_feedback_read_entities.dart';
@@ -117,7 +118,7 @@ abstract class BaseRepository {
     required int assignmentId,
   });
   Future<Either<Failure, GetHomeQuizzesEntities>> getHomeQuizzes();
-  Future<Either<Failure, GetSessionsUsingProgramIdEntities>>
+  Future<Either<Failure, GetMySessionsEntities>>
       getSessionsUsingProgramId({required int programId});
   Future<Either<Failure, GetProgramQuizzesUsingProgramIdEntities>>
       getQuizzesUsingProgramId({required int programId});
@@ -128,10 +129,12 @@ abstract class BaseRepository {
   Future<Either<Failure, GetQuizEntities>> getQuiz({required int quizId});
   Future<Either<Failure, PostCancelSessionEntities>> postCancelSession(
       {required PostCancelSessionToJson data});
-  Future<Either<Failure, GetUserSessionEntities>> getUserSessions({
+  Future<Either<Failure, GetMySessionsEntities>> getUserSessions({
     required int userId,
     required int programId,
   });
+  Future<Either<Failure, GetInstructorPaymentMethodEntities>> getInstructorPaymentMethod();
+  Future<Either<Failure, AssignPaymentMethodEntities>> assignPaymentMethod({required AssignPaymentMethodTojson data});
   Future<Either<Failure, DestroyAvailabilityTimeEntities>>
       destroyAvailabilityTime({required int timeSlotId});
   Future<Either<Failure, InstructorAvailabilityEntities>>

@@ -28,6 +28,9 @@ import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/data/models/notification/get_latest_notification_model.dart';
 import 'package:eazifly/data/models/notification/read_notification_model.dart';
+import 'package:eazifly/data/models/payment_methods/assign_payment_method_model.dart';
+import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
+import 'package:eazifly/data/models/payment_methods/get_instructor_payment_method_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
@@ -141,6 +144,8 @@ abstract class BaseRemoteDataSource {
     required int feedbackId,
   });
   Future<GetAvailabilityModel> getAvailability();
+  Future<AssignPaymentMethodModel> assignPaymentMethod(
+      {required AssignPaymentMethodTojson data});
   Future<UpdateFcmTokenModel> updateFcmToken({required String fcmToken});
   Future<CreateQuizWithNewQuestionModel> postQuizWithNewQuestion(
       {required PostQuizWithNewQuestionTojson data});
@@ -148,6 +153,7 @@ abstract class BaseRemoteDataSource {
       {required int assignmentId});
   Future<GetLatestNotificationModel> getLatestNotification(
       {required int offset, required String type});
+  Future<GetInstructorPaymentMethodModel> getInstructorPaymentMethod();
   Future<ReadNotificationModel> readNotification({required int notificationId});
   Future<GetMessagesModel> getMessages({
     required int chatId,
@@ -966,6 +972,42 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetOldChatsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetInstructorPaymentMethodModel> getInstructorPaymentMethod() async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getInstructorPaymentMethod,
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetInstructorPaymentMethodModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<AssignPaymentMethodModel> assignPaymentMethod(
+      {required AssignPaymentMethodTojson data}) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.assignPaymentMethod,
+      data: FormData.fromMap(data.toJson())
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return AssignPaymentMethodModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

@@ -48,7 +48,7 @@ class LectureStats extends StatelessWidget {
                   ),
                   index == 0
                       ? NestedAvatarContainer(
-                        number: "3",
+                          number: "3",
                           areaWidth: 60.w,
                           areaHeigt: 30.h,
                           alignment: MainAxisAlignment.center,
@@ -78,13 +78,14 @@ class LectureStats extends StatelessWidget {
 
 enum LectureStatesEnum {
   finished,
-  ongoing,
-  dated,
+  ended,
+  started,
+  pending,
 }
 
 Widget lectureStates(LectureStatesEnum state) {
   switch (state) {
-    case LectureStatesEnum.ongoing:
+    case LectureStatesEnum.started:
       return TextedContainer(
         text: "منذ 3 دقائق",
         height: 28.h,
@@ -94,7 +95,7 @@ Widget lectureStates(LectureStatesEnum state) {
         containerColor: MainColors.lightRed,
         textColor: MainColors.red,
       );
-    case LectureStatesEnum.dated:
+    case LectureStatesEnum.pending:
       return Text(
         lectureStatsSubTitles[1],
         style: MainTextStyle.boldTextStyle(

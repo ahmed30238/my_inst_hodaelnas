@@ -39,31 +39,19 @@ GetProgramDetailsDataModel _$GetProgramDetailsDataModelFromJson(
       ..goals = json['goals'] as String?
       ..content = json['content'] as String?
       ..limitUsers = json['limit_users'] as String?
-      ..whyUs = json['why_us'] as List<dynamic>?
+      ..whyUs = json['why_us'] as String?
       ..learningTrack = json['learning_track'] as String?
       ..programType = json['program_type'] as String?
       ..specialFor = json['special_for'] as String?
       ..installment = json['installment'] as String?
       ..category = json['category'] as String?
       ..image = json['image']
-      ..faqs = json['faqs'] as List<dynamic>?
       ..specialization = json['specialization'] as String?
-      ..instructors = (json['instructors'] as List<dynamic>?)
-          ?.map((e) => GetProgramDetailsInstructorModel.fromJson(
-              e as Map<String, dynamic>))
-          .toList()
-      ..users = json['users'] as List<dynamic>?
-      ..sessions = json['sessions'] as List<dynamic>?
-      ..quizzes = (json['quizzes'] as List<dynamic>?)
+      ..numberOfStudents = (json['number of students'] as num?)?.toInt()
+      ..users = (json['users'] as List<dynamic>?)
           ?.map((e) =>
-              GetProgramDetailsQuizModel.fromJson(e as Map<String, dynamic>))
-          .toList()
-      ..nextSession = json['next_session']
-      ..paymentMethods = (json['payment_methods'] as List<dynamic>?)
-          ?.map((e) => GetProgramDetailsPaymentMethodModel.fromJson(
-              e as Map<String, dynamic>))
-          .toList()
-      ..programContent = json['program_content'] as List<dynamic>?;
+              GetProgramDetailsUserModel.fromJson(e as Map<String, dynamic>))
+          .toList();
 
 Map<String, dynamic> _$GetProgramDetailsDataModelToJson(
         GetProgramDetailsDataModel instance) =>
@@ -87,130 +75,24 @@ Map<String, dynamic> _$GetProgramDetailsDataModelToJson(
       'installment': instance.installment,
       'category': instance.category,
       'image': instance.image,
-      'faqs': instance.faqs,
       'specialization': instance.specialization,
-      'instructors': instance.instructors?.map((e) => e.toJson()).toList(),
-      'users': instance.users,
-      'sessions': instance.sessions,
-      'quizzes': instance.quizzes?.map((e) => e.toJson()).toList(),
-      'next_session': instance.nextSession,
-      'payment_methods':
-          instance.paymentMethods?.map((e) => e.toJson()).toList(),
-      'program_content': instance.programContent,
+      'number of students': instance.numberOfStudents,
+      'users': instance.users?.map((e) => e.toJson()).toList(),
     };
 
-GetProgramDetailsInstructorModel _$GetProgramDetailsInstructorModelFromJson(
+GetProgramDetailsUserModel _$GetProgramDetailsUserModelFromJson(
         Map<String, dynamic> json) =>
-    GetProgramDetailsInstructorModel()
+    GetProgramDetailsUserModel()
       ..id = (json['id'] as num?)?.toInt()
-      ..nameEn = json['name_en'] as String?
-      ..nameAr = json['name_ar'] as String?
-      ..phone = json['phone'] as String?
-      ..whatsApp = json['whats_app'] as String?
-      ..address = json['address'] as String?
-      ..age = json['age'] as String?
-      ..gender = json['gender'] as String?
-      ..canApproveQuestion = json['can_approve_question'] as String?
-      ..image = json['image'] as String?
-      ..availabilityTime = (json['AvailabilityTime'] as List<dynamic>?)
-          ?.map((e) => GetProgramDetailsAvailabilityTimeModel.fromJson(
-              e as Map<String, dynamic>))
-          .toList()
-      ..specializations = (json['specializations'] as List<dynamic>?)
-          ?.map((e) => GetProgramDetailsSpecializationModel.fromJson(
-              e as Map<String, dynamic>))
-          .toList()
-      ..token = json['token'];
+      ..name = json['name'] as String?
+      ..email = json['email'] as String?
+      ..image = json['image'] as String?;
 
-Map<String, dynamic> _$GetProgramDetailsInstructorModelToJson(
-        GetProgramDetailsInstructorModel instance) =>
+Map<String, dynamic> _$GetProgramDetailsUserModelToJson(
+        GetProgramDetailsUserModel instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'name_en': instance.nameEn,
-      'name_ar': instance.nameAr,
-      'phone': instance.phone,
-      'whats_app': instance.whatsApp,
-      'address': instance.address,
-      'age': instance.age,
-      'gender': instance.gender,
-      'can_approve_question': instance.canApproveQuestion,
+      'name': instance.name,
+      'email': instance.email,
       'image': instance.image,
-      'AvailabilityTime':
-          instance.availabilityTime?.map((e) => e.toJson()).toList(),
-      'specializations':
-          instance.specializations?.map((e) => e.toJson()).toList(),
-      'token': instance.token,
-    };
-
-GetProgramDetailsAvailabilityTimeModel
-    _$GetProgramDetailsAvailabilityTimeModelFromJson(
-            Map<String, dynamic> json) =>
-        GetProgramDetailsAvailabilityTimeModel()
-          ..id = (json['id'] as num?)?.toInt()
-          ..day = json['day'] as String?
-          ..startTime = json['start_time'] as String?
-          ..endTime = json['end_time'] as String?;
-
-Map<String, dynamic> _$GetProgramDetailsAvailabilityTimeModelToJson(
-        GetProgramDetailsAvailabilityTimeModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'day': instance.day,
-      'start_time': instance.startTime,
-      'end_time': instance.endTime,
-    };
-
-GetProgramDetailsSpecializationModel
-    _$GetProgramDetailsSpecializationModelFromJson(Map<String, dynamic> json) =>
-        GetProgramDetailsSpecializationModel()
-          ..id = (json['id'] as num?)?.toInt()
-          ..title = json['title'] as String?;
-
-Map<String, dynamic> _$GetProgramDetailsSpecializationModelToJson(
-        GetProgramDetailsSpecializationModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'title': instance.title,
-    };
-
-GetProgramDetailsPaymentMethodModel
-    _$GetProgramDetailsPaymentMethodModelFromJson(Map<String, dynamic> json) =>
-        GetProgramDetailsPaymentMethodModel()
-          ..id = (json['id'] as num?)?.toInt()
-          ..title = json['title'] as String?
-          ..description = json['description'] as String?
-          ..image = json['image']
-          ..payOn = json['pay_on'] as String?;
-
-Map<String, dynamic> _$GetProgramDetailsPaymentMethodModelToJson(
-        GetProgramDetailsPaymentMethodModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'title': instance.title,
-      'description': instance.description,
-      'image': instance.image,
-      'pay_on': instance.payOn,
-    };
-
-GetProgramDetailsQuizModel _$GetProgramDetailsQuizModelFromJson(
-        Map<String, dynamic> json) =>
-    GetProgramDetailsQuizModel()
-      ..id = (json['id'] as num?)?.toInt()
-      ..level = json['level'] as String?
-      ..numberOfQuestions = json['number_of_questions'] as String?
-      ..programId = (json['program_id'] as num?)?.toInt()
-      ..instructorId = (json['instructor_id'] as num?)?.toInt()
-      ..questions = json['questions'] as List<dynamic>?
-      ..deadline = json['deadline'];
-
-Map<String, dynamic> _$GetProgramDetailsQuizModelToJson(
-        GetProgramDetailsQuizModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'level': instance.level,
-      'number_of_questions': instance.numberOfQuestions,
-      'program_id': instance.programId,
-      'instructor_id': instance.instructorId,
-      'questions': instance.questions,
-      'deadline': instance.deadline,
     };

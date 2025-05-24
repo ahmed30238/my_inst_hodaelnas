@@ -33,12 +33,9 @@ void main() async {
   runApp(
     const RequestsInspector(
       enabled: kDebugMode,
-      hideInspectorBanner: true, //kReleaseMode,
+      hideInspectorBanner: true,
       showInspectorOn: ShowInspectorOn.LongPress,
-      child: MyApp(
-          // chatsCubit: chatCubit,
-          // notificationCubit: notificationCubit,
-          ),
+      child: MyApp(),
     ),
   );
 }

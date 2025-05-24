@@ -1,4 +1,5 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -10,11 +11,13 @@ class LectureLink extends StatelessWidget {
   final MainAxisAlignment? linkAlignment;
   final double? width;
   final bool? isFinishedLecture;
+  final String? url;
   const LectureLink({
     super.key,
     this.width,
     this.linkAlignment,
     this.isFinishedLecture = false,
+    this.url,
   });
 
   @override
@@ -57,7 +60,11 @@ class LectureLink extends StatelessWidget {
               ),
               4.pw,
               InkWell(
-                onTap: () {},
+                onTap: url != null
+                    ? () {
+                        openUrl(url!);
+                      }
+                    : () {},
                 child: Text(
                   "Zoom Link",
                   style: MainTextStyle.mediumTextStyle(

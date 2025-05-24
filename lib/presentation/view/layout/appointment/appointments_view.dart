@@ -127,7 +127,7 @@ class _AppointmentViewState extends State<AppointmentView> {
                           itemBuilder: (context, index) =>
                               LectureTimeTableContainer(
                             index: index,
-                            model: cubit.getMySessionsEntities,
+                            model: cubit.getMySessionsEntities!,
                           ),
                           separatorBuilder: (context, index) => 8.ph,
                           itemCount:

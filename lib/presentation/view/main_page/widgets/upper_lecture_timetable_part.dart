@@ -4,11 +4,18 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class UpperLectureTimeTablePartItem extends StatelessWidget {
   final int index;
+  final String state;
+  final String title;
+  final VoidCallback onButtonTap;
 
   const UpperLectureTimeTablePartItem({
     required this.index,
+    required this.state,
+    required this.title,
+    required this.onButtonTap,
     super.key,
   });
 
@@ -20,7 +27,7 @@ class UpperLectureTimeTablePartItem extends StatelessWidget {
       children: [
         Padding(
           padding: EdgeInsets.only(
-            top: index == 0 ? 8.h : 12.h,
+            top: state == "started" ? 8.h : 12.h,
             right: 4.w,
           ),
           child: Column(
@@ -28,14 +35,14 @@ class UpperLectureTimeTablePartItem extends StatelessWidget {
             children: [
               FittedBox(
                 child: Text(
-                  "محاضرة رياضيات للصف السادس",
+                  title,
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
                   ),
                 ),
               ),
               4.ph,
-              index == 0
+              state == "started"
                   ? Text(
                       "إسم البرنامج",
                       style: MainTextStyle.boldTextStyle(
@@ -47,7 +54,11 @@ class UpperLectureTimeTablePartItem extends StatelessWidget {
             ],
           ),
         ),
-        CustomContainerButton(index: index),
+        CustomContainerButton(
+          onTap: onButtonTap,
+          index: index,
+          state: state,
+        ),
       ],
     );
   }

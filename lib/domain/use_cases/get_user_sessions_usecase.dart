@@ -2,16 +2,16 @@ import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
-import 'package:eazifly/domain/entities/get_user_session_entities.dart';
+import 'package:eazifly/domain/entities/get_my_sessions.dart';
 
 class GetUserSessionsUsecase
-    extends BaseUsecase<GetUserSessionEntities, GetUserSessionParameters> {
+    extends BaseUsecase<GetMySessionsEntities, GetUserSessionParameters> {
   final BaseRepository baseRepository;
 
   GetUserSessionsUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetUserSessionEntities>> call(
+  Future<Either<Failure, GetMySessionsEntities>> call(
       {required GetUserSessionParameters parameter}) async {
     return await baseRepository.getUserSessions(
       userId: parameter.userId,
