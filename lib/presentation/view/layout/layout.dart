@@ -43,9 +43,13 @@ class _LayoutState extends State<Layout> {
                   child:
                       BlocBuilder<HomeNotificationCubit, HomeNotificationState>(
                     builder: (context, state) {
+                      bool allNotificationsRead =
+                          HomeNotificationCubit.get(context)
+                              .isRead
+                              .every((element) => element);
                       return MainAppBar(
                         rightNoification: true,
-                        showBadge: HomeNotificationCubit.get(context).isAllRead(),
+                        showBadge: !allNotificationsRead,
                         onNotificationTap: () => Navigator.pushNamed(
                           context,
                           RoutePaths.homeNotificationView,

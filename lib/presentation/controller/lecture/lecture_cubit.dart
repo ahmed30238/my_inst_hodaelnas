@@ -115,20 +115,19 @@ class LectureCubit extends Cubit<LectureState> {
         parameter: GetSessionDetailsParameters(sessionId));
     res.fold(
       (l) {
-        getSessionDetailsLoading = true;
+        getSessionDetailsLoading = false;
         log("left");
         emit(GetSessionDetailsErrorState(errorMessage: l.message));
       },
       (r) {
         getSessionDetailsEntities = r;
         log("right");
-        getSessionDetailsLoading = true;
+        getSessionDetailsLoading = false;
         emit(GetSessionDetailsSuccessState());
       },
     );
   }
 
-//! not used
   PostCancelSessionEntities? postCancelSessionEntities;
   PostCancelSessionUsecase postCancelSessionUsecase;
   postCancelSession() async {

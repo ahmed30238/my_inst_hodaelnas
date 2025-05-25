@@ -266,7 +266,7 @@ class StudentsCubit extends Cubit<StudentsState> {
 
   @override
   Future<void> close() {
-    controller!.dispose();
+    controller?.dispose();
     slidablecontroller.dispose();
     return super.close();
   }

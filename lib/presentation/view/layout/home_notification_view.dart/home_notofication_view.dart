@@ -3,6 +3,7 @@ import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/presentation/controller/home_notification/home_notification_cubit.dart';
 import 'package:eazifly/presentation/controller/home_notification/home_notification_state.dart';
 import 'package:eazifly/presentation/view/layout/home_notification_view.dart/widgets.dart/home_notification_item.dart';
+import 'package:eazifly/presentation/view/layout/home_notification_view.dart/widgets.dart/home_notification_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -35,9 +36,9 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
       body: BlocBuilder(
         bloc: cubit,
         builder: (context, state) {
-          if (state is NotificationLoading && cubit.notifications.isEmpty) {
+          if (cubit.getNotificationsLoader) {
             // Show full screen loader for initial load
-            return const Center(child: CircularProgressIndicator());
+            return const NotificationShimmerList();
           }
 
           if (state is NotificationError && cubit.notifications.isEmpty) {
@@ -70,11 +71,13 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
               }
 
               final notificationItem = cubit.notifications[index];
+              final createdAt = notificationItem.createdAt ?? DateTime.now();
+              final formatted = formatDateTime(createdAt);
               return HomeNotificationItem(
                 index: index,
                 isRead: cubit.isRead[index],
                 title: notificationItem.title ?? "",
-                createdAt: "notificationItem.createdAt",
+                createdAt: formatted,
                 message: notificationItem.message ?? "",
                 onTap: () => cubit.readNotification(index, context),
               );

@@ -5,8 +5,10 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 class LectureData extends StatelessWidget {
+  final String remainingTimeToLecture;
   const LectureData({
     super.key,
+    required this.remainingTimeToLecture,
   });
 
   @override
@@ -39,8 +41,9 @@ class LectureData extends StatelessWidget {
                 ),
               ),
               TextedContainer(
-                text: "بعد 2 دقيقة",
+                text: remainingTimeToLecture,
                 containerColor: MainColors.lightYellow,
+                maxLines: 1,
                 textColor: MainColors.yellow,
                 radius: 16.r,
               ),

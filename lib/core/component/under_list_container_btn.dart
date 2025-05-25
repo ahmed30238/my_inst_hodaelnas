@@ -90,10 +90,13 @@ Future<dynamic> showSendMessageBottomSheet(BuildContext context,
                         InkWell(
                           onTap: cubit.isMessageNotEmpty
                               ? () async {
-                                  await cubit.sendMessages(userId: userId);
-                                  delightfulToast(
+                                  if (cubit.messageController.text.isNotEmpty) {
+                                    await cubit.sendMessages(userId: userId);
+                                    delightfulToast(
                                       message: "تم ارسال الرسالة بنجاح",
-                                      context: context);
+                                      context: context,
+                                    );
+                                  }
                                 }
                               : () {
                                   cubit.isRecording

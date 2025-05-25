@@ -108,6 +108,12 @@ String formatDate(DateTime value) {
   return formattedDate;
 }
 
+String formatDateTime(DateTime dateTime) {
+  final dateFormat =
+      DateFormat('yyyy/MM/dd hh:mm a'); // مثال: 2025/05/25 03:45 PM
+  return dateFormat.format(dateTime);
+}
+
 Future<dynamic> showModalSheet(
   BuildContext context, {
   final bool? isDismissed,

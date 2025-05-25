@@ -67,9 +67,10 @@ class LoginCubit extends Cubit<LoginState> {
             delightfulToast(message: r.message ?? "", context: context);
             Future.delayed(
               Duration.zero,
-              () => Navigator.pushNamed(
+              () => Navigator.pushNamedAndRemoveUntil(
                 context,
                 RoutePaths.layoutPath,
+                (route) => false,
               ),
             );
           } else {

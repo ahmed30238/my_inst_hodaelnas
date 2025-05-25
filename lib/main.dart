@@ -21,7 +21,8 @@ void main() async {
   await TokenUtil.loadTokenToMemory();
   await NotificationService.instance.initialize();
   logger.debug(
-      "this is FCMToken ${await NotificationService.instance.getFcmToken()}");
+    "this is FCMToken ${await NotificationService.instance.getFcmToken()}",
+  );
   NotificationService.instance.setupFlutterNotifications();
   // Global crash reporting
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;

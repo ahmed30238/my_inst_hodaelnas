@@ -6,13 +6,12 @@ part of 'login_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-LoginModel _$LoginModelFromJson(Map<String, dynamic> json) => LoginModel(
-      data: json['data'] == null
-          ? null
-          : LoginDataModel.fromJson(json['data'] as Map<String, dynamic>),
-      status: (json['status'] as num?)?.toInt(),
-      message: json['message'] as String?,
-    );
+LoginModel _$LoginModelFromJson(Map<String, dynamic> json) => LoginModel()
+  ..data = json['data'] == null
+      ? null
+      : LoginDataModel.fromJson(json['data'] as Map<String, dynamic>)
+  ..status = (json['status'] as num?)?.toInt()
+  ..message = json['message'] as String?;
 
 Map<String, dynamic> _$LoginModelToJson(LoginModel instance) =>
     <String, dynamic>{
@@ -33,15 +32,12 @@ LoginDataModel _$LoginDataModelFromJson(Map<String, dynamic> json) =>
       ..gender = json['gender'] as String?
       ..canApproveQuestion = json['can_approve_question'] as String?
       ..image = json['image'] as String?
-      ..availabilityTime = (json['AvailabilityTime'] as List<dynamic>?)
-          ?.map((e) => AvailabilityTime.fromJson(e as Map<String, dynamic>))
-          .toList()
       ..specializations = (json['specializations'] as List<dynamic>?)
           ?.map((e) => Specialization.fromJson(e as Map<String, dynamic>))
           .toList()
-      ..token = json['token'] as String?
       ..instructorPaymentMethodId =
-          (json['instructor_payment_method_id'] as num?)?.toInt();
+          (json['instructor_payment_method_id'] as num?)?.toInt()
+      ..token = json['token'] as String?;
 
 Map<String, dynamic> _$LoginDataModelToJson(LoginDataModel instance) =>
     <String, dynamic>{
@@ -55,27 +51,10 @@ Map<String, dynamic> _$LoginDataModelToJson(LoginDataModel instance) =>
       'gender': instance.gender,
       'can_approve_question': instance.canApproveQuestion,
       'image': instance.image,
-      'AvailabilityTime':
-          instance.availabilityTime?.map((e) => e.toJson()).toList(),
       'specializations':
           instance.specializations?.map((e) => e.toJson()).toList(),
-      'token': instance.token,
       'instructor_payment_method_id': instance.instructorPaymentMethodId,
-    };
-
-AvailabilityTime _$AvailabilityTimeFromJson(Map<String, dynamic> json) =>
-    AvailabilityTime()
-      ..id = (json['id'] as num?)?.toInt()
-      ..day = json['day'] as String?
-      ..startTime = json['start_time'] as String?
-      ..endTime = json['end_time'] as String?;
-
-Map<String, dynamic> _$AvailabilityTimeToJson(AvailabilityTime instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'day': instance.day,
-      'start_time': instance.startTime,
-      'end_time': instance.endTime,
+      'token': instance.token,
     };
 
 Specialization _$SpecializationFromJson(Map<String, dynamic> json) =>

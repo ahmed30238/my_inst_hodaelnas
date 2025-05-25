@@ -31,7 +31,10 @@ GetLatestNotificationDatumModel _$GetLatestNotificationDatumModelFromJson(
       ..type = json['type'] as String?
       ..read = json['read'] as bool?
       ..title = json['title'] as String?
-      ..message = json['message'] as String?;
+      ..message = json['message'] as String?
+      ..createdAt = json['created_at'] == null
+          ? null
+          : DateTime.parse(json['created_at'] as String);
 
 Map<String, dynamic> _$GetLatestNotificationDatumModelToJson(
         GetLatestNotificationDatumModel instance) =>
@@ -41,4 +44,5 @@ Map<String, dynamic> _$GetLatestNotificationDatumModelToJson(
       'read': instance.read,
       'title': instance.title,
       'message': instance.message,
+      'created_at': instance.createdAt?.toIso8601String(),
     };

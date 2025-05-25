@@ -4,11 +4,7 @@ part 'login_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class LoginModel extends LoginEntities {
-  LoginModel({
-    required super.data,
-    required super.status,
-    required super.message,
-  });
+  LoginModel();
   factory LoginModel.fromJson(Map<String, dynamic> json) =>
       _$LoginModelFromJson(json);
 
@@ -23,16 +19,6 @@ class LoginDataModel extends DataEnities {
       _$LoginDataModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$LoginDataModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class AvailabilityTime extends AvailabilityTimeEntities {
-  AvailabilityTime();
-
-  factory AvailabilityTime.fromJson(Map<String, dynamic> json) =>
-      _$AvailabilityTimeFromJson(json);
-
-  Map<String, dynamic> toJson() => _$AvailabilityTimeToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)

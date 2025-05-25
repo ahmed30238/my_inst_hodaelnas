@@ -26,11 +26,14 @@ class GetLatestNotificationDatumEntities {
   String? title;
   @JsonKey(name: "message")
   String? message;
+  @JsonKey(name: "created_at")
+  DateTime? createdAt;
   GetLatestNotificationDatumEntities({
     this.id,
     this.type,
     this.read,
     this.title,
     this.message,
+    this.createdAt,
   });
 }

@@ -3,6 +3,7 @@ import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
+import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -22,9 +23,12 @@ class LectureTabBar extends StatelessWidget {
         cubit.tabs.length,
         (index) {
           bool isSelected = cubit.controller.index == index;
+          bool allNotesRead =
+              StudentsCubit.get(context).isReadNote.every((element) => element);
+
           return index == 5
               ? Badge(
-                  showBadge: true,
+                  showBadge: !allNotesRead,
                   position: BadgePosition.topEnd(
                     top: -10.h,
                     end: -2.w,

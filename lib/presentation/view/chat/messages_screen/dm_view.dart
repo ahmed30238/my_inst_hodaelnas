@@ -10,6 +10,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
+import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/view/chat/messages_screen/widgets/message_item.dart';
 import 'package:eazifly/presentation/view/chat/messages_screen/widgets/writing_message_area.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
@@ -213,7 +214,10 @@ class _DmViewState extends State<DmView> {
                               isSender:
                                   message.message.senderType == "Instructor",
                             ),
-                            messageSenderAvatar: loginData.image ?? "",
+                            messageSenderAvatar:
+                                message.message.senderType == "Instructor"
+                                    ? loginData.image ?? ""
+                                    : cubit.currentStudent?.image ?? "",
                           );
                         },
                       );
