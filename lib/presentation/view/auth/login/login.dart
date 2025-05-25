@@ -91,6 +91,7 @@ class Login extends StatelessWidget {
                   CustomTextFormField(
                     focusNode: cubit.emailFocusNode,
                     hintText: "مثال : ",
+                    maxLines: 1,
                     controller: cubit.emailController,
                     onFieldSubmitted: (value) {
                       FocusScope.of(context)

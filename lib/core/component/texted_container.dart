@@ -15,6 +15,7 @@ class TextedContainer extends StatelessWidget {
   final Color? borderColor;
   final BorderRadiusGeometry? customBorderRadius;
   final Color? containerColor;
+  final int? maxLines;
   const TextedContainer({
     super.key,
     this.height,
@@ -28,6 +29,7 @@ class TextedContainer extends StatelessWidget {
     this.textColor,
     this.containerColor,
     this.radius,
+    this.maxLines,
   });
 
   @override
@@ -48,6 +50,7 @@ class TextedContainer extends StatelessWidget {
       child: Center(
         child: Text(
           text,
+          maxLines: maxLines,
           style: MainTextStyle.boldTextStyle(
             fontSize: fontSize ?? 14,
             color: textColor ?? MainColors.blueTextColor,

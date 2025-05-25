@@ -12,7 +12,9 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
     required this.getLatestNotificationsUsecase,
     required this.readNotificationUsecase,
   }) : super(HomeNotificationInitial());
+
   static HomeNotificationCubit get(context) => BlocProvider.of(context);
+
   final ScrollController _scrollController = ScrollController();
   ScrollController get scrollController => _scrollController;
 
@@ -30,21 +32,23 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
 
   final List<GetLatestNotificationDatumEntities> _notifications = [];
   List<GetLatestNotificationDatumEntities> get notifications => _notifications;
-  void addRealTimeNotification(
-      GetLatestNotificationDatumEntities notification) {
-    _notifications.insert(0, notification);
-    emit(NotificationSuccess());
-  }
 
-  void initIsReadList() {
-    final list = _notifications;
-    _isRead = list.map((e) => e.read ?? false).toList();
-  }
+  final List<bool> _isRead = [];
+  List<bool> get isRead => _isRead;
 
   int _offset = 0;
   final int _limit = 10;
   bool _isFetching = false;
   bool hasMore = true;
+  bool getNotificationsLoader = false;
+
+  // ✅ إضافة إشعار في الوقت الحقيقي وتحديث isRead
+  void addRealTimeNotification(
+      GetLatestNotificationDatumEntities notification) {
+    _notifications.insert(0, notification);
+    _isRead.insert(0, notification.read ?? false);
+    emit(NotificationSuccess());
+  }
 
   Future<void> fetchNotifications({
     bool isInitial = false,
@@ -55,13 +59,13 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
     _isFetching = true;
 
     if (isInitial) {
+      getNotificationsLoader = true;
       emit(NotificationLoading());
       _notifications.clear();
-      _isRead.clear(); // Clear read status when refreshing
+      _isRead.clear();
       _offset = 0;
       hasMore = true;
     } else {
-      // Emit loading more state when paginating
       emit(NotificationLoadingMore());
     }
 
@@ -75,51 +79,49 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
 
       result.fold(
         (failure) {
+          getNotificationsLoader = false;
           emit(NotificationError());
         },
         (entities) {
           final newItems = entities.data;
           if (newItems != null && newItems.isNotEmpty) {
             _notifications.addAll(newItems);
-            // Initialize read status for new items
-            initIsReadList();
-            _isRead.addAll(List.filled(newItems.length, false));
+            _isRead.addAll(newItems.map((e) => e.read ?? false));
             _offset += newItems.length;
-            hasMore = newItems.length >=
-                _limit; // Changed to >= for better pagination
+            hasMore = newItems.length >= _limit;
           } else {
             hasMore = false;
           }
-
+          getNotificationsLoader = false;
           emit(NotificationSuccess());
         },
       );
     } catch (e) {
+      getNotificationsLoader = false;
       emit(NotificationError());
     } finally {
       _isFetching = false;
     }
   }
 
-  List<bool> _isRead = [];
-  List<bool> get isRead => _isRead;
-
   ReadNotificationEntities? readNotificationEntities;
   ReadNotificationUsecase readNotificationUsecase;
+
   Future<void> readNotification(int index, BuildContext context) async {
     if (_isRead[index] == false) {
       _isRead[index] = true;
+      emit(ReadNotificationLoadingState());
     }
-    emit(ReadNotificationLoadingState());
 
     final result = await readNotificationUsecase.call(
       parameter: ReadNotificationParameters(
         notificationId: notifications[index].id ?? -1,
       ),
     );
+
     result.fold(
       (l) {
-        isRead[index] = false;
+        _isRead[index] = false;
         delightfulToast(
           message: "حدث خطأ",
           context: context,
@@ -129,18 +131,19 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
       (r) {
         readNotificationEntities = r;
         emit(ReadNotificationSuccessState());
+        emit(NotificationSuccess()); // ✅ إعادة بناء الواجهة لتحديث Badge
       },
     );
   }
 
-  bool isAllRead() {
-    bool val = _isRead.any((element) => element == false);
-    emit(AllReadState());
-    return val;
+  // ✅ تحديث واجهة العرض بعد الرجوع من صفحة الإشعارات
+  void refreshReadStatus() {
+    emit(NotificationSuccess());
   }
 
   void reset() {
     _notifications.clear();
+    _isRead.clear();
     _offset = 0;
     hasMore = true;
     emit(NotificationInitial());

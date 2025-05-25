@@ -21,7 +21,8 @@ class LectureDetailsView extends StatelessWidget {
       body: Column(
         children: [
           24.ph,
-          const LectureStats(
+          LectureStats(
+            sessionDuration: "30",
             horizontalPadding: 0,
             subscribedStudents: "45",
             state: "pending",

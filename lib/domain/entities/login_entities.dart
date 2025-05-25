@@ -8,7 +8,6 @@ class LoginEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-
   LoginEntities({
     this.data,
     this.status,
@@ -37,14 +36,12 @@ class DataEnities {
   String? canApproveQuestion;
   @JsonKey(name: "image")
   String? image;
-  @JsonKey(name: "AvailabilityTime")
-  List<AvailabilityTime>? availabilityTime;
   @JsonKey(name: "specializations")
   List<Specialization>? specializations;
-  @JsonKey(name: "token")
-  String? token;
   @JsonKey(name: "instructor_payment_method_id")
   int? instructorPaymentMethodId;
+  @JsonKey(name: "token")
+  String? token;
 
   DataEnities({
     this.id,
@@ -57,24 +54,10 @@ class DataEnities {
     this.gender,
     this.canApproveQuestion,
     this.image,
-    this.availabilityTime,
     this.specializations,
     this.instructorPaymentMethodId,
     this.token,
   });
-}
-
-class AvailabilityTimeEntities {
-  @JsonKey(name: "id")
-  int? id;
-  @JsonKey(name: "day")
-  String? day;
-  @JsonKey(name: "start_time")
-  String? startTime;
-  @JsonKey(name: "end_time")
-  String? endTime;
-
-  AvailabilityTimeEntities({this.id, this.day, this.startTime, this.endTime});
 }
 
 class SpecializationEtities {

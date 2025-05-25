@@ -12,6 +12,7 @@ class LectureStats extends StatelessWidget {
   final String subscribedStudents;
   final String state;
   final Widget? downSideWidget;
+  final String sessionDuration;
   const LectureStats({
     super.key,
     required this.subscribedStudents,
@@ -19,6 +20,7 @@ class LectureStats extends StatelessWidget {
     required this.state,
     this.titleText,
     this.downSideWidget,
+    required this.sessionDuration,
   });
 
   @override
@@ -62,7 +64,7 @@ class LectureStats extends StatelessWidget {
                       : index == 1
                           ? lectureStates(state)
                           : Text(
-                              lectureStatsSubTitles[index],
+                              sessionDuration,
                               style: MainTextStyle.boldTextStyle(
                                 fontSize: 14,
                                 color: MainColors.blackText,
@@ -78,18 +80,15 @@ class LectureStats extends StatelessWidget {
   }
 }
 
-// enum LectureStatesEnum {
-//   finished,
-//   ended,
-//   started,
-//   pending,
-// }
-
-Widget lectureStates(String state) {
+Widget lectureStates(
+  String state, {
+  String? startedText,
+  String? pendingText,
+}) {
   switch (state) {
     case "started":
       return TextedContainer(
-        text: "منذ 3 دقائق",
+        text: startedText ?? "منذ 3 دقائق",
         height: 28.h,
         width: 83.w,
         fontSize: 12,
@@ -99,7 +98,7 @@ Widget lectureStates(String state) {
       );
     case "pending":
       return Text(
-        lectureStatsSubTitles[1],
+        pendingText ?? "12:30",
         style: MainTextStyle.boldTextStyle(
           fontSize: 14,
           color: MainColors.blackText,
@@ -112,8 +111,8 @@ Widget lectureStates(String state) {
         width: 83.w,
         fontSize: 12,
         radius: 16.r,
-        containerColor: MainColors.lightRed,
-        textColor: MainColors.red,
+        containerColor: MainColors.lightGray,
+        textColor: MainColors.grayTextColors,
       );
     case "finished":
       return TextedContainer(
@@ -125,15 +124,15 @@ Widget lectureStates(String state) {
         containerColor: MainColors.lightRed,
         textColor: MainColors.red,
       );
-    case "cancelled":
+    case "canceled":
       return TextedContainer(
-        text: "انتهت",
+        text: "قيد المراجعة للالغاء",
         height: 28.h,
-        width: 83.w,
+        width: 122.w,
         fontSize: 12,
         radius: 16.r,
-        containerColor: MainColors.lightRed,
-        textColor: MainColors.red,
+        containerColor: MainColors.lightYellow,
+        textColor: MainColors.yellow,
       );
     default:
       return const Text("Error");

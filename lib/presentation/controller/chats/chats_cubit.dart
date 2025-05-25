@@ -75,15 +75,15 @@ class ChatsCubit extends Cubit<ChatsState> {
     "خدمة العملاء",
   ];
 
-  late AudioRecorder audioRecord;
-  late AudioPlayer audioPlayer;
+  AudioRecorder? audioRecord;
+  AudioPlayer? audioPlayer;
   bool isRecording = false;
   bool isPlaying = false;
   String recordPath = "";
   initializeRecordVars() {
     audioPlayer = AudioPlayer();
     audioRecord = AudioRecorder();
-    audioPlayer.playerStateStream.listen(
+    audioPlayer?.playerStateStream.listen(
       (event) {
         if (event.processingState == ProcessingState.completed) {
           isPlaying = false;
@@ -100,8 +100,8 @@ class ChatsCubit extends Cubit<ChatsState> {
 
   Future<void> startRecording() async {
     String recordPath = await getRecordPath();
-    if (await audioRecord.hasPermission()) {
-      await audioRecord.start(
+    if (await audioRecord!.hasPermission()) {
+      await audioRecord?.start(
         const RecordConfig(
             androidConfig: AndroidRecordConfig(
           audioSource: AndroidAudioSource.mic,
@@ -114,7 +114,7 @@ class ChatsCubit extends Cubit<ChatsState> {
   }
 
   Future<void> stopRecording() async {
-    String? path = await audioRecord.stop();
+    String? path = await audioRecord?.stop();
     isRecording = false;
     recordPath = path!;
     emit(StopRecordState());
@@ -122,8 +122,8 @@ class ChatsCubit extends Cubit<ChatsState> {
 
   Future<void> playAudio() async {
     if (recordPath != "") {
-      audioPlayer.setFilePath(recordPath);
-      await audioPlayer.play();
+      audioPlayer?.setFilePath(recordPath);
+      await audioPlayer?.play();
       isPlaying = true;
       emit(PlayRecordState());
     } else {
@@ -133,8 +133,8 @@ class ChatsCubit extends Cubit<ChatsState> {
 
   Future<void> stopAudio() async {
     if (recordPath != "") {
-      audioPlayer.setFilePath(recordPath);
-      await audioPlayer.pause();
+      audioPlayer?.setFilePath(recordPath);
+      await audioPlayer?.pause();
       isPlaying = false;
       emit(StopPlayingRecordState());
     }
@@ -144,6 +144,7 @@ class ChatsCubit extends Cubit<ChatsState> {
   GetOldChatsEntities? getOldChatsEntities;
   GetOldChatsUsecase getOldChatsUsecase;
   getOldChats() async {
+    log("started");
     emit(GetOldChatsLoadingState());
     final result = await getOldChatsUsecase.call(
       parameter: GetOldChatsParameter(
@@ -152,9 +153,11 @@ class ChatsCubit extends Cubit<ChatsState> {
     );
     result.fold(
       (l) {
+        log("left");
         emit(GetOldChatsErrorState(errorMessage: l.message));
       },
       (r) {
+        log("right");
         getOldChatsEntities = r;
         emit(GetOldChatsSuccessState());
       },
@@ -351,8 +354,8 @@ class ChatsCubit extends Cubit<ChatsState> {
   @override
   Future<void> close() {
     // _messagesStreamController.close();
-    audioPlayer.dispose();
-    audioRecord.dispose();
+    audioPlayer?.dispose();
+    audioRecord?.dispose();
     controller?.dispose();
     messageController.dispose();
     return super.close();

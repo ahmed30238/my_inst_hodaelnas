@@ -10,7 +10,6 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/student_profile_image.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/row_text.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/row_text_loader.dart';
 import 'package:flutter/material.dart' hide Badge;
@@ -42,7 +41,6 @@ class _StudentDataScreenState extends State<StudentDataScreen>
   Widget build(BuildContext context) {
     var user = cubit.userProfileEntities?.data?.user;
     log("my id ${user?.id ?? 0}");
-
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight.h),
