@@ -1,19 +1,33 @@
-import 'package:eazifly/core/component/custom_dialog.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
+import 'package:eazifly/presentation/controller/create_new_test/create_new_test_state.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/checked_box_list_tile_item.dart';
 import 'package:eazifly/presentation/view/improvement/widget/choose_teacher_program_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class PublishTest extends StatelessWidget {
+class PublishTest extends StatefulWidget {
   const PublishTest({super.key});
+
+  @override
+  State<PublishTest> createState() => _PublishTestState();
+}
+
+class _PublishTestState extends State<PublishTest> {
+  late CreateNewTestCubit cubit;
+  @override
+  void initState() {
+    cubit = CreateNewTestCubit.get(context);
+    cubit.getProgramUsers();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,32 +66,51 @@ class PublishTest extends StatelessWidget {
                 ),
               ),
               8.ph,
-              BlocBuilder(
-                bloc: cubit,
-                builder: (context, state) => ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemBuilder: (context, index) {
-                    for (var i = 0; i < 7; i++) {
-                      cubit.checked.add(false);
-                    }
-                    return CheckedBoxListTileItem(
-                      areaHeight: 59.h,
-                      vPadding: 0,
-                      hPadding: 8.pw,
-                      subTitle: const Text("16 عام"),
-                      imageheight: 40.h,
-                      imageWidth: 40.w,
-                      radius: 16.r,
-                      onChanged: (p0) {
-                        cubit.changeCheckBoxVal(index);
-                      },
-                      value: cubit.checked[index],
-                    );
-                  },
-                  itemCount: 7,
-                ),
-              ),
+              BlocBuilder<CreateNewTestCubit, CreateNewTestState>(
+                builder: (context, state) {
+                  var studentList = cubit.getProgramUsersEntities?.data;
+
+                  if (state is GetProgramUsersLoadingState) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  if (studentList == null || studentList.isEmpty) {
+                    return const Center(child: Text("لا يوجد طلاب حالياً"));
+                  }
+
+                  // تأكد أن طول checked يساوي عدد الطلاب مرة واحدة فقط
+                  if (cubit.checked.length != studentList.length) {
+                    cubit.checked =
+                        List.generate(studentList.length, (_) => false);
+                  }
+
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: studentList.length,
+                    itemBuilder: (context, index) {
+                      var student = studentList[index];
+                      return CheckedBoxListTileItem(
+                        age: student.age ?? "",
+                        name: "${student.firstName} ${student.lastName}",
+                        image: student.image ?? "",
+                        areaHeight: 59.h,
+                        vPadding: 0,
+                        hPadding: 8.pw,
+                        subTitle: Text(student.age ?? ""),
+                        imageheight: 40.h,
+                        imageWidth: 40.w,
+                        radius: 16.r,
+                        onChanged: (p0) {
+                          cubit.changeCheckBoxVal(index);
+                          cubit.selectUser(student.id ?? -1);
+                        },
+                        value: cubit.checked[index],
+                      );
+                    },
+                  );
+                },
+              )
             ],
           ),
         ),
@@ -88,16 +121,12 @@ class PublishTest extends StatelessWidget {
             height: 48.h,
             text: "نشر",
             onPressed: () {
-              showAdaptiveDialog(
-                context: context,
-                builder: (context) => const CustomDialog(
-                  title: "جاري مراجعة الأسئلة قبل النشر",
-                  subTitle:
-                      "يُرجى الانتظار حتى يتم التحقق من صحة جميع الأسئلة قبل نشر الاختبار.",
-                  loader: true,
-                ),
-                barrierDismissible: true,
-              );
+              if (cubit.selectedUsersIds.isNotEmpty) {
+                cubit.assignUsersToQuiz(context);
+              } else {
+                delightfulToast(
+                    message: "يرجي اختيار احد الطلاب", context: context);
+              }
             },
             radius: 16.r,
             color: MainColors.blueTextColor,
@@ -108,5 +137,3 @@ class PublishTest extends StatelessWidget {
     );
   }
 }
-
-

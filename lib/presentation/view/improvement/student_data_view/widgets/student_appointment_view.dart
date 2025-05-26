@@ -3,6 +3,7 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_state.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
@@ -13,12 +14,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
 
 class TimeTable extends StatelessWidget {
-  final dynamic model;
+  final GetMySessionsEntities model;
   final double? separatorPadding;
   const TimeTable({
     super.key,
     this.separatorPadding,
-    this.model,
+    required this.model,
   });
 
   @override
@@ -27,7 +28,7 @@ class TimeTable extends StatelessWidget {
     return BlocBuilder<HomePageCubit, HomePageState>(
       builder: (context, state) => cubit.model == null
           ? const LectureTimeTableShimmer()
-          : model!.data!.isEmpty
+          : model.data!.isEmpty
               ? Column(
                   children: [
                     LottieBuilder.asset(
@@ -52,10 +53,10 @@ class TimeTable extends StatelessWidget {
                         index: index,
                         model: model,
                       ),
-                      index == model!.data!.length - 1 ? 16.ph : 0.ph,
+                      index == model.data!.length - 1 ? 16.ph : 0.ph,
                     ],
                   ),
-                  itemCount: model?.data?.length ?? 0,
+                  itemCount: model.data?.length ?? 0,
                   separatorBuilder: (context, index) => SizedBox(
                     height: separatorPadding ?? 16.h,
                   ),

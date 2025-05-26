@@ -77,7 +77,7 @@ class StudentsCubit extends Cubit<StudentsState> {
       ),
       TimeTable(
         separatorPadding: 8.h,
-        model: StudentsCubit.get(context).getUserSessionsEntities,
+        model: StudentsCubit.get(context).getUserSessionsEntities!,
       ),
       const ExamBodyWidget(),
       const DeliveriesBodyWidget(),

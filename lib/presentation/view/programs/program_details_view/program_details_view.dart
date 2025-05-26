@@ -23,11 +23,21 @@ class ProgramDetailsView extends StatefulWidget {
 
 class _ProgramDetailsViewState extends State<ProgramDetailsView>
     with SingleTickerProviderStateMixin {
+  late ProgramDetailsCubit cubit;
+
+  Future<void> fetch() async {
+    await cubit.fetchData(
+      context: context,
+      programId: widget.programId,
+    );
+  }
+
   @override
   void initState() {
-    ProgramDetailsCubit.get(context).initController(this);
-    ProgramDetailsCubit.get(context)
-        .getProgramDetails(programId: widget.programId);
+    cubit = ProgramDetailsCubit.get(context);
+    cubit.initController(this);
+    fetch();
+    // cubit.getProgramDetails(programId: widget.programId);
     super.initState();
   }
 
@@ -56,7 +66,9 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
             horizontalPadding: 0,
           ),
           16.ph,
-          const ParticpatingStudentContainer(),
+          ParticpatingStudentContainer(
+            programId: widget.programId,
+          ),
           16.ph,
           BlocBuilder<ProgramDetailsCubit, ProgramDetailsState>(
             builder: (context, state) {
@@ -83,8 +95,9 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
           8.ph,
           BlocBuilder(
             bloc: cubit,
-            builder: (context, state) =>
-                cubit.screens(context)[cubit.controller.index],
+            builder: (context, state) => cubit.isLoading
+                ? const LinearProgressIndicator() // replace with shimmer
+                : cubit.screens(context)[cubit.controller.index],
           ),
         ],
       ),

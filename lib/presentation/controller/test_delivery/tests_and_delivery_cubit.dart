@@ -91,14 +91,18 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
 
   GetHomeQuizzesEntities? getHomeQuizzesEntities;
   GetHomeQuizzesUsecase getHomeQuizzesUsecase;
-  getHomeQuizzes() async {
+  bool getQuizzesLoader = false;
+  void getHomeQuizzes() async {
+    getQuizzesLoader = true;
     emit(GetHomeQuizzesLoadingState());
     var res = await getHomeQuizzesUsecase.call(parameter: NoParameter());
     res.fold(
       (l) {
+        getQuizzesLoader = false;
         emit(GetHomeQuizzesErrorState(errorMessage: l.message));
       },
       (r) {
+        getQuizzesLoader = false;
         getHomeQuizzesEntities = r;
         emit(GetHomeQuizzesSuccessState());
       },
@@ -107,16 +111,20 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
 
   GetQuizEntities? getQuizEntities;
   GetQuizUsecase getQuizUsecase;
-  Future<void> getQuiz({required int quizIndex}) async {
+  bool quizLoader = false;
+  Future<void> getQuiz({required int quizId}) async {
+    quizLoader = true;
     emit(GetQuizLoadingState());
     var res = await getQuizUsecase.call(
-        parameter: GetQuizParameters(
-            quizId: getHomeQuizzesEntities?.data?[quizIndex].id ?? 0));
+      parameter: GetQuizParameters(quizId: quizId),
+    );
     res.fold(
       (l) {
+        quizLoader = false;
         emit(GetQuizErrorState(errorMessage: l.message));
       },
       (r) {
+        quizLoader = false;
         getQuizEntities = r;
         emit(GetQuizSuccessState());
       },

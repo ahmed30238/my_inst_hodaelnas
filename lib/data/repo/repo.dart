@@ -18,6 +18,7 @@ import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
+import 'package:eazifly/data/models/quiz/assign_user_to_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
 import 'package:eazifly/data/models/quiz/qustion/change_question_status_model.dart';
@@ -31,6 +32,7 @@ import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/user_feedback_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
+import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
@@ -43,6 +45,7 @@ import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
+import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
@@ -624,6 +627,29 @@ class Repositroy extends BaseRepository {
       {required int sessionId}) async {
     final result =
         await baseRemoteDataSource.getSessionDetails(sessionId: sessionId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetProgramUsersEntities>> getProgramUsers(
+      {required int programId}) async {
+    final result =
+        await baseRemoteDataSource.getProgramUsers(programId: programId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, AssignUsersToQuizEntities>> assignUsersToQuiz(
+      {required AssignUsersToQuizToJson data}) async {
+    final result = await baseRemoteDataSource.assignUsersToQuiz(data: data);
     try {
       return Right(result);
     } on ServerException catch (e) {

@@ -1,8 +1,13 @@
 import 'package:eazifly/core/component/stats_area.dart';
+import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_program_details_entities.dart';
+import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
+import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/use_cases/get_program_details_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_program_users_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart';
 import 'package:eazifly/presentation/controller/program_details_controller/program_details_state.dart';
-import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_test_view.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
@@ -11,8 +16,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
-  ProgramDetailsCubit({required this.getProgramDetailsUsecase})
-      : super(CoureseInitial());
+  ProgramDetailsCubit({
+    required this.getProgramDetailsUsecase,
+    required this.getSessionsUsingProgramIdUsecase,
+    required this.getProgramUsersUsecase,
+    required this.getProgramQuizzesUsingProgramIdUsecase,
+  }) : super(CoureseInitial());
   static ProgramDetailsCubit get(context) => BlocProvider.of(context);
   late TabController controller;
   void initController(TickerProvider ticker) {
@@ -35,14 +44,67 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
     "الإمتحانات",
     "الإحصائيات",
   ];
+  GetMySessionsEntities? getSessionsUsingProgramIdEntities;
+  GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUsecase;
+  Future<void> getSessionsUsingProgramId({required int programId}) async {
+    emit(GetSessionUsingProgramIdLoadingState());
+    var res = await getSessionsUsingProgramIdUsecase.call(
+      parameter: GetSessionsUsingProgramIdParameters(
+        programId: programId,
+      ),
+    );
+    res.fold(
+      (l) {
+        emit(GetSessionUsingProgramIdErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getSessionsUsingProgramIdEntities = r;
+        emit(GetSessionUsingProgramIdSuccessState());
+      },
+    );
+  }
+
+  GetProgramQuizzesUsingProgramIdEntities?
+      getProgramQuizzesUsingProgramIdEntities;
+  GetProgramQuizzesUsingProgramIdUsecase getProgramQuizzesUsingProgramIdUsecase;
+  Future<void> getQuizzesUsingProgramId({required int programId}) async {
+    emit(GetProgramQuizzesUsingProgramIdLoadingState());
+    var res = await getProgramQuizzesUsingProgramIdUsecase.call(
+      parameter: GetProgramQuizzesUsingProgramIdParameters(
+        programId: programId,
+      ),
+    );
+    res.fold(
+      (l) {
+        emit(
+            GetProgramQuizzesUsingProgramIdErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getProgramQuizzesUsingProgramIdEntities = r;
+        emit(GetProgramQuizzesUsingProgramIdSuccessState());
+      },
+    );
+  }
+
+  bool isLoading = false;
+  Future<void> fetchData(
+      {required BuildContext context, required int programId}) async {
+    isLoading = true;
+    emit(FetchingDataState());
+    await Future.wait([
+      getSessionsUsingProgramId(programId: programId),
+      getQuizzesUsingProgramId(programId: programId),
+    ]);
+    isLoading = false;
+    emit(FetchingDataState());
+  }
+
   List<Widget> screens(BuildContext context) {
     List<Widget> screens = [
       TimeTable(
-        model: ProgramsCubit.get(context).getSessionsUsingProgramIdEntities,
+        model: getSessionsUsingProgramIdEntities!,
       ),
-      StudentTest(
-        model: ProgramsCubit.get(context).getProgramQuizzesUsingProgramIdEntities
-      ),
+      StudentTest(model: getProgramQuizzesUsingProgramIdEntities),
       StatsArea(
         chartData: chartData,
         gradientColors: gradientColors,
@@ -69,6 +131,28 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
         getProgramDetailsEntities = r;
         getProgramDetailsLoader = false;
         emit(GetProgramDetailsSuccessState());
+      },
+    );
+  }
+
+  GetProgramUsersEntities? getProgramUsersEntities;
+  GetProgramUsersUsecase getProgramUsersUsecase;
+  bool getProgramUsersLoader = false;
+  void getProgramUsers({required int programId}) async {
+    getProgramUsersLoader = true;
+    emit(GetProgramUsersLoadingState());
+    final res = await getProgramUsersUsecase.call(
+      parameter: GetProgramUsersParameters(programId: programId),
+    );
+    res.fold(
+      (l) {
+        getProgramUsersLoader = false;
+        emit(GetProgramUsersErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getProgramUsersLoader = false;
+        getProgramUsersEntities = r;
+        emit(GetProgramUsersSuccessState());
       },
     );
   }

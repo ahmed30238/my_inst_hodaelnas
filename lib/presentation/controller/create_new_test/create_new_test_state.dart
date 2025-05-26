@@ -4,7 +4,19 @@ class CreateNewTestInitial extends CreateNewTestState {}
 
 class ChangeStepperInexState extends CreateNewTestState {}
 
+class SelectedUsersIdsState extends CreateNewTestState {}
+
 class IncrementStepperInexState extends CreateNewTestState {}
+
+class GetProgramUsersSuccessState extends CreateNewTestState {}
+
+class GetProgramUsersErrorState extends CreateNewTestState {
+  final String errorMessage;
+
+  GetProgramUsersErrorState({required this.errorMessage});
+}
+
+class GetProgramUsersLoadingState extends CreateNewTestState {}
 
 class ChangeHardAverageInexState extends CreateNewTestState {}
 

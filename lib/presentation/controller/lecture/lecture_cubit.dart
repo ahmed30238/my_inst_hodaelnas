@@ -60,7 +60,7 @@ class LectureCubit extends Cubit<LectureState> {
           // postCancelSessionUsecase: sl(),
         )..getSessions(),
         child: TimeTable(
-          model: HomePageCubit.get(context).model,
+          model: HomePageCubit.get(context).model!,
           separatorPadding: 8.h,
         ),
       ),

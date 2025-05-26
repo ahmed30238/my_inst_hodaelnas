@@ -5,9 +5,14 @@ import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/enums/question_difficulity_enum.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/data/models/quiz/assign_user_to_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
+import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
+import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
+import 'package:eazifly/domain/use_cases/assign_users_to_quiz_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_program_users_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_quiz_usecase.dart';
 import 'package:eazifly/domain/use_cases/regenerate_quiz_usecase.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_state.dart';
@@ -21,6 +26,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   CreateNewTestCubit({
     required this.postQuizUsecase,
+    required this.getProgramUsersUsecase,
+    required this.assignUsersToQuizUsecase,
     required this.regenerateQuizUsecase,
   }) : super(CreateNewTestInitial());
   static CreateNewTestCubit get(context) => BlocProvider.of(context);
@@ -88,6 +95,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
 
   changeCheckBoxVal(int btnNum) {
     checked[btnNum] = !checked[btnNum];
+    ;
     emit(CheckBoxValState());
   }
 
@@ -98,6 +106,86 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   String updateProgramTitle(String title) {
     programTitleConrtoller.text = title;
     return programTitle = title;
+  }
+
+  GetProgramUsersEntities? getProgramUsersEntities;
+  GetProgramUsersUsecase getProgramUsersUsecase;
+  bool getProgramUsersLoader = false;
+  void getProgramUsers() async {
+    getProgramUsersLoader = true;
+    emit(GetProgramUsersLoadingState());
+    final res = await getProgramUsersUsecase.call(
+      parameter: GetProgramUsersParameters(programId: programId ?? -1),
+    );
+    res.fold(
+      (l) {
+        getProgramUsersLoader = false;
+        emit(GetProgramUsersErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getProgramUsersLoader = false;
+        getProgramUsersEntities = r;
+        emit(GetProgramUsersSuccessState());
+      },
+    );
+  }
+
+  List<int> selectedUsersIds = [];
+  void selectUser(int userId) {
+    if (selectedUsersIds.contains(userId)) {
+      log("removed user id => $userId");
+      selectedUsersIds.remove(userId);
+    } else {
+      log("added user id => $userId");
+      selectedUsersIds.add(userId);
+    }
+    log("$selectedUsersIds");
+    emit(SelectedUsersIdsState());
+  }
+
+  AssignUsersToQuizEntities? assignUsersToQuizEntities;
+  AssignUsersToQuizUsecase assignUsersToQuizUsecase;
+  bool assignUsersToQuizLoader = false;
+  void assignUsersToQuiz(BuildContext context) async {
+    assignUsersToQuizLoader = true;
+    emit(GetProgramUsersLoadingState());
+    final res = await assignUsersToQuizUsecase.call(
+      parameter: AssignUsersToQuizParameters(
+        data: AssignUsersToQuizToJson(
+          programId: programId ?? -1,
+          quizId: postQuizEntities?.id ?? -1,
+          userIds: selectedUsersIds,
+        ),
+      ),
+    );
+    res.fold(
+      (l) {
+        assignUsersToQuizLoader = false;
+        emit(GetProgramUsersErrorState(errorMessage: l.message));
+      },
+      (r) {
+        assignUsersToQuizLoader = false;
+        showAdaptiveDialog(
+          context: context,
+          builder: (context) => const CustomDialog(
+            title: "جاري مراجعة الأسئلة قبل النشر",
+            subTitle:
+                "يُرجى الانتظار حتى يتم التحقق من صحة جميع الأسئلة قبل نشر الاختبار.",
+            loader: true,
+          ),
+          barrierDismissible: true,
+        );
+        Future.delayed(const Duration(seconds: 2), () {
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            RoutePaths.layoutPath,
+            (route) => false,
+          );
+        });
+        assignUsersToQuizEntities = r;
+        emit(GetProgramUsersSuccessState());
+      },
+    );
   }
 
   //! ################# postQuiz ################
@@ -173,8 +261,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
     regenerateQuizLoader = true;
     emit(RegenerateQuizLoadingState());
     var res = await regenerateQuizUsecase.call(
-        parameter:
-            RegenerateQuizParamter(quizId: postQuizEntities?.id ?? -1));
+        parameter: RegenerateQuizParamter(quizId: postQuizEntities?.id ?? -1));
     res.fold(
       (l) {
         regenerateQuizLoader = false;

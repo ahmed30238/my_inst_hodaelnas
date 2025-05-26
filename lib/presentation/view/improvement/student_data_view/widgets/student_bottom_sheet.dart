@@ -64,6 +64,9 @@ Future<dynamic> studentBottomSheet(
                         return SizedBox(
                           height: 72.h,
                           child: CheckedBoxListTileItem(
+                            age: "",
+                            name: "",
+                            image: "",
                             onChanged: (p0) {
                               cubit.changeCheckBoxVal(index);
                             },

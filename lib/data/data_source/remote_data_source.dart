@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:dio/dio.dart';
@@ -13,6 +14,7 @@ import 'package:eazifly/data/models/chat_model/get_old_chats_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/destroy_availibilty_time_model.dart';
+import 'package:eazifly/data/models/details/get_program_users_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/get_availability_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
@@ -32,6 +34,7 @@ import 'package:eazifly/data/models/notification/read_notification_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
 import 'package:eazifly/data/models/payment_methods/get_instructor_payment_method_model.dart';
+import 'package:eazifly/data/models/quiz/assign_user_to_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
@@ -159,6 +162,12 @@ abstract class BaseRemoteDataSource {
   Future<GetMessagesModel> getMessages({
     required int chatId,
     required int offset,
+  });
+  Future<GetProgramUsersModel> getProgramUsers({
+    required int programId,
+  });
+  Future<AssignUserToQuizModel> assignUsersToQuiz({
+    required AssignUsersToQuizToJson data,
   });
   Future<GetSessionDetailsModel> getSessionDetails({
     required int sessionId,
@@ -1029,6 +1038,46 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetSessionDetailsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetProgramUsersModel> getProgramUsers({required int programId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getProgramUsers(programId: programId),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetProgramUsersModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<AssignUserToQuizModel> assignUsersToQuiz({
+    required AssignUsersToQuizToJson data,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.assignUsersToQuiz,
+      data: data.toJson(), // إرسال JSON مباشرة بدون FormData
+    );
+
+    if (response?.statusCode == 200) {
+      log("Response Data: ${response?.data}");
+      log("Sent JSON: ${jsonEncode(data.toJson())}");
+
+      return AssignUserToQuizModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(
