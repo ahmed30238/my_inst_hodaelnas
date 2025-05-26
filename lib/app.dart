@@ -65,8 +65,6 @@ class MyApp extends StatelessWidget {
         BlocProvider(
             create: (context) => ProgramsCubit(
                   getProgramsUseCase: sl(),
-                  getSessionsUsingProgramIdUsecase: sl(),
-                  getProgramQuizzesUsingProgramIdUsecase: sl(),
                 )),
         BlocProvider(
           create: (context) => LectureCubit(

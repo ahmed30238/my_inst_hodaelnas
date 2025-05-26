@@ -6,8 +6,11 @@ class EndPoints {
   static const makeFeedbackRead = "read/feedback";
   static const getAvailability = "availability/time";
   static const updateFcmToken = "update/fcm";
+  static const assignUsersToQuiz = "assign/users/to/quiz";
   static String getSessionDetails({required int sessionId}) =>
       "get/session/details/$sessionId";
+  static String getProgramUsers({required int programId}) =>
+      "get/program/users/$programId";
   static const postQuizWithNewQuestions = "quiz/store";
   static String getOldChats({required String type}) => "get/chats?type=$type";
   static String getMessages({required int chatId, required int offset}) =>

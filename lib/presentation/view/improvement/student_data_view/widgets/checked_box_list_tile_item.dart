@@ -17,6 +17,9 @@ class CheckedBoxListTileItem extends StatelessWidget {
   final double? mainTitleFontSize;
 
   final dynamic Function(bool?)? onChanged;
+  final String name;
+  final String age;
+  final String? image;
   final bool value;
   const CheckedBoxListTileItem({
     super.key,
@@ -26,6 +29,9 @@ class CheckedBoxListTileItem extends StatelessWidget {
     this.imageWidth,
     this.hPadding,
     this.text,
+    required this.name,
+    required this.age,
+    this.image,
     this.radius,
     this.subTitle,
     this.imageheight,
@@ -52,9 +58,9 @@ class CheckedBoxListTileItem extends StatelessWidget {
               subTitle: subTitle ?? 0.ph,
               verticalPadding: vPadding,
               radius: radius,
-              title: "محمد عصام المليجي",
-              image: "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png",
-              subTitleText: "Mohamed.mohamed@gmail.com",
+              title: name,
+              image: image,
+              subTitleText: age,
               subTitleFontSize: subTitleFontSize,
               imageContainerHeight: imageheight,
             ),

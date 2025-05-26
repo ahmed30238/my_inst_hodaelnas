@@ -27,18 +27,17 @@ class _TestScreenState extends State<TestScreen> {
     TestsAndDeliveryCubit cubit = TestsAndDeliveryCubit.get(context);
     return BlocBuilder(
       bloc: cubit,
-      builder: (context, state) => cubit.getHomeQuizzesEntities != null
+      builder: (context, state) => !cubit.getQuizzesLoader
           ? ListView.separated(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
                 var quiz = cubit.getHomeQuizzesEntities?.data!;
                 return InkWell(
-                  onTap: () async {
-                    await cubit.getQuiz(quizIndex: index);
+                  onTap: () {
                     if (mounted) {
                       Navigator.pushNamed(
-                        arguments: cubit,
+                        arguments: {"cubit": cubit, "quizId": quiz?[index].id},
                         context,
                         RoutePaths.examViewPath,
                       );
@@ -56,14 +55,14 @@ class _TestScreenState extends State<TestScreen> {
               separatorBuilder: (context, index) => 10.ph,
             )
           : SizedBox(
-            height: 600.h,
-            child: ListView.separated(
+              height: 600.h,
+              child: ListView.separated(
                 itemBuilder: (context, index) =>
                     const TestAndDeliveryScreenContainerShimmer(),
                 separatorBuilder: (context, index) => 10.ph,
                 itemCount: 4,
               ),
-          ),
+            ),
     );
   }
 }

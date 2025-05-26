@@ -82,8 +82,16 @@ class AppRouter {
           const SettingsView(),
         );
       case RoutePaths.viewAllStudents:
+        var arguments = settings.arguments as Map<String, dynamic>;
+        var cubit = arguments["cubit"] as ProgramDetailsCubit;
+        int programId = arguments["programId"] as int;
         return createRoute(
-          const ViewAllStudents(),
+          BlocProvider.value(
+            value: cubit,
+            child: ViewAllStudents(
+              programId: programId,
+            ),
+          ),
         );
       case RoutePaths.editProfile:
         var cubit = settings.arguments as AccountdataCubit;
@@ -185,8 +193,10 @@ class AppRouter {
         return createRoute(
           BlocProvider(
             create: (context) => ProgramDetailsCubit(
-              getProgramDetailsUsecase: sl(),
-            ),
+                getProgramDetailsUsecase: sl(),
+                getProgramUsersUsecase: sl(),
+                getSessionsUsingProgramIdUsecase: sl(),
+                getProgramQuizzesUsingProgramIdUsecase: sl()),
             child: ProgramDetailsView(
               programId: programId,
             ),
@@ -227,7 +237,10 @@ class AppRouter {
         return createRoute(
           BlocProvider(
             create: (context) => CreateNewTestCubit(
-                postQuizUsecase: sl(), regenerateQuizUsecase: sl()),
+              assignUsersToQuizUsecase: sl(),
+                getProgramUsersUsecase: sl(),
+                postQuizUsecase: sl(),
+                regenerateQuizUsecase: sl()),
             child: const CreateNewTest(),
           ),
         );
@@ -270,11 +283,15 @@ class AppRouter {
           const WorkingSchedule(),
         );
       case RoutePaths.examViewPath:
-        var cubit = settings.arguments as TestsAndDeliveryCubit;
+        var arguemtns = settings.arguments as Map<String, dynamic>;
+        var cubit = arguemtns['cubit'] as TestsAndDeliveryCubit;
+        int quizId = arguemtns['quizId'] as int;
         return createRoute(
           BlocProvider.value(
             value: cubit,
-            child: const ExamView(),
+            child: ExamView(
+              quizId: quizId,
+            ),
           ),
         );
       case RoutePaths.editWorkHours:

@@ -95,9 +95,13 @@ class _ProgramsViewState extends State<ProgramsView> {
                             model: cubit.getProgramEntities,
                             index: index,
                             onTap: () async {
-                              await cubit.fetchData(
-                                context: context,
-                                index: index,
+                              Navigator.pushNamed(
+                                arguments:
+                                    cubit.getProgramEntities?.data?[index].id ??
+                                        -1,
+                                // getProgramEntities?.data?[index].id ?? -1,
+                                context,
+                                RoutePaths.programDetails,
                               );
                             },
                             width: double.infinity,

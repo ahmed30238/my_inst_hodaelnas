@@ -4,6 +4,7 @@ import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
+import 'package:eazifly/data/models/quiz/assign_user_to_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
@@ -11,6 +12,7 @@ import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_fold
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/assign_payment_method_entities.dart';
+import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
 import 'package:eazifly/domain/entities/change_question_status_entities.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
@@ -29,6 +31,7 @@ import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
 import 'package:eazifly/domain/entities/get_program_details_entities.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
+import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/entities/get_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
@@ -168,4 +171,8 @@ abstract class BaseRepository {
       {required SendMessagesTojson data});
   Future<Either<Failure, GetOldChatsEntities>> getOldChats(
       {required String type});
+  Future<Either<Failure, GetProgramUsersEntities>> getProgramUsers(
+      {required int programId});
+  Future<Either<Failure, AssignUsersToQuizEntities>> assignUsersToQuiz(
+      {required AssignUsersToQuizToJson data});
 }

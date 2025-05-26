@@ -7,21 +7,44 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/program_details_controller/program_details_cubit.dart';
+import 'package:eazifly/presentation/controller/program_details_controller/program_details_state.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class ViewAllStudents extends StatelessWidget {
-  const ViewAllStudents({super.key});
+class ViewAllStudents extends StatefulWidget {
+  final int programId;
+  const ViewAllStudents({super.key, required this.programId});
+
+  @override
+  State<ViewAllStudents> createState() => _ViewAllStudentsState();
+}
+
+class _ViewAllStudentsState extends State<ViewAllStudents> {
+  late ProgramDetailsCubit cubit;
+  @override
+  void initState() {
+    cubit = ProgramDetailsCubit.get(context);
+    cubit.getProgramUsers(programId: widget.programId);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        leadingCustomWidth: 80.w,
-        mainTitle: "الرياضيات للصف السادس الإبتدائي",
-        leadingText: "عودة",
-        isCenterTitle: true,
-        onLeadinTap: () => back(context),
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(kToolbarHeight.h),
+        child: BlocBuilder(
+          bloc: cubit,
+          builder: (context, state) => CustomAppBar(
+            leadingCustomWidth: 80.w,
+            mainTitle: "الرياضيات للصف السادس الإبتدائي",
+            leadingText: "عودة",
+            isCenterTitle: true,
+            onLeadinTap: () => back(context),
+          ),
+        ),
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -34,17 +57,36 @@ class ViewAllStudents extends StatelessWidget {
             hintText: "أكتب للبحث",
           ),
           20.ph,
-          ListView.separated(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemBuilder: (context, index) => StudentItem(
-              age: "2",
-              image: "",
-              name: "ah",
-              nextDate: " dfgd",
-            ),
-            separatorBuilder: (context, index) => 8.ph,
-            itemCount: 8,
+          BlocBuilder<ProgramDetailsCubit, ProgramDetailsState>(
+            builder: (context, state) {
+              var studentList = cubit.getProgramUsersEntities?.data;
+
+              if (state is GetProgramUsersLoadingState) {
+                // عرض مؤشر تحميل أثناء انتظار البيانات
+                return const Center(child: CircularProgressIndicator());
+              }
+
+              // إذا لا توجد بيانات
+              if (studentList == null || studentList.isEmpty) {
+                return const Center(child: Text("لا يوجد طلاب حالياً"));
+              }
+
+              return ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  var student = studentList[index];
+                  return StudentItem(
+                    age: student.age ?? "",
+                    image: student.image ?? "",
+                    name: "${student.firstName} ${student.lastName}",
+                    nextDate: "",
+                  );
+                },
+                separatorBuilder: (context, index) => 8.ph,
+                itemCount: studentList.length,
+              );
+            },
           ),
         ],
       ),
@@ -102,27 +144,27 @@ class StudentItem extends StatelessWidget {
               ),
             ],
           ),
-          const Spacer(),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                "المحاضرة القادمة",
-                style: MainTextStyle.boldTextStyle(
-                  fontSize: 12,
-                  color: MainColors.grayTextColors,
-                ),
-              ),
-              8.ph,
-              Text(
-                nextDate,
-                style: MainTextStyle.boldTextStyle(
-                  fontSize: 14,
-                ),
-              ),
-            ],
-          ),
+          // const Spacer(),
+          // Column(
+          //   mainAxisAlignment: MainAxisAlignment.center,
+          //   crossAxisAlignment: CrossAxisAlignment.center,
+          //   children: [
+          //     Text(
+          //       "المحاضرة القادمة",
+          //       style: MainTextStyle.boldTextStyle(
+          //         fontSize: 12,
+          //         color: MainColors.grayTextColors,
+          //       ),
+          //     ),
+          //     8.ph,
+          //     Text(
+          //       nextDate,
+          //       style: MainTextStyle.boldTextStyle(
+          //         fontSize: 14,
+          //       ),
+          //     ),
+          //   ],
+          // ),
         ],
       ),
     );

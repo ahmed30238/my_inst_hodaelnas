@@ -44,7 +44,7 @@ class _StudentDataViewState extends State<StudentDataView>
   Widget build(BuildContext context) {
     List<Widget> screens = [
       TimeTable(
-        model: HomePageCubit.get(context).model,
+        model: HomePageCubit.get(context).model!,
       ),
       StatsArea(
         chartData: chartData,
@@ -100,7 +100,9 @@ class _StudentDataViewState extends State<StudentDataView>
                 16.ph,
                 const StudentStats(),
                 16.ph,
-                const ParticpatingStudentContainer(),
+                const ParticpatingStudentContainer(
+                  programId: 1, //TODO Example program ID, replace with actual
+                ),
                 16.ph,
                 BlocBuilder<StudentDataCubit, StudentDataState>(
                   builder: (context, state) {

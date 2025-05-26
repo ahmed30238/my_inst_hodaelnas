@@ -47,6 +47,9 @@ class ChosenStudentsForExamBody extends StatelessWidget {
                 cubit.checked.add(false);
               }
               return CheckedBoxListTileItem(
+                age: "",
+                name: "df",
+                image: "",
                 areaHeight: 59.h,
                 vPadding: 0,
                 hPadding: 8.pw,
