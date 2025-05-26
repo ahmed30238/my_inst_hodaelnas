@@ -10,7 +10,6 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
-import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/view/chat/messages_screen/widgets/message_item.dart';
 import 'package:eazifly/presentation/view/chat/messages_screen/widgets/writing_message_area.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
@@ -92,76 +91,6 @@ class _DmViewState extends State<DmView> {
                   color: MainColors.lightGray,
                 ),
                 40.ph,
-                // Expanded(
-                //   child: StreamBuilder<List<MessageUIModel>>(
-                //     stream: cubit.messagesStream,
-                //     initialData: cubit.uiMessages,
-                //     builder: (context, snapshot) {
-                //       // if (state is GetMesssagesLoadingState &&
-                //       //     snapshot.data == null) {
-                //       //   return const Center(child: CircularProgressIndicator());
-                //       // }
-                //       // if (state is GetMessagesErrorState &&
-                //       //     (snapshot.data == null || snapshot.data!.isEmpty)) {
-                //       //   return Center(
-                //       //     child: Column(
-                //       //       mainAxisAlignment: MainAxisAlignment.center,
-                //       //       children: [
-                //       //         Text(state.errorMessage),
-                //       //         const SizedBox(height: 8),
-                //       //         ElevatedButton(
-                //       //           onPressed: () => cubit.getMessages(
-                //       //               isInitial: true, chatId: widget.chatId),
-                //       //           child: const Text("Retry"),
-                //       //         ),
-                //       //       ],
-                //       //     ),
-                //       //   );
-                //       // }
-
-                //       final messages = snapshot.data ?? [];
-                //       log("StreamBuilder rebuilding with ${messages.length} messages");
-
-                //       return ListView.builder(
-                //         shrinkWrap: true,
-                //         reverse: true,
-                //         physics: const BouncingScrollPhysics(),
-                //         controller: cubit.scrollController,
-                //         padding: const EdgeInsets.symmetric(vertical: 16),
-                //         itemCount: messages.length + (cubit.hasMore ? 1 : 0),
-                //         itemBuilder: (context, index) {
-                //           if (index == messages.length) {
-                //             // Show bottom loader when more data is available
-                //             return const Padding(
-                //               padding: EdgeInsets.all(8.0),
-                //               child: Center(child: CircularProgressIndicator()),
-                //             );
-                //           }
-                //           bool isLastElement = index == 0;
-                //           final message = messages[index];
-                //           log("building message: ${message.message.message}");
-
-                //           return TextMessageItem(
-                //             isLastMesage: isLastElement,
-                //             messageModel: Message(
-                //               type: MessageTypeEnum.text,
-                //               content: message.message.message ?? "",
-                //               isSender:
-                //                   message.message.senderType == "Instructor",
-                //             ),
-                //             messageSenderAvatar:
-                //                 message.message.senderType == "Instructor"
-                //                     ? loginData.image ?? ""
-                //                     : cubit.studentsEntities?.data?[0].student
-                //                             ?.image ??
-                //                         "",
-                //           );
-                //         },
-                //       );
-                //     },
-                //   ),
-                // ),
-
                 Expanded(
                   child: BlocBuilder<ChatsCubit, ChatsState>(
                     builder: (context, state) {
@@ -224,26 +153,6 @@ class _DmViewState extends State<DmView> {
                     },
                   ),
                 ),
-
-                // 10.ph,
-                // BlocBuilder(
-                //   bloc: cubit,
-                //   builder: (context, state) => cubit.isRecording
-                //       ? const Text("recording...")
-                //       : const Text("stopped"),
-                // ),
-                // // if (!cubit.isRecording && cubit.recordPath != null)
-                // ElevatedButton(
-                //   onPressed: () {
-                //     cubit.isPlaying ? cubit.stopAudio() : cubit.playAudio();
-                //   },
-                //   child: BlocBuilder(
-                //     bloc: cubit,
-                //     builder: (context, state) => Text(
-                //       cubit.isPlaying ? "playing ..." : "Not Playing",
-                //     ),
-                //   ),
-                // ),
               ],
             ),
           ),

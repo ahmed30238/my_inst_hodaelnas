@@ -24,11 +24,11 @@ class ScheduleDayItemShimmer extends StatelessWidget {
         ),
         8.pw,
         SizedBox(
-          height: 600.h,
+          height: 50.h,
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: List.generate(
-              7,
+              1,
               (index) => const ScheduleRowShimmer(),
             ),
           ),

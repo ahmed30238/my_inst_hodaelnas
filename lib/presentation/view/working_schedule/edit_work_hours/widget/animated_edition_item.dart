@@ -71,24 +71,19 @@ class AnimatedEditionItem extends StatelessWidget {
                                   cubit.dayAppointmentList[dayIndex][index];
                               return cubit.dayAppointmentList[dayIndex].map(
                                 (e) {
+                                  bool hasOverLap =
+                                      TimeSlotValidator.hasOverlap(
+                                    currentIndex: index,
+                                    existingAppointments:
+                                        cubit.dayAppointmentList[dayIndex],
+                                    newStartTime: e.startTime ?? "",
+                                    newEndTime: e.endTime ?? "",
+                                  );
+                                  cubit.updateOverLap(hasOverLap);
                                   log(WeekDaysEnum
                                       .values[dayIndex].requestValue);
-                                  // log("current appointment ${currentAppointment.startTime} ${currentAppointment.endTime}"
-                                  // cubit.fillAvailability(
-                                  //     day: WeekDaysEnum
-                                  //         .values[dayIndex].requestValue,
-                                  //     dayIndex: dayIndex,
-                                  //     startTime: e.startTime ?? "",
-                                  //     endTime: e.endTime ?? "");
                                   return ScheduleRow(
-                                    overlapValidation:
-                                        TimeSlotValidator.hasOverlap(
-                                      currentIndex: index,
-                                      existingAppointments:
-                                          cubit.dayAppointmentList[dayIndex],
-                                      newStartTime: e.startTime ?? "",
-                                      newEndTime: e.endTime ?? "",
-                                    ),
+                                    overlapValidation: hasOverLap,
                                     isValid: timeDiffValidation(
                                         startTime:
                                             currentAppointment.startTime ?? "",

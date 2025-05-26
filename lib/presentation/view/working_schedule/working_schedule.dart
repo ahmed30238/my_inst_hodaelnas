@@ -1,6 +1,10 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/enums/week_days_enum.dart';
+import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
@@ -48,14 +52,28 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
 
   @override
   void didPopNext() {
-    refreshData();
+    if (WorkingScheduleCubit.get(context).dayAppointmentList.isNotEmpty) {
+      refreshData();
+    } else {
+      log("Empty");
+    }
     super.didPopNext();
   }
 
   void refreshData() {
-    setState(() {});
-    WorkingScheduleCubit.get(context).sendAvailabilityData();
-    // WorkingScheduleCubit.get(context).dayAppointmentList;
+    var cubit = WorkingScheduleCubit.get(context);
+
+    // تحقق أولًا أن الليستة غير فاضية
+    if (cubit.dayAppointmentList.every((day) => day.isEmpty)) {
+      log("لن يتم إرسال أي بيانات لأن الليستة فارغة");
+      delightfulToast(message: "لم يتم تعديل أي مواعيد", context: context);
+      return;
+    }
+
+    // إذا الليستة تحتوي بيانات، أرسلها
+    cubit.sendAvailabilityData();
+    cubit.getAvailability();
+
     print('يتم تحديث البيانات الآن');
   }
 
@@ -78,6 +96,8 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
                   // نفّذ اللوجيك هنا عند العودة
                   refreshData();
                   print('تم العودة مع تحديث البيانات');
+                } else {
+                  log("empty");
                 }
               },
             ),
@@ -96,34 +116,41 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
       ),
       body: BlocBuilder(
         bloc: cubit,
-        builder: (context, state) => cubit.getAvailablityEntities == null
+        builder: (context, state) => cubit.getAvailabilityLoading
             ? ListView.separated(
                 padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
                 itemBuilder: (context, index) {
                   return const ScheduleDayItemShimmer();
                 },
-                separatorBuilder: (context, index) =>
-                    const SeparatedWidget(verticalPadding: 0),
-                itemCount: 1
-                // weekDaysList.length,
-                )
+                separatorBuilder: (context, index) => 10.ph,
+                itemCount: 7)
             : ListView.separated(
                 padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
                 itemBuilder: (context, index) {
-                  var availabilityItem =
-                      cubit.getAvailablityEntities?.data?.friday;
-                  var availabilityList = cubit.getAvailablityEntities?.data;
+                  final availabilityData = cubit.getAvailablityEntities?.data;
+
+                  final daysMap = {
+                    "Saturday": availabilityData?.saturday,
+                    "Sunday": availabilityData?.sunday,
+                    "Monday": availabilityData?.monday,
+                    "Tuesday": availabilityData?.tuesday,
+                    "Wednesday": availabilityData?.wednesday,
+                    "Thursday": availabilityData?.thursday,
+                    "Friday": availabilityData?.friday,
+                  };
+
+                  final daysList = daysMap.entries.toList();
+                  final slots = daysList[index].value ?? [];
+
                   return ScheduleDayItem(
-                    noDates: availabilityList?.friday?.isEmpty,
+                    noDates: slots.isEmpty,
                     availableDates: List.generate(
-                      availabilityList?.friday?.length ?? 0,
-                      (index) => ScheduleRow(
-                        index: index,
+                      slots.length,
+                      (i) => ScheduleRow(
+                        index: i,
                         isditable: false,
-                        startTime:
-                            availabilityItem?[index].startTime?.substring(0, 5),
-                        endTime:
-                            availabilityItem?[index].endTime?.substring(0, 5),
+                        startTime: slots[i].startTime?.substring(0, 5),
+                        endTime: slots[i].endTime?.substring(0, 5),
                         dayIndex: index,
                         isValid: true,
                         overlapValidation: false,
@@ -135,9 +162,9 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
                 },
                 separatorBuilder: (context, index) =>
                     const SeparatedWidget(verticalPadding: 0),
-                itemCount: 1
+                itemCount: WeekDaysEnum.values.length,
                 // cubit.getAvailablityEntities?.data?.length ?? 0
-                ),
+              ),
       ),
     );
   }
