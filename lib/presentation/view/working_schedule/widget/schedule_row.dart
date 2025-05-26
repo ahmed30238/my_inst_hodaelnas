@@ -34,6 +34,8 @@ class ScheduleRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var cubit = WorkingScheduleCubit.get(context);
+    cubit.updateOverLap(overlapValidation);
+
     return Padding(
       padding: EdgeInsets.only(bottom: 8.h),
       child: Column(
