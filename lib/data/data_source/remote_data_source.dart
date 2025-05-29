@@ -1,11 +1,16 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/network/end_points.dart';
 import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
+import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
+import 'package:eazifly/data/models/auth/change_password_model.dart';
+import 'package:eazifly/data/models/auth/update_profile_model.dart';
+import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
 import 'package:eazifly/data/models/balance/get_my_requests_model.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_model.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
@@ -28,7 +33,7 @@ import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.d
 import 'package:eazifly/data/models/home/get_user_session/get_user_session.dart';
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
-import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/notification/get_latest_notification_model.dart';
 import 'package:eazifly/data/models/notification/read_notification_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_model.dart';
@@ -55,7 +60,7 @@ import 'package:eazifly/data/models/sessions/assignment/update_assignment.dart';
 import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_to_cancel_session.dart';
-import 'package:eazifly/data/models/update_fcm_token_model.dart';
+import 'package:eazifly/data/models/auth/update_fcm_token_model.dart';
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/user/feedback_models/make_feedback_read/make_feedback_read.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
@@ -177,6 +182,12 @@ abstract class BaseRemoteDataSource {
   });
   Future<GetOldChatsModel> getOldChats({
     required String type,
+  });
+  Future<ChangePasswordModel> changePassword({
+    required ChangePasswordTojson data,
+  });
+  Future<UpdateProfileModel> updateProfile({
+    required UpdateProfileTojson data,
   });
 }
 
@@ -1084,6 +1095,86 @@ class RemoteDataSource extends BaseRemoteDataSource {
           response?.data,
         ),
       );
+    }
+  }
+
+  @override
+  Future<ChangePasswordModel> changePassword(
+      {required ChangePasswordTojson data}) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.changePassword,
+      data: FormData.fromMap(data.toJson()), // إرسال JSON مباشرة بدون FormData
+    );
+
+    if (response?.statusCode == 200) {
+      return ChangePasswordModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<UpdateProfileModel> updateProfile(
+      {required UpdateProfileTojson data}) async {
+    try {
+      FormData formData = FormData();
+
+      // إضافة جميع الحقول النصية
+      formData.fields.addAll([
+        MapEntry("age", data.age),
+        MapEntry("whats_app", data.whatsApp),
+        MapEntry("address", data.address),
+        MapEntry("email", data.email),
+        MapEntry("phone", data.phone),
+        MapEntry("reason", data.reason),
+        MapEntry("name_en", data.nameEn),
+        MapEntry("name_ar", data.nameAr),
+      ]);
+
+      // إضافة الصورة إذا كانت موجودة
+      if (data.image != null && data.image!.isNotEmpty) {
+        final File imageFile = File(data.image!);
+        if (await imageFile.exists()) {
+          formData.files.add(
+            MapEntry(
+              "image",
+              await MultipartFile.fromFile(
+                data.image!,
+                filename: data.image!.split('/').last,
+              ),
+            ),
+          );
+          log('Profile image added to FormData: ${data.image!.split('/').last}');
+        } else {
+          throw Exception(
+              'Profile image file does not exist at path: ${data.image}');
+        }
+      }
+
+      log('UpdateProfile FormData fields: ${formData.fields.length}');
+      log('UpdateProfile FormData files: ${formData.files.length}');
+
+      var response = await NetworkCall().post(
+        path: EndPoints.updateProfile, // استبدل بالـ endpoint الصحيح
+        data: formData, // استخدم formData بدلاً من data.toJson()
+        isMultipart: true,
+      );
+
+      if (response?.statusCode == 200) {
+        return UpdateProfileModel.fromJson(response?.data);
+      } else {
+        log('UpdateProfile Error response: ${response?.data}');
+        throw ServerException(
+          errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        );
+      }
+    } catch (e) {
+      log('Error in updateProfile remote: $e');
+      rethrow;
     }
   }
 }

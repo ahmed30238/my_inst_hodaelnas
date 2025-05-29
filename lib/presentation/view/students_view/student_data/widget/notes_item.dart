@@ -6,7 +6,7 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:flutter/material.dart';

@@ -4,6 +4,7 @@ import "package:eazifly/data/repo/repo.dart";
 import "package:eazifly/domain/base_repo/repo.dart";
 import "package:eazifly/domain/use_cases/assign_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/assign_users_to_quiz_usecase.dart";
+import "package:eazifly/domain/use_cases/change_password_usecase.dart";
 import "package:eazifly/domain/use_cases/change_question_status_usecase.dart";
 import "package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart";
 import "package:eazifly/domain/use_cases/get_assignment_details_usecase.dart";
@@ -45,6 +46,7 @@ import "package:eazifly/domain/use_cases/regenerate_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/send_messages_usecase.dart";
 import "package:eazifly/domain/use_cases/show_user_profile_usecase.dart";
 import "package:eazifly/domain/use_cases/update_fcm_token_usecase.dart";
+import "package:eazifly/domain/use_cases/update_profile_usecase.dart";
 import "package:eazifly/domain/use_cases/update_question_usecase.dart";
 import "package:eazifly/domain/use_cases/update_session_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/usecases.dart";
@@ -135,6 +137,8 @@ class ServiceLocator {
         () => GetProgramUsersUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => AssignUsersToQuizUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => ChangePasswordUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => UpdateProfileUsecase(baseRepository: sl()));
 
     //! Firebase Crashlytics
     sl.registerLazySingleton(() => FirebaseCrashlytics.instance);

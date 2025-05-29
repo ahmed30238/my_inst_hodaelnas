@@ -7,6 +7,8 @@ class EndPoints {
   static const getAvailability = "availability/time";
   static const updateFcmToken = "update/fcm";
   static const assignUsersToQuiz = "assign/users/to/quiz";
+  static const changePassword = "change/password";
+  static const updateProfile = "update/profile";
   static String getSessionDetails({required int sessionId}) =>
       "get/session/details/$sessionId";
   static String getProgramUsers({required int programId}) =>

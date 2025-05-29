@@ -3,6 +3,7 @@ import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
+import 'package:eazifly/presentation/controller/change_password/change_password_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_delivery/createnewdelivery_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
@@ -20,6 +21,7 @@ import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
 import 'package:eazifly/presentation/view/account_data/edit_profile_view/edit_profile_view.dart';
 import 'package:eazifly/presentation/view/auth/insert_phone_number/insert_phone_number.dart';
 import 'package:eazifly/presentation/view/auth/login/login.dart';
+import 'package:eazifly/presentation/view/change_password/change_password.dart';
 import 'package:eazifly/presentation/view/chat/chats_view.dart';
 import 'package:eazifly/presentation/view/chat/messages_screen/dm_view.dart';
 import 'package:eazifly/presentation/view/create_new_delivery/create_new_delivery.dart';
@@ -117,13 +119,24 @@ class AppRouter {
       case RoutePaths.accountDataPath:
         return createRoute(
           BlocProvider(
-            create: (context) => AccountdataCubit(),
+            create: (context) => AccountdataCubit(
+              updateProfileUsecase: sl(),
+            ),
             child: const AccountData(),
           ),
         );
       case RoutePaths.aboutAppPath:
         return createRoute(
           const AboutApp(),
+        );
+      case RoutePaths.changePassword:
+        return createRoute(
+          BlocProvider(
+            create: (context) => ChangePasswordCubit(
+              changePasswordUsecase: sl(),
+            ),
+            child: const ChangePasswordView(),
+          ),
         );
       case RoutePaths.appointmentsPath:
         return createRoute(
@@ -237,7 +250,7 @@ class AppRouter {
         return createRoute(
           BlocProvider(
             create: (context) => CreateNewTestCubit(
-              assignUsersToQuizUsecase: sl(),
+                assignUsersToQuizUsecase: sl(),
                 getProgramUsersUsecase: sl(),
                 postQuizUsecase: sl(),
                 regenerateQuizUsecase: sl()),

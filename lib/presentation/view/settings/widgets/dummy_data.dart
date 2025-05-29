@@ -8,6 +8,7 @@ List<String> settingsScreensPaths = [
   RoutePaths.notificationPath,
   RoutePaths.settingsPath,
   RoutePaths.aboutAppPath,
+  RoutePaths.changePassword,
 ];
 
 
@@ -26,4 +27,5 @@ List<SettingItemModel> settingsItemsList = [
   SettingItemModel(icon: MyImages.walletMinus, label: "الاشعارات"),
   SettingItemModel(icon: MyImages.walletMinus, label: "الاعدادات"),
   SettingItemModel(icon: MyImages.walletMinus, label: "عن التطبيق"),
+  SettingItemModel(icon: MyImages.walletMinus, label: "تغيير كلمة المرور"),
 ];

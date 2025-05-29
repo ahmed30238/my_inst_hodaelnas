@@ -12,6 +12,7 @@ class RoutePaths {
   static const circularLoading = "circularLoading";
   static const aboutAppPath = "aboutAppPath";
   static const splashScreen = "splashScreen";
+  static const changePassword = "changePassword";
   static const voiceMessageWidget = "voiceMessageWidget";
   static const improvementPath = "improvementPath";
   static const studentDataViewPath = "studentDataViewPath";

@@ -4,7 +4,7 @@ import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
-import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
 import 'package:eazifly/domain/entities/assign_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/get_instructor_payment_method_entities.dart';

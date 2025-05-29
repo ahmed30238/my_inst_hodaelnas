@@ -3,6 +3,11 @@ import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/data_source/remote_data_source.dart';
+import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
+import 'package:eazifly/data/models/auth/change_password_model.dart';
+import 'package:eazifly/data/models/auth/login_model.dart';
+import 'package:eazifly/data/models/auth/update_profile_model.dart';
+import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
@@ -15,7 +20,6 @@ import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.d
 import 'package:eazifly/data/models/home/get_user_session/get_user_session.dart';
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
-import 'package:eazifly/data/models/login_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
 import 'package:eazifly/data/models/quiz/assign_user_to_quiz_model.dart';
@@ -651,6 +655,28 @@ class Repositroy extends BaseRepository {
       {required AssignUsersToQuizToJson data}) async {
     final result = await baseRemoteDataSource.assignUsersToQuiz(data: data);
     try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ChangePasswordModel>> changePassword(
+      {required ChangePasswordTojson data}) async {
+    try {
+      final result = await baseRemoteDataSource.changePassword(data: data);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, UpdateProfileModel>> updateProfile(
+      {required UpdateProfileTojson data}) async {
+    try {
+      final result = await baseRemoteDataSource.updateProfile(data: data);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
