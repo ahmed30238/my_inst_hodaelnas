@@ -9,7 +9,7 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/presentation/view/layout/widgets/drawer.dart';
 import 'package:eazifly/presentation/view/settings/widgets/dummy_data.dart';
 import 'package:eazifly/presentation/view/settings/widgets/setting_item_widget.dart';
@@ -83,7 +83,7 @@ class _SettingsViewState extends State<SettingsView> {
           ),
           24.ph,
           ...List.generate(
-            6,
+            settingsItemsList.length,
             (index) => InkWell(
               onTap: index == 4
                   ? () {}

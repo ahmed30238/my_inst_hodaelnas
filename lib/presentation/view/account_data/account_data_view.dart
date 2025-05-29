@@ -10,7 +10,7 @@ import 'package:eazifly/core/network/handle_token.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/presentation/controller/settings/accountdata_cubit.dart';
 import 'package:eazifly/presentation/view/account_data/widgets/profile_image_widget.dart';
 import 'package:eazifly/presentation/view/account_data/widgets/user_name_text.dart';

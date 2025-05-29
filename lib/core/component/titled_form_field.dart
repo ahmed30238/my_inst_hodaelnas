@@ -22,11 +22,13 @@ class TitledFormFieldItem extends StatelessWidget {
   final String? formfieldEnText;
   final double? formFieldheight;
   final List<TextInputFormatter>? inputFormatters;
+  final bool? isSecured;
 
   final Widget? suffIcon;
   const TitledFormFieldItem({
     this.controller,
     super.key,
+    this.isSecured,
     this.enabled,
     this.keyboardType,
     this.validator,
@@ -81,31 +83,29 @@ class TitledFormFieldItem extends StatelessWidget {
           ],
         ),
         8.ph,
-        SizedBox(
-          // height: formFieldheight ?? 44.h,
-          child: CustomTextFormField(
-            keyboardType: keyboardType,
-            inputFormatters: inputFormatters,
-            enabledBorder: enabledBorder,
-            focusedBorder: focusedBorder,
-            border: border,
-            enabled: enabled,
-            controller: controller,
-            validator: validator,
-            maxLines: maxLines,
-            hintText: formfieldHintText,
-            suffixIconWidget: suffIcon ??
-                Padding(
-                  padding: EdgeInsets.only(left: 12.w),
-                  child: Text(
-                    formfieldEnText ?? '',
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: 12,
-                      color: enTextColor ?? MainColors.formFieldgrayTextColor,
-                    ),
+        CustomTextFormField(
+          isSecured: isSecured,
+          keyboardType: keyboardType,
+          inputFormatters: inputFormatters,
+          enabledBorder: enabledBorder,
+          focusedBorder: focusedBorder,
+          border: border,
+          enabled: enabled,
+          controller: controller,
+          validator: validator,
+          maxLines: maxLines,
+          hintText: formfieldHintText,
+          suffixIconWidget: suffIcon ??
+              Padding(
+                padding: EdgeInsets.only(left: 12.w),
+                child: Text(
+                  formfieldEnText ?? '',
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 12,
+                    color: enTextColor ?? MainColors.formFieldgrayTextColor,
                   ),
                 ),
-          ),
+              ),
         ),
       ],
     );

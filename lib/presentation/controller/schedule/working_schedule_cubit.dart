@@ -6,7 +6,7 @@ import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/enums/week_days_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
-import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';

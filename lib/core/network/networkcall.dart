@@ -11,7 +11,7 @@ import 'package:requests_inspector/requests_inspector.dart';
 class NetworkCall {
   final Dio _dio = Dio();
 
-  NetworkCall._(){
+  NetworkCall._() {
     _dio.interceptors.add(RequestsInspectorInterceptor());
   }
 
@@ -151,6 +151,7 @@ class NetworkCall {
     String? customizedToken,
     bool withHeaders = true,
     ResponseType? responseType,
+    bool isMultipart = false,
   }) async {
     Response? response;
     _dio.options.baseUrl = ApiConstance.apiUrl;
@@ -166,8 +167,9 @@ class NetworkCall {
                   HttpHeaders.authorizationHeader: 'Bearer $tokenFromMemory',
                 },
                 HttpHeaders.acceptHeader: 'application/json',
-                HttpHeaders.contentTypeHeader: 'application/json',
                 HttpHeaders.acceptLanguageHeader: "ar",
+                if (!isMultipart)
+                  HttpHeaders.contentTypeHeader: 'application/json',
               }
             : headers,
         responseType: responseType,

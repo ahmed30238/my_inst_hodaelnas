@@ -1,4 +1,4 @@
-import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class LoginEntities {

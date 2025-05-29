@@ -5,8 +5,9 @@ import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/titled_form_field.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
-import 'package:eazifly/data/models/login_model.dart';
+import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/presentation/controller/settings/accountdata_cubit.dart';
 import 'package:eazifly/presentation/view/account_data/widgets/profile_image_widget.dart';
 import 'package:eazifly/presentation/view/account_data/widgets/user_name_text.dart';
@@ -49,91 +50,121 @@ class _EditProfileState extends State<EditProfile> {
       body: Column(
         children: [
           Expanded(
-            child: ListView(
-              physics: const BouncingScrollPhysics(),
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              children: [
-                24.ph,
-                BlocBuilder(
-                  bloc: cubit,
-                  builder: (context, state) => ProfileImageWidget(
-                    decorationImage: DecorationImage(
-                      fit: BoxFit.cover,
-                      image: cubit.profileImage != null
-                          ? FileImage(
-                              cubit.profileImage!,
-                            )
-                          : NetworkImage(
-                              loginData.image ?? " ",
-                            ),
+            child: Form(
+              key: cubit.formKey,
+              child: ListView(
+                physics: const BouncingScrollPhysics(),
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                children: [
+                  24.ph,
+                  BlocBuilder(
+                    bloc: cubit,
+                    builder: (context, state) => ProfileImageWidget(
+                      decorationImage: DecorationImage(
+                        fit: BoxFit.cover,
+                        image: cubit.profileImage != null
+                            ? FileImage(
+                                cubit.profileImage!,
+                              )
+                            : NetworkImage(
+                                loginData.image ?? " ",
+                              ),
+                      ),
+                      onEditTap: () {
+                        cubit.pickProfileImageFroGallery();
+                      },
                     ),
-                    onEditTap: () {
-                      cubit.pickProfileImageFroGallery();
-                    },
                   ),
-                ),
-                18.ph,
-                UserNameText(name: loginData.nameEn ?? ""),
-                32.ph,
-                TitledFormFieldItem(
-                  controller: TextEditingController(text: loginData.nameAr),
-                  formfieldHintText: "محمد عصام المليجي",
-                  titleText: "إسم المستخدم بالعربية",
-                ),
-                16.ph,
-                TitledFormFieldItem(
-                  titleText: "إسم المستخدم بالإنجليزية",
-                  formfieldHintText: "",
-                  formfieldEnText: loginData.nameEn,
-                ),
-                16.ph,
-                TitledFormFieldItem(
-                  titleText: "البريد الالكتروني",
-                  formfieldHintText: "",
-                  formfieldEnText: "${loginData.phone}",
-                  iconWidget: const Icon(
-                    Icons.done_all_outlined,
-                    color: MainColors.blueMoreTextColor,
+                  18.ph,
+                  UserNameText(name: loginData.nameEn ?? ""),
+                  32.ph,
+                  TitledFormFieldItem(
+                    controller: cubit.nameArController,
+                    validator: customValidation,
+                    formfieldHintText: "محمد عصام المليجي",
+                    titleText: "إسم المستخدم بالعربية",
                   ),
-                ),
-                16.ph,
-                const TitledFormFieldItem(
-                  titleText: "كلمة المرور القديمة",
-                  iconWidget: Icon(
-                    Icons.done_all_outlined,
-                    color: MainColors.blueMoreTextColor,
+                  16.ph,
+                  TitledFormFieldItem(
+                    titleText: "إسم المستخدم بالإنجليزية",
+                    validator: customValidation,
+                    formfieldHintText: "",
+                    controller: cubit.nameEnController,
+                    // formfieldEnText: loginData.nameEn,
                   ),
-                  formfieldHintText: "*****",
-                ),
-                16.ph,
-                const TitledFormFieldItem(
-                  titleText: "كلمة المرور الجديدة",
-                  iconWidget: Icon(
-                    Icons.done_all_outlined,
-                    color: MainColors.blueMoreTextColor,
+                  16.ph,
+                  TitledFormFieldItem(
+                    titleText: "رقم التليفون",
+                    controller: cubit.phoneController,
+                    validator: customValidation,
+                    formfieldHintText: "",
+                    // formfieldEnText: "${loginData.phone}",
+                    iconWidget: 0.ph,
                   ),
-                  formfieldHintText: "*****",
-                ),
-                16.ph,
-                const TitledFormFieldItem(
-                  titleText: " تأكيد كلمة المرور",
-                  iconWidget: Icon(
-                    Icons.done_all_outlined,
-                    color: MainColors.blueMoreTextColor,
+                  16.ph,
+                  TitledFormFieldItem(
+                    titleText: "whats app",
+                    controller: cubit.whatsAppController,
+                    validator: customValidation,
+                    formfieldHintText: "",
+                    // formfieldEnText: "${loginData.phone}",
+                    iconWidget: 0.ph,
                   ),
-                  formfieldHintText: "*****",
-                ),
-              ],
+                  16.ph,
+                  TitledFormFieldItem(
+                    titleText: "age",
+                    formfieldHintText: "",
+                    controller: cubit.ageController,
+                    validator: customValidation,
+                    // formfieldEnText: "${loginData.phone}",
+                    iconWidget: 0.ph,
+                  ),
+                  16.ph,
+                  TitledFormFieldItem(
+                    titleText: "email",
+                    formfieldHintText: "",
+                    controller: cubit.emailController,
+                    validator: customValidation,
+                    iconWidget: 0.ph,
+                  ),
+                  16.ph,
+                  TitledFormFieldItem(
+                    titleText: "reason",
+                    formfieldHintText: "",
+                    controller: cubit.reasonController,
+                    validator: customValidation,
+                    iconWidget: 0.ph,
+                  ),
+                  16.ph,
+                  TitledFormFieldItem(
+                    titleText: "address",
+                    validator: customValidation,
+                    formfieldHintText: "",
+                    controller: cubit.addressController,
+                    iconWidget: 0.ph,
+                  ),
+                ],
+              ),
             ),
           ),
           40.ph,
-          CustomElevatedButton(
-            text: "تعديل",
-            onPressed: () {},
-            color: MainColors.blueTextColor,
-            radius: 16.r,
-            height: 48.h,
-            width: 343.w,
+          BlocBuilder(
+            bloc: cubit,
+            builder: (context, state) => CustomElevatedButton(
+              text: "تعديل",
+              onPressed: cubit.updateProfileLoader
+                  ? () {}
+                  : () {
+                      cubit.updateProfile();
+                    },
+              color: MainColors.blueTextColor,
+              radius: 16.r,
+              height: 48.h,
+              width: 343.w,
+              child: cubit.updateProfileLoader
+                  ? const CircularProgressIndicator.adaptive()
+                  : null,
+            ),
           ),
           32.ph,
         ],

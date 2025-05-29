@@ -1,5 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
+import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
+import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
@@ -13,6 +15,7 @@ import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/assign_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
+import 'package:eazifly/domain/entities/change_password_entities.dart';
 import 'package:eazifly/domain/entities/change_question_status_entities.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
@@ -56,6 +59,7 @@ import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
 import 'package:eazifly/domain/entities/send_messages_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
+import 'package:eazifly/domain/entities/update_profile_entities.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
 import 'package:eazifly/domain/entities/update_session_assignment_entities.dart';
 
@@ -175,4 +179,8 @@ abstract class BaseRepository {
       {required int programId});
   Future<Either<Failure, AssignUsersToQuizEntities>> assignUsersToQuiz(
       {required AssignUsersToQuizToJson data});
+  Future<Either<Failure, ChangePasswordEntity>> changePassword(
+      {required ChangePasswordTojson data});
+  Future<Either<Failure, UpdateProfileEntity>> updateProfile(
+      {required UpdateProfileTojson data});
 }
