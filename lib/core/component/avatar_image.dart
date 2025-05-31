@@ -14,6 +14,7 @@ class AvatarImage extends StatelessWidget {
   final Color borderColor;
   final Widget? child;
   final String fallbackAssetPath;
+  final BoxFit? fit;
 
   const AvatarImage({
     super.key,
@@ -25,8 +26,8 @@ class AvatarImage extends StatelessWidget {
     this.borderWidth = 0,
     this.borderColor = Colors.transparent,
     this.child,
-    this.fallbackAssetPath =
-        MyImages.persona, // تأكد من وجودها
+    this.fallbackAssetPath = MyImages.persona, // تأكد من وجودها
+    this.fit,
   });
 
   @override
@@ -48,9 +49,8 @@ class AvatarImage extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           CachedNetworkImage(
-            imageUrl: imageUrl ??
-                "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png",
-            fit: BoxFit.cover,
+            imageUrl: imageUrl ?? "",
+            fit: fit ?? BoxFit.cover,
             placeholder: (context, url) =>
                 const Center(child: CircularProgressIndicator(strokeWidth: 2)),
             errorWidget: (context, url, error) => Image.asset(

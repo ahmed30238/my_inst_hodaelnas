@@ -39,7 +39,6 @@ class DetailsRowWidget extends StatelessWidget {
                 children: [
                    StudentTitle(
                     image: image,
-
                     name: name,
                     age: age,
                    ),

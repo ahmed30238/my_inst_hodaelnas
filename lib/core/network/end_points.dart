@@ -9,6 +9,7 @@ class EndPoints {
   static const assignUsersToQuiz = "assign/users/to/quiz";
   static const changePassword = "change/password";
   static const updateProfile = "update/profile";
+  static const getRequestToCancelSession = "get/requests/cancel/session";
   static String getSessionDetails({required int sessionId}) =>
       "get/session/details/$sessionId";
   static String getProgramUsers({required int programId}) =>

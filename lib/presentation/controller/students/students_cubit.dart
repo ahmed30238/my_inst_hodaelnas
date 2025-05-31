@@ -1,8 +1,5 @@
 // import 'package:eazifly/presentation/controller/student_data_controller/student_data_state.dart';
-import 'dart:developer';
-
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
-import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
@@ -18,84 +15,100 @@ import 'package:eazifly/domain/use_cases/get_user_sessions_usecase.dart';
 import 'package:eazifly/domain/use_cases/make_feedback_read_usecase.dart';
 import 'package:eazifly/domain/use_cases/show_user_profile_usecase.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
-import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
-import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/deliveries_body.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/exam_body.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/notes_body.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/report_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:quick_log/quick_log.dart';
 
 class StudentsCubit extends Cubit<StudentsState> {
-  StudentsCubit(
-      {required this.getMyStudentsUsecase,
-      required this.showUserProfileUsecase,
-      required this.getUserFeedbackUsecase,
-      required this.getUserSessionUsecase,
-      required this.getStudentAssignmentUsecase,
-      required this.getUserQuizzesUsecase,
-      required this.makeFeedbackReadUsecase})
-      : super(StudentsInitial());
-  static StudentsCubit get(context) => BlocProvider.of(context);
-   TabController? controller;
-  List<bool> isReadNote = [];
+  StudentsCubit({
+    required this.getMyStudentsUsecase,
+    required this.showUserProfileUsecase,
+    required this.getUserFeedbackUsecase,
+    required this.getUserSessionUsecase,
+    required this.getStudentAssignmentUsecase,
+    required this.getUserQuizzesUsecase,
+    required this.makeFeedbackReadUsecase,
+  }) : super(StudentsInitial());
 
-  void initController(TickerProvider vsync) {
-    controller = TabController(length: tabs.length, vsync: vsync)
-      ..addListener(
-        () {
-          if (controller!.indexIsChanging) {
-            emit(InitControllerState());
-            //todo do something
-          }
-        },
-      );
-  }
+  static StudentsCubit get(BuildContext context) => BlocProvider.of(context);
 
+  // Dependencies
+  final GetMyStudentsUsecase getMyStudentsUsecase;
+  final ShowUserProfileUsecase showUserProfileUsecase;
+  final GetUserFeedbackUsecase getUserFeedbackUsecase;
+  final GetUserSessionsUsecase getUserSessionUsecase;
+  final GetStudentAssignmentUsecase getStudentAssignmentUsecase;
+  final GetUserQuizzesUsecase getUserQuizzesUsecase;
+  final MakeFeedbackReadUsecase makeFeedbackReadUsecase;
+
+  // Controllers
+  TabController? controller;
   late SlidableController slidablecontroller;
-  void initslidablecontroller(TickerProvider vsync) {
-    slidablecontroller = SlidableController(vsync);
-  }
 
-  Future<void> openSlidable() async {
-    await slidablecontroller.openTo(.3);
-  }
+  // States
+  List<bool> isReadNote = [];
+  bool isNextLect = false;
 
-  Future<void> closeSlidable() async {
-    await slidablecontroller.close();
-  }
+  // Loaders
+  bool getSessionsLoader = false;
+  bool getStudentsLoader = false;
+  bool getUserProfileLoader = false;
+  bool getQuizzesLoader = false;
+  bool getAssignmentLoader = false;
+  bool getFeedbackLoader = false;
+  bool makeFeedbackReadLoader = false;
 
-  List<Widget> screens(BuildContext context) {
-    List<Widget> screens = [
-      StatsArea(
-        chartData: chartData,
-        gradientColors: gradientColors,
-      ),
-      TimeTable(
-        separatorPadding: 8.h,
-        model: StudentsCubit.get(context).getUserSessionsEntities!,
-      ),
-      const ExamBodyWidget(),
-      const DeliveriesBodyWidget(),
-      const ReportBody(),
-      const NotesBodyWidget(),
-    ];
-    return screens;
-  }
-
+  // Data
   var tabs = [
     "الإحصائيات",
     "المواعيد",
     "الإمتحانات",
     "التسليمات",
     "التقارير",
-    "ملاحظات",
+    "ملاحظات"
   ];
-  bool isNextLect = false;
+  GetMyStudentsEntities? studentsEntities;
+  ShowUserProfileEntities? userProfileEntities;
+  GetUserFeedbackEntities? getUserFeedbackEntities;
+  GetMySessionsEntities? getUserSessionsEntities;
+  GetUserQuizzesEntities? getUserQuizzesEntities;
+  GetStudentAssignmentEntities? getStudentAssignmentEntities;
+  MakeFeedbackReadEntities? makeFeedbackReadEntities;
+
+  Logger logger = const Logger("StudentsCubit");
+
+  void initController(
+      {required int programId,
+      required int userId,
+      required TickerProvider vsync}) {
+    controller = TabController(length: tabs.length, vsync: vsync)
+      ..addListener(() {
+        if (controller!.indexIsChanging) emit(InitControllerState());
+        switch (controller?.index) {
+          case 1:
+            getUserSessions(programId: programId, userId: userId);
+            break;
+          case 2:
+            getUserQuizzes(programId: programId, userId: userId);
+            break;
+          case 3:
+            getStudentAssignment(programId: programId, userId: userId);
+            break;
+          case 5:
+            getUserFeedBack(userId);
+            break;
+          default:
+        }
+      });
+  }
+
+  void initslidablecontroller(TickerProvider vsync) {
+    slidablecontroller = SlidableController(vsync);
+  }
+
+  Future<void> openSlidable() async => await slidablecontroller.openTo(.3);
+  Future<void> closeSlidable() async => await slidablecontroller.close();
 
   void changeNextLect() {
     isNextLect = !isNextLect;
@@ -106,162 +119,131 @@ class StudentsCubit extends Cubit<StudentsState> {
     final list = getUserFeedbackEntities?.data ?? [];
     isReadNote = list.map((e) => e.isRead ?? false).toList();
   }
-  //! ################################ Api #############################
 
-  MakeFeedbackReadEntities? makeFeedbackReadEntities;
-  MakeFeedbackReadUsecase makeFeedbackReadUsecase;
+  Future<void> getMyStudents() async {
+    getStudentsLoader = true;
+    emit(GetMyStudentsLoadingState());
+    final res = await getMyStudentsUsecase.call(parameter: NoParameter());
+    res.fold(
+      (l) => emit(GetMyStudentsErrorState(errorMessage: l.message)),
+      (r) {
+        studentsEntities = r;
+        emit(GetMyStudentsSuccessState());
+      },
+    );
+    getStudentsLoader = false;
+  }
+
+  Future<void> getUserProfile(
+      {required int userId, required int programId}) async {
+    getUserProfileLoader = true;
+    emit(GetUserProfileLoadingState());
+    final res = await showUserProfileUsecase.call(
+      parameter: UserProfileParameters(userId: userId, programId: programId),
+    );
+    res.fold(
+      (l) => emit(GetUserProfileErrorState(errorMessage: l.message)),
+      (r) {
+        userProfileEntities = r;
+        emit(GetUserProfileSuccessState());
+      },
+    );
+    getUserProfileLoader = false;
+  }
+
+  Future<void> getUserFeedBack(int userId) async {
+    getFeedbackLoader = true;
+    emit(GetUserFeedbackLoadingState());
+    final res = await getUserFeedbackUsecase.call(
+      parameter: GetUserFeedbackParameters(userId: userId),
+    );
+    res.fold(
+      (l) => emit(GetUserFeedbackErrorState(errorMessage: l.message)),
+      (r) {
+        getUserFeedbackEntities = r;
+        initIsReadList();
+        emit(GetUserFeedbackSuccesState());
+      },
+    );
+    getFeedbackLoader = false;
+  }
+
+  Future<void> getUserSessions(
+      {required int programId, required int userId}) async {
+    getSessionsLoader = true;
+    emit(GetUserFeedbackLoadingState());
+    final res = await getUserSessionUsecase.call(
+      parameter: GetUserSessionParameters(userId: userId, programId: programId),
+    );
+    res.fold(
+      (l) => emit(GetUserSessionsErrorState(errorMessage: l.message)),
+      (r) {
+        getUserSessionsEntities = r;
+        emit(GetUserSessionsSuccesState());
+      },
+    );
+    getSessionsLoader = false;
+  }
+
+  Future<void> getUserQuizzes(
+      {required int programId, required int userId}) async {
+    getQuizzesLoader = true;
+    emit(GetUserQuizzesLoadingState());
+    final res = await getUserQuizzesUsecase.call(
+      parameter: GetUserQuizzesParameters(userId: userId, programId: programId),
+    );
+    res.fold(
+      (l) => emit(GetUserQuizzesErrorState(errorMessage: l.message)),
+      (r) {
+        getUserQuizzesEntities = r;
+        emit(GetUserQuizzesSuccessState());
+      },
+    );
+    getQuizzesLoader = false;
+  }
+
+  Future<void> getStudentAssignment(
+      {required int programId, required int userId}) async {
+    getAssignmentLoader = true;
+    emit(GetStudentAssignmentLoadingState());
+    final res = await getStudentAssignmentUsecase.call(
+      parameter:
+          GetStudentAssignmentParameters(userId: userId, programId: programId),
+    );
+    res.fold(
+      (l) => emit(GetStudentAssignmentErrorState(errorMessage: l.message)),
+      (r) {
+        getStudentAssignmentEntities = r;
+        emit(GetStudentAssignmentSuccessState());
+      },
+    );
+    getAssignmentLoader = false;
+  }
+
   void makeFeedbackRead(int index) async {
-    if (isReadNote[index] == false) {
-      isReadNote[index] = true;
-    } else {
-      return;
-    }
+    if (isReadNote[index]) return;
+
+    isReadNote[index] = true;
+    makeFeedbackReadLoader = true;
     emit(MakeFeedBackReadLoadingState());
+
     final result = await makeFeedbackReadUsecase.call(
       parameter: MakeFeedbackReadParameters(
         feedbackId: getUserFeedbackEntities?.data?[index].id ?? -1,
       ),
     );
+
     result.fold(
       (l) {
         isReadNote[index] = false;
-        emit(
-          MakeFeedBackReadErrorState(errorMessage: l.message),
-        );
+        emit(MakeFeedBackReadErrorState(errorMessage: l.message));
       },
       (r) {
         makeFeedbackReadEntities = r;
         emit(MakeFeedBackReadSuccessState());
       },
     );
-  }
-
-  GetMyStudentsUsecase getMyStudentsUsecase;
-  GetMyStudentsEntities? studentsEntities;
-  void getMyStudents() async {
-    emit(GetMyStudentsLoadingState());
-    var res = await getMyStudentsUsecase.call(parameter: NoParameter());
-    res.fold(
-      (l) {
-        emit(GetMyStudentsErrorState(errorMessage: l.message));
-      },
-      (r) {
-        emit(GetMyStudentsSuccessState());
-        return studentsEntities = r;
-      },
-    );
-  }
-
-  ShowUserProfileUsecase showUserProfileUsecase;
-  ShowUserProfileEntities? userProfileEntities;
-  Future<void> getUserProfile({
-    required int userId,
-    required int programId,
-  }) async {
-    emit(GetUserProfileLoadingState());
-    var res = await showUserProfileUsecase.call(
-      parameter: UserProfileParameters(
-        userId: userId,
-        programId: programId,
-      ),
-    );
-    res.fold(
-      (l) {
-        emit(GetUserProfileErrorState(errorMessage: l.message));
-      },
-      (r) {
-        emit(GetUserProfileSuccessState());
-        return userProfileEntities = r;
-      },
-    );
-  }
-
-  GetUserFeedbackUsecase getUserFeedbackUsecase;
-  GetUserFeedbackEntities? getUserFeedbackEntities;
-  Future<void> getUserFeedBack(int userId) async {
-    emit(GetUserFeedbackLoadingState());
-    var res = await getUserFeedbackUsecase.call(
-      parameter: GetUserFeedbackParameters(
-        userId: userId,
-      ),
-    );
-    res.fold(
-      (l) {
-        emit(GetUserFeedbackErrorState(errorMessage: l.message));
-      },
-      (r) {
-        isReadNote.addAll(List.filled(r.data?.length ?? 0, false));
-        getUserFeedbackEntities = r;
-        initIsReadList();
-        emit(GetUserFeedbackSuccesState());
-      },
-    );
-  }
-
-  GetUserSessionsUsecase getUserSessionUsecase;
-  GetMySessionsEntities? getUserSessionsEntities;
-  Future<void> getUserSessions(
-      {required int programId, required int userId}) async {
-    emit(GetUserFeedbackLoadingState());
-    var res = await getUserSessionUsecase.call(
-      parameter: GetUserSessionParameters(
-        userId: userId,
-        programId: programId,
-      ),
-    );
-    res.fold(
-      (l) {
-        emit(GetUserSessionsErrorState(errorMessage: l.message));
-      },
-      (r) {
-        getUserSessionsEntities = r;
-        emit(GetUserSessionsSuccesState());
-      },
-    );
-  }
-
-  GetUserQuizzesUsecase getUserQuizzesUsecase;
-  GetUserQuizzesEntities? getUserQuizzesEntities;
-  Future<void> getUserQuizzes(
-      {required int programId, required int userId}) async {
-    emit(GetUserQuizzesLoadingState());
-    var res = await getUserQuizzesUsecase.call(
-      parameter: GetUserQuizzesParameters(
-        userId: userId,
-        programId: programId,
-      ),
-    );
-    res.fold(
-      (l) {
-        emit(GetUserQuizzesErrorState(errorMessage: l.message));
-      },
-      (r) {
-        getUserQuizzesEntities = r;
-        emit(GetUserQuizzesSuccessState());
-      },
-    );
-  }
-
-  GetStudentAssignmentEntities? getStudentAssignmentEntities;
-  GetStudentAssignmentUsecase getStudentAssignmentUsecase;
-  Future<void> getStudentAssignment(
-      {required int programId, required int userId}) async {
-    emit(GetStudentAssignmentLoadingState());
-    var res = await getStudentAssignmentUsecase.call(
-      parameter: GetStudentAssignmentParameters(
-        userId: userId,
-        programId: programId,
-      ),
-    );
-    res.fold(
-      (l) {
-        emit(GetStudentAssignmentErrorState(errorMessage: l.message));
-      },
-      (r) {
-        getStudentAssignmentEntities = r;
-        emit(GetStudentAssignmentSuccessState());
-      },
-    );
+    makeFeedbackReadLoader = false;
   }
 
   @override
@@ -269,38 +251,5 @@ class StudentsCubit extends Cubit<StudentsState> {
     controller?.dispose();
     slidablecontroller.dispose();
     return super.close();
-  }
-
-  bool isLoading = false;
-  Future<void> fetchData({required int index}) async {
-    isLoading = true;
-    var student = studentsEntities?.data?[index].student;
-    emit(FetchingDataState());
-
-    await Future.wait([
-      getUserProfile(
-        userId: student?.id ?? 0,
-        programId: studentsEntities?.data?[index].program?.id ?? 0,
-      ),
-      getUserFeedBack(
-        student?.id ?? 0,
-      ),
-      getUserSessions(
-        programId: studentsEntities?.data?[index].program?.id ?? 0,
-        userId: student?.id ?? 0,
-      ),
-      getUserQuizzes(
-        programId: studentsEntities?.data?[index].program?.id ?? 0,
-        userId: student?.id ?? 0,
-      ),
-      getStudentAssignment(
-        programId: studentsEntities?.data?[index].program?.id ?? 0,
-        userId: student?.id ?? 0,
-      ),
-    ]);
-    log("std ${student?.id ?? 0}");
-    log("pro ${studentsEntities?.data?[index].program?.id ?? 0}");
-    isLoading = false;
-    emit(FetchingDataState());
   }
 }

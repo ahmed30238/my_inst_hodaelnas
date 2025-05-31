@@ -7,6 +7,7 @@ import 'package:eazifly/presentation/controller/program_details_controller/progr
 import 'package:eazifly/presentation/controller/program_details_controller/program_details_state.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/participating_student_container.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_stats.dart';
+import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -26,18 +27,14 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
   late ProgramDetailsCubit cubit;
 
   Future<void> fetch() async {
-    await cubit.fetchData(
-      context: context,
-      programId: widget.programId,
-    );
+    await cubit.getSessionsUsingProgramId(programId: widget.programId);
   }
 
   @override
   void initState() {
     cubit = ProgramDetailsCubit.get(context);
-    cubit.initController(this);
+    cubit.initController(this, widget.programId);
     fetch();
-    // cubit.getProgramDetails(programId: widget.programId);
     super.initState();
   }
 
@@ -95,12 +92,22 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
           8.ph,
           BlocBuilder(
             bloc: cubit,
-            builder: (context, state) => cubit.isLoading
-                ? const LinearProgressIndicator() // replace with shimmer
-                : cubit.screens(context)[cubit.controller.index],
+            builder: (context, state) {
+              if (cubit.getSessionsUsingProgramIdLoader) {
+                return const LectureTimeTableShimmer();
+              }
+              if (cubit.controller.index == 1 &&
+                  cubit.getProgramQuizzesUsingProgramIdLoader) {
+                return const LectureTimeTableShimmer();
+              }
+              return cubit.screens(context)[cubit.controller.index];
+            },
           ),
         ],
       ),
     );
   }
 }
+// void fsdfs9(){ 
+//   LectureTimeTableLoaderContainer()
+// }

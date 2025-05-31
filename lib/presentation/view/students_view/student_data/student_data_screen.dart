@@ -1,8 +1,7 @@
-import 'dart:developer';
-
 import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
+import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/component/under_list_container_btn.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
@@ -10,6 +9,14 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
+import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
+import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
+import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/deliveries_body.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/exam_body.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/notes_body.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/report_body.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/row_text.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/row_text_loader.dart';
 import 'package:flutter/material.dart' hide Badge;
@@ -18,8 +25,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class StudentDataScreen extends StatefulWidget {
-  final int index;
-  const StudentDataScreen({super.key, required this.index});
+  final int userId;
+  final int programId;
+
+  const StudentDataScreen({
+    super.key,
+    required this.userId,
+    required this.programId,
+  });
 
   @override
   State<StudentDataScreen> createState() => _StudentDataScreenState();
@@ -31,39 +44,46 @@ class _StudentDataScreenState extends State<StudentDataScreen>
 
   @override
   void initState() {
-    cubit = StudentsCubit.get(context);
-    cubit.initController(this);
-    cubit.fetchData(index: widget.index);
     super.initState();
+    cubit = StudentsCubit.get(context);
+    cubit.initController(
+      vsync: this,
+      programId: widget.programId,
+      userId: widget.userId,
+    );
+
+    cubit.getUserProfile(
+      userId: widget.userId,
+      programId: widget.programId,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     var user = cubit.userProfileEntities?.data?.user;
-    log("my id ${user?.id ?? 0}");
+
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight.h),
-        child: BlocBuilder(
-          bloc: cubit,
-          builder: (context, state) => CustomAppBar(
-            mainTitle: user != null ? "${user.firstName} ${user.lastName}" : "",
-            leadingText: "الطلاب",
-            isCenterTitle: true,
-            customAction: [
-              InkWell(
-                onTap: () {},
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: SvgPicture.asset(
-                    MyImages.verticalDots,
-                    fit: BoxFit.scaleDown,
+        child: BlocBuilder<StudentsCubit, StudentsState>(
+          builder: (context, state) {
+            return CustomAppBar(
+              mainTitle:
+                  user != null ? "${user.firstName} ${user.lastName}" : "",
+              leadingText: "الطلاب",
+              isCenterTitle: true,
+              customAction: [
+                InkWell(
+                  onTap: () {},
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: SvgPicture.asset(MyImages.verticalDots),
                   ),
                 ),
-              ),
-            ],
-            onLeadinTap: () => Navigator.pop(context),
-          ),
+              ],
+              onLeadinTap: () => Navigator.pop(context),
+            );
+          },
         ),
       ),
       body: Column(
@@ -73,22 +93,20 @@ class _StudentDataScreenState extends State<StudentDataScreen>
               physics: const BouncingScrollPhysics(),
               children: [
                 24.ph,
-                //! student profile image
                 AvatarImage(
                   width: 100.w,
                   height: 100.h,
                   imageUrl: user?.image ?? "",
                   shape: BoxShape.circle,
+                  fit: BoxFit.fitHeight,
+
                 ),
                 const RowTexts(staticData: true),
-                BlocBuilder(
-                  bloc: cubit,
+                BlocBuilder<StudentsCubit, StudentsState>(
                   builder: (context, state) {
-                    log(user?.image ?? "no img");
-                    if (state is GetMyStudentsErrorState) {
-                      return Text("message: ${state.errorMessage}");
-                    }
-                    if (cubit.userProfileEntities != null) {
+                    if (state is GetUserProfileLoadingState) {
+                      return const RowTextLoader();
+                    } else if (cubit.userProfileEntities != null) {
                       return RowTexts(
                         userProfileModel: cubit.userProfileEntities!.data!,
                         style: MainTextStyle.boldTextStyle(
@@ -97,11 +115,11 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                         ),
                         attendancePercent: true,
                       );
+                    } else {
+                      return const SizedBox.shrink();
                     }
-                    return const RowTextLoader();
                   },
                 ),
-                //! details container
                 20.ph,
                 // BlocBuilder<StudentsCubit, StudentsState>(
                 //   builder: (context, state) {
@@ -119,46 +137,106 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                 //     }
                 //   },
                 // ),
-
-                //! custom tabbar
                 16.ph,
                 BlocBuilder(
                   bloc: cubit,
-                  builder: (context, state) {
-                    return CustomTabBar(
-                      controller: cubit.controller!,
-                      tabs: List.generate(
-                        cubit.tabs.length,
-                        (index) {
-                          bool isSelected = cubit.controller?.index == index;
-                          return Text(
-                            cubit.tabs[index],
-                            style: MainTextStyle.boldTextStyle(
-                              fontSize: 12,
-                              color: isSelected
-                                  ? MainColors.blueTextColor
-                                  : MainColors.grayTextColors,
-                            ),
-                          );
-                        },
-                      ),
-                    );
-                  },
+                  builder: (context, state) => _StudentTabs(),
                 ),
-                //! tabrbar body screens
                 8.ph,
                 BlocBuilder(
                   bloc: cubit,
-                  builder: (context, state) =>
-                      cubit.screens(context)[cubit.controller!.index],
+                  builder: (context, state) => _StudentTabViews(),
                 ),
               ],
             ),
           ),
-          UnderListContainer(
-            userId: user?.id ?? 0,
-          ),
+          UnderListContainer(userId: user?.id ?? 0),
         ],
+      ),
+    );
+  }
+}
+
+class _StudentTabViews extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final cubit = StudentsCubit.get(context);
+
+    final currentIndex = cubit.controller?.index ?? 0;
+
+    // إظهار اللودر المناسب حسب التاب المختار
+    switch (currentIndex) {
+      case 0:
+        return StatsArea(chartData: chartData, gradientColors: gradientColors);
+
+      case 1:
+        return cubit.getSessionsLoader
+            ? const LectureTimeTableShimmer()
+            : TimeTable(
+                model: cubit.getUserSessionsEntities!, separatorPadding: 8.h);
+      case 2:
+        return cubit.getQuizzesLoader
+            ? const CircularProgressIndicator.adaptive(
+                backgroundColor: MainColors.black,
+              )
+            : ExamBodyWidget(
+                model: cubit.getUserQuizzesEntities!,
+              );
+      case 3:
+        return cubit.getAssignmentLoader
+            ? const CircularProgressIndicator.adaptive(
+                backgroundColor: MainColors.black,
+              )
+            : DeliveriesBodyWidget(
+                model: cubit.getStudentAssignmentEntities!,
+              );
+      case 4:
+        return const ReportBody();
+      case 5:
+        return cubit.getFeedbackLoader
+            ? const CircularProgressIndicator.adaptive(
+                backgroundColor: MainColors.black,
+              )
+            : NotesBodyWidget(
+                model: cubit.getUserFeedbackEntities!,
+                isReadList: cubit.isReadNote,
+                onTap: (index) => cubit.makeFeedbackRead(index),
+              );
+      default:
+        return Text(
+          "حدث خطأ",
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 14,
+            color: MainColors.red,
+          ),
+        );
+    }
+  }
+}
+
+class _StudentTabs extends StatelessWidget {
+  // const StudentTabs({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = StudentsCubit.get(context);
+
+    return CustomTabBar(
+      controller: cubit.controller!,
+      tabs: List.generate(
+        cubit.tabs.length,
+        (index) {
+          final isSelected = cubit.controller?.index == index;
+          return Text(
+            cubit.tabs[index],
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 12,
+              color: isSelected
+                  ? MainColors.blueTextColor
+                  : MainColors.grayTextColors,
+            ),
+          );
+        },
       ),
     );
   }

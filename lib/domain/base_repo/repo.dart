@@ -38,6 +38,7 @@ import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/entities/get_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
+import 'package:eazifly/domain/entities/get_request_to_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
@@ -183,4 +184,6 @@ abstract class BaseRepository {
       {required ChangePasswordTojson data});
   Future<Either<Failure, UpdateProfileEntity>> updateProfile(
       {required UpdateProfileTojson data});
+  Future<Either<Failure, GetRequestToCancelSessionEntities>>
+      getRequestToCancelSession();
 }

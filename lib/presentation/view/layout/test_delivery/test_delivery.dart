@@ -22,23 +22,17 @@ class TestAndDelivery extends StatefulWidget {
 
 class _TestAndDeliveryState extends State<TestAndDelivery>
     with SingleTickerProviderStateMixin {
+  late TestsAndDeliveryCubit cubit;
   @override
   void initState() {
-    TestsAndDeliveryCubit.get(context).controller = TabController(
-        length: TestsAndDeliveryCubit.get(context).tabs.length, vsync: this)
-      ..addListener(
-        () {
-          if (TestsAndDeliveryCubit.get(context).controller.indexIsChanging) {
-            setState(() {});
-          }
-        },
-      );
+    cubit = TestsAndDeliveryCubit.get(context);
+    cubit.initControler(this);
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    var cubit = TestsAndDeliveryCubit.get(context);
+    // var cubit =
     return Column(
       children: [
         Expanded(
@@ -54,12 +48,17 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
               StudentStats(
                 horizontalPadding: 0,
                 onSecondItemTap: cubit.controller.index == 1
-                    ? () => Navigator.pushNamed(context, RoutePaths.chooseStudentDelivery)
+                    ? () => Navigator.pushNamed(
+                        context, RoutePaths.chooseStudentDelivery)
                     : () {},
               ),
               16.ph,
               //! body is here
-              cubit.body[cubit.controller.index],
+              BlocBuilder(
+                bloc: cubit,
+                builder: (context, state) => cubit.body[cubit.controller.index],
+              ),
+
               8.ph,
             ],
           ),

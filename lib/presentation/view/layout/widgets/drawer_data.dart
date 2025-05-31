@@ -23,14 +23,16 @@ List<DrawerListTileModel> darawerManagementItemList = [
   DrawerListTileModel(
     iconWidget: SvgPicture.asset(
       MyImages.drawerBag,
-      color: MainColors.blackText,
+      colorFilter:
+          const ColorFilter.mode(MainColors.blackText, BlendMode.srcIn),
     ),
     lables: "البرامج",
   ),
   DrawerListTileModel(
       iconWidget: SvgPicture.asset(
         MyImages.drawerProfile2User,
-        color: MainColors.blackText,
+        colorFilter:
+            const ColorFilter.mode(MainColors.blackText, BlendMode.srcIn),
       ),
       lables: "الطلاب"),
   DrawerListTileModel(
