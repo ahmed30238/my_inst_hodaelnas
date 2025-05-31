@@ -45,7 +45,11 @@ class _LectureViewState extends State<LectureView>
   // late SessionsDetailsDatumEntities model;
 
   fetchData() async {
-    studentsCubit.initController(this);
+    studentsCubit.initController(
+      vsync: this,
+      programId: 1,
+      userId: 1,
+    );
     studentsCubit.initslidablecontroller(this);
 
     await studentsCubit.getUserFeedBack(3);

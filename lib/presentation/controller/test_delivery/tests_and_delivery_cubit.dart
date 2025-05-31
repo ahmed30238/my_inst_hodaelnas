@@ -130,4 +130,15 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
       },
     );
   }
+
+  void initControler(TickerProvider vsync) {
+    controller = TabController(length: tabs.length, vsync: vsync)
+      ..addListener(
+        () {
+          if (controller.indexIsChanging) {
+            emit(ChangeControllerState());
+          }
+        },
+      );
+  }
 }

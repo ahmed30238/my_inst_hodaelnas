@@ -181,12 +181,14 @@ class AppRouter {
       case RoutePaths.studentDataScreenPath:
         var arguemtns = settings.arguments as Map<String, dynamic>;
         var cubit = arguemtns["cubit"] as StudentsCubit;
-        int index = arguemtns["index"] as int;
+        int programId = arguemtns["programId"] as int;
+        int userId = arguemtns["userId"] as int;
         return createRoute(
           BlocProvider.value(
             value: cubit,
             child: StudentDataScreen(
-              index: index,
+              programId: programId,
+              userId: userId,
             ),
           ),
         );

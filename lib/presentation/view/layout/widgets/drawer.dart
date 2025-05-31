@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -97,6 +98,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
                 } else if (index == 3) {
                   LayoutCubit.get(context).changeIndex(2); // community
                 }
+                back(context);
                 Navigator.pushNamed(
                   context,
                   managementRoutePaths[index],

@@ -10,6 +10,7 @@ import 'package:eazifly/data/models/auth/update_profile_model.dart';
 import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
+import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
@@ -677,6 +678,17 @@ class Repositroy extends BaseRepository {
       {required UpdateProfileTojson data}) async {
     try {
       final result = await baseRemoteDataSource.updateProfile(data: data);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetRequestToCancelSessionsModel>>
+      getRequestToCancelSession() async {
+    try {
+      final result = await baseRemoteDataSource.getRequestToCancelSession();
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

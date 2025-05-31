@@ -2,6 +2,8 @@ abstract class TestsAndDeliveryState {}
 
 class TestsAndDeliveryInitial extends TestsAndDeliveryState {}
 
+class ChangeControllerState extends TestsAndDeliveryState {}
+
 class ChangeTapBarIndexState extends TestsAndDeliveryState {}
 
 class GetUserAssignmentLoadingState extends TestsAndDeliveryState {}
@@ -13,6 +15,7 @@ class GetUserAssignmentErrorState extends TestsAndDeliveryState {
 
   GetUserAssignmentErrorState({required this.errorMessage});
 }
+
 class GetHomeQuizzesLoadingState extends TestsAndDeliveryState {}
 
 class GetHomeQuizzesSuccessState extends TestsAndDeliveryState {}
@@ -22,6 +25,7 @@ class GetHomeQuizzesErrorState extends TestsAndDeliveryState {
 
   GetHomeQuizzesErrorState({required this.errorMessage});
 }
+
 class GetQuizLoadingState extends TestsAndDeliveryState {}
 
 class GetQuizSuccessState extends TestsAndDeliveryState {}

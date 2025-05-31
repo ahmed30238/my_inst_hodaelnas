@@ -9,6 +9,8 @@ import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
 import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
 import 'package:eazifly/data/models/auth/change_password_model.dart';
+import 'package:eazifly/data/models/auth/login_model.dart';
+import 'package:eazifly/data/models/auth/update_fcm_token_model.dart';
 import 'package:eazifly/data/models/auth/update_profile_model.dart';
 import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
 import 'package:eazifly/data/models/balance/get_my_requests_model.dart';
@@ -20,6 +22,7 @@ import 'package:eazifly/data/models/chat_model/send_messages_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/destroy_availibilty_time_model.dart';
 import 'package:eazifly/data/models/details/get_program_users_model.dart';
+import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/get_availability_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
@@ -33,7 +36,6 @@ import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.d
 import 'package:eazifly/data/models/home/get_user_session/get_user_session.dart';
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
-import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/notification/get_latest_notification_model.dart';
 import 'package:eazifly/data/models/notification/read_notification_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_model.dart';
@@ -60,7 +62,6 @@ import 'package:eazifly/data/models/sessions/assignment/update_assignment.dart';
 import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_to_cancel_session.dart';
-import 'package:eazifly/data/models/auth/update_fcm_token_model.dart';
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/user/feedback_models/make_feedback_read/make_feedback_read.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
@@ -189,6 +190,7 @@ abstract class BaseRemoteDataSource {
   Future<UpdateProfileModel> updateProfile({
     required UpdateProfileTojson data,
   });
+  Future<GetRequestToCancelSessionsModel> getRequestToCancelSession();
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -1159,8 +1161,8 @@ class RemoteDataSource extends BaseRemoteDataSource {
       log('UpdateProfile FormData files: ${formData.files.length}');
 
       var response = await NetworkCall().post(
-        path: EndPoints.updateProfile, // استبدل بالـ endpoint الصحيح
-        data: formData, // استخدم formData بدلاً من data.toJson()
+        path: EndPoints.updateProfile,
+        data: formData,
         isMultipart: true,
       );
 
@@ -1175,6 +1177,23 @@ class RemoteDataSource extends BaseRemoteDataSource {
     } catch (e) {
       log('Error in updateProfile remote: $e');
       rethrow;
+    }
+  }
+
+  @override
+  Future<GetRequestToCancelSessionsModel> getRequestToCancelSession() async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getRequestToCancelSession,
+    );
+
+    if (response?.statusCode == 200) {
+      return GetRequestToCancelSessionsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
     }
   }
 }

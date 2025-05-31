@@ -24,12 +24,15 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
   }) : super(CoureseInitial());
   static ProgramDetailsCubit get(context) => BlocProvider.of(context);
   late TabController controller;
-  void initController(TickerProvider ticker) {
+  void initController(TickerProvider ticker,int programId) {
     controller = TabController(length: 3, vsync: ticker)
       ..addListener(
         () {
           if (controller.indexIsChanging) {
             emit(ChangeTabparState());
+          }
+          if (controller.index == 1) {
+            getQuizzesUsingProgramId(programId: programId);
           }
         },
       );
@@ -46,7 +49,9 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
   ];
   GetMySessionsEntities? getSessionsUsingProgramIdEntities;
   GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUsecase;
+  bool getSessionsUsingProgramIdLoader = false;
   Future<void> getSessionsUsingProgramId({required int programId}) async {
+    getSessionsUsingProgramIdLoader = true;
     emit(GetSessionUsingProgramIdLoadingState());
     var res = await getSessionsUsingProgramIdUsecase.call(
       parameter: GetSessionsUsingProgramIdParameters(
@@ -55,9 +60,11 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
     );
     res.fold(
       (l) {
+        getSessionsUsingProgramIdLoader = false;
         emit(GetSessionUsingProgramIdErrorState(errorMessage: l.message));
       },
       (r) {
+        getSessionsUsingProgramIdLoader = false;
         getSessionsUsingProgramIdEntities = r;
         emit(GetSessionUsingProgramIdSuccessState());
       },
@@ -67,7 +74,9 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
   GetProgramQuizzesUsingProgramIdEntities?
       getProgramQuizzesUsingProgramIdEntities;
   GetProgramQuizzesUsingProgramIdUsecase getProgramQuizzesUsingProgramIdUsecase;
+  bool getProgramQuizzesUsingProgramIdLoader = false;
   Future<void> getQuizzesUsingProgramId({required int programId}) async {
+    getProgramQuizzesUsingProgramIdLoader = true;
     emit(GetProgramQuizzesUsingProgramIdLoadingState());
     var res = await getProgramQuizzesUsingProgramIdUsecase.call(
       parameter: GetProgramQuizzesUsingProgramIdParameters(
@@ -76,32 +85,35 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
     );
     res.fold(
       (l) {
+        getProgramQuizzesUsingProgramIdLoader = false;
         emit(
             GetProgramQuizzesUsingProgramIdErrorState(errorMessage: l.message));
       },
       (r) {
+        getProgramQuizzesUsingProgramIdLoader = false;
         getProgramQuizzesUsingProgramIdEntities = r;
         emit(GetProgramQuizzesUsingProgramIdSuccessState());
       },
     );
   }
 
-  bool isLoading = false;
-  Future<void> fetchData(
-      {required BuildContext context, required int programId}) async {
-    isLoading = true;
-    emit(FetchingDataState());
-    await Future.wait([
-      getSessionsUsingProgramId(programId: programId),
-      getQuizzesUsingProgramId(programId: programId),
-    ]);
-    isLoading = false;
-    emit(FetchingDataState());
-  }
+  // bool isLoading = false;
+  // Future<void> fetchData(
+  //     {required BuildContext context, required int programId}) async {
+  //   isLoading = true;
+  //   emit(FetchingDataState());
+  //   await Future.wait([
+  //     getSessionsUsingProgramId(programId: programId),
+  //     getQuizzesUsingProgramId(programId: programId),
+  //   ]);
+  //   isLoading = false;
+  //   emit(FetchingDataState());
+  // }
 
   List<Widget> screens(BuildContext context) {
     List<Widget> screens = [
       TimeTable(
+        // cubit: this,
         model: getSessionsUsingProgramIdEntities!,
       ),
       StudentTest(model: getProgramQuizzesUsingProgramIdEntities),

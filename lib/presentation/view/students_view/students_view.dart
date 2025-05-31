@@ -81,43 +81,52 @@ class _StudentsViewState extends State<StudentsView>
               if (state is GetMyStudentsErrorState) {
                 return Text("message: ${state.errorMessage}");
               }
-              if (cubit.studentsEntities?.data?.isNotEmpty ?? false) {
-                return Expanded(
-                  child: ListView.separated(
-                    itemBuilder: (context, index) {
-                      var student =
-                          cubit.studentsEntities?.data?[index].student;
-                      log("this is image ${student?.image}");
-                      return DetailsRowWidget(
-                        image: student?.image ??
-                            "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png",
-                        name: "${student?.firstName} ${student?.lastName}",
-                        age: "${student?.age}",
-                        nextAppointment:
-                            "${cubit.studentsEntities?.data?[index].program?.nextSession?.year}-${cubit.studentsEntities?.data?[index].program?.nextSession?.month}-${cubit.studentsEntities?.data?[index].program?.nextSession?.day}",
-                        program:
-                            "${cubit.studentsEntities?.data?[index].program?.title}",
-                        onTap: () async {
-                          Navigator.pushNamed(
-                            arguments: {
-                              "cubit": cubit,
-                              "index": index,
-                            },
-                            context,
-                            RoutePaths.studentDataScreenPath,
-                          );
-                        },
-                      );
-                    },
-                    separatorBuilder: (context, index) =>
-                        const SeparatedWidget(verticalPadding: 0),
-                    itemCount: cubit.studentsEntities?.data?.length ?? 1,
-                  ),
-                );
+
+              final students = cubit.studentsEntities?.data;
+
+              if (students == null || students.isEmpty) {
+                return const DetailsRowWidgetShimmer();
               }
-              return const DetailsRowWidgetShimmer();
+
+              return Expanded(
+                child: ListView.separated(
+                  itemCount: students.length,
+                  separatorBuilder: (context, index) =>
+                      const SeparatedWidget(verticalPadding: 0),
+                  itemBuilder: (context, index) {
+                    final studentData = students[index];
+                    final student = studentData.student;
+                    final program = studentData.program;
+                    final nextSession = program?.nextSession;
+
+                    log("this is image ${student?.image}");
+
+                    return DetailsRowWidget(
+                      image: student?.image ?? "",
+                      name:
+                          "${student?.firstName ?? ''} ${student?.lastName ?? ''}",
+                      age: student?.age ?? '—',
+                      nextAppointment: nextSession != null
+                          ? "${nextSession.year}-${nextSession.month}-${nextSession.day}"
+                          : "—",
+                      program: program?.title ?? "—",
+                      onTap: () {
+                        Navigator.pushNamed(
+                          context,
+                          RoutePaths.studentDataScreenPath,
+                          arguments: {
+                            "cubit": cubit,
+                            "programId": program?.id ?? 0,
+                            "userId": student?.id ?? 0,
+                          },
+                        );
+                      },
+                    );
+                  },
+                ),
+              );
             },
-          ),
+          )
         ],
       ),
     );

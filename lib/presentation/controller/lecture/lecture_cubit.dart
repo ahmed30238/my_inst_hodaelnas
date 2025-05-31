@@ -9,6 +9,9 @@ import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
+import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
+import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
+import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_details_usecase.dart';
@@ -28,11 +31,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_storage/get_storage.dart';
 
 class LectureCubit extends Cubit<LectureState> {
-  LectureCubit(
-      {required this.getCancelSessionReasonUsecase,
-      required this.postCancelSessionUsecase,
-      required this.getSessionDetailsUsecase})
-      : super(LectureInitial());
+  LectureCubit({
+    required this.getCancelSessionReasonUsecase,
+    required this.postCancelSessionUsecase,
+    required this.getSessionDetailsUsecase,
+  }) : super(LectureInitial());
   static LectureCubit get(context) => BlocProvider.of(context);
   late TabController controller;
   void initController(TickerProvider vsync) {
@@ -60,14 +63,23 @@ class LectureCubit extends Cubit<LectureState> {
           // postCancelSessionUsecase: sl(),
         )..getSessions(),
         child: TimeTable(
+          // cubit: this,
           model: HomePageCubit.get(context).model!,
           separatorPadding: 8.h,
         ),
       ),
-      const ExamBodyWidget(),
-      const DeliveriesBodyWidget(),
+      ExamBodyWidget(
+        model: GetUserQuizzesEntities(), // TODO
+      ),
+      DeliveriesBodyWidget(
+        model: GetStudentAssignmentEntities(), // TODO
+      ),
       const ReportBody(),
-      const NotesBodyWidget(),
+      NotesBodyWidget(
+        isReadList: [],
+        model: GetUserFeedbackEntities(),
+        onTap: (s){},
+      ),
     ];
     return screens;
   }
