@@ -8,6 +8,8 @@ import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
+import 'package:eazifly/domain/entities/get_my_sessions.dart';
+import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:eazifly/domain/entities/get_session_reports_entities.dart';
@@ -15,9 +17,11 @@ import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_assignmets_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_details_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_reports_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_cancel_session_entities.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
@@ -41,6 +45,8 @@ class LectureCubit extends Cubit<LectureState> {
     required this.getSessionReportsUsecase,
     required this.getSessionDetailsUsecase,
     required this.getSessionAssignmentUsecase,
+    required this.getSessionsUsingProgramIdUsecase,
+    required this.getProgramQuizzesUsingProgramIdUsecase,
   }) : super(LectureInitial());
 
   static LectureCubit get(context) => BlocProvider.of(context);
@@ -50,6 +56,7 @@ class LectureCubit extends Cubit<LectureState> {
   void initController({
     required TickerProvider vsync,
     required int sessionId,
+    required int programId,
     BuildContext? context,
   }) {
     if (context != null) {
@@ -67,7 +74,7 @@ class LectureCubit extends Cubit<LectureState> {
               // تاب الإحصائيات - البيانات متوفرة بالفعل
               break;
             case 1:
-              // تاب المواعيد - البيانات متوفرة في HomePageCubit
+              getSessionsUsingProgramId(programId: programId);
               break;
             case 2:
               // تاب الامتحانات - استدعاء getUserQuizzes من StudentsCubit
@@ -130,16 +137,9 @@ class LectureCubit extends Cubit<LectureState> {
         chartData: chartData,
         gradientColors: gradientColors,
       ),
-      BlocProvider(
-        create: (context) => HomePageCubit(
-          getMySessionsUsecase: sl(),
-          getProgramQuestionUsecase: sl(),
-          updateFcmTokenUsecase: sl(),
-        )..getSessions(),
-        child: TimeTable(
-          model: HomePageCubit.get(context).model!,
-          separatorPadding: 8.h,
-        ),
+      TimeTable(
+        model: getSessionsUsingProgramIdEntities ?? GetMySessionsEntities(),
+        separatorPadding: 8.h,
       ),
       ExamBodyWidget(
         model: StudentsCubit.get(context).getUserQuizzesEntities ??
@@ -189,6 +189,55 @@ class LectureCubit extends Cubit<LectureState> {
     "التقارير",
     "ملاحظات",
   ];
+  GetMySessionsEntities? getSessionsUsingProgramIdEntities;
+  GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUsecase;
+  bool getSessionsUsingProgramIdLoader = false;
+  Future<void> getSessionsUsingProgramId({required int programId}) async {
+    getSessionsUsingProgramIdLoader = true;
+    emit(GetSessionUsingProgramIdLoadingState());
+    var res = await getSessionsUsingProgramIdUsecase.call(
+      parameter: GetSessionsUsingProgramIdParameters(
+        programId: programId,
+      ),
+    );
+    res.fold(
+      (l) {
+        getSessionsUsingProgramIdLoader = false;
+        emit(GetSessionUsingProgramIdErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getSessionsUsingProgramIdLoader = false;
+        getSessionsUsingProgramIdEntities = r;
+        emit(GetSessionUsingProgramIdSuccessState());
+      },
+    );
+  }
+
+  GetProgramQuizzesUsingProgramIdEntities?
+      getProgramQuizzesUsingProgramIdEntities;
+  GetProgramQuizzesUsingProgramIdUsecase getProgramQuizzesUsingProgramIdUsecase;
+  bool getProgramQuizzesUsingProgramIdLoader = false;
+  Future<void> getQuizzesUsingProgramId({required int programId}) async {
+    getProgramQuizzesUsingProgramIdLoader = true;
+    emit(GetProgramQuizzesUsingProgramIdLoadingState());
+    var res = await getProgramQuizzesUsingProgramIdUsecase.call(
+      parameter: GetProgramQuizzesUsingProgramIdParameters(
+        programId: programId,
+      ),
+    );
+    res.fold(
+      (l) {
+        getProgramQuizzesUsingProgramIdLoader = false;
+        emit(
+            GetProgramQuizzesUsingProgramIdErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getProgramQuizzesUsingProgramIdLoader = false;
+        getProgramQuizzesUsingProgramIdEntities = r;
+        emit(GetProgramQuizzesUsingProgramIdSuccessState());
+      },
+    );
+  }
 
   int cancelReasonIndex = 0;
   changeCancelReasonIndex(int index) {

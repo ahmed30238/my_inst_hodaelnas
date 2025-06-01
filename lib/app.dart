@@ -70,6 +70,8 @@ class MyApp extends StatelessWidget {
           create: (context) => LectureCubit(
             getSessionAssignmentUsecase: sl(),
             getCancelSessionReasonUsecase: sl(),
+            getProgramQuizzesUsingProgramIdUsecase: sl(),
+            getSessionsUsingProgramIdUsecase: sl(),
             getSessionReportsUsecase: sl(),
             postCancelSessionUsecase: sl(),
             getSessionDetailsUsecase: sl(),

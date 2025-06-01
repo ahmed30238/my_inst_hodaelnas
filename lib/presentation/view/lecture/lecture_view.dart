@@ -53,10 +53,15 @@ class _LectureViewState extends State<LectureView>
         GetStorage().read(StorageEnum.loginModel.name),
       ),
     );
+    cubit.getSessionDetails(sessionId: widget.sessionId);
 
     cubit.initController(
-        vsync: this, sessionId: widget.sessionId, context: context);
-    cubit.getSessionDetails(sessionId: widget.sessionId);
+        vsync: this,
+        sessionId: widget.sessionId,
+        context: context,
+        programId: int.tryParse(
+                cubit.getSessionDetailsEntities?.data?.programId ?? "0") ??
+            0);
     cubit.getCancelSessionReason();
 
     super.initState();
@@ -309,7 +314,7 @@ class _LectureViewState extends State<LectureView>
                     bool isLoading = false;
                     switch (index) {
                       case 2:
-                      isLoading = false;
+                        isLoading = false;
                         // isLoading = studentsCubit.getUserQuizzesLoader;
                         break;
                       case 3:

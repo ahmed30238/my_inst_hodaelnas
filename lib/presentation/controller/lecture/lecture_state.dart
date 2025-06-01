@@ -44,3 +44,20 @@ class GetSessionReportsErrorState extends LectureState {
   final String errorMessage;
   GetSessionReportsErrorState({required this.errorMessage});
 }
+
+class GetProgramQuizzesUsingProgramIdLoadingState extends LectureState {}
+
+class GetProgramQuizzesUsingProgramIdSuccessState extends LectureState {}
+
+class GetProgramQuizzesUsingProgramIdErrorState extends LectureState {
+  final String errorMessage;
+  GetProgramQuizzesUsingProgramIdErrorState({required this.errorMessage});
+}
+class GetSessionUsingProgramIdLoadingState extends LectureState {}
+
+class GetSessionUsingProgramIdSuccessState extends LectureState {}
+
+class GetSessionUsingProgramIdErrorState extends LectureState {
+  final String errorMessage;
+  GetSessionUsingProgramIdErrorState({required this.errorMessage});
+}
