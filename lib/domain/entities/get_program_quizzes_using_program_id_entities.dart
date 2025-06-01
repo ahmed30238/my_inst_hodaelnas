@@ -31,7 +31,7 @@ class GetProgramQuizzesUsingProgramIdDatumEntities {
   @JsonKey(name: "questions")
   List<GetProgramQuizzesUsingProgramIdQuestionModel>? questions;
   @JsonKey(name: "deadline")
-  dynamic deadline;
+  DateTime? deadline;
   GetProgramQuizzesUsingProgramIdDatumEntities({
     this.id,
     this.level,

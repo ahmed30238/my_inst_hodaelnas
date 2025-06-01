@@ -4,6 +4,7 @@ import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/component/under_list_container_btn.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -180,7 +181,21 @@ class _StudentTabViews extends StatelessWidget {
         return cubit.getQuizzesLoader
             ? const ExamBodyShimmerList()
             : ExamBodyWidget(
-                model: cubit.getUserQuizzesEntities!,
+                listLength: cubit.getUserQuizzesEntities?.data?.length ?? 0,
+                state: (cubit.getUserQuizzesEntities?.data
+                        ?.map((e) => e.level ?? "")
+                        .toList() ??
+                    []),
+                subTitle: (cubit.getUserQuizzesEntities?.data
+                        ?.map((e) => e.level ?? "")
+                        .toList() ??
+                    []),
+                title: (cubit.getUserQuizzesEntities?.data
+                        ?.map((e) => e.title ?? "not yet")
+                        .toList() ??
+                    []),
+
+                // model: cubit.getUserQuizzesEntities!
               );
       case 3:
         return cubit.getAssignmentLoader
@@ -216,7 +231,26 @@ class _StudentTabViews extends StatelessWidget {
         return cubit.getFeedbackLoader
             ? const NoteShimmerList()
             : NotesBodyWidget(
-                model: cubit.getUserFeedbackEntities!,
+                // model: cubit.getUserFeedbackEntities!,
+                // var formattedDate = formatDate(model.data![index].date ?? DateTime.now());
+
+                // formattedDate.substring(0, 11)
+                date: (cubit.getUserFeedbackEntities?.data
+                        ?.map(
+                          (e) => formatDate(e.date ?? DateTime.now())
+                              .substring(0, 11),
+                        )
+                        .toList() ??
+                    []),
+                feedback: (cubit.getUserFeedbackEntities?.data
+                        ?.map((e) => e.feedback ?? "")
+                        .toList() ??
+                    []),
+                instructor: (cubit.getUserFeedbackEntities?.data
+                        ?.map((e) => e.instructor ?? "")
+                        .toList() ??
+                    []),
+                listLength: cubit.getUserFeedbackEntities?.data?.length ?? 0,
                 isReadList: cubit.isReadNote,
                 onTap: (index) => cubit.makeFeedbackRead(index),
               );

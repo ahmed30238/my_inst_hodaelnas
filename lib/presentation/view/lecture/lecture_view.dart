@@ -21,6 +21,8 @@ import 'package:eazifly/presentation/view/lecture/widgets/lecture_link_item.dart
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_stats_row.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_stats_row_shimmer.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/student_change_item.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/assignments_shimmer.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/exam_body_shimmer.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -77,26 +79,26 @@ class _LectureViewState extends State<LectureView>
         return cubit.tabsView(context)[tabIndex];
 
       case 2: // تاب الامتحانات من البرامج
-        if (true) {
-          return _buildTabLoader('جاري تحميل الامتحانات...');
+        if (cubit.getProgramQuizzesUsingProgramIdLoader) {
+          return const ExamBodyShimmerList();
         }
         return cubit.tabsView(context)[tabIndex];
 
       case 3: // تاب التسليمات موجودة
         if (cubit.getSessionAssignmentsLoader) {
-          return _buildTabLoader('جاري تحميل التسليمات...');
+          return const AssignmentsShimmerList();
         }
         return cubit.tabsView(context)[tabIndex];
 
       case 4: // تاب التقارير موجوة
         if (cubit.getSessionReportsLoader) {
-          return _buildTabLoader('جاري تحميل التقارير...');
+          return const CircularProgressIndicator();
         }
         return cubit.tabsView(context)[tabIndex];
 
       case 5: // تاب الملاحظات من الطلاب
-        if (false) {
-          return _buildTabLoader('جاري تحميل الملاحظات...');
+        if (studentsCubit.getFeedbackLoader) {
+          return const CircularProgressIndicator.adaptive();
         }
         return cubit.tabsView(context)[tabIndex];
 
@@ -105,40 +107,40 @@ class _LectureViewState extends State<LectureView>
     }
   }
 
-  Widget _buildTabLoader(String message) {
-    return Padding(
-      padding: EdgeInsets.all(20.w),
-      child: Column(
-        children: [
-          40.ph,
-          const CircularProgressIndicator(
-            color: MainColors.blueTextColor,
-          ),
-          16.ph,
-          Text(
-            message,
-            style: MainTextStyle.mediumTextStyle(
-              fontSize: 14,
-              color: MainColors.grayTextColors,
-            ),
-          ),
-          20.ph,
-          // شيمر لمحاكاة المحتوى
-          ...List.generate(
-            3,
-            (index) => Padding(
-              padding: EdgeInsets.only(bottom: 12.h),
-              child: SizedBox(
-                height: 60.h,
-                width: double.infinity,
-                child: const ShimmerWidget(),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  // Widget _buildTabLoader(String message) {
+  //   return Padding(
+  //     padding: EdgeInsets.all(20.w),
+  //     child: Column(
+  //       children: [
+  //         40.ph,
+  //         const CircularProgressIndicator(
+  //           color: MainColors.blueTextColor,
+  //         ),
+  //         16.ph,
+  //         Text(
+  //           message,
+  //           style: MainTextStyle.mediumTextStyle(
+  //             fontSize: 14,
+  //             color: MainColors.grayTextColors,
+  //           ),
+  //         ),
+  //         20.ph,
+  //         // شيمر لمحاكاة المحتوى
+  //         ...List.generate(
+  //           3,
+  //           (index) => Padding(
+  //             padding: EdgeInsets.only(bottom: 12.h),
+  //             child: SizedBox(
+  //               height: 60.h,
+  //               width: double.infinity,
+  //               child: const ShimmerWidget(),
+  //             ),
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
