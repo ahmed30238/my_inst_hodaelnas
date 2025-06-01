@@ -25,8 +25,11 @@ import "package:eazifly/domain/use_cases/get_program_users_usecase.dart";
 import "package:eazifly/domain/use_cases/get_programs.dart";
 import "package:eazifly/domain/use_cases/get_question_usecase.dart";
 import "package:eazifly/domain/use_cases/get_quiz_usecase.dart";
+import "package:eazifly/domain/use_cases/get_report_questions_usecase.dart";
 import "package:eazifly/domain/use_cases/get_session_assignment_usecase.dart";
+import "package:eazifly/domain/use_cases/get_session_assignmets_usecase.dart";
 import "package:eazifly/domain/use_cases/get_session_details_usecase.dart";
+import "package:eazifly/domain/use_cases/get_session_reports_usecase.dart";
 import "package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart";
 import "package:eazifly/domain/use_cases/get_student_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/get_user_assignment_usecase.dart";
@@ -35,6 +38,7 @@ import "package:eazifly/domain/use_cases/get_user_quizzes_usecase.dart";
 import "package:eazifly/domain/use_cases/get_user_sessions_usecase.dart";
 import "package:eazifly/domain/use_cases/instructor_availability_usecase.dart";
 import "package:eazifly/domain/use_cases/make_feedback_read_usecase.dart";
+import "package:eazifly/domain/use_cases/post_session_report_usecase.dart";
 import "package:eazifly/domain/use_cases/post_cancel_session_entities.dart";
 import "package:eazifly/domain/use_cases/post_question_usecase.dart";
 import "package:eazifly/domain/use_cases/post_quiz_usecase.dart";
@@ -139,6 +143,14 @@ class ServiceLocator {
         () => AssignUsersToQuizUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => ChangePasswordUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => UpdateProfileUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => GetSessionAssignmetsUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => GetReportQuestionsUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => PosSessionReportUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => GetSessionReportsUsecase(baseRepository: sl()));
 
     //! Firebase Crashlytics
     sl.registerLazySingleton(() => FirebaseCrashlytics.instance);

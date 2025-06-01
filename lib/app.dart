@@ -68,7 +68,9 @@ class MyApp extends StatelessWidget {
                 )),
         BlocProvider(
           create: (context) => LectureCubit(
+            getSessionAssignmentUsecase: sl(),
             getCancelSessionReasonUsecase: sl(),
+            getSessionReportsUsecase: sl(),
             postCancelSessionUsecase: sl(),
             getSessionDetailsUsecase: sl(),
           ),

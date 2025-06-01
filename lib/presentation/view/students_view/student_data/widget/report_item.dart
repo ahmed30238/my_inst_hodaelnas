@@ -5,10 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ReportItem extends StatelessWidget {
+  final String title;
+  final String description;
+  final String date;
   final VoidCallback onTap;
   const ReportItem({
     super.key,
-    required this.onTap
+    required this.onTap,
+    required this.title,
+    required this.description,
+    required this.date,
   });
 
   @override
@@ -25,11 +31,11 @@ class ReportItem extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "تقرير1",
+                  title,
                   style: MainTextStyle.boldTextStyle(fontSize: 14),
                 ),
                 Text(
-                  "AM 8 : 35 ",
+                  date,
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 11,
                     color: MainColors.grayTextColors,
@@ -39,7 +45,7 @@ class ReportItem extends StatelessWidget {
             ),
             4.ph,
             Text(
-              "مثال : هذا النص هو جزء من عملية تحسين تجربة المستخدم من خلال النص",
+              description,
               style: MainTextStyle.mediumTextStyle(
                 fontSize: 11,
                 color: MainColors.grayTextColors,
@@ -47,7 +53,7 @@ class ReportItem extends StatelessWidget {
             ),
             4.ph,
             Text(
-              "مثال : يبالايلب ايسلم بيمب  شيك لوريم لوريم لوريم",
+              description,
               style: MainTextStyle.mediumTextStyle(
                 fontSize: 11,
                 color: MainColors.grayTextColors,

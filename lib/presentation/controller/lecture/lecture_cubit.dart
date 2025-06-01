@@ -8,16 +8,20 @@ import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
+import 'package:eazifly/domain/entities/get_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
-import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
+import 'package:eazifly/domain/entities/get_session_reports_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_session_assignmets_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_details_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_session_reports_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_cancel_session_entities.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
+import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/deliveries_body.dart';
@@ -34,19 +38,90 @@ class LectureCubit extends Cubit<LectureState> {
   LectureCubit({
     required this.getCancelSessionReasonUsecase,
     required this.postCancelSessionUsecase,
+    required this.getSessionReportsUsecase,
     required this.getSessionDetailsUsecase,
+    required this.getSessionAssignmentUsecase,
   }) : super(LectureInitial());
+
   static LectureCubit get(context) => BlocProvider.of(context);
   late TabController controller;
-  void initController(TickerProvider vsync) {
+  late BuildContext _context;
+
+  void initController({
+    required TickerProvider vsync,
+    required int sessionId,
+    BuildContext? context,
+  }) {
+    if (context != null) {
+      _context = context;
+    }
+
     controller = TabController(length: tabs.length, vsync: vsync)
       ..addListener(
         () {
           if (controller.indexIsChanging) {
             emit(TabIndexState());
           }
+          switch (controller.index) {
+            case 0:
+              // تاب الإحصائيات - البيانات متوفرة بالفعل
+              break;
+            case 1:
+              // تاب المواعيد - البيانات متوفرة في HomePageCubit
+              break;
+            case 2:
+              // تاب الامتحانات - استدعاء getUserQuizzes من StudentsCubit
+              _loadExamsData(sessionId);
+              break;
+            case 3:
+              // تاب التسليمات
+              getSessionAssignments(sessionId: sessionId);
+              break;
+            case 4:
+              // تاب التقارير
+              getSessionReports(sessionId: sessionId);
+              break;
+            case 5:
+              // تاب الملاحظات - استدعاء getUserFeedBack من StudentsCubit
+              _loadNotesData();
+              break;
+            default:
+          }
         },
       );
+  }
+
+  // ميثود مساعدة لتحميل بيانات الامتحانات
+  void _loadExamsData(int sessionId) {
+    try {
+      if (_context != null) {
+        var studentsCubit = StudentsCubit.get(_context);
+        var model = getSessionDetailsEntities?.data;
+        if (model != null && model.users != null && model.users!.isNotEmpty) {
+          studentsCubit.getUserQuizzes(
+            programId: int.tryParse(model.programId ?? "0") ?? 0,
+            userId: model.users![0].id ?? 0,
+          );
+        }
+      }
+    } catch (e) {
+      log('Error loading exams data: $e');
+    }
+  }
+
+  // ميثود مساعدة لتحميل بيانات الملاحظات
+  void _loadNotesData() {
+    try {
+      if (_context != null) {
+        var studentsCubit = StudentsCubit.get(_context);
+        var model = getSessionDetailsEntities?.data;
+        if (model != null && model.users != null && model.users!.isNotEmpty) {
+          studentsCubit.getUserFeedBack(model.users![0].id ?? 0);
+        }
+      }
+    } catch (e) {
+      log('Error loading notes data: $e');
+    }
   }
 
   List<Widget> tabsView(BuildContext context) {
@@ -60,25 +135,47 @@ class LectureCubit extends Cubit<LectureState> {
           getMySessionsUsecase: sl(),
           getProgramQuestionUsecase: sl(),
           updateFcmTokenUsecase: sl(),
-          // postCancelSessionUsecase: sl(),
         )..getSessions(),
         child: TimeTable(
-          // cubit: this,
           model: HomePageCubit.get(context).model!,
           separatorPadding: 8.h,
         ),
       ),
       ExamBodyWidget(
-        model: GetUserQuizzesEntities(), // TODO
+        model: StudentsCubit.get(context).getUserQuizzesEntities ??
+            GetUserQuizzesEntities(),
       ),
       DeliveriesBodyWidget(
-        model: GetStudentAssignmentEntities(), // TODO
+        listLength: getSessionAssignmentsEntities?.data?.length ?? 0,
+        title: getSessionAssignmentsEntities?.data
+                ?.map((e) => e.title?.toString() ?? "بدون عنوان")
+                .toList() ??
+            [],
+        subTitle: getSessionAssignmentsEntities?.data
+                ?.map((e) => e.text?.toString() ?? "بدون وصف")
+                .toList() ??
+            [],
+        hasNote:
+            getSessionAssignmentsEntities?.data?.map((e) => false).toList() ??
+                [],
       ),
-      const ReportBody(),
+      ReportBody(
+        date: getSessionReportsEntity?.data?.map((e) => "${e.note}").toList() ??
+            [],
+        description:
+            getSessionReportsEntity?.data?.map((e) => "${e.note}").toList() ??
+                [],
+        title: getSessionReportsEntity?.data
+                ?.map((e) => "${e.reportQuestion}")
+                .toList() ??
+            [],
+        length: getSessionReportsEntity?.data?.length ?? 0,
+      ),
       NotesBodyWidget(
-        isReadList: [],
-        model: GetUserFeedbackEntities(),
-        onTap: (s){},
+        isReadList: StudentsCubit.get(context).isReadNote,
+        model: StudentsCubit.get(context).getUserFeedbackEntities ??
+            GetUserFeedbackEntities(),
+        onTap: (s) {},
       ),
     ];
     return screens;
@@ -92,6 +189,7 @@ class LectureCubit extends Cubit<LectureState> {
     "التقارير",
     "ملاحظات",
   ];
+
   int cancelReasonIndex = 0;
   changeCancelReasonIndex(int index) {
     cancelReasonIndex = index;
@@ -166,6 +264,55 @@ class LectureCubit extends Cubit<LectureState> {
         postCancelSessionEntities = r;
         log("cancel session success");
         emit(GetProgramQuestionsSuccessState());
+      },
+    );
+  }
+
+  GetSessionAssignmentsEntities? getSessionAssignmentsEntities;
+  GetSessionAssignmetsUsecase getSessionAssignmentUsecase;
+  bool getSessionAssignmentsLoader = false;
+  Future<void> getSessionAssignments({required int sessionId}) async {
+    getSessionAssignmentsLoader = true;
+    emit(GetSessionAssignmentsLoadingState());
+    var res = await getSessionAssignmentUsecase.call(
+        parameter: GetSessionAssignmentsParameters(sessionId: sessionId));
+    res.fold(
+      (l) {
+        getSessionAssignmentsLoader = false;
+        log("left");
+        emit(GetSessionAssignmentsErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getSessionAssignmentsEntities = r;
+        log("right");
+        getSessionAssignmentsLoader = false;
+        emit(GetSessionAssignmentsSuccessState());
+      },
+    );
+  }
+
+  GetSessionReportsEntity? getSessionReportsEntity;
+  GetSessionReportsUsecase getSessionReportsUsecase;
+  bool getSessionReportsLoader = false;
+  Future<void> getSessionReports({required int sessionId}) async {
+    getSessionReportsLoader = true;
+    emit(GetSessionReportsLoadingState());
+    var res = await getSessionReportsUsecase.call(
+      parameter: GetSessionReportsParameters(
+        sessionId: sessionId,
+      ),
+    );
+    res.fold(
+      (l) {
+        getSessionReportsLoader = false;
+        log("left");
+        emit(GetSessionReportsErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getSessionReportsEntity = r;
+        log("right");
+        getSessionReportsLoader = false;
+        emit(GetSessionReportsSuccessState());
       },
     );
   }

@@ -344,12 +344,22 @@ class AppRouter {
           const HomeNotificationView(),
         );
       case RoutePaths.lectureReportView:
+        var arguemtns = settings.arguments as Map<String, dynamic>;
+        int programId = arguemtns['programId'] as int? ?? 0;
+        int userId = arguemtns['userId'] as int? ?? 0;
+        int sessionId = arguemtns['sessionId'] as int? ?? 0;
         return createRoute(
           BlocProvider(
             create: (context) => LecturereportCubit(
               postSessionAssignmentUsecase: sl(),
+              getReportQuestionsUsecase: sl(),
+              postSessionReportUsecase: sl(),
             ),
-            child: const LectureReportView(),
+            child: LectureReportView(
+              programId: programId,
+              userId: userId,
+              sessionId: sessionId,
+            ),
           ),
         );
       case RoutePaths.homeworkEvaluationPath:

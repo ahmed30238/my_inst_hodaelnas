@@ -11,7 +11,9 @@ import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
+import 'package:eazifly/data/models/details/get_session_assignments_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
+import 'package:eazifly/data/models/details/get_session_reports_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
@@ -32,6 +34,8 @@ import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/update_assignment.dart';
+import 'package:eazifly/data/models/sessions/reports/get_report_questions_model.dart';
+import 'package:eazifly/data/models/sessions/reports/post_report_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
@@ -62,6 +66,7 @@ import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_with_new_question_entities.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
+import 'package:eazifly/domain/entities/post_sessoin_report_entities.dart';
 import 'package:eazifly/domain/entities/post_withdraw_request_entities.dart';
 import 'package:eazifly/domain/entities/read_notification_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
@@ -689,6 +694,50 @@ class Repositroy extends BaseRepository {
       getRequestToCancelSession() async {
     try {
       final result = await baseRemoteDataSource.getRequestToCancelSession();
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetSessionAssignmentsModel>> getSessionAssignments(
+      {required int sessionId}) async {
+    try {
+      final result = await baseRemoteDataSource.getSessionAssignments(
+          sessionId: sessionId);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetReportQuestionsModel>> getReportQuestions() async {
+    try {
+      final result = await baseRemoteDataSource.getReportQuestions();
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, PostSessionReportEntity>> postSessionReport(
+      {required ReportDataToJson data}) async {
+    try {
+      final result = await baseRemoteDataSource.postSessionReport(data: data);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetSessionReportsModel>> getSessionReports(
+      {required int sessionId}) async {
+    try {
+      final result = await baseRemoteDataSource.getSessionReports(sessionId: sessionId);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

@@ -11,7 +11,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class LectureAssignment extends StatelessWidget {
-  const LectureAssignment({super.key});
+  final int sessionId;
+  const LectureAssignment({
+    super.key,
+    required this.sessionId,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +90,9 @@ class LectureAssignment extends StatelessWidget {
             text: "التالي",
             width: 343.w,
             onPressed: () async {
-              await cubit.postSessionAssignment();
+              await cubit.postSessionAssignment(
+                sessionId: sessionId,
+              );
             },
             color: MainColors.blueTextColor,
             radius: 16.r,

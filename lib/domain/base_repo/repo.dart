@@ -12,6 +12,7 @@ import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
+import 'package:eazifly/data/models/sessions/reports/post_report_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/assign_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
@@ -38,9 +39,12 @@ import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/entities/get_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
+import 'package:eazifly/domain/entities/get_report_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_request_to_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
+import 'package:eazifly/domain/entities/get_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
+import 'package:eazifly/domain/entities/get_session_reports_entities.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
@@ -54,6 +58,7 @@ import 'package:eazifly/domain/entities/post_question_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_with_new_question_entities.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
+import 'package:eazifly/domain/entities/post_sessoin_report_entities.dart';
 import 'package:eazifly/domain/entities/post_withdraw_request_entities.dart';
 import 'package:eazifly/domain/entities/read_notification_entities.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
@@ -186,4 +191,11 @@ abstract class BaseRepository {
       {required UpdateProfileTojson data});
   Future<Either<Failure, GetRequestToCancelSessionEntities>>
       getRequestToCancelSession();
+  Future<Either<Failure, GetSessionAssignmentsEntities>> getSessionAssignments(
+      {required int sessionId});
+  Future<Either<Failure, GetReportQuestionsEntity>> getReportQuestions();
+  Future<Either<Failure, PostSessionReportEntity>> postSessionReport(
+      {required ReportDataToJson data});
+  Future<Either<Failure, GetSessionReportsEntity>> getSessionReports(
+      {required int sessionId});
 }

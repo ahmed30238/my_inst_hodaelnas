@@ -23,7 +23,9 @@ import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/destroy_availibilty_time_model.dart';
 import 'package:eazifly/data/models/details/get_program_users_model.dart';
 import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
+import 'package:eazifly/data/models/details/get_session_assignments_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
+import 'package:eazifly/data/models/details/get_session_reports_model.dart';
 import 'package:eazifly/data/models/get_availability_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_program_quizzes_model.dart';
@@ -60,6 +62,9 @@ import 'package:eazifly/data/models/sessions/assignment/store_assignment.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/update_assignment.dart';
 import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
+import 'package:eazifly/data/models/sessions/reports/get_report_questions_model.dart';
+import 'package:eazifly/data/models/sessions/reports/post_report_tojson.dart';
+import 'package:eazifly/data/models/sessions/reports/post_session_report_model.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_to_cancel_session.dart';
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
@@ -191,6 +196,12 @@ abstract class BaseRemoteDataSource {
     required UpdateProfileTojson data,
   });
   Future<GetRequestToCancelSessionsModel> getRequestToCancelSession();
+  Future<GetSessionAssignmentsModel> getSessionAssignments(
+      {required int sessionId});
+  Future<GetReportQuestionsModel> getReportQuestions();
+  Future<PostSessionReportModel> postSessionReport(
+      {required ReportDataToJson data});
+  Future<GetSessionReportsModel> getSessionReports({required int sessionId});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -1188,6 +1199,77 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
     if (response?.statusCode == 200) {
       return GetRequestToCancelSessionsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetSessionAssignmentsModel> getSessionAssignments(
+      {required int sessionId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getSessionAssignments(sessionId: sessionId),
+    );
+
+    if (response?.statusCode == 200) {
+      return GetSessionAssignmentsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetReportQuestionsModel> getReportQuestions() async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getReportQuestions,
+    );
+
+    if (response?.statusCode == 200) {
+      return GetReportQuestionsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<PostSessionReportModel> postSessionReport(
+      {required ReportDataToJson data}) async {
+    var response = await NetworkCall().post(
+        path: EndPoints.postSessionReport,
+        data: FormData.fromMap(data.toJson()));
+
+    if (response?.statusCode == 200) {
+      return PostSessionReportModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetSessionReportsModel> getSessionReports(
+      {required int sessionId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getSessionReports(sessionId: sessionId),
+    );
+
+    if (response?.statusCode == 200) {
+      return GetSessionReportsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

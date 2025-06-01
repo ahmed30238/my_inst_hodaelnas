@@ -41,7 +41,8 @@ GetSessionsUsingProgramIdDatumModel
               ? null
               : DateTime.parse(json['session_datetime'] as String)
           ..duration = json['duration'] as String?
-          ..program = json['program'] as String?
+          ..programTitle = json['program_title'] as String?
+          ..programId = json['program_id'] as String?
           ..status = json['status'] as String?;
 
 Map<String, dynamic> _$GetSessionsUsingProgramIdDatumModelToJson(
@@ -55,7 +56,8 @@ Map<String, dynamic> _$GetSessionsUsingProgramIdDatumModelToJson(
       'session_time': instance.sessionTime,
       'session_datetime': instance.sessionDatetime?.toIso8601String(),
       'duration': instance.duration,
-      'program': instance.program,
+      'program_title': instance.programTitle,
+      'program_id': instance.programId,
       'status': instance.status,
     };
 
