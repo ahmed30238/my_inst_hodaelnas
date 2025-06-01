@@ -4,7 +4,7 @@ import 'dart:developer';
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
-import 'package:eazifly/core/service_locator/service_locator.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
@@ -13,7 +13,6 @@ import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_ent
 import 'package:eazifly/domain/entities/get_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:eazifly/domain/entities/get_session_reports_entities.dart';
-import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
@@ -23,7 +22,6 @@ import 'package:eazifly/domain/use_cases/get_session_details_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_reports_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_cancel_session_entities.dart';
-import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
@@ -78,7 +76,7 @@ class LectureCubit extends Cubit<LectureState> {
               break;
             case 2:
               // تاب الامتحانات - استدعاء getUserQuizzes من StudentsCubit
-              _loadExamsData(sessionId);
+              getQuizzesUsingProgramId(programId: programId);
               break;
             case 3:
               // تاب التسليمات
@@ -98,40 +96,23 @@ class LectureCubit extends Cubit<LectureState> {
       );
   }
 
-  // ميثود مساعدة لتحميل بيانات الامتحانات
-  void _loadExamsData(int sessionId) {
-    try {
-      if (_context != null) {
-        var studentsCubit = StudentsCubit.get(_context);
-        var model = getSessionDetailsEntities?.data;
-        if (model != null && model.users != null && model.users!.isNotEmpty) {
-          studentsCubit.getUserQuizzes(
-            programId: int.tryParse(model.programId ?? "0") ?? 0,
-            userId: model.users![0].id ?? 0,
-          );
-        }
-      }
-    } catch (e) {
-      log('Error loading exams data: $e');
-    }
-  }
-
   // ميثود مساعدة لتحميل بيانات الملاحظات
-  void _loadNotesData() {
+  void _loadNotesData() async {
     try {
-      if (_context != null) {
-        var studentsCubit = StudentsCubit.get(_context);
-        var model = getSessionDetailsEntities?.data;
-        if (model != null && model.users != null && model.users!.isNotEmpty) {
-          studentsCubit.getUserFeedBack(model.users![0].id ?? 0);
-        }
-      }
+      var studentsCubit = StudentsCubit.get(_context);
+      await studentsCubit
+          .getUserFeedBack(getSessionDetailsEntities?.data?.users?[0].id ?? 0); // TODO
+      // var model = getSessionDetailsEntities?.data;
+      // if (model != null && model.users != null && model.users!.isNotEmpty) {
+
+      // }
     } catch (e) {
       log('Error loading notes data: $e');
     }
   }
 
   List<Widget> tabsView(BuildContext context) {
+    var studentsCubit = StudentsCubit.get(context);
     List<Widget> screens = [
       StatsArea(
         chartData: chartData,
@@ -142,8 +123,21 @@ class LectureCubit extends Cubit<LectureState> {
         separatorPadding: 8.h,
       ),
       ExamBodyWidget(
-        model: StudentsCubit.get(context).getUserQuizzesEntities ??
-            GetUserQuizzesEntities(),
+        listLength: getProgramQuizzesUsingProgramIdEntities?.data?.length ?? 0,
+        state: (getProgramQuizzesUsingProgramIdEntities?.data
+                ?.map((e) => e.level ?? "اسم الامتحان")
+                .toList() ??
+            []),
+        subTitle: (getProgramQuizzesUsingProgramIdEntities?.data
+                ?.map((e) => formatDateTime(e.deadline?? DateTime.now()))
+                .toList() ??
+            []),
+        title: (getProgramQuizzesUsingProgramIdEntities?.data
+                ?.map((e) => e.title ?? "not yet")
+                .toList() ??
+            []),
+
+        // model: getProgramQuizzesUsingProgramIdEntities!
       ),
       DeliveriesBodyWidget(
         listLength: getSessionAssignmentsEntities?.data?.length ?? 0,
@@ -172,10 +166,23 @@ class LectureCubit extends Cubit<LectureState> {
         length: getSessionReportsEntity?.data?.length ?? 0,
       ),
       NotesBodyWidget(
-        isReadList: StudentsCubit.get(context).isReadNote,
-        model: StudentsCubit.get(context).getUserFeedbackEntities ??
-            GetUserFeedbackEntities(),
-        onTap: (s) {},
+        date: (studentsCubit.getUserFeedbackEntities?.data
+                ?.map(
+                  (e) => formatDate(e.date ?? DateTime.now()).substring(0, 11),
+                )
+                .toList() ??
+            []),
+        feedback: (studentsCubit.getUserFeedbackEntities?.data
+                ?.map((e) => e.feedback ?? "")
+                .toList() ??
+            []),
+        instructor: (studentsCubit.getUserFeedbackEntities?.data
+                ?.map((e) => e.instructor ?? "")
+                .toList() ??
+            []),
+        listLength: studentsCubit.getUserFeedbackEntities?.data?.length ?? 0,
+        isReadList: studentsCubit.isReadNote,
+        onTap: (index) => studentsCubit.makeFeedbackRead(index),
       ),
     ];
     return screens;

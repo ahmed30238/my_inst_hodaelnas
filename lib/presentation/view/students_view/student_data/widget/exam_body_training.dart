@@ -4,17 +4,20 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
+
 class ExamBodyCustomTrailing extends StatelessWidget {
-  final StudentStatus status;
+  final String statusString;
   final bool? isNewStudent;
   const ExamBodyCustomTrailing({
     super.key,
     this.isNewStudent = false,
-    required this.status,
+    required this.statusString,
   });
 
   @override
   Widget build(BuildContext context) {
+    final StudentStatus status = statusString.toStudentStatus();
+
     return Column(
       children: [
         CustomMaterialButton(

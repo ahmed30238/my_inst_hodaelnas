@@ -29,6 +29,7 @@ GetUserQuizzesDatum _$GetUserQuizzesDatumFromJson(Map<String, dynamic> json) =>
       ..numberOfQuestions = json['number_of_questions'] as String?
       ..programId = (json['program_id'] as num?)?.toInt()
       ..instructorId = (json['instructor_id'] as num?)?.toInt()
+      ..title = json['title'] as String?
       ..questions = (json['questions'] as List<dynamic>?)
           ?.map(
               (e) => GetUserQuizzesQuestion.fromJson(e as Map<String, dynamic>))
@@ -46,6 +47,7 @@ Map<String, dynamic> _$GetUserQuizzesDatumToJson(
       'number_of_questions': instance.numberOfQuestions,
       'program_id': instance.programId,
       'instructor_id': instance.instructorId,
+      'title': instance.title,
       'questions': instance.questions?.map((e) => e.toJson()).toList(),
       'user_answer': instance.userAnswer?.toJson(),
     };

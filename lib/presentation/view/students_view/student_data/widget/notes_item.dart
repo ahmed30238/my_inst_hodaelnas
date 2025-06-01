@@ -3,11 +3,9 @@ import 'dart:convert';
 import 'package:eazifly/core/component/image_conainer.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/data/models/auth/login_model.dart';
-import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,15 +16,21 @@ class NotesItem extends StatelessWidget {
   final int? id;
   final bool? isRead;
   final VoidCallback onTap;
-  final GetUserFeedbackEntities model;
-  final int index;
+  final String date;
+  final String instructor;
+  final String feedback;
+  // final GetUserFeedbackEntities model;
+  // final int index;
   const NotesItem({
     super.key,
     this.isRead = false,
     required this.onTap,
+    required this.date,
+    required this.instructor,
+    required this.feedback,
     this.id,
-    required this.index,
-    required this.model,
+    // required this.index,
+    // required this.model,
   });
 
   @override
@@ -40,7 +44,6 @@ class NotesItem extends StatelessWidget {
         ),
       ),
     );
-    var formattedDate = formatDate(model.data![index].date ?? DateTime.now());
     return Slidable(
       key: ValueKey(id ?? 0),
       closeOnScroll: true,
@@ -84,7 +87,7 @@ class NotesItem extends StatelessWidget {
                       ),
                       4.pw,
                       Text(
-                        "أ/${model.data?[index].instructor}",
+                        instructor,
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 12,
                           color: MainColors.grayTextColors,
@@ -93,7 +96,7 @@ class NotesItem extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    formattedDate.substring(0, 11),
+                    date,
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
                       color: MainColors.grayTextColors,
@@ -103,7 +106,7 @@ class NotesItem extends StatelessWidget {
               ),
               8.ph,
               Text(
-                "${model.data?[index].feedback}",
+                feedback,
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 12,
                 ),

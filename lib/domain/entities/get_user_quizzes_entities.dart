@@ -27,6 +27,8 @@ class GetUserQuizzesDatumEntities {
   int? programId;
   @JsonKey(name: "instructor_id")
   int? instructorId;
+  @JsonKey(name: "title")
+  String? title;
   @JsonKey(name: "questions")
   List<GetUserQuizzesQuestion>? questions;
   @JsonKey(name: "user_answer")
@@ -36,6 +38,7 @@ class GetUserQuizzesDatumEntities {
     this.level,
     this.numberOfQuestions,
     this.programId,
+    this.title,
     this.instructorId,
     this.questions,
     this.userAnswer,
