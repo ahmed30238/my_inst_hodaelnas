@@ -7,6 +7,7 @@ class IncrementStepperIndexState extends LecturereportState {}
 class UpdateRateState extends LecturereportState {}
 
 class ToggleAddAssignmentState extends LecturereportState {}
+
 class PostSessionAssignmentErrorState extends LecturereportState {
   final String errorMessage;
 
@@ -16,3 +17,19 @@ class PostSessionAssignmentErrorState extends LecturereportState {
 class PostSessionAssignmentSuccessState extends LecturereportState {}
 
 class PostSessionAssignmentLoadingState extends LecturereportState {}
+
+class GetReportQuestionsErrorState extends LecturereportState {
+  final String errorMessage;
+
+  GetReportQuestionsErrorState({required this.errorMessage});
+}
+
+class GetReportQuestionsSuccessState extends LecturereportState {}
+
+class GetReportQuestionsLoadingState extends LecturereportState {}
+
+class PostSessionReportLoadingState extends LecturereportState {}
+
+class PostSessionReportErrorState extends LecturereportState {}
+
+class PostSessionReportSucessState extends LecturereportState {}

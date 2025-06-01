@@ -10,6 +10,8 @@ class EndPoints {
   static const changePassword = "change/password";
   static const updateProfile = "update/profile";
   static const getRequestToCancelSession = "get/requests/cancel/session";
+  static String getSessionAssignments({required int sessionId}) =>
+      "get/session/assignment/show/$sessionId";
   static String getSessionDetails({required int sessionId}) =>
       "get/session/details/$sessionId";
   static String getProgramUsers({required int programId}) =>
@@ -81,6 +83,11 @@ class EndPoints {
   static String getProgramDetails({required int programId}) =>
       "program/$programId";
   static const getInstructorPaymentMethod = "available/payment/method";
+
+  static const getReportQuestions = "get/report/questions";
+  static String getSessionReports({required int sessionId}) =>
+      "get/session/reports/$sessionId";
+  static const postSessionReport = "session/make/report";
   static String getQuiz({required int quizId}) =>
       "home/get/quiz/details/$quizId";
   static String updateSessionAssignment({required int assignmentId}) =>

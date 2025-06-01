@@ -12,9 +12,12 @@ import 'package:eazifly/presentation/controller/students/students_state.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/assignments_shimmer.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/deliveries_body.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/exam_body.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/exam_body_shimmer.dart';
+import 'package:eazifly/presentation/view/students_view/student_data/widget/note_shimmer.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/notes_body.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/report_body.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/row_text.dart';
@@ -99,7 +102,6 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                   imageUrl: user?.image ?? "",
                   shape: BoxShape.circle,
                   fit: BoxFit.fitHeight,
-
                 ),
                 const RowTexts(staticData: true),
                 BlocBuilder<StudentsCubit, StudentsState>(
@@ -176,27 +178,43 @@ class _StudentTabViews extends StatelessWidget {
                 model: cubit.getUserSessionsEntities!, separatorPadding: 8.h);
       case 2:
         return cubit.getQuizzesLoader
-            ? const CircularProgressIndicator.adaptive(
-                backgroundColor: MainColors.black,
-              )
+            ? const ExamBodyShimmerList()
             : ExamBodyWidget(
                 model: cubit.getUserQuizzesEntities!,
               );
       case 3:
         return cubit.getAssignmentLoader
-            ? const CircularProgressIndicator.adaptive(
-                backgroundColor: MainColors.black,
-              )
+            ? const AssignmentsShimmerList()
             : DeliveriesBodyWidget(
-                model: cubit.getStudentAssignmentEntities!,
+                listLength:
+                    cubit.getStudentAssignmentEntities?.data?.length ?? 0,
+                title: cubit.getStudentAssignmentEntities?.data
+                        ?.map((e) => e.title?.toString() ?? "بدون عنوان")
+                        .toList() ??
+                    [],
+                subTitle: cubit.getStudentAssignmentEntities?.data
+                        ?.map((e) => e.text?.toString() ?? "بدون وصف")
+                        .toList() ??
+                    [],
+                hasNote: cubit.getStudentAssignmentEntities?.data
+                        ?.map((e) => false)
+                        .toList() ??
+                    [],
               );
       case 4:
-        return const ReportBody();
+        return const ReportBody(
+          date: [
+            "sfdf",
+          ],
+          description: ["sfdf"],
+          title: [
+            "dfsdfs",
+          ],
+          length: 1,
+        );
       case 5:
         return cubit.getFeedbackLoader
-            ? const CircularProgressIndicator.adaptive(
-                backgroundColor: MainColors.black,
-              )
+            ? const NoteShimmerList()
             : NotesBodyWidget(
                 model: cubit.getUserFeedbackEntities!,
                 isReadList: cubit.isReadNote,

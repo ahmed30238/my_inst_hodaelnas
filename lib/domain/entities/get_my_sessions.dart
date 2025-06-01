@@ -33,8 +33,10 @@ class SessionsDatumEntities {
   DateTime? sessionDatetime;
   @JsonKey(name: "duration")
   String? duration;
-  @JsonKey(name: "program")
-  String? program;
+  @JsonKey(name: "program_title")
+  String? programTitle;
+  @JsonKey(name: "program_id")
+  String? programId;
   @JsonKey(name: "status")
   String? status;
   SessionsDatumEntities({
@@ -46,7 +48,8 @@ class SessionsDatumEntities {
     this.sessionTime,
     this.sessionDatetime,
     this.duration,
-    this.program,
+    this.programTitle,
+    this.programId,
     this.status,
   });
 }

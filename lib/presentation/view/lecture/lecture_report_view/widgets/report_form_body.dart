@@ -1,5 +1,7 @@
+import 'dart:developer';
+
+import 'package:eazifly/core/component/custom_drop_down.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
-import 'package:eazifly/core/component/titled_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -7,48 +9,114 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_cubit.dart';
 import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class ReportFormBody extends StatelessWidget {
+class ReportFormBody extends StatefulWidget {
+  final int programId;
+  final int userId;
+  final int sessionId;
   const ReportFormBody({
     super.key,
+    required this.programId,
+    required this.userId,
+    required this.sessionId,
   });
 
   @override
+  State<ReportFormBody> createState() => _ReportFormBodyState();
+}
+
+class _ReportFormBodyState extends State<ReportFormBody> {
+  late LecturereportCubit cubit;
+  @override
+  void initState() {
+    cubit = LecturereportCubit.get(context);
+    cubit.getReportQuestion();
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    var cubit = LecturereportCubit.get(context);
+    // var cubit = LecturereportCubit.get(context);
 
     return Column(
       children: [
         24.ph,
-
-        16.ph,
-        TitledFormFieldItem(
-          titleText: "سؤال 1",
-          iconWidget: 0.ph,
-          formfieldHintText: 'مثال :',
+        BlocBuilder(
+          bloc: cubit,
+          builder: (context, state) {
+            if (cubit.getReportQuestionsLoader) {
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
+            }
+            var questionList = cubit.getReportQuestionsEntity?.data;
+            log("this is the length of question list ${questionList?.length}");
+            return Expanded(
+              // height: 100.h,
+              child: ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  var question = questionList?[index];
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text("${question?.title}"),
+                      8.ph,
+                      CustomizedDropdownWidget(
+                        hintText: "hintText",
+                        items: question?.options
+                            ?.map(
+                              (e) => DropdownMenuItem(
+                                value: e.id,
+                                child: Text("${e.title}"),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (d) {},
+                      ),
+                    ],
+                  );
+                },
+                separatorBuilder: (context, index) => 32.ph,
+                itemCount: questionList?.length ?? 2,
+              ),
+            );
+          },
         ),
-        32.ph,
-        TitledFormFieldItem(
-          titleText: "سؤال 1",
-          iconWidget: 0.ph,
-          formfieldHintText: 'مثال :',
-        ),
-        32.ph,
-        TitledFormFieldItem(
-          titleText: "سؤال 1",
-          maxLines: 5,
-          iconWidget: 0.ph,
-          formfieldHintText: 'مثال :',
-        ),
-        const Spacer(),
+        // TitledFormFieldItem(
+        //   titleText: "سؤال 1",
+        //   iconWidget: 0.ph,
+        //   formfieldHintText: 'مثال :',
+        // ),
+        // 32.ph,
+        // TitledFormFieldItem(
+        //   titleText: "سؤال 1",
+        //   iconWidget: 0.ph,
+        //   formfieldHintText: 'مثال :',
+        // ),
+        // 32.ph,
+        // TitledFormFieldItem(
+        //   titleText: "سؤال 1",
+        //   maxLines: 5,
+        //   iconWidget: 0.ph,
+        //   formfieldHintText: 'مثال :',
+        // ),
+        // const Spacer(),
         CustomElevatedButton(
           color: MainColors.blueTextColor,
           width: 343.w,
           height: 48.h,
           radius: 16.r,
           text: "التالي",
-          onPressed: () {
+          onPressed: () async {
+            await cubit.postSessionReport(
+              programId: widget.programId,
+              sessionId: widget.sessionId,
+              userId: widget.userId,
+            );
             showModalSheet(
               isFixedSize: true,
               minHeight: 161.h,
@@ -80,8 +148,8 @@ class ReportFormBody extends StatelessWidget {
                           onPressed: () {
                             back(context);
                             cubit.incrementStepperIndex(
-                              // noAssignment: true,
-                            );
+                                // noAssignment: true,
+                                );
                           },
                         ),
                         8.pw,

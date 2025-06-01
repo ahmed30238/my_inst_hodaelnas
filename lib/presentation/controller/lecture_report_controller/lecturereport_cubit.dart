@@ -1,17 +1,29 @@
+import 'dart:convert';
+import 'dart:developer';
+
+import 'package:eazifly/core/base_usecase/base_usecase.dart';
+import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
+import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
+import 'package:eazifly/data/models/sessions/reports/post_report_tojson.dart';
+import 'package:eazifly/domain/entities/get_report_questions_entities.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
+import 'package:eazifly/domain/entities/post_sessoin_report_entities.dart';
+import 'package:eazifly/domain/use_cases/get_report_questions_usecase.dart';
+import 'package:eazifly/domain/use_cases/post_session_report_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_session_assignment_usecase.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_state.dart';
-import 'package:eazifly/presentation/view/lecture/lecture_report_view/widgets/assignment_body.dart';
-import 'package:eazifly/presentation/view/lecture/lecture_report_view/widgets/report_form_body.dart';
-import 'package:eazifly/presentation/view/lecture/lecture_report_view/widgets/student_evaluation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
 
 class LecturereportCubit extends Cubit<LecturereportState> {
-  LecturereportCubit({required this.postSessionAssignmentUsecase})
-      : super(LecturereportInitial());
+  LecturereportCubit({
+    required this.postSessionAssignmentUsecase,
+    required this.getReportQuestionsUsecase,
+    required this.postSessionReportUsecase,
+  }) : super(LecturereportInitial());
 
   static LecturereportCubit get(context) => BlocProvider.of(context);
   int stepperIndex = 0;
@@ -20,7 +32,7 @@ class LecturereportCubit extends Cubit<LecturereportState> {
   TextEditingController assignmentAddressController = TextEditingController();
   TextEditingController assignmentTextController = TextEditingController();
   incrementStepperIndex({bool? noAssignment = false}) {
-    if (stepperIndex < bodiesList.length) {
+    if (stepperIndex < 3) {
       noAssignment! ? stepperIndex += 2 : stepperIndex += 1;
     }
     emit(IncrementStepperIndexState());
@@ -52,13 +64,13 @@ class LecturereportCubit extends Cubit<LecturereportState> {
   PostSessionAssignmentUsecase postSessionAssignmentUsecase;
   PostSessionAssignmentEntities? postSessionAssignmentEntities;
   bool postSessionAssignmentLoader = false;
-  Future<void> postSessionAssignment() async {
+  Future<void> postSessionAssignment({required int sessionId}) async {
     if (assignmentFormKey.currentState!.validate()) {
       postSessionAssignmentLoader = true;
       emit(PostSessionAssignmentLoadingState());
       PostSessionAssignmentTojson data = PostSessionAssignmentTojson(
         deadline: assignmentDeadlineController.text,
-        meetingSessionId: 1,
+        meetingSessionId: sessionId,
         textAr: assignmentTextController.text,
         textEn: assignmentTextController.text,
         titleAr: assignmentAddressController.text,
@@ -81,13 +93,88 @@ class LecturereportCubit extends Cubit<LecturereportState> {
         },
       );
     }
+    postSessionAssignmentLoader = false;
   }
 
-  List<Widget> bodiesList = [
-    const ReportFormBody(),
-    const LectureAssignment(),
-    const StudentEvaluation(),
-  ];
+  GetReportQuestionsEntity? getReportQuestionsEntity;
+  GetReportQuestionsUsecase getReportQuestionsUsecase;
+  bool getReportQuestionsLoader = false;
+  Future<void> getReportQuestion() async {
+    getReportQuestionsLoader = true;
+    emit(GetReportQuestionsLoadingState());
+    var res = await getReportQuestionsUsecase.call(
+      parameter: NoParameter(),
+    );
+    res.fold(
+      (l) {
+        getReportQuestionsLoader = false;
+        log("left");
+        emit(GetReportQuestionsErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getReportQuestionsEntity = r;
+        log("right");
+        log("from cubit ${r.data?.length}");
+        getReportQuestionsLoader = false;
+        emit(GetReportQuestionsSuccessState());
+      },
+    );
+  }
+
+  PostSessionReportEntity? postSessionReportEntity;
+  PosSessionReportUsecase postSessionReportUsecase;
+  bool postSessionReportLoader = false;
+  Future<void> postSessionReport({
+    required int sessionId,
+    required int programId,
+    required int userId,
+  }) async {
+    late LoginDataModel loginData;
+    loginData = LoginDataModel.fromJson(
+      jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
+    );
+    // LoginDataModel dataModel =
+    postSessionReportLoader = true;
+    emit(PostSessionReportLoadingState());
+    final result = await postSessionReportUsecase.call(
+      parameter: PostSessionReportParameters(
+        data: ReportDataToJson(
+          meetingSessionId: sessionId,
+          programId: programId,
+          reportForType: "user",
+          reportMakerType: "instructor",
+          reportQuestion: (getReportQuestionsEntity?.data ?? [])
+              .map(
+                (e) => ReportQuestion(
+                  reportQuestionId: e.id ?? 0,
+                  answer: 10,
+                  note: "static test",
+                ),
+              )
+              .toList(),
+          clientId: null,
+          instructorId: loginData.id ?? -1,
+          userId: userId,
+        ),
+      ),
+    );
+    result.fold(
+      (l) {},
+      (r) {
+        postSessionReportLoader = false;
+        postSessionReportEntity = r;
+        emit(PostSessionReportSucessState());
+      },
+    );
+  }
+
+  // List<Widget> bodiesList = [
+  //    ReportFormBody(
+
+  //    ),
+  //   const LectureAssignment(),
+  //   const StudentEvaluation(),
+  // ];
   clearAssignmentFields() {
     assignmentAddressController.clear();
     assignmentDeadlineController.clear();

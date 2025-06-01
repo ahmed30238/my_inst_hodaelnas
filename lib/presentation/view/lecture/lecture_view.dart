@@ -1,8 +1,9 @@
 import 'dart:convert';
-import 'dart:developer';
 
+import 'package:badges/badges.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
+import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/component/shimmer_widget.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
@@ -19,7 +20,6 @@ import 'package:eazifly/presentation/view/lecture/widgets/lecture_data_item.dart
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_link_item.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_stats_row.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_stats_row_shimmer.dart';
-import 'package:eazifly/presentation/view/lecture/widgets/lecure_tabbar.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/student_change_item.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -42,24 +42,6 @@ class _LectureViewState extends State<LectureView>
   late LectureCubit cubit;
   late StudentsCubit studentsCubit;
   late LoginDataModel loginData;
-  // late SessionsDetailsDatumEntities model;
-
-  fetchData() async {
-    studentsCubit.initController(
-      vsync: this,
-      programId: 1,
-      userId: 1,
-    );
-    studentsCubit.initslidablecontroller(this);
-
-    await studentsCubit.getUserFeedBack(3);
-
-    await studentsCubit.getUserQuizzes(
-      programId: 1,
-      userId: 3,
-    );
-    await studentsCubit.getStudentAssignment(programId: 1, userId: 3);
-  }
 
   @override
   void initState() {
@@ -71,14 +53,86 @@ class _LectureViewState extends State<LectureView>
         GetStorage().read(StorageEnum.loginModel.name),
       ),
     );
-    cubit.getSessionDetails(sessionId: widget.sessionId);
-    fetchData();
 
-    cubit.initController(this);
-    log("${widget.sessionId}");
+    cubit.initController(
+        vsync: this, sessionId: widget.sessionId, context: context);
+    cubit.getSessionDetails(sessionId: widget.sessionId);
     cubit.getCancelSessionReason();
 
     super.initState();
+  }
+
+  Widget _buildTabContentWithState(int tabIndex) {
+    // التحقق من حالة التحميل لكل تاب
+    switch (tabIndex) {
+      case 0: // تاب الإحصائيات
+        return cubit.tabsView(context)[tabIndex];
+
+      case 1: // تاب المواعيد هتيجي من البرامج
+        return cubit.tabsView(context)[tabIndex];
+
+      case 2: // تاب الامتحانات من البرامج
+        if (true) {
+          return _buildTabLoader('جاري تحميل الامتحانات...');
+        }
+        return cubit.tabsView(context)[tabIndex];
+
+      case 3: // تاب التسليمات موجودة
+        if (cubit.getSessionAssignmentsLoader) {
+          return _buildTabLoader('جاري تحميل التسليمات...');
+        }
+        return cubit.tabsView(context)[tabIndex];
+
+      case 4: // تاب التقارير موجوة
+        if (cubit.getSessionReportsLoader) {
+          return _buildTabLoader('جاري تحميل التقارير...');
+        }
+        return cubit.tabsView(context)[tabIndex];
+
+      case 5: // تاب الملاحظات من الطلاب
+        if (false) {
+          return _buildTabLoader('جاري تحميل الملاحظات...');
+        }
+        return cubit.tabsView(context)[tabIndex];
+
+      default:
+        return cubit.tabsView(context)[tabIndex];
+    }
+  }
+
+  Widget _buildTabLoader(String message) {
+    return Padding(
+      padding: EdgeInsets.all(20.w),
+      child: Column(
+        children: [
+          40.ph,
+          const CircularProgressIndicator(
+            color: MainColors.blueTextColor,
+          ),
+          16.ph,
+          Text(
+            message,
+            style: MainTextStyle.mediumTextStyle(
+              fontSize: 14,
+              color: MainColors.grayTextColors,
+            ),
+          ),
+          20.ph,
+          // شيمر لمحاكاة المحتوى
+          ...List.generate(
+            3,
+            (index) => Padding(
+              padding: EdgeInsets.only(bottom: 12.h),
+              child: SizedBox(
+                height: 60.h,
+                width: double.infinity,
+                child: const ShimmerWidget(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -95,7 +149,7 @@ class _LectureViewState extends State<LectureView>
         physics: const BouncingScrollPhysics(),
         children: [
           10.ph,
-          BlocBuilder(
+          BlocBuilder<LectureCubit, LectureState>(
             builder: (context, state) {
               if (cubit.getSessionDetailsLoading) {
                 return const LectureStatsShimmer();
@@ -113,7 +167,7 @@ class _LectureViewState extends State<LectureView>
           if (cubit.getSessionDetailsEntities?.data?.status == "pending" ||
               cubit.getSessionDetailsEntities?.data?.status == "started") ...{
             24.ph,
-            BlocBuilder(
+            BlocBuilder<LectureCubit, LectureState>(
               bloc: cubit,
               builder: (context, state) {
                 var model = cubit.getSessionDetailsEntities?.data;
@@ -123,7 +177,7 @@ class _LectureViewState extends State<LectureView>
                     .toString();
                 var diffInHours = model?.sessionDatetime
                     ?.difference(DateTime.now())
-                    .inMinutes
+                    .inHours
                     .toString();
                 String diff = "";
                 String show = "";
@@ -151,7 +205,7 @@ class _LectureViewState extends State<LectureView>
             ),
           },
           16.ph,
-          BlocBuilder(
+          BlocBuilder<LectureCubit, LectureState>(
             bloc: cubit,
             builder: (context, state) {
               if (cubit.getSessionDetailsLoading) {
@@ -159,7 +213,7 @@ class _LectureViewState extends State<LectureView>
               }
               var model = cubit.getSessionDetailsEntities?.data;
               bool isVisible =
-                  model?.status != "finished" || model?.status != "canceled";
+                  model?.status != "finished" && model?.status != "canceled";
 
               return isVisible
                   ? Padding(
@@ -210,18 +264,24 @@ class _LectureViewState extends State<LectureView>
                               ? CustomElevatedButton(
                                   text: "كتابة التقرير",
                                   onPressed: () => Navigator.pushNamed(
-                                      context, RoutePaths.lectureReportView),
+                                      context, RoutePaths.lectureReportView,
+                                      arguments: {
+                                        "programId": int.tryParse(
+                                            model?.programId ?? "0"),
+                                        "sessionId": model?.id ?? 0,
+                                        "userId": model?.users?[0].id ?? 0,
+                                      }),
                                   height: 42.h,
                                   color: MainColors.blueTextColor,
                                   radius: 16.r,
                                 )
-                              : 0.ph,
+                              : const SizedBox.shrink(),
                     )
-                  : 0.ph;
+                  : const SizedBox.shrink();
             },
           ),
           20.ph,
-          BlocBuilder(
+          BlocBuilder<LectureCubit, LectureState>(
             bloc: cubit,
             builder: (context, state) {
               var model = cubit.getSessionDetailsEntities?.data;
@@ -235,14 +295,85 @@ class _LectureViewState extends State<LectureView>
           1.ph,
           BlocBuilder<LectureCubit, LectureState>(
             builder: (context, state) {
-              return LectureTabBar(cubit: cubit);
+              return CustomTabBar(
+                controller: cubit.controller,
+                tabs: List.generate(
+                  cubit.tabs.length,
+                  (index) {
+                    bool isSelected = cubit.controller.index == index;
+                    bool allNotesRead = StudentsCubit.get(context)
+                        .isReadNote
+                        .every((element) => element);
+
+                    // التحقق من حالة التحميل للتاب الحالي
+                    bool isLoading = false;
+                    switch (index) {
+                      case 2:
+                      isLoading = false;
+                        // isLoading = studentsCubit.getUserQuizzesLoader;
+                        break;
+                      case 3:
+                        isLoading = cubit.getSessionAssignmentsLoader;
+                        break;
+                      case 4:
+                        isLoading = cubit.getSessionReportsLoader;
+                        break;
+                      case 5:
+                        isLoading = false;
+                        // isLoading = studentsCubit.getUserFeedBackLoader;
+                        break;
+                    }
+
+                    Widget tabWidget = Text(
+                      cubit.tabs[index],
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 12,
+                        color: isSelected
+                            ? MainColors.blueTextColor
+                            : MainColors.grayTextColors,
+                      ),
+                    );
+
+                    // إضافة مؤشر التحميل للتاب النشط
+                    if (isLoading && isSelected) {
+                      tabWidget = Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SizedBox(
+                            width: 12.w,
+                            height: 12.h,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: MainColors.blueTextColor,
+                            ),
+                          ),
+                          8.pw,
+                          tabWidget,
+                        ],
+                      );
+                    }
+
+                    return index == 5
+                        ? Badge(
+                            showBadge: !allNotesRead,
+                            position: BadgePosition.topEnd(
+                              top: -10.h,
+                              end: -2.w,
+                            ),
+                            child: tabWidget,
+                          )
+                        : tabWidget;
+                  },
+                ),
+              );
             },
           ),
           8.ph,
-          BlocBuilder<LectureCubit, LectureState>(
+          // محتوى التابات مع BlocBuilder للتحديث التلقائي
+          BlocBuilder(
             bloc: cubit,
-            builder: (context, state) {
-              return cubit.tabsView(context)[cubit.controller.index];
+            builder: (context, states) {
+              return _buildTabContentWithState(cubit.controller.index);
             },
           ),
           8.ph,

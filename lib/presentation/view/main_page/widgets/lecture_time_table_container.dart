@@ -69,7 +69,12 @@ class LectureTimeTableContainer extends StatelessWidget {
                     if (state != null && state == "started") {
                       openUrl(model.data?[index].meetingUrl ?? "");
                     } else if (state != null && state == "ended") {
-                      Navigator.pushNamed(context, RoutePaths.lectureReportView);
+                      Navigator.pushNamed(context, RoutePaths.lectureReportView,
+                          arguments: {
+                            "programId": int.tryParse(model.data?[index].programId ?? "0"),
+                            "sessionId": model.data?[index].id ?? 0,
+                            "userId": model.data?[index].users?[0].id ?? 0,
+                          });
                     } else {
                       log("tapped");
                     }

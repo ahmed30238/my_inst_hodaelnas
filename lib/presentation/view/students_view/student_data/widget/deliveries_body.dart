@@ -5,7 +5,6 @@ import 'package:eazifly/core/enums/task_deliver_status.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/deliveries_body_widget_trailing.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/custom_list_tile.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
@@ -14,20 +13,28 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
 
 class DeliveriesBodyWidget extends StatelessWidget {
-  final GetStudentAssignmentEntities model;
+  final int listLength;
+  final List<String> title;
+  final List<String> subTitle;
   final double? separatorPadding;
+  final List<bool> hasNote;
 
   const DeliveriesBodyWidget({
     super.key,
-    required this.model,
+    required this.listLength,
+    required this.title,
+    required this.subTitle,
+    required this.hasNote,
     this.separatorPadding,
   });
 
   @override
   Widget build(BuildContext context) {
-    final assignments = model.data ?? [];
-
-    if (assignments.isEmpty) {
+    // التحقق من أن جميع القوائم لها نفس الطول
+    if (listLength == 0 ||
+        title.isEmpty ||
+        subTitle.isEmpty ||
+        hasNote.isEmpty) {
       return Column(
         children: [
           LottieBuilder.asset(
@@ -47,12 +54,19 @@ class DeliveriesBodyWidget extends StatelessWidget {
       );
     }
 
+    // التأكد من أن جميع القوائم لها نفس الطول
+    final safeLength = [
+      listLength,
+      title.length,
+      subTitle.length,
+      hasNote.length
+    ].reduce((a, b) => a < b ? a : b);
+
     return ListView.separated(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
-      itemCount: assignments.length,
+      itemCount: safeLength,
       itemBuilder: (context, index) {
-        final item = assignments[index];
         return Column(
           children: [
             CustomListTile(
@@ -60,8 +74,11 @@ class DeliveriesBodyWidget extends StatelessWidget {
                 log("tapped");
                 // TODO: Add navigation logic here
               },
-              title: item.title,
-              subTitle: item.deadline?.toString().substring(0, 16),
+              title: title[index],
+              // التحقق من طول النص قبل استخدام substring
+              subTitle: subTitle[index].length > 16
+                  ? subTitle[index].substring(0, 16)
+                  : subTitle[index],
               iconContainerColor: MainColors.white,
               trailing: DeliveriesBodyWidgetTrailing(
                 state: index == 0
@@ -73,15 +90,14 @@ class DeliveriesBodyWidget extends StatelessWidget {
               ),
               icon: MyImages.drawerSett,
             ),
-            if (index == assignments.length - 1) SizedBox(height: 16.h),
+            // تصحيح الشرط - يجب أن يكون index == safeLength - 1
+            if (index == safeLength - 1) SizedBox(height: 16.h),
           ],
         );
       },
       separatorBuilder: (context, index) {
-        final hasNote =
-            assignments[index].studenAssignment?[index].instructorNote != null;
         return SeparatedWidget(
-          isThereNotes: hasNote,
+          isThereNotes: hasNote[index],
         );
       },
     );

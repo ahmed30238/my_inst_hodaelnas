@@ -3,13 +3,29 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_state.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/custom_stepper.dart';
+import 'package:eazifly/presentation/view/lecture/lecture_report_view/widgets/assignment_body.dart';
+import 'package:eazifly/presentation/view/lecture/lecture_report_view/widgets/report_form_body.dart';
+import 'package:eazifly/presentation/view/lecture/lecture_report_view/widgets/student_evaluation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class LectureReportView extends StatelessWidget {
-  const LectureReportView({super.key});
+class LectureReportView extends StatefulWidget {
+  final int programId;
+  final int userId;
+  final int sessionId;
+  const LectureReportView({
+    super.key,
+    required this.programId,
+    required this.userId,
+    required this.sessionId,
+  });
 
+  @override
+  State<LectureReportView> createState() => _LectureReportViewState();
+}
+
+class _LectureReportViewState extends State<LectureReportView> {
   @override
   Widget build(BuildContext context) {
     var cubit = LecturereportCubit.get(context);
@@ -51,9 +67,21 @@ class LectureReportView extends StatelessWidget {
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) => SizedBox(
-              height: 700.h,
-              child: cubit.bodiesList[cubit.stepperIndex],
-            ),
+                height: 700.h,
+                child: switch (cubit.stepperIndex) {
+                  0 => ReportFormBody(
+                      programId: widget.programId,
+                      sessionId: widget.sessionId,
+                      userId: widget.userId,
+                    ),
+                  1 => LectureAssignment(
+                      sessionId: widget.sessionId,
+                    ),
+                  2 => const StudentEvaluation(),
+                  _ => const SizedBox.shrink(),
+                }
+                //  cubit.bodiesList[cubit.stepperIndex],
+                ),
           ),
         ],
       ),

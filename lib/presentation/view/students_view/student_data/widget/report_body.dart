@@ -4,7 +4,17 @@ import 'package:eazifly/presentation/view/students_view/student_data/widget/sepa
 import 'package:flutter/material.dart';
 
 class ReportBody extends StatelessWidget {
-  const ReportBody({super.key});
+  final List<String> date;
+  final List<String> title;
+  final List<String> description;
+  final int length;
+  const ReportBody({
+    super.key,
+    required this.date,
+    required this.title,
+    required this.description,
+    required this.length,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -12,10 +22,14 @@ class ReportBody extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemBuilder: (context, index) => ReportItem(
-        onTap: () => Navigator.pushNamed(context,RoutePaths.lectureReportDetailsView),
+        date: date[index],
+        description: description[index],
+        title: title[index],
+        onTap: () =>
+            Navigator.pushNamed(context, RoutePaths.lectureReportDetailsView),
       ),
       separatorBuilder: (context, index) => const SeparatedWidget(),
-      itemCount: 4,
+      itemCount: length,
     );
   }
 }
