@@ -5,13 +5,13 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 
 class GetUserQuizzesUsecase
-    extends BaseUsecase<GetUserQuizzesEntities, GetUserQuizzesParameters> {
+    extends BaseUsecase<GetUserQuizzesEntity, GetUserQuizzesParameters> {
   final BaseRepository baseRepository;
 
   GetUserQuizzesUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetUserQuizzesEntities>> call(
+  Future<Either<Failure, GetUserQuizzesEntity>> call(
       {required GetUserQuizzesParameters parameter}) async {
     return await baseRepository.getUserQuizzes(
       userId: parameter.userId,

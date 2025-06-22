@@ -42,13 +42,13 @@ class LectureView extends StatefulWidget {
 class _LectureViewState extends State<LectureView>
     with TickerProviderStateMixin {
   late LectureCubit cubit;
-  late StudentsCubit studentsCubit;
+  // late StudentsCubit studentsCubit;
   late LoginDataModel loginData;
 
   @override
   void initState() {
     cubit = LectureCubit.get(context);
-    studentsCubit = StudentsCubit.get(context);
+    // studentsCubit = StudentsCubit.get(context);
 
     loginData = LoginDataModel.fromJson(
       jsonDecode(
@@ -92,13 +92,13 @@ class _LectureViewState extends State<LectureView>
 
       case 4: // تاب التقارير موجوة
         if (cubit.getSessionReportsLoader) {
-          return const CircularProgressIndicator();
+          return const ExamBodyShimmerList();
         }
         return cubit.tabsView(context)[tabIndex];
 
       case 5: // تاب الملاحظات من الطلاب
-        if (studentsCubit.getFeedbackLoader) {
-          return const CircularProgressIndicator.adaptive();
+        if (cubit.getFeedbackLoader) {
+          return const ExamBodyShimmerList();
         }
         return cubit.tabsView(context)[tabIndex];
 
@@ -106,41 +106,6 @@ class _LectureViewState extends State<LectureView>
         return cubit.tabsView(context)[tabIndex];
     }
   }
-
-  // Widget _buildTabLoader(String message) {
-  //   return Padding(
-  //     padding: EdgeInsets.all(20.w),
-  //     child: Column(
-  //       children: [
-  //         40.ph,
-  //         const CircularProgressIndicator(
-  //           color: MainColors.blueTextColor,
-  //         ),
-  //         16.ph,
-  //         Text(
-  //           message,
-  //           style: MainTextStyle.mediumTextStyle(
-  //             fontSize: 14,
-  //             color: MainColors.grayTextColors,
-  //           ),
-  //         ),
-  //         20.ph,
-  //         // شيمر لمحاكاة المحتوى
-  //         ...List.generate(
-  //           3,
-  //           (index) => Padding(
-  //             padding: EdgeInsets.only(bottom: 12.h),
-  //             child: SizedBox(
-  //               height: 60.h,
-  //               width: double.infinity,
-  //               child: const ShimmerWidget(),
-  //             ),
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -349,7 +314,7 @@ class _LectureViewState extends State<LectureView>
                           SizedBox(
                             width: 12.w,
                             height: 12.h,
-                            child: CircularProgressIndicator(
+                            child: const CircularProgressIndicator(
                               strokeWidth: 2,
                               color: MainColors.blueTextColor,
                             ),

@@ -75,6 +75,7 @@ class MyApp extends StatelessWidget {
             getSessionReportsUsecase: sl(),
             postCancelSessionUsecase: sl(),
             getSessionDetailsUsecase: sl(),
+            getUserFeedbackUsecase: sl(),
           ),
         ),
       ],
