@@ -61,3 +61,12 @@ class GetSessionUsingProgramIdErrorState extends LectureState {
   final String errorMessage;
   GetSessionUsingProgramIdErrorState({required this.errorMessage});
 }
+class GetUserFeedbackSuccesState extends LectureState {}
+
+class GetUserFeedbackErrorState extends LectureState {
+  final String errorMessage;
+
+  GetUserFeedbackErrorState({required this.errorMessage});
+}
+
+class GetUserFeedbackLoadingState extends LectureState {}

@@ -13,7 +13,7 @@ import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_ent
 import 'package:eazifly/domain/entities/get_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:eazifly/domain/entities/get_session_reports_entities.dart';
-import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
+import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart';
@@ -21,9 +21,9 @@ import 'package:eazifly/domain/use_cases/get_session_assignmets_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_details_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_reports_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_user_feedback_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_cancel_session_entities.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
-import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/deliveries_body.dart';
@@ -45,11 +45,11 @@ class LectureCubit extends Cubit<LectureState> {
     required this.getSessionAssignmentUsecase,
     required this.getSessionsUsingProgramIdUsecase,
     required this.getProgramQuizzesUsingProgramIdUsecase,
+    required this.getUserFeedbackUsecase,
   }) : super(LectureInitial());
 
   static LectureCubit get(context) => BlocProvider.of(context);
   late TabController controller;
-  late BuildContext _context;
 
   void initController({
     required TickerProvider vsync,
@@ -58,7 +58,6 @@ class LectureCubit extends Cubit<LectureState> {
     BuildContext? context,
   }) {
     if (context != null) {
-      _context = context;
     }
 
     controller = TabController(length: tabs.length, vsync: vsync)
@@ -88,7 +87,8 @@ class LectureCubit extends Cubit<LectureState> {
               break;
             case 5:
               // تاب الملاحظات - استدعاء getUserFeedBack من StudentsCubit
-              _loadNotesData();
+              getUserFeedBack(
+                  getSessionDetailsEntities?.data?.users?[0].id ?? 0);
               break;
             default:
           }
@@ -96,23 +96,39 @@ class LectureCubit extends Cubit<LectureState> {
       );
   }
 
-  // ميثود مساعدة لتحميل بيانات الملاحظات
-  void _loadNotesData() async {
-    try {
-      var studentsCubit = StudentsCubit.get(_context);
-      await studentsCubit
-          .getUserFeedBack(getSessionDetailsEntities?.data?.users?[0].id ?? 0); // TODO
-      // var model = getSessionDetailsEntities?.data;
-      // if (model != null && model.users != null && model.users!.isNotEmpty) {
+  List<bool> isReadNote = [];
 
-      // }
-    } catch (e) {
-      log('Error loading notes data: $e');
-    }
+  void initIsReadList() {
+    final list = getUserFeedbackEntities?.data ?? [];
+    isReadNote = list.map((e) => e.isRead ?? false).toList();
+  }
+
+  bool getFeedbackLoader = false;
+  final GetUserFeedbackUsecase getUserFeedbackUsecase;
+  GetUserFeedbackEntities? getUserFeedbackEntities;
+
+  Future<void> getUserFeedBack(int userId) async {
+    getFeedbackLoader = true;
+    emit(GetUserFeedbackLoadingState());
+    final res = await getUserFeedbackUsecase.call(
+      parameter: GetUserFeedbackParameters(userId: userId),
+    );
+    res.fold(
+      (l) {
+        getFeedbackLoader = false;
+        emit(GetUserFeedbackErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getFeedbackLoader = false;
+        getUserFeedbackEntities = r;
+        initIsReadList();
+        emit(GetUserFeedbackSuccesState());
+      },
+    );
   }
 
   List<Widget> tabsView(BuildContext context) {
-    var studentsCubit = StudentsCubit.get(context);
+    // var studentsCubit = StudentsCubit.get(context);
     List<Widget> screens = [
       StatsArea(
         chartData: chartData,
@@ -129,7 +145,7 @@ class LectureCubit extends Cubit<LectureState> {
                 .toList() ??
             []),
         subTitle: (getProgramQuizzesUsingProgramIdEntities?.data
-                ?.map((e) => formatDateTime(e.deadline?? DateTime.now()))
+                ?.map((e) => formatDateTime(e.deadline ?? DateTime.now()))
                 .toList() ??
             []),
         title: (getProgramQuizzesUsingProgramIdEntities?.data
@@ -166,26 +182,51 @@ class LectureCubit extends Cubit<LectureState> {
         length: getSessionReportsEntity?.data?.length ?? 0,
       ),
       NotesBodyWidget(
-        date: (studentsCubit.getUserFeedbackEntities?.data
+        date: (getUserFeedbackEntities?.data
                 ?.map(
                   (e) => formatDate(e.date ?? DateTime.now()).substring(0, 11),
                 )
                 .toList() ??
             []),
-        feedback: (studentsCubit.getUserFeedbackEntities?.data
+        feedback: (getUserFeedbackEntities?.data
                 ?.map((e) => e.feedback ?? "")
                 .toList() ??
             []),
-        instructor: (studentsCubit.getUserFeedbackEntities?.data
+        instructor: (getUserFeedbackEntities?.data
                 ?.map((e) => e.instructor ?? "")
                 .toList() ??
             []),
-        listLength: studentsCubit.getUserFeedbackEntities?.data?.length ?? 0,
-        isReadList: studentsCubit.isReadNote,
-        onTap: (index) => studentsCubit.makeFeedbackRead(index),
+        listLength: getUserFeedbackEntities?.data?.length ?? 0,
+        isReadList: isReadNote,
+        onTap: (index) => makeFeedbackRead(index),
       ),
     ];
     return screens;
+  }
+  void makeFeedbackRead(int index) async {
+    // if (isReadNote[index]) return;
+
+    // isReadNote[index] = true;
+    // makeFeedbackReadLoader = true;
+    // emit(MakeFeedBackReadLoadingState());
+
+    // final result = await makeFeedbackReadUsecase.call(
+    //   parameter: MakeFeedbackReadParameters(
+    //     feedbackId: getUserFeedbackEntities?.data?[index].id ?? -1,
+    //   ),
+    // );
+
+    // result.fold(
+    //   (l) {
+    //     isReadNote[index] = false;
+    //     emit(MakeFeedBackReadErrorState(errorMessage: l.message));
+    //   },
+    //   (r) {
+    //     makeFeedbackReadEntities = r;
+    //     emit(MakeFeedBackReadSuccessState());
+    //   },
+    // );
+    // makeFeedbackReadLoader = false;
   }
 
   var tabs = [

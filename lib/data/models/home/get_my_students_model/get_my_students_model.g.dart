@@ -9,8 +9,7 @@ part of 'get_my_students_model.dart';
 GetMyStudentsModel _$GetMyStudentsModelFromJson(Map<String, dynamic> json) =>
     GetMyStudentsModel()
       ..data = (json['data'] as List<dynamic>?)
-          ?.map(
-              (e) => GetMyStudentDatumModel.fromJson(e as Map<String, dynamic>))
+          ?.map((e) => DatumModel.fromJson(e as Map<String, dynamic>))
           .toList()
       ..status = (json['status'] as num?)?.toInt()
       ..message = json['message'] as String?;
@@ -22,28 +21,22 @@ Map<String, dynamic> _$GetMyStudentsModelToJson(GetMyStudentsModel instance) =>
       'message': instance.message,
     };
 
-GetMyStudentDatumModel _$GetMyStudentDatumModelFromJson(
-        Map<String, dynamic> json) =>
-    GetMyStudentDatumModel(
-      program: json['program'] == null
-          ? null
-          : GetMyStudentProgramModel.fromJson(
-              json['program'] as Map<String, dynamic>),
-      student: json['student'] == null
-          ? null
-          : StudentModel.fromJson(json['student'] as Map<String, dynamic>),
-    );
+DatumModel _$DatumModelFromJson(Map<String, dynamic> json) => DatumModel()
+  ..student = json['student'] == null
+      ? null
+      : StudentModel.fromJson(json['student'] as Map<String, dynamic>)
+  ..program = json['program'] == null
+      ? null
+      : DatumProgramModel.fromJson(json['program'] as Map<String, dynamic>);
 
-Map<String, dynamic> _$GetMyStudentDatumModelToJson(
-        GetMyStudentDatumModel instance) =>
+Map<String, dynamic> _$DatumModelToJson(DatumModel instance) =>
     <String, dynamic>{
       'student': instance.student?.toJson(),
       'program': instance.program?.toJson(),
     };
 
-GetMyStudentProgramModel _$GetMyStudentProgramModelFromJson(
-        Map<String, dynamic> json) =>
-    GetMyStudentProgramModel()
+DatumProgramModel _$DatumProgramModelFromJson(Map<String, dynamic> json) =>
+    DatumProgramModel()
       ..id = (json['id'] as num?)?.toInt()
       ..title = json['title'] as String?
       ..label = json['label'] as String?
@@ -61,17 +54,21 @@ GetMyStudentProgramModel _$GetMyStudentProgramModelFromJson(
       ..installment = json['installment'] as String?
       ..category = json['category'] as String?
       ..currentSubscription = (json['current_subscription'] as num?)?.toInt()
-      ..image = json['image']
-      ..nextSession = json['next_session']
-      ..sessions = (json['sessions'] as List<dynamic>?)
-          ?.map((e) =>
-              GetMyStudentsSessionModel.fromJson(e as Map<String, dynamic>))
-          .toList()
+      ..image = json['image'] as String?
+      ..nextSession = json['next_session'] == null
+          ? null
+          : DateTime.parse(json['next_session'] as String)
       ..programType = json['program_type'] as String?
-      ..specialFor = json['special_for'] as String?;
+      ..numberOfSessions = (json['number_of_sessions'] as num?)?.toInt()
+      ..instructurs = (json['instructurs'] as List<dynamic>?)
+          ?.map((e) => InstructurModel.fromJson(e as Map<String, dynamic>))
+          .toList()
+      ..specialFor = json['special_for'] as String?
+      ..numberOfStudents = (json['number_of_students'] as num?)?.toInt()
+      ..price = json['price'] as String?
+      ..currency = json['currency'] as String?;
 
-Map<String, dynamic> _$GetMyStudentProgramModelToJson(
-        GetMyStudentProgramModel instance) =>
+Map<String, dynamic> _$DatumProgramModelToJson(DatumProgramModel instance) =>
     <String, dynamic>{
       'id': instance.id,
       'title': instance.title,
@@ -91,101 +88,27 @@ Map<String, dynamic> _$GetMyStudentProgramModelToJson(
       'category': instance.category,
       'current_subscription': instance.currentSubscription,
       'image': instance.image,
-      'next_session': instance.nextSession,
-      'sessions': instance.sessions?.map((e) => e.toJson()).toList(),
+      'next_session': instance.nextSession?.toIso8601String(),
       'program_type': instance.programType,
+      'number_of_sessions': instance.numberOfSessions,
+      'instructurs': instance.instructurs?.map((e) => e.toJson()).toList(),
       'special_for': instance.specialFor,
+      'number_of_students': instance.numberOfStudents,
+      'price': instance.price,
+      'currency': instance.currency,
     };
 
-GetMyStudentsSessionModel _$GetMyStudentsSessionModelFromJson(
-        Map<String, dynamic> json) =>
-    GetMyStudentsSessionModel()
+InstructurModel _$InstructurModelFromJson(Map<String, dynamic> json) =>
+    InstructurModel()
       ..id = (json['id'] as num?)?.toInt()
-      ..instructor = json['instructor'] as String?
-      ..user = json['user'] as String?
-      ..meetingUrl = json['meeting_url'] as String?
-      ..sessionDate = json['session_date'] == null
-          ? null
-          : DateTime.parse(json['session_date'] as String)
-      ..sessionTime = json['session_time'] as String?
-      ..sessionDatetime = json['session_datetime'] == null
-          ? null
-          : DateTime.parse(json['session_datetime'] as String)
-      ..duration = json['duration'] as String?
-      ..program = json['program'] as String?
-      ..status = json['status'] as String?
-      ..sessionAssignments = (json['session_assignments'] as List<dynamic>?)
-          ?.map((e) => GetMyStudentsSessionAssignmentModel.fromJson(
-              e as Map<String, dynamic>))
-          .toList();
+      ..name = json['name'] as String?
+      ..image = json['image'] as String?;
 
-Map<String, dynamic> _$GetMyStudentsSessionModelToJson(
-        GetMyStudentsSessionModel instance) =>
+Map<String, dynamic> _$InstructurModelToJson(InstructurModel instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'instructor': instance.instructor,
-      'user': instance.user,
-      'meeting_url': instance.meetingUrl,
-      'session_date': instance.sessionDate?.toIso8601String(),
-      'session_time': instance.sessionTime,
-      'session_datetime': instance.sessionDatetime?.toIso8601String(),
-      'duration': instance.duration,
-      'program': instance.program,
-      'status': instance.status,
-      'session_assignments':
-          instance.sessionAssignments?.map((e) => e.toJson()).toList(),
-    };
-
-GetMyStudentsSessionAssignmentModel
-    _$GetMyStudentsSessionAssignmentModelFromJson(Map<String, dynamic> json) =>
-        GetMyStudentsSessionAssignmentModel()
-          ..id = (json['id'] as num?)?.toInt()
-          ..title = json['title'] as String?
-          ..text = json['text'] as String?
-          ..deadline = json['deadline'] == null
-              ? null
-              : DateTime.parse(json['deadline'] as String)
-          ..studenAssignment = (json['studen_assignment'] as List<dynamic>?)
-              ?.map((e) =>
-                  StudenAssignmentModel.fromJson(e as Map<String, dynamic>))
-              .toList();
-
-Map<String, dynamic> _$GetMyStudentsSessionAssignmentModelToJson(
-        GetMyStudentsSessionAssignmentModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'title': instance.title,
-      'text': instance.text,
-      'deadline': instance.deadline?.toIso8601String(),
-      'studen_assignment':
-          instance.studenAssignment?.map((e) => e.toJson()).toList(),
-    };
-
-StudenAssignmentModel _$StudenAssignmentModelFromJson(
-        Map<String, dynamic> json) =>
-    StudenAssignmentModel()
-      ..id = (json['id'] as num?)?.toInt()
-      ..status = json['status'] as String?
-      ..mark = json['mark'] as String?
-      ..userId = json['user_id'] as String?
-      ..fileType = json['file_type'] as String?
-      ..file = json['file'] as String?
-      ..voiceNote = json['voice_note'] as String?
-      ..instructorNote = json['instructor_note']
-      ..instructorVoiceNote = json['instructor_voice_note'];
-
-Map<String, dynamic> _$StudenAssignmentModelToJson(
-        StudenAssignmentModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'status': instance.status,
-      'mark': instance.mark,
-      'user_id': instance.userId,
-      'file_type': instance.fileType,
-      'file': instance.file,
-      'voice_note': instance.voiceNote,
-      'instructor_note': instance.instructorNote,
-      'instructor_voice_note': instance.instructorVoiceNote,
+      'name': instance.name,
+      'image': instance.image,
     };
 
 StudentModel _$StudentModelFromJson(Map<String, dynamic> json) => StudentModel()
@@ -194,17 +117,37 @@ StudentModel _$StudentModelFromJson(Map<String, dynamic> json) => StudentModel()
   ..lastName = json['last_name'] as String?
   ..userName = json['user_name'] as String?
   ..email = json['email'] as String?
+  ..parentId = json['parent_id'] as String?
   ..phone = json['phone'] as String?
   ..whatsApp = json['whats_app'] as String?
   ..image = json['image'] as String?
   ..gender = json['gender'] as String?
-  ..parentName = json['parent_name']
+  ..parentName = json['parent_name'] as String?
   ..userCoupon = json['user_coupon'] as String?
   ..bonus = json['bonus'] as String?
+  ..childrens = (json['childrens'] as List<dynamic>?)
+      ?.map((e) => StudentModel.fromJson(e as Map<String, dynamic>))
+      .toList()
   ..age = json['age'] as String?
-  ..feedback = json['feedback'] as List<dynamic>?
   ..token = json['token']
-  ..fcmToken = json['fcm_token'];
+  ..isGuest = json['is_guest']
+  ..fcmToken = json['fcm_token']
+  ..createdAt = json['created_at'] == null
+      ? null
+      : DateTime.parse(json['created_at'] as String)
+  ..lastActiveAt = json['last_active_at'] == null
+      ? null
+      : DateTime.parse(json['last_active_at'] as String)
+  ..renewData = json['renew_data'] == null
+      ? null
+      : DateTime.parse(json['renew_data'] as String)
+  ..statusLabel = json['status_label'] == null
+      ? null
+      : StatusLabelModel.fromJson(json['status_label'] as Map<String, dynamic>)
+  ..programs = (json['programs'] as List<dynamic>?)
+      ?.map((e) => ProgramElementModel.fromJson(e as Map<String, dynamic>))
+      .toList()
+  ..chatId = (json['chat_id'] as num?)?.toInt();
 
 Map<String, dynamic> _$StudentModelToJson(StudentModel instance) =>
     <String, dynamic>{
@@ -213,6 +156,7 @@ Map<String, dynamic> _$StudentModelToJson(StudentModel instance) =>
       'last_name': instance.lastName,
       'user_name': instance.userName,
       'email': instance.email,
+      'parent_id': instance.parentId,
       'phone': instance.phone,
       'whats_app': instance.whatsApp,
       'image': instance.image,
@@ -220,8 +164,38 @@ Map<String, dynamic> _$StudentModelToJson(StudentModel instance) =>
       'parent_name': instance.parentName,
       'user_coupon': instance.userCoupon,
       'bonus': instance.bonus,
+      'childrens': instance.childrens?.map((e) => e.toJson()).toList(),
       'age': instance.age,
-      'feedback': instance.feedback,
       'token': instance.token,
+      'is_guest': instance.isGuest,
       'fcm_token': instance.fcmToken,
+      'created_at': instance.createdAt?.toIso8601String(),
+      'last_active_at': instance.lastActiveAt?.toIso8601String(),
+      'renew_data': instance.renewData?.toIso8601String(),
+      'status_label': instance.statusLabel?.toJson(),
+      'programs': instance.programs?.map((e) => e.toJson()).toList(),
+      'chat_id': instance.chatId,
+    };
+
+ProgramElementModel _$ProgramElementModelFromJson(Map<String, dynamic> json) =>
+    ProgramElementModel()
+      ..title = json['title'] as String?
+      ..image = json['image'] as String?;
+
+Map<String, dynamic> _$ProgramElementModelToJson(
+        ProgramElementModel instance) =>
+    <String, dynamic>{
+      'title': instance.title,
+      'image': instance.image,
+    };
+
+StatusLabelModel _$StatusLabelModelFromJson(Map<String, dynamic> json) =>
+    StatusLabelModel()
+      ..label = json['label'] as String?
+      ..color = json['color'] as String?;
+
+Map<String, dynamic> _$StatusLabelModelToJson(StatusLabelModel instance) =>
+    <String, dynamic>{
+      'label': instance.label,
+      'color': instance.color,
     };

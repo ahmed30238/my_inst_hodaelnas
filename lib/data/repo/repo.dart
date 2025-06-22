@@ -406,7 +406,7 @@ class Repositroy extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetUserQuizzesEntities>> getUserQuizzes(
+  Future<Either<Failure, GetUserQuizzesEntity>> getUserQuizzes(
       {required int programId, required int userId}) async {
     final result = await baseRemoteDataSource.getUserQuizzes(
       programId: programId,

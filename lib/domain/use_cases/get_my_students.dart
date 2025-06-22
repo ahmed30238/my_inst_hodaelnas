@@ -7,13 +7,13 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 
 class GetMyStudentsUsecase
-    extends BaseUsecase<GetMyStudentsEntities, NoParameter> {
+    extends BaseUsecase<GetMyStudentsEntity, NoParameter> {
   BaseRepository baseRepository;
   GetMyStudentsUsecase({
     required this.baseRepository,
   });
   @override
-  Future<Either<Failure, GetMyStudentsEntities>> call(
+  Future<Either<Failure, GetMyStudentsEntity>> call(
       {required NoParameter parameter}) async {
     return await baseRepository.getMyStudents();
   }

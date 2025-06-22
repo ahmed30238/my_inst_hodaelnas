@@ -6,10 +6,10 @@ import 'dart:io';
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
+import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/chat_model/get_messages_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_model.dart';
-import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
@@ -327,7 +327,7 @@ class ChatsCubit extends Cubit<ChatsState> {
   }
 
   GetMyStudentsUsecase getMyStudentsUsecase;
-  GetMyStudentsEntities? studentsEntities;
+  GetMyStudentsEntity? studentsEntities;
   // List<StudentModel>students = [];
   void getMyStudents() async {
     emit(GetMyStudentsLoadingState());

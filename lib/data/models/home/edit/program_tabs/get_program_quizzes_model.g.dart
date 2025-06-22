@@ -39,7 +39,9 @@ GetProgramQuizzesUsingProgramIdModelDatum
                   GetProgramQuizzesUsingProgramIdQuestionModel.fromJson(
                       e as Map<String, dynamic>))
               .toList()
-          ..deadline = json['deadline'];
+          ..deadline = json['deadline'] == null
+              ? null
+              : DateTime.parse(json['deadline'] as String);
 
 Map<String, dynamic> _$GetProgramQuizzesUsingProgramIdModelDatumToJson(
         GetProgramQuizzesUsingProgramIdModelDatum instance) =>
@@ -51,7 +53,7 @@ Map<String, dynamic> _$GetProgramQuizzesUsingProgramIdModelDatumToJson(
       'program_id': instance.programId,
       'instructor_id': instance.instructorId,
       'questions': instance.questions?.map((e) => e.toJson()).toList(),
-      'deadline': instance.deadline,
+      'deadline': instance.deadline?.toIso8601String(),
     };
 
 GetProgramQuizzesUsingProgramIdQuestionModel

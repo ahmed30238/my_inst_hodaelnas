@@ -68,11 +68,11 @@ class StudentsCubit extends Cubit<StudentsState> {
     "التقارير",
     "ملاحظات"
   ];
-  GetMyStudentsEntities? studentsEntities;
+  GetMyStudentsEntity? studentsEntities;
   ShowUserProfileEntities? userProfileEntities;
   GetUserFeedbackEntities? getUserFeedbackEntities;
   GetMySessionsEntities? getUserSessionsEntities;
-  GetUserQuizzesEntities? getUserQuizzesEntities;
+  GetUserQuizzesEntity? getUserQuizzesEntities;
   GetStudentAssignmentEntities? getStudentAssignmentEntities;
   MakeFeedbackReadEntities? makeFeedbackReadEntities;
 
@@ -128,6 +128,7 @@ class StudentsCubit extends Cubit<StudentsState> {
       (l) => emit(GetMyStudentsErrorState(errorMessage: l.message)),
       (r) {
         studentsEntities = r;
+        // r.data[0].program.nextSession
         emit(GetMyStudentsSuccessState());
       },
     );
@@ -158,14 +159,17 @@ class StudentsCubit extends Cubit<StudentsState> {
       parameter: GetUserFeedbackParameters(userId: userId),
     );
     res.fold(
-      (l) => emit(GetUserFeedbackErrorState(errorMessage: l.message)),
+      (l) {
+        getFeedbackLoader = false;
+        emit(GetUserFeedbackErrorState(errorMessage: l.message));
+      },
       (r) {
+        getFeedbackLoader = false;
         getUserFeedbackEntities = r;
         initIsReadList();
         emit(GetUserFeedbackSuccesState());
       },
     );
-    getFeedbackLoader = false;
   }
 
   Future<void> getUserSessions(

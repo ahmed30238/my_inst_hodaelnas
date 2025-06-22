@@ -1,75 +1,69 @@
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:json_annotation/json_annotation.dart';
+
 part 'get_my_students_model.g.dart';
 
+// ================ MODELS ================
+
 @JsonSerializable(explicitToJson: true)
-class GetMyStudentsModel extends GetMyStudentsEntities{
+class GetMyStudentsModel extends GetMyStudentsEntity {
   GetMyStudentsModel();
 
-  factory GetMyStudentsModel.fromJson(Map<String, dynamic> json) =>
-      _$GetMyStudentsModelFromJson(json);
+  factory GetMyStudentsModel.fromJson(Map<String, dynamic> json) => _$GetMyStudentsModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetMyStudentsModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetMyStudentDatumModel extends GetMySudentsDatumEntities{
-  GetMyStudentDatumModel({required super.program, required super.student});
+class DatumModel extends DatumEntity {
+  DatumModel();
 
-  factory GetMyStudentDatumModel.fromJson(Map<String, dynamic> json) =>
-      _$GetMyStudentDatumModelFromJson(json);
+  factory DatumModel.fromJson(Map<String, dynamic> json) => _$DatumModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetMyStudentDatumModelToJson(this);
+  Map<String, dynamic> toJson() => _$DatumModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetMyStudentProgramModel extends GetMyStudentsProgramEntities{
-  GetMyStudentProgramModel();
+class DatumProgramModel extends DatumProgramEntity {
+  DatumProgramModel();
 
-  factory GetMyStudentProgramModel.fromJson(Map<String, dynamic> json) =>
-      _$GetMyStudentProgramModelFromJson(json);
+  factory DatumProgramModel.fromJson(Map<String, dynamic> json) => _$DatumProgramModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetMyStudentProgramModelToJson(this);
+  Map<String, dynamic> toJson() => _$DatumProgramModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetMyStudentsSessionModel extends GetMyStudentsSessionsEntities{
-  GetMyStudentsSessionModel();
+class InstructurModel extends InstructurEntity {
+  InstructurModel();
 
-  factory GetMyStudentsSessionModel.fromJson(Map<String, dynamic> json) =>
-      _$GetMyStudentsSessionModelFromJson(json);
+  factory InstructurModel.fromJson(Map<String, dynamic> json) => _$InstructurModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetMyStudentsSessionModelToJson(this);
+  Map<String, dynamic> toJson() => _$InstructurModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetMyStudentsSessionAssignmentModel extends GetMyStudentsSessionAssignmentEntities{
-  GetMyStudentsSessionAssignmentModel();
-
-  factory GetMyStudentsSessionAssignmentModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$GetMyStudentsSessionAssignmentModelFromJson(json);
-
-  Map<String, dynamic> toJson() =>
-      _$GetMyStudentsSessionAssignmentModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class StudenAssignmentModel extends StudentAssignmentsEntities{
-  StudenAssignmentModel();
-
-  factory StudenAssignmentModel.fromJson(Map<String, dynamic> json) =>
-      _$StudenAssignmentModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$StudenAssignmentModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class StudentModel extends StudentEntities{
+class StudentModel extends StudentEntity {
   StudentModel();
 
-  factory StudentModel.fromJson(Map<String, dynamic> json) =>
-      _$StudentModelFromJson(json);
+  factory StudentModel.fromJson(Map<String, dynamic> json) => _$StudentModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$StudentModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class ProgramElementModel extends ProgramElementEntity {
+  ProgramElementModel();
+
+  factory ProgramElementModel.fromJson(Map<String, dynamic> json) => _$ProgramElementModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ProgramElementModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class StatusLabelModel extends StatusLabelEntity {
+  StatusLabelModel();
+
+  factory StatusLabelModel.fromJson(Map<String, dynamic> json) => _$StatusLabelModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$StatusLabelModelToJson(this);
 }

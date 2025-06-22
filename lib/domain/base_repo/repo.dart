@@ -73,7 +73,7 @@ abstract class BaseRepository {
   Future<Either<Failure, LoginEntities>> login(
       {required String email, required String password});
   Future<Either<Failure, GetMySessionsEntities>> getMySession({String? date});
-  Future<Either<Failure, GetMyStudentsEntities>> getMyStudents();
+  Future<Either<Failure, GetMyStudentsEntity>> getMyStudents();
   Future<Either<Failure, GetProgramEntities>> getPrograms(
       {required bool isFilter, String? title});
   Future<Either<Failure, GetProgramDetailsEntities>> getProgramDetails(
@@ -138,7 +138,7 @@ abstract class BaseRepository {
       {required int programId});
   Future<Either<Failure, GetProgramQuizzesUsingProgramIdEntities>>
       getQuizzesUsingProgramId({required int programId});
-  Future<Either<Failure, GetUserQuizzesEntities>> getUserQuizzes(
+  Future<Either<Failure, GetUserQuizzesEntity>> getUserQuizzes(
       {required int programId, required int userId});
   Future<Either<Failure, GetStudentAssignmentEntities>> getStudentAssignment(
       {required int programId, required int userId});
