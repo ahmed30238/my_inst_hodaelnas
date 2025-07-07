@@ -1,7 +1,7 @@
 class UpdateProfileEntity {
-  final dynamic data;
-  final int? status;
-  final String? message;
+  dynamic data;
+  int? status;
+  String? message;
 
   UpdateProfileEntity({
     this.data,

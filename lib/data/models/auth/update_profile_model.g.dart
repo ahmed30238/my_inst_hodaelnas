@@ -7,7 +7,14 @@ part of 'update_profile_model.dart';
 // **************************************************************************
 
 UpdateProfileModel _$UpdateProfileModelFromJson(Map<String, dynamic> json) =>
-    UpdateProfileModel();
+    UpdateProfileModel()
+      ..data = json['data']
+      ..status = (json['status'] as num?)?.toInt()
+      ..message = json['message'] as String?;
 
 Map<String, dynamic> _$UpdateProfileModelToJson(UpdateProfileModel instance) =>
-    <String, dynamic>{};
+    <String, dynamic>{
+      'data': instance.data,
+      'status': instance.status,
+      'message': instance.message,
+    };
