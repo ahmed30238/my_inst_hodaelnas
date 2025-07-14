@@ -4,6 +4,7 @@ import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/component/under_list_container_btn.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -64,13 +65,13 @@ class _StudentDataScreenState extends State<StudentDataScreen>
 
   @override
   Widget build(BuildContext context) {
-    var user = cubit.userProfileEntities?.data?.user;
-
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight.h),
         child: BlocBuilder<StudentsCubit, StudentsState>(
           builder: (context, state) {
+            var user = cubit.userProfileEntities?.data?.user;
+
             return CustomAppBar(
               mainTitle:
                   user != null ? "${user.firstName} ${user.lastName}" : "",
@@ -97,12 +98,19 @@ class _StudentDataScreenState extends State<StudentDataScreen>
               physics: const BouncingScrollPhysics(),
               children: [
                 24.ph,
-                AvatarImage(
-                  width: 100.w,
-                  height: 100.h,
-                  imageUrl: user?.image ?? "",
-                  shape: BoxShape.circle,
-                  fit: BoxFit.fitHeight,
+                BlocBuilder<StudentsCubit, StudentsState>(
+                  builder: (context, state) {
+                    var user = cubit.userProfileEntities?.data?.user;
+                    return cubit.getUserProfileLoader
+                        ? const CircularProgressIndicator.adaptive().center()
+                        : AvatarImage(
+                            width: 100.w,
+                            height: 100.h,
+                            imageUrl: user?.image ?? "",
+                            shape: BoxShape.circle,
+                            fit: BoxFit.cover,
+                          );
+                  },
                 ),
                 const RowTexts(staticData: true),
                 BlocBuilder<StudentsCubit, StudentsState>(
@@ -153,7 +161,13 @@ class _StudentDataScreenState extends State<StudentDataScreen>
               ],
             ),
           ),
-          UnderListContainer(userId: user?.id ?? 0),
+          BlocBuilder(
+            bloc: cubit,
+            builder: (context, state) {
+              var user = cubit.userProfileEntities?.data?.user;
+              return UnderListContainer(userId: user?.id ?? 0);
+            },
+          ),
         ],
       ),
     );

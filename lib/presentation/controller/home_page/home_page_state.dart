@@ -11,7 +11,7 @@ class GetSessionsErrorState extends HomePageState {
 }
 
 class GetSessionsSuccessState extends HomePageState {
-  final GetMySessionsEntities? getMySessionsEntities;
+  final GetMySessionsEntity? getMySessionsEntities;
 
   GetSessionsSuccessState({required this.getMySessionsEntities});
 }
@@ -67,3 +67,12 @@ class UpdateFcmTokenLoadingState extends HomePageState {}
 // }
 
 // class UpdateQuestionsSuccessState extends HomePageState {}
+class CheckChatSuccessState extends HomePageState {}
+
+class CheckChatErrorState extends HomePageState {
+  final String errorMessage;
+
+  CheckChatErrorState({required this.errorMessage});
+}
+
+class CheckChatLoadingState extends HomePageState {}

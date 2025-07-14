@@ -1,17 +1,13 @@
-import 'dart:convert';
-
 import 'package:badges/badges.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/component/shimmer_widget.dart';
-import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
@@ -26,7 +22,6 @@ import 'package:eazifly/presentation/view/students_view/student_data/widget/exam
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get_storage/get_storage.dart';
 
 class LectureView extends StatefulWidget {
   final int sessionId;
@@ -43,18 +38,12 @@ class _LectureViewState extends State<LectureView>
     with TickerProviderStateMixin {
   late LectureCubit cubit;
   // late StudentsCubit studentsCubit;
-  late LoginDataModel loginData;
 
   @override
   void initState() {
     cubit = LectureCubit.get(context);
     // studentsCubit = StudentsCubit.get(context);
 
-    loginData = LoginDataModel.fromJson(
-      jsonDecode(
-        GetStorage().read(StorageEnum.loginModel.name),
-      ),
-    );
     cubit.getSessionDetails(sessionId: widget.sessionId);
 
     cubit.initController(
@@ -130,14 +119,18 @@ class _LectureViewState extends State<LectureView>
               return LectureStats(
                 horizontalPadding: 0,
                 sessionDuration: "${model?.duration} دقيقة",
+                studentImage: model?.users?.first.userImage ?? "", 
                 subscribedStudents: model?.users?.length.toString() ?? "0",
-                state: model?.status ?? "",
+                state: model?.status?.color ?? "",
               );
             },
             bloc: cubit,
           ),
-          if (cubit.getSessionDetailsEntities?.data?.status == "pending" ||
-              cubit.getSessionDetailsEntities?.data?.status == "started") ...{
+          if (cubit.getSessionDetailsEntities?.data?.status?.color ==
+                  "pending" ||
+              cubit.getSessionDetailsEntities?.data?.status?.color ==
+                  "started") ...{
+            // TODO
             24.ph,
             BlocBuilder<LectureCubit, LectureState>(
               bloc: cubit,
@@ -168,7 +161,7 @@ class _LectureViewState extends State<LectureView>
                     ),
                     16.pw,
                     LectureLink(
-                      state: model?.status ?? "",
+                      state: model?.status?.color ?? "",
                       url: "https://www.facebook.com/",
                     ),
                   ],

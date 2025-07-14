@@ -13,12 +13,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LectureTimeTableContainer extends StatelessWidget {
-  final int index;
-  final GetMySessionsEntities model;
+  final int itemCount;
+  final GetMySessionsEntity model;
   final VoidCallback? onTap;
 
   const LectureTimeTableContainer({
-    required this.index,
+    required this.itemCount,
     required this.model,
     this.onTap,
     super.key,
@@ -27,8 +27,8 @@ class LectureTimeTableContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     List<String> lectureDetailsList = [
-      "${model.data?[index].sessionTime?.substring(0, 5)}",
-      "${model.data![index].duration} دقيقة",
+      "${model.data?[itemCount].sessionTime?.substring(0, 5)}",
+      "${model.data![itemCount].duration} دقيقة",
       "+9",
     ];
     return GestureDetector(
@@ -38,22 +38,26 @@ class LectureTimeTableContainer extends StatelessWidget {
         children: [
           20.pw,
           Text(
-            "${model.data?[index].sessionTime?.substring(0, 2)}:00",
+            "${model.data?[itemCount].sessionTime?.substring(0, 5)}",
             style: MainTextStyle.boldTextStyle(fontSize: 12),
           ),
           4.pw,
           Container(
             height: 98.h,
             width: 3.w,
-            color: changeLectureTypeCases(model.data![index].status ?? "")
-                .lineColor,
+            color:
+                changeLectureTypeCases(model.data![itemCount].status?.color ?? "")
+                    .lineColor,
           ),
           Container(
-            height: model.data![index].status == "started" ? 114.h : 98.h,
+            height: model.data![itemCount].status?.color == "info"
+                ? 114.h
+                : 98.h, // TODO:
             width: 305.w,
             decoration: BoxDecoration(
-              color: changeLectureTypeCases(model.data![index].status ?? "")
-                  .containerColor,
+              color:
+                  changeLectureTypeCases(model.data![itemCount].status?.color ?? "")
+                      .containerColor,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(10.r),
                 bottomLeft: Radius.circular(10.r),
@@ -65,23 +69,26 @@ class LectureTimeTableContainer extends StatelessWidget {
               children: [
                 UpperLectureTimeTablePartItem(
                   onButtonTap: () {
-                    var state = model.data?[index].status;
-                    if (state != null && state == "started") {
-                      openUrl(model.data?[index].meetingUrl ?? "");
-                    } else if (state != null && state == "ended") {
+                    var state = model.data?[itemCount].status?.color ?? "";
+                    if (state == "started") {
+                      // TODO
+                      openUrl(model.data?[itemCount].meetingUrl ?? "");
+                    } else if (state == "ended") {
                       Navigator.pushNamed(context, RoutePaths.lectureReportView,
                           arguments: {
-                            "programId": int.tryParse(model.data?[index].programId ?? "0"),
-                            "sessionId": model.data?[index].id ?? 0,
-                            "userId": model.data?[index].users?[0].id ?? 0,
+                            "programId": int.tryParse(
+                                model.data?[itemCount].programId ?? "0"),
+                            "sessionId": model.data?[itemCount].id ?? 0,
+                            "userId":
+                                model.data?[itemCount].users?.first.id ?? 0, // TODO
                           });
                     } else {
                       log("tapped");
                     }
                   },
-                  index: index,
-                  state: model.data?[index].status ?? "",
-                  title: model.data?[index].instructor ?? "",
+                  index: itemCount,
+                  state: model.data?[itemCount].status?.color ?? "",
+                  title: model.data?[itemCount].instructor ?? "",
                 ),
                 8.ph,
                 Row(
@@ -104,18 +111,52 @@ class LectureTimeTableContainer extends StatelessWidget {
                                   SizedBox(
                                     width: 52.w,
                                     height: 24.h,
-                                    child: Stack(
-                                      children: List.generate(
-                                        3,
-                                        (index) => PositionedItem(
-                                          padding: 15.w * index.toDouble(),
-                                        ),
-                                      ),
+                                    child: Builder(
+                                      builder: (context) {
+                                        final users =
+                                            model.data?[itemCount].users ?? [];
+                                        final userCount = users.length;
+
+                                        if (userCount > 1) {
+                                          // إذا كان هناك أكثر من يوزر، أعرض الصور في Stack
+                                          return Stack(
+                                            children: List.generate(
+                                              userCount > 3
+                                                  ? 3
+                                                  : userCount, // حد أقصى 3 صور
+                                              (userIndex) => PositionedItem(
+                                                image:
+                                                    users[userIndex].userImage,
+                                                padding:
+                                                    15.w * userIndex.toDouble(),
+                                              ),
+                                            ),
+                                          );
+                                        } else if (userCount == 1) {
+                                          // إذا كان يوزر واحد فقط، أعرض الاسم
+                                          return Center(
+                                            child: Text(
+                                              users.first.userName ?? 'null',
+                                              style: TextStyle(
+                                                fontSize: 12.sp,
+                                                fontWeight: FontWeight.w500,
+                                                color: Colors.black87,
+                                              ),
+                                              textAlign: TextAlign.center,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                          );
+                                        } else {
+                                          // إذا لم يكن هناك يوزرز
+                                          return const SizedBox();
+                                        }
+                                      },
                                     ),
                                   ),
                                   3.pw,
                                   Text(
-                                    "9+",
+                                    "${model.data?[0].users?.length ?? 0}",
                                     style: MainTextStyle.boldTextStyle(
                                       fontSize: 16,
                                       color: MainColors.blueMoreTextColor,

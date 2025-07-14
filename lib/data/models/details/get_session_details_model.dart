@@ -1,3 +1,4 @@
+import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -31,4 +32,13 @@ class GetSessionDetailsUserModel extends GetSessionDetailsUsersEntities {
       _$GetSessionDetailsUserModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetSessionDetailsUserModelToJson(this);
+}
+@JsonSerializable(explicitToJson: true)
+class GetSessionDetailsStatusModel extends GetMySessionsStatus {
+  GetSessionDetailsStatusModel();
+
+  factory GetSessionDetailsStatusModel.fromJson(Map<String, dynamic> json) =>
+      _$GetSessionDetailsStatusModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GetSessionDetailsStatusModelToJson(this);
 }

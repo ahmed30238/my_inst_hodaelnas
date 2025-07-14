@@ -70,6 +70,9 @@ class _ProgramsViewState extends State<ProgramsView> {
               prefixIconWidget: const PrefixSearchFormField(),
               suffixIconWidget: const SuffixMenuFormField(),
               onChanged: (value) {
+                if (value.length < 3) {
+                  return;
+                }
                 cubit.getPrograms(isFilter: true, title: value);
               },
               controller: cubit.searchController,

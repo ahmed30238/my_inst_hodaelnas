@@ -47,7 +47,7 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
     "الإمتحانات",
     "الإحصائيات",
   ];
-  GetMySessionsEntities? getSessionsUsingProgramIdEntities;
+  GetMySessionsEntity? getSessionsUsingProgramIdEntities;
   GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUsecase;
   bool getSessionsUsingProgramIdLoader = false;
   Future<void> getSessionsUsingProgramId({required int programId}) async {
@@ -125,7 +125,7 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
     return screens;
   }
 
-  GetProgramDetailsEntities? getProgramDetailsEntities;
+  GetProgramDetailsEntity? getProgramDetailsEntities;
   GetProgramDetailsUsecase getProgramDetailsUsecase;
   bool getProgramDetailsLoader = false;
   void getProgramDetails({required int programId}) async {

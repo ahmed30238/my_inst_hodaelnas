@@ -3,6 +3,7 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
 import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
+import 'package:eazifly/data/models/chat_model/check_chat_tojson.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
@@ -18,6 +19,7 @@ import 'package:eazifly/domain/entities/assign_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
 import 'package:eazifly/domain/entities/change_password_entities.dart';
 import 'package:eazifly/domain/entities/change_question_status_entities.dart';
+import 'package:eazifly/domain/entities/check_chat_entity.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
@@ -72,11 +74,11 @@ import 'package:eazifly/domain/entities/update_session_assignment_entities.dart'
 abstract class BaseRepository {
   Future<Either<Failure, LoginEntities>> login(
       {required String email, required String password});
-  Future<Either<Failure, GetMySessionsEntities>> getMySession({String? date});
+  Future<Either<Failure, GetMySessionsEntity>> getMySession({String? date});
   Future<Either<Failure, GetMyStudentsEntity>> getMyStudents();
   Future<Either<Failure, GetProgramEntities>> getPrograms(
       {required bool isFilter, String? title});
-  Future<Either<Failure, GetProgramDetailsEntities>> getProgramDetails(
+  Future<Either<Failure, GetProgramDetailsEntity>> getProgramDetails(
       {required int programId});
   Future<Either<Failure, ShowUserProfileEntities>> showUserProfile({
     required int userId,
@@ -134,7 +136,7 @@ abstract class BaseRepository {
   Future<Either<Failure, GetHomeQuizzesEntities>> getHomeQuizzes();
   Future<Either<Failure, GetSessionDetailsEntities>> getSessionDetails(
       {required int sessionId});
-  Future<Either<Failure, GetMySessionsEntities>> getSessionsUsingProgramId(
+  Future<Either<Failure, GetMySessionsEntity>> getSessionsUsingProgramId(
       {required int programId});
   Future<Either<Failure, GetProgramQuizzesUsingProgramIdEntities>>
       getQuizzesUsingProgramId({required int programId});
@@ -145,7 +147,7 @@ abstract class BaseRepository {
   Future<Either<Failure, GetQuizEntities>> getQuiz({required int quizId});
   Future<Either<Failure, PostCancelSessionEntities>> postCancelSession(
       {required PostCancelSessionToJson data});
-  Future<Either<Failure, GetMySessionsEntities>> getUserSessions({
+  Future<Either<Failure, GetMySessionsEntity>> getUserSessions({
     required int userId,
     required int programId,
   });
@@ -198,4 +200,6 @@ abstract class BaseRepository {
       {required ReportDataToJson data});
   Future<Either<Failure, GetSessionReportsEntity>> getSessionReports(
       {required int sessionId});
+  Future<Either<Failure, CheckChatEntity>> checkChat(
+      {required CheckChatTojson data});
 }

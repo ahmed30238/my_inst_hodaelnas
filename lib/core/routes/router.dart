@@ -81,7 +81,7 @@ class AppRouter {
         );
       case RoutePaths.settingsPath:
         return createRoute(
-          const SettingsView(),
+          SettingsView(),
         );
       case RoutePaths.viewAllStudents:
         var arguments = settings.arguments as Map<String, dynamic>;

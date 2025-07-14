@@ -1,12 +1,9 @@
-import 'dart:convert';
 import 'dart:developer';
 
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
-import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/enums/week_days_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
-import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';
@@ -14,10 +11,10 @@ import 'package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart'
 import 'package:eazifly/domain/use_cases/get_avalability_usecase.dart';
 import 'package:eazifly/domain/use_cases/instructor_availability_usecase.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_state.dart';
+import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:eazifly/presentation/view/working_schedule/widget/schedule_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_storage/get_storage.dart';
 
 class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
   WorkingScheduleCubit({
@@ -162,17 +159,13 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
   }
 
   Future<void> instructorAvailabilty() async {
-    final loginData = LoginDataModel.fromJson(
-      jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
-    );
-
     emit(InstructorAvailabilityLoadingState());
 
     final result = await instructorAvailabilityUsecase.call(
       parameter: InstructorAvailabilityParameters(
         data: PostAvailabilityTimeDataToJson(
           availability: availability,
-          instructorId: loginData.id ?? 0,
+          instructorId: loginData?.id ?? 0,
         ),
       ),
     );

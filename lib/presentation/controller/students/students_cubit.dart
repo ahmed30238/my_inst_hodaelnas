@@ -44,7 +44,7 @@ class StudentsCubit extends Cubit<StudentsState> {
 
   // Controllers
   TabController? controller;
-  late SlidableController slidablecontroller;
+  SlidableController? slidablecontroller;
 
   // States
   List<bool> isReadNote = [];
@@ -71,7 +71,7 @@ class StudentsCubit extends Cubit<StudentsState> {
   GetMyStudentsEntity? studentsEntities;
   ShowUserProfileEntities? userProfileEntities;
   GetUserFeedbackEntities? getUserFeedbackEntities;
-  GetMySessionsEntities? getUserSessionsEntities;
+  GetMySessionsEntity? getUserSessionsEntities;
   GetUserQuizzesEntity? getUserQuizzesEntities;
   GetStudentAssignmentEntities? getStudentAssignmentEntities;
   MakeFeedbackReadEntities? makeFeedbackReadEntities;
@@ -107,8 +107,8 @@ class StudentsCubit extends Cubit<StudentsState> {
     slidablecontroller = SlidableController(vsync);
   }
 
-  Future<void> openSlidable() async => await slidablecontroller.openTo(.3);
-  Future<void> closeSlidable() async => await slidablecontroller.close();
+  Future<void> openSlidable() async => await slidablecontroller?.openTo(.3);
+  Future<void> closeSlidable() async => await slidablecontroller?.close();
 
   void changeNextLect() {
     isNextLect = !isNextLect;
@@ -253,7 +253,7 @@ class StudentsCubit extends Cubit<StudentsState> {
   @override
   Future<void> close() {
     controller?.dispose();
-    slidablecontroller.dispose();
+    slidablecontroller?.dispose();
     return super.close();
   }
 }

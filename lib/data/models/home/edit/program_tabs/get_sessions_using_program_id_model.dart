@@ -4,7 +4,7 @@ import 'package:json_annotation/json_annotation.dart';
 part 'get_sessions_using_program_id_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
-class GetSessionUsingProgramIdModel extends GetMySessionsEntities {
+class GetSessionUsingProgramIdModel extends GetMySessionsEntity {
   GetSessionUsingProgramIdModel();
 
   factory GetSessionUsingProgramIdModel.fromJson(Map<String, dynamic> json) =>
@@ -15,7 +15,7 @@ class GetSessionUsingProgramIdModel extends GetMySessionsEntities {
 
 @JsonSerializable(explicitToJson: true)
 class GetSessionsUsingProgramIdDatumModel
-    extends SessionsDatumEntities {
+    extends GetMySessionsSessionsDatum {
   GetSessionsUsingProgramIdDatumModel();
 
   factory GetSessionsUsingProgramIdDatumModel.fromJson(
@@ -28,7 +28,7 @@ class GetSessionsUsingProgramIdDatumModel
 
 
 @JsonSerializable(explicitToJson: true)
-class GetSessionUsingProgramIdUserModel extends GetMySessionsUsersEntities {
+class GetSessionUsingProgramIdUserModel extends GetMySessionsUsers {
     GetSessionUsingProgramIdUserModel();
 
     factory GetSessionUsingProgramIdUserModel.fromJson(Map<String, dynamic> json) => _$GetSessionUsingProgramIdUserModelFromJson(json);

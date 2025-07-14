@@ -16,6 +16,8 @@ import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
 import 'package:eazifly/data/models/balance/get_my_requests_model.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_model.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
+import 'package:eazifly/data/models/chat_model/check_chat_model.dart';
+import 'package:eazifly/data/models/chat_model/check_chat_tojson.dart';
 import 'package:eazifly/data/models/chat_model/get_messages_model.dart';
 import 'package:eazifly/data/models/chat_model/get_old_chats_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_model.dart';
@@ -202,6 +204,7 @@ abstract class BaseRemoteDataSource {
   Future<PostSessionReportModel> postSessionReport(
       {required ReportDataToJson data});
   Future<GetSessionReportsModel> getSessionReports({required int sessionId});
+  Future<CheckChatModel> checkChat({required CheckChatTojson data});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -1270,6 +1273,24 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
     if (response?.statusCode == 200) {
       return GetSessionReportsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<CheckChatModel> checkChat({required CheckChatTojson data}) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.checkChat,
+      data: data.toJson(),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return CheckChatModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

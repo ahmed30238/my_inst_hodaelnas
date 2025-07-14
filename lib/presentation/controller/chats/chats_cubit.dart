@@ -1,12 +1,9 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
-import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
-import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/chat_model/get_messages_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_model.dart';
@@ -19,9 +16,10 @@ import 'package:eazifly/domain/use_cases/get_my_students.dart';
 import 'package:eazifly/domain/use_cases/get_old_chats_usecase.dart';
 import 'package:eazifly/domain/use_cases/send_messages_usecase.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
+import 'package:eazifly/presentation/view/chat/messages_screen/dm_view.dart';
+import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
@@ -253,24 +251,22 @@ class ChatsCubit extends Cubit<ChatsState> {
 
   // List<GetMessagesDatumModel>? messages = [];
 
-  Future<void> sendMessages({int? userId}) async {
-    late LoginDataModel loginData;
-    loginData = LoginDataModel.fromJson(
-      jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
-    );
-
+  Future<void> sendMessages({
+    int? userId,
+    required BuildContext context,
+  }) async {
     final String textToSend = messageController.text;
     messageController.clear();
 
     final tempMessage = SendMessagesTojson(
       message: textToSend,
-      senderId: loginData.id.toString(),
+      senderId: loginData?.id.toString() ?? "",
       senderType: "Instructor",
       receiverId: userId != null
           ? userId.toString()
           : currentStudent?.id.toString() ?? "0",
       receiverType: "User",
-      // createdAt: DateTime.now().toIso8601String(),
+      createdAt: formatMessageTime(context, DateTime.now().toString()),
     );
 
     // 2. ضفها للواجهة كـ isSending
@@ -283,17 +279,7 @@ class ChatsCubit extends Cubit<ChatsState> {
     );
     emit(SendMesssagesLoadingState());
     final result = await sendMessagesUsecase.call(
-      parameter: SendMessagesParameters(
-        data: SendMessagesTojson(
-          message: textToSend,
-          receiverId: userId != null
-              ? userId.toString()
-              : currentStudent?.id.toString() ?? "0",
-          receiverType: "User",
-          senderType: "Instructor",
-          senderId: loginData.id.toString(),
-        ),
-      ),
+      parameter: SendMessagesParameters(data: tempMessage),
     );
     log("$result");
 

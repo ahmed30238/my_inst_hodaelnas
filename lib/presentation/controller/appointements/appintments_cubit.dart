@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/use_cases/get_my_sessions_usecase.dart';
@@ -15,6 +17,7 @@ class AppointmentsCubit extends Cubit<AppintmentsState> {
 
   final next7Days = getNext7Days();
   final next7DayNames = getNext7DayNames();
+  
   void changCalenderIndex(int index) {
     this.index = index;
     emit(ChangeCalIndexState());
@@ -37,19 +40,23 @@ class AppointmentsCubit extends Cubit<AppintmentsState> {
   }
 
   GetMySessionsUsecase getMySessionsUsecase;
-  GetMySessionsEntities? getMySessionsEntities;
+  GetMySessionsEntity? getMySessionsEntities;
+  
   void getSessionsByDate({String? date}) async {
     emit(GetSessionsLoadingState());
+    
     var res = await getMySessionsUsecase.call(
         parameter: GetMySessionsParameters(
       date: date,
     ));
+    
     res.fold(
       (l) {
         emit(GetSessionsErrorState(error: l.message));
       },
       (r) {
         getMySessionsEntities = r;
+        log("l is => ${r.data?.length}");
         emit(GetSessionsSuccessState());
       },
     );

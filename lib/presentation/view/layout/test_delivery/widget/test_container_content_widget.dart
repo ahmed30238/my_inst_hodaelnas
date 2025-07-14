@@ -49,6 +49,7 @@ class TestContainerContentWidget extends StatelessWidget {
                     child: NestedAvatarContainer(
                       number: "9",
                       avatarHeigt: 32.h,
+                      image: "",
                       avatarWidth: 32.w,
                       areaHeigt: 35.h,
                       areaWidth: 60.w,

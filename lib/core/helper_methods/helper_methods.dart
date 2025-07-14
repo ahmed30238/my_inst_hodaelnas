@@ -44,7 +44,7 @@ TimeTableModel changeLectureTypeCases(String state) {
         containerColor: MainColors.veryLightGrayFormField,
         buttonColor: MainColors.grayTextColors,
       );
-    case "canceled":
+    case "danger":
       return TimeTableModel(
         buttonText: "تم الغاءها",
         lineColor: MainColors.yellow,

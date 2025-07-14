@@ -41,7 +41,9 @@ class _WritingMessageAreaState extends State<WritingMessageArea> {
                   onTap: cubit.isMessageNotEmpty
                       ? () {
                           // if (cubit.messageController.text.isNotEmpty) {
-                          cubit.sendMessages();
+                          cubit.sendMessages(
+                            context: context,
+                          );
                           // }
                         }
                       : () {
@@ -54,7 +56,7 @@ class _WritingMessageAreaState extends State<WritingMessageArea> {
                     width: 40.w,
                     child: SvgPicture.asset(
                       cubit.isMessageNotEmpty
-                          ? MyImages.search
+                          ? MyImages.sendTo
                           : MyImages.microphone,
                       fit: BoxFit.scaleDown,
                     ),

@@ -24,6 +24,7 @@ class LectureDetailsView extends StatelessWidget {
           const LectureStats(
             sessionDuration: "30",
             horizontalPadding: 0,
+            studentImage: "",
             subscribedStudents: "45",
             state: "pending",
           ),

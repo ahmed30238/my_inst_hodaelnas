@@ -1,12 +1,17 @@
-import 'package:eazifly/core/component/image_conainer.dart';
+import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class NestedAvatarWithText extends StatelessWidget {
+  final List<String> studentImage;
+  final int studentCount;
   const NestedAvatarWithText({
     super.key,
+    required this.studentImage,
+    required this.studentCount,
   });
 
   @override
@@ -20,15 +25,15 @@ class NestedAvatarWithText extends StatelessWidget {
           child: Stack(
             alignment: Alignment.centerRight,
             children: List.generate(
-              5,
+              studentCount > 5 ? 5 : studentCount,
               (index) => Positioned(
                 right: 30.w * index.toDouble(),
-                child: ImageContainer(
-                  containerHeight: 44.h,
+                child: AvatarImage(
+                  height: 44.h,
                   borderColor: MainColors.white,
                   borderWidth: 1.w,
-                  image: "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png",
-                  containerWidth: 44.w,
+                  imageUrl: studentImage[index],
+                  width: 44.w,
                   radius: 12.r,
                 ),
               ),
@@ -37,7 +42,7 @@ class NestedAvatarWithText extends StatelessWidget {
         ),
         5.pw,
         Text(
-          "9+",
+          "$studentCount+",
           style: MainTextStyle.boldTextStyle(
             fontSize: 14,
             color: MainColors.blueMoreTextColor,
