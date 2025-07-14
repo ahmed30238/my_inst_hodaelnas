@@ -6,6 +6,7 @@ import "package:eazifly/domain/use_cases/assign_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/assign_users_to_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/change_password_usecase.dart";
 import "package:eazifly/domain/use_cases/change_question_status_usecase.dart";
+import "package:eazifly/domain/use_cases/check_chat_usecase.dart";
 import "package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart";
 import "package:eazifly/domain/use_cases/get_assignment_details_usecase.dart";
 import "package:eazifly/domain/use_cases/get_avalability_usecase.dart";
@@ -151,6 +152,7 @@ class ServiceLocator {
         () => PosSessionReportUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => GetSessionReportsUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => CheckChatUsecase(baseRepository: sl()));
 
     //! Firebase Crashlytics
     sl.registerLazySingleton(() => FirebaseCrashlytics.instance);

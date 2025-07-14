@@ -77,7 +77,7 @@ class _ViewAllStudentsState extends State<ViewAllStudents> {
                 itemBuilder: (context, index) {
                   var student = studentList[index];
                   return StudentItem(
-                    age: student.age ?? "",
+                    age: "${student.age} عام",
                     image: student.image ?? "",
                     name: "${student.firstName} ${student.lastName}",
                     nextDate: "",

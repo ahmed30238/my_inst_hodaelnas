@@ -91,7 +91,7 @@ Future<dynamic> showSendMessageBottomSheet(BuildContext context,
                           onTap: cubit.isMessageNotEmpty
                               ? () async {
                                   if (cubit.messageController.text.isNotEmpty) {
-                                    await cubit.sendMessages(userId: userId);
+                                    await cubit.sendMessages(userId: userId,context: context);
                                     delightfulToast(
                                       message: "تم ارسال الرسالة بنجاح",
                                       context: context,

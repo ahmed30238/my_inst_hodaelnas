@@ -1,38 +1,17 @@
-import 'dart:convert';
-import 'dart:developer';
-
-import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/presentation/controller/layout/layout_cubit.dart';
 import 'package:eazifly/presentation/view/layout/widgets/custom_drawer_widget.dart';
 import 'package:eazifly/presentation/view/layout/widgets/drawer_data.dart';
+import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get_storage/get_storage.dart';
 
-class CustomDrawer extends StatefulWidget {
+class CustomDrawer extends StatelessWidget {
   const CustomDrawer({super.key});
-
-  @override
-  State<CustomDrawer> createState() => _CustomDrawerState();
-}
-
-class _CustomDrawerState extends State<CustomDrawer> {
-  late LoginDataModel loginData;
-  @override
-  void initState() {
-    loginData = LoginDataModel.fromJson(
-      jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
-    );
-
-    log("${loginData.image}");
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +37,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
                     image: DecorationImage(
                       fit: BoxFit.cover,
                       image: NetworkImage(
-                        loginData.image ?? "",
+                        loginData?.image ?? "",
                       ),
                     ),
                     // color: Colors.amber,
@@ -66,7 +45,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
                 ),
                 12.pw,
                 Text(
-                  loginData.nameAr ?? "name",
+                  loginData?.nameAr ?? "name",
                   style: MainTextStyle.boldTextStyle(fontSize: 14),
                 ),
               ],

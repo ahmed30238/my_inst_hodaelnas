@@ -9,6 +9,7 @@ import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/auth/update_profile_model.dart';
 import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
+import 'package:eazifly/data/models/chat_model/check_chat_tojson.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
 import 'package:eazifly/data/models/details/get_session_assignments_model.dart';
@@ -42,6 +43,7 @@ import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/pos
 import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/user_feedback_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
+import 'package:eazifly/domain/entities/check_chat_entity.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
@@ -737,7 +739,19 @@ class Repositroy extends BaseRepository {
   Future<Either<Failure, GetSessionReportsModel>> getSessionReports(
       {required int sessionId}) async {
     try {
-      final result = await baseRemoteDataSource.getSessionReports(sessionId: sessionId);
+      final result =
+          await baseRemoteDataSource.getSessionReports(sessionId: sessionId);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, CheckChatEntity>> checkChat(
+      {required CheckChatTojson data}) async {
+    final result = await baseRemoteDataSource.checkChat(data: data);
+    try {
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

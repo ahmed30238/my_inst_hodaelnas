@@ -44,7 +44,10 @@ GetSessionDetailsDataModel _$GetSessionDetailsDataModelFromJson(
       ..duration = json['duration'] as String?
       ..programTitle = json['program_title'] as String?
       ..programId = json['program_id'] as String?
-      ..status = json['status'] as String?;
+      ..status = json['status'] == null
+          ? null
+          : GetSessionDetailsStatusModel.fromJson(
+              json['status'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$GetSessionDetailsDataModelToJson(
         GetSessionDetailsDataModel instance) =>
@@ -59,18 +62,33 @@ Map<String, dynamic> _$GetSessionDetailsDataModelToJson(
       'duration': instance.duration,
       'program_title': instance.programTitle,
       'program_id': instance.programId,
-      'status': instance.status,
+      'status': instance.status?.toJson(),
     };
 
 GetSessionDetailsUserModel _$GetSessionDetailsUserModelFromJson(
         Map<String, dynamic> json) =>
     GetSessionDetailsUserModel()
       ..id = (json['id'] as num?)?.toInt()
-      ..userName = json['user_name'] as String?;
+      ..userName = json['user_name'] as String?
+      ..userImage = json['user_image'] as String?;
 
 Map<String, dynamic> _$GetSessionDetailsUserModelToJson(
         GetSessionDetailsUserModel instance) =>
     <String, dynamic>{
       'id': instance.id,
       'user_name': instance.userName,
+      'user_image': instance.userImage,
+    };
+
+GetSessionDetailsStatusModel _$GetSessionDetailsStatusModelFromJson(
+        Map<String, dynamic> json) =>
+    GetSessionDetailsStatusModel()
+      ..label = json['label'] as String?
+      ..color = json['color'] as String?;
+
+Map<String, dynamic> _$GetSessionDetailsStatusModelToJson(
+        GetSessionDetailsStatusModel instance) =>
+    <String, dynamic>{
+      'label': instance.label,
+      'color': instance.color,
     };

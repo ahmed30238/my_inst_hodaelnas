@@ -1,16 +1,12 @@
-import 'dart:convert';
-
-import 'package:eazifly/core/component/image_conainer.dart';
-import 'package:eazifly/core/enums/storage_enum.dart';
+import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
+import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:get_storage/get_storage.dart';
 
 class NotesItem extends StatelessWidget {
   final int? id;
@@ -37,13 +33,6 @@ class NotesItem extends StatelessWidget {
   Widget build(BuildContext context) {
     var cubit = StudentsCubit.get(context);
 
-    var loginData = LoginDataModel.fromJson(
-      jsonDecode(
-        GetStorage().read(
-          StorageEnum.loginModel.name,
-        ),
-      ),
-    );
     return Slidable(
       key: ValueKey(id ?? 0),
       closeOnScroll: true,
@@ -79,11 +68,11 @@ class NotesItem extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      ImageContainer(
+                      AvatarImage(
                         shape: BoxShape.circle,
-                        image: loginData.image,
-                        containerHeight: 20.h,
-                        containerWidth: 20.w,
+                        imageUrl: loginData?.image,
+                        height: 20.h,
+                        width: 20.w,
                       ),
                       4.pw,
                       Text(

@@ -1,22 +1,19 @@
-import 'dart:convert';
 import 'dart:developer';
 
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
-import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
-import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/reports/post_report_tojson.dart';
 import 'package:eazifly/domain/entities/get_report_questions_entities.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/post_sessoin_report_entities.dart';
 import 'package:eazifly/domain/use_cases/get_report_questions_usecase.dart';
-import 'package:eazifly/domain/use_cases/post_session_report_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_session_assignment_usecase.dart';
+import 'package:eazifly/domain/use_cases/post_session_report_usecase.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_state.dart';
+import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_storage/get_storage.dart';
 
 class LecturereportCubit extends Cubit<LecturereportState> {
   LecturereportCubit({
@@ -129,10 +126,7 @@ class LecturereportCubit extends Cubit<LecturereportState> {
     required int programId,
     required int userId,
   }) async {
-    late LoginDataModel loginData;
-    loginData = LoginDataModel.fromJson(
-      jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
-    );
+  
     // LoginDataModel dataModel =
     postSessionReportLoader = true;
     emit(PostSessionReportLoadingState());
@@ -153,7 +147,7 @@ class LecturereportCubit extends Cubit<LecturereportState> {
               )
               .toList(),
           clientId: null,
-          instructorId: loginData.id ?? -1,
+          instructorId: loginData?.id ?? -1,
           userId: userId,
         ),
       ),

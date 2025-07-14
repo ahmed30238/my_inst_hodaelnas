@@ -1,42 +1,23 @@
-import 'dart:convert';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/titled_form_field.dart';
-import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/network/handle_token.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/presentation/controller/settings/accountdata_cubit.dart';
 import 'package:eazifly/presentation/view/account_data/widgets/profile_image_widget.dart';
 import 'package:eazifly/presentation/view/account_data/widgets/user_name_text.dart';
+import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get_storage/get_storage.dart';
 
-class AccountData extends StatefulWidget {
+class AccountData extends StatelessWidget {
   const AccountData({super.key});
-
-  @override
-  State<AccountData> createState() => _AccountDataState();
-}
-
-class _AccountDataState extends State<AccountData> {
-  late LoginDataModel loginData;
-  @override
-  void initState() {
-    loginData = LoginDataModel.fromJson(
-      jsonDecode(
-        GetStorage().read(StorageEnum.loginModel.name),
-      ),
-    );
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,61 +58,82 @@ class _AccountDataState extends State<AccountData> {
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               children: [
                 24.ph,
-                BlocBuilder(
-                  bloc: cubit,
-                  builder: (context, state) => ProfileImageWidget(
-                    decorationImage: DecorationImage(
-                      fit: BoxFit.cover,
-                      image: cubit.profileImage != null
-                          ? FileImage(
-                              cubit.profileImage!,
-                            )
-                          : NetworkImage(
-                              loginData.image ?? " ",
+                Center(
+                  child: BlocBuilder(
+                    bloc: cubit,
+                    builder: (context, state) {
+                      if (cubit.profileImage != null) {
+                        return GestureDetector(
+                          onTap: () {
+                            cubit.pickProfileImageFroGallery();
+                          },
+                          child: Container(
+                            width: 100.w,
+                            height: 100.h,
+                            clipBehavior: Clip.antiAlias,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Colors.grey.shade300,
+                                width: 2.w,
+                              ),
                             ),
-                    ),
-                    onEditTap: () {
-                      cubit.pickProfileImageFroGallery();
+                            child: Image.file(
+                              cubit.profileImage!,
+                              fit: BoxFit.cover,
+                              width: 100.w,
+                              height: 100.h,
+                            ),
+                          ),
+                        );
+                      }
+                      return ProfileImageWidget(
+                        isEditable: false,
+                        image: loginData?.image ?? "",
+                        onEditTap: () {},
+                      );
                     },
                   ),
                 ),
                 18.ph,
-                UserNameText(name: loginData.nameEn ?? ""),
+                UserNameText(name: loginData?.nameEn ?? ""),
                 32.ph,
                 TitledFormFieldItem(
                   enabled: false,
-                  controller: TextEditingController(text: loginData.nameAr),
+                  iconWidget: 0.ph,
+                  controller: TextEditingController(text: loginData?.nameAr),
                   formfieldHintText: "محمد عصام المليجي",
                   titleText: "إسم المستخدم بالعربية",
                 ),
                 16.ph,
                 TitledFormFieldItem(
                   enabled: false,
+                  iconWidget: 0.ph,
                   titleText: "إسم المستخدم بالإنجليزية",
                   formfieldHintText: "",
-                  formfieldEnText: loginData.nameEn,
+                  formfieldEnText: loginData?.nameEn,
                 ),
                 16.ph,
                 TitledFormFieldItem(
                   enabled: false,
                   titleText: "البريد الالكتروني",
                   formfieldHintText: "",
-                  formfieldEnText: "${loginData.phone}",
+                  formfieldEnText: "${loginData?.phone}",
                   iconWidget: const Icon(
                     Icons.done_all_outlined,
                     color: MainColors.blueMoreTextColor,
                   ),
                 ),
-                16.ph,
-                const TitledFormFieldItem(
-                  enabled: false,
-                  titleText: "كلمة المرور",
-                  iconWidget: Icon(
-                    Icons.done_all_outlined,
-                    color: MainColors.blueMoreTextColor,
-                  ),
-                  formfieldHintText: "Ahmed@gmail.com",
-                ),
+                // 16.ph,
+                // const TitledFormFieldItem(
+                //   enabled: false,
+                //   titleText: "كلمة المرور",
+                //   iconWidget: Icon(
+                //     Icons.done_all_outlined,
+                //     color: MainColors.blueMoreTextColor,
+                //   ),
+                //   formfieldHintText: "Ahmed@gmail.com",
+                // ),
               ],
             ),
           ),

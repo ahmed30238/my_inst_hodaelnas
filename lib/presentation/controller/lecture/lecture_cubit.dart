@@ -1,11 +1,8 @@
-import 'dart:convert';
 import 'dart:developer';
 
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/component/stats_area.dart';
-import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
-import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
@@ -25,6 +22,7 @@ import 'package:eazifly/domain/use_cases/get_user_feedback_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_cancel_session_entities.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
+import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/deliveries_body.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
@@ -34,7 +32,6 @@ import 'package:eazifly/presentation/view/students_view/student_data/widget/repo
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get_storage/get_storage.dart';
 
 class LectureCubit extends Cubit<LectureState> {
   LectureCubit({
@@ -57,8 +54,7 @@ class LectureCubit extends Cubit<LectureState> {
     required int programId,
     BuildContext? context,
   }) {
-    if (context != null) {
-    }
+    if (context != null) {}
 
     controller = TabController(length: tabs.length, vsync: vsync)
       ..addListener(
@@ -135,7 +131,7 @@ class LectureCubit extends Cubit<LectureState> {
         gradientColors: gradientColors,
       ),
       TimeTable(
-        model: getSessionsUsingProgramIdEntities ?? GetMySessionsEntities(),
+        model: getSessionsUsingProgramIdEntities ?? GetMySessionsEntity(),
         separatorPadding: 8.h,
       ),
       ExamBodyWidget(
@@ -203,6 +199,7 @@ class LectureCubit extends Cubit<LectureState> {
     ];
     return screens;
   }
+
   void makeFeedbackRead(int index) async {
     // if (isReadNote[index]) return;
 
@@ -237,7 +234,7 @@ class LectureCubit extends Cubit<LectureState> {
     "التقارير",
     "ملاحظات",
   ];
-  GetMySessionsEntities? getSessionsUsingProgramIdEntities;
+  GetMySessionsEntity? getSessionsUsingProgramIdEntities;
   GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUsecase;
   bool getSessionsUsingProgramIdLoader = false;
   Future<void> getSessionsUsingProgramId({required int programId}) async {
@@ -338,13 +335,8 @@ class LectureCubit extends Cubit<LectureState> {
   PostCancelSessionEntities? postCancelSessionEntities;
   PostCancelSessionUsecase postCancelSessionUsecase;
   postCancelSession() async {
-    var loginData = LoginDataModel.fromJson(
-      jsonDecode(
-        GetStorage().read(StorageEnum.loginModel.name),
-      ),
-    );
     PostCancelSessionToJson data = PostCancelSessionToJson(
-      instructorId: loginData.id ?? -1,
+      instructorId: loginData?.id ?? -1,
       meetingSessionId: 1,
       reasonId:
           getCancelSessionReasonEntities?.data?[cancelReasonIndex].id ?? -1,

@@ -13,6 +13,7 @@ class LectureStats extends StatelessWidget {
   final String state;
   final Widget? downSideWidget;
   final String sessionDuration;
+  final String studentImage;
   const LectureStats({
     super.key,
     required this.subscribedStudents,
@@ -21,6 +22,7 @@ class LectureStats extends StatelessWidget {
     this.titleText,
     this.downSideWidget,
     required this.sessionDuration,
+    required this.studentImage,
   });
 
   @override
@@ -55,6 +57,7 @@ class LectureStats extends StatelessWidget {
                           number: subscribedStudents,
                           areaWidth: 60.w,
                           areaHeigt: 30.h,
+                          image: studentImage,
                           alignment: MainAxisAlignment.center,
                           textColors: MainColors.blackText,
                           avatarHeigt: 24.h,

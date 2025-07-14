@@ -1,3 +1,4 @@
+import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -41,14 +42,11 @@ class ParticpatingStudentContainer extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  Navigator.pushNamed(
-                    context,
-                    RoutePaths.viewAllStudents,
-                    arguments: {
-                      "cubit" : cubit,
-                      "programId" : programId,
-                    }
-                  );
+                  Navigator.pushNamed(context, RoutePaths.viewAllStudents,
+                      arguments: {
+                        "cubit": cubit,
+                        "programId": programId,
+                      });
                 },
                 child: Text(
                   "عرض الكل",
@@ -61,7 +59,42 @@ class ParticpatingStudentContainer extends StatelessWidget {
             ],
           ),
           12.ph,
-          const NestedAvatarWithText(),
+          cubit.getProgramDetailsLoader
+              ? const CircularProgressIndicator()
+              : () {
+                  final programData = cubit.getProgramDetailsEntities?.data;
+                  final studentCount = programData?.numberOfStudents ?? 0;
+                  final users = programData?.users ?? [];
+
+                  if (studentCount == 0) {
+                    return const Text("لا يوجد طلاب");
+                  }
+
+                  if (studentCount == 1 && users.isNotEmpty) {
+                    return Row(
+                      children: [
+                        AvatarImage(
+                          imageUrl: users.first.image ?? "",
+                          height: 25.h,
+                          width: 25.w,
+                          shape: BoxShape.circle,
+                        ),
+                        Text(
+                          users.first.name ?? "طالب غير معروف",
+                          style: MainTextStyle.boldTextStyle(fontSize: 16),
+                        ),
+                      ],
+                    );
+                  }
+
+                  return NestedAvatarWithText(
+                    studentCount: studentCount,
+                    studentImage: users
+                        .map((e) => e.image ?? "")
+                        .where((image) => image.isNotEmpty)
+                        .toList(),
+                  );
+                }(),
         ],
       ),
     );

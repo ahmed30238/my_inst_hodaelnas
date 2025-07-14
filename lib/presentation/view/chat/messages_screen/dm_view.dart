@@ -1,23 +1,22 @@
-import 'dart:convert';
 import 'dart:developer';
 
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/enums/message_type_enum.dart';
-import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
-import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
+import 'package:eazifly/presentation/controller/language/applanuage_cubit.dart';
 import 'package:eazifly/presentation/view/chat/messages_screen/widgets/message_item.dart';
 import 'package:eazifly/presentation/view/chat/messages_screen/widgets/writing_message_area.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
+import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get_storage/get_storage.dart';
+import 'package:intl/intl.dart';
 
 class DmView extends StatefulWidget {
   final String chatId;
@@ -31,16 +30,13 @@ class DmView extends StatefulWidget {
 }
 
 class _DmViewState extends State<DmView> {
-  late LoginDataModel loginData;
   // StreamSubscription? _messageSubscription;
   late ChatsCubit cubit;
 
   @override
   void initState() {
     cubit = ChatsCubit.get(context);
-    loginData = LoginDataModel.fromJson(
-      jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
-    );
+
     cubit.getMessages(isInitial: true, chatId: widget.chatId);
     cubit.initScorllController(widget.chatId);
     super.initState();
@@ -137,15 +133,22 @@ class _DmViewState extends State<DmView> {
 
                           return TextMessageItem(
                             isLastMesage: isLastElement,
+                            messageStatus: message.isSending
+                                ? MessageStatus.sending
+                                : message.isFailed
+                                    ? MessageStatus.failed
+                                    : MessageStatus.sent,
                             messageModel: Message(
                               type: MessageTypeEnum.text,
+                              createdAt: formatMessageTime(context,
+                                  message.message.createdAt.toString()),
                               content: message.message.message ?? "",
                               isSender:
                                   message.message.senderType == "Instructor",
                             ),
                             messageSenderAvatar:
                                 message.message.senderType == "Instructor"
-                                    ? loginData.image ?? ""
+                                    ? loginData?.image ?? ""
                                     : cubit.currentStudent?.image ?? "",
                           );
                         },
@@ -160,5 +163,44 @@ class _DmViewState extends State<DmView> {
         ],
       ),
     );
+  }
+}
+
+String formatMessageTime(BuildContext context, String createdAt) {
+  try {
+    // تحويل النص إلى DateTime
+    DateTime dateTime = DateTime.parse(createdAt);
+
+    // تحويل إلى التوقيت المحلي
+    DateTime localDateTime = dateTime.toLocal();
+
+    DateTime now = DateTime.now();
+    Duration difference = now.difference(localDateTime);
+
+    // إذا كان نفس اليوم، اعرض الوقت فقط
+    if (difference.inDays == 0) {
+      return DateFormat(
+              'hh:mm a', ApplanuageCubit.isArabic(context) ? "ar" : "en")
+          .format(localDateTime);
+    }
+    // إذا كان أمس
+    else if (difference.inDays == 1) {
+      return 'أمس ${DateFormat('hh:mm a', ApplanuageCubit.isArabic(context) ? "ar" : "en").format(localDateTime)}';
+    }
+    // إذا كان خلال الأسبوع الماضي
+    else if (difference.inDays < 7) {
+      return DateFormat(
+              'EEEE hh:mm a', ApplanuageCubit.isArabic(context) ? "ar" : "en")
+          .format(localDateTime);
+    }
+    // إذا كان أقدم من أسبوع
+    else {
+      return DateFormat('dd/MM/yyyy hh:mm a',
+              ApplanuageCubit.isArabic(context) ? "ar" : "en")
+          .format(localDateTime);
+    }
+  } catch (e) {
+    // في حالة حدوث خطأ، أرجع النص الأصلي
+    return createdAt;
   }
 }

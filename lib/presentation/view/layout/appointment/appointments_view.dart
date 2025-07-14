@@ -7,6 +7,7 @@ import 'package:eazifly/core/component/texted_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_state.dart';
 import 'package:eazifly/presentation/view/layout/appointment/widgets/arrow_forward_backward_item.dart';
@@ -98,8 +99,10 @@ class _AppointmentViewState extends State<AppointmentView> {
                             bool isSelected = cubit.index == index;
                             return InkWell(
                               onTap: () {
-                                // HomePageCubit.get(context)
-                                //     .getSessionsByDate(date: "2025-03-28");
+                                cubit.changCalenderIndex(index);
+                                cubit.getSessionsByDate(
+                                  date: cubit.next7Days[index].toString().substring(0, 11),
+                                );
                               },
                               child: CalenderTimeTableItem(
                                 index: index,
@@ -118,26 +121,45 @@ class _AppointmentViewState extends State<AppointmentView> {
               12.ph,
             ],
           ),
-          BlocBuilder(
-            bloc: cubit,
-            builder: (context, state) => Expanded(
-              child: cubit.getMySessionsEntities != null
-                  ? cubit.getMySessionsEntities!.data!.isNotEmpty
-                      ? ListView.separated(
-                          itemBuilder: (context, index) =>
-                              LectureTimeTableContainer(
-                            index: index,
-                            model: cubit.getMySessionsEntities!,
-                          ),
-                          separatorBuilder: (context, index) => 8.ph,
-                          itemCount:
-                              cubit.getMySessionsEntities?.data?.length ?? 0,
-                        )
-                      : const NoDataAnimatedImageWidget(
-                          message: "No Data Available",
-                        )
-                  : const LectureTimeTableShimmer(),
-            ),
+          BlocBuilder<AppointmentsCubit, AppintmentsState>(
+            builder: (context, state) {
+              log("${cubit.getMySessionsEntities?.data?.length}");
+              
+              // Handle loading state
+              if (state is GetSessionsLoadingState) {
+                return const Expanded(
+                  child: LectureTimeTableShimmer(),
+                );
+              }
+              
+              // Handle error state
+              if (state is GetSessionsErrorState) {
+                return Expanded(
+                  child: NoDataAnimatedImageWidget(
+                    message: "Error: ${state.error}",
+                  ),
+                );
+              }
+              
+              // Handle success state
+              final sessions = cubit.getMySessionsEntities?.data;
+              
+              return Expanded(
+                child: sessions?.isNotEmpty == true
+                    ? ListView.separated(
+                        itemBuilder: (context, index) =>
+                            LectureTimeTableContainer(
+                          itemCount: index,
+                          model: cubit.getMySessionsEntities?? GetMySessionsEntity(),
+                        ),
+                        separatorBuilder: (context, index) => 8.ph,
+                        itemCount: sessions?.length ?? 0,
+                      )
+                    : const NoDataAnimatedImageWidget(
+                        message: "No Data Available",
+                      ),
+              );
+            },
           ),
         ],
       ),

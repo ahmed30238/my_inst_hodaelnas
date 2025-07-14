@@ -38,7 +38,7 @@ class SessionsDetailsDatumEntities {
   @JsonKey(name: "program_id")
   String? programId;
   @JsonKey(name: "status")
-  String? status;
+  GetSessionDetailsStatusModel? status;
 
   SessionsDetailsDatumEntities({
     this.id,
@@ -60,8 +60,12 @@ class GetSessionDetailsUsersEntities {
   int? id;
   @JsonKey(name: "user_name")
   String? userName;
+  @JsonKey(name: "user_image")
+  String? userImage;
+
   GetSessionDetailsUsersEntities({
     this.id,
     this.userName,
+    this.userImage,
   });
 }

@@ -2,27 +2,37 @@ import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/component/voice_message_widget.dart';
 import 'package:eazifly/core/enums/message_type_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/extensions/widgets_extensions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/chat/messages_screen/widgets/images_area.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+// إضافة enum لحالة الرسالة
+enum MessageStatus {
+  sending,    // جاري الإرسال
+  sent,       // تم الإرسال
+  delivered,  // تم التوصيل
+  read,       // تم القراءة
+  failed      // فشل الإرسال
+}
+
 class TextMessageItem extends StatelessWidget {
-  final bool? isLastMesage;
+  final bool isLastMesage;
   final bool? isThereImages;
-  // final String? message;
   final String messageSenderAvatar;
   final Message messageModel;
+  final MessageStatus? messageStatus; // إضافة حالة الرسالة
 
   const TextMessageItem({
     super.key,
     this.isLastMesage = true,
     this.isThereImages = false,
-    // this.message,
     required this.messageModel,
     required this.messageSenderAvatar,
+    this.messageStatus, // إضافة المعامل الجديد
   });
 
   @override
@@ -42,52 +52,52 @@ class TextMessageItem extends StatelessWidget {
             imageUrl: messageSenderAvatar,
           ),
           8.pw,
-          Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                constraints: BoxConstraints(
-                  minHeight: 40.h,
-                  minWidth: 120.w,
-                  // نزيل maxWidth لجعل الحاوية تتمدد مع محتوى الرسالة
-                  maxWidth: messageModel.content.length > 40
-                      ? 280.w // حد أقصى للعرض بنسبة من عرض الشاشة
-                      : 140.w,
-                ),
-                decoration: BoxDecoration(
-                  color: messageModel.isSender
-                      ? messageModel.type == MessageTypeEnum.voiceMessage
-                          ? MainColors.grayBorderColor
-                          : MainColors.greenTeal
-                      : MainColors.grayBorderColor,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(messageModel.isSender ? 16.r : 0),
-                    topRight:
-                        Radius.circular(messageModel.isSender ? 0.r : 16.r),
-                    bottomLeft: Radius.circular(16.r),
-                    bottomRight: Radius.circular(16.r),
+          Flexible(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                  constraints: BoxConstraints(
+                    minHeight: 40.h,
+                    maxWidth: MediaQuery.of(context).size.width * 0.7,
                   ),
-                ),
-                child: _buildMessageContent(messageModel).center(),
-              ),
-              8.ph,
-              if (isThereImages == true) ...{
-                const ImagesArea(),
-              },
-              8.ph,
-              if (isLastMesage == true) ...{
-                Text(
-                  '12/2/2024',
-                  textAlign: TextAlign.center,
-                  style: MainTextStyle.regularTextStyle(
-                    color: MainColors.grayTextColors,
-                    fontSize: 11,
+                  decoration: BoxDecoration(
+                    color: messageModel.isSender
+                        ? messageModel.type == MessageTypeEnum.voiceMessage
+                            ? MainColors.grayBorderColor
+                            : MainColors.greenTeal
+                        : MainColors.grayBorderColor,
+                    borderRadius: BorderRadius.only(
+                      topLeft:
+                          Radius.circular(messageModel.isSender ? 16.r : 0),
+                      topRight:
+                          Radius.circular(messageModel.isSender ? 0.r : 16.r),
+                      bottomLeft: Radius.circular(16.r),
+                      bottomRight: Radius.circular(16.r),
+                    ),
                   ),
-                )
-              }
-            ],
+                  child: _buildMessageContent(messageModel, messageStatus),
+                ),
+                8.ph,
+                if (isThereImages == true) ...{
+                  const ImagesArea(),
+                },
+                8.ph,
+                if (isLastMesage) ...{
+                  Text(
+                    '12/2/2024',
+                    textAlign: TextAlign.center,
+                    style: MainTextStyle.regularTextStyle(
+                      color: MainColors.grayTextColors,
+                      fontSize: 11,
+                    ),
+                  )
+                }
+              ],
+            ),
           ),
         ],
       ),
@@ -95,51 +105,204 @@ class TextMessageItem extends StatelessWidget {
   }
 }
 
-Widget _buildMessageContent(Message message) {
+// دالة لبناء أيقونة حالة الرسالة
+Widget _buildMessageStatusIcon(MessageStatus? status) {
+  if (status == null) return const SizedBox.shrink();
+
+  switch (status) {
+    case MessageStatus.sending:
+      return SizedBox(
+        width: 12.w,
+        height: 12.h,
+        child: const CircularProgressIndicator(
+          strokeWidth: 1.5,
+          valueColor: AlwaysStoppedAnimation<Color>(MainColors.grayTextColors),
+        ),
+      );
+    case MessageStatus.sent:
+      return Icon(
+        Icons.check,
+        size: 14.sp,
+        color: MainColors.grayTextColors,
+      );
+    case MessageStatus.delivered:
+      return Icon(
+        Icons.done_all,
+        size: 14.sp,
+        color: MainColors.grayTextColors,
+      );
+    case MessageStatus.read:
+      return Icon(
+        Icons.done_all,
+        size: 14.sp,
+        color: MainColors.greenTeal,
+      );
+    case MessageStatus.failed:
+      return Icon(
+        Icons.error_outline,
+        size: 14.sp,
+        color: Colors.red,
+      );
+    default:
+      return const SizedBox.shrink();
+  }
+}
+
+Widget _buildMessageContent(Message message, MessageStatus? messageStatus) {
   switch (message.type) {
     case MessageTypeEnum.text:
-      return Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Expanded(
-            child: Text(
-              message.content,
-              style: MainTextStyle.boldTextStyle(
-                color: message.isSender
-                    ? MainColors.white
-                    : MainColors.grayTextColors,
-                fontSize: 12,
-              ),
-              softWrap: true, // يسمح بالتفاف النص
-              maxLines: null, // بدون حد لعدد السطور
-              overflow: TextOverflow.visible, // يظهر كل النص
+      return IntrinsicWidth(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: _buildTextWithLinks(message),
             ),
-          ),
-          8.pw,
-          Text(
-            "7:00 pm",
-            style: MainTextStyle.boldTextStyle(
-              fontSize: 11,
-              color: MainColors.black,
+            8.pw,
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  message.createdAt,
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 11,
+                    color: MainColors.black,
+                  ),
+                ),
+                // إضافة أيقونة حالة الرسالة للمرسل فقط
+                if (message.isSender && messageStatus != null) ...[
+                  4.pw,
+                  _buildMessageStatusIcon(messageStatus),
+                ],
+              ],
             ),
-          ),
-        ],
+          ],
+        ),
       );
     case MessageTypeEnum.image:
-      return Image.network(
-        message.content,
-        width: 200,
-        height: 200,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) =>
-            const Icon(Icons.broken_image),
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildTextWithLinks(message),
+          8.ph,
+          AvatarImage(
+            imageUrl: message.content,
+            width: 200.w,
+            height: 200.h,
+          ),
+          // إضافة حالة الرسالة للصور أيضاً
+          if (message.isSender && messageStatus != null) ...[
+            4.ph,
+            Align(
+              alignment: Alignment.centerRight,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    message.createdAt,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 11,
+                      color: MainColors.black,
+                    ),
+                  ),
+                  4.pw,
+                  _buildMessageStatusIcon(messageStatus),
+                ],
+              ),
+            ),
+          ],
+        ],
       );
     case MessageTypeEnum.voiceMessage:
       return const VoiceMessageWidget(
+        // audioSource: "",
+        // duration: 30,
+        // isFile: false,
         backgroundColor: MainColors.transparentColor,
       );
     default:
       return const SizedBox.shrink();
   }
+}
+
+// الدالة الجديدة لبناء النص مع دعم الروابط
+Widget _buildTextWithLinks(Message message) {
+  // RegExp للبحث عن الروابط
+  final urlRegex = RegExp(
+    r'https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)',
+    caseSensitive: false,
+  );
+
+  List<TextSpan> spans = [];
+  String text = message.content;
+  int lastIndex = 0;
+
+  // البحث عن جميع الروابط في النص
+  for (Match match in urlRegex.allMatches(text)) {
+    // إضافة النص العادي قبل الرابط
+    if (match.start > lastIndex) {
+      spans.add(TextSpan(
+        text: text.substring(lastIndex, match.start),
+        style: MainTextStyle.boldTextStyle(
+          color:
+              message.isSender ? MainColors.white : MainColors.grayTextColors,
+          fontSize: 12,
+        ),
+      ));
+    }
+
+    // إضافة الرابط
+    final url = match.group(0)!;
+    spans.add(TextSpan(
+      text: url,
+      style: MainTextStyle.boldTextStyle(
+        color: message.isSender
+            ? MainColors.white
+                .withOpacity(0.8) // لون مختلف للروابط في رسائل المُرسل
+            : Colors.blue, // لون أزرق للروابط في رسائل المُستقبل
+        fontSize: 12,
+      ).copyWith(
+        decoration: TextDecoration.underline,
+      ),
+      recognizer: TapGestureRecognizer()..onTap = () => openUrl(url),
+    ));
+
+    lastIndex = match.end;
+  }
+
+  // إضافة باقي النص بعد آخر رابط
+  if (lastIndex < text.length) {
+    spans.add(TextSpan(
+      text: text.substring(lastIndex),
+      style: MainTextStyle.boldTextStyle(
+        color: message.isSender ? MainColors.white : MainColors.grayTextColors,
+        fontSize: 12,
+      ),
+    ));
+  }
+
+  // إذا لم يتم العثور على روابط، أرجع النص العادي
+  if (spans.isEmpty) {
+    return Text(
+      message.content,
+      style: MainTextStyle.boldTextStyle(
+        color: message.isSender ? MainColors.white : MainColors.grayTextColors,
+        fontSize: 12,
+      ),
+      softWrap: true,
+      maxLines: null,
+      overflow: TextOverflow.visible,
+    );
+  }
+
+  // إرجاع النص مع الروابط
+  return RichText(
+    text: TextSpan(children: spans),
+    softWrap: true,
+    maxLines: null,
+    overflow: TextOverflow.visible,
+  );
 }

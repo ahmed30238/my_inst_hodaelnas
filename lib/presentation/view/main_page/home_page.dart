@@ -1,9 +1,13 @@
+import 'dart:convert';
+
 import 'package:eazifly/core/component/custom_animation.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
+import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_state.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
@@ -14,7 +18,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:lottie/lottie.dart';
+
+LoginDataModel? loginData;
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -26,6 +33,9 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   @override
   void initState() {
+    loginData = LoginDataModel.fromJson(
+      jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
+    );
     HomePageCubit.get(context).getSessions();
     super.initState();
   }
@@ -110,36 +120,59 @@ class _HomePageState extends State<HomePage> {
                   12.ph,
                   BlocBuilder<HomePageCubit, HomePageState>(
                     builder: (context, state) {
-                      return cubit.model != null
-                          ? cubit.model!.data!.isEmpty
-                              ? Lottie.asset(CustomAnimation.noData)
-                              : ListView.separated(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemBuilder: (context, index) => Column(
-                                    children: [
-                                      LectureTimeTableContainer(
-                                        onTap: () {
-                                          Navigator.pushNamed(
-                                            context,
-                                            arguments:
-                                                cubit.model?.data?[index].id ??
-                                                    -1,
-                                            RoutePaths.lectureView,
-                                          );
-                                        },
-                                        index: index,
-                                        model: cubit.model!,
-                                      ),
-                                      index == cubit.model?.data?.length
-                                          ? 10.ph
-                                          : 0.ph,
-                                    ],
-                                  ),
-                                  separatorBuilder: (context, index) => 10.ph,
-                                  itemCount: cubit.model?.data?.length ?? 2,
-                                )
-                          : const LectureTimeTableShimmer();
+                      // Check for loading state first
+                      if (state is GetSessionsLoadingState) {
+                        return const LectureTimeTableShimmer();
+                      }
+
+                      // Handle success state
+                      if (state is GetSessionsSuccessState) {
+                        if (state.getMySessionsEntities?.data?.isEmpty ??
+                            true) {
+                          return Lottie.asset(CustomAnimation.noData);
+                        } else {
+                          return ListView.separated(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemBuilder: (context, index) => Column(
+                              children: [
+                                LectureTimeTableContainer(
+                                  onTap: () {
+                                    Navigator.pushNamed(
+                                      context,
+                                      RoutePaths.lectureView,
+                                      arguments: state.getMySessionsEntities
+                                              ?.data?[index].id ??
+                                          -1,
+                                    );
+                                  },
+                                  itemCount: index,
+                                  model: state.getMySessionsEntities!,
+                                ),
+                                if (state.getMySessionsEntities?.data != null &&
+                                    index ==
+                                        state.getMySessionsEntities!.data!
+                                                .length -
+                                            1)
+                                  10.ph,
+                              ],
+                            ),
+                            separatorBuilder: (context, index) => 10.ph,
+                            itemCount:
+                                state.getMySessionsEntities?.data?.length ?? 0,
+                          );
+                        }
+                      }
+
+                      // Handle error state
+                      if (state is GetSessionsErrorState) {
+                        return Center(
+                          child: Text(state.errorMessage),
+                        );
+                      }
+
+                      // Initial state or fallback
+                      return const SizedBox();
                     },
                   ),
                 ],

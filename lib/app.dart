@@ -53,6 +53,7 @@ class MyApp extends StatelessWidget {
             create: (context) => HomePageCubit(
                   getMySessionsUsecase: sl(),
                   updateFcmTokenUsecase: sl(),
+                  checkChatUsecase: sl(),
                   // postCancelSessionUsecase: sl(),
                   getProgramQuestionUsecase: sl(),
                 )),

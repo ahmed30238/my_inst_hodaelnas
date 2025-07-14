@@ -8,7 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
 
 class TimeTable extends StatelessWidget {
-  final GetMySessionsEntities model;
+  final GetMySessionsEntity model;
   final double? separatorPadding;
   const TimeTable({
     super.key,
@@ -46,7 +46,7 @@ class TimeTable extends StatelessWidget {
       itemBuilder: (context, index) => Column(
         children: [
           LectureTimeTableContainer(
-            index: index,
+            itemCount: index,
             model: model,
           ),
           if (index == sessions.length - 1) SizedBox(height: 16.h),

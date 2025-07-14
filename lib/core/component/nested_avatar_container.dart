@@ -17,6 +17,7 @@ class NestedAvatarContainer extends StatelessWidget {
   final double? textPadding;
   final Color? textColors;
   final MainAxisAlignment? alignment;
+  final String image;
   const NestedAvatarContainer({
     this.areaHeigt,
     this.areaWidth,
@@ -28,7 +29,7 @@ class NestedAvatarContainer extends StatelessWidget {
     this.textPadding,
     this.alignment,
     required this.number,
-    super.key,
+    super.key, required this.image,
   });
 
   @override
@@ -46,6 +47,7 @@ class NestedAvatarContainer extends StatelessWidget {
                 width: avatarWidth ?? 32.w,
                 height: avatarHeigt ?? 32.w,
                 padding: index * 15.w,
+                image: image,
               ),
             ),
           ),

@@ -1,25 +1,20 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
-import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
 import 'package:eazifly/domain/entities/update_profile_entities.dart';
 import 'package:eazifly/domain/use_cases/update_profile_usecase.dart';
 import 'package:eazifly/presentation/controller/settings/accountdata_state.dart';
+import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_storage/get_storage.dart';
 
 class AccountdataCubit extends Cubit<AccountdataState> {
   AccountdataCubit({
     required this.updateProfileUsecase,
   }) : super(AccountdataInitial()) {
-    loginData = LoginDataModel.fromJson(
-      jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
-    );
+
     if (loginData != null) {
       nameArController.text = loginData?.nameAr ?? "no name";
       nameEnController.text = loginData?.nameEn ?? "no name";
@@ -31,7 +26,6 @@ class AccountdataCubit extends Cubit<AccountdataState> {
       addressController.text = loginData?.address ?? "no address";
     }
   }
-  LoginDataModel? loginData;
 
   static AccountdataCubit get(context) => BlocProvider.of(context);
 

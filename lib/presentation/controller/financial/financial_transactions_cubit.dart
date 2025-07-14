@@ -1,10 +1,6 @@
-import 'dart:convert';
-
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
-import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
-import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
 import 'package:eazifly/domain/entities/assign_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/get_instructor_payment_method_entities.dart';
@@ -15,9 +11,9 @@ import 'package:eazifly/domain/use_cases/get_instructor_payment_method_usecase.d
 import 'package:eazifly/domain/use_cases/get_my_requests_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_withdraw_request_usecase.dart';
 import 'package:eazifly/presentation/controller/financial/financial_transactions_state.dart';
+import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_storage/get_storage.dart';
 
 class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
   FinancialTransactionsCubit({
@@ -36,18 +32,14 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
   bool postWithdrawLoader = false;
   void postWithdrawRequest(BuildContext context) async {
     if (withdrawFormKey.currentState!.validate()) {
-      var loginData = LoginDataModel.fromJson(
-        jsonDecode(
-          GetStorage().read(StorageEnum.loginModel.name),
-        ),
-      );
+
       postWithdrawLoader = true;
       emit(WithdrawRequestLoadingState());
       final result = await postWithdrawRequestUsecase.call(
         parameter: PostWithdrawRequestParameters(
           data: PostWithdrawRequestToJson(
             amount: withdrawAmountController.text,
-            instructorId: loginData.id ?? -1,
+            instructorId: loginData?.id ?? -1,
             note: noteController.text,
             instructorPaymentMethodId: 2,
           ),

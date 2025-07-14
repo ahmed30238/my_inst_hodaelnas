@@ -15,6 +15,7 @@ class MyImages {
   static const settingNotification = "assets/icons/setting-notification.svg";
   static const playIcon = "assets/icons/play-icon.svg";
   static const home = "assets/icons/home.svg";
+  static const sendTo = "assets/icons/send-to.svg";
   static const bankLogo = "assets/icons/Bank Logo.svg";
   static const eye = "assets/icons/eye.svg";
   static const connectionIcon = "assets/icons/conection-icon.svg";

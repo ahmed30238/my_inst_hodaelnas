@@ -5,13 +5,13 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 
 class GetSessionsUsingProgramIdUsecase extends BaseUsecase<
-    GetMySessionsEntities, GetSessionsUsingProgramIdParameters> {
+    GetMySessionsEntity, GetSessionsUsingProgramIdParameters> {
   final BaseRepository baseRepository;
 
   GetSessionsUsingProgramIdUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetMySessionsEntities>> call(
+  Future<Either<Failure, GetMySessionsEntity>> call(
       {required GetSessionsUsingProgramIdParameters parameter}) async {
     return baseRepository.getSessionsUsingProgramId(
         programId: parameter.programId);
