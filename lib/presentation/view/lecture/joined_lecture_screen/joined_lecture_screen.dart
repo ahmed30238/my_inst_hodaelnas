@@ -44,7 +44,7 @@ class JoinedLectureScreen extends StatelessWidget {
                 child: SvgPicture.asset(
                   MyImages.verticalDots,
                   fit: BoxFit.scaleDown,
-                  colorFilter: const ColorFilter.mode(
+                  colorFilter: ColorFilter.mode(
                     MainColors.white,
                     BlendMode.srcIn,
                   ),

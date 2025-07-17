@@ -63,7 +63,7 @@ class LowerDoubleContainerRow extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  const IconTextRow(
+                  IconTextRow(
                     icon: MyImages.moneyReceive,
                     text: "إجمالي الأرباح",
                     iconColor: MainColors.blueTextColor,

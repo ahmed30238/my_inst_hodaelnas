@@ -17,7 +17,7 @@ class NestedAvatarContainer extends StatelessWidget {
   final double? textPadding;
   final Color? textColors;
   final MainAxisAlignment? alignment;
-  final String image;
+  final List<String> image;
   const NestedAvatarContainer({
     this.areaHeigt,
     this.areaWidth,
@@ -42,12 +42,12 @@ class NestedAvatarContainer extends StatelessWidget {
           height: areaHeigt ?? 24.h,
           child: Stack(
             children: List.generate(
-              3,
+              image.length,
               (index) => PositionedItem(
                 width: avatarWidth ?? 32.w,
                 height: avatarHeigt ?? 32.w,
                 padding: index * 15.w,
-                image: image,
+                image: image[index],
               ),
             ),
           ),

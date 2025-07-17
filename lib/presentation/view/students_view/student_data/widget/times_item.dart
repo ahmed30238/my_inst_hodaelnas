@@ -30,7 +30,7 @@ class TimesItem extends StatelessWidget {
             icon,
             height: 16.h,
             width: 16.w,
-            colorFilter: const ColorFilter.mode(
+            colorFilter: ColorFilter.mode(
               MainColors.blueTextColor,
               BlendMode.srcIn,
             ),

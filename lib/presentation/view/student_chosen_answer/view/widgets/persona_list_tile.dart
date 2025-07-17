@@ -1,4 +1,4 @@
-import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
@@ -47,20 +47,21 @@ class PersonaListTile extends StatelessWidget {
             trailingIcon,
             size: trailingIconSize,
           ),
-      leading: Container(
+      leading: AvatarImage(
         width: imageContainerWidth ?? 40.w,
         height: imageContainerHeight ?? 40.h,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(radius ?? 15.r),
-          image: DecorationImage(
-            fit: BoxFit.cover,
-            image: image == null
-                ? const AssetImage(
-                    MyImages.community,
-                  )
-                : NetworkImage(image ?? ""),
-          ),
-        ),
+        imageUrl: image,
+        // decoration: BoxDecoration(
+        //   borderRadius: BorderRadius.circular(radius ?? 15.r),
+        //   image: DecorationImage(
+        //     fit: BoxFit.cover,
+        //     image: image == null
+        //         ? const AssetImage(
+        //             MyImages.community,
+        //           )
+        //         : NetworkImage(image ?? ""),
+        //   ),
+        // ),
       ),
       title: Padding(
         padding: EdgeInsets.only(bottom: 4.h),

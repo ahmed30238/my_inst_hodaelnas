@@ -43,7 +43,6 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     var cubit = HomePageCubit.get(context);
-    // var sessios = HomePageCubit.get(context).getMySessionsEntities;
     return Column(
       children: [
         16.ph,
@@ -120,12 +119,10 @@ class _HomePageState extends State<HomePage> {
                   12.ph,
                   BlocBuilder<HomePageCubit, HomePageState>(
                     builder: (context, state) {
-                      // Check for loading state first
                       if (state is GetSessionsLoadingState) {
                         return const LectureTimeTableShimmer();
                       }
 
-                      // Handle success state
                       if (state is GetSessionsSuccessState) {
                         if (state.getMySessionsEntities?.data?.isEmpty ??
                             true) {

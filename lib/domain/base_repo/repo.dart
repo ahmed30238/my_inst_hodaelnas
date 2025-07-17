@@ -133,7 +133,10 @@ abstract class BaseRepository {
     required PostSessionAssignmentTojson data,
     required int assignmentId,
   });
-  Future<Either<Failure, GetHomeQuizzesEntities>> getHomeQuizzes();
+  Future<Either<Failure, GetHomeQuizzesEntities>> getHomeQuizzes({
+    required int currentPage,
+    required int perPage,
+  });
   Future<Either<Failure, GetSessionDetailsEntities>> getSessionDetails(
       {required int sessionId});
   Future<Either<Failure, GetMySessionsEntity>> getSessionsUsingProgramId(

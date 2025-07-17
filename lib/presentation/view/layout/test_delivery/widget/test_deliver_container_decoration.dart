@@ -11,8 +11,11 @@ class TestAndDeliveryScreenContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 130.h,
-      width: 375.w,
+      constraints: BoxConstraints(
+        minHeight: 60.h,
+      ),
+      // height: 130.h,
+      width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16.r),
         color: MainColors.veryLightGrayFormField,

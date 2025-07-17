@@ -28,7 +28,7 @@ class _FinancialTransactionState extends State<FinancialTransaction> {
   @override
   Widget build(BuildContext context) {
     // FinancialTransactionsCubit cubit = FinancialTransactionsCubit.get(context);
-    const Color white = MainColors.white;
+    Color white = MainColors.white;
     return Scaffold(
       appBar: CustomAppBar(
         mainTitle: "المعاملات المالية",
@@ -43,7 +43,7 @@ class _FinancialTransactionState extends State<FinancialTransaction> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           24.ph,
-          const VisaCardWidgt(white: white),
+          VisaCardWidgt(white: white),
           16.ph,
           const FinanciaOperationRowWdget(),
           20.ph,

@@ -13,7 +13,9 @@ class LectureStats extends StatelessWidget {
   final String state;
   final Widget? downSideWidget;
   final String sessionDuration;
-  final String studentImage;
+  final List<String> studentImage;
+  final String? stdName;
+  final String? statusLabel;
   const LectureStats({
     super.key,
     required this.subscribedStudents,
@@ -23,6 +25,7 @@ class LectureStats extends StatelessWidget {
     this.downSideWidget,
     required this.sessionDuration,
     required this.studentImage,
+    this.stdName, this.statusLabel,
   });
 
   @override
@@ -53,19 +56,24 @@ class LectureStats extends StatelessWidget {
                     ),
                   ),
                   index == 0
-                      ? NestedAvatarContainer(
-                          number: subscribedStudents,
-                          areaWidth: 60.w,
-                          areaHeigt: 30.h,
-                          image: studentImage,
-                          alignment: MainAxisAlignment.center,
-                          textColors: MainColors.blackText,
-                          avatarHeigt: 24.h,
-                          avatarWidth: 24.w,
-                          textPadding: 3.w,
-                        )
+                      ? studentImage.length == 1
+                          ? Text(
+                              stdName ?? "",
+                              style: MainTextStyle.boldTextStyle(fontSize: 12),
+                            )
+                          : NestedAvatarContainer(
+                              number: subscribedStudents,
+                              areaWidth: 60.w,
+                              areaHeigt: 30.h,
+                              image: studentImage,
+                              alignment: MainAxisAlignment.center,
+                              textColors: MainColors.blackText,
+                              avatarHeigt: 24.h,
+                              avatarWidth: 24.w,
+                              textPadding: 3.w,
+                            )
                       : index == 1
-                          ? lectureStates(state)
+                          ? lectureStates(state,label: statusLabel)
                           : Text(
                               sessionDuration,
                               style: MainTextStyle.boldTextStyle(
@@ -85,13 +93,13 @@ class LectureStats extends StatelessWidget {
 
 Widget lectureStates(
   String state, {
-  String? startedText,
-  String? pendingText,
+  String? label,
+  // String? pendingText,
 }) {
   switch (state) {
     case "started":
       return TextedContainer(
-        text: startedText ?? "منذ 3 دقائق",
+        text: label ?? "منذ 3 دقائق",
         height: 28.h,
         width: 83.w,
         fontSize: 12,
@@ -101,7 +109,7 @@ Widget lectureStates(
       );
     case "pending":
       return Text(
-        pendingText ?? "12:30",
+        label ?? "12:30",
         style: MainTextStyle.boldTextStyle(
           fontSize: 14,
           color: MainColors.blackText,

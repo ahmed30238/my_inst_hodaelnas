@@ -9,6 +9,7 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 //
 class QuestionAndSolutionContainer extends StatelessWidget {
   final String mark;
@@ -25,7 +26,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       height: 435.h,
       width: double.infinity,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: MainColors.veryLightGrayFormField,
       ),
       child: Column(
@@ -55,7 +56,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
           // 12.ph,
           SizedBox(
             height: 44.h,
-            child:  CustomTextFormField(
+            child: CustomTextFormField(
               hintText: question,
               enabled: false,
               disabledBorder: const UnderlineInputBorder(),
@@ -93,7 +94,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
             children: [
               SvgPicture.asset(
                 MyImages.copyDocument,
-                colorFilter: const ColorFilter.mode(
+                colorFilter: ColorFilter.mode(
                   MainColors.blueTextColor,
                   BlendMode.srcIn,
                 ),
@@ -133,7 +134,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
                 borderRadius: 12.cr,
               ),
               height: 40.h,
-              child: const VoiceMessageWidget(
+              child: VoiceMessageWidget(
                 backgroundColor: MainColors.transparentColor,
               ),
             ),

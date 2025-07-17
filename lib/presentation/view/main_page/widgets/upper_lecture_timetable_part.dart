@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class UpperLectureTimeTablePartItem extends StatelessWidget {
   final int index;
   final String state;
+  final String statusLabel;
   final String title;
   final VoidCallback onButtonTap;
 
@@ -16,7 +17,7 @@ class UpperLectureTimeTablePartItem extends StatelessWidget {
     required this.state,
     required this.title,
     required this.onButtonTap,
-    super.key,
+    super.key, required this.statusLabel,
   });
 
   @override
@@ -58,6 +59,7 @@ class UpperLectureTimeTablePartItem extends StatelessWidget {
           onTap: onButtonTap,
           index: index,
           state: state,
+          statusLabel: statusLabel,
         ),
       ],
     );

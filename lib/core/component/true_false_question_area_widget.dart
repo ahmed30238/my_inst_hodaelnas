@@ -14,6 +14,7 @@ class TrueFalseQuestionAreaWidget extends StatelessWidget {
   final String level;
   final int index;
   final List<Widget> choices;
+  final bool isEditable;
   const TrueFalseQuestionAreaWidget({
     super.key,
     required this.choices,
@@ -22,6 +23,7 @@ class TrueFalseQuestionAreaWidget extends StatelessWidget {
     required this.controller,
     required this.index,
     this.symbol,
+    this.isEditable = true,
   });
 
   @override
@@ -45,17 +47,18 @@ class TrueFalseQuestionAreaWidget extends StatelessWidget {
         8.ph,
         ...choices,
         16.ph,
-        Align(
-          alignment: Alignment.bottomLeft,
-          child: Text(
-            textAlign: TextAlign.left,
-            "حدد الاجابة الصحيحة بالضغط عليها ",
-            style: MainTextStyle.mediumTextStyle(
-              color: MainColors.blueTextColor,
-              fontSize: 11,
+        if (isEditable)
+          Align(
+            alignment: Alignment.bottomLeft,
+            child: Text(
+              textAlign: TextAlign.left,
+              "حدد الاجابة الصحيحة بالضغط عليها ",
+              style: MainTextStyle.mediumTextStyle(
+                color: MainColors.blueTextColor,
+                fontSize: 11,
+              ),
             ),
           ),
-        ),
       ],
     );
   }

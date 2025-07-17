@@ -18,8 +18,12 @@ class StudentTest extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (context, index) => TestAndDeliveryScreenContainer(
         containerChild: TestContainerContentWidget(
+          finishedStudentCount: "4",
+          finishedStudentImages: [],
+          studentImages: [],
           titleText: "${list?[index].title ?? "no quiz title yet"}",
           status: "${list[index].programId ?? ""}",
+          studentCount: "${list[index].students?.length ?? 0}",
         ),
       ),
       itemCount: list?.length ?? 0,

@@ -5,13 +5,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomContainerButton extends StatelessWidget {
   final String state;
-    final VoidCallback onTap;
+  final String statusLabel;
+  final VoidCallback onTap;
   const CustomContainerButton({
     super.key,
     required this.index,
     required this.state,
     required this.onTap,
-    // 
+    required this.statusLabel,
+    //
   });
 
   final int index;
@@ -26,10 +28,10 @@ class CustomContainerButton extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Container(
-          width: state == "pending" ? 122.w : 80.w,
+          width: 80.w,
           height: 26.h,
           decoration: BoxDecoration(
-            color: changeLectureTypeCases(state).buttonColor,
+            color: changeLectureTypeCases(state, statusLabel).buttonColor,
             borderRadius: BorderRadius.circular(32.r),
           ),
           child: Padding(
@@ -37,7 +39,7 @@ class CustomContainerButton extends StatelessWidget {
             child: Center(
               child: FittedBox(
                 child: Text(
-                  changeLectureTypeCases(state).buttonText,
+                  changeLectureTypeCases(state, statusLabel).buttonText,
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
                     color: Colors.white,

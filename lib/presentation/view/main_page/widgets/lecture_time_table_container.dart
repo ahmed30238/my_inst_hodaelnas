@@ -45,19 +45,20 @@ class LectureTimeTableContainer extends StatelessWidget {
           Container(
             height: 98.h,
             width: 3.w,
-            color:
-                changeLectureTypeCases(model.data![itemCount].status?.color ?? "")
-                    .lineColor,
+            color: changeLectureTypeCases(
+                    model.data![itemCount].status?.key ?? "",
+                    model.data![itemCount].status?.label ?? "")
+                .lineColor,
           ),
           Container(
-            height: model.data![itemCount].status?.color == "info"
-                ? 114.h
-                : 98.h, // TODO:
+            height:
+                model.data![itemCount].status?.key == "started" ? 114.h : 98.h,
             width: 305.w,
             decoration: BoxDecoration(
-              color:
-                  changeLectureTypeCases(model.data![itemCount].status?.color ?? "")
-                      .containerColor,
+              color: changeLectureTypeCases(
+                      model.data![itemCount].status?.key ?? "",
+                      model.data![itemCount].status?.key ?? "")
+                  .containerColor,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(10.r),
                 bottomLeft: Radius.circular(10.r),
@@ -68,10 +69,10 @@ class LectureTimeTableContainer extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 UpperLectureTimeTablePartItem(
+                  statusLabel: model.data?[itemCount].status?.label ?? "",
                   onButtonTap: () {
-                    var state = model.data?[itemCount].status?.color ?? "";
+                    var state = model.data?[itemCount].status?.key ?? "";
                     if (state == "started") {
-                      // TODO
                       openUrl(model.data?[itemCount].meetingUrl ?? "");
                     } else if (state == "ended") {
                       Navigator.pushNamed(context, RoutePaths.lectureReportView,
@@ -79,16 +80,16 @@ class LectureTimeTableContainer extends StatelessWidget {
                             "programId": int.tryParse(
                                 model.data?[itemCount].programId ?? "0"),
                             "sessionId": model.data?[itemCount].id ?? 0,
-                            "userId":
-                                model.data?[itemCount].users?.first.id ?? 0, // TODO
+                            "userId": model.data?[itemCount].users?.first.id ??
+                                0, // TODO
                           });
                     } else {
                       log("tapped");
                     }
                   },
                   index: itemCount,
-                  state: model.data?[itemCount].status?.color ?? "",
-                  title: model.data?[itemCount].instructor ?? "",
+                  state: model.data?[itemCount].status?.key ?? "",
+                  title: model.data?[itemCount].programTitle ?? "",
                 ),
                 8.ph,
                 Row(

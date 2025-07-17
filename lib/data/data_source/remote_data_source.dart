@@ -140,7 +140,10 @@ abstract class BaseRemoteDataSource {
     required int programId,
     required int userId,
   });
-  Future<GetHomeQuizzesModel> getHomeQuizzes();
+  Future<GetHomeQuizzesModel> getHomeQuizzes({
+    required int currentPage,
+    required int perPage,
+  });
   Future<GetSessionUsingProgramIdModel> getSessionsUsingProgramId(
       {required int programId});
   Future<GetProgramQuizzesUsingProgramIdModel> getQuizzesUsingProgramId(
@@ -638,9 +641,13 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetHomeQuizzesModel> getHomeQuizzes() async {
+  Future<GetHomeQuizzesModel> getHomeQuizzes({
+    required int currentPage,
+    required int perPage,
+  }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getHomeQuizzes,
+      path:
+          EndPoints.getHomeQuizzes(currentPage: currentPage, perPage: perPage),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");

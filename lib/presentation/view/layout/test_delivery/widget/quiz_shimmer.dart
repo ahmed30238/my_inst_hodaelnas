@@ -47,7 +47,7 @@ class QuizShimmer extends StatelessWidget {
             constraints: BoxConstraints(
               maxHeight: 44.h,
             ),
-            decoration: const BoxDecoration(
+            decoration:  BoxDecoration(
               color: MainColors.veryLightGrayFormField,
             ),
             child: SizedBox(
@@ -71,7 +71,7 @@ class QuizShimmer extends StatelessWidget {
             constraints: BoxConstraints(
               maxHeight: 44.h,
             ),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: MainColors.veryLightGrayFormField,
             ),
             child: SizedBox(

@@ -45,19 +45,18 @@ class HomePageCubit extends Cubit<HomePageState> {
   CheckChatUsecase checkChatUsecase;
   CheckChatEntity? checkChatEntity;
 
-  Future<void> checkChat() async {
-     
-
+  Future<void> checkChat({
+    required String receiverId,
+  }) async {
     emit(CheckChatLoadingState());
 
     final result = await checkChatUsecase.call(
       parameter: CheckChatParameters(
         data: CheckChatTojson(
-          senderType: "User",
+          senderType: "Instructor",
           senderId: loginData?.id.toString() ?? "",
-          receiverId:
-              "2", //getHomeCurrentSessionEntity?.data?.instructor ?? "", // TODO actual instrucor id
-          receiverType: "Instructor",
+          receiverId: receiverId,
+          receiverType: "User",
         ),
       ),
     );

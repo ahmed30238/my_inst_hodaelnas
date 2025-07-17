@@ -84,11 +84,13 @@ GetSessionDetailsStatusModel _$GetSessionDetailsStatusModelFromJson(
         Map<String, dynamic> json) =>
     GetSessionDetailsStatusModel()
       ..label = json['label'] as String?
-      ..color = json['color'] as String?;
+      ..color = json['color'] as String?
+      ..key = json['key'] as String?;
 
 Map<String, dynamic> _$GetSessionDetailsStatusModelToJson(
         GetSessionDetailsStatusModel instance) =>
     <String, dynamic>{
       'label': instance.label,
       'color': instance.color,
+      'key': instance.key,
     };

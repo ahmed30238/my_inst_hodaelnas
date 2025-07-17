@@ -13,7 +13,15 @@ GetHomeQuizzesModel _$GetHomeQuizzesModelFromJson(Map<String, dynamic> json) =>
               GetHomeQuizzesDatumModel.fromJson(e as Map<String, dynamic>))
           .toList()
       ..status = (json['status'] as num?)?.toInt()
-      ..message = json['message'] as String?;
+      ..message = json['message'] as String?
+      ..meta = json['meta'] == null
+          ? null
+          : GetHomeQuizzesMetaModel.fromJson(
+              json['meta'] as Map<String, dynamic>)
+      ..links = json['links'] == null
+          ? null
+          : GetHomeQuizzesLinksModel.fromJson(
+              json['links'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$GetHomeQuizzesModelToJson(
         GetHomeQuizzesModel instance) =>
@@ -21,6 +29,8 @@ Map<String, dynamic> _$GetHomeQuizzesModelToJson(
       'data': instance.data?.map((e) => e.toJson()).toList(),
       'status': instance.status,
       'message': instance.message,
+      'meta': instance.meta?.toJson(),
+      'links': instance.links?.toJson(),
     };
 
 GetHomeQuizzesDatumModel _$GetHomeQuizzesDatumModelFromJson(
@@ -80,4 +90,29 @@ Map<String, dynamic> _$HomeGetQuizzesStudentModelToJson(
       'user_coupon': instance.userCoupon,
       'bonus': instance.bonus,
       'age': instance.age,
+    };
+
+GetHomeQuizzesLinksModel _$GetHomeQuizzesLinksModelFromJson(
+        Map<String, dynamic> json) =>
+    GetHomeQuizzesLinksModel();
+
+Map<String, dynamic> _$GetHomeQuizzesLinksModelToJson(
+        GetHomeQuizzesLinksModel instance) =>
+    <String, dynamic>{};
+
+GetHomeQuizzesMetaModel _$GetHomeQuizzesMetaModelFromJson(
+        Map<String, dynamic> json) =>
+    GetHomeQuizzesMetaModel()
+      ..currentPage = (json['current_page'] as num?)?.toInt()
+      ..lastPage = (json['last_page'] as num?)?.toInt()
+      ..perPage = (json['per_page'] as num?)?.toInt()
+      ..total = (json['total'] as num?)?.toInt();
+
+Map<String, dynamic> _$GetHomeQuizzesMetaModelToJson(
+        GetHomeQuizzesMetaModel instance) =>
+    <String, dynamic>{
+      'current_page': instance.currentPage,
+      'last_page': instance.lastPage,
+      'per_page': instance.perPage,
+      'total': instance.total,
     };

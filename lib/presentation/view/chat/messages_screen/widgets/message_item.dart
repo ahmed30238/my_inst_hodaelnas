@@ -114,7 +114,7 @@ Widget _buildMessageStatusIcon(MessageStatus? status) {
       return SizedBox(
         width: 12.w,
         height: 12.h,
-        child: const CircularProgressIndicator(
+        child: CircularProgressIndicator(
           strokeWidth: 1.5,
           valueColor: AlwaysStoppedAnimation<Color>(MainColors.grayTextColors),
         ),
@@ -217,7 +217,7 @@ Widget _buildMessageContent(Message message, MessageStatus? messageStatus) {
         ],
       );
     case MessageTypeEnum.voiceMessage:
-      return const VoiceMessageWidget(
+      return  VoiceMessageWidget(
         // audioSource: "",
         // duration: 30,
         // isFile: false,

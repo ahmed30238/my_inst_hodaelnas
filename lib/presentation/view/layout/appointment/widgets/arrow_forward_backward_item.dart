@@ -24,7 +24,7 @@ class ArrowsForwardAndBackward extends StatelessWidget {
           child: IconButton(
             padding: EdgeInsets.zero,
             onPressed: prevTap,
-            icon: const Icon(
+            icon: Icon(
               Icons.arrow_back_ios_sharp,
               color: MainColors.blueMoreTextColor,
             ),
@@ -37,7 +37,7 @@ class ArrowsForwardAndBackward extends StatelessWidget {
           child: IconButton(
             padding: EdgeInsets.zero,
             onPressed: nextTap,
-            icon: const Icon(
+            icon: Icon(
               Icons.arrow_forward_ios_sharp,
               color: MainColors.blueMoreTextColor,
             ),

@@ -61,7 +61,7 @@ class UpperDoubleContainerRow extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  const IconTextRow(
+                  IconTextRow(
                     icon: MyImages.broadcasting,
                     text: "إجمالي عدد اللقاءات",
                     iconColor: MainColors.red,

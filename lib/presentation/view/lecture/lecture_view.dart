@@ -99,12 +99,21 @@ class _LectureViewState extends State<LectureView>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        mainTitle: "محاضرة رياضيات للصف السادس",
-        leadingText: "المواعيد",
-        isCenterTitle: true,
-        leadingCustomWidth: 80.w,
-        onLeadinTap: () => Navigator.pop(context),
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(kToolbarHeight.h),
+        child: BlocBuilder(
+          bloc: cubit,
+          builder: (context, state) => cubit.getSessionDetailsLoading
+              ? const LinearProgressIndicator()
+              : CustomAppBar(
+                  mainTitle:
+                      cubit.getSessionDetailsEntities?.data?.programTitle ?? "",
+                  leadingText: "المواعيد",
+                  isCenterTitle: true,
+                  leadingCustomWidth: 80.w,
+                  onLeadinTap: () => Navigator.pop(context),
+                ),
+        ),
       ),
       body: ListView(
         physics: const BouncingScrollPhysics(),
@@ -118,19 +127,24 @@ class _LectureViewState extends State<LectureView>
               var model = cubit.getSessionDetailsEntities?.data;
               return LectureStats(
                 horizontalPadding: 0,
+                stdName: model?.users?.first.userName ?? "",
                 sessionDuration: "${model?.duration} دقيقة",
-                studentImage: model?.users?.first.userImage ?? "", 
+                studentImage: model?.users
+                        ?.map(
+                          (e) => e.userImage ?? "",
+                        )
+                        .toList() ??
+                    [""],
                 subscribedStudents: model?.users?.length.toString() ?? "0",
-                state: model?.status?.color ?? "",
+                state: model?.status?.key ?? "",
+                statusLabel: model?.status?.label ?? "",
               );
             },
             bloc: cubit,
           ),
-          if (cubit.getSessionDetailsEntities?.data?.status?.color ==
-                  "pending" ||
-              cubit.getSessionDetailsEntities?.data?.status?.color ==
+          if (cubit.getSessionDetailsEntities?.data?.status?.key == "pending" ||
+              cubit.getSessionDetailsEntities?.data?.status?.key ==
                   "started") ...{
-            // TODO
             24.ph,
             BlocBuilder<LectureCubit, LectureState>(
               bloc: cubit,
@@ -162,7 +176,7 @@ class _LectureViewState extends State<LectureView>
                     16.pw,
                     LectureLink(
                       state: model?.status?.color ?? "",
-                      url: "https://www.facebook.com/",
+                      url: model?.meetingUrl ?? "",
                     ),
                   ],
                 );
@@ -177,14 +191,14 @@ class _LectureViewState extends State<LectureView>
                 return const BtnShimmer();
               }
               var model = cubit.getSessionDetailsEntities?.data;
-              bool isVisible =
-                  model?.status != "finished" && model?.status != "canceled";
+              bool isVisible = model?.status?.key != "finished" &&
+                  model?.status?.key != "canceled";
 
               return isVisible
                   ? Padding(
                       padding: EdgeInsets.symmetric(horizontal: 15.w),
-                      child: model?.status == "pending" ||
-                              model?.status == "started"
+                      child: model?.status?.key == "pending" ||
+                              model?.status?.key == "started"
                           ? Row(
                               children: [
                                 CustomElevatedButton(
@@ -215,17 +229,26 @@ class _LectureViewState extends State<LectureView>
                                 CustomElevatedButton(
                                   width: 208.w,
                                   text: "التوجهة الي المحاضرة",
-                                  onPressed: () => Navigator.pushNamed(
-                                    context,
-                                    RoutePaths.lectureDetailsView,
-                                  ),
+                                  onPressed: () {
+                                    if (model?.status?.key == "started") {
+                                      openUrl(model?.meetingUrl ?? "");
+                                    } else {
+                                      delightfulToast(
+                                          message: "لم يحن موعد المحاضرة بعد",
+                                          context: context);
+                                    }
+                                    // return Navigator.pushNamed(
+                                    //   context,
+                                    //   RoutePaths.lectureDetailsView,
+                                    // );
+                                  },
                                   height: 42.h,
                                   color: MainColors.blueTextColor,
                                   radius: 16.r,
                                 ),
                               ],
                             )
-                          : model?.status == "ended"
+                          : model?.status?.key == "ended"
                               ? CustomElevatedButton(
                                   text: "كتابة التقرير",
                                   onPressed: () => Navigator.pushNamed(
@@ -307,7 +330,7 @@ class _LectureViewState extends State<LectureView>
                           SizedBox(
                             width: 12.w,
                             height: 12.h,
-                            child: const CircularProgressIndicator(
+                            child: CircularProgressIndicator(
                               strokeWidth: 2,
                               color: MainColors.blueTextColor,
                             ),

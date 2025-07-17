@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
 import 'package:eazifly/domain/entities/read_notification_entities.dart';
@@ -54,6 +56,7 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
     bool isInitial = false,
     String type = 'instructor',
   }) async {
+    log("is fetching $_isFetching has more $hasMore");
     if (_isFetching || !hasMore) return;
 
     _isFetching = true;

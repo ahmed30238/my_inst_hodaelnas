@@ -1,7 +1,10 @@
+// ignore_for_file: unnecessary_string_interpolations
+
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
+import 'package:eazifly/presentation/controller/chats/chats_state.dart';
 import 'package:eazifly/presentation/view/chat/widgets/chat_item.dart';
 import 'package:eazifly/presentation/view/chat/widgets/chat_item_shimmer.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
@@ -18,13 +21,13 @@ class OurCommunity extends StatefulWidget {
 
 class _OurCommunityState extends State<OurCommunity> {
   late ChatsCubit cubit;
+
   @override
   void initState() {
-    cubit = ChatsCubit.get(context); // نفس النسخة التي زودها BlocProvider
-    cubit.getMyStudents();
+    super.initState();
+    cubit = ChatsCubit.get(context);
     cubit.getOldChats();
     cubit.initializeRecordVars();
-    super.initState();
   }
 
   @override
@@ -34,45 +37,71 @@ class _OurCommunityState extends State<OurCommunity> {
         children: [
           40.ph,
           Expanded(
-            child: BlocBuilder(
-              builder: (context, state) => cubit.studentsEntities != null
-                  ? ListView.separated(
-                      physics: const BouncingScrollPhysics(),
-                      itemCount: cubit.studentsEntities?.data?.length ?? 0,
-                      separatorBuilder: (context, index) => SeparatedWidget(
-                        dividerColor: MainColors.lightGray,
-                        verticalPadding: 8.h,
-                      ),
-                      itemBuilder: (context, index) {
-                        var user = cubit.studentsEntities?.data?[index].student;
-                        var oldChat = cubit.getOldChatsEntities?.data?[index];
-                        return ChatItem(
-                          lastMessageContent:
-                              oldChat?.latestMessage?.message ?? "",
-                          profileAvatar: user?.image ?? "",
-                          name: "${user?.firstName} ${user?.lastName}",
-                          time: oldChat?.createdAt
-                                  ?.toIso8601String()
-                                  .substring(0, 10) ??
-                              "",
-                          onTap: () {
-                            cubit.fillCurrentStudent(index);
-                            int chatId =
-                                cubit.getOldChatsEntities?.data?[index].id ??
-                                    -1;
-                            Navigator.pushNamed(
-                              arguments: {
-                                "chatId": chatId.toString(),
-                              },
-                              context,
-                              RoutePaths.dmViewPath,
-                            );
-                          },
+            child: BlocBuilder<ChatsCubit, ChatsState>(
+              bloc: cubit,
+              builder: (context, state) {
+                // Loading state
+                if (cubit.getOldChatsLoader) {
+                  return const ChatItemShimmerList();
+                }
+                
+                // Error state
+                if (state is GetOldChatsErrorState) {
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          state.errorMessage,
+                          style: TextStyle(color: Colors.red, fontSize: 16.sp),
+                        ),
+                        10.ph,
+                        ElevatedButton(
+                          onPressed: () => cubit.getOldChats(),
+                          child: const Text('Try Again'),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                
+                // Success state
+                final chats = cubit.getOldChatsEntities?.data ?? [];
+                
+                if (chats.isEmpty) {
+                  return const Center(
+                    child: Text('No chats available'),
+                  );
+                }
+
+                return ListView.separated(
+                  physics: const BouncingScrollPhysics(),
+                  itemCount: chats.length,
+                  separatorBuilder: (context, index) => SeparatedWidget(
+                    dividerColor: MainColors.lightGray,
+                    verticalPadding: 8.h,
+                  ),
+                  itemBuilder: (context, index) {
+                    var user = chats[index].participant1;
+                    var oldChat = chats[index];
+                    return ChatItem(
+                      lastMessageContent: oldChat.latestMessage?.message ?? "",
+                      profileAvatar: user?.image ?? "",
+                      name: "${user?.name ?? ''}",
+                      time: oldChat.createdAt?.toIso8601String().substring(0, 10) ?? "",
+                      onTap: () {
+                        cubit.fillCurrentStudent(index);
+                        int chatId = chats[index].id ?? -1;
+                        Navigator.pushNamed(
+                          context,
+                          RoutePaths.dmViewPath,
+                          arguments: {"chatId": chatId.toString()},
                         );
                       },
-                    )
-                  : const ChatItemShimmerList(),
-              bloc: cubit,
+                    );
+                  },
+                );
+              },
             ),
           ),
         ],

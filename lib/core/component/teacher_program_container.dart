@@ -88,7 +88,7 @@ class TeacherProgramContainer extends StatelessWidget {
                   ),
                 ),
               ),
-              const Divider(
+              Divider(
                 thickness: 1,
                 color: MainColors.lightGray,
               ),

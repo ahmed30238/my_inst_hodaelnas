@@ -20,6 +20,7 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
     var cubit = CreateTestFromBeginningCubit.get(context);
     return BlocBuilder<ProgramsCubit, ProgramsState>(
       builder: (context, state) {
+        var programCubit = context.read<ProgramsCubit>();
         return Column(
           children: [
             Expanded(
@@ -29,34 +30,36 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   children: [
                     40.ph,
-                    GestureDetector(
-                      onTap: () {
-                        showModalSheet(
-                          isFixedSize: true,
-                          minHeight: 408.h,
-                          maxHeight: 408.h,
-                          context,
-                          widget: BlocProvider.value(
-                            value: cubit,
-                            child: ProgramBottomSheetItem(
-                              cubit: cubit,
+                    programCubit.getProgramsLoader
+                        ? const LinearProgressIndicator()
+                        : GestureDetector(
+                            onTap: () {
+                              showModalSheet(
+                                isFixedSize: true,
+                                minHeight: 408.h,
+                                maxHeight: 408.h,
+                                context,
+                                widget: BlocProvider.value(
+                                  value: cubit,
+                                  child: ProgramBottomSheetItem(
+                                    cubit: cubit,
+                                  ),
+                                ),
+                              );
+                            },
+                            child: TitledFormFieldItem(
+                              validator: customValidation,
+                              enabled: false,
+                              controller: cubit.programTitleController,
+                              suffIcon: Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                child: SvgPicture.asset(MyImages.arrowDown),
+                              ),
+                              formfieldHintText: "أختر البرنامج",
+                              titleText: "أختر البرنامج التابع لهذا الإختبار",
+                              iconWidget: 0.ph,
                             ),
                           ),
-                        );
-                      },
-                      child: TitledFormFieldItem(
-                        validator: customValidation,
-                        enabled: false,
-                        controller: cubit.programTitleController,
-                        suffIcon: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16.w),
-                          child: SvgPicture.asset(MyImages.arrowDown),
-                        ),
-                        formfieldHintText: "أختر البرنامج",
-                        titleText: "أختر البرنامج التابع لهذا الإختبار",
-                        iconWidget: 0.ph,
-                      ),
-                    ),
                     12.ph,
                     TitledFormFieldItem(
                       validator: customValidation,
@@ -72,7 +75,6 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
                         FilteringTextInputFormatter.digitsOnly,
                       ],
                       validator: customValidation,
-                      // enabled: false,
                       controller: cubit.numberOfQuestion,
                       formfieldHintText: "اكتب عدد الأسئلة هنا",
                       titleText: "عدد الأسئلة",

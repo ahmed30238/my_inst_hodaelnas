@@ -6,6 +6,8 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_state.dart';
+import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
+import 'package:eazifly/presentation/controller/programs/programs_state.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/difficulty_level.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/program_bottom_sheet.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/submit_quiz_specification_btn.dart';
@@ -33,33 +35,40 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               children: [
                 40.ph,
-                GestureDetector(
-                  onTap: () {
-                    showModalSheet(
-                      isFixedSize: true,
-                      minHeight: 408.h,
-                      maxHeight: 408.h,
-                      context,
-                      widget: BlocProvider.value(
-                        value: cubit,
-                        child: ProgramBottomSheetItem(
-                          cubit: cubit,
-                        ),
-                      ),
-                    );
+                BlocBuilder<ProgramsCubit, ProgramsState>(
+                  builder: (context, state) {
+                    var programCubit = context.read<ProgramsCubit>();
+                    return programCubit.getProgramsLoader
+                        ? const LinearProgressIndicator()
+                        : GestureDetector(
+                            onTap: () {
+                              showModalSheet(
+                                isFixedSize: true,
+                                minHeight: 408.h,
+                                maxHeight: 408.h,
+                                context,
+                                widget: BlocProvider.value(
+                                  value: cubit,
+                                  child: ProgramBottomSheetItem(
+                                    cubit: cubit,
+                                  ),
+                                ),
+                              );
+                            },
+                            child: TitledFormFieldItem(
+                              validator: customValidation,
+                              enabled: false,
+                              controller: cubit.programTitleConrtoller,
+                              suffIcon: Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                child: SvgPicture.asset(MyImages.arrowDown),
+                              ),
+                              formfieldHintText: "أختر البرنامج",
+                              titleText: "أختر البرنامج التابع لهذا الإختبار",
+                              iconWidget: 0.ph,
+                            ),
+                          );
                   },
-                  child: TitledFormFieldItem(
-                    validator: customValidation,
-                    enabled: false,
-                    controller: cubit.programTitleConrtoller,
-                    suffIcon: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: SvgPicture.asset(MyImages.arrowDown),
-                    ),
-                    formfieldHintText: "أختر البرنامج",
-                    titleText: "أختر البرنامج التابع لهذا الإختبار",
-                    iconWidget: 0.ph,
-                  ),
                 ),
                 40.ph,
                 TitledFormFieldItem(

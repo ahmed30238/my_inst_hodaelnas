@@ -5,14 +5,27 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 
 class GetHomeQuizzesUsecase
-    extends BaseUsecase<GetHomeQuizzesEntities, NoParameter> {
+    extends BaseUsecase<GetHomeQuizzesEntities, HomeQuizzesParameter> {
   final BaseRepository baseRepository;
 
   GetHomeQuizzesUsecase({required this.baseRepository});
 
   @override
   Future<Either<Failure, GetHomeQuizzesEntities>> call(
-      {required NoParameter parameter}) async {
-    return await baseRepository.getHomeQuizzes();
+      {required HomeQuizzesParameter parameter}) async {
+    return await baseRepository.getHomeQuizzes(
+      currentPage: parameter.currentPage,
+      perPage: parameter.perPage,
+    );
   }
+}
+
+class HomeQuizzesParameter {
+  final int currentPage;
+  final int perPage;
+
+  HomeQuizzesParameter({
+    required this.currentPage,
+    required this.perPage,
+  });
 }

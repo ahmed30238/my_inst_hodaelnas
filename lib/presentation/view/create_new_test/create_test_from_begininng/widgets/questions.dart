@@ -54,7 +54,6 @@ class QuestionsScreen extends StatelessWidget {
               itemBuilder: (context, index) {
                 initVarsBeforeBuildList(context, index, cubit);
                 return Row(
-
                   children: [
                     if (cubit.chosenType.length >
                         int.parse(cubit.numberOfQuestion.text)) ...{

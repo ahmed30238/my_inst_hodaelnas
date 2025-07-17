@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
@@ -10,6 +12,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/view/chat/widgets/chat_item.dart';
 import 'package:eazifly/presentation/view/chat/widgets/chat_item_shimmer.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
@@ -103,41 +106,56 @@ class _ChatsViewState extends State<ChatsView>
                 controller: cubit.controller,
                 children: [
                   BlocBuilder(
-                    builder: (context, state) => cubit.studentsEntities != null
-                        ? ListView.separated(
-                            physics: const BouncingScrollPhysics(),
-                            itemCount:
-                                cubit.studentsEntities?.data?.length ?? 0,
-                            separatorBuilder: (context, index) =>
-                                SeparatedWidget(
-                              dividerColor: MainColors.lightGray,
-                              verticalPadding: 8.h,
-                            ),
-                            itemBuilder: (context, index) {
-                              var user =
-                                  cubit.studentsEntities?.data?[index].student;
-                              return ChatItem(
-                                isFirstChat: true,
-                                lastMessageContent: "",
-                                profileAvatar: user?.image ?? "",
-                                name: "${user?.firstName} ${user?.lastName}",
-                                time: "",
-                                onTap: () {
-                                  cubit.fillCurrentStudent(index);
-                                  Navigator.pushNamed(
-                                    arguments: {
-                                      "chatId": cubit
-                                          .getOldChatsEntities?.data?[index].id
-                                          .toString(),
-                                    },
-                                    context,
-                                    RoutePaths.dmViewPath,
-                                  );
-                                },
-                              );
-                            },
-                          )
-                        : const ChatItemShimmerList(),
+                    builder: (context, state) {
+                      log("${cubit.studentsEntities?.data?.length ?? 0}");
+                      return cubit.studentsEntities != null
+                          ? ListView.separated(
+                              physics: const BouncingScrollPhysics(),
+                              itemCount:
+                                  cubit.studentsEntities?.data?.length ?? 0,
+                              separatorBuilder: (context, index) =>
+                                  SeparatedWidget(
+                                dividerColor: MainColors.lightGray,
+                                verticalPadding: 8.h,
+                              ),
+                              itemBuilder: (context, index) {
+                                var user = cubit
+                                    .studentsEntities?.data?[index].student;
+
+                                return ChatItem(
+                                  isFirstChat: true,
+                                  lastMessageContent: "",
+                                  profileAvatar: user?.image ?? "",
+                                  name: "${user?.firstName} ${user?.lastName}",
+                                  time: "",
+                                  onTap: () async {
+                                    var homeCubit =
+                                        context.read<HomePageCubit>();
+                                    await homeCubit.checkChat(
+                                        receiverId: user?.id.toString() ?? "");
+
+                                    cubit.fillCurrentStudent(index);
+                                    Future.delayed(
+                                      const Duration(milliseconds: 100),
+                                      () {
+                                        Navigator.pushNamed(
+                                          arguments: {
+                                            "chatId": homeCubit
+                                                    .checkChatEntity?.data?.id
+                                                    .toString() ??
+                                                "",
+                                          },
+                                          context,
+                                          RoutePaths.dmViewPath,
+                                        );
+                                      },
+                                    );
+                                  },
+                                );
+                              },
+                            )
+                          : const ChatItemShimmerList();
+                    },
                     bloc: cubit,
                   ),
                   const Text("data"),
