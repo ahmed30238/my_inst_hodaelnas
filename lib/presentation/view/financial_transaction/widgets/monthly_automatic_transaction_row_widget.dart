@@ -28,7 +28,7 @@ class MonthlyAutomaticTransactionRowWidget extends StatelessWidget {
             value: value,
             applyCupertinoTheme: Platform.isIOS ? true : false,
             onChanged: onChanged,
-            thumbColor: const WidgetStatePropertyAll(MainColors.white),
+            thumbColor: WidgetStatePropertyAll(MainColors.white),
             activeColor: MainColors.greenTeal,
           ),
         ],

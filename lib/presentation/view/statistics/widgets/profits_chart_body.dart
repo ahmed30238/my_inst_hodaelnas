@@ -59,7 +59,7 @@ class ProfitsChartBody extends StatelessWidget {
                     ),
                     series: <CartesianSeries>[
                       SplineAreaSeries<SplieChartData, String>(
-                        gradient: const LinearGradient(
+                        gradient: LinearGradient(
                           colors: [MainColors.blueTextColor, MainColors.white],
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,

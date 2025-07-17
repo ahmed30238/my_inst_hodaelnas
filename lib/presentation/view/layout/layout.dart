@@ -58,28 +58,60 @@ class _LayoutState extends State<Layout> {
                     },
                   ),
                 )
-              : MainAppBar(
-                  rightNoification: false,
-                  isCentered: false,
-                  leadingTitle: appBarModel[cubit.index].mainTitle,
-                  customactions: [
-                    9.pw,
-                    InkWell(
-                      onTap: () {
-                        if (cubit.index == 2) {
-                          Navigator.pushNamed(
-                              context, RoutePaths.chatsViewPath);
-                        }
-                      },
-                      child: AppbarIconWidget(
-                        iconWidget: SvgPicture.asset(
-                          layoutAppbarActionIcons[cubit.index],
-                          fit: BoxFit.scaleDown,
-                        ),
-                      ),
-                    ),
-                    16.pw,
-                  ],
+              : PreferredSize(
+                  preferredSize: Size.fromHeight(kToolbarHeight.h),
+                  child:
+                      BlocBuilder<HomeNotificationCubit, HomeNotificationState>(
+                    builder: (context, state) {
+                      var homeNotificationCubit =
+                          HomeNotificationCubit.get(context);
+                      bool allNotificationsRead = homeNotificationCubit.isRead
+                          .every((element) => element);
+                      return MainAppBar(
+                        rightNoification: false,
+                        isCentered: false,
+                        // showBadge: ,
+                        leadingTitle: appBarModel[cubit.index].mainTitle,
+                        customactions: [
+                          9.pw,
+                          InkWell(
+                            onTap: () {
+                              homeNotificationCubit.hasMore = true;
+                              Future.delayed(
+                                const Duration(milliseconds: 100),
+                                () {
+                                  if (cubit.index == 2) {
+                                    Navigator.pushNamed(
+                                      context,
+                                      RoutePaths.chatsViewPath,
+                                    );
+                                  }
+                                },
+                              );
+                              // if (cubit.index == 1) {}
+                            },
+                            child: cubit.index == 1
+                                ? CustomNotificationIcon(
+                                    showBadge: !allNotificationsRead,
+                                    onTap: () {
+                                      Navigator.pushNamed(
+                                        context,
+                                        RoutePaths.homeNotificationView,
+                                      );
+                                    },
+                                  )
+                                : AppbarIconWidget(
+                                    iconWidget: SvgPicture.asset(
+                                      layoutAppbarActionIcons[cubit.index],
+                                      fit: BoxFit.scaleDown,
+                                    ),
+                                  ),
+                          ),
+                          16.pw,
+                        ],
+                      );
+                    },
+                  ),
                 ),
           body: cubit.screens[cubit.index],
         );

@@ -363,8 +363,14 @@ class Repositroy extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetHomeQuizzesModel>> getHomeQuizzes() async {
-    final result = await baseRemoteDataSource.getHomeQuizzes();
+  Future<Either<Failure, GetHomeQuizzesModel>> getHomeQuizzes({
+    required int currentPage,
+    required int perPage,
+  }) async {
+    final result = await baseRemoteDataSource.getHomeQuizzes(
+      currentPage: currentPage,
+      perPage: perPage,
+    );
     try {
       return Right(result);
     } on ServerException catch (e) {

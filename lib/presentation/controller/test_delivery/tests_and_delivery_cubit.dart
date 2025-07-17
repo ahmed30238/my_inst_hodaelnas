@@ -1,5 +1,6 @@
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
@@ -92,21 +93,77 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
   GetHomeQuizzesEntities? getHomeQuizzesEntities;
   GetHomeQuizzesUsecase getHomeQuizzesUsecase;
   bool getQuizzesLoader = false;
-  void getHomeQuizzes() async {
-    getQuizzesLoader = true;
-    emit(GetHomeQuizzesLoadingState());
-    var res = await getHomeQuizzesUsecase.call(parameter: NoParameter());
+  int currentPage = 1;
+  bool hasMoreData = true;
+  bool isLoadingMore = false;
+  List<GetHomeQuizzesDatumModel> allQuizzes = [];
+
+  void getHomeQuizzes({int page = 1, bool isLoadMore = false}) async {
+    if (isLoadMore) {
+      if (isLoadingMore || !hasMoreData) return;
+      isLoadingMore = true;
+      emit(GetHomeQuizzesLoadingMoreState());
+    } else {
+      getQuizzesLoader = true;
+      allQuizzes.clear();
+      currentPage = 1;
+      hasMoreData = true;
+      emit(GetHomeQuizzesLoadingState());
+    }
+
+    var res = await getHomeQuizzesUsecase.call(
+      parameter: HomeQuizzesParameter(
+        currentPage: page,
+        perPage: 10,
+      ),
+    );
+
     res.fold(
       (l) {
-        getQuizzesLoader = false;
-        emit(GetHomeQuizzesErrorState(errorMessage: l.message));
+        if (isLoadMore) {
+          isLoadingMore = false;
+          emit(GetHomeQuizzesLoadMoreErrorState(errorMessage: l.message));
+        } else {
+          getQuizzesLoader = false;
+          emit(GetHomeQuizzesErrorState(errorMessage: l.message));
+        }
       },
       (r) {
-        getQuizzesLoader = false;
-        getHomeQuizzesEntities = r;
-        emit(GetHomeQuizzesSuccessState());
+        if (isLoadMore) {
+          isLoadingMore = false;
+          // Add new data to existing list
+          allQuizzes.addAll(r.data ?? []);
+          // Check if we have more data
+          if (r.meta?.currentPage == r.meta?.lastPage) {
+            hasMoreData = false;
+          }
+
+          emit(GetHomeQuizzesLoadMoreSuccessState());
+        } else {
+          getQuizzesLoader = false;
+          getHomeQuizzesEntities = r;
+          allQuizzes = List.from(r.data ?? []);
+
+          if (r.meta?.currentPage == r.meta?.lastPage) {
+            hasMoreData = false;
+          }
+
+          emit(GetHomeQuizzesSuccessState());
+        }
+
+        currentPage = r.meta?.currentPage ?? 1;
       },
     );
+  }
+
+  void loadMoreQuizzes() {
+    if (hasMoreData && !isLoadingMore) {
+      getHomeQuizzes(page: currentPage + 1, isLoadMore: true);
+    }
+  }
+
+  void refreshQuizzes() {
+    getHomeQuizzes(page: 1, isLoadMore: false);
   }
 
   GetQuizEntities? getQuizEntities;

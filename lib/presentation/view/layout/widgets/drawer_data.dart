@@ -24,7 +24,7 @@ List<DrawerListTileModel> darawerManagementItemList = [
     iconWidget: SvgPicture.asset(
       MyImages.drawerBag,
       colorFilter:
-          const ColorFilter.mode(MainColors.blackText, BlendMode.srcIn),
+          ColorFilter.mode(MainColors.blackText, BlendMode.srcIn),
     ),
     lables: "البرامج",
   ),
@@ -32,7 +32,7 @@ List<DrawerListTileModel> darawerManagementItemList = [
       iconWidget: SvgPicture.asset(
         MyImages.drawerProfile2User,
         colorFilter:
-            const ColorFilter.mode(MainColors.blackText, BlendMode.srcIn),
+            ColorFilter.mode(MainColors.blackText, BlendMode.srcIn),
       ),
       lables: "الطلاب"),
   DrawerListTileModel(

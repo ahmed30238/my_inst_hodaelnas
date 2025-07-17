@@ -76,10 +76,13 @@ class GetMySessionsStatus {
   String? label;
   @JsonKey(name: "color")
   String? color;
+  @JsonKey(name: "key")
+  String? key;
 
   GetMySessionsStatus({
     this.label,
     this.color,
+    this.key,
   });
 }
 

@@ -8,6 +8,10 @@ class GetHomeQuizzesEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
+  @JsonKey(name: "meta")
+  GetHomeQuizzesMetaModel? meta;
+  @JsonKey(name: "links")
+  GetHomeQuizzesLinksModel? links;
   GetHomeQuizzesEntities({
     this.data,
     this.status,
@@ -80,4 +84,25 @@ class HomeGetQuizzesStudentEntities {
     this.bonus,
     this.age,
   });
+}
+
+class GetHomeQuizzesMetaEntity {
+  @JsonKey(name: "current_page")
+  int? currentPage;
+  @JsonKey(name: "last_page")
+  int? lastPage;
+  @JsonKey(name: "per_page")
+  int? perPage;
+  @JsonKey(name: "total")
+  int? total;
+  GetHomeQuizzesMetaEntity({
+    this.currentPage,
+    this.lastPage,
+    this.perPage,
+    this.total,
+  });
+}
+
+class GetHomeQuizzesLinksEntity {
+  GetHomeQuizzesLinksEntity();
 }

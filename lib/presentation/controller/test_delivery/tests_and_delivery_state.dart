@@ -35,3 +35,11 @@ class GetQuizErrorState extends TestsAndDeliveryState {
 
   GetQuizErrorState({required this.errorMessage});
 }
+class GetHomeQuizzesLoadingMoreState extends TestsAndDeliveryState {}
+
+class GetHomeQuizzesLoadMoreSuccessState extends TestsAndDeliveryState {}
+
+class GetHomeQuizzesLoadMoreErrorState extends TestsAndDeliveryState {
+  final String errorMessage;
+  GetHomeQuizzesLoadMoreErrorState({required this.errorMessage});
+}

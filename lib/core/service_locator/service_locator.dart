@@ -162,20 +162,20 @@ class ServiceLocator {
 
     // Cubits
     sl.registerFactory(() => CrashtestCubit(sl()));
-    sl.registerFactory(
-      () => ChatsCubit(
-        getMessagesUsecase: sl(),
-        getMyStudentsUsecase: sl(),
-        getOldChatsUsecase: sl(),
-        sendMessagesUsecase: sl(),
-      ),
-    );
-    sl.registerFactory(
-      () => HomeNotificationCubit(
-        getLatestNotificationsUsecase: sl(),
-        readNotificationUsecase: sl(),
-      ),
-    );
+    // sl.registerFactory(
+    //   () => ChatsCubit(
+    //     getMessagesUsecase: sl(),
+    //     getMyStudentsUsecase: sl(),
+    //     getOldChatsUsecase: sl(),
+    //     sendMessagesUsecase: sl(),
+    //   ),
+    // );
+    // sl.registerFactory(
+    //   () => HomeNotificationCubit(
+    //     getLatestNotificationsUsecase: sl(),
+    //     readNotificationUsecase: sl(),
+    //   ),
+    // );
   }
 }
 

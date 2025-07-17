@@ -9,10 +9,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class TestContainerContentWidget extends StatelessWidget {
   final String status;
   final String titleText;
+  final String studentCount;
+  final String finishedStudentCount;
+  final List<String> studentImages;
+  final List<String> finishedStudentImages;
+
   const TestContainerContentWidget({
     super.key,
     required this.titleText,
     required this.status,
+    required this.studentCount,
+    required this.finishedStudentCount,
+    required this.studentImages,
+    required this.finishedStudentImages,
   });
 
   @override
@@ -29,36 +38,60 @@ class TestContainerContentWidget extends StatelessWidget {
             status: status,
           ),
           16.ph,
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: List.generate(
-              2,
-              (index) => Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "الطلاب المسجلة ( 12 طالب )",
-                    style: MainTextStyle.mediumTextStyle(
-                      fontSize: 12,
-                      color: MainColors.grayTextColors,
+          if (int.tryParse(studentCount)! > 0)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "الطلاب المسجلة ( $studentCount طالب )",
+                      style: MainTextStyle.mediumTextStyle(
+                        fontSize: 12,
+                        color: MainColors.grayTextColors,
+                      ),
                     ),
-                  ),
-                  4.ph,
-                  Center(
-                    child: NestedAvatarContainer(
-                      number: "9",
-                      avatarHeigt: 32.h,
-                      image: "",
-                      avatarWidth: 32.w,
-                      areaHeigt: 35.h,
-                      areaWidth: 60.w,
+                    4.ph,
+                    Center(
+                      child: NestedAvatarContainer(
+                        number: studentCount,
+                        avatarHeigt: 32.h,
+                        image: studentImages,
+                        avatarWidth: 32.w,
+                        areaHeigt: 35.h,
+                        areaWidth: 60.w,
+                      ),
+                    )
+                  ],
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "الطلاب المكتملة ( $finishedStudentCount طالب )",
+                      style: MainTextStyle.mediumTextStyle(
+                        fontSize: 12,
+                        color: MainColors.grayTextColors,
+                      ),
                     ),
-                  )
-                ],
-              ),
+                    4.ph,
+                    Center(
+                      child: NestedAvatarContainer(
+                        number: finishedStudentCount,
+                        avatarHeigt: 32.h,
+                        image: finishedStudentImages,
+                        avatarWidth: 32.w,
+                        areaHeigt: 35.h,
+                        areaWidth: 60.w,
+                      ),
+                    )
+                  ],
+                ),
+              ],
             ),
-          )
         ],
       ),
     );

@@ -108,7 +108,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                             height: 100.h,
                             imageUrl: user?.image ?? "",
                             shape: BoxShape.circle,
-                            fit: BoxFit.cover,
+                            // fit: BoxFit.cover,
                           );
                   },
                 ),

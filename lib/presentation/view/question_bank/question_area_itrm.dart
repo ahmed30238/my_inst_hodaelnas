@@ -28,7 +28,7 @@ class QuestionAreaItem extends StatelessWidget {
         constraints: BoxConstraints(
           minHeight: minHeight ?? 44.h,
         ),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: MainColors.veryLightGrayFormField,
         ),
         child: CustomTextFormField(

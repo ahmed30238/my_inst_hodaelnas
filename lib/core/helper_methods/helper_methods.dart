@@ -15,38 +15,38 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-TimeTableModel changeLectureTypeCases(String state) {
+TimeTableModel changeLectureTypeCases(String state, String label) {
   switch (state) {
     case "pending":
       return TimeTableModel(
-        buttonText: "12 ساعة : 30 دقيقة",
+        buttonText: label,
         lineColor: MainColors.blueTextColor,
         containerColor: MainColors.lightblue,
         buttonColor: MainColors.blueTextColor,
       );
     case "finished":
       return TimeTableModel(
-        buttonText: "انتهت",
+        buttonText: label,
         lineColor: MainColors.red,
         containerColor: MainColors.lightRed,
         buttonColor: MainColors.red,
       );
     case "started":
       return TimeTableModel(
-          buttonText: "إعادة دخول",
+          buttonText: label,
           lineColor: MainColors.greenTeal,
           containerColor: MainColors.lightgreenTeal,
           buttonColor: MainColors.greenTeal);
     case "ended":
       return TimeTableModel(
-        buttonText: "تقرير المحاضرة",
+        buttonText: label,
         lineColor: MainColors.grayTextColors,
         containerColor: MainColors.veryLightGrayFormField,
         buttonColor: MainColors.grayTextColors,
       );
-    case "danger":
+    case "canceled":
       return TimeTableModel(
-        buttonText: "تم الغاءها",
+        buttonText: label,
         lineColor: MainColors.yellow,
         containerColor: MainColors.lightYellow,
         buttonColor: MainColors.yellow,

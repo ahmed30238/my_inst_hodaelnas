@@ -17,11 +17,11 @@ class StudentChosenAnswer extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       children: [
         32.ph,
-        const CustomTextFormField(
+         CustomTextFormField(
           hintText: " أكتب للبحث",
           filledColor: MainColors.veryLightGrayFormField,
-          prefixIconWidget: PrefixSearchFormField(),
-          suffixIconWidget: SuffixMenuFormField(),
+          prefixIconWidget: const PrefixSearchFormField(),
+          suffixIconWidget: const SuffixMenuFormField(),
         ),
         20.ph,
         ...List.generate(

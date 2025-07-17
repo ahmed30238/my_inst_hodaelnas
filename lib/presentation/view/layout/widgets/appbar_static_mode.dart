@@ -18,7 +18,7 @@ List<AppBarModel> appBarModel = [
 ];
 List<String> layoutAppbarActionIcons = [
   "notUsed",
-  MyImages.notification,
+  "notUsed",
   MyImages.messages,
   MyImages.addingSquare,
 ];

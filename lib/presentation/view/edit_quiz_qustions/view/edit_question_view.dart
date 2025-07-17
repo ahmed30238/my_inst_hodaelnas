@@ -192,7 +192,7 @@ class MultipleChoiceWidget extends StatelessWidget {
         Material(
           elevation: 1,
           child: Container(
-            width: 299.w,
+            width: 290.w,
             height: 64.h,
             color: isSelected
                 ? MainColors.lightblue

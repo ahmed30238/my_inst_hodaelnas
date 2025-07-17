@@ -56,7 +56,7 @@ class _DmViewState extends State<DmView> {
               mainTitle: "",
               leadingText: "الرسائل",
               dmTitle:
-                  "${cubit.currentStudent?.firstName} ${cubit.currentStudent?.lastName}",
+                  "${cubit.currentStudent?.name}",
               dmImageUrl: cubit.currentStudent?.image,
               leadingIcon: Icons.arrow_back_ios,
               onLeadinTap: () => Navigator.pop(context),
@@ -82,7 +82,7 @@ class _DmViewState extends State<DmView> {
           Expanded(
             child: Column(
               children: [
-                const Divider(
+                Divider(
                   thickness: 1,
                   color: MainColors.lightGray,
                 ),

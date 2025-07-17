@@ -108,7 +108,7 @@ class BillDetailsContainer extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       height: 245.h,
       width: double.infinity,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: MainColors.veryLightGrayFormField,
       ),
       child: Column(

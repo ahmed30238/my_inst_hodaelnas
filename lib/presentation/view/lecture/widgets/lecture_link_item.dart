@@ -62,7 +62,11 @@ class LectureLink extends StatelessWidget {
               InkWell(
                 onTap: url != null
                     ? () {
-                        openUrl(url!);
+                        if (state == "started") {
+                          openUrl(url!);
+                        } else {
+                          delightfulToast(message: "لم يحن موعد المحاضرة بعد", context: context);
+                        }
                       }
                     : () {},
                 child: Text(

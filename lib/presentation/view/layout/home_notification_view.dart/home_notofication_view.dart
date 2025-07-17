@@ -7,6 +7,7 @@ import 'package:eazifly/presentation/view/layout/home_notification_view.dart/wid
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 
 class HomeNotificationView extends StatefulWidget {
   const HomeNotificationView({super.key});
@@ -28,6 +29,7 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
     var cubit = HomeNotificationCubit.get(context);
     return Scaffold(
       appBar: CustomAppBar(
+        
         isCenterTitle: true,
         mainTitle: "الاشعارات",
         leadingText: "عودة",
@@ -46,11 +48,15 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
             return ErrorWidget(
               // ignore: unnecessary_type_check
               'Unknown error',
-
               // onRetry: () => cubit.fetchNotifications(
               //   isInitial: true,
               // ),
             );
+          }
+
+          // Handle empty state
+          if (cubit.notifications.isEmpty) {
+            return _buildEmptyState();
           }
 
           return ListView.builder(
@@ -88,4 +94,60 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
       ),
     );
   }
+
+  Widget _buildEmptyState() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.notifications_off_outlined,
+            size: 80.w,
+            color: Colors.grey[400],
+          ),
+          SizedBox(height: 20.h),
+          Text(
+            "لا توجد إشعارات",
+            style: TextStyle(
+              fontSize: 20.sp,
+              fontWeight: FontWeight.bold,
+              color: Colors.grey[600],
+            ),
+          ),
+          SizedBox(height: 8.h),
+          Text(
+            "لم يتم العثور على أي إشعارات حتى الآن",
+            style: TextStyle(
+              fontSize: 14.sp,
+              color: Colors.grey[500],
+            ),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 30.h),
+          ElevatedButton(
+            onPressed: () {
+              HomeNotificationCubit.get(context)
+                  .fetchNotifications(isInitial: true);
+            },
+            style: ElevatedButton.styleFrom(
+              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8.r),
+              ),
+            ),
+            child: Text(
+              "تحديث",
+              style: TextStyle(fontSize: 16.sp),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+String formatDateTime(DateTime dateTime) {
+  final dateFormat =
+      DateFormat('yyyy/MM/dd hh:mm a'); // مثال: 2025/05/25 03:45 PM
+  return dateFormat.format(dateTime);
 }

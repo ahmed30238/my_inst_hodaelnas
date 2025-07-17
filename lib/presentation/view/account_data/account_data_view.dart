@@ -119,7 +119,7 @@ class AccountData extends StatelessWidget {
                   titleText: "البريد الالكتروني",
                   formfieldHintText: "",
                   formfieldEnText: "${loginData?.phone}",
-                  iconWidget: const Icon(
+                  iconWidget: Icon(
                     Icons.done_all_outlined,
                     color: MainColors.blueMoreTextColor,
                   ),

@@ -31,3 +31,23 @@ class HomeGetQuizzesStudentModel extends HomeGetQuizzesStudentEntities {
 
   Map<String, dynamic> toJson() => _$HomeGetQuizzesStudentModelToJson(this);
 }
+
+@JsonSerializable(explicitToJson: true)
+class GetHomeQuizzesLinksModel extends GetHomeQuizzesLinksEntity {
+  GetHomeQuizzesLinksModel();
+
+  factory GetHomeQuizzesLinksModel.fromJson(Map<String, dynamic> json) =>
+      _$GetHomeQuizzesLinksModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GetHomeQuizzesLinksModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class GetHomeQuizzesMetaModel extends GetHomeQuizzesMetaEntity {
+  GetHomeQuizzesMetaModel();
+
+  factory GetHomeQuizzesMetaModel.fromJson(Map<String, dynamic> json) =>
+      _$GetHomeQuizzesMetaModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GetHomeQuizzesMetaModelToJson(this);
+}

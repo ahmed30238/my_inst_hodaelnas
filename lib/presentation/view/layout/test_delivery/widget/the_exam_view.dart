@@ -11,7 +11,6 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/edit_quiz_qustions/view/edit_question_view.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/quiz_shimmer.dart';
-import 'package:eazifly/presentation/view/layout/test_delivery/widget/test_container_content_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -58,11 +57,21 @@ class _ExamViewState extends State<ExamView> {
       ),
       body: Column(
         children: [
-          16.ph,
-          const TestContainerContentWidget(
-            status: "",
-            titleText: "تفاصيل الإختبار",
-          ),
+          // 16.ph,
+          // BlocBuilder(
+          //   bloc: cubit,
+          //   builder: (context, state) {
+          //     var quizDetails = cubit.getQuizEntities?.data;
+          //     return const TestContainerContentWidget(
+          //       status: "",
+          //       finishedStudentCount: qui,
+          //       finishedStudentImages: [""],
+          //       studentImages: [""],
+          //       titleText: "تفاصيل الإختبار",
+          //       studentCount: "0",
+          //     );
+          //   },
+          // ),
           32.ph,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -94,6 +103,7 @@ class _ExamViewState extends State<ExamView> {
                               )
                             : quizItem?.type == "multiple_choice"
                                 ? MultipleChoiseAreaWidget(
+                                    isEditable: false,
                                     questionNumber: index + 1,
                                     enabled: false,
                                     type: quizItem?.type ?? "",
@@ -122,19 +132,26 @@ class _ExamViewState extends State<ExamView> {
                                     ),
                                   )
                                 : TrueFalseQuestionAreaWidget(
+                                    isEditable: false,
                                     index: index,
                                     level: quizItem?.level ?? "",
                                     type: quizItem?.type ?? "",
                                     controller: TextEditingController(
-                                        text: quizItem?.title),
+                                      text: quizItem?.title ?? "",
+                                    ),
                                     choices: List.generate(
                                       2,
                                       (index) {
                                         return Padding(
                                           padding: EdgeInsets.symmetric(
-                                              vertical: 4.w),
+                                            vertical: 4.w,
+                                          ),
                                           child: MultipleChoiceWidget(
-                                            controller: TextEditingController(),
+                                            controller: TextEditingController(
+                                              text: quizItem
+                                                  ?.options?[index].title,
+                                            ),
+                                            enabled: false,
                                             symbol: answersSymbols[index],
                                             isSelected: quizItem
                                                     ?.options?[index]

@@ -65,7 +65,7 @@ class _CreateTestFromBegininngState extends State<CreateTestFromBegininng> {
                       createTestPageViewScreens(context: context)[index],
                 ),
               ),
-              
+
               if (cubit.pageIndex == 0) ...{
                 8.ph,
                 const PublishButton(),
@@ -82,12 +82,13 @@ class _CreateTestFromBegininngState extends State<CreateTestFromBegininng> {
 List<Widget> createTestPageViewScreens({
   required BuildContext context,
 }) {
+  var cubit = CreateTestFromBeginningCubit.get(context);
   List<Widget> createTestPageViewScreens = [
     BlocBuilder<CreateTestFromBeginningCubit, CreatetestfrombeginningState>(
-      bloc: CreateTestFromBeginningCubit.get(context),
-      builder: (context, state) =>
-          CreateTestFromBeginningCubit.get(context).createTestScreenList[
-              CreateTestFromBeginningCubit.get(context).stepperIndex],
+      bloc: cubit,
+      builder: (context, state) {
+        return cubit.createTestScreenList[cubit.stepperIndex];
+      },
     ),
     const QuestionSpecificationsScreen(),
   ];

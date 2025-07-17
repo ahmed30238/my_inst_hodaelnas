@@ -72,7 +72,9 @@ class EndPoints {
           {required int userId, required int programId}) =>
       "user/get/assignments?user_id=$userId&program_id=$programId";
   static const postCancelSession = "cancel/session/request";
-  static const getHomeQuizzes = "home/get/quizzes";
+  static String getHomeQuizzes(
+          {required int currentPage, required int perPage}) =>
+      "home/get/quizzes?page=$currentPage&per_page=$perPage";
   static const instructorAvailability = "availability/time";
   static String destryAvailabilityTime({required int timeSlotId}) =>
       "availability/time/destroy/1";

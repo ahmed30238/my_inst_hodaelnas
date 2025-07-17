@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/chat_model/get_messages_model.dart';
+import 'package:eazifly/data/models/chat_model/get_old_chats_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_model.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
@@ -141,7 +142,9 @@ class ChatsCubit extends Cubit<ChatsState> {
 //! ###################### API #######################
   GetOldChatsEntities? getOldChatsEntities;
   GetOldChatsUsecase getOldChatsUsecase;
+  bool getOldChatsLoader = false;
   getOldChats() async {
+    getOldChatsLoader = true;
     log("started");
     emit(GetOldChatsLoadingState());
     final result = await getOldChatsUsecase.call(
@@ -152,10 +155,12 @@ class ChatsCubit extends Cubit<ChatsState> {
     result.fold(
       (l) {
         log("left");
+        getOldChatsLoader = false;
         emit(GetOldChatsErrorState(errorMessage: l.message));
       },
       (r) {
         log("right");
+        getOldChatsLoader = false;
         getOldChatsEntities = r;
         emit(GetOldChatsSuccessState());
       },
@@ -332,9 +337,9 @@ class ChatsCubit extends Cubit<ChatsState> {
 
   // this is a variable to use in the dm screen to get student(user) data
   // filled when the user click on the student item in the chat screen
-  StudentModel? currentStudent;
+  GetOldChatsParticipantModel? currentStudent;
   fillCurrentStudent(int index) {
-    currentStudent = studentsEntities?.data?[index].student;
+    currentStudent = getOldChatsEntities?.data?[index].participant1;
   }
 
   @override

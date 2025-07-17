@@ -13,6 +13,7 @@ class MultipleChoiseAreaWidget extends StatelessWidget {
   final String level;
   final String type;
   final int? questionNumber;
+  final bool isEditable;
 
   const MultipleChoiseAreaWidget({
     super.key,
@@ -22,6 +23,7 @@ class MultipleChoiseAreaWidget extends StatelessWidget {
     this.questionNumber,
     this.enabled = true,
     required this.choices,
+    this.isEditable = true,
   });
 
   final List<Widget> choices;
@@ -46,17 +48,18 @@ class MultipleChoiseAreaWidget extends StatelessWidget {
         const Align(alignment: Alignment.topRight, child: AnswerTextWidget()),
         ...choices,
         12.ph,
-        Align(
-          alignment: Alignment.bottomLeft,
-          child: Text(
-            textAlign: TextAlign.left,
-            "يمكن تعديل الاجابة بالضغط عليها",
-            style: MainTextStyle.mediumTextStyle(
-              color: MainColors.blueTextColor,
-              fontSize: 11,
+        if (isEditable)
+          Align(
+            alignment: Alignment.bottomLeft,
+            child: Text(
+              textAlign: TextAlign.left,
+              "يمكن تعديل الاجابة بالضغط عليها",
+              style: MainTextStyle.mediumTextStyle(
+                color: MainColors.blueTextColor,
+                fontSize: 11,
+              ),
             ),
           ),
-        ),
       ],
     );
   }

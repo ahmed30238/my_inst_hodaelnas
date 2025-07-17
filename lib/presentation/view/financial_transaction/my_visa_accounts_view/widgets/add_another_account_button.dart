@@ -87,7 +87,7 @@ class AddAnotherAccountButton extends StatelessWidget {
               height: 16.h,
               width: 16.w,
               fit: BoxFit.scaleDown,
-              colorFilter: const ColorFilter.mode(
+              colorFilter: ColorFilter.mode(
                 MainColors.blueTextColor,
                 BlendMode.srcIn,
               ),
