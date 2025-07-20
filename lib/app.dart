@@ -54,6 +54,7 @@ class MyApp extends StatelessWidget {
                   getMySessionsUsecase: sl(),
                   updateFcmTokenUsecase: sl(),
                   checkChatUsecase: sl(),
+                  changeSessionStatusUsecase: sl(),
                   // postCancelSessionUsecase: sl(),
                   getProgramQuestionUsecase: sl(),
                 )),

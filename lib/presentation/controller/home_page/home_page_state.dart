@@ -67,3 +67,11 @@ class CheckChatErrorState extends HomePageState {
 }
 
 class CheckChatLoadingState extends HomePageState {}
+class ChangeSessionStatusSuccessState extends HomePageState {}
+
+class ChangeSessionStatusLoadingState extends HomePageState {}
+
+class ChangeSessionStatusErrorState extends HomePageState {
+  final String errorMessage;
+  ChangeSessionStatusErrorState(this.errorMessage);
+}

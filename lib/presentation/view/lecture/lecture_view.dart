@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:badges/badges.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
@@ -8,6 +10,7 @@ import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
@@ -142,47 +145,84 @@ class _LectureViewState extends State<LectureView>
             },
             bloc: cubit,
           ),
-          if (cubit.getSessionDetailsEntities?.data?.status?.key == "pending" ||
-              cubit.getSessionDetailsEntities?.data?.status?.key ==
-                  "started") ...{
-            24.ph,
-            BlocBuilder<LectureCubit, LectureState>(
-              bloc: cubit,
-              builder: (context, state) {
+          // if () ...{
+          24.ph,
+          BlocBuilder<LectureCubit, LectureState>(
+            bloc: cubit,
+            builder: (context, state) {
+              if (cubit.getSessionDetailsLoading) {
+                return const Center(
+                  child:
+                      CircularProgressIndicator(), // يمكنك استبداله بأي لودر تفضله
+                );
+              }
+              if (cubit.getSessionDetailsEntities?.data?.status?.key ==
+                      "pending" ||
+                  cubit.getSessionDetailsEntities?.data?.status?.key ==
+                      "started") {
                 var model = cubit.getSessionDetailsEntities?.data;
-                var diffInMinutes = model?.sessionDatetime
-                    ?.difference(DateTime.now())
-                    .inMinutes
-                    .toString();
-                var diffInHours = model?.sessionDatetime
-                    ?.difference(DateTime.now())
-                    .inHours
-                    .toString();
-                String diff = "";
-                String show = "";
-                if (int.parse(diffInHours ?? "1") < 1) {
-                  diff = diffInMinutes ?? "";
-                  show = "بعد $diff دقيقة";
-                } else {
-                  diff = diffInHours ?? "";
-                  show = "بعد $diff ساعة";
+                int duration = int.tryParse(model?.duration ?? "0") ??
+                    0; // مدة المحاضرة بالدقائق
+                var timeDifference =
+                    model?.sessionDatetime?.difference(DateTime.now());
+
+                String timeMessage = "انتهت الجلسة";
+
+                if (timeDifference != null) {
+                  if (timeDifference.isNegative) {
+                    final minutesPassed = timeDifference.inMinutes.abs();
+
+                    if (minutesPassed > duration) {
+                      timeMessage = "انتهت الجلسة";
+                      log("${widget.sessionId}");
+                      context.read<HomePageCubit>().changeSessionStatus(
+                            sessionId: widget.sessionId,
+                            status: "ended",
+                          );
+                    } else {
+                      timeMessage = "الجلسة جارية الآن";
+                    }
+                  } else {
+                    final totalMinutes = timeDifference.inMinutes;
+                    final totalHours = timeDifference.inHours;
+                    final days = totalHours ~/ 24;
+                    final remainingHours = totalHours % 24;
+                    final minutes = totalMinutes % 60;
+
+                    if (days > 0) {
+                      timeMessage = "بعد $days يوم${days == 2 ? "ين" : ""}";
+                      if (remainingHours > 0) {
+                        timeMessage += " و$remainingHours س";
+                      }
+                    } else if (totalHours > 0) {
+                      timeMessage =
+                          "بعد $totalHours س${minutes > 0 ? " و$minutes ق" : ""}";
+                    } else if (minutes > 0) {
+                      timeMessage = "بعد $minutes ق";
+                    } else {
+                      timeMessage = "الآن";
+                    }
+                  }
                 }
+
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     LectureData(
-                      remainingTimeToLecture: show,
+                      remainingTimeToLecture: timeMessage,
                     ),
                     16.pw,
                     LectureLink(
-                      state: model?.status?.color ?? "",
+                      state: model?.status?.key ?? "",
                       url: model?.meetingUrl ?? "",
                     ),
                   ],
                 );
-              },
-            ),
-          },
+              }
+              return const SizedBox.shrink();
+            },
+          ),
+          // },
           16.ph,
           BlocBuilder<LectureCubit, LectureState>(
             bloc: cubit,
@@ -212,7 +252,9 @@ class _LectureViewState extends State<LectureView>
                                       widget: BlocProvider.value(
                                         value: cubit,
                                         child: CancelSessionBottomSheetWidget(
-                                            cubit: cubit),
+                                          cubit: cubit,
+                                          sessionId: widget.sessionId,
+                                        ),
                                       ),
                                     );
                                   },
@@ -293,12 +335,10 @@ class _LectureViewState extends State<LectureView>
                         .isReadNote
                         .every((element) => element);
 
-                    // التحقق من حالة التحميل للتاب الحالي
                     bool isLoading = false;
                     switch (index) {
                       case 2:
                         isLoading = false;
-                        // isLoading = studentsCubit.getUserQuizzesLoader;
                         break;
                       case 3:
                         isLoading = cubit.getSessionAssignmentsLoader;

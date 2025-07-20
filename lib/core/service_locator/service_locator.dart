@@ -6,6 +6,7 @@ import "package:eazifly/domain/use_cases/assign_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/assign_users_to_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/change_password_usecase.dart";
 import "package:eazifly/domain/use_cases/change_question_status_usecase.dart";
+import "package:eazifly/domain/use_cases/change_session_status_usecase.dart";
 import "package:eazifly/domain/use_cases/check_chat_usecase.dart";
 import "package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart";
 import "package:eazifly/domain/use_cases/get_assignment_details_usecase.dart";
@@ -67,6 +68,7 @@ class ServiceLocator {
     sl.registerLazySingleton<BaseRepository>(
         () => Repositroy(baseRemoteDataSource: sl()));
     sl.registerLazySingleton(() => LoginUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => ChangeSessionStatusUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetMySessionsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetMyStudentsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetProgramsUseCase(baseRepository: sl()));
@@ -176,45 +178,3 @@ class ServiceLocator {
     // );
   }
 }
-
-final useCases = [
-  LoginUsecase,
-  GetMySessionsUsecase,
-  GetMyStudentsUsecase,
-  GetProgramsUseCase,
-  ShowUserProfileUsecase,
-  GetUserFeedbackUsecase,
-  GetQuestionUsecase,
-  PostQuestionUsecase,
-  ChangeQuestionStatusUsecase,
-  GetProgramQuestionUsecase,
-  UpdateQuestionUsecase,
-  PostQuizUsecase,
-  RegenerateQuizUsecase,
-  GetUserAssignmentUsecase,
-  GetSessionAssignmentUsecase,
-  PostSessionAssignmentUsecase,
-  PostCancelSessionUsecase,
-  UpdateSessionAssignmentUsecase,
-  GetUserSessionsUsecase,
-  GetHomeQuizzesUsecase,
-  GetQuizUsecase,
-  GetSessionsUsingProgramIdUsecase,
-  GetProgramQuizzesUsingProgramIdUsecase,
-  GetUserQuizzesUsecase,
-  GetStudentAssignmentUsecase,
-  DestroyAvailabilityTimeUsecase,
-  InstructorAvailabilityUsecase,
-  GetProgramDetailsUsecase,
-  GetCancelSessionReasonUsecase,
-  GetMyRequestsUsecase,
-  PostWithdrawRequestUsecase,
-  MakeFeedbackReadUsecase,
-  GetAvalabilityUsecase,
-  UpdateFcmTokenUsecase,
-  PostQuizWithNewQuestionUsecase,
-  GetAssignmentDetailsUsecase,
-  GetLatestNotificationUsecase,
-  GetMessagesUsecase,
-  SendMessagesUsecase,
-];

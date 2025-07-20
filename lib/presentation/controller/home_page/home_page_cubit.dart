@@ -1,11 +1,14 @@
 import 'dart:developer';
 
 import 'package:eazifly/data/models/chat_model/check_chat_tojson.dart';
+import 'package:eazifly/data/models/home/change_session_status/change_session_status_tojson.dart';
 import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
+import 'package:eazifly/domain/entities/change_session_status_entity.dart';
 import 'package:eazifly/domain/entities/check_chat_entity.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
+import 'package:eazifly/domain/use_cases/change_session_status_usecase.dart';
 import 'package:eazifly/domain/use_cases/check_chat_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_my_sessions_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_question_usecase.dart';
@@ -20,6 +23,7 @@ class HomePageCubit extends Cubit<HomePageState> {
     required this.getProgramQuestionUsecase,
     required this.updateFcmTokenUsecase,
     required this.checkChatUsecase,
+    required this.changeSessionStatusUsecase
   }) : super(HomePageInitial());
 
   static HomePageCubit get(context) => BlocProvider.of(context);
@@ -170,5 +174,40 @@ class HomePageCubit extends Cubit<HomePageState> {
 
   void refreshSessions() {
     getSessions(isLoadMore: false);
+  }
+
+
+    bool changeSessionStatusLoader = false;
+  ChangeSessionStatusEntity? changeSessionStatusEntity;
+  ChangeSessionStatusUsecase changeSessionStatusUsecase;
+
+  Future<void> changeSessionStatus({
+    required int sessionId,
+    required String status, // "started", "ended", إلخ...
+  }) async {
+    changeSessionStatusLoader = true;
+    emit(ChangeSessionStatusLoadingState()); // هتضيف state جديدة للـ loading
+
+    final result = await changeSessionStatusUsecase.call(
+      // أو usecase مخصص للتغيير لو عندك
+      parameter: ChangeSessionStatusParameters(
+        data: ChangeSessionStatusToJson(
+          sessionId: sessionId,
+          status: status,
+        ),
+      ),
+    );
+
+    result.fold(
+      (failure) {
+        changeSessionStatusLoader = false;
+        emit(ChangeSessionStatusErrorState(failure.message)); // state للـ error
+      },
+      (data) {
+        changeSessionStatusLoader = false;
+        changeSessionStatusEntity = data;
+        emit(ChangeSessionStatusSuccessState()); // state للـ success
+      },
+    );
   }
 }

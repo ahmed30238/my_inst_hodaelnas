@@ -2,8 +2,9 @@ class EndPoints {
   EndPoints._();
   static String getMySesionsEndPoints(
           {required int currentPage, required int perPage}) =>
-      "my-sessions?current_page=$currentPage&per_page=$perPage";
+      "my-sessions?page=$currentPage&per_page=$perPage";
   static const getMyRequests = "withdrawal/request";
+  static const changeSessionStatus = "update/session/status";
   static const postWithdrawRequest = "withdrawal/request";
   static const makeFeedbackRead = "read/feedback";
   static const getAvailability = "availability/time";

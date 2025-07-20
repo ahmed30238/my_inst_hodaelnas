@@ -16,6 +16,8 @@ import 'package:eazifly/data/models/details/get_session_assignments_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/details/get_session_reports_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
+import 'package:eazifly/data/models/home/change_session_status/change_session_status_model.dart';
+import 'package:eazifly/data/models/home/change_session_status/change_session_status_tojson.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
 import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
@@ -97,8 +99,22 @@ class Repositroy extends BaseRepository {
   @override
   Future<Either<Failure, GetMySessionsModel>> getMySession(
       {String? date, required int perPage, required int currentPage}) async {
-    final result = await baseRemoteDataSource.getMySesions(date: date,currentPage: currentPage,perPage: perPage);
+    final result = await baseRemoteDataSource.getMySesions(
+        date: date, currentPage: currentPage, perPage: perPage);
     try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ChangeSessionStatusModel>> changeSessionStatus(
+      {required ChangeSessionStatusToJson data}) async {
+    try {
+      final result = await baseRemoteDataSource.changeSessionStatus(
+        data: data,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

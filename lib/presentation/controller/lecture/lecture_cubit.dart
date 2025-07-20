@@ -284,7 +284,7 @@ class LectureCubit extends Cubit<LectureState> {
     );
   }
 
-  int cancelReasonIndex = 0;
+  int cancelReasonIndex = -1;
   changeCancelReasonIndex(int index) {
     cancelReasonIndex = index;
     emit(CancelReasonIndexState());
@@ -334,10 +334,16 @@ class LectureCubit extends Cubit<LectureState> {
 
   PostCancelSessionEntities? postCancelSessionEntities;
   PostCancelSessionUsecase postCancelSessionUsecase;
-  postCancelSession() async {
+  postCancelSession(int sessionId, BuildContext context) async {
+    if (getCancelSessionReasonEntities?.data?.isEmpty == true ||
+        cancelReasonIndex == -1) {
+      delightfulToast(
+          message: "يجب اختيار سبب الغاء المحاضرة", context: context);
+      return;
+    }
     PostCancelSessionToJson data = PostCancelSessionToJson(
       instructorId: loginData?.id ?? -1,
-      meetingSessionId: 1,
+      meetingSessionId: sessionId,
       reasonId:
           getCancelSessionReasonEntities?.data?[cancelReasonIndex].id ?? -1,
     );

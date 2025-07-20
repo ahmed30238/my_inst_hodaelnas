@@ -30,6 +30,8 @@ import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/details/get_session_reports_model.dart';
 import 'package:eazifly/data/models/get_availability_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
+import 'package:eazifly/data/models/home/change_session_status/change_session_status_model.dart';
+import 'package:eazifly/data/models/home/change_session_status/change_session_status_tojson.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_program_quizzes_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
@@ -163,6 +165,8 @@ abstract class BaseRemoteDataSource {
   Future<MakeFeedbackReadModel> makeFeedBackRead({
     required int feedbackId,
   });
+    Future<ChangeSessionStatusModel> changeSessionStatus(
+      {required ChangeSessionStatusToJson data});
   Future<GetAvailabilityModel> getAvailability();
   Future<AssignPaymentMethodModel> assignPaymentMethod(
       {required AssignPaymentMethodTojson data});
@@ -230,7 +234,23 @@ class RemoteDataSource extends BaseRemoteDataSource {
       );
     }
   }
-
+  @override
+  Future<ChangeSessionStatusModel> changeSessionStatus(
+      {required ChangeSessionStatusToJson data}) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.changeSessionStatus,
+      data: data.toJson()
+    );
+    if (response?.statusCode == 200) {
+      return ChangeSessionStatusModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
   @override
   Future<GetMySessionsModel> getMySesions({String? date,required int perPage,required int currentPage}) async {
     var response = await NetworkCall().get(
