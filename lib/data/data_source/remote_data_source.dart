@@ -78,7 +78,7 @@ import 'package:eazifly/data/models/user/user_quizzes_model.dart';
 
 abstract class BaseRemoteDataSource {
   Future<LoginModel> login(String email, String password);
-  Future<GetMySessionsModel> getMySesions({String? date});
+  Future<GetMySessionsModel> getMySesions({String? date,required int perPage,required int currentPage});
   Future<GetMyStudentsModel> getMyStudents();
   Future<GetProgramsModel> getPrograms({required bool isFilter, String? title});
   Future<GetProgramDetailsModel> getProgramDetails({required int programId});
@@ -232,10 +232,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetMySessionsModel> getMySesions({String? date}) async {
+  Future<GetMySessionsModel> getMySesions({String? date,required int perPage,required int currentPage}) async {
     var response = await NetworkCall().get(
       path: date == null
-          ? EndPoints.getMySesionsEndPoints
+          ? EndPoints.getMySesionsEndPoints(currentPage: currentPage, perPage: perPage)
           : EndPoints.getMySesionsByDateEndPoints(date: date),
     );
     if (response?.statusCode == 200) {

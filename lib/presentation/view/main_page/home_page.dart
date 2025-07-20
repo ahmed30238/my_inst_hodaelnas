@@ -31,13 +31,32 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final ScrollController _scrollController = ScrollController();
+
   @override
   void initState() {
     loginData = LoginDataModel.fromJson(
       jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
     );
     HomePageCubit.get(context).getSessions();
+    
+    // Add scroll listener for pagination
+    _scrollController.addListener(_onScroll);
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _onScroll() {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent * 0.8) {
+      // Load more when user scrolls to 80% of the content
+      HomePageCubit.get(context).loadMoreSessions();
+    }
   }
 
   @override
@@ -94,90 +113,157 @@ class _HomePageState extends State<HomePage> {
         ),
         36.ph,
         Expanded(
-          child: BlocBuilder(
-            bloc: cubit,
+          child: BlocConsumer<HomePageCubit, HomePageState>(
+            listener: (context, state) {
+              // Handle load more error
+              if (state is GetSessionsLoadMoreErrorState) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(state.errorMessage),
+                    backgroundColor: Colors.red,
+                  ),
+                );
+              }
+            },
             builder: (context, state) {
-              return ListView(
-                physics: const BouncingScrollPhysics(),
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "جدول المحاضرات",
-                          style: MainTextStyle.boldTextStyle(fontSize: 14),
-                        ),
-                        Text(
-                          "عرض الكل",
-                          style: MainTextStyle.boldTextStyle(fontSize: 12),
-                        ),
-                      ],
+              return RefreshIndicator(
+                onRefresh: () async {
+                  cubit.refreshSessions();
+                },
+                child: ListView(
+                  controller: _scrollController,
+                  physics: const BouncingScrollPhysics(),
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "جدول المحاضرات",
+                            style: MainTextStyle.boldTextStyle(fontSize: 14),
+                          ),
+                          Text(
+                            "عرض الكل",
+                            style: MainTextStyle.boldTextStyle(fontSize: 12),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  12.ph,
-                  BlocBuilder<HomePageCubit, HomePageState>(
-                    builder: (context, state) {
-                      if (state is GetSessionsLoadingState) {
-                        return const LectureTimeTableShimmer();
-                      }
-
-                      if (state is GetSessionsSuccessState) {
-                        if (state.getMySessionsEntities?.data?.isEmpty ??
-                            true) {
-                          return Lottie.asset(CustomAnimation.noData);
-                        } else {
-                          return ListView.separated(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemBuilder: (context, index) => Column(
-                              children: [
-                                LectureTimeTableContainer(
-                                  onTap: () {
-                                    Navigator.pushNamed(
-                                      context,
-                                      RoutePaths.lectureView,
-                                      arguments: state.getMySessionsEntities
-                                              ?.data?[index].id ??
-                                          -1,
-                                    );
-                                  },
-                                  itemCount: index,
-                                  model: state.getMySessionsEntities!,
-                                ),
-                                if (state.getMySessionsEntities?.data != null &&
-                                    index ==
-                                        state.getMySessionsEntities!.data!
-                                                .length -
-                                            1)
-                                  10.ph,
-                              ],
-                            ),
-                            separatorBuilder: (context, index) => 10.ph,
-                            itemCount:
-                                state.getMySessionsEntities?.data?.length ?? 0,
-                          );
-                        }
-                      }
-
-                      // Handle error state
-                      if (state is GetSessionsErrorState) {
-                        return Center(
-                          child: Text(state.errorMessage),
-                        );
-                      }
-
-                      // Initial state or fallback
-                      return const SizedBox();
-                    },
-                  ),
-                ],
+                    12.ph,
+                    _buildSessionsList(state, cubit),
+                  ],
+                ),
               );
             },
           ),
         ),
       ],
     );
+  }
+
+  Widget _buildSessionsList(HomePageState state, HomePageCubit cubit) {
+    if (state is GetSessionsLoadingState) {
+      return const LectureTimeTableShimmer();
+    }
+
+    if (state is GetSessionsSuccessState || state is GetSessionsLoadMoreState) {
+      final sessionsData = state is GetSessionsSuccessState 
+          ? state.getMySessionsEntities 
+          : cubit.model;
+
+      if (sessionsData?.data?.isEmpty ?? true) {
+        return Lottie.asset(CustomAnimation.noData);
+      }
+      return Column(
+        children: [
+          ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemBuilder: (context, index) => LectureTimeTableContainer(
+              onTap: () {
+                Navigator.pushNamed(
+                  context,
+                  RoutePaths.lectureView,
+                  arguments: sessionsData.data?[index].id ?? -1,
+                );
+              },
+              itemCount: index,
+              model: sessionsData!,
+            ),
+            separatorBuilder: (context, index) => 10.ph,
+            itemCount: sessionsData?.data?.length ?? 0,
+          ),
+          
+          // Loading more indicator
+          if (state is GetSessionsLoadMoreState)
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    width: 20.w,
+                    height: 20.h,
+                    child: const CircularProgressIndicator(
+                      strokeWidth: 2,
+                    ),
+                  ),
+                  8.pw,
+                  Text(
+                    "جاري تحميل المزيد...",
+                    style: MainTextStyle.regularTextStyle(fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+          
+          // Load more button (optional - if you prefer manual loading)
+          if (cubit.hasMoreData && state is! GetSessionsLoadMoreState)
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: TextButton(
+                onPressed: () => cubit.loadMoreSessions(),
+                child: Text(
+                  "تحميل المزيد",
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 12,
+                    color: Theme.of(context).primaryColor,
+                  ),
+                ),
+              ),
+            ),
+          
+          10.ph,
+        ],
+      );
+    }
+
+    // Handle error state
+    if (state is GetSessionsErrorState) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              state.errorMessage,
+              textAlign: TextAlign.center,
+              style: MainTextStyle.regularTextStyle(fontSize: 14),
+            ),
+            16.ph,
+            ElevatedButton(
+              onPressed: () => cubit.refreshSessions(),
+              child: Text(
+                "إعادة المحاولة",
+                style: MainTextStyle.boldTextStyle(fontSize: 12),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    // Initial state or fallback
+    return const SizedBox();
   }
 }

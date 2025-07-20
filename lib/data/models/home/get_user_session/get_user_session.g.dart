@@ -13,7 +13,15 @@ GetUserSessionModel _$GetUserSessionModelFromJson(Map<String, dynamic> json) =>
               e as Map<String, dynamic>))
           .toList()
       ..status = (json['status'] as num?)?.toInt()
-      ..message = json['message'] as String?;
+      ..message = json['message'] as String?
+      ..meta = json['meta'] == null
+          ? null
+          : GetMySessionsMetaModel.fromJson(
+              json['meta'] as Map<String, dynamic>)
+      ..links = json['links'] == null
+          ? null
+          : GetMySessionsLinksModel.fromJson(
+              json['links'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$GetUserSessionModelToJson(
         GetUserSessionModel instance) =>
@@ -21,6 +29,8 @@ Map<String, dynamic> _$GetUserSessionModelToJson(
       'data': instance.data?.map((e) => e.toJson()).toList(),
       'status': instance.status,
       'message': instance.message,
+      'meta': instance.meta?.toJson(),
+      'links': instance.links?.toJson(),
     };
 
 GetUserSessionDatumModel _$GetUserSessionDatumModelFromJson(

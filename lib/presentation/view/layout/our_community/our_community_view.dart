@@ -3,6 +3,7 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/data/models/chat_model/get_old_chats_model.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
 import 'package:eazifly/presentation/view/chat/widgets/chat_item.dart';
@@ -44,7 +45,7 @@ class _OurCommunityState extends State<OurCommunity> {
                 if (cubit.getOldChatsLoader) {
                   return const ChatItemShimmerList();
                 }
-                
+
                 // Error state
                 if (state is GetOldChatsErrorState) {
                   return Center(
@@ -64,10 +65,10 @@ class _OurCommunityState extends State<OurCommunity> {
                     ),
                   );
                 }
-                
+
                 // Success state
                 final chats = cubit.getOldChatsEntities?.data ?? [];
-                
+
                 if (chats.isEmpty) {
                   return const Center(
                     child: Text('No chats available'),
@@ -82,13 +83,21 @@ class _OurCommunityState extends State<OurCommunity> {
                     verticalPadding: 8.h,
                   ),
                   itemBuilder: (context, index) {
-                    var user = chats[index].participant1;
+                    GetOldChatsParticipantModel user;
+                    if (chats[index].participant1?.type == "User") {
+                      user = chats[index].participant1!;
+                    } else {
+                      user = chats[index].participant2!;
+                    }
                     var oldChat = chats[index];
                     return ChatItem(
                       lastMessageContent: oldChat.latestMessage?.message ?? "",
-                      profileAvatar: user?.image ?? "",
-                      name: "${user?.name ?? ''}",
-                      time: oldChat.createdAt?.toIso8601String().substring(0, 10) ?? "",
+                      profileAvatar: user.image ?? "",
+                      name: "${user.name ?? ''}",
+                      time: oldChat.createdAt
+                              ?.toIso8601String()
+                              .substring(0, 10) ??
+                          "",
                       onTap: () {
                         cubit.fillCurrentStudent(index);
                         int chatId = chats[index].id ?? -1;

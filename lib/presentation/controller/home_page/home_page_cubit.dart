@@ -1,4 +1,7 @@
+import 'dart:developer';
+
 import 'package:eazifly/data/models/chat_model/check_chat_tojson.dart';
+import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
 import 'package:eazifly/domain/entities/check_chat_entity.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
@@ -17,7 +20,6 @@ class HomePageCubit extends Cubit<HomePageState> {
     required this.getProgramQuestionUsecase,
     required this.updateFcmTokenUsecase,
     required this.checkChatUsecase,
-    // required this.postCancelSessionUsecase,
   }) : super(HomePageInitial());
 
   static HomePageCubit get(context) => BlocProvider.of(context);
@@ -25,21 +27,73 @@ class HomePageCubit extends Cubit<HomePageState> {
   GetMySessionsUsecase getMySessionsUsecase;
   GetMySessionsEntity? model;
 
-  void getSessions() async {
-    emit(GetSessionsLoadingState());
+  int currentPage = 1;
+  final int perPage = 10;
+  List<GetMySessionsSessionsDatumModel> allSessions = [];
+  bool hasMoreData = true;
+  bool isLoadingMore = false;
 
-    var res =
-        await getMySessionsUsecase.call(parameter: GetMySessionsParameters());
+  void getSessions({bool isLoadMore = false}) async {
+    if (!isLoadMore) {
+      emit(GetSessionsLoadingState());
+      currentPage = 1;
+      allSessions.clear();
+      hasMoreData = true;
+    } else {
+      if (isLoadingMore || !hasMoreData) return;
+      isLoadingMore = true;
+      emit(GetSessionsLoadMoreState());
+    }
+
+    var res = await getMySessionsUsecase.call(
+        parameter: GetMySessionsParameters(
+      currentPage: currentPage,
+      perPage: perPage,
+    ));
 
     res.fold(
       (l) {
-        emit(GetSessionsErrorState(errorMessage: l.message));
+        isLoadingMore = false;
+        if (isLoadMore) {
+          emit(GetSessionsLoadMoreErrorState(errorMessage: l.message));
+        } else {
+          emit(GetSessionsErrorState(errorMessage: l.message));
+        }
       },
       (r) {
         model = r;
-        emit(GetSessionsSuccessState(getMySessionsEntities: r));
+        isLoadingMore = false;
+
+        if (r.data != null) {
+          if (isLoadMore) {
+            allSessions.addAll(r.data!);
+          } else {
+            allSessions = List.from(r.data!);
+          }
+        }
+
+        if (r.meta != null) {
+          hasMoreData = currentPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreData = (r.data?.length ?? 0) >= perPage;
+        }
+
+        currentPage++;
+
+        final updatedEntity = GetMySessionsEntity(
+          data: allSessions,
+          meta: r.meta,
+        );
+        log("length is ${allSessions.length}");
+        emit(GetSessionsSuccessState(getMySessionsEntities: updatedEntity));
       },
     );
+  }
+
+  void loadMoreSessions() {
+    if (hasMoreData && !isLoadingMore) {
+      getSessions(isLoadMore: true);
+    }
   }
 
   CheckChatUsecase checkChatUsecase;
@@ -72,50 +126,6 @@ class HomePageCubit extends Cubit<HomePageState> {
     );
   }
 
-  //! not used
-  // GetQuestionUsecase getQuestionsUsecase;
-  // GetQuestionsEntities? getQuestionsEntities;
-  // void getQuestions({required int questionId}) async {
-  //   // emit(PostQuestionsLoadingState());
-  //   var res = await getQuestionsUsecase.call(
-  //     parameter: GetQuestionsParameters(
-  //       questionId: questionId,
-  //     ),
-  //   );
-  //   res.fold(
-  //     (l) {
-  //       // emit(PostQuestionsErrorState(errorMessage: l.message));
-  //     },
-  //     (r) {
-  //       getQuestionsEntities = r;
-  //       // emit(PostQuestionsSuccessState());
-  //     },
-  //   );
-  // }
-
-  //! not used dashboard
-  // ChangeQuestionStatusUsecase changeQuestionStatusUsecase;
-  // ChangeQuestionStatusEntities? changeQuestionStatusEntities;
-  // void changeQuestionStatus() async {
-  //   emit(PostQuestionsLoadingState());
-  //   var res = await changeQuestionStatusUsecase.call(
-  //     parameter: ChangeQuestionStatusParameters(
-  //       status: "approved",
-  //       questionId: 4,
-  //     ),
-  //   );
-  //   res.fold(
-  //     (l) {
-  //       emit(PostQuestionsErrorState(errorMessage: l.message));
-  //     },
-  //     (r) {
-  //       changeQuestionStatusEntities = r;
-  //       emit(PostQuestionsSuccessState());
-  //     },
-  //   );
-  // }
-
-  //! not used
   GetProgramQuestionUsecase getProgramQuestionUsecase;
   GetProgramQuestionEntities? getProgramQuestionEntities;
 
@@ -156,5 +166,9 @@ class HomePageCubit extends Cubit<HomePageState> {
         emit(UpdateFcmTokenSuccessState());
       },
     );
+  }
+
+  void refreshSessions() {
+    getSessions(isLoadMore: false);
   }
 }

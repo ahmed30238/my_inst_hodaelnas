@@ -1,13 +1,11 @@
 import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
-
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/chat_model/get_messages_model.dart';
 import 'package:eazifly/data/models/chat_model/get_old_chats_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
-import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_model.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
@@ -339,7 +337,11 @@ class ChatsCubit extends Cubit<ChatsState> {
   // filled when the user click on the student item in the chat screen
   GetOldChatsParticipantModel? currentStudent;
   fillCurrentStudent(int index) {
-    currentStudent = getOldChatsEntities?.data?[index].participant1;
+    if (getOldChatsEntities?.data?[index].participant1?.type == "User") {
+      currentStudent = getOldChatsEntities?.data?[index].participant1;
+    } else {
+      currentStudent = getOldChatsEntities?.data?[index].participant2;
+    }
   }
 
   @override

@@ -74,7 +74,8 @@ import 'package:eazifly/domain/entities/update_session_assignment_entities.dart'
 abstract class BaseRepository {
   Future<Either<Failure, LoginEntities>> login(
       {required String email, required String password});
-  Future<Either<Failure, GetMySessionsEntity>> getMySession({String? date});
+  Future<Either<Failure, GetMySessionsEntity>> getMySession(
+      {String? date, required int perPage, required int currentPage});
   Future<Either<Failure, GetMyStudentsEntity>> getMyStudents();
   Future<Either<Failure, GetProgramEntities>> getPrograms(
       {required bool isFilter, String? title});

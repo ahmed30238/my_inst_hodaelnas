@@ -55,9 +55,7 @@ import "package:eazifly/domain/use_cases/update_profile_usecase.dart";
 import "package:eazifly/domain/use_cases/update_question_usecase.dart";
 import "package:eazifly/domain/use_cases/update_session_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/usecases.dart";
-import "package:eazifly/presentation/controller/chats/chats_cubit.dart";
 import "package:eazifly/presentation/controller/crash_test_controller/crashtest_cubit.dart";
-import "package:eazifly/presentation/controller/home_notification/home_notification_cubit.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:get_it/get_it.dart";
 
