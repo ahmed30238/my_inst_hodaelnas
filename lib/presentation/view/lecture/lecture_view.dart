@@ -47,8 +47,6 @@ class _LectureViewState extends State<LectureView>
     cubit = LectureCubit.get(context);
     // studentsCubit = StudentsCubit.get(context);
 
-    cubit.getSessionDetails(sessionId: widget.sessionId);
-
     cubit.initController(
         vsync: this,
         sessionId: widget.sessionId,
@@ -56,9 +54,21 @@ class _LectureViewState extends State<LectureView>
         programId: int.tryParse(
                 cubit.getSessionDetailsEntities?.data?.programId ?? "0") ??
             0);
+
     cubit.getCancelSessionReason();
 
     super.initState();
+    cubit.getSessionDetails(sessionId: widget.sessionId).then(
+      (value) {
+        cubit.fillUserId(cubit.usersList[cubit.userIndex].id ?? -1);
+        log("user id is ${cubit.usersList[cubit.userIndex].id ?? -1}");
+      },
+    );
+
+    // WidgetsBinding.instance.addPostFrameCallback(
+    //   (_) {
+    //   },
+    // );
   }
 
   Widget _buildTabContentWithState(int tabIndex) {
@@ -180,6 +190,10 @@ class _LectureViewState extends State<LectureView>
                             status: "ended",
                           );
                     } else {
+                      context.read<HomePageCubit>().changeSessionStatus(
+                            sessionId: widget.sessionId,
+                            status: "started",
+                          );
                       timeMessage = "الجلسة جارية الآن";
                     }
                   } else {
@@ -299,7 +313,7 @@ class _LectureViewState extends State<LectureView>
                                         "programId": int.tryParse(
                                             model?.programId ?? "0"),
                                         "sessionId": model?.id ?? 0,
-                                        "userId": model?.users?[0].id ?? 0,
+                                        "userId": cubit.userId,
                                       }),
                                   height: 42.h,
                                   color: MainColors.blueTextColor,
@@ -316,7 +330,9 @@ class _LectureViewState extends State<LectureView>
             builder: (context, state) {
               var model = cubit.getSessionDetailsEntities?.data;
               return StudentsChangeItem(
-                studentName: model?.users?[0].userName ?? "",
+                onNextTap: cubit.onNextUserTapped,
+                onPreviousTap: cubit.onPreviousUserTapped,
+                studentName: model?.users?[cubit.userIndex].userName ?? "",
                 allStudentLength: model?.users?.length ?? 0,
                 currentStudent: model?.users?.length ?? 0,
               );

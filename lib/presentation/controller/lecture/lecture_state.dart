@@ -2,6 +2,10 @@ abstract class LectureState {}
 
 class LectureInitial extends LectureState {}
 
+class DecrementUserIndexState extends LectureState {}
+
+class IncrementUserIndexState extends LectureState {}
+
 class TabIndexState extends LectureState {}
 
 class CancelReasonIndexState extends LectureState {}
@@ -53,6 +57,7 @@ class GetProgramQuizzesUsingProgramIdErrorState extends LectureState {
   final String errorMessage;
   GetProgramQuizzesUsingProgramIdErrorState({required this.errorMessage});
 }
+
 class GetSessionUsingProgramIdLoadingState extends LectureState {}
 
 class GetSessionUsingProgramIdSuccessState extends LectureState {}
@@ -61,6 +66,7 @@ class GetSessionUsingProgramIdErrorState extends LectureState {
   final String errorMessage;
   GetSessionUsingProgramIdErrorState({required this.errorMessage});
 }
+
 class GetUserFeedbackSuccesState extends LectureState {}
 
 class GetUserFeedbackErrorState extends LectureState {

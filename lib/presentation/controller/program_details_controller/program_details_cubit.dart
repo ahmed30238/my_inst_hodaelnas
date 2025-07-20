@@ -129,6 +129,7 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
   GetProgramDetailsUsecase getProgramDetailsUsecase;
   bool getProgramDetailsLoader = false;
   void getProgramDetails({required int programId}) async {
+    // getProgramQuizzesUsingProgramIdEntities.data.first.
     getProgramDetailsLoader = true;
     emit(FetProgramDetailsLoadingState());
     final res = await getProgramDetailsUsecase.call(
