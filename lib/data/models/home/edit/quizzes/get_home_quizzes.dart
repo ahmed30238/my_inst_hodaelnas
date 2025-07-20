@@ -33,7 +33,7 @@ class HomeGetQuizzesStudentModel extends HomeGetQuizzesStudentEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetHomeQuizzesLinksModel extends GetHomeQuizzesLinksEntity {
+class GetHomeQuizzesLinksModel extends LinksEntity {
   GetHomeQuizzesLinksModel();
 
   factory GetHomeQuizzesLinksModel.fromJson(Map<String, dynamic> json) =>
@@ -43,7 +43,7 @@ class GetHomeQuizzesLinksModel extends GetHomeQuizzesLinksEntity {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetHomeQuizzesMetaModel extends GetHomeQuizzesMetaEntity {
+class GetHomeQuizzesMetaModel extends MetaEntity {
   GetHomeQuizzesMetaModel();
 
   factory GetHomeQuizzesMetaModel.fromJson(Map<String, dynamic> json) =>

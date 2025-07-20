@@ -1,8 +1,14 @@
+import 'dart:developer';
+
 import 'package:eazifly/data/models/chat_model/check_chat_tojson.dart';
+import 'package:eazifly/data/models/home/change_session_status/change_session_status_tojson.dart';
+import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
+import 'package:eazifly/domain/entities/change_session_status_entity.dart';
 import 'package:eazifly/domain/entities/check_chat_entity.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
+import 'package:eazifly/domain/use_cases/change_session_status_usecase.dart';
 import 'package:eazifly/domain/use_cases/check_chat_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_my_sessions_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_question_usecase.dart';
@@ -17,7 +23,7 @@ class HomePageCubit extends Cubit<HomePageState> {
     required this.getProgramQuestionUsecase,
     required this.updateFcmTokenUsecase,
     required this.checkChatUsecase,
-    // required this.postCancelSessionUsecase,
+    required this.changeSessionStatusUsecase
   }) : super(HomePageInitial());
 
   static HomePageCubit get(context) => BlocProvider.of(context);
@@ -25,21 +31,73 @@ class HomePageCubit extends Cubit<HomePageState> {
   GetMySessionsUsecase getMySessionsUsecase;
   GetMySessionsEntity? model;
 
-  void getSessions() async {
-    emit(GetSessionsLoadingState());
+  int currentPage = 1;
+  final int perPage = 10;
+  List<GetMySessionsSessionsDatumModel> allSessions = [];
+  bool hasMoreData = true;
+  bool isLoadingMore = false;
 
-    var res =
-        await getMySessionsUsecase.call(parameter: GetMySessionsParameters());
+  void getSessions({bool isLoadMore = false}) async {
+    if (!isLoadMore) {
+      emit(GetSessionsLoadingState());
+      currentPage = 1;
+      allSessions.clear();
+      hasMoreData = true;
+    } else {
+      if (isLoadingMore || !hasMoreData) return;
+      isLoadingMore = true;
+      emit(GetSessionsLoadMoreState());
+    }
+
+    var res = await getMySessionsUsecase.call(
+        parameter: GetMySessionsParameters(
+      currentPage: currentPage,
+      perPage: perPage,
+    ));
 
     res.fold(
       (l) {
-        emit(GetSessionsErrorState(errorMessage: l.message));
+        isLoadingMore = false;
+        if (isLoadMore) {
+          emit(GetSessionsLoadMoreErrorState(errorMessage: l.message));
+        } else {
+          emit(GetSessionsErrorState(errorMessage: l.message));
+        }
       },
       (r) {
         model = r;
-        emit(GetSessionsSuccessState(getMySessionsEntities: r));
+        isLoadingMore = false;
+
+        if (r.data != null) {
+          if (isLoadMore) {
+            allSessions.addAll(r.data!);
+          } else {
+            allSessions = List.from(r.data!);
+          }
+        }
+
+        if (r.meta != null) {
+          hasMoreData = currentPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreData = (r.data?.length ?? 0) >= perPage;
+        }
+
+        currentPage++;
+
+        final updatedEntity = GetMySessionsEntity(
+          data: allSessions,
+          meta: r.meta,
+        );
+        log("length is ${allSessions.length}");
+        emit(GetSessionsSuccessState(getMySessionsEntities: updatedEntity));
       },
     );
+  }
+
+  void loadMoreSessions() {
+    if (hasMoreData && !isLoadingMore) {
+      getSessions(isLoadMore: true);
+    }
   }
 
   CheckChatUsecase checkChatUsecase;
@@ -72,50 +130,6 @@ class HomePageCubit extends Cubit<HomePageState> {
     );
   }
 
-  //! not used
-  // GetQuestionUsecase getQuestionsUsecase;
-  // GetQuestionsEntities? getQuestionsEntities;
-  // void getQuestions({required int questionId}) async {
-  //   // emit(PostQuestionsLoadingState());
-  //   var res = await getQuestionsUsecase.call(
-  //     parameter: GetQuestionsParameters(
-  //       questionId: questionId,
-  //     ),
-  //   );
-  //   res.fold(
-  //     (l) {
-  //       // emit(PostQuestionsErrorState(errorMessage: l.message));
-  //     },
-  //     (r) {
-  //       getQuestionsEntities = r;
-  //       // emit(PostQuestionsSuccessState());
-  //     },
-  //   );
-  // }
-
-  //! not used dashboard
-  // ChangeQuestionStatusUsecase changeQuestionStatusUsecase;
-  // ChangeQuestionStatusEntities? changeQuestionStatusEntities;
-  // void changeQuestionStatus() async {
-  //   emit(PostQuestionsLoadingState());
-  //   var res = await changeQuestionStatusUsecase.call(
-  //     parameter: ChangeQuestionStatusParameters(
-  //       status: "approved",
-  //       questionId: 4,
-  //     ),
-  //   );
-  //   res.fold(
-  //     (l) {
-  //       emit(PostQuestionsErrorState(errorMessage: l.message));
-  //     },
-  //     (r) {
-  //       changeQuestionStatusEntities = r;
-  //       emit(PostQuestionsSuccessState());
-  //     },
-  //   );
-  // }
-
-  //! not used
   GetProgramQuestionUsecase getProgramQuestionUsecase;
   GetProgramQuestionEntities? getProgramQuestionEntities;
 
@@ -154,6 +168,45 @@ class HomePageCubit extends Cubit<HomePageState> {
       (r) {
         updateFcmTokenEntity = r;
         emit(UpdateFcmTokenSuccessState());
+      },
+    );
+  }
+
+  void refreshSessions() {
+    getSessions(isLoadMore: false);
+  }
+
+
+    bool changeSessionStatusLoader = false;
+  ChangeSessionStatusEntity? changeSessionStatusEntity;
+  ChangeSessionStatusUsecase changeSessionStatusUsecase;
+
+  Future<void> changeSessionStatus({
+    required int sessionId,
+    required String status, // "started", "ended", إلخ...
+  }) async {
+    changeSessionStatusLoader = true;
+    emit(ChangeSessionStatusLoadingState()); // هتضيف state جديدة للـ loading
+
+    final result = await changeSessionStatusUsecase.call(
+      // أو usecase مخصص للتغيير لو عندك
+      parameter: ChangeSessionStatusParameters(
+        data: ChangeSessionStatusToJson(
+          sessionId: sessionId,
+          status: status,
+        ),
+      ),
+    );
+
+    result.fold(
+      (failure) {
+        changeSessionStatusLoader = false;
+        emit(ChangeSessionStatusErrorState(failure.message)); // state للـ error
+      },
+      (data) {
+        changeSessionStatusLoader = false;
+        changeSessionStatusEntity = data;
+        emit(ChangeSessionStatusSuccessState()); // state للـ success
       },
     );
   }

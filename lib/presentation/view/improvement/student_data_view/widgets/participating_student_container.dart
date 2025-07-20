@@ -6,6 +6,7 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/program_details_controller/program_details_cubit.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/nested_avatar_with_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ParticpatingStudentContainer extends StatelessWidget {
@@ -59,42 +60,44 @@ class ParticpatingStudentContainer extends StatelessWidget {
             ],
           ),
           12.ph,
-          cubit.getProgramDetailsLoader
-              ? const CircularProgressIndicator()
-              : () {
-                  final programData = cubit.getProgramDetailsEntities?.data;
-                  final studentCount = programData?.numberOfStudents ?? 0;
-                  final users = programData?.users ?? [];
+          BlocBuilder(
+            bloc: cubit,
+            builder: (context, state) => cubit.getProgramDetailsLoader
+                ? const CircularProgressIndicator()
+                : () {
+                    final programData = cubit.getProgramDetailsEntities?.data;
+                    final studentCount = programData?.numberOfStudents ?? 0;
+                    final users = programData?.users ?? [];
 
-                  if (studentCount == 0) {
-                    return const Text("لا يوجد طلاب");
-                  }
+                    if (studentCount == 0) {
+                      return const Text("لا يوجد طلاب");
+                    }
 
-                  if (studentCount == 1 && users.isNotEmpty) {
-                    return Row(
-                      children: [
-                        AvatarImage(
-                          imageUrl: users.first.image ?? "",
-                          height: 25.h,
-                          width: 25.w,
-                          shape: BoxShape.circle,
-                        ),
-                        Text(
-                          users.first.name ?? "طالب غير معروف",
-                          style: MainTextStyle.boldTextStyle(fontSize: 16),
-                        ),
-                      ],
+                    if (studentCount == 1 && users.isNotEmpty) {
+                      return Row(
+                        children: [
+                          AvatarImage(
+                            imageUrl: users.first.image ?? "",
+                            height: 25.h,
+                            width: 25.w,
+                            shape: BoxShape.circle,
+                          ),
+                          Text(
+                            users.first.name ?? "طالب غير معروف",
+                            style: MainTextStyle.boldTextStyle(fontSize: 16),
+                          ),
+                        ],
+                      );
+                    }
+                    return NestedAvatarWithText(
+                      studentCount: studentCount,
+                      studentImage: users
+                          .map((e) => e.image ?? "img")
+                          .where((image) => image.isNotEmpty)
+                          .toList(),
                     );
-                  }
-
-                  return NestedAvatarWithText(
-                    studentCount: studentCount,
-                    studentImage: users
-                        .map((e) => e.image ?? "")
-                        .where((image) => image.isNotEmpty)
-                        .toList(),
-                  );
-                }(),
+                  }(),
+          ),
         ],
       ),
     );

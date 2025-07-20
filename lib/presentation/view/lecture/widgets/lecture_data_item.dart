@@ -41,6 +41,7 @@ class LectureData extends StatelessWidget {
                 ),
               ),
               TextedContainer(
+                width: 120.w,
                 text: remainingTimeToLecture,
                 containerColor: MainColors.lightYellow,
                 maxLines: 1,

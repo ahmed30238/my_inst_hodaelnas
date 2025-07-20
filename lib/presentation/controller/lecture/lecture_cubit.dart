@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
+import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
@@ -47,6 +48,10 @@ class LectureCubit extends Cubit<LectureState> {
 
   static LectureCubit get(context) => BlocProvider.of(context);
   late TabController controller;
+  int userId = -1;
+  void fillUserId(int val) {
+    userId = val;
+  }
 
   void initController({
     required TickerProvider vsync,
@@ -84,7 +89,7 @@ class LectureCubit extends Cubit<LectureState> {
             case 5:
               // تاب الملاحظات - استدعاء getUserFeedBack من StudentsCubit
               getUserFeedBack(
-                  getSessionDetailsEntities?.data?.users?[0].id ?? 0);
+                  getSessionDetailsEntities?.data?.users?[userIndex].id ?? 0);
               break;
             default:
           }
@@ -284,7 +289,7 @@ class LectureCubit extends Cubit<LectureState> {
     );
   }
 
-  int cancelReasonIndex = 0;
+  int cancelReasonIndex = -1;
   changeCancelReasonIndex(int index) {
     cancelReasonIndex = index;
     emit(CancelReasonIndexState());
@@ -311,7 +316,30 @@ class LectureCubit extends Cubit<LectureState> {
   GetSessionDetailsEntities? getSessionDetailsEntities;
   GetSessionDetailsUsecase getSessionDetailsUsecase;
   bool getSessionDetailsLoading = false;
+  List<GetSessionDetailsUserModel> usersList = [];
+  int userIndex = 0;
+  void onNextUserTapped() {
+    if (userIndex < usersList.length - 1) {
+      userIndex++;
+      fillUserId(usersList[userIndex].id ?? -1);
+      log("can increment");
+    }
+    log("can't increment");
+    emit(IncrementUserIndexState());
+  }
+
+  void onPreviousUserTapped() {
+    if (userIndex > 0) {
+      userIndex--;
+      fillUserId(usersList[userIndex].id ?? -1);
+      log("can decrement");
+    }
+    log("can't decrement");
+    emit(DecrementUserIndexState());
+  }
+
   Future<void> getSessionDetails({required int sessionId}) async {
+    usersList = [];
     log("started");
     getSessionDetailsLoading = true;
     emit(GetSessionDetailsLoadingState());
@@ -325,6 +353,8 @@ class LectureCubit extends Cubit<LectureState> {
       },
       (r) {
         getSessionDetailsEntities = r;
+        usersList.addAll(r.data?.users ?? []);
+        log("name is ${usersList.first.userName} length is ${usersList.length}");
         log("right");
         getSessionDetailsLoading = false;
         emit(GetSessionDetailsSuccessState());
@@ -334,10 +364,16 @@ class LectureCubit extends Cubit<LectureState> {
 
   PostCancelSessionEntities? postCancelSessionEntities;
   PostCancelSessionUsecase postCancelSessionUsecase;
-  postCancelSession() async {
+  postCancelSession(int sessionId, BuildContext context) async {
+    if (getCancelSessionReasonEntities?.data?.isEmpty == true ||
+        cancelReasonIndex == -1) {
+      delightfulToast(
+          message: "يجب اختيار سبب الغاء المحاضرة", context: context);
+      return;
+    }
     PostCancelSessionToJson data = PostCancelSessionToJson(
       instructorId: loginData?.id ?? -1,
-      meetingSessionId: 1,
+      meetingSessionId: sessionId,
       reasonId:
           getCancelSessionReasonEntities?.data?[cancelReasonIndex].id ?? -1,
     );

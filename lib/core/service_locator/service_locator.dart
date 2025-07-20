@@ -6,6 +6,7 @@ import "package:eazifly/domain/use_cases/assign_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/assign_users_to_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/change_password_usecase.dart";
 import "package:eazifly/domain/use_cases/change_question_status_usecase.dart";
+import "package:eazifly/domain/use_cases/change_session_status_usecase.dart";
 import "package:eazifly/domain/use_cases/check_chat_usecase.dart";
 import "package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart";
 import "package:eazifly/domain/use_cases/get_assignment_details_usecase.dart";
@@ -55,9 +56,7 @@ import "package:eazifly/domain/use_cases/update_profile_usecase.dart";
 import "package:eazifly/domain/use_cases/update_question_usecase.dart";
 import "package:eazifly/domain/use_cases/update_session_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/usecases.dart";
-import "package:eazifly/presentation/controller/chats/chats_cubit.dart";
 import "package:eazifly/presentation/controller/crash_test_controller/crashtest_cubit.dart";
-import "package:eazifly/presentation/controller/home_notification/home_notification_cubit.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:get_it/get_it.dart";
 
@@ -69,6 +68,7 @@ class ServiceLocator {
     sl.registerLazySingleton<BaseRepository>(
         () => Repositroy(baseRemoteDataSource: sl()));
     sl.registerLazySingleton(() => LoginUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => ChangeSessionStatusUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetMySessionsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetMyStudentsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetProgramsUseCase(baseRepository: sl()));
@@ -178,45 +178,3 @@ class ServiceLocator {
     // );
   }
 }
-
-final useCases = [
-  LoginUsecase,
-  GetMySessionsUsecase,
-  GetMyStudentsUsecase,
-  GetProgramsUseCase,
-  ShowUserProfileUsecase,
-  GetUserFeedbackUsecase,
-  GetQuestionUsecase,
-  PostQuestionUsecase,
-  ChangeQuestionStatusUsecase,
-  GetProgramQuestionUsecase,
-  UpdateQuestionUsecase,
-  PostQuizUsecase,
-  RegenerateQuizUsecase,
-  GetUserAssignmentUsecase,
-  GetSessionAssignmentUsecase,
-  PostSessionAssignmentUsecase,
-  PostCancelSessionUsecase,
-  UpdateSessionAssignmentUsecase,
-  GetUserSessionsUsecase,
-  GetHomeQuizzesUsecase,
-  GetQuizUsecase,
-  GetSessionsUsingProgramIdUsecase,
-  GetProgramQuizzesUsingProgramIdUsecase,
-  GetUserQuizzesUsecase,
-  GetStudentAssignmentUsecase,
-  DestroyAvailabilityTimeUsecase,
-  InstructorAvailabilityUsecase,
-  GetProgramDetailsUsecase,
-  GetCancelSessionReasonUsecase,
-  GetMyRequestsUsecase,
-  PostWithdrawRequestUsecase,
-  MakeFeedbackReadUsecase,
-  GetAvalabilityUsecase,
-  UpdateFcmTokenUsecase,
-  PostQuizWithNewQuestionUsecase,
-  GetAssignmentDetailsUsecase,
-  GetLatestNotificationUsecase,
-  GetMessagesUsecase,
-  SendMessagesUsecase,
-];

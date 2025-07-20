@@ -9,13 +9,16 @@ import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class CancelSessionBottomSheetWidget extends StatelessWidget {
   const CancelSessionBottomSheetWidget({
     super.key,
     required this.cubit,
+    required this.sessionId,
   });
 
   final LectureCubit cubit;
+  final int sessionId;
 
   @override
   Widget build(BuildContext context) {
@@ -35,18 +38,15 @@ class CancelSessionBottomSheetWidget extends StatelessWidget {
           Expanded(
             child: BlocBuilder(
               bloc: cubit,
-              builder: (context, state) =>
-                  ListView.separated(
+              builder: (context, state) => ListView.separated(
                 padding: EdgeInsets.symmetric(
                   horizontal: 16.w,
                 ),
                 itemBuilder: (context, index) {
-                  var reason = cubit
-                      .getCancelSessionReasonEntities
-                      ?.data?[index];
+                  var reason =
+                      cubit.getCancelSessionReasonEntities?.data?[index];
                   return CancelReasonItem(
-                    isSelected: index ==
-                        cubit.cancelReasonIndex,
+                    isSelected: index == cubit.cancelReasonIndex,
                     onTap: () {
                       cubit.changeCancelReasonIndex(
                         index,
@@ -55,13 +55,9 @@ class CancelSessionBottomSheetWidget extends StatelessWidget {
                     reason: reason?.title ?? "",
                   );
                 },
-                separatorBuilder: (context, index) =>
-                    16.ph,
-                itemCount: cubit
-                        .getCancelSessionReasonEntities
-                        ?.data
-                        ?.length ??
-                    -1,
+                separatorBuilder: (context, index) => 16.ph,
+                itemCount:
+                    cubit.getCancelSessionReasonEntities?.data?.length ?? -1,
               ),
             ),
           ),
@@ -69,7 +65,7 @@ class CancelSessionBottomSheetWidget extends StatelessWidget {
             text: "تقديم طلب",
             radius: 16.r,
             onPressed: () {
-              cubit.postCancelSession();
+              cubit.postCancelSession(sessionId, context);
               back(context);
             },
             color: MainColors.blueTextColor,

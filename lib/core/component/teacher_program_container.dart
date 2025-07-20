@@ -1,3 +1,4 @@
+import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/component/image_conainer.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
@@ -71,10 +72,10 @@ class TeacherProgramContainer extends StatelessWidget {
                   child: Row(
                     children: [
                       // 12.ph,
-                      ImageContainer(
-                        image: pogram?.image,
-                        containerHeight: 32.h,
-                        containerWidth: 48.w,
+                      AvatarImage(
+                        imageUrl: pogram?.image,
+                        height: 32.h,
+                        width: 48.w,
                       ),
                       8.pw,
                       Text(

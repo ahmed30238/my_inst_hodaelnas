@@ -86,7 +86,7 @@ class HomeGetQuizzesStudentEntities {
   });
 }
 
-class GetHomeQuizzesMetaEntity {
+class MetaEntity {
   @JsonKey(name: "current_page")
   int? currentPage;
   @JsonKey(name: "last_page")
@@ -95,7 +95,7 @@ class GetHomeQuizzesMetaEntity {
   int? perPage;
   @JsonKey(name: "total")
   int? total;
-  GetHomeQuizzesMetaEntity({
+  MetaEntity({
     this.currentPage,
     this.lastPage,
     this.perPage,
@@ -103,6 +103,6 @@ class GetHomeQuizzesMetaEntity {
   });
 }
 
-class GetHomeQuizzesLinksEntity {
-  GetHomeQuizzesLinksEntity();
+class LinksEntity {
+  LinksEntity();
 }

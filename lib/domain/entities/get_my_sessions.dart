@@ -1,7 +1,7 @@
-import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:json_annotation/json_annotation.dart';
 
-
+import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
 class GetMySessionsEntity {
   @JsonKey(name: "data")
   List<GetMySessionsSessionsDatumModel>? data;
@@ -9,11 +9,15 @@ class GetMySessionsEntity {
   int? status;
   @JsonKey(name: "message")
   String? message;
+  GetMySessionsMetaModel? meta;
+  GetMySessionsLinksModel? links;
 
   GetMySessionsEntity({
     this.data,
     this.status,
     this.message,
+    this.meta,
+    this.links,
   });
 }
 
