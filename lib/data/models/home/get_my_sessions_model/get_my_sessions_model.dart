@@ -26,7 +26,7 @@ class GetMySessionsSessionsDatumModel extends GetMySessionsSessionsDatum {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetMySessionsStatusModel extends GetMySessionsStatus {
+class GetMySessionsStatusModel extends GeneralStatusEntity {
   GetMySessionsStatusModel();
 
   factory GetMySessionsStatusModel.fromJson(Map<String, dynamic> json) =>

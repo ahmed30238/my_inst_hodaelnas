@@ -34,7 +34,7 @@ class ChangeSessionStatusUserModel extends ChangeSessionStatusUserEntity {
   Map<String, dynamic> toJson() => _$ChangeSessionStatusUserModelToJson(this);
 }
 @JsonSerializable(explicitToJson: true)
-class ChangeSessionStatusStatusModel extends GetMySessionsStatus {
+class ChangeSessionStatusStatusModel extends GeneralStatusEntity {
   ChangeSessionStatusStatusModel();
 
   factory ChangeSessionStatusStatusModel.fromJson(Map<String, dynamic> json) =>

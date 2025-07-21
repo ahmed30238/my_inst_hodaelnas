@@ -39,7 +39,7 @@ class _ViewAllStudentsState extends State<ViewAllStudents> {
           bloc: cubit,
           builder: (context, state) => CustomAppBar(
             leadingCustomWidth: 80.w,
-            mainTitle: "الرياضيات للصف السادس الإبتدائي",
+            mainTitle: cubit.getProgramDetailsEntities?.data?.title ?? "",
             leadingText: "عودة",
             isCenterTitle: true,
             onLeadinTap: () => back(context),
@@ -78,7 +78,7 @@ class _ViewAllStudentsState extends State<ViewAllStudents> {
                   var student = studentList[index];
                   return StudentItem(
                     age: "${student.age} عام",
-                    image: student.image ?? "",
+                    image: "${student.image}",
                     name: "${student.firstName} ${student.lastName}",
                     nextDate: "",
                   );

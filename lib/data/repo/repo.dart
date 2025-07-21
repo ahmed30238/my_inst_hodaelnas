@@ -15,6 +15,7 @@ import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.
 import 'package:eazifly/data/models/details/get_session_assignments_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/details/get_session_reports_model.dart';
+import 'package:eazifly/data/models/details/get_user_reports_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_tojson.dart';
@@ -773,6 +774,17 @@ class Repositroy extends BaseRepository {
   Future<Either<Failure, CheckChatEntity>> checkChat(
       {required CheckChatTojson data}) async {
     final result = await baseRemoteDataSource.checkChat(data: data);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetUserReportsModel>> getUserReports(
+      {required int userId}) async {
+    final result = await baseRemoteDataSource.getUserReports(userId: userId);
     try {
       return Right(result);
     } on ServerException catch (e) {

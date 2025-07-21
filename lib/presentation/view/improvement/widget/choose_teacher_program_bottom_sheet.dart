@@ -77,7 +77,13 @@ class ChooseTeacherProgramBottomSheet extends StatelessWidget {
               radius: 16.r,
               text: "عرض",
               onPressed: () {
-                Navigator.pushNamed(context, RoutePaths.studentDataViewPath);
+                Navigator.pushNamed(
+                  context,
+                  RoutePaths.studentDataViewPath,
+                  arguments: {
+                    "programId": 1,
+                  },
+                );
               },
             ),
             48.ph,

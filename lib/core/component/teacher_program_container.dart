@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TeacherProgramContainer extends StatelessWidget {
-  final GetProgramEntities? model;
+  final GetProgramsEntity? model;
   final double? width;
   final VoidCallback onTap;
   final double? elevation;
@@ -29,12 +29,13 @@ class TeacherProgramContainer extends StatelessWidget {
     var teacherProgramDetailsList = [
       TeacherProgramDetailsModel(
         title: "عدد الطلاب",
-        subTitle: "${model?.data?[index].limitUsers} طالب",
+        subTitle: "${model?.data?[index].numberOfStudents} طالب",
         icon: MyImages.peopleColored,
       ),
       TeacherProgramDetailsModel(
-        title: "سعر الساعة ",
-        subTitle: "${model?.data?[index].currentSubscription} ج.م",
+        title: "سعر الاشتراك ",
+        subTitle:
+            "${model?.data?[index].price} ${model?.data?[index].currency?.replaceAll(" ", ".")}",
         icon: MyImages.cash,
       ),
       TeacherProgramDetailsModel(

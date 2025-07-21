@@ -12,7 +12,7 @@ class ProgramsCubit extends Cubit<ProgramsState> {
 
   static ProgramsCubit get(context) => BlocProvider.of(context);
   final TextEditingController searchController = TextEditingController();
-  GetProgramEntities? getProgramEntities;
+  GetProgramsEntity? getProgramEntities;
   GetProgramsUseCase getProgramsUseCase;
   bool getProgramsLoader = false;
   void getPrograms({

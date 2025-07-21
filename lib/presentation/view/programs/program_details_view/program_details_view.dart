@@ -41,7 +41,6 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
 
   @override
   Widget build(BuildContext context) {
-    ProgramDetailsCubit cubit = ProgramDetailsCubit.get(context);
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),

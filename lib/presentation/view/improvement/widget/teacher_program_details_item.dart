@@ -10,7 +10,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class TeacherProgramDetailsItem extends StatelessWidget {
   final TeacherProgramDetailsModel model;
-  final GetProgramEntities? dataModel;
+  final GetProgramsEntity? dataModel;
   final int index;
   final int listIndex;
   const TeacherProgramDetailsItem({
@@ -38,7 +38,9 @@ class TeacherProgramDetailsItem extends StatelessWidget {
           4.ph,
           index == 2
               ? ProgramStatusWidget(
-                  state: "${dataModel?.data?[listIndex].sessionType}")
+                  state: "${dataModel?.data?[listIndex].status?.key}",
+                  label: dataModel?.data?[listIndex].status?.label ?? "",
+                )
               : Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -71,42 +73,44 @@ class ProgramStatusWidget extends StatelessWidget {
   const ProgramStatusWidget({
     super.key,
     required this.state,
+    required this.label,
   });
   final String state;
+  final String label;
   @override
   Widget build(BuildContext context) {
     switch (state) {
-      case "live":
-        return TextedContainer(
-          width: 65.w,
-          height: 26.h,
-          radius: 55.r,
-          text: "حاليا",
-          containerColor: MainColors.lightgreenColor,
-          textColor: MainColors.greenTeal,
-          fontSize: 12,
-        );
-      case "completed":
-        return TextedContainer(
-          width: 65.w,
-          height: 26.h,
-          radius: 55.r,
-          text: "مكتمل",
-          containerColor: MainColors.lightgreenColor,
-          textColor: MainColors.greenTeal,
-          fontSize: 12,
-        );
+    case "archived":
+    return TextedContainer(
+      width: 65.w,
+      height: 26.h,
+      radius: 55.r,
+      text: label,
+      containerColor: MainColors.lightYellow,
+      textColor: MainColors.yellow,
+      fontSize: 12,
+    );
+    // case "completed":
+    //   return TextedContainer(
+    //     width: 65.w,
+    //     height: 26.h,
+    //     radius: 55.r,
+    //     text: "مكتمل",
+    //     containerColor: MainColors.lightgreenColor,
+    //     textColor: MainColors.greenTeal,
+    //     fontSize: 12,
+    //   );
 
-      default:
-        return TextedContainer(
-          width: 65.w,
-          height: 26.h,
-          radius: 55.r,
-          text: "مشكلة",
-          containerColor: MainColors.lightgreenColor,
-          textColor: MainColors.greenTeal,
-          fontSize: 12,
-        );
+    default:
+      return TextedContainer(
+        width: 65.w,
+        height: 26.h,
+        radius: 55.r,
+        text: "مشكلة",
+        containerColor: MainColors.lightgreenColor,
+        textColor: MainColors.greenTeal,
+        fontSize: 12,
+      );
     }
   }
 }

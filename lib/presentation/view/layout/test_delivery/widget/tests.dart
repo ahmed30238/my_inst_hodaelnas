@@ -97,7 +97,7 @@ class _TestScreenState extends State<TestScreen> {
                   onTap: () {
                     if (mounted) {
                       Navigator.pushNamed(
-                        arguments: {"cubit": cubit, "quizId": quiz.id},
+                        arguments: {"quizId": quiz.id},
                         context,
                         RoutePaths.examViewPath,
                       );

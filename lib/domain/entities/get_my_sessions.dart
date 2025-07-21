@@ -75,7 +75,7 @@ class GetMySessionsSessionsDatum {
   });
 }
 
-class GetMySessionsStatus {
+class GeneralStatusEntity {
   @JsonKey(name: "label")
   String? label;
   @JsonKey(name: "color")
@@ -83,7 +83,7 @@ class GetMySessionsStatus {
   @JsonKey(name: "key")
   String? key;
 
-  GetMySessionsStatus({
+  GeneralStatusEntity({
     this.label,
     this.color,
     this.key,

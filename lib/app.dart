@@ -13,6 +13,7 @@ import 'package:eazifly/presentation/controller/layout/layout_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
+import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -32,6 +33,7 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => ApplanuageCubit()..getAppLang()),
+        BlocProvider.value(value: sl<TestsAndDeliveryCubit>(),),
         BlocProvider(create: (context) => LayoutCubit()),
         BlocProvider(
           create: (context) => ChatsCubit(

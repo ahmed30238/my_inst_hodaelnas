@@ -13,6 +13,8 @@ class EndPoints {
   static const changePassword = "change/password";
   static const checkChat = "check/chat";
   static const updateProfile = "update/profile";
+  static String getUserReports({required int userId}) =>
+      "get/user/reports/$userId";
   static const getRequestToCancelSession = "get/requests/cancel/session";
   static String getSessionAssignments({required int sessionId}) =>
       "get/session/assignment/show/$sessionId";

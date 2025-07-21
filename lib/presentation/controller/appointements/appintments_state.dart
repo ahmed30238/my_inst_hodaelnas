@@ -8,6 +8,14 @@ class AppintmentsInitial extends AppintmentsState {}
 
 class ChangeCalIndexState extends AppintmentsState {}
 
+class GetSessionsLoadMoreState extends AppintmentsState {}
+
+class GetSessionsLoadMoreErrorState extends AppintmentsState {
+  final String errorMessage;
+
+  GetSessionsLoadMoreErrorState({required this.errorMessage});
+}
+
 class GetSessionsSuccessState extends AppintmentsState {
   final GetMySessionsEntity getMySessionsEntities;
   final bool hasMoreData;
@@ -17,6 +25,7 @@ class GetSessionsSuccessState extends AppintmentsState {
     this.hasMoreData = false,
   });
 }
+
 class GetSessionsErrorState extends AppintmentsState {
   final String error;
 
