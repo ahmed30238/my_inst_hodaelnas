@@ -157,14 +157,7 @@ class ServiceLocator {
     sl.registerLazySingleton(
         () => GetSessionReportsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => CheckChatUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(
-      () => TestsAndDeliveryCubit(
-        getAssignmentDetailsUsecase: sl(),
-        getHomeQuizzesUsecase: sl(),
-        getQuizUsecase: sl(),
-        getUserAssignmentUsecase: sl(),
-      ),
-    );
+
 
     //! Firebase Crashlytics
     sl.registerLazySingleton(() => FirebaseCrashlytics.instance);
@@ -188,5 +181,13 @@ class ServiceLocator {
     //     readNotificationUsecase: sl(),
     //   ),
     // );
+        sl.registerLazySingleton(
+      () => TestsAndDeliveryCubit(
+        getAssignmentDetailsUsecase: sl(),
+        getHomeQuizzesUsecase: sl(),
+        getQuizUsecase: sl(),
+        getUserAssignmentUsecase: sl(),
+      ),
+    );
   }
 }
