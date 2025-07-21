@@ -13,7 +13,7 @@ class ExamBodyWidget extends StatelessWidget {
   final List<String> title;
   final List<String> subTitle;
   final List<String> state;
-
+  final VoidCallback onItemTap;
   // final GetUserQuizzesEntities model;
   final double? separatorPadding;
 
@@ -24,7 +24,7 @@ class ExamBodyWidget extends StatelessWidget {
     required this.title,
     required this.subTitle,
     required this.state,
-    this.separatorPadding,
+    this.separatorPadding, required this.onItemTap,
   });
 
   @override
@@ -61,21 +61,24 @@ class ExamBodyWidget extends StatelessWidget {
       itemCount: safeLength,
       itemBuilder: (context, index) {
         // final quiz = quizzes[index];
-        return Column(
-          children: [
-            CustomListTile(
-              onTap: () {},
-              iconContainerColor: MainColors.white,
-              title: title[index],
-              subTitle: subTitle[index],
-              trailing: ExamBodyCustomTrailing(
-                statusString: state[index],
-                isNewStudent: index == 0,
+        return GestureDetector(
+          onTap: onItemTap,
+          child: Column(
+            children: [
+              CustomListTile(
+                onTap: () {},
+                iconContainerColor: MainColors.white,
+                title: title[index],
+                subTitle: subTitle[index],
+                trailing: ExamBodyCustomTrailing(
+                  statusString: state[index],
+                  isNewStudent: index == 0,
+                ),
+                icon: MyImages.drawerSett,
               ),
-              icon: MyImages.drawerSett,
-            ),
-            if (index == safeLength - 1) SizedBox(height: 16.h),
-          ],
+              if (index == safeLength - 1) SizedBox(height: 16.h),
+            ],
+          ),
         );
       },
       separatorBuilder: (context, index) => SizedBox(

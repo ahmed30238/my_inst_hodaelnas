@@ -2,8 +2,10 @@ import 'dart:developer';
 
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
+import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
+import 'package:eazifly/presentation/controller/layout/layout_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -60,15 +62,23 @@ class PublishButton extends StatelessWidget {
                           log("$isEqual");
                         }
                       }
-                    : () {
-                        // TODO
-                        // Future.delayed(
-                        //   Duration(
-                        //     milliseconds: 300,
-                        //   ),
-                        //   () =>
-                        // );
-                      },
+                    : cubit.assignUsersToQuizLoader
+                        ? () {}
+                        : () async {
+                            if (cubit.selectedUsersIds.isNotEmpty) {
+                              await cubit.assignUsersToQuiz(context);
+                            } else {
+                              delightfulToast(
+                                  message: "يرجي اختيار احد الطلاب",
+                                  context: context);
+                            }
+                            context.read<LayoutCubit>().changeIndex(1);
+                            Future.delayed(const Duration(milliseconds: 100),
+                                () {
+                              Navigator.pushReplacementNamed(
+                                  context, RoutePaths.layoutPath);
+                            });
+                          },
 
             //  cubit.postQuestionLoader
             //     ? () {}

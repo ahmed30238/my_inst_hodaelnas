@@ -26,7 +26,7 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
     final cubit = CreateTestFromBeginningCubit.get(context);
 
     // استبدل القائمة الثابتة بقائمة قابلة للتعديل
-    _initializeOptionsIndex(cubit, questionIndex);
+    // _initializeOptionsIndex(cubit, questionIndex);
 
     switch (qtype) {
       case "سؤال مقالي":
@@ -38,18 +38,18 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
         );
 
       case "صح و خطأ":
-        _ensureTrueFalseControllers(cubit, questionIndex);
+        // _ensureTrueFalseControllers(cubit, questionIndex);
         return ListView.separated(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           separatorBuilder: (context, index) => 8.ph,
           itemBuilder: (context, index) {
-            final isSelected = index == cubit.optionsIndex[questionIndex];
+            final isSelected =
+                index == cubit.trueFalseOptionsIndex[questionIndex];
             return InkWell(
-              onTap: () =>
-                  cubit.changeTrueFalseQuestionIndex(index, questionIndex),
+              onTap: () => cubit.changeTrueFalseQuestionIndex(index,
+                  qIndex: questionIndex),
               child: MultipleChoiceWidget(
-                
                 validator: (v) => v?.isEmpty ?? true ? "مطلوب" : null,
                 controller: cubit.trueFalseOptionsControllers[questionIndex]
                     [index],
@@ -62,24 +62,41 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
         );
 
       case "إختيار من متعدد":
-        return ListView.separated(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          separatorBuilder: (context, index) => 8.ph,
-          itemBuilder: (context, index) {
-           bool isSelcted = index == cubit.multiOptionsIndex[questionIndex];
-            return GestureDetector(
-              onTap: () => cubit.changeMultiOptionIndex(index,qIndex: questionIndex),
-              child: MultipleChoiceWidget(
-                enabled: true,
-                validator: customValidation,
-                controller: cubit.multipleChoicesControllers[questionIndex][index],
-                symbol: answersSymbols[index],
-                isSelected: isSelcted,
-              ),
-            );
-          },
-          itemCount: 4,
+        return Column(
+          children: [
+            ListView.separated(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              separatorBuilder: (context, index) => 8.ph,
+              itemBuilder: (context, index) {
+                bool isSelcted =
+                    index == cubit.multiOptionsIndex[questionIndex];
+                return GestureDetector(
+                  onTap: () => cubit.changeMultiOptionIndex(index,
+                      qIndex: questionIndex),
+                  child: MultipleChoiceWidget(
+                    enabled: true,
+                    validator: customValidation,
+                    controller: cubit.multipleChoicesControllers[questionIndex]
+                        [index],
+                    symbol: answersSymbols[index],
+                    isSelected: isSelcted,
+                  ),
+                );
+              },
+              itemCount: 4,
+            ),
+            // GestureDetector(
+            //   onTap: () => cubit.incrementMultipleChoice(questionIndex),
+            //   child: Text(
+            //     "إضافة اختيار اخر",
+            //     style: MainTextStyle.boldTextStyle(
+            //       fontSize: 12,
+            //       color: MainColors.blueTextColor
+            //     ),
+            //   ),
+            // ),
+          ],
         );
 
       default:
@@ -88,29 +105,29 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
   }
 
   // دالة لتهيئة optionsIndex بطريقة آمنة
-  void _initializeOptionsIndex(
-      CreateTestFromBeginningCubit cubit, int questionIndex) {
-    if (cubit.optionsIndex.isEmpty) {
-      cubit.optionsIndex = List.filled(questionIndex + 1, 0);
-    } else if (cubit.optionsIndex.length <= questionIndex) {
-      cubit.optionsIndex = List.from(cubit.optionsIndex)
-        ..addAll(List.filled(questionIndex - cubit.optionsIndex.length + 1, 0));
-    }
-  }
+  // void _initializeOptionsIndex(
+  //     CreateTestFromBeginningCubit cubit, int questionIndex) {
+  //   if (cubit.trueFalseOptionsIndex.isEmpty) {
+  //     cubit.trueFalseOptionsIndex = List.filled(questionIndex + 1, 0);
+  //   } else if (cubit.trueFalseOptionsIndex.length <= questionIndex) {
+  //     cubit.trueFalseOptionsIndex = List.from(cubit.trueFalseOptionsIndex)
+  //       ..addAll(List.filled(questionIndex - cubit.trueFalseOptionsIndex.length + 1, 0));
+  //   }
+  // }
 
-  // دالة للتأكد من وجود وحدات تحكم كافية
-  void _ensureTrueFalseControllers(
-      CreateTestFromBeginningCubit cubit, int questionIndex) {
-    if (cubit.trueFalseOptionsControllers.length <= questionIndex) {
-      cubit.trueFalseOptionsControllers =
-          List.from(cubit.trueFalseOptionsControllers)
-            ..add(
-              List.generate(
-                2,
-                (index) =>
-                    TextEditingController(text: index == 0 ? "صح" : "خطأ"),
-              ),
-            );
-    }
-  }
+  // // دالة للتأكد من وجود وحدات تحكم كافية
+  // void _ensureTrueFalseControllers(
+  //     CreateTestFromBeginningCubit cubit, int questionIndex) {
+  //   if (cubit.trueFalseOptionsControllers.length <= questionIndex) {
+  //     cubit.trueFalseOptionsControllers =
+  //         List.from(cubit.trueFalseOptionsControllers)
+  //           ..add(
+  //             List.generate(
+  //               2,
+  //               (index) =>
+  //                   TextEditingController(text: index == 0 ? "صح" : "خطأ"),
+  //             ),
+  //           );
+  //   }
+  // }
 }

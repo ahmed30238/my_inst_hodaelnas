@@ -7,10 +7,12 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
+import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
@@ -195,6 +197,14 @@ class _StudentTabViews extends StatelessWidget {
         return cubit.getQuizzesLoader
             ? const ExamBodyShimmerList()
             : ExamBodyWidget(
+                onItemTap: () => Navigator.pushNamed(
+                  context,
+                  RoutePaths.examViewPath,
+                  arguments: {
+                    "cubit": context.read<TestsAndDeliveryCubit>(),
+                    "quizId" : cubit.getUserQuizzesEntities?.data?.first.id
+                  }
+                ),
                 listLength: cubit.getUserQuizzesEntities?.data?.length ?? 0,
                 state: (cubit.getUserQuizzesEntities?.data
                         ?.map((e) => e.level ?? "")

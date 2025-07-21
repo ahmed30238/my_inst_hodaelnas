@@ -105,76 +105,97 @@ class _ReportFormBodyState extends State<ReportFormBody> {
         //   formfieldHintText: 'مثال :',
         // ),
         // const Spacer(),
-        CustomElevatedButton(
-          color: MainColors.blueTextColor,
-          width: 343.w,
-          height: 48.h,
-          radius: 16.r,
-          text: "التالي",
-          onPressed: () async {
-            await cubit.postSessionReport(
-              programId: widget.programId,
-              sessionId: widget.sessionId,
-              userId: widget.userId,
-            );
-            showModalSheet(
-              isFixedSize: true,
-              minHeight: 161.h,
-              maxHeight: 162.h,
-              context,
-              widget: CustomBottomSheetDesign(
-                height: 161.h,
-                widget: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    24.ph,
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 24.w),
-                      child: Text(
-                        "هل تريد إنشاء تسليم ؟",
-                        style: MainTextStyle.boldTextStyle(
-                            fontSize: 14, color: MainColors.blackText),
-                      ),
-                    ),
-                    12.ph,
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CustomElevatedButton(
-                          color: MainColors.blueTextColor,
-                          radius: 16.r,
-                          width: 167.5.w,
-                          text: "نعم",
-                          onPressed: () {
-                            back(context);
-                            cubit.incrementStepperIndex(
-                                // noAssignment: true,
-                                );
-                          },
-                        ),
-                        8.pw,
-                        CustomElevatedButton(
-                          color: MainColors.blueTextColor,
-                          radius: 16.r,
-                          width: 167.5.w,
-                          text: "لا",
-                          onPressed: () {
-                            back(context);
-                            cubit.incrementStepperIndex(
-                              noAssignment: true,
-                            );
-                          },
-                        ),
-                      ],
-                    )
-                  ],
-                ),
-              ),
-            );
-          },
+        BlocBuilder(
+          bloc: cubit,
+          builder: (context, state) => CustomElevatedButton(
+              color: MainColors.blueTextColor,
+              width: 343.w,
+              height: 48.h,
+              radius: 16.r,
+              text: "التالي",
+              onPressed: cubit.postSessionReportLoader
+                  ? () {}
+                  : () async {
+                      await cubit
+                          .postSessionReport(
+                        programId: widget.programId,
+                        sessionId: widget.sessionId,
+                        userId: widget.userId,
+                        context: context,
+                      )
+                          .then(
+                        (value) {
+                          postAssignmentOptionModalSheet(
+                            context,
+                            cubit,
+                          );
+                        },
+                      );
+                    },
+              child: cubit.postSessionReportLoader
+                  ? const CircularProgressIndicator.adaptive()
+                  : null),
         ),
         32.ph,
       ],
     );
   }
+}
+
+Future<dynamic> postAssignmentOptionModalSheet(
+    BuildContext context, LecturereportCubit cubit) {
+  return showModalSheet(
+    isFixedSize: true,
+    minHeight: 161.h,
+    maxHeight: 162.h,
+    context,
+    widget: CustomBottomSheetDesign(
+      height: 161.h,
+      widget: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          24.ph,
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            child: Text(
+              "هل تريد إنشاء تسليم ؟",
+              style: MainTextStyle.boldTextStyle(
+                  fontSize: 14, color: MainColors.blackText),
+            ),
+          ),
+          12.ph,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CustomElevatedButton(
+                color: MainColors.blueTextColor,
+                radius: 16.r,
+                width: 167.5.w,
+                text: "نعم",
+                onPressed: () {
+                  back(context);
+                  cubit.incrementStepperIndex(
+                      // noAssignment: true,
+                      );
+                },
+              ),
+              8.pw,
+              CustomElevatedButton(
+                color: MainColors.blueTextColor,
+                radius: 16.r,
+                width: 167.5.w,
+                text: "لا",
+                onPressed: () {
+                  back(context);
+                  cubit.incrementStepperIndex(
+                    noAssignment: true,
+                  );
+                },
+              ),
+            ],
+          )
+        ],
+      ),
+    ),
+  );
 }
