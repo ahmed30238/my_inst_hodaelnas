@@ -112,19 +112,6 @@ class _ChooseStudensBodyState extends State<ChooseStudensBody> {
             ],
           ),
         ),
-        8.ph,
-        // Padding(
-        //   padding: EdgeInsets.symmetric(horizontal: 16.w),
-        //   child: CustomElevatedButton(
-        //     height: 48.h,
-        //     text: "نشر",
-        //     onPressed: () {
-        
-        //     },
-        //     radius: 16.r,
-        //     color: MainColors.blueTextColor,
-        //   ),
-        // ),
         32.ph
       ],
     );

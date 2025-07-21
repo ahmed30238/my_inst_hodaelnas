@@ -79,30 +79,6 @@ class PublishButton extends StatelessWidget {
                                   context, RoutePaths.layoutPath);
                             });
                           },
-
-            //  cubit.postQuestionLoader
-            //     ? () {}
-            //     : () async {
-            //         print(cubit.questions.length);
-            //         // if (cubit.questions.isEmpty) {
-            //         //   showAdaptiveDialog(
-            //         //     context: context,
-            //         //     builder: (context) => CustomDialog(
-            //         //       title: "لا يمكن النشر ",
-            //         //       subTitle: "برجاء إختيار علي الأقل سوال وإجابة",
-            //         //       width: 298.w,
-            //         //       height: 282.h,
-            //         //       image: MyImages.randomPaperBag,
-            //         //     ),
-            //         //   );
-            //         // } else {
-            //         // if (cubit.programFormKey.currentState!.validate()) {
-            //         cubit.submitQuestions();
-            //         await cubit.postQuestion();
-            //         cubit.clearQuestionControllers();
-
-            //         // }
-            //       },
             radius: 16.r,
             height: 48.h,
             color: MainColors.blueTextColor,

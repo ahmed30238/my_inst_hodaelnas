@@ -103,31 +103,4 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
         return const Text("نوع السؤال غير معروف");
     }
   }
-
-  // دالة لتهيئة optionsIndex بطريقة آمنة
-  // void _initializeOptionsIndex(
-  //     CreateTestFromBeginningCubit cubit, int questionIndex) {
-  //   if (cubit.trueFalseOptionsIndex.isEmpty) {
-  //     cubit.trueFalseOptionsIndex = List.filled(questionIndex + 1, 0);
-  //   } else if (cubit.trueFalseOptionsIndex.length <= questionIndex) {
-  //     cubit.trueFalseOptionsIndex = List.from(cubit.trueFalseOptionsIndex)
-  //       ..addAll(List.filled(questionIndex - cubit.trueFalseOptionsIndex.length + 1, 0));
-  //   }
-  // }
-
-  // // دالة للتأكد من وجود وحدات تحكم كافية
-  // void _ensureTrueFalseControllers(
-  //     CreateTestFromBeginningCubit cubit, int questionIndex) {
-  //   if (cubit.trueFalseOptionsControllers.length <= questionIndex) {
-  //     cubit.trueFalseOptionsControllers =
-  //         List.from(cubit.trueFalseOptionsControllers)
-  //           ..add(
-  //             List.generate(
-  //               2,
-  //               (index) =>
-  //                   TextEditingController(text: index == 0 ? "صح" : "خطأ"),
-  //             ),
-  //           );
-  //   }
-  // }
 }
