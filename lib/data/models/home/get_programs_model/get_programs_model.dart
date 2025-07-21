@@ -1,9 +1,12 @@
-import 'package:eazifly/domain/entities/get_programs_entities.dart';
+import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
+import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:eazifly/domain/entities/get_programs_entities.dart';
+
 part 'get_programs_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
-class GetProgramsModel extends GetProgramEntities {
+class GetProgramsModel extends GetProgramsEntity {
   GetProgramsModel();
 
   factory GetProgramsModel.fromJson(Map<String, dynamic> json) =>
@@ -13,41 +16,41 @@ class GetProgramsModel extends GetProgramEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetProgramDatumModel extends GetProgramDatumEntities {
-  GetProgramDatumModel();
+class GetProgramsDatumModel extends GetProgramsDatumEntity {
+  GetProgramsDatumModel();
 
-  factory GetProgramDatumModel.fromJson(Map<String, dynamic> json) =>
-      _$GetProgramDatumModelFromJson(json);
+  factory GetProgramsDatumModel.fromJson(Map<String, dynamic> json) =>
+      _$GetProgramsDatumModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetProgramDatumModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetProgramsDatumModelToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
-class ProgramSessionModel extends ProgramSessionEntities {
-  ProgramSessionModel();
+@JsonSerializable(explicitToJson :true)
+class GetProgramsHostModel extends GetProgramsHostEntity {
+  GetProgramsHostModel();
 
-  factory ProgramSessionModel.fromJson(Map<String, dynamic> json) =>
-      _$ProgramSessionModelFromJson(json);
+  factory GetProgramsHostModel.fromJson(Map<String, dynamic> json) =>
+      _$GetProgramsHostModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ProgramSessionModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetProgramsHostModelToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
-class ProgramSessionAssignmentModel extends ProgramSessionAssignmentEntities {
-  ProgramSessionAssignmentModel();
+@JsonSerializable(explicitToJson :true)
+class GetProgramsInstructurModel extends GetProgramsInstructurEntity {
+  GetProgramsInstructurModel();
 
-  factory ProgramSessionAssignmentModel.fromJson(Map<String, dynamic> json) =>
-      _$ProgramSessionAssignmentModelFromJson(json);
+  factory GetProgramsInstructurModel.fromJson(Map<String, dynamic> json) =>
+      _$GetProgramsInstructurModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ProgramSessionAssignmentModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetProgramsInstructurModelToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
-class ProgramStudenAssignmentModel extends ProgramStudenAssignmentEntities {
-  ProgramStudenAssignmentModel();
+@JsonSerializable(explicitToJson :true)
+class GetProgramsStatusModel extends GeneralStatusEntity {
+  GetProgramsStatusModel();
 
-  factory ProgramStudenAssignmentModel.fromJson(Map<String, dynamic> json) =>
-      _$ProgramStudenAssignmentModelFromJson(json);
+  factory GetProgramsStatusModel.fromJson(Map<String, dynamic> json) =>
+      _$GetProgramsStatusModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ProgramStudenAssignmentModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetProgramsStatusModelToJson(this);
 }

@@ -12,7 +12,6 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
-import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
@@ -110,7 +109,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                             height: 100.h,
                             imageUrl: user?.image ?? "",
                             shape: BoxShape.circle,
-                            // fit: BoxFit.cover,
+                            fit: BoxFit.contain,
                           );
                   },
                 ),
@@ -196,30 +195,28 @@ class _StudentTabViews extends StatelessWidget {
       case 2:
         return cubit.getQuizzesLoader
             ? const ExamBodyShimmerList()
-            : ExamBodyWidget(
-                onItemTap: () => Navigator.pushNamed(
-                  context,
-                  RoutePaths.examViewPath,
-                  arguments: {
-                    "cubit": context.read<TestsAndDeliveryCubit>(),
-                    "quizId" : cubit.getUserQuizzesEntities?.data?.first.id
-                  }
-                ),
-                listLength: cubit.getUserQuizzesEntities?.data?.length ?? 0,
-                state: (cubit.getUserQuizzesEntities?.data
-                        ?.map((e) => e.level ?? "")
-                        .toList() ??
-                    []),
-                subTitle: (cubit.getUserQuizzesEntities?.data
-                        ?.map((e) => e.level ?? "")
-                        .toList() ??
-                    []),
-                title: (cubit.getUserQuizzesEntities?.data
-                        ?.map((e) => e.title ?? "not yet")
-                        .toList() ??
-                    []),
+            : GestureDetector(
+                onTap: () => Navigator.pushNamed(
+                    context, RoutePaths.examViewPath, arguments: {
+                  "quizId": cubit.getUserQuizzesEntities?.data?.first.id
+                }),
+                child: ExamBodyWidget(
+                  listLength: cubit.getUserQuizzesEntities?.data?.length ?? 0,
+                  state: (cubit.getUserQuizzesEntities?.data
+                          ?.map((e) => e.level ?? "")
+                          .toList() ??
+                      []),
+                  subTitle: (cubit.getUserQuizzesEntities?.data
+                          ?.map((e) => e.level ?? "")
+                          .toList() ??
+                      []),
+                  title: (cubit.getUserQuizzesEntities?.data
+                          ?.map((e) => e.title ?? "not yet")
+                          .toList() ??
+                      []),
 
-                // model: cubit.getUserQuizzesEntities!
+                  // model: cubit.getUserQuizzesEntities!
+                ),
               );
       case 3:
         return cubit.getAssignmentLoader

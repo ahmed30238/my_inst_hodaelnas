@@ -43,11 +43,14 @@ class ParticpatingStudentContainer extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  Navigator.pushNamed(context, RoutePaths.viewAllStudents,
-                      arguments: {
-                        "cubit": cubit,
-                        "programId": programId,
-                      });
+                  Navigator.pushNamed(
+                    context,
+                    RoutePaths.viewAllStudents,
+                    arguments: {
+                      "cubit": cubit,
+                      "programId": programId,
+                    },
+                  );
                 },
                 child: Text(
                   "عرض الكل",

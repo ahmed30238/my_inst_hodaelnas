@@ -33,6 +33,7 @@ class _AppointmentViewState extends State<AppointmentView> {
     formatDate(date);
     AppointmentsCubit.get(context).getSessionsByDate(
       date: date.toString().substring(0, 11),
+      isLoadMore: false,
     );
     super.initState();
   }
@@ -72,7 +73,8 @@ class _AppointmentViewState extends State<AppointmentView> {
                       cubit.changCalenderIndex(0);
                       log(DateTime.now().toString().substring(0, 11));
                       cubit.getSessionsByDate(
-                          date: DateTime.now().toString().substring(0, 11));
+                        date: DateTime.now().toString().substring(0, 11),
+                      );
                     },
                     child: TextedContainer(
                       radius: 16.r,
@@ -101,7 +103,9 @@ class _AppointmentViewState extends State<AppointmentView> {
                               onTap: () {
                                 cubit.changCalenderIndex(index);
                                 cubit.getSessionsByDate(
-                                  date: cubit.next7Days[index].toString().substring(0, 11),
+                                  date: cubit.next7Days[index]
+                                      .toString()
+                                      .substring(0, 11),
                                 );
                               },
                               child: CalenderTimeTableItem(
@@ -123,15 +127,15 @@ class _AppointmentViewState extends State<AppointmentView> {
           ),
           BlocBuilder<AppointmentsCubit, AppintmentsState>(
             builder: (context, state) {
-              log("${cubit.getMySessionsEntities?.data?.length}");
-              
+              log("llll is ${cubit.getMySessionsEntities?.data?.length}");
+
               // Handle loading state
               if (state is GetSessionsLoadingState) {
                 return const Expanded(
                   child: LectureTimeTableShimmer(),
                 );
               }
-              
+
               // Handle error state
               if (state is GetSessionsErrorState) {
                 return Expanded(
@@ -140,17 +144,18 @@ class _AppointmentViewState extends State<AppointmentView> {
                   ),
                 );
               }
-              
+
               // Handle success state
               final sessions = cubit.getMySessionsEntities?.data;
-              
+
               return Expanded(
                 child: sessions?.isNotEmpty == true
                     ? ListView.separated(
                         itemBuilder: (context, index) =>
                             LectureTimeTableContainer(
                           itemCount: index,
-                          model: cubit.getMySessionsEntities?? GetMySessionsEntity(),
+                          model: cubit.getMySessionsEntities ??
+                              GetMySessionsEntity(),
                         ),
                         separatorBuilder: (context, index) => 8.ph,
                         itemCount: sessions?.length ?? 0,

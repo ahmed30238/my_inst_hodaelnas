@@ -6,6 +6,7 @@ import 'package:eazifly/core/component/teacher_report_bottom_sheet_design.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_state.dart';
@@ -18,7 +19,6 @@ import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/sudent_delivey_view.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_stats.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
-import 'package:eazifly/presentation/view/student_chosen_answer/model/persona_model.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/widgets/persona_list_tile.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:flutter/material.dart';
@@ -26,7 +26,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StudentDataView extends StatefulWidget {
-  const StudentDataView({super.key});
+  final int programId;
+  const StudentDataView({super.key, required this.programId});
 
   @override
   State<StudentDataView> createState() => _StudentDataViewState();
@@ -51,7 +52,7 @@ class _StudentDataViewState extends State<StudentDataView>
         gradientColors: gradientColors,
       ),
       StudentTest(
-        model: model[0],
+        model: GetProgramQuizzesUsingProgramIdEntities(),
       ),
       const StudentDeliveries(),
       const Text("Reports"),
@@ -100,9 +101,7 @@ class _StudentDataViewState extends State<StudentDataView>
                 16.ph,
                 const StudentStats(),
                 16.ph,
-                const ParticpatingStudentContainer(
-                  programId: 1, //TODO Example program ID, replace with actual
-                ),
+                ParticpatingStudentContainer(programId: widget.programId),
                 16.ph,
                 BlocBuilder<StudentDataCubit, StudentDataState>(
                   builder: (context, state) {

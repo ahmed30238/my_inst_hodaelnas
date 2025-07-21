@@ -1,16 +1,20 @@
 // import 'package:eazifly/presentation/controller/student_data_controller/student_data_state.dart';
+import 'dart:developer';
+
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
+import 'package:eazifly/domain/entities/get_user_reports_entities.dart';
 import 'package:eazifly/domain/entities/make_feedback_read_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/domain/use_cases/get_my_students.dart';
 import 'package:eazifly/domain/use_cases/get_student_assignment_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_feedback_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_quizzes_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_user_reports_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_sessions_usecase.dart';
 import 'package:eazifly/domain/use_cases/make_feedback_read_usecase.dart';
 import 'package:eazifly/domain/use_cases/show_user_profile_usecase.dart';
@@ -29,6 +33,7 @@ class StudentsCubit extends Cubit<StudentsState> {
     required this.getStudentAssignmentUsecase,
     required this.getUserQuizzesUsecase,
     required this.makeFeedbackReadUsecase,
+    required this.getUserReportsUsecase,
   }) : super(StudentsInitial());
 
   static StudentsCubit get(BuildContext context) => BlocProvider.of(context);
@@ -95,12 +100,41 @@ class StudentsCubit extends Cubit<StudentsState> {
           case 3:
             getStudentAssignment(programId: programId, userId: userId);
             break;
+          case 4:
+            getUserReports(userId: userId);
+            break;
           case 5:
             getUserFeedBack(userId);
             break;
           default:
         }
       });
+  }
+
+  GetUserReportsEntity? getUserReportsEntity;
+  GetUserReportsUsecase getUserReportsUsecase;
+  bool getSessionReportsLoader = false;
+  Future<void> getUserReports({required int userId}) async {
+    getSessionReportsLoader = true;
+    emit(GetSessionReportsLoadingState());
+    var res = await getUserReportsUsecase.call(
+      parameter: GetUserReportsParameters(
+        userId: userId,
+      ),
+    );
+    res.fold(
+      (l) {
+        getSessionReportsLoader = false;
+        log("left");
+        emit(GetSessionReportsErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getUserReportsEntity = r;
+        log("right");
+        getSessionReportsLoader = false;
+        emit(GetSessionReportsSuccessState());
+      },
+    );
   }
 
   void initslidablecontroller(TickerProvider vsync) {
@@ -143,13 +177,16 @@ class StudentsCubit extends Cubit<StudentsState> {
       parameter: UserProfileParameters(userId: userId, programId: programId),
     );
     res.fold(
-      (l) => emit(GetUserProfileErrorState(errorMessage: l.message)),
+      (l) {
+        getUserProfileLoader = false;
+        emit(GetUserProfileErrorState(errorMessage: l.message));
+      },
       (r) {
         userProfileEntities = r;
+        getUserProfileLoader = false;
         emit(GetUserProfileSuccessState());
       },
     );
-    getUserProfileLoader = false;
   }
 
   Future<void> getUserFeedBack(int userId) async {

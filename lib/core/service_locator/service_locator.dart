@@ -37,6 +37,7 @@ import "package:eazifly/domain/use_cases/get_student_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/get_user_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/get_user_feedback_usecase.dart";
 import "package:eazifly/domain/use_cases/get_user_quizzes_usecase.dart";
+import "package:eazifly/domain/use_cases/get_user_reports_usecase.dart";
 import "package:eazifly/domain/use_cases/get_user_sessions_usecase.dart";
 import "package:eazifly/domain/use_cases/instructor_availability_usecase.dart";
 import "package:eazifly/domain/use_cases/make_feedback_read_usecase.dart";
@@ -57,6 +58,7 @@ import "package:eazifly/domain/use_cases/update_question_usecase.dart";
 import "package:eazifly/domain/use_cases/update_session_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/usecases.dart";
 import "package:eazifly/presentation/controller/crash_test_controller/crashtest_cubit.dart";
+import "package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:get_it/get_it.dart";
 
@@ -68,7 +70,8 @@ class ServiceLocator {
     sl.registerLazySingleton<BaseRepository>(
         () => Repositroy(baseRemoteDataSource: sl()));
     sl.registerLazySingleton(() => LoginUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(() => ChangeSessionStatusUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => ChangeSessionStatusUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetMySessionsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetMyStudentsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetProgramsUseCase(baseRepository: sl()));
@@ -132,6 +135,7 @@ class ServiceLocator {
     sl.registerLazySingleton(
         () => ReadNotificationUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetOldChatsUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => GetUserReportsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => GetInstructorPaymentMethodUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
@@ -153,6 +157,14 @@ class ServiceLocator {
     sl.registerLazySingleton(
         () => GetSessionReportsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => CheckChatUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+      () => TestsAndDeliveryCubit(
+        getAssignmentDetailsUsecase: sl(),
+        getHomeQuizzesUsecase: sl(),
+        getQuizUsecase: sl(),
+        getUserAssignmentUsecase: sl(),
+      ),
+    );
 
     //! Firebase Crashlytics
     sl.registerLazySingleton(() => FirebaseCrashlytics.instance);

@@ -7,6 +7,13 @@ class InitControllerState extends StudentsState {}
 class ChangeTextColorState extends StudentsState {}
 
 class ChangeNextLectState extends StudentsState {}
+class GetSessionReportsLoadingState extends StudentsState {}
+class GetSessionReportsSuccessState extends StudentsState {}
+class GetSessionReportsErrorState extends StudentsState {
+  final String errorMessage;
+
+  GetSessionReportsErrorState({required this.errorMessage});
+}
 
 class GetMyStudentsSuccessState extends StudentsState {}
 

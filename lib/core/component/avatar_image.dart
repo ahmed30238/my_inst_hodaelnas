@@ -17,6 +17,7 @@ class AvatarImage extends StatelessWidget {
   final Color borderColor;
   final Widget? child;
   final String fallbackAssetPath;
+  final BoxFit fit;
 
   const AvatarImage({
     super.key,
@@ -29,6 +30,7 @@ class AvatarImage extends StatelessWidget {
     this.borderWidth = 0,
     this.borderColor = Colors.transparent,
     this.child,
+    this.fit = BoxFit.cover,
     this.fallbackAssetPath = MyImages.persona, // تأكد من وجودها
   });
 
@@ -37,10 +39,10 @@ class AvatarImage extends StatelessWidget {
   }
 
   bool _isFilePath(String path) {
-    return path.startsWith('/') || 
-           path.contains('\\') || 
-           path.startsWith('file://') ||
-           (Platform.isWindows && path.contains(':'));
+    return path.startsWith('/') ||
+        path.contains('\\') ||
+        path.startsWith('file://') ||
+        (Platform.isWindows && path.contains(':'));
   }
 
   Widget _buildImage() {
@@ -49,63 +51,64 @@ class AvatarImage extends StatelessWidget {
       if (_isSvgImage(imageFile!.path)) {
         return SvgPicture.file(
           imageFile!,
-          fit: BoxFit.cover,
+          fit: fit,
         );
       } else {
         return Image.file(
           imageFile!,
-          fit: BoxFit.cover,
+          fit: fit,
           errorBuilder: (context, error, stackTrace) => _buildFallbackImage(),
         );
       }
     }
 
-    final url = imageUrl ?? "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png";
-        
+    final url = imageUrl ??
+        "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png";
+
     // Check if it's an asset path
     if (url.startsWith('assets/') || url.startsWith('asset/')) {
       if (_isSvgImage(url)) {
         return SvgPicture.asset(
           url,
-          fit: BoxFit.cover,
+          fit: fit,
         );
       } else {
         return Image.asset(
           url,
-          fit: BoxFit.cover,
+          fit: fit,
         );
       }
     }
-    
+
     // Check if it's a local file path
     if (_isFilePath(url)) {
       final file = File(url);
       if (_isSvgImage(url)) {
         return SvgPicture.file(
           file,
-          fit: BoxFit.cover,
+          fit: fit,
         );
       } else {
         return Image.file(
           file,
-          fit: BoxFit.cover,
+          fit: fit,
           errorBuilder: (context, error, stackTrace) => _buildFallbackImage(),
         );
       }
     }
-        
+
     // Handle network images
     if (_isSvgImage(url)) {
       return SvgPicture.network(
         url,
-        fit: BoxFit.cover,
-        placeholderBuilder: (context) => 
+        fit: fit,
+        placeholderBuilder: (context) =>
             const Center(child: CircularProgressIndicator(strokeWidth: 2)),
       );
     } else {
       return CachedNetworkImage(
         imageUrl: url,
-        fit: BoxFit.cover,
+        fit: fit,
         placeholder: (context, url) =>
             const Center(child: CircularProgressIndicator(strokeWidth: 2)),
         errorWidget: (context, url, error) => _buildFallbackImage(),
@@ -117,12 +120,12 @@ class AvatarImage extends StatelessWidget {
     if (_isSvgImage(fallbackAssetPath)) {
       return SvgPicture.asset(
         fallbackAssetPath,
-        fit: BoxFit.cover,
+        fit: fit,
       );
     } else {
       return Image.asset(
         fallbackAssetPath,
-        fit: BoxFit.cover,
+        fit: fit,
       );
     }
   }

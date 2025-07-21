@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
@@ -16,7 +18,7 @@ class AppointmentsCubit extends Cubit<AppintmentsState> {
 
   final next7Days = getNext7Days();
   final next7DayNames = getNext7DayNames();
-  
+
   void changCalenderIndex(int index) {
     this.index = index;
     emit(ChangeCalIndexState());
@@ -40,95 +42,89 @@ class AppointmentsCubit extends Cubit<AppintmentsState> {
 
   GetMySessionsUsecase getMySessionsUsecase;
   GetMySessionsEntity? getMySessionsEntities;
-  
-// GetMySessionsUsecase getMySessionsUsecase;
-GetMySessionsEntity? model;
-int currentPage = 1;
-bool isLoadingMore = false;
-bool hasMoreData = true;
-List<GetMySessionsSessionsDatumModel> allSessions = []; // تخزين كل الجلسات
 
-// // في الـ Cubit
 // GetMySessionsUsecase getMySessionsUsecase;
-// GetMySessionsEntity? model;
-// int currentPage = 1;
-// bool isLoadingMore = false;
-// bool hasMoreData = true;
-// List<dynamic> allSessions = []; // تخزين كل الجلسات
+  // GetMySessionsEntity? model;
+  int currentPage = 1;
+  bool isLoadingMore = false;
+  bool hasMoreData = true;
+  List<GetMySessionsSessionsDatumModel> allSessions = []; // تخزين كل الجلسات
 
-// تحميل الجلسات الأولى
-void getSessionsByDate({bool isRefresh = false,String? date}) async {
-  if (isRefresh) {
-    currentPage = 1;
-    allSessions.clear();
-    hasMoreData = true;
+  // GetMySessionsUsecase getMySessionsUsecase;
+  // GetMySessionsEntity? model;
+
+  // int currentPage = 1;
+  final int perPage = 10;
+  // List<GetMySessionsSessionsDatumModel> allSessions = [];
+  // bool hasMoreData = true;
+  // bool isLoadingMore = false;
+
+  Future<void> getSessionsByDate({
+    required String date,
+    bool isLoadMore = false,
+  }) async {
+    if (!isLoadMore) {
+      emit(GetSessionsLoadingState());
+      currentPage = 1;
+      allSessions.clear();
+      hasMoreData = true;
+    } else {
+      if (isLoadingMore || !hasMoreData) return;
+      isLoadingMore = true;
+      emit(GetSessionsLoadMoreState());
+    }
+
+    var res = await getMySessionsUsecase.call(
+      parameter: GetMySessionsParameters(
+        date: date,
+        currentPage: currentPage,
+        perPage: perPage,
+      ),
+    );
+
+    res.fold(
+      (l) {
+        isLoadingMore = false;
+        if (isLoadMore) {
+          emit(GetSessionsLoadMoreErrorState(errorMessage: l.message));
+        } else {
+          emit(GetSessionsErrorState(error: l.message));
+        }
+      },
+      (r) {
+        // model = r;
+        getMySessionsEntities = r;
+        isLoadingMore = false;
+
+        if (r.data != null) {
+          if (isLoadMore) {
+            allSessions.addAll(r.data!);
+          } else {
+            allSessions = List.from(r.data!);
+          }
+        }
+
+        if (r.meta != null) {
+          hasMoreData = currentPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreData = (r.data?.length ?? 0) >= perPage;
+        }
+
+        currentPage++;
+
+        final updatedEntity = GetMySessionsEntity(
+          data: allSessions,
+          meta: r.meta,
+        );
+        log("length is ${allSessions.length}");
+        emit(GetSessionsSuccessState(getMySessionsEntities: updatedEntity));
+      },
+    );
   }
-  
-  emit(GetSessionsLoadingState());
-  
-  var res = await getMySessionsUsecase.call(
-    parameter: GetMySessionsParameters(
-      currentPage: currentPage,
-      perPage: 10,
-    ),
-  );
-  
-  res.fold(
-    (l) {
-      emit(GetSessionsErrorState(error: l.message));
-    },
-    (r) {
-      if (isRefresh) {
-        allSessions = r.data ?? [];
-        model = r; // حفظ أول نموذج
-      } else {
-        allSessions.addAll(r.data ?? []);
-        // تحديث الـ data في النموذج الموجود
-        model!.data = allSessions;
-      }
-      
-      // تحديد إذا كان هناك المزيد من البيانات
-      hasMoreData = (r.data?.length ?? 0) >= 10;
-      
-      emit(GetSessionsSuccessState(
-        getMySessionsEntities: model!,
-        hasMoreData: hasMoreData,
-      ));
-    },
-  );
-}
 
-// تحميل المزيد من الجلسات
-void loadMoreSessions() async {
-  if (isLoadingMore || !hasMoreData) return;
-  
-  isLoadingMore = true;
-  currentPage++;
-  
-  var res = await getMySessionsUsecase.call(
-    parameter: GetMySessionsParameters(
-      currentPage: currentPage,
-      perPage: 10,
-    ),
-  );
-  
-  res.fold(
-    (l) {
-      currentPage--; // إرجاع الصفحة للرقم السابق
-      isLoadingMore = false;
-      // يمكن إضافة state للخطأ إذا أردت
-    },
-    (r) {
-      allSessions.addAll(r.data ?? []);
-      model!.data = allSessions; // تحديث البيانات مباشرة
-      hasMoreData = (r.data?.length ?? 0) >= 10;
-      isLoadingMore = false;
-      
-      emit(GetSessionsSuccessState(
-        getMySessionsEntities: model!,
-        hasMoreData: hasMoreData,
-      ));
-    },
-  );
-}
+  void loadMoreSessions(String date) {
+    if (hasMoreData && !isLoadingMore) {
+      getSessionsByDate(date: date, isLoadMore: true);
+    }
+  }
 }

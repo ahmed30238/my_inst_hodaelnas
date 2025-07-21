@@ -53,6 +53,7 @@ import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
+import 'package:eazifly/domain/entities/get_user_reports_entities.dart';
 import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
 import 'package:eazifly/domain/entities/make_feedback_read_entities.dart';
@@ -77,12 +78,15 @@ abstract class BaseRepository {
   Future<Either<Failure, ChangeSessionStatusEntity>> changeSessionStatus({
     required ChangeSessionStatusToJson data,
   });
+  Future<Either<Failure, GetUserReportsEntity>> getUserReports({
+    required int userId,
+  });
   Future<Either<Failure, LoginEntities>> login(
       {required String email, required String password});
   Future<Either<Failure, GetMySessionsEntity>> getMySession(
       {String? date, required int perPage, required int currentPage});
   Future<Either<Failure, GetMyStudentsEntity>> getMyStudents();
-  Future<Either<Failure, GetProgramEntities>> getPrograms(
+  Future<Either<Failure, GetProgramsEntity>> getPrograms(
       {required bool isFilter, String? title});
   Future<Either<Failure, GetProgramDetailsEntity>> getProgramDetails(
       {required int programId});

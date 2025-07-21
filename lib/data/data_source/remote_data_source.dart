@@ -28,6 +28,7 @@ import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.
 import 'package:eazifly/data/models/details/get_session_assignments_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/details/get_session_reports_model.dart';
+import 'package:eazifly/data/models/details/get_user_reports_model.dart';
 import 'package:eazifly/data/models/get_availability_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_model.dart';
@@ -80,7 +81,8 @@ import 'package:eazifly/data/models/user/user_quizzes_model.dart';
 
 abstract class BaseRemoteDataSource {
   Future<LoginModel> login(String email, String password);
-  Future<GetMySessionsModel> getMySesions({String? date,required int perPage,required int currentPage});
+  Future<GetMySessionsModel> getMySesions(
+      {String? date, required int perPage, required int currentPage});
   Future<GetMyStudentsModel> getMyStudents();
   Future<GetProgramsModel> getPrograms({required bool isFilter, String? title});
   Future<GetProgramDetailsModel> getProgramDetails({required int programId});
@@ -165,7 +167,7 @@ abstract class BaseRemoteDataSource {
   Future<MakeFeedbackReadModel> makeFeedBackRead({
     required int feedbackId,
   });
-    Future<ChangeSessionStatusModel> changeSessionStatus(
+  Future<ChangeSessionStatusModel> changeSessionStatus(
       {required ChangeSessionStatusToJson data});
   Future<GetAvailabilityModel> getAvailability();
   Future<AssignPaymentMethodModel> assignPaymentMethod(
@@ -211,6 +213,7 @@ abstract class BaseRemoteDataSource {
   Future<PostSessionReportModel> postSessionReport(
       {required ReportDataToJson data});
   Future<GetSessionReportsModel> getSessionReports({required int sessionId});
+  Future<GetUserReportsModel> getUserReports({required int userId});
   Future<CheckChatModel> checkChat({required CheckChatTojson data});
 }
 
@@ -234,13 +237,12 @@ class RemoteDataSource extends BaseRemoteDataSource {
       );
     }
   }
+
   @override
   Future<ChangeSessionStatusModel> changeSessionStatus(
       {required ChangeSessionStatusToJson data}) async {
-    var response = await NetworkCall().post(
-      path: EndPoints.changeSessionStatus,
-      data: data.toJson()
-    );
+    var response = await NetworkCall()
+        .post(path: EndPoints.changeSessionStatus, data: data.toJson());
     if (response?.statusCode == 200) {
       return ChangeSessionStatusModel.fromJson(response?.data);
     } else {
@@ -251,11 +253,14 @@ class RemoteDataSource extends BaseRemoteDataSource {
       );
     }
   }
+
   @override
-  Future<GetMySessionsModel> getMySesions({String? date,required int perPage,required int currentPage}) async {
+  Future<GetMySessionsModel> getMySesions(
+      {String? date, required int perPage, required int currentPage}) async {
     var response = await NetworkCall().get(
       path: date == null
-          ? EndPoints.getMySesionsEndPoints(currentPage: currentPage, perPage: perPage)
+          ? EndPoints.getMySesionsEndPoints(
+              currentPage: currentPage, perPage: perPage)
           : EndPoints.getMySesionsByDateEndPoints(date: date),
     );
     if (response?.statusCode == 200) {
@@ -1318,6 +1323,23 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return CheckChatModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetUserReportsModel> getUserReports({required int userId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getUserReports(userId: userId),
+    );
+
+    if (response?.statusCode == 200) {
+      return GetUserReportsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

@@ -174,6 +174,7 @@ class AppRouter {
               getUserFeedbackUsecase: sl(),
               getUserQuizzesUsecase: sl(),
               makeFeedbackReadUsecase: sl(),
+              getUserReportsUsecase: sl(),
             ),
             child: const StudentsView(),
           ),
@@ -289,10 +290,12 @@ class AppRouter {
           ),
         );
       case RoutePaths.studentDataViewPath:
+        var arguemtns = settings.arguments as Map<String, dynamic>;
+        int programId = arguemtns["programId"] as int? ?? -1;
         return createRoute(
           BlocProvider(
             create: (context) => StudentDataCubit(),
-            child: const StudentDataView(),
+            child: StudentDataView(programId: programId),
           ),
         );
       case RoutePaths.workingSchedule:
@@ -301,11 +304,11 @@ class AppRouter {
         );
       case RoutePaths.examViewPath:
         var arguemtns = settings.arguments as Map<String, dynamic>;
-        var cubit = arguemtns['cubit'] as TestsAndDeliveryCubit;
+        // var cubit = arguemtns['cubit'] as TestsAndDeliveryCubit;
         int quizId = arguemtns['quizId'] as int;
         return createRoute(
           BlocProvider.value(
-            value: cubit,
+            value: sl<TestsAndDeliveryCubit>(),
             child: ExamView(
               quizId: quizId,
             ),
@@ -322,6 +325,7 @@ class AppRouter {
             providers: [
               BlocProvider(
                 create: (BuildContext context) => StudentsCubit(
+                  getUserReportsUsecase: sl(),
                   getMyStudentsUsecase: sl(),
                   getStudentAssignmentUsecase: sl(),
                   getUserFeedbackUsecase: sl(),

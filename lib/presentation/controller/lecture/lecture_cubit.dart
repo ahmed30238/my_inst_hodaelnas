@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
-import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
@@ -23,7 +22,6 @@ import 'package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.d
 import 'package:eazifly/domain/use_cases/get_user_feedback_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_cancel_session_entities.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
-import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
@@ -142,11 +140,6 @@ class LectureCubit extends Cubit<LectureState> {
         separatorPadding: 8.h,
       ),
       ExamBodyWidget(
-        onItemTap: () =>
-            Navigator.pushNamed(context, RoutePaths.examViewPath, arguments: {
-          "cubit": context.read<TestsAndDeliveryCubit>(),
-          "quizId": getProgramQuizzesUsingProgramIdEntities?.data?.first.id
-        }),
         listLength: getProgramQuizzesUsingProgramIdEntities?.data?.length ?? 0,
         state: (getProgramQuizzesUsingProgramIdEntities?.data
                 ?.map((e) => e.level ?? "اسم الامتحان")
