@@ -154,7 +154,7 @@ class HomePageCubit extends Cubit<HomePageState> {
   UpdateFcmTokenEntity? updateFcmTokenEntity;
   UpdateFcmTokenUsecase updateFcmTokenUsecase;
 
-  void updateFcmToken({required String fcmToken}) async {
+  Future<void> updateFcmToken({required String fcmToken}) async {
     emit(UpdateFcmTokenLoadingState());
 
     final res = await updateFcmTokenUsecase.call(

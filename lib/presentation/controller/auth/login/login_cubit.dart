@@ -49,14 +49,14 @@ class LoginCubit extends Cubit<LoginState> {
           emit(LoginFailedState());
           return;
         },
-        (r) {
+        (r) async {
           if (r.data != null) {
-            TokenUtil.saveToken(r.data?.token ?? "");
-            GetStorage().write(
+            await TokenUtil.saveToken(r.data?.token ?? "");
+            await GetStorage().write(
               StorageEnum.loginModel.name,
               jsonEncode(r.data),
             );
-            HomePageCubit.get(context).updateFcmToken(
+            await HomePageCubit.get(context).updateFcmToken(
               fcmToken: GetStorage().read(
                 StorageEnum.fcmToken.name,
               ),
