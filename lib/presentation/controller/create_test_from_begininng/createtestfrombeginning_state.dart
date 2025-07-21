@@ -5,12 +5,23 @@ class CreatetestfrombeginningInitial extends CreatetestfrombeginningState {}
 class ChangeIndexState extends CreatetestfrombeginningState {}
 
 class ChangeDifficultyRateIndexState extends CreatetestfrombeginningState {}
+class DecrementMultipleChoiceCountState extends CreatetestfrombeginningState {}
+class IncrementMultipleChoiceCountState extends CreatetestfrombeginningState {}
+class GetProgramUsersSuccessState extends CreatetestfrombeginningState {}
 
+class GetProgramUsersErrorState extends CreatetestfrombeginningState {
+  final String errorMessage;
+
+  GetProgramUsersErrorState({required this.errorMessage});
+}
+
+class GetProgramUsersLoadingState extends CreatetestfrombeginningState {}
 class GetQuestionsErrorState extends CreatetestfrombeginningState {
   final String errorMessage;
 
   GetQuestionsErrorState({required this.errorMessage});
 }
+class SelectedUsersIdsState extends CreatetestfrombeginningState {}
 
 class CheckBoxValState extends CreatetestfrombeginningState {}
 

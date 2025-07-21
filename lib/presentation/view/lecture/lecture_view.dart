@@ -293,10 +293,6 @@ class _LectureViewState extends State<LectureView>
                                           message: "لم يحن موعد المحاضرة بعد",
                                           context: context);
                                     }
-                                    // return Navigator.pushNamed(
-                                    //   context,
-                                    //   RoutePaths.lectureDetailsView,
-                                    // );
                                   },
                                   height: 42.h,
                                   color: MainColors.blueTextColor,
@@ -329,6 +325,9 @@ class _LectureViewState extends State<LectureView>
             bloc: cubit,
             builder: (context, state) {
               var model = cubit.getSessionDetailsEntities?.data;
+              if (cubit.getSessionDetailsLoading) {
+                return const LinearProgressIndicator();
+              }
               return StudentsChangeItem(
                 onNextTap: cubit.onNextUserTapped,
                 onPreviousTap: cubit.onPreviousUserTapped,

@@ -266,6 +266,8 @@ class AppRouter {
               postQuizWithNewQuestionUsecase: sl(),
               postQuestionUsecase: sl(),
               updateQuestionUsecase: sl(),
+              assignUsersToQuizUsecase: sl(),
+              getProgramUsersUsecase: sl(),
             ),
             child: const CreateTestFromBegininng(),
           ),

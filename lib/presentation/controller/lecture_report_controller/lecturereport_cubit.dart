@@ -118,6 +118,8 @@ class LecturereportCubit extends Cubit<LecturereportState> {
     );
   }
 
+  List<TextEditingController> noteController = [];
+
   PostSessionReportEntity? postSessionReportEntity;
   PosSessionReportUsecase postSessionReportUsecase;
   bool postSessionReportLoader = false;
@@ -125,9 +127,13 @@ class LecturereportCubit extends Cubit<LecturereportState> {
     required int sessionId,
     required int programId,
     required int userId,
+    required BuildContext context,
   }) async {
-  
     // LoginDataModel dataModel =
+    if (getReportQuestionsEntity?.data?.isEmpty == true) {
+      delightfulToast(message: "تعذر ", context: context);
+      return;
+    }
     postSessionReportLoader = true;
     emit(PostSessionReportLoadingState());
     final result = await postSessionReportUsecase.call(
@@ -142,7 +148,7 @@ class LecturereportCubit extends Cubit<LecturereportState> {
                 (e) => ReportQuestion(
                   reportQuestionId: e.id ?? 0,
                   answer: 10,
-                  note: "static test",
+                  note: "no note",
                 ),
               )
               .toList(),
@@ -157,6 +163,10 @@ class LecturereportCubit extends Cubit<LecturereportState> {
       (r) {
         postSessionReportLoader = false;
         postSessionReportEntity = r;
+        // postAssignmentOptionModalSheet(
+        //   context,
+        //   this,
+        // );
         emit(PostSessionReportSucessState());
       },
     );

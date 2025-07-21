@@ -1,4 +1,6 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/widgets/question_answer_depending_on_question_type.dart';
 import 'package:eazifly/presentation/view/question_bank/question_area_itrm.dart';
 import 'package:eazifly/presentation/view/question_bank/question_item.dart';
@@ -14,9 +16,10 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
   final TextEditingController controller;
   final String? Function(String?)? validator;
   final TextEditingController essayQuestionController;
+  final bool isDeletable;
+  final VoidCallback? onDeleteTap;
   // final TextEditingController multipleChoicesControllers;
   final VoidCallback onMultipleChoiceTap;
-
 
   const ChosenQusetionAndAnswerContainer({
     super.key,
@@ -30,8 +33,12 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
     this.validator,
     required this.onMultipleChoiceTap,
     required this.qType,
+    this.isDeletable = false,
+    this.onDeleteTap,
   });
-
+  /*
+ 
+   */
 
   @override
   Widget build(BuildContext context) {
@@ -62,6 +69,29 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
           // multipleChoicesControllers: multipleChoicesControllers,
           onMultipleChoiceTap: onMultipleChoiceTap,
         ),
+        if (isDeletable)
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              GestureDetector(
+                onTap: onDeleteTap,
+                child: Text(
+                  "حذف السؤال",
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 14,
+                    color: MainColors.red,
+                  ),
+                ),
+              ),
+              IconButton(
+                onPressed: onDeleteTap,
+                icon: Icon(
+                  Icons.delete,
+                  color: MainColors.red,
+                ),
+              ),
+            ],
+          ),
       ],
     );
   }
