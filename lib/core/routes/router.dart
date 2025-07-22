@@ -369,11 +369,15 @@ class AppRouter {
           ),
         );
       case RoutePaths.homeworkEvaluationPath:
-        var cubit = settings.arguments as TestsAndDeliveryCubit;
+        var arguments = settings.arguments as Map<String, dynamic>;
+        var cubit = arguments["cubit"] as TestsAndDeliveryCubit;
+        var assignmentId = arguments["assignmentId"] as int? ?? -1;
         return createRoute(
           BlocProvider.value(
             value: cubit,
-            child: const HomeWorkEvaluationView(),
+            child: HomeWorkEvaluationView(
+              assignmentId: assignmentId,
+            ),
           ),
         );
       case RoutePaths.circularLoading:

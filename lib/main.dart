@@ -1,4 +1,5 @@
 import 'package:eazifly/app.dart';
+import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/fire_base_helper/firebase_notifiction.dart';
 import 'package:eazifly/core/network/handle_token.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
@@ -23,6 +24,8 @@ void main() async {
   logger.debug(
     "this is FCMToken ${await NotificationService.instance.getFcmToken()}",
   );
+  logger.debug(
+      "this is storaged FCMToken ${GetStorage().read(StorageEnum.fcmToken.name)}");
   NotificationService.instance.setupFlutterNotifications();
   // Global crash reporting
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;

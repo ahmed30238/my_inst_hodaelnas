@@ -159,14 +159,17 @@ class StudentsCubit extends Cubit<StudentsState> {
     emit(GetMyStudentsLoadingState());
     final res = await getMyStudentsUsecase.call(parameter: NoParameter());
     res.fold(
-      (l) => emit(GetMyStudentsErrorState(errorMessage: l.message)),
+      (l) {
+        getStudentsLoader = false;
+        emit(GetMyStudentsErrorState(errorMessage: l.message));
+      },
       (r) {
         studentsEntities = r;
+        getStudentsLoader = false;
         // r.data[0].program.nextSession
         emit(GetMyStudentsSuccessState());
       },
     );
-    getStudentsLoader = false;
   }
 
   Future<void> getUserProfile(

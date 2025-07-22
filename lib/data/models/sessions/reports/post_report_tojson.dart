@@ -1,17 +1,20 @@
 class ReportQuestion {
   final int reportQuestionId;
-  final int answer;
-  final String note;
+  final String? answer;
+  final int? reportQuestionAnswerId;
+  final String? note;
 
   ReportQuestion({
+    this.reportQuestionAnswerId,
     required this.reportQuestionId,
-    required this.answer,
-    required this.note,
+    this.answer,
+    this.note,
   });
 
   Map<String, dynamic> toJson() {
     return {
       'report_question_id': reportQuestionId,
+      'report_question_answer_id': reportQuestionAnswerId,
       'answer': answer,
       'note': note,
     };

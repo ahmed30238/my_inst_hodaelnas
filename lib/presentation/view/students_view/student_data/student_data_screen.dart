@@ -166,7 +166,16 @@ class _StudentDataScreenState extends State<StudentDataScreen>
             bloc: cubit,
             builder: (context, state) {
               var user = cubit.userProfileEntities?.data?.user;
-              return UnderListContainer(userId: user?.id ?? 0);
+              var chatId = cubit.studentsEntities?.data
+                  ?.firstWhere(
+                    (element) => element.student?.id == user?.id,
+                  )
+                  .student
+                  ?.chatId;
+              return UnderListContainer(
+                userId: user?.id ?? 0,
+                chatId: chatId,
+              );
             },
           ),
         ],

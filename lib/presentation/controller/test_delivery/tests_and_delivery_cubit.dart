@@ -1,5 +1,4 @@
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
-import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
@@ -10,8 +9,8 @@ import 'package:eazifly/domain/use_cases/get_home_quizzes_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_quiz_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_assignment_usecase.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_state.dart';
-import 'package:eazifly/presentation/view/layout/test_delivery/widget/tests.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/delivery.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/tests.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -64,13 +63,15 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
   GetAssignmentDetailsUsecase getAssignmentDetailsUsecase;
   GetAssignmentDetailsEntities? getAssignmentDetailsEntities;
   bool getAssignmentsDetailsLoader = false;
-  void getAssignemtDetails(
-      {required int index, required BuildContext context}) async {
+  void getAssignemtDetails({
+    required int assignmentId,
+    // required BuildContext context,
+  }) async {
     getAssignmentsDetailsLoader = true;
     emit(GetUserAssignmentLoadingState());
     var res = await getAssignmentDetailsUsecase.call(
         parameter: GetAssignmentDetailsParameters(
-      assignmentId: getUserAssignmentEntities!.data?[index].id ?? 0,
+      assignmentId: assignmentId,
     ));
     res.fold(
       (l) {
@@ -80,11 +81,6 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
       (r) {
         getAssignmentDetailsEntities = r;
         getAssignmentsDetailsLoader = false;
-        Navigator.pushNamed(
-          arguments: this,
-          context,
-          RoutePaths.homeworkEvaluationPath,
-        );
         emit(GetUserAssignmentSuccessState());
       },
     );

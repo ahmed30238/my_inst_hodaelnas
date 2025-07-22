@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:eazifly/core/component/custom_drop_down.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
+import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -40,104 +41,150 @@ class _ReportFormBodyState extends State<ReportFormBody> {
   Widget build(BuildContext context) {
     // var cubit = LecturereportCubit.get(context);
 
-    return Column(
-      children: [
-        24.ph,
-        BlocBuilder(
-          bloc: cubit,
-          builder: (context, state) {
-            if (cubit.getReportQuestionsLoader) {
-              return const Center(
-                child: CircularProgressIndicator(),
+    return Form(
+      key: cubit.reporFormKey,
+      child: Column(
+        children: [
+          24.ph,
+          BlocBuilder(
+            bloc: cubit,
+            builder: (context, state) {
+              if (cubit.getReportQuestionsLoader) {
+                return const Center(
+                  child: CircularProgressIndicator(),
+                );
+              }
+              var questionList = cubit.getReportQuestionsEntity?.data;
+              log("this is the length of question list ${questionList?.length}");
+
+              // ملء الـ controllers
+              cubit.fillAnswerController(); // للأسئلة النصية
+              cubit.fillNoteController(); // للنوتس (كل الأسئلة)
+
+              log("answer controllers count is ${cubit.answerController.length}");
+              log("note controllers count is ${cubit.noteController.length}");
+
+              return Expanded(
+                child: ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    var question = questionList?[index];
+
+                    // حساب الـ text controller index الصحيح للأسئلة النصية فقط
+                    int textControllerIndex = 0;
+                    for (int i = 0; i < index; i++) {
+                      if (questionList?[i].type == "text") {
+                        textControllerIndex++;
+                      }
+                    }
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text("${question?.title}"),
+                        8.ph,
+                        if (question?.type == "text") ...{
+                          // حقل الإجابة النصية
+                          CustomTextFormField(
+                            hintText: "اكتب اجابة السؤال",
+                            controller:
+                                cubit.answerController[textControllerIndex],
+                            validator: customValidation,
+                          ),
+                          8.ph,
+                          // حقل النوت للسؤال النصي
+                          CustomTextFormField(
+                            hintText: "ملاحظات (اختياري)",
+                            controller: cubit.noteController[index],
+                            maxLines: 2,
+                            validator: null, // النوت اختيارية
+                          ),
+                        } else ...{
+                          // الـ dropdown للاختيار المتعدد
+                          CustomizedDropdownWidget(
+                            hintText: "اختر اجابة السؤال",
+                            validator: (val) =>
+                                val == null ? "من فضلك اختر الاجابة" : null,
+                            items: question?.options
+                                ?.map(
+                                  (e) => DropdownMenuItem(
+                                    value: e.id,
+                                    child: Text("${e.title}"),
+                                  ),
+                                )
+                                .toList(),
+                            onChanged: (val) {
+                              if (val != null && question?.id != null) {
+                                cubit.setDropdownAnswer(
+                                    question!.id!, val as int);
+                              }
+                              print("Question ${question?.id}: Selected $val");
+                            },
+                          ),
+                          8.ph,
+                          // حقل النوت لسؤال الاختيار المتعدد
+                          CustomTextFormField(
+                            hintText: "ملاحظات (اختياري)",
+                            controller: cubit.noteController[index],
+                            maxLines: 2,
+                            validator: null, // النوت اختيارية
+                          ),
+                        }
+                      ],
+                    );
+                  },
+                  separatorBuilder: (context, index) => 32.ph,
+                  itemCount: questionList?.length ?? 0,
+                ),
               );
-            }
-            var questionList = cubit.getReportQuestionsEntity?.data;
-            log("this is the length of question list ${questionList?.length}");
-            return Expanded(
-              // height: 100.h,
-              child: ListView.separated(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  var question = questionList?[index];
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text("${question?.title}"),
-                      8.ph,
-                      CustomizedDropdownWidget(
-                        hintText: "hintText",
-                        items: question?.options
-                            ?.map(
-                              (e) => DropdownMenuItem(
-                                value: e.id,
-                                child: Text("${e.title}"),
-                              ),
-                            )
-                            .toList(),
-                        onChanged: (d) {},
-                      ),
-                    ],
-                  );
-                },
-                separatorBuilder: (context, index) => 32.ph,
-                itemCount: questionList?.length ?? 2,
-              ),
-            );
-          },
-        ),
-        // TitledFormFieldItem(
-        //   titleText: "سؤال 1",
-        //   iconWidget: 0.ph,
-        //   formfieldHintText: 'مثال :',
-        // ),
-        // 32.ph,
-        // TitledFormFieldItem(
-        //   titleText: "سؤال 1",
-        //   iconWidget: 0.ph,
-        //   formfieldHintText: 'مثال :',
-        // ),
-        // 32.ph,
-        // TitledFormFieldItem(
-        //   titleText: "سؤال 1",
-        //   maxLines: 5,
-        //   iconWidget: 0.ph,
-        //   formfieldHintText: 'مثال :',
-        // ),
-        // const Spacer(),
-        BlocBuilder(
-          bloc: cubit,
-          builder: (context, state) => CustomElevatedButton(
-              color: MainColors.blueTextColor,
-              width: 343.w,
-              height: 48.h,
-              radius: 16.r,
-              text: "التالي",
-              onPressed: cubit.postSessionReportLoader
-                  ? () {}
-                  : () async {
-                      await cubit
-                          .postSessionReport(
-                        programId: widget.programId,
-                        sessionId: widget.sessionId,
-                        userId: widget.userId,
-                        context: context,
-                      )
-                          .then(
-                        (value) {
-                          postAssignmentOptionModalSheet(
-                            context,
-                            cubit,
-                          );
-                        },
-                      );
-                    },
-              child: cubit.postSessionReportLoader
-                  ? const CircularProgressIndicator.adaptive()
-                  : null),
-        ),
-        32.ph,
-      ],
+            },
+          ),
+
+          // TitledFormFieldItem(
+          //   titleText: "سؤال 1",
+          //   iconWidget: 0.ph,
+          //   formfieldHintText: 'مثال :',
+          // ),
+          // 32.ph,
+          // TitledFormFieldItem(
+          //   titleText: "سؤال 1",
+          //   iconWidget: 0.ph,
+          //   formfieldHintText: 'مثال :',
+          // ),
+          // 32.ph,
+          // TitledFormFieldItem(
+          //   titleText: "سؤال 1",
+          //   maxLines: 5,
+          //   iconWidget: 0.ph,
+          //   formfieldHintText: 'مثال :',
+          // ),
+          // const Spacer(),
+          BlocBuilder(
+            bloc: cubit,
+            builder: (context, state) => CustomElevatedButton(
+                color: MainColors.blueTextColor,
+                width: 343.w,
+                height: 48.h,
+                radius: 16.r,
+                text: "التالي",
+                onPressed: cubit.postSessionReportLoader
+                    ? () {}
+                    : () async {
+                        await cubit.postSessionReport(
+                          programId: widget.programId,
+                          sessionId: widget.sessionId,
+                          userId: widget.userId,
+                          context: context,
+                        );
+                      },
+                child: cubit.postSessionReportLoader
+                    ? const CircularProgressIndicator.adaptive()
+                    : null),
+          ),
+          32.ph,
+        ],
+      ),
     );
   }
 }
