@@ -141,7 +141,7 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
                               8.ph,
                               SizedBox(
                                 child: Text(
-                                  "title", //  model.title ?? "",
+                                  model?.first.title ?? "",
                                   style:
                                       MainTextStyle.boldTextStyle(fontSize: 12),
                                 ),
@@ -158,8 +158,8 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
                     ).symPadding(horizontal: 16.w),
                     12.ph,
                     QuestionAndSolutionContainer(
-                      mark: "10", // model.mark ?? "",
-                      question: "", //model.text ?? "",
+                      mark: model?.first.mark ?? "",
+                      question: model?.first.text ?? "",
                     ),
                   ],
                 ),
