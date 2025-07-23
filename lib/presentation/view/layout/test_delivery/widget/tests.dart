@@ -92,6 +92,11 @@ class _TestScreenState extends State<TestScreen> {
             itemBuilder: (context, index) {
               // Show quiz item
               if (index < cubit.allQuizzes.length) {
+                var finishedStudentList = cubit.allQuizzes[index].students
+                    ?.where(
+                      (element) => element.quizStatus != "pending",
+                    )
+                    .toList();
                 var quiz = cubit.allQuizzes[index];
                 return InkWell(
                   onTap: () {
@@ -106,10 +111,11 @@ class _TestScreenState extends State<TestScreen> {
                   child: TestAndDeliveryScreenContainer(
                     containerChild: TestContainerContentWidget(
                       finishedStudentCount:
-                          quiz.students?.length.toString() ?? "0",
-                      finishedStudentImages:
-                          quiz.students?.map((e) => e.image ?? "").toList() ??
-                              [],
+                          finishedStudentList?.length.toString() ?? "0",
+                      finishedStudentImages: finishedStudentList
+                              ?.map((e) => e.image ?? "")
+                              .toList() ??
+                          [],
                       studentImages:
                           quiz.students?.map((e) => e.image ?? "").toList() ??
                               [],

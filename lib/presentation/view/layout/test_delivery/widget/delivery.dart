@@ -207,8 +207,14 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
       TestsAndDeliveryCubit cubit, GetUserAssignmentDatumModel datum) {
     return InkWell(
       onTap: () {
-        Navigator.pushNamed(context, RoutePaths.homeworkEvaluationPath,
-            arguments: {"cubit": cubit, "assignmentId": datum.id ?? 0});
+        Navigator.pushNamed(
+          context,
+          RoutePaths.homeworkEvaluationPath,
+          arguments: {
+            "cubit": cubit,
+            "assignmentId": datum.id ?? 0,
+          },
+        );
       },
       borderRadius: BorderRadius.circular(12.r),
       child: AnimatedContainer(

@@ -34,9 +34,11 @@ GetAssignmentDetailsDatumModel _$GetAssignmentDetailsDatumModelFromJson(
           ? null
           : DateTime.parse(json['deadline'] as String)
       ..user = json['user'] as String?
+      ..userImage = json['user_image'] as String?
       ..mark = json['mark'] as String?
       ..fileType = json['file_type'] as String?
       ..file = json['file'] as String?
+      ..answer = json['answer'] as String?
       ..voiceNote = json['voice_note'] as String?
       ..instructorNote = json['instructor_note']
       ..instructorVoiceNote = json['instructor_voice_note']
@@ -50,9 +52,11 @@ Map<String, dynamic> _$GetAssignmentDetailsDatumModelToJson(
       'text': instance.text,
       'deadline': instance.deadline?.toIso8601String(),
       'user': instance.user,
+      'user_image': instance.userImage,
       'mark': instance.mark,
       'file_type': instance.fileType,
       'file': instance.file,
+      'answer': instance.answer,
       'voice_note': instance.voiceNote,
       'instructor_note': instance.instructorNote,
       'instructor_voice_note': instance.instructorVoiceNote,

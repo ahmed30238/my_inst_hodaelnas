@@ -39,18 +39,25 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(kToolbarHeight),
+        preferredSize: Size.fromHeight(kToolbarHeight.h),
         child: BlocBuilder(
           bloc: cubit,
           builder: (context, state) {
-            var model = cubit.getAssignmentDetailsEntities?.data?.first;
-            return CustomAppBar(
-              mainTitleFontSize: 15,
-              mainTitle: model?.title ?? "Loading...",
-              leadingText: "الإختبارات",
-              isCenterTitle: true,
-              onLeadinTap: () => back(context),
-            );
+            // var model = assignmentList.first;
+            var model = cubit.assignmentList;
+            return model.isNotEmpty
+                ? CustomAppBar(
+                    mainTitleFontSize: 15,
+                    mainTitle: model.first.title ?? "Loading...",
+                    leadingText: "الإختبارات",
+                    isCenterTitle: true,
+                    onLeadinTap: () => back(context),
+                  )
+                : CustomAppBar(
+                    mainTitle: "",
+                    leadingText: "",
+                    isCenterTitle: true,
+                  );
           },
         ),
       ),
@@ -65,112 +72,151 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
             return Center(child: Text("Error: ${state.errorMessage}"));
           }
 
-          var model = cubit.getAssignmentDetailsEntities?.data;
+          var model = cubit.assignmentList;
+          // var model = assignmentList;
 
-          if (model?.isEmpty == true) {
+          if (model.isEmpty == true) {
             return const Center(child: Text("No data available"));
           }
 
           return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: ListView(
+                // height: 600.h,
+                child: PageView.builder(
+                  itemCount: model.length,
                   physics: const BouncingScrollPhysics(),
-                  children: [
-                    24.ph,
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
+                  controller: cubit.pageViewController,
+                  onPageChanged: (value) {
+                    cubit.fillPageIndex(value);
+                  },
+                  itemBuilder: (context, index) {
+                    return Column(
+                      children: [
+                        24.ph,
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Container(
-                                width: 80.w,
-                                margin: EdgeInsets.symmetric(horizontal: 12.w),
-                                child: Text(
-                                  "بيانات الطالب",
-                                  style: MainTextStyle.mediumTextStyle(
-                                    fontSize: 12,
-                                    color: MainColors.grayTextColors,
-                                  ),
-                                ),
-                              ),
-                              8.ph,
-                              SizedBox(
-                                width: 108.57.w,
-                                child: Row(
-                                  children: [
-                                    AvatarImage(
-                                      shape: BoxShape.circle,
-                                      imageUrl:
-                                          "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png",
-                                      height: 24.h,
-                                      width: 24.w,
-                                    ),
-                                    8.pw,
-                                    Expanded(
-                                      child: Text(
-                                        model?.first.user ?? "",
-                                        style: MainTextStyle.boldTextStyle(
-                                            fontSize: 12),
+                              Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    width: 80.w,
+                                    margin:
+                                        EdgeInsets.symmetric(horizontal: 12.w),
+                                    child: Text(
+                                      "بيانات الطالب",
+                                      style: MainTextStyle.mediumTextStyle(
+                                        fontSize: 12,
+                                        color: MainColors.grayTextColors,
                                       ),
                                     ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                          16.pw,
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                width: 80.w,
-                                margin: EdgeInsets.symmetric(horizontal: 12.w),
-                                child: Text(
-                                  "إسم الإختبار",
-                                  style: MainTextStyle.mediumTextStyle(
-                                    fontSize: 12,
-                                    color: MainColors.grayTextColors,
                                   ),
-                                ),
+                                  8.ph,
+                                  SizedBox(
+                                    width: 108.57.w,
+                                    child: Row(
+                                      children: [
+                                        AvatarImage(
+                                          shape: BoxShape.circle,
+                                          imageUrl: model[index].userImage,
+                                          height: 24.h,
+                                          width: 24.w,
+                                        ),
+                                        8.pw,
+                                        Expanded(
+                                          child: Text(
+                                            model[index].user ?? "",
+                                            style: MainTextStyle.boldTextStyle(
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
                               ),
-                              8.ph,
-                              SizedBox(
-                                child: Text(
-                                  model?.first.title ?? "",
-                                  style:
-                                      MainTextStyle.boldTextStyle(fontSize: 12),
-                                ),
-                              ),
+                              16.pw,
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    width: 80.w,
+                                    margin:
+                                        EdgeInsets.symmetric(horizontal: 12.w),
+                                    child: Text(
+                                      "إسم الإختبار",
+                                      style: MainTextStyle.mediumTextStyle(
+                                        fontSize: 12,
+                                        color: MainColors.grayTextColors,
+                                      ),
+                                    ),
+                                  ),
+                                  8.ph,
+                                  SizedBox(
+                                    child: Text(
+                                      model[index].title ?? "",
+                                      style: MainTextStyle.boldTextStyle(
+                                          fontSize: 12),
+                                    ),
+                                  ),
+                                ],
+                              )
                             ],
-                          )
-                        ],
-                      ).center(),
-                    ),
-                    44.ph,
-                    Text(
-                      "الأسئلة و الإجابات",
-                      style: MainTextStyle.boldTextStyle(fontSize: 14),
-                    ).symPadding(horizontal: 16.w),
-                    12.ph,
-                    QuestionAndSolutionContainer(
-                      mark: model?.first.mark ?? "",
-                      question: model?.first.text ?? "",
-                    ),
-                  ],
+                          ).center(),
+                        ),
+                        44.ph,
+                        Text(
+                          "الأسئلة و الإجابات",
+                          style: MainTextStyle.boldTextStyle(fontSize: 14),
+                        ).symPadding(horizontal: 16.w),
+                        12.ph,
+                        QuestionAndSolutionContainer(
+                          studentVoiceNote: model[index].voiceNote,
+                          instructorNote: model[index].instructorNote,
+                          instructorVoiceNote: model[index].instructorVoiceNote,
+                          attachements: [model[index].file ?? ""],
+                          cubit: cubit,
+                          answer: model[index].answer ?? "",
+                          mark: model[index].mark ?? "",
+                          question: model[index].text ?? "",
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
               8.ph,
-              StudentsChangeItem(
-                height: 75.h,
-                allStudentLength: 4,
-                currentStudent: 5,
-                studentName: "محمود",
-                containerColor: MainColors.formFieldgrayfillColor,
+              BlocBuilder(
+                bloc: cubit,
+                builder: (context, state) {
+                  var assignments = cubit.assignmentList;
+                  return StudentsChangeItem(
+                    onNextTap: () {
+                      cubit.pageViewController.animateToPage(
+                          cubit.pageIndex + 1,
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.bounceIn);
+                    },
+                    onPreviousTap: () {
+                      cubit.pageViewController.animateToPage(
+                        cubit.pageIndex - 1,
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.bounceIn,
+                      );
+                    },
+                    height: 75.h,
+                    allStudentLength: assignments.length,
+                    currentStudent: cubit.pageIndex + 1,
+                    studentName: assignments[cubit.pageIndex].user ?? "",
+                    containerColor: MainColors.formFieldgrayfillColor,
+                  );
+                },
               ),
             ],
           );

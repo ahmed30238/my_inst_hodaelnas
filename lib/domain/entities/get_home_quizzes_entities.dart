@@ -69,6 +69,11 @@ class HomeGetQuizzesStudentEntities {
   String? bonus;
   @JsonKey(name: "age")
   String? age;
+  @JsonKey(name: "created_at")
+  DateTime? createdAt;
+  @JsonKey(name: "quiz_status")
+  String? quizStatus;
+
   HomeGetQuizzesStudentEntities({
     this.id,
     this.firstName,
@@ -83,6 +88,8 @@ class HomeGetQuizzesStudentEntities {
     this.userCoupon,
     this.bonus,
     this.age,
+    this.createdAt,
+    this.quizStatus,
   });
 }
 

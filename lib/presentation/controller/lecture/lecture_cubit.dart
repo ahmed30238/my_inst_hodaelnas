@@ -322,6 +322,7 @@ class LectureCubit extends Cubit<LectureState> {
     if (userIndex < usersList.length - 1) {
       userIndex++;
       fillUserId(usersList[userIndex].id ?? -1);
+      getSessionDetails(sessionId: 1);//TODO
       log("can increment");
     }
     log("can't increment");

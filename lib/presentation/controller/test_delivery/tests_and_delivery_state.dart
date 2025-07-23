@@ -2,6 +2,17 @@ abstract class TestsAndDeliveryState {}
 
 class TestsAndDeliveryInitial extends TestsAndDeliveryState {}
 
+class DecrementUserIndexState extends TestsAndDeliveryState {}
+
+class ChangePageIndexState extends TestsAndDeliveryState {}
+
+class DownLoadPdfSuccessState extends TestsAndDeliveryState {}
+class DownLoadPdfLoadingState extends TestsAndDeliveryState {}
+
+class DownLoadPdfErrorState extends TestsAndDeliveryState {}
+
+class IncrementUserIndexState extends TestsAndDeliveryState {}
+
 class ChangeControllerState extends TestsAndDeliveryState {}
 
 class ChangeTapBarIndexState extends TestsAndDeliveryState {}
@@ -35,6 +46,7 @@ class GetQuizErrorState extends TestsAndDeliveryState {
 
   GetQuizErrorState({required this.errorMessage});
 }
+
 class GetHomeQuizzesLoadingMoreState extends TestsAndDeliveryState {}
 
 class GetHomeQuizzesLoadMoreSuccessState extends TestsAndDeliveryState {}
