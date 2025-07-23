@@ -72,7 +72,11 @@ HomeGetQuizzesStudentModel _$HomeGetQuizzesStudentModelFromJson(
       ..parentName = json['parent_name']
       ..userCoupon = json['user_coupon'] as String?
       ..bonus = json['bonus'] as String?
-      ..age = json['age'] as String?;
+      ..age = json['age'] as String?
+      ..createdAt = json['created_at'] == null
+          ? null
+          : DateTime.parse(json['created_at'] as String)
+      ..quizStatus = json['quiz_status'] as String?;
 
 Map<String, dynamic> _$HomeGetQuizzesStudentModelToJson(
         HomeGetQuizzesStudentModel instance) =>
@@ -90,6 +94,8 @@ Map<String, dynamic> _$HomeGetQuizzesStudentModelToJson(
       'user_coupon': instance.userCoupon,
       'bonus': instance.bonus,
       'age': instance.age,
+      'created_at': instance.createdAt?.toIso8601String(),
+      'quiz_status': instance.quizStatus,
     };
 
 GetHomeQuizzesLinksModel _$GetHomeQuizzesLinksModelFromJson(

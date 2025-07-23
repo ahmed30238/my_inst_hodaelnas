@@ -1,7 +1,6 @@
 import 'dart:developer';
 
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
-import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -11,13 +10,14 @@ import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get_storage/get_storage.dart';
 
 class UnderListContainer extends StatelessWidget {
   final int userId;
+  final int? chatId;
   const UnderListContainer({
     super.key,
     required this.userId,
+    this.chatId,
   });
 
   @override
@@ -48,39 +48,57 @@ class UnderListContainer extends StatelessWidget {
               child: CustomElevatedButton(
                 text: "إرسال رسالة",
                 onPressed: () async {
-                  await context
-                      .read<HomePageCubit>()
-                      .checkChat(receiverId: userId.toString())
-                      .then(
+                  if (chatId != null) {
+                    cubit.fillCurrentStudent(
+                      cubit.getOldChatsEntities?.data?.indexWhere(
+                            (element) => element.id == chatId,
+                          ) ??
+                          -1,
+                    );
+                    Future.delayed(
+                      const Duration(milliseconds: 100),
+                      () {
+                        Navigator.pushNamed(
+                          context,
+                          RoutePaths.dmViewPath,
+                          arguments: {
+                            "chatId": chatId.toString(),
+                          },
+                        );
+                      },
+                    );
+                    log("returned");
+                    return;
+                  }
+                  log("shouldnt run");
+                  var homeCubit = context.read<HomePageCubit>();
+                  await homeCubit.checkChat(receiverId: userId.toString()).then(
                     (value) {
-                      String chatId = context
-                              .read<HomePageCubit>()
-                              .checkChatEntity
-                              ?.data
-                              ?.id
-                              .toString() ??
-                          "-1";
-                      log("this is chat index ${cubit.getOldChatsEntities?.data?.indexWhere(
-                        (element) => element.id == int.tryParse(chatId),
-                      )}");
+                      String chatId =
+                          homeCubit.checkChatEntity?.data?.id.toString() ??
+                              "-1";
+                      log("this is chat index ${cubit.getOldChatsEntities?.data?.indexWhere((element) => element.id == int.tryParse(chatId))}");
                       cubit.fillCurrentStudent(
                         cubit.getOldChatsEntities?.data?.indexWhere(
                               (element) => element.id == int.tryParse(chatId),
                             ) ??
                             -1,
                       );
+                      log("name is: ${cubit.currentStudent?.name} type is: ${cubit.currentStudent?.type}");
                       Future.delayed(
-                        const Duration(milliseconds: 100),
+                        const Duration(milliseconds: 200),
                         () {
-                          Navigator.pushNamed(context, RoutePaths.dmViewPath,
-                              arguments: {
-                                "chatId": chatId,
-                              });
+                          Navigator.pushNamed(
+                            context,
+                            RoutePaths.dmViewPath,
+                            arguments: {
+                              "chatId": chatId,
+                            },
+                          );
                         },
                       );
                     },
                   );
-                  // showSendMessageBottomSheet(context, cubit, userId, stdCubit);
                 },
                 color: MainColors.blueTextColor,
                 radius: 16.r,

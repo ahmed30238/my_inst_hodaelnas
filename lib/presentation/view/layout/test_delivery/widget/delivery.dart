@@ -1,4 +1,6 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/get_user_assignment_model.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_state.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/delivery_container_content_widget.dart';
@@ -37,7 +39,8 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
     );
   }
 
-  Widget _buildContent(TestsAndDeliveryCubit cubit, TestsAndDeliveryState state) {
+  Widget _buildContent(
+      TestsAndDeliveryCubit cubit, TestsAndDeliveryState state) {
     // Handle loading state
     if (cubit.getAssignmentsLoader) {
       return _buildLoadingState();
@@ -192,7 +195,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         itemBuilder: (context, index) {
           final datum = assignments[index];
-          return _buildAssignmentItem(cubit, datum, index);
+          return _buildAssignmentItem(cubit, datum);
         },
         itemCount: assignments.length,
         separatorBuilder: (context, index) => 10.ph,
@@ -200,18 +203,26 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
     );
   }
 
-  Widget _buildAssignmentItem(TestsAndDeliveryCubit cubit, dynamic datum, int index) {
+  Widget _buildAssignmentItem(
+      TestsAndDeliveryCubit cubit, GetUserAssignmentDatumModel datum) {
     return InkWell(
       onTap: () {
-        cubit.getAssignemtDetails(index: index, context: context);
+        Navigator.pushNamed(
+          context,
+          RoutePaths.homeworkEvaluationPath,
+          arguments: {
+            "cubit": cubit,
+            "assignmentId": datum.id ?? 0,
+          },
+        );
       },
       borderRadius: BorderRadius.circular(12.r),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         child: TestAndDeliveryScreenContainer(
           containerChild: DeliveryContainerContentWidget(
-            status: datum?.status ?? "",
-            titleText: datum?.title ?? "",
+            status: datum.status ?? "",
+            titleText: datum.title ?? "",
             studentName: _getStudentDisplayName(datum),
           ),
         ),

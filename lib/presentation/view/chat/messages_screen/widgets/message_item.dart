@@ -218,7 +218,7 @@ Widget _buildMessageContent(Message message, MessageStatus? messageStatus) {
       );
     case MessageTypeEnum.voiceMessage:
       return  VoiceMessageWidget(
-        // audioSource: "",
+        audioUrl: "",
         // duration: 30,
         // isFile: false,
         backgroundColor: MainColors.transparentColor,

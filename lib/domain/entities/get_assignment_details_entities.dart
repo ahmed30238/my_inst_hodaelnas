@@ -26,12 +26,16 @@ class GetAssignmentDetailsDatumEntities {
   DateTime? deadline;
   @JsonKey(name: "user")
   String? user;
+  @JsonKey(name: "user_image")
+  String? userImage;
   @JsonKey(name: "mark")
   String? mark;
   @JsonKey(name: "file_type")
   String? fileType;
   @JsonKey(name: "file")
   String? file;
+  @JsonKey(name: "answer")
+  String? answer;
   @JsonKey(name: "voice_note")
   String? voiceNote;
   @JsonKey(name: "instructor_note")

@@ -1,11 +1,15 @@
+import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/stars_widget.dart';
 import 'package:eazifly/core/component/texted_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -14,6 +18,7 @@ class StudentEvaluation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var cubit = LecturereportCubit.get(context);
     return Column(
       // crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -73,7 +78,39 @@ class StudentEvaluation extends StatelessWidget {
               SvgPicture.asset(MyImages.arrowDown),
             ],
           ),
-        )
+        ),
+        const Spacer(),
+        BlocBuilder(
+          bloc: cubit,
+          builder: (context, state) => CustomElevatedButton(
+            color: MainColors.blueTextColor,
+            width: 343.w,
+            height: 48.h,
+            radius: 16.r,
+            text: "التالي",
+            onPressed: () {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                RoutePaths.layoutPath,
+                (route) => false,
+              );
+            },
+            // onPressed: cubit.postSessionReportLoader
+            //     ? () {}
+            //     : () async {
+            //         await cubit.postSessionReport(
+            //           programId: widget.programId,
+            //           sessionId: widget.sessionId,
+            //           userId: widget.userId,
+            //           context: context,
+            //         );
+            //       },
+            // child: cubit.postSessionReportLoader
+            //     ? const CircularProgressIndicator.adaptive()
+            //     : null,
+          ),
+        ),
+        32.ph,
       ],
     );
   }

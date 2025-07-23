@@ -1,6 +1,10 @@
+import 'dart:developer';
+
+import 'package:dio/dio.dart';
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
-import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
+import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/get_assignment_details.dart';
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
@@ -10,10 +14,12 @@ import 'package:eazifly/domain/use_cases/get_home_quizzes_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_quiz_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_assignment_usecase.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_state.dart';
-import 'package:eazifly/presentation/view/layout/test_delivery/widget/tests.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/delivery.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/tests.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:open_file/open_file.dart';
+import 'package:path_provider/path_provider.dart';
 
 class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
   TestsAndDeliveryCubit({
@@ -28,6 +34,95 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
     "الاختبارات",
     'التسليمات',
   ];
+    ///! files
+  final Map<String, bool> _isDownloading = {};
+  final Map<String, double> _downloadingProgress = {};
+  final Map<String, String> _downloadedFiles =
+      {}; // key: fileUrl, value: local path
+  Future<void> _downloadAndOpenPdf(
+      {required String fileUrl,
+      required String title,
+      required BuildContext context}) async {
+    try {
+      _isDownloading[fileUrl] = true;
+      _downloadingProgress[fileUrl] = 0.0;
+      emit(DownLoadPdfLoadingState());
+
+      final directory = await getApplicationDocumentsDirectory();
+      final fileName = "${title.replaceAll(RegExp(r'[^\w\s-]'), "")}.pdf";
+      final filePath = "${directory.path}/$fileName";
+
+      Dio dio = Dio();
+      await dio.download(
+        fileUrl,
+        filePath,
+        onReceiveProgress: (count, total) {
+          if (total != -1) {
+            _downloadingProgress[fileUrl] = count / total;
+            emit(DownLoadPdfLoadingState());
+          }
+        },
+      );
+      _downloadedFiles[fileUrl] = filePath;
+      _isDownloading[fileUrl] = false;
+      _downloadingProgress[fileUrl] = 1.0;
+      emit(DownLoadPdfSuccessState());
+      if (context.mounted) {
+        return;
+      }
+      await _openDownloadedFile(filePath: filePath, context: context);
+    } catch (e) {
+      _isDownloading[fileUrl] = false;
+      _downloadingProgress.remove(fileUrl);
+      emit(DownLoadPdfErrorState());
+      delightfulToast(message: 'فشل في تحميل الملف: $e', context: context);
+    }
+  }
+
+  Future<void> _openDownloadedFile(
+      {required String filePath, required BuildContext context}) async {
+    try {
+      final result = await OpenFile.open(filePath);
+      if (result.type != ResultType.done) {
+        delightfulToast(
+            message: 'لا يوجد تطبيق مناسب لفتح هذا الملف', context: context);
+      }
+    } catch (e) {
+      if (context.mounted) {
+        return;
+      }
+      delightfulToast(message: 'فشل في فتح الملف: $e', context: context);
+    }
+  }
+   Future<void> openFile({
+    required String fileUrl,
+    required String fileType,
+    required BuildContext context,
+    required String title,
+  }) async {
+    try {
+      if (_downloadedFiles.containsKey(fileUrl)) {
+        await _openDownloadedFile(
+            filePath: _downloadedFiles[fileUrl]!, context: context);
+        return;
+      }
+
+      switch (fileType.toLowerCase()) {
+        case "pdf":
+          await _downloadAndOpenPdf(
+              fileUrl: fileUrl, title: title, context: context);
+          break;
+
+        default:
+          delightfulToast(context: context, message: "نوع الملف غير مدعوم");
+      }
+    } catch (e) {
+      delightfulToast(
+        message: 'حدث خطأ في فتح الملف: $e',
+        context: context,
+      );
+    }
+  }
   int tapbarIndex = 0;
   void changeTapbarIndex(index) {
     tapbarIndex = index;
@@ -64,13 +159,16 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
   GetAssignmentDetailsUsecase getAssignmentDetailsUsecase;
   GetAssignmentDetailsEntities? getAssignmentDetailsEntities;
   bool getAssignmentsDetailsLoader = false;
-  void getAssignemtDetails(
-      {required int index, required BuildContext context}) async {
+  void getAssignemtDetails({
+    required int assignmentId,
+    // required BuildContext context,
+  }) async {
+    assignmentList = [];
     getAssignmentsDetailsLoader = true;
     emit(GetUserAssignmentLoadingState());
     var res = await getAssignmentDetailsUsecase.call(
         parameter: GetAssignmentDetailsParameters(
-      assignmentId: getUserAssignmentEntities!.data?[index].id ?? 0,
+      assignmentId: assignmentId,
     ));
     res.fold(
       (l) {
@@ -80,12 +178,8 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
       (r) {
         getAssignmentDetailsEntities = r;
         getAssignmentsDetailsLoader = false;
-        Navigator.pushNamed(
-          arguments: this,
-          context,
-          RoutePaths.homeworkEvaluationPath,
-        );
         emit(GetUserAssignmentSuccessState());
+        assignmentList.addAll(r.data ?? []);
       },
     );
   }
@@ -197,5 +291,37 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
           }
         },
       );
+  }
+
+  List<GetAssignmentDetailsDatumModel> assignmentList = [];
+
+  int userIndex = 0;
+
+  PageController pageViewController = PageController(initialPage: 0);
+  void onNextUserTapped() {
+    if (userIndex < assignmentList.length - 1) {
+      userIndex++;
+      // fillUserId(assignmentList[userIndex].id ?? -1);
+      // getSessionDetails(sessionId: 1);//TODO
+      log("can increment");
+    }
+    log("can't increment");
+    emit(IncrementUserIndexState());
+  }
+
+  void onPreviousUserTapped() {
+    if (userIndex > 0) {
+      userIndex--;
+      // fillUserId(assignmentList[userIndex].id ?? -1);
+      log("can decrement");
+    }
+    log("can't decrement");
+    emit(DecrementUserIndexState());
+  }
+
+  int pageIndex = 0;
+  void fillPageIndex(int value) {
+    pageIndex = value;
+    emit(ChangePageIndexState());
   }
 }

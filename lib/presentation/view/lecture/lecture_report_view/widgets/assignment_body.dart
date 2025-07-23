@@ -49,33 +49,39 @@ class LectureAssignment extends StatelessWidget {
                 focusedBorder: const UnderlineInputBorder(),
               ),
               20.ph,
-              TitledFormFieldItem(
-                // enabled: false,
-                titleText: "الموعد النهائي للتسليم",
-                formfieldHintText: "مثال : ",
-                controller: cubit.assignmentDeadlineController,
-                validator: customValidation,
-                iconWidget: 0.ph,
-                suffIcon: InkWell(
-                  onTap: () {
-                    showModalSheet(
-                      context,
-                      widget: CalendarDatePicker(
-                        initialDate: DateTime.now(),
-                        firstDate: DateTime.now(),
-                        lastDate: DateTime(2030),
-                        onDateChanged: (value) {
-                          var formattedDate = formatDate(value);
-                          cubit.assignmentDeadlineController.text =
-                              formattedDate.toString().substring(0, 11);
-                        },
+              GestureDetector(
+                onTap: () {
+                  showModalSheet(
+                    context,
+                    isFixedSize: true,
+                    maxHeight: 400.h,
+                    minHeight: 400.h,
+                    widget: CalendarDatePicker(
+                      initialDate: DateTime.now(),
+                      firstDate: DateTime.now(),
+                      lastDate: DateTime(2050),
+                      onDateChanged: (value) {
+                        var formattedDate = formatDate(value);
+                        cubit.assignmentDeadlineController.text =
+                            formattedDate.toString().substring(0, 11);
+                      },
+                    ),
+                  );
+                },
+                child: TitledFormFieldItem(
+                  enabled: false,
+                  titleText: "الموعد النهائي للتسليم",
+                  formfieldHintText: "مثال : ",
+                  controller: cubit.assignmentDeadlineController,
+                  validator: customValidation,
+                  iconWidget: 0.ph,
+                  suffIcon: InkWell(
+                    onTap: () {},
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: SvgPicture.asset(
+                        MyImages.calender,
                       ),
-                    );
-                  },
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: SvgPicture.asset(
-                      MyImages.calender,
                     ),
                   ),
                 ),
