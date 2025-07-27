@@ -18,13 +18,13 @@ import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomePageCubit extends Cubit<HomePageState> {
-  HomePageCubit({
-    required this.getMySessionsUsecase,
-    required this.getProgramQuestionUsecase,
-    required this.updateFcmTokenUsecase,
-    required this.checkChatUsecase,
-    required this.changeSessionStatusUsecase
-  }) : super(HomePageInitial());
+  HomePageCubit(
+      {required this.getMySessionsUsecase,
+      required this.getProgramQuestionUsecase,
+      required this.updateFcmTokenUsecase,
+      required this.checkChatUsecase,
+      required this.changeSessionStatusUsecase})
+      : super(HomePageInitial());
 
   static HomePageCubit get(context) => BlocProvider.of(context);
 
@@ -102,10 +102,11 @@ class HomePageCubit extends Cubit<HomePageState> {
 
   CheckChatUsecase checkChatUsecase;
   CheckChatEntity? checkChatEntity;
-
+  bool checkChatLoader = false;
   Future<void> checkChat({
     required String receiverId,
   }) async {
+    checkChatLoader = true;
     emit(CheckChatLoadingState());
 
     final result = await checkChatUsecase.call(
@@ -121,9 +122,11 @@ class HomePageCubit extends Cubit<HomePageState> {
 
     result.fold(
       (l) {
+        checkChatLoader = false;
         emit(CheckChatErrorState(errorMessage: l.message));
       },
       (r) {
+        checkChatLoader = false;
         checkChatEntity = r;
         emit(CheckChatSuccessState());
       },
@@ -176,8 +179,7 @@ class HomePageCubit extends Cubit<HomePageState> {
     getSessions(isLoadMore: false);
   }
 
-
-    bool changeSessionStatusLoader = false;
+  bool changeSessionStatusLoader = false;
   ChangeSessionStatusEntity? changeSessionStatusEntity;
   ChangeSessionStatusUsecase changeSessionStatusUsecase;
 

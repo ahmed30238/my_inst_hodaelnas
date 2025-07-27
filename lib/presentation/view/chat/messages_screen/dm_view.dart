@@ -55,8 +55,7 @@ class _DmViewState extends State<DmView> {
               isCenterTitle: true,
               mainTitle: "",
               leadingText: "الرسائل",
-              dmTitle:
-                  "${cubit.currentStudent?.name}",
+              dmTitle: "${cubit.currentStudent?.name}",
               dmImageUrl: cubit.currentStudent?.image,
               leadingIcon: Icons.arrow_back_ios,
               onLeadinTap: () => Navigator.pop(context),
@@ -140,8 +139,15 @@ class _DmViewState extends State<DmView> {
                                     : MessageStatus.sent,
                             messageModel: Message(
                               type: MessageTypeEnum.text,
-                              createdAt: formatMessageTime(context,
-                                  message.message.createdAt.toString()),
+                              createdAt: message.message.createdAt == null
+                                  ? formatMessageTime(
+                                      context,
+                                      DateTime.now().toString(),
+                                    )
+                                  : formatMessageTime(
+                                      context,
+                                      message.message.createdAt.toString(),
+                                    ),
                               content: message.message.message ?? "",
                               isSender:
                                   message.message.senderType == "Instructor",
