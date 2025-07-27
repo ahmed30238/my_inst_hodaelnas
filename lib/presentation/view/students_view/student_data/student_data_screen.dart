@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
@@ -10,6 +12,7 @@ import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
@@ -52,6 +55,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
   void initState() {
     super.initState();
     cubit = StudentsCubit.get(context);
+    context.read<ChatsCubit>().getOldChats();
     cubit.initController(
       vsync: this,
       programId: widget.programId,
@@ -165,15 +169,19 @@ class _StudentDataScreenState extends State<StudentDataScreen>
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
-              var user = cubit.userProfileEntities?.data?.user;
+              if (cubit.studentsEntities == null) {
+                return const CircularProgressIndicator.adaptive();
+              }
               var chatId = cubit.studentsEntities?.data
                   ?.firstWhere(
-                    (element) => element.student?.id == user?.id,
+                    (element) => element.student?.id == widget.userId,
                   )
                   .student
                   ?.chatId;
+              log("chat id is $chatId");
+
               return UnderListContainer(
-                userId: user?.id ?? 0,
+                userId: widget.userId,
                 chatId: chatId,
               );
             },
@@ -247,24 +255,30 @@ class _StudentTabViews extends StatelessWidget {
                     [],
               );
       case 4:
-        return const ReportBody(
-          date: [
-            "sfdf",
-          ],
-          description: ["sfdf"],
-          title: [
-            "dfsdfs",
-          ],
-          length: 1,
+        var title = cubit.getUserReportsEntity?.data
+                ?.map(
+                  (e) =>
+                      "تقرير للطالب ${e.reportForName} من المعلم ${e.reportMakerName}",
+                )
+                .toList() ??
+            [];
+
+        var date = cubit.getUserReportsEntity?.data
+                ?.map((e) =>
+                    formatDate(e.createdAt ?? DateTime.now()).substring(0, 11))
+                .toList() ??
+            [];
+
+        return ReportBody(
+          date: date,
+          description: date,
+          title: title,
+          length: cubit.getUserReportsEntity?.data?.length ?? 0,
         );
       case 5:
         return cubit.getFeedbackLoader
             ? const NoteShimmerList()
             : NotesBodyWidget(
-                // model: cubit.getUserFeedbackEntities!,
-                // var formattedDate = formatDate(model.data![index].date ?? DateTime.now());
-
-                // formattedDate.substring(0, 11)
                 date: (cubit.getUserFeedbackEntities?.data
                         ?.map(
                           (e) => formatDate(e.date ?? DateTime.now())

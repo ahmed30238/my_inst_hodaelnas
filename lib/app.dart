@@ -33,16 +33,11 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => ApplanuageCubit()..getAppLang()),
-        BlocProvider.value(value: sl<TestsAndDeliveryCubit>(),),
-        BlocProvider(create: (context) => LayoutCubit()),
-        BlocProvider(
-          create: (context) => ChatsCubit(
-            getMessagesUsecase: sl(),
-            getMyStudentsUsecase: sl(),
-            sendMessagesUsecase: sl(),
-            getOldChatsUsecase: sl(),
-          ),
+        BlocProvider.value(
+          value: sl<TestsAndDeliveryCubit>(),
         ),
+        BlocProvider(create: (context) => LayoutCubit()),
+        BlocProvider.value(value: sl<ChatsCubit>()),
         BlocProvider(create: (context) => ImprovementCubit()),
         BlocProvider(create: (context) => sl<CrashtestCubit>()),
         BlocProvider(

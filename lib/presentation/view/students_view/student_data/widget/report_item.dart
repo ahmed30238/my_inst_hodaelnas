@@ -7,14 +7,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ReportItem extends StatelessWidget {
   final String title;
   final String description;
-  final String date;
   final VoidCallback onTap;
   const ReportItem({
     super.key,
     required this.onTap,
     required this.title,
     required this.description,
-    required this.date,
   });
 
   @override
@@ -34,22 +32,7 @@ class ReportItem extends StatelessWidget {
                   title,
                   style: MainTextStyle.boldTextStyle(fontSize: 14),
                 ),
-                Text(
-                  date,
-                  style: MainTextStyle.mediumTextStyle(
-                    fontSize: 11,
-                    color: MainColors.grayTextColors,
-                  ),
-                ),
               ],
-            ),
-            4.ph,
-            Text(
-              description,
-              style: MainTextStyle.mediumTextStyle(
-                fontSize: 11,
-                color: MainColors.grayTextColors,
-              ),
             ),
             4.ph,
             Text(

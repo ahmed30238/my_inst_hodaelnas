@@ -130,6 +130,18 @@ class LectureCubit extends Cubit<LectureState> {
 
   List<Widget> tabsView(BuildContext context) {
     // var studentsCubit = StudentsCubit.get(context);
+    var title = getSessionReportsEntity?.data
+            ?.map(
+              (e) =>
+                  "تقرير للطالب ${e.reportForName} من المعلم ${e.reportMakerName}",
+            )
+            .toList() ??
+        [];
+
+    var date = getSessionReportsEntity?.data
+            ?.map((e) => formatDate(e.createdAt ?? DateTime.now()).substring(0,10))
+            .toList() ??
+        [];
     List<Widget> screens = [
       StatsArea(
         chartData: chartData,
@@ -171,15 +183,9 @@ class LectureCubit extends Cubit<LectureState> {
                 [],
       ),
       ReportBody(
-        date: getSessionReportsEntity?.data?.map((e) => "${e.note}").toList() ??
-            [],
-        description:
-            getSessionReportsEntity?.data?.map((e) => "${e.note}").toList() ??
-                [],
-        title: getSessionReportsEntity?.data
-                ?.map((e) => "${e.reportQuestion}")
-                .toList() ??
-            [],
+        date: date,
+        description: date,
+        title: title,
         length: getSessionReportsEntity?.data?.length ?? 0,
       ),
       NotesBodyWidget(
@@ -322,7 +328,7 @@ class LectureCubit extends Cubit<LectureState> {
     if (userIndex < usersList.length - 1) {
       userIndex++;
       fillUserId(usersList[userIndex].id ?? -1);
-      getSessionDetails(sessionId: 1);//TODO
+      getSessionDetails(sessionId: 1); //TODO
       log("can increment");
     }
     log("can't increment");
