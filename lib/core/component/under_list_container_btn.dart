@@ -2,7 +2,6 @@ import 'dart:developer';
 
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/routes/paths.dart';
-import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
@@ -22,91 +21,86 @@ class UnderListContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // var stdCubit = StudentsCubit.get(context);
-
-    return BlocProvider(
-      create: (context) => ChatsCubit(
-        getMessagesUsecase: sl(),
-        getMyStudentsUsecase: sl(),
-        getOldChatsUsecase: sl(),
-        sendMessagesUsecase: sl(),
-      )..getOldChats(),
-      child: BlocBuilder<ChatsCubit, ChatsState>(
-        builder: (context, state) {
-          var cubit = context.read<ChatsCubit>();
-          // cubit.initMessageListener();
-          return Container(
-            color: MainColors.white,
-            width: double.infinity,
-            child: Padding(
-              padding: EdgeInsets.only(
-                top: 8.w,
-                bottom: 32.h,
-                right: 16.w,
-                left: 16.w,
-              ),
-              child: CustomElevatedButton(
-                text: "إرسال رسالة",
-                onPressed: () async {
-                  if (chatId != null) {
+    return BlocBuilder<ChatsCubit, ChatsState>(
+      builder: (context, state) {
+        var cubit = context.read<ChatsCubit>();
+        // cubit.initMessageListener();
+        return Container(
+          color: MainColors.white,
+          width: double.infinity,
+          child: Padding(
+            padding: EdgeInsets.only(
+              top: 8.w,
+              bottom: 32.h,
+              right: 16.w,
+              left: 16.w,
+            ),
+            child: CustomElevatedButton(
+              text: "إرسال رسالة",
+              onPressed: () async {
+                if (chatId != null) {
+                  cubit.fillCurrentStudent(
+                    cubit.getOldChatsEntities?.data?.indexWhere(
+                          (element) {
+                            log("${element.id} chat id is $chatId");
+                            return element.id == chatId;
+                          },
+                        ) ??
+                        -1,
+                  );
+                  log("${cubit.currentStudent?.name}");
+                  Future.delayed(
+                    const Duration(milliseconds: 100),
+                    () {
+                      Navigator.pushNamed(
+                        context,
+                        RoutePaths.dmViewPath,
+                        arguments: {
+                          "chatId": chatId.toString(),
+                        },
+                      );
+                    },
+                  );
+                  log("returned");
+                  log("returned");
+                  log("returned");
+                  return;
+                }
+                log("shouldnt run");
+                var homeCubit = context.read<HomePageCubit>();
+                await homeCubit.checkChat(receiverId: userId.toString()).then(
+                  (value) {
+                    String chatId =
+                        homeCubit.checkChatEntity?.data?.id.toString() ?? "-1";
+                    log("this is chat index ${cubit.getOldChatsEntities?.data?.indexWhere((element) => element.id == int.tryParse(chatId))}");
                     cubit.fillCurrentStudent(
                       cubit.getOldChatsEntities?.data?.indexWhere(
-                            (element) => element.id == chatId,
+                            (element) => element.id == int.tryParse(chatId),
                           ) ??
                           -1,
                     );
+                    log("name is: ${cubit.currentStudent?.name} type is: ${cubit.currentStudent?.type}");
                     Future.delayed(
-                      const Duration(milliseconds: 100),
+                      const Duration(milliseconds: 200),
                       () {
                         Navigator.pushNamed(
                           context,
                           RoutePaths.dmViewPath,
                           arguments: {
-                            "chatId": chatId.toString(),
+                            "chatId": chatId,
                           },
                         );
                       },
                     );
-                    log("returned");
-                    return;
-                  }
-                  log("shouldnt run");
-                  var homeCubit = context.read<HomePageCubit>();
-                  await homeCubit.checkChat(receiverId: userId.toString()).then(
-                    (value) {
-                      String chatId =
-                          homeCubit.checkChatEntity?.data?.id.toString() ??
-                              "-1";
-                      log("this is chat index ${cubit.getOldChatsEntities?.data?.indexWhere((element) => element.id == int.tryParse(chatId))}");
-                      cubit.fillCurrentStudent(
-                        cubit.getOldChatsEntities?.data?.indexWhere(
-                              (element) => element.id == int.tryParse(chatId),
-                            ) ??
-                            -1,
-                      );
-                      log("name is: ${cubit.currentStudent?.name} type is: ${cubit.currentStudent?.type}");
-                      Future.delayed(
-                        const Duration(milliseconds: 200),
-                        () {
-                          Navigator.pushNamed(
-                            context,
-                            RoutePaths.dmViewPath,
-                            arguments: {
-                              "chatId": chatId,
-                            },
-                          );
-                        },
-                      );
-                    },
-                  );
-                },
-                color: MainColors.blueTextColor,
-                radius: 16.r,
-              ),
+                  },
+                );
+              },
+              color: MainColors.blueTextColor,
+              radius: 16.r,
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

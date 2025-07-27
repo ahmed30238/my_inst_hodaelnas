@@ -336,7 +336,7 @@ class ChatsCubit extends Cubit<ChatsState> {
   // this is a variable to use in the dm screen to get student(user) data
   // filled when the user click on the student item in the chat screen
   GetOldChatsParticipantModel? currentStudent;
-  fillCurrentStudent(int index) {
+  void fillCurrentStudent(int index) {
     if (getOldChatsEntities?.data?[index].participant1?.type == "User") {
       currentStudent = getOldChatsEntities?.data?[index].participant1;
     } else {

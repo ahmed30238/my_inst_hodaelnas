@@ -57,6 +57,7 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
                     mainTitle: "",
                     leadingText: "",
                     isCenterTitle: true,
+                    onLeadinTap: () => back(context),
                   );
           },
         ),
@@ -73,17 +74,20 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
           }
 
           var model = cubit.assignmentList;
-          // var model = assignmentList;
 
           if (model.isEmpty == true) {
-            return const Center(child: Text("No data available"));
+            return Center(
+              child: Text(
+                "لم يقم احد من الطلاب بالتسليم بعد",
+                style: MainTextStyle.boldTextStyle(fontSize: 14),
+              ),
+            );
           }
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                // height: 600.h,
                 child: PageView.builder(
                   itemCount: model.length,
                   physics: const BouncingScrollPhysics(),
@@ -92,6 +96,7 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
                     cubit.fillPageIndex(value);
                   },
                   itemBuilder: (context, index) {
+                    var model2 = model[index];
                     return Column(
                       children: [
                         24.ph,
@@ -177,14 +182,14 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
                         ).symPadding(horizontal: 16.w),
                         12.ph,
                         QuestionAndSolutionContainer(
-                          studentVoiceNote: model[index].voiceNote,
-                          instructorNote: model[index].instructorNote,
-                          instructorVoiceNote: model[index].instructorVoiceNote,
-                          attachements: [model[index].file ?? ""],
+                          studentVoiceNote: model2.voiceNote,
+                          instructorNote: model2.instructorNote,
+                          instructorVoiceNote: model2.instructorVoiceNote,
+                          attachements: [model2.file ?? ""],
                           cubit: cubit,
-                          answer: model[index].answer ?? "",
-                          mark: model[index].mark ?? "",
-                          question: model[index].text ?? "",
+                          answer: model2.answer ?? "",
+                          mark: model2.mark ?? "",
+                          question: model2.text ?? "",
                         ),
                       ],
                     );

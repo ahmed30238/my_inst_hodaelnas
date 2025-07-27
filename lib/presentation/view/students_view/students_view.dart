@@ -105,7 +105,7 @@ class _StudentsViewState extends State<StudentsView>
                       image: student?.image ?? "",
                       name:
                           "${student?.firstName ?? ''} ${student?.lastName ?? ''}",
-                      age: student?.age ?? '—',
+                      age: "${student?.age} عام",
                       nextAppointment: nextSession != null
                           ? "${nextSession.year}-${nextSession.month}-${nextSession.day}"
                           : "—",
