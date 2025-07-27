@@ -76,7 +76,6 @@ class _StudentDataScreenState extends State<StudentDataScreen>
         child: BlocBuilder<StudentsCubit, StudentsState>(
           builder: (context, state) {
             var user = cubit.userProfileEntities?.data?.user;
-
             return CustomAppBar(
               mainTitle:
                   user != null ? "${user.firstName} ${user.lastName}" : "",

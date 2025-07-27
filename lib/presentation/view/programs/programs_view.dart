@@ -6,6 +6,7 @@ import 'package:eazifly/core/component/teacher_program_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
 import 'package:eazifly/presentation/view/layout/widgets/drawer.dart';
@@ -27,6 +28,7 @@ class _ProgramsViewState extends State<ProgramsView> {
   @override
   void initState() {
     ProgramsCubit.get(context).getPrograms(isFilter: false);
+    ChatsCubit.get(context).getOldChats();
     super.initState();
   }
 

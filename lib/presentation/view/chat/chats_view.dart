@@ -13,6 +13,7 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_state.dart';
 import 'package:eazifly/presentation/view/chat/widgets/chat_item.dart';
 import 'package:eazifly/presentation/view/chat/widgets/chat_item_shimmer.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
@@ -122,33 +123,51 @@ class _ChatsViewState extends State<ChatsView>
                                 var user = cubit
                                     .studentsEntities?.data?[index].student;
 
-                                return ChatItem(
-                                  isFirstChat: true,
-                                  lastMessageContent: "",
-                                  profileAvatar: user?.image ?? "",
-                                  name: "${user?.firstName} ${user?.lastName}",
-                                  time: "",
-                                  onTap: () async {
-                                    var homeCubit =
-                                        context.read<HomePageCubit>();
-                                    await homeCubit.checkChat(
-                                        receiverId: user?.id.toString() ?? "");
+                                return BlocSelector<HomePageCubit,
+                                    HomePageState, bool>(
+                                  selector: (state) => context
+                                      .read<HomePageCubit>()
+                                      .checkChatLoader,
+                                  builder: (context, checkChatLoader) {
+                                    return ChatItem(
+                                      isFirstChat: true,
+                                      lastMessageContent: "",
+                                      profileAvatar: user?.image ?? "",
+                                      name:
+                                          "${user?.firstName} ${user?.lastName}",
+                                      time: "",
+                                      onTap: checkChatLoader
+                                          ? () {}
+                                          : () async {
+                                              var homeCubit =
+                                                  context.read<HomePageCubit>();
+                                              await homeCubit.checkChat(
+                                                receiverId:
+                                                    user?.id.toString() ?? "",
+                                              );
 
-                                    cubit.fillCurrentStudent(index);
-                                    Future.delayed(
-                                      const Duration(milliseconds: 100),
-                                      () {
-                                        Navigator.pushNamed(
-                                          arguments: {
-                                            "chatId": homeCubit
-                                                    .checkChatEntity?.data?.id
-                                                    .toString() ??
-                                                "",
-                                          },
-                                          context,
-                                          RoutePaths.dmViewPath,
-                                        );
-                                      },
+                                              cubit.fillCurrentStudent(index);
+                                              log("current user is ${cubit.currentStudent?.name}");
+                                              Future.delayed(
+                                                const Duration(
+                                                  milliseconds: 50,
+                                                ),
+                                                () {
+                                                  Navigator.pushNamed(
+                                                    arguments: {
+                                                      "chatId": homeCubit
+                                                              .checkChatEntity
+                                                              ?.data
+                                                              ?.id
+                                                              .toString() ??
+                                                          "",
+                                                    },
+                                                    context,
+                                                    RoutePaths.dmViewPath,
+                                                  );
+                                                },
+                                              );
+                                            },
                                     );
                                   },
                                 );
