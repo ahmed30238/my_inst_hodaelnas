@@ -158,6 +158,7 @@ class MultipleChoiceWidget extends StatelessWidget {
   final TextEditingController controller;
   final bool enabled;
   final String? Function(String?)? validator;
+  final double? width;
   const MultipleChoiceWidget({
     super.key,
     required this.symbol,
@@ -165,6 +166,7 @@ class MultipleChoiceWidget extends StatelessWidget {
     this.enabled = true,
     required this.controller,
     this.validator,
+    this.width,
   });
 
   @override
@@ -192,7 +194,7 @@ class MultipleChoiceWidget extends StatelessWidget {
         Material(
           elevation: 1,
           child: Container(
-            width: 290.w,
+            width: width ?? 290.w,
             height: 64.h,
             color: isSelected
                 ? MainColors.lightblue
