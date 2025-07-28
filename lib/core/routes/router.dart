@@ -322,8 +322,14 @@ class AppRouter {
           const EditWorkHours(),
         );
       case RoutePaths.showUsersQuizAnswers:
+        var arguemtns = settings.arguments as Map<String, dynamic>;
+        int quizId = arguemtns["quizId"] as int? ?? -1;
+        String quizTitle = arguemtns["quizTitle"] as String? ??"null title";
         return createRoute(
-          const ShowUsersQuizAnswers(),
+          ShowUsersQuizAnswers(
+            quizTitle: quizTitle,
+            quizId: quizId,
+          ),
         );
       case RoutePaths.cancelationRequests:
         return createRoute(

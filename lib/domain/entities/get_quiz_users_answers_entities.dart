@@ -59,7 +59,7 @@ class GetQuizUsersAnswersAnswerEntity {
   @JsonKey(name: "question_option_id")
   String? questionOptionId;
   @JsonKey(name: "answer")
-  dynamic answer;
+  String? answer;
 
   GetQuizUsersAnswersAnswerEntity({
     this.id,

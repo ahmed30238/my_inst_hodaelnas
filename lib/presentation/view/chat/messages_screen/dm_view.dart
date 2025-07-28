@@ -5,6 +5,7 @@ import 'package:eazifly/core/enums/message_type_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
 import 'package:eazifly/presentation/controller/language/applanuage_cubit.dart';
@@ -105,6 +106,22 @@ class _DmViewState extends State<DmView> {
                                 onPressed: () => cubit.getMessages(
                                     isInitial: true, chatId: widget.chatId),
                                 child: const Text("Retry"),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                      if ((cubit.uiMessages.isEmpty)) {
+                        return Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                "لا يوجد رسائل",
+                                style: MainTextStyle.boldTextStyle(
+                                  fontSize: 16,
+                                  color: MainColors.grayTextColors,
+                                ),
                               ),
                             ],
                           ),

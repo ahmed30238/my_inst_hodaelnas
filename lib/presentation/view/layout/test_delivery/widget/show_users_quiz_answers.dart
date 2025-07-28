@@ -1,15 +1,12 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
-import 'package:eazifly/core/component/essay_question_area.dart';
-import 'package:eazifly/core/component/multiple_choise_area_widget.dart';
-import 'package:eazifly/core/component/true_false_question_area_widget.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/data/models/home/edit/quizzes/get_quiz_model.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
-import 'package:eazifly/presentation/view/edit_quiz_qustions/view/edit_question_view.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/legend_widget.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/quiz_shimmer.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/show_answers_quiz_question_list.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_data_in_quiz_answer_widget.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/student_change_item.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +14,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ShowUsersQuizAnswers extends StatefulWidget {
-  const ShowUsersQuizAnswers({super.key});
+  final int quizId;
+  final String quizTitle;
+  const ShowUsersQuizAnswers({
+    super.key,
+    required this.quizId,
+    required this.quizTitle,
+  });
 
   @override
   State<ShowUsersQuizAnswers> createState() => _ShowUsersQuizAnswersState();
@@ -25,17 +28,22 @@ class ShowUsersQuizAnswers extends StatefulWidget {
 
 class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
   late TestsAndDeliveryCubit cubit;
+  PageController pageController = PageController();
+  int currentStudentIndex = 0;
+
   @override
   void initState() {
     cubit = context.read<TestsAndDeliveryCubit>();
     super.initState();
+    cubit.getQuizUsersAnswer(quizId: widget.quizId);
+    cubit.getQuiz(quizId: widget.quizId);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        mainTitle: "اسم الاختبار",
+        mainTitle: widget.quizTitle,
         leadingText: "عودة",
         isCenterTitle: true,
         onLeadinTap: () => back(context),
@@ -43,87 +51,110 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: PageView.builder(
-              itemCount: 2,
-              controller: PageController(),
-              itemBuilder: (context, index) {
-                return Column(
-                  children: [
-                    24.ph,
-                    const StudentDataInQuizAnswerWidget(
-                      stdName: "stdName",
-                      quizTitle: "quizTitle",
-                      stdImage: "stdImage",
-                    ),
-                    32.ph,
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: Text(
-                          "الاسالة والاجابات",
-                          style: MainTextStyle.boldTextStyle(fontSize: 14),
-                        ),
-                      ),
-                    ),
-                    8.ph,
-                    BlocBuilder(
-                      bloc: cubit,
-                      builder: (context, state) {
-                        if (cubit.quizLoader) {
-                          return const QuizListShimmer();
-                        }
-
-                        final questions =
-                            cubit.getQuizEntities?.data?.questions;
-
-                        if (questions == null || questions.isEmpty) {
-                          return const Center(
-                            child: Text('لا توجد أسئلة متاحة'),
-                          );
-                        }
-
-                        return Expanded(
-                          child: ListView.builder(
-                            itemCount: questions.length,
-                            physics: const BouncingScrollPhysics(),
-                            padding: EdgeInsets.symmetric(horizontal: 16.w),
-                            itemBuilder: (context, index) {
-                              final quizItem = questions[index];
-                              return _buildQuestionWidget(quizItem, index);
-                            },
-                          ),
-                        );
-                      },
-                    ),
-                    8.ph,
-                  ],
+          BlocBuilder(
+            bloc: cubit,
+            builder: (context, state) {
+              var data = cubit.quizUsersAnswerEntity?.data;
+              if (data == null || data.isEmpty) {
+                return const Expanded(
+                  child: Center(
+                    child: Text('لا توجد إجابات متاحة'),
+                  ),
                 );
-              },
-            ),
+              }
+
+              return Expanded(
+                child: PageView.builder(
+                  controller: pageController,
+                  itemCount: data.length,
+                  onPageChanged: (index) {
+                    setState(() {
+                      currentStudentIndex = index;
+                    });
+                  },
+                  itemBuilder: (context, index) {
+                    var datum = data[index];
+                    return Column(
+                      children: [
+                        24.ph,
+                        StudentDataInQuizAnswerWidget(
+                          stdName: datum.user?.name ?? "",
+                          quizTitle: widget.quizTitle,
+                          stdImage: datum.user?.image ?? "",
+                        ),
+                        32.ph,
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          child: Align(
+                            alignment: Alignment.centerRight,
+                            child: Text(
+                              "الأسئلة والإجابات",
+                              style: MainTextStyle.boldTextStyle(fontSize: 14),
+                            ),
+                          ),
+                        ),
+                        8.ph,
+                        const LegendWidget(),
+                        8.ph,
+                        BlocBuilder(
+                          bloc: cubit,
+                          builder: (context, state) {
+                            if (cubit.quizLoader) {
+                              return const QuizListShimmer();
+                            }
+
+                            final questions = cubit.getQuizEntities?.data?.questions;
+                            final studentAnswers = datum.answers;
+
+                            if (questions == null || questions.isEmpty) {
+                              return const Center(
+                                child: Text('لا توجد أسئلة متاحة'),
+                              );
+                            }
+
+                            return Expanded(
+                              child: QuizQuestionsList(
+                                questions: questions,
+                                studentAnswers: studentAnswers,
+                              ),
+                            );
+                          },
+                        ),
+                        8.ph,
+                      ],
+                    );
+                  },
+                ),
+              );
+            },
           ),
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
-              // var assignments = cubit.assignmentList;
+              var data = cubit.quizUsersAnswerEntity?.data;
               return StudentsChangeItem(
                 onNextTap: () {
-                  // cubit.pageViewController.animateToPage(cubit.pageIndex + 1,
-                  //     duration: const Duration(milliseconds: 300),
-                  //     curve: Curves.bounceIn);
+                  if (data != null && currentStudentIndex < data.length - 1) {
+                    pageController.animateToPage(
+                      currentStudentIndex + 1,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                    );
+                  }
                 },
                 onPreviousTap: () {
-                  // cubit.pageViewController.animateToPage(
-                  //   2,
-                  //   duration: const Duration(milliseconds: 300),
-                  //   curve: Curves.bounceIn,
-                  // );
+                  if (currentStudentIndex > 0) {
+                    pageController.animateToPage(
+                      currentStudentIndex - 1,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                    );
+                  }
                 },
                 height: 75.h,
-                allStudentLength: 3, //assignments.length,
-                currentStudent: 3,
-                studentName: "", //assignments[cubit.pageIndex].user ?? "",
+                allStudentLength: data?.length ?? 0,
+                currentStudent: currentStudentIndex + 1,
+                studentName: data?[currentStudentIndex].user?.name ?? "",
                 containerColor: MainColors.formFieldgrayfillColor,
               );
             },
@@ -132,124 +163,4 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
       ),
     );
   }
-}
-
-Widget _buildQuestionWidget(GetQuizQuestionModel? quizItem, int index) {
-  if (quizItem == null) {
-    return const SizedBox.shrink();
-  }
-
-  final questionNumber = index + 1;
-  final questionType = quizItem.type ?? "";
-  final questionLevel = quizItem.level ?? "";
-  final questionTitle = quizItem.title ?? "";
-
-  switch (questionType) {
-    case "text":
-      return _buildEssayQuestion(
-        level: questionLevel,
-        questionNumber: questionNumber,
-        type: questionType,
-        title: questionTitle,
-      );
-
-    case "multiple_choice":
-      return _buildMultipleChoiceQuestion(
-        questionNumber: questionNumber,
-        type: questionType,
-        level: questionLevel,
-        title: questionTitle,
-        options: quizItem.options ?? [],
-      );
-
-    default: // true/false questions
-      return _buildTrueFalseQuestion(
-        index: index,
-        level: questionLevel,
-        type: questionType,
-        title: questionTitle,
-        options: quizItem.options ?? [],
-      );
-  }
-}
-
-Widget _buildEssayQuestion({
-  required String level,
-  required int questionNumber,
-  required String type,
-  required String title,
-}) {
-  return EssayQuestionWidget(
-    level: level,
-    questionNumber: questionNumber,
-    type: type,
-    controller: TextEditingController(text: title),
-  );
-}
-
-// دالة بناء الأسئلة متعددة الخيارات
-Widget _buildMultipleChoiceQuestion({
-  required int questionNumber,
-  required String type,
-  required String level,
-  required String title,
-  required List<GetQuizOptionModel> options,
-}) {
-  return MultipleChoiseAreaWidget(
-    isEditable: false,
-    questionNumber: questionNumber,
-    enabled: false,
-    type: type,
-    level: level,
-    controller: TextEditingController(text: title),
-    choices: _buildChoiceWidgets(options),
-  );
-}
-
-// دالة بناء أسئلة صح/خطأ
-Widget _buildTrueFalseQuestion({
-  required int index,
-  required String level,
-  required String type,
-  required String title,
-  required List<GetQuizOptionModel> options,
-}) {
-  // التأكد من وجود خيارين فقط للأسئلة الصحيحة/الخاطئة
-  final trueFalseOptions = options.take(2).toList();
-
-  return TrueFalseQuestionAreaWidget(
-    isEditable: false,
-    index: index,
-    level: level,
-    type: type,
-    controller: TextEditingController(text: title),
-    choices: _buildChoiceWidgets(trueFalseOptions, isTrueFalse: true),
-  );
-}
-
-// دالة بناء عناصر الخيارات
-List<Widget> _buildChoiceWidgets(
-  List<GetQuizOptionModel> options, {
-  bool isTrueFalse = false,
-}) {
-  return List.generate(
-    options.length,
-    (index) {
-      final option = options[index];
-      final isSelected = option.optionStatus == "correct";
-      final symbol = answersSymbols[index];
-
-      return Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: isTrueFalse ? 4.w : 6.h,
-        ),
-        child: MultipleChoiceWidget(
-          enabled: false,
-          isSelected: isSelected,
-          controller: TextEditingController(text: option.title ?? ""),
-          symbol: symbol,
-        ),
-      );
-    },
-  );
 }

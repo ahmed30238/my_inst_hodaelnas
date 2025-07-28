@@ -73,12 +73,12 @@ class UnderListContainer extends StatelessWidget {
                     String chatId =
                         homeCubit.checkChatEntity?.data?.id.toString() ?? "-1";
                     log("this is chat index ${cubit.getOldChatsEntities?.data?.indexWhere((element) => element.id == int.tryParse(chatId))}");
-                    cubit.fillCurrentStudent(
-                      cubit.getOldChatsEntities?.data?.indexWhere(
-                            (element) => element.id == int.tryParse(chatId),
-                          ) ??
-                          -1,
-                    );
+                    int chatndex = cubit.getOldChatsEntities?.data?.indexWhere(
+                            (element) => element.id == int.tryParse(chatId)) ??
+                        -1;
+                    if (chatndex != -1) {
+                      cubit.fillCurrentStudent(chatndex);
+                    }
                     log("name is: ${cubit.currentStudent?.name} type is: ${cubit.currentStudent?.type}");
                     Future.delayed(
                       const Duration(milliseconds: 200),
