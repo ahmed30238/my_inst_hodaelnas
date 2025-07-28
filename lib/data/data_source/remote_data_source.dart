@@ -23,6 +23,7 @@ import 'package:eazifly/data/models/chat_model/get_old_chats_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/destroy_availibilty_time_model.dart';
+import 'package:eazifly/data/models/details/get_cancelation_requests_model.dart';
 import 'package:eazifly/data/models/details/get_program_users_model.dart';
 import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
 import 'package:eazifly/data/models/details/get_session_assignments_model.dart';
@@ -49,6 +50,7 @@ import 'package:eazifly/data/models/payment_methods/assign_payment_method_model.
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
 import 'package:eazifly/data/models/payment_methods/get_instructor_payment_method_model.dart';
 import 'package:eazifly/data/models/quiz/assign_user_to_quiz_model.dart';
+import 'package:eazifly/data/models/quiz/get_quiz_users_answers_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
@@ -215,6 +217,8 @@ abstract class BaseRemoteDataSource {
   Future<GetSessionReportsModel> getSessionReports({required int sessionId});
   Future<GetUserReportsModel> getUserReports({required int userId});
   Future<CheckChatModel> checkChat({required CheckChatTojson data});
+  Future<GetCancelationRequestsModel> getCancelationRequests();
+  Future<GetQuizUsersAnswersModel> getQuizUsersAnswer({required int quizId});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -1340,6 +1344,40 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
     if (response?.statusCode == 200) {
       return GetUserReportsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetCancelationRequestsModel> getCancelationRequests() async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getRequestToCancelSession,
+    );
+    if (response?.statusCode == 200) {
+      return GetCancelationRequestsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetQuizUsersAnswersModel> getQuizUsersAnswer(
+      {required int quizId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getQuizUsersAnswer(quizId: quizId),
+    );
+
+    if (response?.statusCode == 200) {
+      return GetQuizUsersAnswersModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

@@ -328,7 +328,9 @@ class AppRouter {
       case RoutePaths.cancelationRequests:
         return createRoute(
           BlocProvider(
-            create: (context) => CancelationRequestsCubit(),
+            create: (context) => CancelationRequestsCubit(
+              getCancelationRequestsUsecase: sl(),
+            ),
             child: const CancelationRequests(),
           ),
         );

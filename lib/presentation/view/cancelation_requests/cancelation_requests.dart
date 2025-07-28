@@ -22,6 +22,7 @@ class _CancelationRequestsState extends State<CancelationRequests>
   void initState() {
     cubit = context.read<CancelationRequestsCubit>();
     cubit.intitTabController(this);
+    cubit.getCancelationRequests();
     super.initState();
   }
 

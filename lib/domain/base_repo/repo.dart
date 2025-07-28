@@ -28,6 +28,7 @@ import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart'
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
+import 'package:eazifly/domain/entities/get_cancelation_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_instructor_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
@@ -43,6 +44,7 @@ import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/entities/get_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
+import 'package:eazifly/domain/entities/get_quiz_users_answers_entities.dart';
 import 'package:eazifly/domain/entities/get_report_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_request_to_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
@@ -215,4 +217,7 @@ abstract class BaseRepository {
       {required int sessionId});
   Future<Either<Failure, CheckChatEntity>> checkChat(
       {required CheckChatTojson data});
+  Future<Either<Failure, GetQuizUsersAnswersEntity>> getQuizUsersAnswer({required int quizId});
+  Future<Either<Failure, GetCancelationRequestsEntity>>
+      getCancelationRequests();
 }

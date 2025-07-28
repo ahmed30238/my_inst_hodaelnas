@@ -12,6 +12,7 @@ import "package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart"
 import "package:eazifly/domain/use_cases/get_assignment_details_usecase.dart";
 import "package:eazifly/domain/use_cases/get_avalability_usecase.dart";
 import "package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart";
+import "package:eazifly/domain/use_cases/get_cancelation_requests_usecase.dart";
 import "package:eazifly/domain/use_cases/get_home_quizzes_usecase.dart";
 import "package:eazifly/domain/use_cases/get_instructor_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/get_latest_notification_usecase.dart";
@@ -27,6 +28,7 @@ import "package:eazifly/domain/use_cases/get_program_users_usecase.dart";
 import "package:eazifly/domain/use_cases/get_programs.dart";
 import "package:eazifly/domain/use_cases/get_question_usecase.dart";
 import "package:eazifly/domain/use_cases/get_quiz_usecase.dart";
+import "package:eazifly/domain/use_cases/get_quiz_users_answer_usecase.dart";
 import "package:eazifly/domain/use_cases/get_report_questions_usecase.dart";
 import "package:eazifly/domain/use_cases/get_session_assignment_usecase.dart";
 import "package:eazifly/domain/use_cases/get_session_assignmets_usecase.dart";
@@ -158,6 +160,10 @@ class ServiceLocator {
     sl.registerLazySingleton(
         () => GetSessionReportsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => CheckChatUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => GetCancelationRequestsUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+        () => GetQuizUsersAnswerUsecase(baseRepository: sl()));
 
     //! Firebase Crashlytics
     sl.registerLazySingleton(() => FirebaseCrashlytics.instance);
@@ -187,6 +193,7 @@ class ServiceLocator {
         getHomeQuizzesUsecase: sl(),
         getQuizUsecase: sl(),
         getUserAssignmentUsecase: sl(),
+        getQuizUsersAnswerUsecase: sl(),
       ),
     );
     sl.registerLazySingleton(

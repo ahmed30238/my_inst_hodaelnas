@@ -8,10 +8,12 @@ import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_fold
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
+import 'package:eazifly/domain/entities/get_quiz_users_answers_entities.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/use_cases/get_assignment_details_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_home_quizzes_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_quiz_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_quiz_users_answer_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_assignment_usecase.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_state.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/delivery.dart';
@@ -27,6 +29,7 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
     required this.getHomeQuizzesUsecase,
     required this.getAssignmentDetailsUsecase,
     required this.getQuizUsecase,
+    required this.getQuizUsersAnswerUsecase,
   }) : super(TestsAndDeliveryInitial());
   static TestsAndDeliveryCubit get(context) => BlocProvider.of(context);
   late TabController controller;
@@ -34,7 +37,8 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
     "الاختبارات",
     'التسليمات',
   ];
-    ///! files
+
+  ///! files
   final Map<String, bool> _isDownloading = {};
   final Map<String, double> _downloadingProgress = {};
   final Map<String, String> _downloadedFiles =
@@ -94,7 +98,8 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
       delightfulToast(message: 'فشل في فتح الملف: $e', context: context);
     }
   }
-   Future<void> openFile({
+
+  Future<void> openFile({
     required String fileUrl,
     required String fileType,
     required BuildContext context,
@@ -123,6 +128,7 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
       );
     }
   }
+
   int tapbarIndex = 0;
   void changeTapbarIndex(index) {
     tapbarIndex = index;
@@ -323,5 +329,30 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
   void fillPageIndex(int value) {
     pageIndex = value;
     emit(ChangePageIndexState());
+  }
+
+  GetQuizUsersAnswersEntity? quizUsersAnswerEntity;
+  GetQuizUsersAnswerUsecase getQuizUsersAnswerUsecase;
+  bool getQuizUsersAnswerLoader = false;
+
+  Future<void> getQuizUsersAnswer({required int quizId}) async {
+    getQuizUsersAnswerLoader = true;
+    emit(GetQuizUsersAnswerLoadingState());
+
+    final result = await getQuizUsersAnswerUsecase.call(
+      parameter: GetQuizUsersAnswerParameters(quizId: quizId),
+    );
+
+    result.fold(
+      (failure) {
+        getQuizUsersAnswerLoader = false;
+        emit(GetQuizUsersAnswerErrorState(failure.message));
+      },
+      (data) {
+        getQuizUsersAnswerLoader = false;
+        quizUsersAnswerEntity = data;
+        emit(GetQuizUsersAnswerSuccessState());
+      },
+    );
   }
 }
