@@ -1,6 +1,10 @@
+import 'package:eazifly/core/component/no_data_animated_image_widget.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/cancelation_requests/cancelation_requests_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PendingRequestsBody extends StatelessWidget {
@@ -8,20 +12,106 @@ class PendingRequestsBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var cubit = context.read<CancelationRequestsCubit>();
+
     return Column(
       children: [
         16.ph,
-        Expanded(
-          child: ListView.separated(
-            physics: const BouncingScrollPhysics(),
-            itemBuilder: (context, index) => Container(
-              height: 150.h,
-              width: double.infinity,
-              color: MainColors.red,
-            ),
-            separatorBuilder: (context, index) => 16.ph,
-            itemCount: 8,
-          ),
+        BlocBuilder(
+          bloc: cubit,
+          builder: (context, state) {
+            var pendingRequests = cubit.pendingCancelledSessions;
+            if (pendingRequests.isEmpty) {
+              return const NoDataAnimatedImageWidget(message: "لا يوجد طلبات");
+            }
+            return Expanded(
+              child: ListView.separated(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                physics: const BouncingScrollPhysics(),
+                itemBuilder: (context, index) {
+                  var pendingItem = pendingRequests[index];
+                  return Container(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    height: 150.h,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: MainColors.lightblue,
+                      borderRadius: 12.cr,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        // 12.ph,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              "سبب طلب الالغاء",
+                              style: MainTextStyle.boldTextStyle(fontSize: 12),
+                            ),
+                            Text(
+                              "${pendingItem.reason}",
+                              style: MainTextStyle.boldTextStyle(
+                                  fontSize: 12,
+                                  color: MainColors.grayTextColors),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              "تاريخ المحاضرة المطلوب الغاءها",
+                              style: MainTextStyle.boldTextStyle(fontSize: 12),
+                            ),
+                            Text(
+                              "${pendingItem.session?.sessionDate.toString().substring(0, 10)}",
+                              style: MainTextStyle.boldTextStyle(
+                                  fontSize: 12,
+                                  color: MainColors.grayTextColors),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              "موعد المحاضرة المطلوب الغاءها",
+                              style: MainTextStyle.boldTextStyle(fontSize: 12),
+                            ),
+                            Text(
+                              "${pendingItem.session?.sessionTime?.substring(0, 5)} الي ${pendingItem.session?.sessionTimeTo?.substring(0, 5)}",
+                              style: MainTextStyle.boldTextStyle(
+                                  fontSize: 12,
+                                  color: MainColors.grayTextColors),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              "حالة الطلب",
+                              style: MainTextStyle.boldTextStyle(fontSize: 12),
+                            ),
+                            Text(
+                              "${pendingItem.status}",
+                              style: MainTextStyle.boldTextStyle(
+                                  fontSize: 12,
+                                  color: MainColors.grayTextColors),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  );
+                },
+                separatorBuilder: (context, index) => 16.ph,
+                itemCount: pendingRequests.length,
+              ),
+            );
+          },
         ),
       ],
     );
