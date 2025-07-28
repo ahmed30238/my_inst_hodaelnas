@@ -52,6 +52,7 @@ import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart'
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
+import 'package:eazifly/domain/entities/get_cancelation_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_instructor_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
@@ -61,6 +62,7 @@ import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
+import 'package:eazifly/domain/entities/get_quiz_users_answers_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
@@ -785,6 +787,29 @@ class Repositroy extends BaseRepository {
   Future<Either<Failure, GetUserReportsModel>> getUserReports(
       {required int userId}) async {
     final result = await baseRemoteDataSource.getUserReports(userId: userId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetCancelationRequestsEntity>>
+      getCancelationRequests() async {
+    final result = await baseRemoteDataSource.getCancelationRequests();
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetQuizUsersAnswersEntity>> getQuizUsersAnswer(
+      {required int quizId}) async {
+    final result =
+        await baseRemoteDataSource.getQuizUsersAnswer(quizId: quizId);
     try {
       return Right(result);
     } on ServerException catch (e) {
