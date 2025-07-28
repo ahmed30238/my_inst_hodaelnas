@@ -1,4 +1,3 @@
-import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/question_an_sol_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
@@ -8,6 +7,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_state.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_data_in_quiz_answer_widget.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/student_change_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -100,80 +100,10 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
                     return Column(
                       children: [
                         24.ph,
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16.w),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    width: 80.w,
-                                    margin:
-                                        EdgeInsets.symmetric(horizontal: 12.w),
-                                    child: Text(
-                                      "بيانات الطالب",
-                                      style: MainTextStyle.mediumTextStyle(
-                                        fontSize: 12,
-                                        color: MainColors.grayTextColors,
-                                      ),
-                                    ),
-                                  ),
-                                  8.ph,
-                                  SizedBox(
-                                    width: 108.57.w,
-                                    child: Row(
-                                      children: [
-                                        AvatarImage(
-                                          shape: BoxShape.circle,
-                                          imageUrl: model[index].userImage,
-                                          height: 24.h,
-                                          width: 24.w,
-                                        ),
-                                        8.pw,
-                                        Expanded(
-                                          child: Text(
-                                            model[index].user ?? "",
-                                            style: MainTextStyle.boldTextStyle(
-                                              fontSize: 12,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              16.pw,
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    width: 80.w,
-                                    margin:
-                                        EdgeInsets.symmetric(horizontal: 12.w),
-                                    child: Text(
-                                      "إسم الإختبار",
-                                      style: MainTextStyle.mediumTextStyle(
-                                        fontSize: 12,
-                                        color: MainColors.grayTextColors,
-                                      ),
-                                    ),
-                                  ),
-                                  8.ph,
-                                  SizedBox(
-                                    child: Text(
-                                      model[index].title ?? "",
-                                      style: MainTextStyle.boldTextStyle(
-                                          fontSize: 12),
-                                    ),
-                                  ),
-                                ],
-                              )
-                            ],
-                          ).center(),
+                        StudentDataInQuizAnswerWidget(
+                          quizTitle: model2.title ?? "",
+                          stdImage: model2.userImage ?? "",
+                          stdName: model2.user ?? "",
                         ),
                         44.ph,
                         Text(
