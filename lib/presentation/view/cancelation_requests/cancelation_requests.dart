@@ -1,6 +1,7 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -61,9 +62,17 @@ class _CancelationRequestsState extends State<CancelationRequests>
             },
           ),
           Expanded(
-            child: TabBarView(
-              controller: cubit.tabController,
-              children: cubit.bodies,
+            child: BlocBuilder(
+              bloc: cubit,
+              builder: (context, state) {
+                if (cubit.getCancelationRequestsLoader) {
+                  return const CircularProgressIndicator.adaptive().center();
+                }
+                return TabBarView(
+                controller: cubit.tabController,
+                children: cubit.bodies,
+              );
+              },
             ),
           ),
         ],
