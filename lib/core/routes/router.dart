@@ -3,6 +3,7 @@ import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
+import 'package:eazifly/presentation/controller/cancelation_requests/cancelation_requests_cubit.dart';
 import 'package:eazifly/presentation/controller/change_password/change_password_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_delivery/createnewdelivery_cubit.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
@@ -21,6 +22,7 @@ import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
 import 'package:eazifly/presentation/view/account_data/edit_profile_view/edit_profile_view.dart';
 import 'package:eazifly/presentation/view/auth/insert_phone_number/insert_phone_number.dart';
 import 'package:eazifly/presentation/view/auth/login/login.dart';
+import 'package:eazifly/presentation/view/cancelation_requests/cancelation_requests.dart';
 import 'package:eazifly/presentation/view/change_password/change_password.dart';
 import 'package:eazifly/presentation/view/chat/chats_view.dart';
 import 'package:eazifly/presentation/view/chat/messages_screen/dm_view.dart';
@@ -41,6 +43,7 @@ import 'package:eazifly/presentation/view/layout/home_notification_view.dart/hom
 import 'package:eazifly/presentation/view/layout/layout.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/choose_student_delivery.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/homework_evaluation_view.dart';
+import 'package:eazifly/presentation/view/layout/test_delivery/widget/show_users_quiz_answers.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/the_exam_view.dart';
 import 'package:eazifly/presentation/view/lecture/joined_lecture_screen/joined_lecture_screen.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_details_view/lecture_details_view.dart';
@@ -317,6 +320,17 @@ class AppRouter {
       case RoutePaths.editWorkHours:
         return createRoute(
           const EditWorkHours(),
+        );
+      case RoutePaths.showUsersQuizAnswers:
+        return createRoute(
+          const ShowUsersQuizAnswers(),
+        );
+      case RoutePaths.cancelationRequests:
+        return createRoute(
+          BlocProvider(
+            create: (context) => CancelationRequestsCubit(),
+            child: const CancelationRequests(),
+          ),
         );
       case RoutePaths.lectureView:
         int sessionId = settings.arguments as int;

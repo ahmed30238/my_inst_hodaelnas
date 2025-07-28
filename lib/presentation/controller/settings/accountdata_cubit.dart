@@ -22,7 +22,7 @@ class AccountdataCubit extends Cubit<AccountdataState> {
       whatsAppController.text = loginData?.whatsApp ?? "no name";
       emailController.text = loginData?.phone ?? "no name";
       reasonController.text = "reasons";
-      ageController.text = loginData?.age ?? "no age";
+      ageController.text = loginData?.age.toString() ?? "no age";
       addressController.text = loginData?.address ?? "no address";
     }
   }

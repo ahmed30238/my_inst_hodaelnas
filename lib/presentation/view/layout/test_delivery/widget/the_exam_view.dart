@@ -180,11 +180,11 @@ class _ExamViewState extends State<ExamView> {
             onPressed: () {
               Navigator.pushNamed(
                 context,
-                RoutePaths.homeworkEvaluationPath,
-                arguments: {
-                  "cubit": cubit,
-                  "assignmentId" :  cubit.getQuizEntities?.data?.id,
-                },
+                RoutePaths.showUsersQuizAnswers,
+                // arguments: {
+                //   "cubit": cubit,
+                //   "assignmentId" :  cubit.getQuizEntities?.data?.id,
+                // },
               );
             },
           ),

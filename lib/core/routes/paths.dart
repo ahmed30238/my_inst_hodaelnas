@@ -5,8 +5,10 @@ class RoutePaths {
   static const accountDataPath = "accountDataPath";
   static const settingsPath = "settingsPath";
   static const statisticsPath = "statisticsPath";
+  static const cancelationRequests = "cancelationRequests";
   static const viewAllStudents = "viewAllStudents";
   static const appointmentsPath = "appointmentsPath";
+  static const showUsersQuizAnswers = "showUsersQuizAnswers";
   static const financialTransactionPath = "financialTransactionPath";
   static const notificationPath = "notificationPath";
   static const circularLoading = "circularLoading";

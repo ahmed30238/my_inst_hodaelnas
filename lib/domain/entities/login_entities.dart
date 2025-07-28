@@ -16,6 +16,7 @@ class LoginEntities {
 }
 
 class DataEnities {
+  static int? customInt(val) => int.tryParse(val?.toString() ?? "");
   @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "name_en")
@@ -28,8 +29,8 @@ class DataEnities {
   String? whatsApp;
   @JsonKey(name: "address")
   String? address;
-  @JsonKey(name: "age")
-  String? age;
+  @JsonKey(name: "age", fromJson: customInt)
+  int? age;
   @JsonKey(name: "gender")
   String? gender;
   @JsonKey(name: "can_approve_question")

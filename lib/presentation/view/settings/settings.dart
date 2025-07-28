@@ -67,7 +67,7 @@ class SettingsView extends StatelessWidget {
           ...List.generate(
             settingsItemsList.length,
             (index) => InkWell(
-              onTap: index == 4
+              onTap: index == 5
                   ? () {}
                   : () {
                       Navigator.pushNamed(

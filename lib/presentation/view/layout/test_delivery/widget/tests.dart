@@ -88,7 +88,7 @@ class _TestScreenState extends State<TestScreen> {
           child: ListView.separated(
             controller: _scrollController,
             shrinkWrap: true,
-            physics: const AlwaysScrollableScrollPhysics(),
+            physics: const BouncingScrollPhysics(),
             itemBuilder: (context, index) {
               // Show quiz item
               if (index < cubit.allQuizzes.length) {
