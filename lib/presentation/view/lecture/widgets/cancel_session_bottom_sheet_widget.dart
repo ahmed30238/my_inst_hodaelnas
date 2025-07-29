@@ -10,7 +10,7 @@ import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class CancelSessionBottomSheetWidget extends StatelessWidget {
+class CancelSessionBottomSheetWidget extends StatefulWidget {
   const CancelSessionBottomSheetWidget({
     super.key,
     required this.cubit,
@@ -20,6 +20,11 @@ class CancelSessionBottomSheetWidget extends StatelessWidget {
   final LectureCubit cubit;
   final int sessionId;
 
+  @override
+  State<CancelSessionBottomSheetWidget> createState() => _CancelSessionBottomSheetWidgetState();
+}
+
+class _CancelSessionBottomSheetWidgetState extends State<CancelSessionBottomSheetWidget> {
   @override
   Widget build(BuildContext context) {
     return CustomBottomSheetDesign(
@@ -37,18 +42,18 @@ class CancelSessionBottomSheetWidget extends StatelessWidget {
           20.ph,
           Expanded(
             child: BlocBuilder(
-              bloc: cubit,
+              bloc: widget.cubit,
               builder: (context, state) => ListView.separated(
                 padding: EdgeInsets.symmetric(
                   horizontal: 16.w,
                 ),
                 itemBuilder: (context, index) {
                   var reason =
-                      cubit.getCancelSessionReasonEntities?.data?[index];
+                      widget.cubit.getCancelSessionReasonEntities?.data?[index];
                   return CancelReasonItem(
-                    isSelected: index == cubit.cancelReasonIndex,
+                    isSelected: index == widget.cubit.cancelReasonIndex,
                     onTap: () {
-                      cubit.changeCancelReasonIndex(
+                      widget.cubit.changeCancelReasonIndex(
                         index,
                       );
                     },
@@ -57,20 +62,33 @@ class CancelSessionBottomSheetWidget extends StatelessWidget {
                 },
                 separatorBuilder: (context, index) => 16.ph,
                 itemCount:
-                    cubit.getCancelSessionReasonEntities?.data?.length ?? -1,
+                    widget.cubit.getCancelSessionReasonEntities?.data?.length ?? -1,
               ),
             ),
           ),
-          CustomElevatedButton(
-            text: "تقديم طلب",
-            radius: 16.r,
-            onPressed: () {
-              cubit.postCancelSession(sessionId, context);
-              back(context);
-            },
-            color: MainColors.blueTextColor,
-            width: 343.w,
-            height: 48.h,
+          BlocBuilder(
+            bloc: widget.cubit,
+            builder: (context, state) => CustomElevatedButton(
+              text: "تقديم طلب",
+              radius: 16.r,
+              onPressed: widget.cubit.postCancelSessionLoader
+                  ? () {}
+                  : () async {
+                      await widget.cubit.postCancelSession(widget.sessionId, context).then(
+                        (value) {
+                          if (mounted) {
+                            back(context);
+                          }
+                        },
+                      );
+                    },
+              color: MainColors.blueTextColor,
+              width: 343.w,
+              height: 48.h,
+              child: widget.cubit.postCancelSessionLoader
+                  ? const CircularProgressIndicator.adaptive()
+                  : null,
+            ),
           ),
           32.ph,
         ],

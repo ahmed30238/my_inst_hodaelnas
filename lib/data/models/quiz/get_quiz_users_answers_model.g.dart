@@ -67,7 +67,7 @@ GetQuizUsersAnswersAnswerModel _$GetQuizUsersAnswersAnswerModelFromJson(
       ..mark = json['mark'] as String?
       ..questionId = json['question_id'] as String?
       ..questionOptionId = json['question_option_id'] as String?
-      ..answer = json['answer'];
+      ..answer = json['answer'] as String?;
 
 Map<String, dynamic> _$GetQuizUsersAnswersAnswerModelToJson(
         GetQuizUsersAnswersAnswerModel instance) =>

@@ -20,6 +20,7 @@ import 'package:eazifly/presentation/view/lecture/widgets/lecture_link_item.dart
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_stats_row.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_stats_row_shimmer.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/student_change_item.dart';
+import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/assignments_shimmer.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/exam_body_shimmer.dart';
 import 'package:flutter/material.dart' hide Badge;
@@ -78,7 +79,11 @@ class _LectureViewState extends State<LectureView>
         return cubit.tabsView(context)[tabIndex];
 
       case 1: // تاب المواعيد هتيجي من البرامج
+        if (cubit.getSessionsUsingProgramIdLoader) {
+          return const LectureTimeTableShimmer();
+        }
         return cubit.tabsView(context)[tabIndex];
+        // return cubit.tabsView(context)[tabIndex];
 
       case 2: // تاب الامتحانات من البرامج
         if (cubit.getProgramQuizzesUsingProgramIdLoader) {
@@ -352,8 +357,11 @@ class _LectureViewState extends State<LectureView>
 
                     bool isLoading = false;
                     switch (index) {
+                      case 1:
+                        isLoading = cubit.getSessionsUsingProgramIdLoader;
+                        break;
                       case 2:
-                        isLoading = false;
+                        isLoading = cubit.getProgramQuizzesUsingProgramIdLoader;
                         break;
                       case 3:
                         isLoading = cubit.getSessionAssignmentsLoader;
@@ -362,8 +370,7 @@ class _LectureViewState extends State<LectureView>
                         isLoading = cubit.getSessionReportsLoader;
                         break;
                       case 5:
-                        isLoading = false;
-                        // isLoading = studentsCubit.getUserFeedBackLoader;
+                        isLoading = cubit.getFeedbackLoader;
                         break;
                     }
 

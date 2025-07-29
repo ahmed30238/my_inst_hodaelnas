@@ -36,8 +36,9 @@ class AppBottomNavBar extends StatelessWidget {
               width: 50.h,
               height: 28.h,
               decoration: BoxDecoration(
-                color:
-                    isSelected ? MainColors.lightblue : MainColors.transparentColor,
+                color: isSelected
+                    ? MainColors.lightblue
+                    : MainColors.transparentColor,
                 borderRadius: BorderRadius.circular(
                   20.r,
                 ),

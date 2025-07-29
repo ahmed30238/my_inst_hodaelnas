@@ -26,11 +26,12 @@ class WorkingSchedule extends StatefulWidget {
 
 class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
   late final RouteObserver<PageRoute> routeObserver;
+  late WorkingScheduleCubit cubit;
 
   @override
   void initState() {
-    WorkingScheduleCubit.get(context).getAvailability();
-
+    cubit = context.read<WorkingScheduleCubit>();
+    cubit.getAvailability();
     super.initState();
     routeObserver = RouteObserver<PageRoute>();
   }
@@ -52,7 +53,7 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
 
   @override
   void didPopNext() {
-    if (WorkingScheduleCubit.get(context).dayAppointmentList.isNotEmpty) {
+    if (cubit.dayAppointmentList.isNotEmpty) {
       refreshData();
     } else {
       log("Empty");
@@ -61,7 +62,6 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
   }
 
   void refreshData() {
-    var cubit = WorkingScheduleCubit.get(context);
 
     // تحقق أولًا أن الليستة غير فاضية
     if (cubit.dayAppointmentList.every((day) => day.isEmpty)) {
@@ -72,9 +72,13 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
 
     // إذا الليستة تحتوي بيانات، أرسلها
     cubit.sendAvailabilityData();
-    cubit.getAvailability();
-
-    print('يتم تحديث البيانات الآن');
+    Future.delayed(
+      const Duration(milliseconds: 500),
+      () async {
+        print("getting new data");
+        await cubit.getAvailability();
+      },
+    );
   }
 
   @override

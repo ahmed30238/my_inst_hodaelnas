@@ -13,8 +13,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class CustomDrawer extends StatelessWidget {
   const CustomDrawer({super.key});
 
+  // دالة للحصول على اسم الصفحة الحالية
+  String _getCurrentRouteName(BuildContext context) {
+    return ModalRoute.of(context)?.settings.name ?? '';
+  }
+
   @override
   Widget build(BuildContext context) {
+    String currentRoute = _getCurrentRouteName(context);
+    
     return Drawer(
       backgroundColor: MainColors.white,
       width: 236.w,
@@ -40,7 +47,6 @@ class CustomDrawer extends StatelessWidget {
                         loginData?.image ?? "",
                       ),
                     ),
-                    // color: Colors.amber,
                   ),
                 ),
                 12.pw,
@@ -69,30 +75,38 @@ class CustomDrawer extends StatelessWidget {
           4.ph,
           ...List.generate(
             darawerManagementItemList.length,
-            (index) => InkWell(
-              onTap: () {
-                if (index == 2) {
-                  LayoutCubit.get(context)
-                      .changeIndex(1); // test&deivery screen
-                } else if (index == 3) {
-                  LayoutCubit.get(context).changeIndex(2); // community
-                }
-                back(context);
-                Navigator.pushNamed(
-                  context,
-                  managementRoutePaths[index],
-                );
-              },
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 24.w,
-                  vertical: index == 0 ? 12.h : 12.h,
+            (index) {
+              String targetRoute = managementRoutePaths[index];
+              bool isCurrentRoute = currentRoute == targetRoute;
+              
+              return InkWell(
+                onTap: isCurrentRoute ? null : () {
+                  if (index == 2) {
+                    LayoutCubit.get(context)
+                        .changeIndex(1); // test&delivery screen
+                  } else if (index == 3) {
+                    LayoutCubit.get(context).changeIndex(2); // community
+                  }
+                  back(context);
+                  Navigator.pushNamed(
+                    context,
+                    managementRoutePaths[index],
+                  );
+                },
+                child: Container(
+                  color: isCurrentRoute ? MainColors.lightGray.withOpacity(0.3) : null,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 24.w,
+                      vertical: index == 0 ? 12.h : 12.h,
+                    ),
+                    child: CustomDrawerWidget(
+                      model: darawerManagementItemList[index],
+                    ),
+                  ),
                 ),
-                child: CustomDrawerWidget(
-                  model: darawerManagementItemList[index],
-                ),
-              ),
-            ),
+              );
+            },
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
@@ -106,31 +120,39 @@ class CustomDrawer extends StatelessWidget {
           ),
           ...List.generate(
             darawerControlList.length,
-            (index) => InkWell(
-              onTap: () {
-                index == 0
-                    ? LayoutCubit.get(context).changeIndex(3)
-                    : print("object");
-                Navigator.pushNamed(
-                  arguments: index,
-                  context,
+            (index) {
+              String targetRoute = index == 0
+                  ? RoutePaths.layoutPath
+                  : index == 1
+                      ? RoutePaths.statisticsPath
+                      : RoutePaths.improvementPath;
+              bool isCurrentRoute = currentRoute == targetRoute;
+              
+              return InkWell(
+                onTap: isCurrentRoute ? (){} : () {
                   index == 0
-                      ? RoutePaths.layoutPath
-                      : index == 1
-                          ? RoutePaths.statisticsPath
-                          : RoutePaths.improvementPath,
-                );
-              },
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 24.w,
-                  vertical: index == 0 ? 12.h : 12.h,
+                      ? LayoutCubit.get(context).changeIndex(3)
+                      : print("object");
+                  Navigator.pushNamed(
+                    arguments: index,
+                    context,
+                    targetRoute,
+                  );
+                },
+                child: Container(
+                  color: isCurrentRoute ? MainColors.lightGray.withOpacity(0.3) : null,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 24.w,
+                      vertical: index == 0 ? 12.h : 12.h,
+                    ),
+                    child: CustomDrawerWidget(
+                      model: darawerControlList[index],
+                    ),
+                  ),
                 ),
-                child: CustomDrawerWidget(
-                  model: darawerControlList[index],
-                ),
-              ),
-            ),
+              );
+            },
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
@@ -144,25 +166,33 @@ class CustomDrawer extends StatelessWidget {
           ),
           ...List.generate(
             personalPanelList.length,
-            (index) => InkWell(
-              onTap: () {
-                Navigator.pushNamed(
-                  context,
-                  index == 0
-                      ? RoutePaths.settingsPath
-                      : RoutePaths.accountDataPath,
-                );
-              },
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 24.w,
-                  vertical: index == 0 ? 12.h : 12.h,
+            (index) {
+              String targetRoute = index == 0
+                  ? RoutePaths.settingsPath
+                  : RoutePaths.accountDataPath;
+              bool isCurrentRoute = currentRoute == targetRoute;
+              
+              return InkWell(
+                onTap: isCurrentRoute ? null : () {
+                  Navigator.pushNamed(
+                    context,
+                    targetRoute,
+                  );
+                },
+                child: Container(
+                  color: isCurrentRoute ? MainColors.lightGray.withOpacity(0.3) : null,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 24.w,
+                      vertical: index == 0 ? 12.h : 12.h,
+                    ),
+                    child: CustomDrawerWidget(
+                      model: personalPanelList[index],
+                    ),
+                  ),
                 ),
-                child: CustomDrawerWidget(
-                  model: personalPanelList[index],
-                ),
-              ),
-            ),
+              );
+            },
           ),
         ],
       ),

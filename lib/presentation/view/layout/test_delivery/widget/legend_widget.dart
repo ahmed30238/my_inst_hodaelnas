@@ -22,7 +22,7 @@ class LegendWidget extends StatelessWidget {
         children: [
           _buildLegendItem(MainColors.greenTeal, "إجابة صحيحة"),
           _buildLegendItem(MainColors.red, "إجابة خاطئة"),
-          _buildLegendItem(Colors.grey, "لم يُجب"),
+          // _buildLegendItem(Colors.grey, "لم يُجب"),
         ],
       ),
     );
