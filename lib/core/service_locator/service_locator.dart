@@ -2,19 +2,22 @@ import "package:eazifly/core/general_failure/crashlytics_services.dart";
 import "package:eazifly/data/data_source/remote_data_source.dart";
 import "package:eazifly/data/repo/repo.dart";
 import "package:eazifly/domain/base_repo/repo.dart";
+import "package:eazifly/domain/use_cases/assign_favourite_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/assign_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/assign_users_to_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/change_password_usecase.dart";
 import "package:eazifly/domain/use_cases/change_question_status_usecase.dart";
 import "package:eazifly/domain/use_cases/change_session_status_usecase.dart";
 import "package:eazifly/domain/use_cases/check_chat_usecase.dart";
+import "package:eazifly/domain/use_cases/delete_assigned_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart";
+import "package:eazifly/domain/use_cases/get_assigned_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/get_assignment_details_usecase.dart";
 import "package:eazifly/domain/use_cases/get_avalability_usecase.dart";
 import "package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart";
 import "package:eazifly/domain/use_cases/get_cancelation_requests_usecase.dart";
 import "package:eazifly/domain/use_cases/get_home_quizzes_usecase.dart";
-import "package:eazifly/domain/use_cases/get_instructor_payment_method_usecase.dart";
+import "package:eazifly/domain/use_cases/get_available_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/get_latest_notification_usecase.dart";
 import "package:eazifly/domain/use_cases/get_messages_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_requests_usecase.dart";
@@ -94,6 +97,8 @@ class ServiceLocator {
     sl.registerLazySingleton(
         () => GetUserAssignmentUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
+        () => GetAssignedPaymentMethodUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
         () => GetSessionAssignmentUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => PostSessionAssignmentUsecase(baseRepository: sl()));
@@ -140,7 +145,7 @@ class ServiceLocator {
     sl.registerLazySingleton(() => GetOldChatsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetUserReportsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
-        () => GetInstructorPaymentMethodUsecase(baseRepository: sl()));
+        () => GetAvailablePaymentMethodUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => AssignPaymentMethodUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
@@ -151,6 +156,8 @@ class ServiceLocator {
         () => AssignUsersToQuizUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => ChangePasswordUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => UpdateProfileUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => DeleteAssignedPaymentMethodUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => AssignFavouritePaymentMethodUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => GetSessionAssignmetsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(

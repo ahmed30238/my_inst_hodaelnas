@@ -92,9 +92,13 @@ class EndPoints {
       "get/program/quezzes/$programId";
   static String getProgramDetails({required int programId}) =>
       "program/$programId";
-  static const getInstructorPaymentMethod = "available/payment/method";
-
+  static const getAvailablePaymentMethod = "available/payment/method";
+  static const getAssignedPaymentMethod = "get/assign/payment/method";
   static const getReportQuestions = "get/report/questions";
+  static String assignFavouritePaymentethod({required int paymentMethodId}) =>
+      "make/payment/method/default/$paymentMethodId";
+  static String deleteAssigedPaymentMethod({required int paymentMethodId}) =>
+      "destroy/assign/payment/method/$paymentMethodId";
   static String getSessionReports({required int sessionId}) =>
       "get/session/reports/$sessionId";
   static const postSessionReport = "session/make/report";

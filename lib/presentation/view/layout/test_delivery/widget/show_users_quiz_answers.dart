@@ -28,8 +28,6 @@ class ShowUsersQuizAnswers extends StatefulWidget {
 
 class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
   late TestsAndDeliveryCubit cubit;
-  PageController pageController = PageController();
-  int currentStudentIndex = 0;
 
   @override
   void initState() {
@@ -65,13 +63,9 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
 
               return Expanded(
                 child: PageView.builder(
-                  controller: pageController,
+                  controller: cubit.pageController,
                   itemCount: data.length,
-                  onPageChanged: (index) {
-                    setState(() {
-                      currentStudentIndex = index;
-                    });
-                  },
+                  onPageChanged: cubit.changeCurrentStudentIndex,
                   itemBuilder: (context, index) {
                     var datum = data[index];
                     return Column(
@@ -103,7 +97,8 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
                               return const QuizListShimmer();
                             }
 
-                            final questions = cubit.getQuizEntities?.data?.questions;
+                            final questions =
+                                cubit.getQuizEntities?.data?.questions;
                             final studentAnswers = datum.answers;
 
                             if (questions == null || questions.isEmpty) {
@@ -132,29 +127,32 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
             bloc: cubit,
             builder: (context, state) {
               var data = cubit.quizUsersAnswerEntity?.data;
+              if (data == null || data.isEmpty) {
+                return const SizedBox.shrink();
+              }
               return StudentsChangeItem(
                 onNextTap: () {
-                  if (data != null && currentStudentIndex < data.length - 1) {
-                    pageController.animateToPage(
-                      currentStudentIndex + 1,
+                  if (cubit.currentStudentIndex < data.length - 1) {
+                    cubit.pageController.animateToPage(
+                      cubit.currentStudentIndex + 1,
                       duration: const Duration(milliseconds: 300),
                       curve: Curves.easeInOut,
                     );
                   }
                 },
                 onPreviousTap: () {
-                  if (currentStudentIndex > 0) {
-                    pageController.animateToPage(
-                      currentStudentIndex - 1,
+                  if (cubit.currentStudentIndex > 0) {
+                    cubit.pageController.animateToPage(
+                      cubit.currentStudentIndex - 1,
                       duration: const Duration(milliseconds: 300),
                       curve: Curves.easeInOut,
                     );
                   }
                 },
                 height: 75.h,
-                allStudentLength: data?.length ?? 0,
-                currentStudent: currentStudentIndex + 1,
-                studentName: data?[currentStudentIndex].user?.name ?? "",
+                allStudentLength: data.length,
+                currentStudent: cubit.currentStudentIndex + 1,
+                studentName: data[cubit.currentStudentIndex].user?.name ?? "",
                 containerColor: MainColors.formFieldgrayfillColor,
               );
             },

@@ -355,4 +355,11 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
       },
     );
   }
+
+  PageController pageController = PageController();
+  int currentStudentIndex = 0;
+  void changeCurrentStudentIndex(int val) {
+    currentStudentIndex = val;
+    emit(ChangeCurrentStudentIndexState());
+  }
 }

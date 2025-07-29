@@ -7,6 +7,7 @@ class DecrementUserIndexState extends TestsAndDeliveryState {}
 class ChangePageIndexState extends TestsAndDeliveryState {}
 
 class DownLoadPdfSuccessState extends TestsAndDeliveryState {}
+
 class DownLoadPdfLoadingState extends TestsAndDeliveryState {}
 
 class DownLoadPdfErrorState extends TestsAndDeliveryState {}
@@ -55,11 +56,12 @@ class GetHomeQuizzesLoadMoreErrorState extends TestsAndDeliveryState {
   final String errorMessage;
   GetHomeQuizzesLoadMoreErrorState({required this.errorMessage});
 }
+
 // Quiz Users Answer States
+class ChangeCurrentStudentIndexState extends TestsAndDeliveryState {}
 class GetQuizUsersAnswerLoadingState extends TestsAndDeliveryState {}
 
-class GetQuizUsersAnswerSuccessState extends TestsAndDeliveryState {
-}
+class GetQuizUsersAnswerSuccessState extends TestsAndDeliveryState {}
 
 class GetQuizUsersAnswerErrorState extends TestsAndDeliveryState {
   final String message;

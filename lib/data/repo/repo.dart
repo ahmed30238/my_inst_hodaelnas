@@ -27,6 +27,7 @@ import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.d
 import 'package:eazifly/data/models/home/get_user_session/get_user_session.dart';
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
+import 'package:eazifly/data/models/payment_methods/assign_favourite_payment_method_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
 import 'package:eazifly/data/models/quiz/assign_user_to_quiz_model.dart';
@@ -48,12 +49,14 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
 import 'package:eazifly/domain/entities/check_chat_entity.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
+import 'package:eazifly/domain/entities/delete_assigned_payment_method_entity.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
+import 'package:eazifly/domain/entities/get_assigned_payment_methods_entity.dart';
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
+import 'package:eazifly/domain/entities/get_available_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_cancelation_requests_entities.dart';
-import 'package:eazifly/domain/entities/get_instructor_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
@@ -638,9 +641,9 @@ class Repositroy extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetInstructorPaymentMethodEntities>>
-      getInstructorPaymentMethod() async {
-    final result = await baseRemoteDataSource.getInstructorPaymentMethod();
+  Future<Either<Failure, GetAvailablePaymentMethodsEntity>>
+      getAvailablePaymentMethod() async {
+    final result = await baseRemoteDataSource.getAvailablePaymentMethod();
     try {
       return Right(result);
     } on ServerException catch (e) {
@@ -810,6 +813,41 @@ class Repositroy extends BaseRepository {
       {required int quizId}) async {
     final result =
         await baseRemoteDataSource.getQuizUsersAnswer(quizId: quizId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetAssignedPaymentMethodsEntity>>
+      getAssignedPaymentMethods() async {
+    final result = await baseRemoteDataSource.getAssignedPaymentMethods();
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, AssignFavouritePaymentMethodModel>>
+      assignFavouritePaymentethod({required int paymentMethodId}) async {
+    final result = await baseRemoteDataSource.assignFavouritePaymentethod(
+        paymentMethodId: paymentMethodId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, DeleteAssignedPaymentMethodEntity>>
+      deleteAssigedPaymentMethod({required int paymentMethodId}) async {
+    final result = await baseRemoteDataSource.deleteAssigedPaymentMethod(
+        paymentMethodId: paymentMethodId);
     try {
       return Right(result);
     } on ServerException catch (e) {
