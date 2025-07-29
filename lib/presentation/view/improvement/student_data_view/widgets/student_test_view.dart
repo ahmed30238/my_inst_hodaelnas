@@ -1,3 +1,4 @@
+import 'package:eazifly/core/component/no_data_animated_image_widget.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
@@ -15,6 +16,11 @@ class StudentTest extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var list = model?.data;
+    if (list?.isEmpty == true) {
+      return const NoDataAnimatedImageWidget(
+        message: "لا يوجد امتحانات",
+      );
+    }
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),

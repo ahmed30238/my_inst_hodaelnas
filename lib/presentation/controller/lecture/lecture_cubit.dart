@@ -139,7 +139,8 @@ class LectureCubit extends Cubit<LectureState> {
         [];
 
     var date = getSessionReportsEntity?.data
-            ?.map((e) => formatDate(e.createdAt ?? DateTime.now()).substring(0,10))
+            ?.map((e) =>
+                formatDate(e.createdAt ?? DateTime.now()).substring(0, 10))
             .toList() ??
         [];
     List<Widget> screens = [
@@ -371,13 +372,15 @@ class LectureCubit extends Cubit<LectureState> {
 
   PostCancelSessionEntities? postCancelSessionEntities;
   PostCancelSessionUsecase postCancelSessionUsecase;
-  postCancelSession(int sessionId, BuildContext context) async {
+  bool postCancelSessionLoader = false;
+  Future<void> postCancelSession(int sessionId, BuildContext context) async {
     if (getCancelSessionReasonEntities?.data?.isEmpty == true ||
         cancelReasonIndex == -1) {
       delightfulToast(
           message: "يجب اختيار سبب الغاء المحاضرة", context: context);
       return;
     }
+    postCancelSessionLoader = true;
     PostCancelSessionToJson data = PostCancelSessionToJson(
       instructorId: loginData?.id ?? -1,
       meetingSessionId: sessionId,
@@ -390,12 +393,20 @@ class LectureCubit extends Cubit<LectureState> {
     res.fold(
       (l) {
         log("cancel session error");
+        cancelReasonIndex = -1;
+        delightfulToast(
+          message: "فشل ارسال الطلب برجاء المحاولة في وقت لاحق",
+          context: context,
+        );
+        postCancelSessionLoader = false;
         emit(GetProgramQuestionsErrorState(errorMessage: l.message));
       },
       (r) {
         postCancelSessionEntities = r;
-        log("cancel session success");
+        postCancelSessionLoader = false;
+        cancelReasonIndex = -1;
         emit(GetProgramQuestionsSuccessState());
+        delightfulToast(message: "تم ارسال الطلب بنجاح", context: context);
       },
     );
   }

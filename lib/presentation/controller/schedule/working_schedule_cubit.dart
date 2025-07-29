@@ -181,6 +181,7 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
 
   void sendAvailabilityData() {
     fillAvailability();
+    
     instructorAvailabilty();
   }
 
