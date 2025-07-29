@@ -46,9 +46,12 @@ import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profi
 import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/notification/get_latest_notification_model.dart';
 import 'package:eazifly/data/models/notification/read_notification_model.dart';
+import 'package:eazifly/data/models/payment_methods/assign_favourite_payment_method_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
-import 'package:eazifly/data/models/payment_methods/get_instructor_payment_method_model.dart';
+import 'package:eazifly/data/models/payment_methods/delete_assigned_payment_method_model.dart';
+import 'package:eazifly/data/models/payment_methods/get_assigned_payment_methods_model.dart';
+import 'package:eazifly/data/models/payment_methods/get_available_payment_methods_model.dart';
 import 'package:eazifly/data/models/quiz/assign_user_to_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/get_quiz_users_answers_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
@@ -181,7 +184,8 @@ abstract class BaseRemoteDataSource {
       {required int assignmentId});
   Future<GetLatestNotificationModel> getLatestNotification(
       {required int offset, required String type});
-  Future<GetInstructorPaymentMethodModel> getInstructorPaymentMethod();
+  Future<GetInstructorPaymentMethodModel> getAvailablePaymentMethod();
+  Future<GetAssignedPaymentMethodsModel> getAssignedPaymentMethods();
   Future<ReadNotificationModel> readNotification({required int notificationId});
   Future<GetMessagesModel> getMessages({
     required int chatId,
@@ -219,6 +223,10 @@ abstract class BaseRemoteDataSource {
   Future<CheckChatModel> checkChat({required CheckChatTojson data});
   Future<GetCancelationRequestsModel> getCancelationRequests();
   Future<GetQuizUsersAnswersModel> getQuizUsersAnswer({required int quizId});
+  Future<AssignFavouritePaymentMethodModel> assignFavouritePaymentethod(
+      {required int paymentMethodId});
+  Future<DeleteAssignedPaymentMethodModel> deleteAssigedPaymentMethod(
+      {required int paymentMethodId});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -1058,9 +1066,9 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetInstructorPaymentMethodModel> getInstructorPaymentMethod() async {
+  Future<GetInstructorPaymentMethodModel> getAvailablePaymentMethod() async {
     var response = await NetworkCall().get(
-      path: EndPoints.getInstructorPaymentMethod,
+      path: EndPoints.getAvailablePaymentMethod,
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
@@ -1378,6 +1386,60 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
     if (response?.statusCode == 200) {
       return GetQuizUsersAnswersModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetAssignedPaymentMethodsModel> getAssignedPaymentMethods() async {
+    var response =
+        await NetworkCall().get(path: EndPoints.getAssignedPaymentMethod);
+
+    if (response?.statusCode == 200) {
+      return GetAssignedPaymentMethodsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<AssignFavouritePaymentMethodModel> assignFavouritePaymentethod(
+      {required int paymentMethodId}) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.assignFavouritePaymentethod(
+          paymentMethodId: paymentMethodId),
+    );
+
+    if (response?.statusCode == 200) {
+      return AssignFavouritePaymentMethodModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(
+          response?.data,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<DeleteAssignedPaymentMethodModel> deleteAssigedPaymentMethod(
+      {required int paymentMethodId}) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.deleteAssigedPaymentMethod(
+          paymentMethodId: paymentMethodId),
+    );
+
+    if (response?.statusCode == 200) {
+      return DeleteAssignedPaymentMethodModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(

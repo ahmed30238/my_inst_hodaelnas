@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'get_instructor_payment_method_model.dart';
+part of 'get_available_payment_methods_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator

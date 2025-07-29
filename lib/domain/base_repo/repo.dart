@@ -16,6 +16,7 @@ import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_fold
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/reports/post_report_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
+import 'package:eazifly/domain/entities/assign_favourite_payment_method_entity.dart';
 import 'package:eazifly/domain/entities/assign_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
 import 'package:eazifly/domain/entities/change_password_entities.dart';
@@ -23,14 +24,16 @@ import 'package:eazifly/domain/entities/change_question_status_entities.dart';
 import 'package:eazifly/domain/entities/change_session_status_entity.dart';
 import 'package:eazifly/domain/entities/check_chat_entity.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
+import 'package:eazifly/domain/entities/delete_assigned_payment_method_entity.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
+import 'package:eazifly/domain/entities/get_assigned_payment_methods_entity.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_cancelation_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
-import 'package:eazifly/domain/entities/get_instructor_payment_method_entities.dart';
+import 'package:eazifly/domain/entities/get_available_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
@@ -166,8 +169,8 @@ abstract class BaseRepository {
     required int userId,
     required int programId,
   });
-  Future<Either<Failure, GetInstructorPaymentMethodEntities>>
-      getInstructorPaymentMethod();
+  Future<Either<Failure, GetAvailablePaymentMethodsEntity>>
+      getAvailablePaymentMethod();
   Future<Either<Failure, AssignPaymentMethodEntities>> assignPaymentMethod(
       {required AssignPaymentMethodTojson data});
   Future<Either<Failure, DestroyAvailabilityTimeEntities>>
@@ -217,7 +220,14 @@ abstract class BaseRepository {
       {required int sessionId});
   Future<Either<Failure, CheckChatEntity>> checkChat(
       {required CheckChatTojson data});
-  Future<Either<Failure, GetQuizUsersAnswersEntity>> getQuizUsersAnswer({required int quizId});
+  Future<Either<Failure, GetQuizUsersAnswersEntity>> getQuizUsersAnswer(
+      {required int quizId});
   Future<Either<Failure, GetCancelationRequestsEntity>>
       getCancelationRequests();
+  Future<Either<Failure, GetAssignedPaymentMethodsEntity>>
+      getAssignedPaymentMethods();
+  Future<Either<Failure, DeleteAssignedPaymentMethodEntity>>
+      deleteAssigedPaymentMethod({required int paymentMethodId});
+  Future<Either<Failure, AssignFavouritePaymentMethodEntity>>
+      assignFavouritePaymentethod({required int paymentMethodId});
 }

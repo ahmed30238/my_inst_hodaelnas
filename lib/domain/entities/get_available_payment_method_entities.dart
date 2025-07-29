@@ -1,16 +1,16 @@
-import 'package:eazifly/data/models/payment_methods/get_instructor_payment_method_model.dart';
+import 'package:eazifly/data/models/payment_methods/get_available_payment_methods_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-class GetInstructorPaymentMethodEntities {
+class GetAvailablePaymentMethodsEntity {
   @JsonKey(name: "data")
   List<GetInstructorPaymentMethodDatumModel>? data;
   @JsonKey(name: "status")
   int? status;
   @JsonKey(name: "message")
   String? message;
-  GetInstructorPaymentMethodEntities({this.data, this.status, this.message});
+  GetAvailablePaymentMethodsEntity({this.data, this.status, this.message});
 }
-class GetInstructorPaymentMethodDatumEntities {
+class GetAvailablePaymentMethodDatumEntities {
     @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "title")

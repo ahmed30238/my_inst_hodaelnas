@@ -154,10 +154,13 @@ class AppRouter {
         return createRoute(
           BlocProvider(
             create: (context) => FinancialTransactionsCubit(
-              getInstructorPaymentMethodUsecase: sl(),
+              getAvailablePaymentMethodUsecase: sl(),
               getMyRequestsUsecase: sl(),
               postWithdrawRequestUsecase: sl(),
               assignPaymentMethodUsecase: sl(),
+              getAssignedPaymentMethodUsecase: sl(),
+              assignFavouritePaymentMethodUsecase: sl(),
+              deleteAssignedPaymentMethodUsecase: sl()
             ),
             child: const FinancialTransaction(),
           ),
@@ -324,7 +327,7 @@ class AppRouter {
       case RoutePaths.showUsersQuizAnswers:
         var arguemtns = settings.arguments as Map<String, dynamic>;
         int quizId = arguemtns["quizId"] as int? ?? -1;
-        String quizTitle = arguemtns["quizTitle"] as String? ??"null title";
+        String quizTitle = arguemtns["quizTitle"] as String? ?? "null title";
         return createRoute(
           ShowUsersQuizAnswers(
             quizTitle: quizTitle,
@@ -423,8 +426,13 @@ class AppRouter {
           ),
         );
       case RoutePaths.addNewCardPath:
+        var arguemtns = settings.arguments as Map<String, dynamic>;
+        var cubit = arguemtns["cubit"] as FinancialTransactionsCubit;
         return createRoute(
-          const AddNewCardScreen(),
+          BlocProvider.value(
+            value: cubit,
+            child: const AddNewCardScreen(),
+          ),
         );
       case RoutePaths.transferBillScreen:
         return createRoute(
