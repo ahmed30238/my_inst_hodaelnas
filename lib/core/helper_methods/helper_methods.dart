@@ -8,7 +8,6 @@ import 'package:eazifly/core/enums/task_deliver_status.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/time_table_model.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
-import 'package:flash/flash.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
@@ -156,36 +155,6 @@ Future<List<XFile>?> pickMultiImageFromGallery() async {
   return images;
 }
 
-void showFlashBar({required BuildContext context, required String message}) {
-  showFlash(
-    context: context,
-    duration: const Duration(seconds: 2),
-    builder: (_, controller) {
-      return Flash(
-        controller: controller,
-
-        position: FlashPosition.bottom,
-        // margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-        // borderRadius: BorderRadius.circular(10),
-        child: FlashBar(
-          controller: controller,
-          content: Text(
-            message,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimary,
-                ),
-          ),
-          showProgressIndicator: false,
-          progressIndicatorBackgroundColor: Colors.transparent,
-          progressIndicatorValueColor: AlwaysStoppedAnimation<Color>(
-              Theme.of(context).colorScheme.primary),
-        ),
-      );
-    },
-  );
-}
-
 BtnColors studentStatus(StudentStatus state) {
   switch (state) {
     case StudentStatus.successful:
@@ -255,13 +224,6 @@ DeliverStatusModel deliveryState(DeliverStatus state) {
         text: "قيد المراجعة",
         color: MainColors.lightblue,
         textColor: MainColors.blueTextColor,
-      );
-
-    default:
-      return DeliverStatusModel(
-        text: "error",
-        color: Colors.red,
-        textColor: Colors.white,
       );
   }
 }

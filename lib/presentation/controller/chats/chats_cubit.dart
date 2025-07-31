@@ -21,7 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:record/record.dart';
+// import 'package:record/record.dart';
 
 class ChatsCubit extends Cubit<ChatsState> {
   ChatsCubit({
@@ -72,14 +72,14 @@ class ChatsCubit extends Cubit<ChatsState> {
     "خدمة العملاء",
   ];
 
-  AudioRecorder? audioRecord;
+  // AudioRecorder? audioRecord;
   AudioPlayer? audioPlayer;
   bool isRecording = false;
   bool isPlaying = false;
   String recordPath = "";
   initializeRecordVars() {
     audioPlayer = AudioPlayer();
-    audioRecord = AudioRecorder();
+    // audioRecord = AudioRecorder();
     audioPlayer?.playerStateStream.listen(
       (event) {
         if (event.processingState == ProcessingState.completed) {
@@ -95,25 +95,25 @@ class ChatsCubit extends Cubit<ChatsState> {
     return '${directory.path}/recording.wav';
   }
 
-  Future<void> startRecording() async {
-    String recordPath = await getRecordPath();
-    if (await audioRecord!.hasPermission()) {
-      await audioRecord?.start(
-        const RecordConfig(
-            androidConfig: AndroidRecordConfig(
-          audioSource: AndroidAudioSource.mic,
-        )),
-        path: recordPath,
-      );
-      isRecording = true;
-      emit(StartRecordState());
-    }
-  }
+  // Future<void> startRecording() async {
+  //   String recordPath = await getRecordPath();
+  //   if (await audioRecord!.hasPermission()) {
+  //     await audioRecord?.start(
+  //       const RecordConfig(
+  //           androidConfig: AndroidRecordConfig(
+  //         audioSource: AndroidAudioSource.mic,
+  //       )),
+  //       path: recordPath,
+  //     );
+  //     isRecording = true;
+  //     emit(StartRecordState());
+  //   }
+  // }
 
   Future<void> stopRecording() async {
-    String? path = await audioRecord?.stop();
+    // String? path = await audioRecord?.stop();
     isRecording = false;
-    recordPath = path!;
+    // recordPath = path!;
     emit(StopRecordState());
   }
 
@@ -348,7 +348,7 @@ class ChatsCubit extends Cubit<ChatsState> {
   Future<void> close() {
     // _messagesStreamController.close();
     audioPlayer?.dispose();
-    audioRecord?.dispose();
+    // audioRecord?.dispose();
     controller?.dispose();
     messageController.dispose();
     return super.close();
