@@ -117,7 +117,7 @@ class _ReportFormBodyState extends State<ReportFormBody> {
                             onChanged: (val) {
                               if (val != null && question?.id != null) {
                                 cubit.setDropdownAnswer(
-                                    question!.id!, val as int);
+                                    question!.id!, val);
                               }
                               print("Question ${question?.id}: Selected $val");
                             },
