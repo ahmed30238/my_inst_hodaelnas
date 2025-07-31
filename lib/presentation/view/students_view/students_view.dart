@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
+import 'package:eazifly/core/component/no_data_animated_image_widget.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
@@ -67,15 +68,8 @@ class _StudentsViewState extends State<StudentsView>
         ],
       ),
       body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const CustomTextFormField(
-            hintText: "أكتب للبحث",
-            prefixIconWidget: PrefixSearchFormField(),
-            suffixIconWidget: SuffixMenuFormField(),
-          ),
-          24.ph,
-          const TitleRowWidget(),
-          15.ph,
           BlocBuilder<StudentsCubit, StudentsState>(
             builder: (context, state) {
               if (state is GetMyStudentsErrorState) {
@@ -83,47 +77,66 @@ class _StudentsViewState extends State<StudentsView>
               }
 
               final students = cubit.studentsEntities?.data;
-
-              if (students == null || students.isEmpty) {
+              if (cubit.getStudentsLoader) {
                 return const DetailsRowWidgetShimmer();
               }
 
-              return Expanded(
-                child: ListView.separated(
-                  itemCount: students.length,
-                  separatorBuilder: (context, index) =>
-                      const SeparatedWidget(verticalPadding: 0),
-                  itemBuilder: (context, index) {
-                    final studentData = students[index];
-                    final student = studentData.student;
-                    final program = studentData.program;
-                    final nextSession = program?.nextSession;
+              if (students == null || students.isEmpty) {
+                return const Center(
+                  child: NoDataAnimatedImageWidget(
+                      message: "ليس لديك طلاب مسجلين"),
+                );
+              }
+              // if(st)
 
-                    log("this is image ${student?.image}");
+              return Column(
+                children: [
+                  15.ph,
+                  const CustomTextFormField(
+                    hintText: "أكتب للبحث",
+                    prefixIconWidget: PrefixSearchFormField(),
+                    suffixIconWidget: SuffixMenuFormField(),
+                  ),
+                  24.ph,
+                  const TitleRowWidget(),
+                  Expanded(
+                    child: ListView.separated(
+                      itemCount: students.length,
+                      separatorBuilder: (context, index) =>
+                          const SeparatedWidget(verticalPadding: 0),
+                      itemBuilder: (context, index) {
+                        final studentData = students[index];
+                        final student = studentData.student;
+                        final program = studentData.program;
+                        final nextSession = program?.nextSession;
 
-                    return DetailsRowWidget(
-                      image: student?.image ?? "",
-                      name:
-                          "${student?.firstName ?? ''} ${student?.lastName ?? ''}",
-                      age: "${student?.age} عام",
-                      nextAppointment: nextSession != null
-                          ? "${nextSession.year}-${nextSession.month}-${nextSession.day}"
-                          : "—",
-                      program: program?.title ?? "—",
-                      onTap: () {
-                        Navigator.pushNamed(
-                          context,
-                          RoutePaths.studentDataScreenPath,
-                          arguments: {
-                            "cubit": cubit,
-                            "programId": program?.id ?? 0,
-                            "userId": student?.id ?? 0,
+                        log("this is image ${student?.image}");
+
+                        return DetailsRowWidget(
+                          image: student?.image ?? "",
+                          name:
+                              "${student?.firstName ?? ''} ${student?.lastName ?? ''}",
+                          age: "${student?.age} عام",
+                          nextAppointment: nextSession != null
+                              ? "${nextSession.year}-${nextSession.month}-${nextSession.day}"
+                              : "—",
+                          program: program?.title ?? "—",
+                          onTap: () {
+                            Navigator.pushNamed(
+                              context,
+                              RoutePaths.studentDataScreenPath,
+                              arguments: {
+                                "cubit": cubit,
+                                "programId": program?.id ?? 0,
+                                "userId": student?.id ?? 0,
+                              },
+                            );
                           },
                         );
                       },
-                    );
-                  },
-                ),
+                    ),
+                  ),
+                ],
               );
             },
           )
