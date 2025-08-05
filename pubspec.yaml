@@ -82,7 +82,7 @@ dependencies:
   #
   delightful_toast: ^1.1.0
   url_launcher: ^6.3.1
-
+  flutter_launcher_icons: ^0.14.4
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -100,6 +100,10 @@ flutter:
     - assets/icons/
     - assets/json/
     - assets/drawer_icons/
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app_icon.png"
 
   #   - images/a_dot_ham.jpeg
 

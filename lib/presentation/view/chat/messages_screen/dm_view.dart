@@ -137,40 +137,68 @@ class _DmViewState extends State<DmView> {
                         itemCount: messages.length + (cubit.hasMore ? 1 : 0),
                         itemBuilder: (context, index) {
                           if (index == messages.length) {
-                            // Show bottom loader when more data is available
-                            return const Padding(
-                              padding: EdgeInsets.all(8.0),
-                              child: Center(child: CircularProgressIndicator()),
+                            return Padding(
+                              padding: EdgeInsets.all(8.0.r),
+                              child: const Center(
+                                  child: CircularProgressIndicator()),
                             );
                           }
                           bool isLastElement = index == messages.length - 1;
                           final message = messages[index];
                           log("building message: ${message.message.message}");
 
+                          String type = "text"; // default
+                          // لو في messageType محفوظ، استخدمه
+                          if (message.messageType != null) {
+                            type = message.messageType!;
+                          } else {
+                            // لو مفيش، استخدم المنطق القديم
+                            switch (message.message.fileType) {
+                              case "jpg" || "png":
+                                type = "image";
+                                break;
+                              case "wav" || "mp3" || "m4a":
+                                type = "voice_message";
+                                break;
+                              default:
+                                // شوف لو في file path
+                                if (message.message.file != null &&
+                                    message.message.file!.isNotEmpty) {
+                                  String filePath =
+                                      message.message.file!.toLowerCase();
+                                  if (filePath.endsWith('.jpg') ||
+                                      filePath.endsWith('.png') ||
+                                      filePath.endsWith('.jpeg')) {
+                                    type = "image";
+                                  } else if (filePath.endsWith('.wav') ||
+                                      filePath.endsWith('.mp3') ||
+                                      filePath.endsWith('.m4a')) {
+                                    type = "voice_message";
+                                  }
+                                }
+                            }
+                          }
+
                           return TextMessageItem(
-                            isLastMesage: isLastElement,
                             messageStatus: message.isSending
                                 ? MessageStatus.sending
                                 : message.isFailed
                                     ? MessageStatus.failed
                                     : MessageStatus.sent,
+                            isLastMesage: isLastElement,
+                            file: message.message.file ?? "",
                             messageModel: Message(
-                              type: MessageTypeEnum.text,
                               createdAt: message.message.createdAt == null
                                   ? formatMessageTime(
-                                      context,
-                                      DateTime.now().toString(),
-                                    )
-                                  : formatMessageTime(
-                                      context,
-                                      message.message.createdAt.toString(),
-                                    ),
+                                      context, DateTime.now().toString())
+                                  : formatMessageTime(context,
+                                      message.message.createdAt.toString()),
+                              type: getMessageType(message.messageType ?? type),
                               content: message.message.message ?? "",
-                              isSender:
-                                  message.message.senderType == "Instructor",
+                              isSender: message.message.senderType == "User",
                             ),
                             messageSenderAvatar:
-                                message.message.senderType == "Instructor"
+                                message.message.senderType == "User"
                                     ? loginData?.image ?? ""
                                     : cubit.currentStudent?.image ?? "",
                           );
@@ -225,5 +253,19 @@ String formatMessageTime(BuildContext context, String createdAt) {
   } catch (e) {
     // في حالة حدوث خطأ، أرجع النص الأصلي
     return createdAt;
+  }
+}
+MessageTypeEnum getMessageType(String type) {
+  switch (type) {
+    case "text":
+      return MessageTypeEnum.text;
+    case "image":
+      return MessageTypeEnum.image;
+
+    case "voice_message":
+      return MessageTypeEnum.voiceMessage;
+
+    default:
+      return MessageTypeEnum.text;
   }
 }
