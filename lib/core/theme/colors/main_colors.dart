@@ -25,8 +25,8 @@ class UserTheme {
 }
 
 final userTheme = UserTheme(
-  primary: const Color(0xFF2563EB),
-  secondary: const Color(0xFF0E49CA),
+  primary: const Color(0xFF84A63D),
+  secondary: const Color(0xFF305157),
   success: const Color(0xff17B889),
   info: const Color(0xFF6792F1),
   warning: const Color(0xFFE08420),

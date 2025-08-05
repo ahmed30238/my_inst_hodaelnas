@@ -100,10 +100,11 @@ flutter:
     - assets/icons/
     - assets/json/
     - assets/drawer_icons/
+    - shorebird.yaml
 flutter_icons:
   android: true
   ios: true
-  image_path: "assets/images/app_icon.png"
+  image_path: "assets/images/app_logo.png"
 
   #   - images/a_dot_ham.jpeg
 
