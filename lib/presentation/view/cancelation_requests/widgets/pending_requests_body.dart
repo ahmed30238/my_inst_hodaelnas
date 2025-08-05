@@ -16,17 +16,21 @@ class PendingRequestsBody extends StatelessWidget {
 
     return Column(
       children: [
-        16.ph,
         BlocBuilder(
           bloc: cubit,
           builder: (context, state) {
             var pendingRequests = cubit.pendingCancelledSessions;
             if (pendingRequests.isEmpty) {
-              return const NoDataAnimatedImageWidget(message: "لا يوجد طلبات");
+              return Column(
+                children: [
+                  100.ph,
+                  const NoDataAnimatedImageWidget(message: "لا يوجد طلبات"),
+                ],
+              );
             }
             return Expanded(
               child: ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                 physics: const BouncingScrollPhysics(),
                 itemBuilder: (context, index) {
                   var pendingItem = pendingRequests[index];

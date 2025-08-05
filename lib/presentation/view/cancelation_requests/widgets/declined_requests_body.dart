@@ -1,6 +1,5 @@
 import 'package:eazifly/core/component/no_data_animated_image_widget.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/cancelation_requests/cancelation_requests_cubit.dart';
@@ -16,17 +15,21 @@ class DeclinedRequestsBody extends StatelessWidget {
     var cubit = context.read<CancelationRequestsCubit>();
     return Column(
       children: [
-        16.ph,
-          BlocBuilder(
+        BlocBuilder(
           bloc: cubit,
           builder: (context, state) {
             var declinedRequests = cubit.declindedCancelledSessions;
             if (declinedRequests.isEmpty) {
-              return const NoDataAnimatedImageWidget(message: "لا يوجد طلبات").center();
+              return Column(
+                children: [
+                  100.ph,
+                  const NoDataAnimatedImageWidget(message: "لا يوجد طلبات"),
+                ],
+              );
             }
             return Expanded(
               child: ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                 physics: const BouncingScrollPhysics(),
                 itemBuilder: (context, index) {
                   var declinedItem = declinedRequests[index];
@@ -65,14 +68,14 @@ class DeclinedRequestsBody extends StatelessWidget {
                               style: MainTextStyle.boldTextStyle(fontSize: 12),
                             ),
                             Text(
-                              "${declinedItem.session?.sessionDate.toString().substring(0,10)}",
+                              "${declinedItem.session?.sessionDate.toString().substring(0, 10)}",
                               style: MainTextStyle.boldTextStyle(
                                   fontSize: 12,
                                   color: MainColors.grayTextColors),
                             ),
                           ],
                         ),
-                            Row(
+                        Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
