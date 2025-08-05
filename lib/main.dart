@@ -10,7 +10,6 @@ import 'package:flutter/services.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:quick_log/quick_log.dart';
 import 'package:requests_inspector/requests_inspector.dart';
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Logger logger = const Logger("Main Logger");
