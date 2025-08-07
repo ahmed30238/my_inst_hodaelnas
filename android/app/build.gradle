@@ -1,23 +1,24 @@
 import java.util.Properties
 import java.io.FileInputStream
 
+
 plugins {
-    id "com.android.application" version '8.10.0'
-    id "dev.flutter.flutter-plugin-loader" version "1.0.0"
+    id "com.android.application"
     // START: FlutterFire Configuration
-    id "com.google.gms.google-services" version "4.3.15"
-    id 'com.google.firebase.crashlytics' version "2.9.9"
+    id 'com.google.gms.google-services'
+    id 'com.google.firebase.crashlytics'
     // END: FlutterFire Configuration
-    id "org.jetbrains.kotlin.android" version "2.1.20"
+    id "kotlin-android"
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id "dev.flutter.flutter-gradle-plugin"
 }
-
 def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
+
+
 
 android {
     namespace = "com.example.HodaElnas"
@@ -45,29 +46,28 @@ android {
         versionName = flutter.versionName
     }
 
-    signingConfigs {
-        release {
-            keyAlias keystoreProperties['keyAlias']
-            keyPassword keystoreProperties['keyPassword']
-            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
-            storePassword keystoreProperties['storePassword']
-        }
+signingConfigs {
+    release {
+        keyAlias keystoreProperties['keyAlias']
+        keyPassword keystoreProperties['keyPassword']
+        storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+        storePassword keystoreProperties['storePassword']
     }
+}
 
-    buildTypes {
-        release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now,
-            // so `flutter run --release` works.
-            signingConfig signingConfigs.release
-        }
+buildTypes {
+    release {
+        // TODO: Add your own signing config for the release build.
+        // Signing with the debug keys for now,
+        // so `flutter run --release` works.
+        signingConfig signingConfigs.release
     }
+}
 }
 
 flutter {
     source = "../.."
 }
-
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
 }
