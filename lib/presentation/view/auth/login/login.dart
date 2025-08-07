@@ -52,18 +52,25 @@ class Login extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          "Eazifly",
+                          "Hoda Elnas",
                           style: GoogleFonts.plusJakartaSans().copyWith(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 25.69.sp,
-                              color: const Color(0xff07070D)),
+                            fontWeight: FontWeight.w700,
+                            fontSize: 25.69.sp,
+                            color: MainColors.blueTextColor,
+                          ),
                         ),
-                        9.pw,
-                        SvgPicture.asset(MyImages.appIcon),
+                        // 9.pw,
+                        Image.asset(
+                          fit: BoxFit.contain,
+                          MyImages.appLogo,
+                          height: 100.h,
+                          width: 100.w,
+                        ),
+                        // SvgPicture.asset(),
                       ],
                     ),
                   ),
-                  100.ph,
+                  50.ph,
                   Text(
                     "مرحبًا بك !",
                     style: MainTextStyle.boldTextStyle(

@@ -195,10 +195,11 @@ class _DmViewState extends State<DmView> {
                                       message.message.createdAt.toString()),
                               type: getMessageType(message.messageType ?? type),
                               content: message.message.message ?? "",
-                              isSender: message.message.senderType == "User",
+                              isSender:
+                                  message.message.senderType == "Instructor",
                             ),
                             messageSenderAvatar:
-                                message.message.senderType == "User"
+                                message.message.senderType == "Instructor"
                                     ? loginData?.image ?? ""
                                     : cubit.currentStudent?.image ?? "",
                           );
@@ -255,6 +256,7 @@ String formatMessageTime(BuildContext context, String createdAt) {
     return createdAt;
   }
 }
+
 MessageTypeEnum getMessageType(String type) {
   switch (type) {
     case "text":

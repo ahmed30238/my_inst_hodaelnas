@@ -80,37 +80,47 @@ class ProgramStatusWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     switch (state) {
-    case "archived":
-    return TextedContainer(
-      width: 65.w,
-      height: 26.h,
-      radius: 55.r,
-      text: label,
-      containerColor: MainColors.lightYellow,
-      textColor: MainColors.yellow,
-      fontSize: 12,
-    );
-    // case "completed":
-    //   return TextedContainer(
-    //     width: 65.w,
-    //     height: 26.h,
-    //     radius: 55.r,
-    //     text: "مكتمل",
-    //     containerColor: MainColors.lightgreenColor,
-    //     textColor: MainColors.greenTeal,
-    //     fontSize: 12,
-    //   );
+      case "archived":
+        return TextedContainer(
+          width: 65.w,
+          height: 26.h,
+          radius: 55.r,
+          text: label,
+          containerColor: MainColors.lightYellow,
+          textColor: MainColors.yellow,
+          fontSize: 12,
+        );
+      case "publishedm":
+        return TextedContainer(
+          width: 65.w,
+          height: 26.h,
+          radius: 55.r,
+          text: label,
+          containerColor: MainColors.lightYellow,
+          textColor: MainColors.yellow,
+          fontSize: 12,
+        );
+      // case "completed":
+      //   return TextedContainer(
+      //     width: 65.w,
+      //     height: 26.h,
+      //     radius: 55.r,
+      //     text: "مكتمل",
+      //     containerColor: MainColors.lightgreenColor,
+      //     textColor: MainColors.greenTeal,
+      //     fontSize: 12,
+      //   );
 
-    default:
-      return TextedContainer(
-        width: 65.w,
-        height: 26.h,
-        radius: 55.r,
-        text: "مشكلة",
-        containerColor: MainColors.lightgreenColor,
-        textColor: MainColors.greenTeal,
-        fontSize: 12,
-      );
+      default:
+        return TextedContainer(
+          width: 65.w,
+          height: 26.h,
+          radius: 55.r,
+          text: "مشكلة",
+          containerColor: MainColors.lightgreenColor,
+          textColor: MainColors.greenTeal,
+          fontSize: 12,
+        );
     }
   }
 }
