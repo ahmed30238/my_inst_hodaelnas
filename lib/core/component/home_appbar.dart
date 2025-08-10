@@ -84,15 +84,15 @@ class MainAppBar extends AppBar {
           actions: customactions ??
               [
                 Text(
-                  "Eazifly",
+                  "هدى للناس",
                   style: GoogleFonts.plusJakartaSans().copyWith(
                       fontWeight: FontWeight.w700,
                       fontSize: appTitlesize ?? 25.69.sp,
                       color: const Color(0xff07070D)),
                 ),
                 9.pw,
-                SvgPicture.asset(
-                  MyImages.appIcon,
+                Image.asset(
+                  MyImages.appLogo,
                   fit: BoxFit.scaleDown,
                   width: appIconWidth ?? 30.w,
                   height: appIconHeight ?? 30.h,
