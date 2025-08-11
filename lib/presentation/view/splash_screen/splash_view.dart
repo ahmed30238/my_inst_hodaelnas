@@ -83,7 +83,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MainColors.white,
+      backgroundColor: MainColors.background,
       body: Center(
         child: ScaleTransition(
           scale: _animation,

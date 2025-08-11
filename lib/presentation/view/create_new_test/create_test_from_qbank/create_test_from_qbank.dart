@@ -32,7 +32,7 @@ class _CreateTestFromQuestionsBankState
   Widget build(BuildContext context) {
     var cubit = CreateNewTestCubit.get(context);
     return Scaffold(
-      backgroundColor: MainColors.white,
+      backgroundColor: MainColors.background,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
         child: BlocBuilder(
