@@ -36,7 +36,7 @@ class LectureReportDetailsView extends StatelessWidget {
                         "بيانات الطالب",
                         style: MainTextStyle.mediumTextStyle(
                           fontSize: 12,
-                          color: MainColors.grayTextColors,
+                          color: MainColors.onSurfaceSecondary,
                         ),
                       ),
                       Padding(
@@ -45,7 +45,7 @@ class LectureReportDetailsView extends StatelessWidget {
                           "إسم البرنامج",
                           style: MainTextStyle.mediumTextStyle(
                             fontSize: 12,
-                            color: MainColors.grayTextColors,
+                            color: MainColors.onSurfaceSecondary,
                           ),
                         ),
                       ),
@@ -94,7 +94,7 @@ class LectureReportDetailsView extends StatelessWidget {
                   //   // minHeight: 123.h,
                   // ),
                   width: double.infinity,
-                  color: MainColors.veryLightGrayFormField,
+                  color: MainColors.inputFill,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -102,7 +102,7 @@ class LectureReportDetailsView extends StatelessWidget {
                         "تقرير 1",
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 15,
-                          color: MainColors.blueTextColor,
+                          color: MainColors.primary,
                         ),
                       ),
                       8.ph,
@@ -111,7 +111,7 @@ class LectureReportDetailsView extends StatelessWidget {
                           "مثال :هذا النص هو جزء من عملية تحسين تجربة المستخدم من خلال النص. مثال :هذا النص هو جزء من عملية تحسين تجربة المستخدم من خلال النص.",
                           style: MainTextStyle.mediumTextStyle(
                             fontSize: 12,
-                            color: MainColors.grayTextColors,
+                            color: MainColors.onSurfaceSecondary,
                           ).copyWith(
                             height: 1.5.h,
                           ),

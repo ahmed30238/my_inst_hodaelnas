@@ -16,7 +16,7 @@ class TestAndDeliveryScreenContainerLoader extends StatelessWidget {
       width: 375.w,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16.r),
-        color: MainColors.veryLightGrayFormField,
+        color: MainColors.inputFill,
       ),
       child: containerChild,
     );

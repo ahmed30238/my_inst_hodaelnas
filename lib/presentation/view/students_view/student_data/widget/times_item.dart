@@ -31,7 +31,7 @@ class TimesItem extends StatelessWidget {
             height: 16.h,
             width: 16.w,
             colorFilter: ColorFilter.mode(
-              MainColors.blueTextColor,
+              MainColors.primary,
               BlendMode.srcIn,
             ),
           ),

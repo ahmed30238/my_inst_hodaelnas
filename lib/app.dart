@@ -92,7 +92,7 @@ class MyApp extends StatelessWidget {
                   navigatorKey: navKey,
 
                   theme: ThemeData(
-                    scaffoldBackgroundColor: MainColors.scaffoldWhite,
+                    scaffoldBackgroundColor: MainColors.surface2,
                   ),
                   onGenerateRoute: AppRouter.onGenerateRoutes,
                   initialRoute: RoutePaths.splashScreen,

@@ -262,7 +262,7 @@ class _LectureViewState extends State<LectureView>
                               children: [
                                 CustomElevatedButton(
                                   text: "الغاء المحاضرة",
-                                  borderColor: MainColors.blueTextColor,
+                                  borderColor: MainColors.primary,
                                   onPressed: () async {
                                     showModalSheet(
                                       isFixedSize: true,
@@ -279,11 +279,11 @@ class _LectureViewState extends State<LectureView>
                                   },
                                   textStyle: MainTextStyle.mediumTextStyle(
                                     fontSize: 14,
-                                    color: MainColors.blueTextColor,
+                                    color: MainColors.primary,
                                   ),
                                   height: 42.h,
                                   width: 123.w,
-                                  color: MainColors.white,
+                                  color: MainColors.background,
                                   radius: 16.r,
                                 ),
                                 12.pw,
@@ -300,7 +300,7 @@ class _LectureViewState extends State<LectureView>
                                     }
                                   },
                                   height: 42.h,
-                                  color: MainColors.blueTextColor,
+                                  color: MainColors.primary,
                                   radius: 16.r,
                                 ),
                               ],
@@ -317,7 +317,7 @@ class _LectureViewState extends State<LectureView>
                                         "userId": cubit.userId,
                                       }),
                                   height: 42.h,
-                                  color: MainColors.blueTextColor,
+                                  color: MainColors.primary,
                                   radius: 16.r,
                                 )
                               : const SizedBox.shrink(),
@@ -379,8 +379,8 @@ class _LectureViewState extends State<LectureView>
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 12,
                         color: isSelected
-                            ? MainColors.blueTextColor
-                            : MainColors.grayTextColors,
+                            ? MainColors.primary
+                            : MainColors.onSurfaceSecondary,
                       ),
                     );
 
@@ -394,7 +394,7 @@ class _LectureViewState extends State<LectureView>
                             height: 12.h,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: MainColors.blueTextColor,
+                              color: MainColors.primary,
                             ),
                           ),
                           8.pw,

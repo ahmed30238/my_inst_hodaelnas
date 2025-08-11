@@ -119,7 +119,7 @@ class AppbarIconWidget extends StatelessWidget {
         width: 40.w,
         height: 40.h,
         decoration: BoxDecoration(
-          color: MainColors.veryLightGrayFormField,
+          color: MainColors.inputFill,
           borderRadius: BorderRadius.circular(15.r),
         ),
         child: iconWidget ??
@@ -149,7 +149,7 @@ class CustomNotificationIcon extends StatelessWidget {
         width: 40.w,
         height: 40.h,
         decoration: BoxDecoration(
-          color: MainColors.veryLightGrayFormField,
+          color: MainColors.inputFill,
           borderRadius: BorderRadius.circular(15.r),
         ),
         child: Badge(
@@ -157,7 +157,7 @@ class CustomNotificationIcon extends StatelessWidget {
             width: 5.w,
             height: 5.h,
             decoration: BoxDecoration(
-              color: MainColors.red,
+              color: MainColors.onError,
               borderRadius: BorderRadius.circular(4.r),
             ),
           ),
@@ -170,7 +170,7 @@ class CustomNotificationIcon extends StatelessWidget {
           badgeStyle:  BadgeStyle(
             padding: EdgeInsets.zero,
             borderSide: BorderSide(
-              color: MainColors.transparentColor,
+              color: MainColors.transparent,
             ),
           ),
           badgeAnimation: const BadgeAnimation.fade(
@@ -178,7 +178,7 @@ class CustomNotificationIcon extends StatelessWidget {
           ),
           child:  Icon(
             Icons.notifications,
-            color: MainColors.grayTextColors,
+            color: MainColors.onSurfaceSecondary,
           ).center(),
         ),
       ),

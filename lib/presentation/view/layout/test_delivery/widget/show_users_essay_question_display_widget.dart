@@ -35,7 +35,7 @@ class EssayQuestionDisplayWidget extends StatelessWidget {
       
       if (studentAnswer?.mark != null) {
         final mark = double.tryParse(studentAnswer?.mark??"0.0") ?? 0;
-        answerColor = mark > 0 ? MainColors.greenTeal : MainColors.redWaveColor;
+        answerColor = mark > 0 ? MainColors.success : MainColors.secondary;
       }
     }
 
@@ -64,7 +64,7 @@ class EssayQuestionDisplayWidget extends StatelessWidget {
                 children: [
                   Icon(
                     hasAnswer 
-                      ? (answerColor == MainColors.greenTeal ? Icons.check_circle : Icons.error)
+                      ? (answerColor == MainColors.success ? Icons.check_circle : Icons.error)
                       : Icons.help_outline,
                     color: answerColor,
                     size: 16.sp,

@@ -25,7 +25,7 @@ class TitleRowWidget extends StatelessWidget {
                   "إسم الطالب",
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 11,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ),
@@ -37,7 +37,7 @@ class TitleRowWidget extends StatelessWidget {
                   "البرنامج",
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 11,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ),
@@ -49,7 +49,7 @@ class TitleRowWidget extends StatelessWidget {
                   " الموعد القادم",
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 11,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ),

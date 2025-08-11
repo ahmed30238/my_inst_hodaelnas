@@ -83,7 +83,7 @@ class ScheduleRow extends StatelessWidget {
               "يجب أن يكون وقت الانتهاء بعد وقت البدء",
               style: MainTextStyle.mediumTextStyle(
                 fontSize: 11,
-                color: MainColors.red,
+                color: MainColors.onError,
               ),
             ),
           },
@@ -93,7 +93,7 @@ class ScheduleRow extends StatelessWidget {
               "هناك تداخل بين هذه الأوقات وأوقات أخرى",
               style: MainTextStyle.mediumTextStyle(
                 fontSize: 11,
-                color: MainColors.red,
+                color: MainColors.onError,
               ),
             ),
           }

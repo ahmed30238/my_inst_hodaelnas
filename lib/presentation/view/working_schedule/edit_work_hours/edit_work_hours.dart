@@ -55,7 +55,7 @@ class EditWorkHours extends StatelessWidget {
             "أختر ساعات العمل المناسبة",
             style: MainTextStyle.mediumTextStyle(
               fontSize: 12,
-              color: MainColors.grayTextColors,
+              color: MainColors.onSurfaceSecondary,
             ),
           ),
           24.ph,

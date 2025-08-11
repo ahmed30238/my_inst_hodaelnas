@@ -16,14 +16,14 @@ class AddingIconContainer extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-          color: MainColors.blueTextColor,
+          color: MainColors.primary,
           width: 1.5.w,
         ),
       ),
       child: IconButton(
         padding: EdgeInsets.zero,
         iconSize: 15.r,
-        color: MainColors.blueTextColor,
+        color: MainColors.primary,
         onPressed: onTap,
         icon: const Icon(
           Icons.add,

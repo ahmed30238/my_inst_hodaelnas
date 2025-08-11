@@ -17,7 +17,7 @@ class LectureData extends StatelessWidget {
       width: 200.w,
       height: 80.h,
       decoration: BoxDecoration(
-          color: MainColors.veryLightGrayFormField,
+          color: MainColors.inputFill,
           borderRadius: BorderRadius.circular(12.r)),
       child: Column(
         // mainAxisAlignment: MainAxisAlignment.center,
@@ -27,7 +27,7 @@ class LectureData extends StatelessWidget {
             "بيانات المحاضرة",
             style: MainTextStyle.boldTextStyle(
               fontSize: 12,
-              color: MainColors.grayTextColors,
+              color: MainColors.onSurfaceSecondary,
             ),
           ),
           8.ph,
@@ -43,9 +43,9 @@ class LectureData extends StatelessWidget {
               TextedContainer(
                 width: 120.w,
                 text: remainingTimeToLecture,
-                containerColor: MainColors.lightYellow,
+                containerColor: MainColors.onTertiary,
                 maxLines: 1,
-                textColor: MainColors.yellow,
+                textColor: MainColors.tertiary,
                 radius: 16.r,
               ),
             ],

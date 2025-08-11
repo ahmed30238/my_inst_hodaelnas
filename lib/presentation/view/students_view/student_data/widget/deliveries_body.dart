@@ -46,7 +46,7 @@ class DeliveriesBodyWidget extends StatelessWidget {
             child: Text(
               "لا يوجد تسليمات",
               style: MainTextStyle.boldTextStyle(fontSize: 16).copyWith(
-                color: MainColors.black,
+                color: MainColors.onPrimary,
               ),
             ),
           ),
@@ -79,7 +79,7 @@ class DeliveriesBodyWidget extends StatelessWidget {
               subTitle: subTitle[index].length > 16
                   ? subTitle[index].substring(0, 16)
                   : subTitle[index],
-              iconContainerColor: MainColors.white,
+              iconContainerColor: MainColors.background,
               trailing: DeliveriesBodyWidgetTrailing(
                 state: index == 0
                     ? DeliverStatus.deliverDone

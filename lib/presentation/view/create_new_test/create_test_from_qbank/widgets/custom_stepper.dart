@@ -32,8 +32,8 @@ class CustomStepper extends StatelessWidget {
             height: 4.h,
             decoration: BoxDecoration(
               color: stepperIndex >= index
-                  ? MainColors.blackText
-                  : MainColors.lightGray,
+                  ? MainColors.onSecondary
+                  : MainColors.surfaceVariant,
               borderRadius: BorderRadius.circular(4.r),
             ),
           );

@@ -121,7 +121,7 @@ class AccountData extends StatelessWidget {
                   formfieldEnText: "${loginData?.phone}",
                   iconWidget: Icon(
                     Icons.done_all_outlined,
-                    color: MainColors.blueMoreTextColor,
+                    color: MainColors.secondaryDark,
                   ),
                 ),
                 // 16.ph,
@@ -150,7 +150,7 @@ class AccountData extends StatelessWidget {
                       children: [
                         CustomElevatedButton(
                           text: "نعم",
-                          color: MainColors.red,
+                          color: MainColors.onError,
                           width: 110.w,
                           radius: 16.r,
                           onPressed: () async {
@@ -169,7 +169,7 @@ class AccountData extends StatelessWidget {
                           radius: 16.r,
                           text: "لا",
                           width: 110.w,
-                          color: MainColors.greenTeal,
+                          color: MainColors.success,
                           onPressed: () {
                             back(context);
                           },
@@ -184,7 +184,7 @@ class AccountData extends StatelessWidget {
                 ),
               );
             },
-            color: MainColors.blueTextColor,
+            color: MainColors.primary,
             radius: 16.r,
             height: 48.h,
             width: 343.w,

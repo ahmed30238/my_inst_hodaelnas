@@ -173,7 +173,7 @@ class _ExamViewState extends State<ExamView> {
           8.ph,
           CustomElevatedButton(
             text: "عرض",
-            color: MainColors.blueTextColor,
+            color: MainColors.primary,
             width: 343.w,
             height: 48.h,
             radius: 16.r,

@@ -102,7 +102,7 @@ class LectureTimeTableContainer extends StatelessWidget {
                           lecturetextList[index],
                           style: MainTextStyle.boldTextStyle(
                             fontSize: 11,
-                            color: MainColors.grayTextColors,
+                            color: MainColors.onSurfaceSecondary,
                           ),
                         ),
                         3.6.ph,
@@ -160,7 +160,7 @@ class LectureTimeTableContainer extends StatelessWidget {
                                     "${model.data?[0].users?.length ?? 0}",
                                     style: MainTextStyle.boldTextStyle(
                                       fontSize: 16,
-                                      color: MainColors.blueMoreTextColor,
+                                      color: MainColors.secondaryDark,
                                     ),
                                   ),
                                 ],

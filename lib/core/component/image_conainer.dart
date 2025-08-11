@@ -34,7 +34,7 @@ class ImageContainer extends StatelessWidget {
         border: Border.all(
           strokeAlign: BorderSide.strokeAlignCenter,
           width: borderWidth ?? 0,
-          color: borderColor ?? MainColors.transparentColor,
+          color: borderColor ?? MainColors.transparent,
         ),
         image: DecorationImage(
           fit: BoxFit.cover,

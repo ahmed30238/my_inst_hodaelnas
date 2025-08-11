@@ -44,7 +44,7 @@ class NotesBodyWidget extends StatelessWidget {
             child: Text(
               "لا يوجد ملاحظات",
               style: MainTextStyle.boldTextStyle(fontSize: 16).copyWith(
-                color: MainColors.black,
+                color: MainColors.onPrimary,
               ),
             ),
           ),

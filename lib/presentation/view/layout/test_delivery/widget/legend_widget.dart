@@ -20,8 +20,8 @@ class LegendWidget extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _buildLegendItem(MainColors.greenTeal, "إجابة صحيحة"),
-          _buildLegendItem(MainColors.red, "إجابة خاطئة"),
+          _buildLegendItem(MainColors.success, "إجابة صحيحة"),
+          _buildLegendItem(MainColors.onError, "إجابة خاطئة"),
           // _buildLegendItem(Colors.grey, "لم يُجب"),
         ],
       ),

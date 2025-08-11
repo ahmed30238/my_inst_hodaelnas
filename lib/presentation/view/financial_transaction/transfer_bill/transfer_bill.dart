@@ -50,7 +50,7 @@ class TransferBillScreen extends StatelessWidget {
                   "بيانات الفاتورة",
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ),
@@ -74,14 +74,14 @@ class TransferBillScreen extends StatelessWidget {
                       "الإجمالي المحول",
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 14,
-                        color: MainColors.blackText,
+                        color: MainColors.onSecondary,
                       ),
                     ),
                     Text(
                       "13600   ج.م",
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 14,
-                        color: MainColors.blackText,
+                        color: MainColors.onSecondary,
                       ),
                     ),
                   ],
@@ -109,7 +109,7 @@ class BillDetailsContainer extends StatelessWidget {
       height: 245.h,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: MainColors.veryLightGrayFormField,
+        color: MainColors.inputFill,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,7 +120,7 @@ class BillDetailsContainer extends StatelessWidget {
               "إسم البرنامج",
               style: MainTextStyle.boldTextStyle(
                 fontSize: 12,
-                color: MainColors.grayTextColors,
+                color: MainColors.onSurfaceSecondary,
               ),
             ).center(),
           ),
@@ -129,7 +129,7 @@ class BillDetailsContainer extends StatelessWidget {
             "الرياضيات للصف السادس الإبتدائي",
             style: MainTextStyle.boldTextStyle(
               fontSize: 14,
-              color: MainColors.blackText,
+              color: MainColors.onSecondary,
             ),
           ),
           8.ph,
@@ -156,14 +156,14 @@ class BillDetailsContainer extends StatelessWidget {
                   "الإجمالي بعد الخصومات",
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
-                    color: MainColors.blackText,
+                    color: MainColors.onSecondary,
                   ),
                 ),
                 Text(
                   "6800   ج.م",
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 14,
-                    color: MainColors.blackText,
+                    color: MainColors.onSecondary,
                   ),
                 ),
               ],
@@ -231,14 +231,14 @@ class BillDetails extends StatelessWidget {
             text,
             style: MainTextStyle.mediumTextStyle(
               fontSize: 12,
-              color: MainColors.checkBoxBorderGray,
+              color: MainColors.borderPrimary,
             ),
           ),
           Text(
             "$price   $discriminiation",
             style: MainTextStyle.mediumTextStyle(
               fontSize: 14,
-              color: MainColors.checkBoxBorderGray,
+              color: MainColors.borderPrimary,
             ),
           ),
         ],

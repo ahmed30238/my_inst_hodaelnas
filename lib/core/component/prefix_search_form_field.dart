@@ -22,7 +22,7 @@ class PrefixSearchFormField extends StatelessWidget {
         child: SvgPicture.asset(
           MyImages.search,
           // ignore: deprecated_member_use
-          color: MainColors.formFieldgrayTextColor,
+          color: MainColors.onSurfaceVariant,
         ),
       );
   }

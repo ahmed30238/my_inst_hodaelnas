@@ -26,7 +26,7 @@ class ArrowsForwardAndBackward extends StatelessWidget {
             onPressed: prevTap,
             icon: Icon(
               Icons.arrow_back_ios_sharp,
-              color: MainColors.blueMoreTextColor,
+              color: MainColors.secondaryDark,
             ),
           ),
         ),
@@ -39,7 +39,7 @@ class ArrowsForwardAndBackward extends StatelessWidget {
             onPressed: nextTap,
             icon: Icon(
               Icons.arrow_forward_ios_sharp,
-              color: MainColors.blueMoreTextColor,
+              color: MainColors.secondaryDark,
             ),
           ),
         ),

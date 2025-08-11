@@ -75,7 +75,7 @@ class _MyVisaAccountsScreenState extends State<MyVisaAccountsScreen> {
                     return SizedBox(
                       height: 67.h,
                       child: CustomListTile(
-                        iconContainerColor: MainColors.veryLightGrayFormField,
+                        iconContainerColor: MainColors.inputFill,
                         isFavourite: accountItem?.isFavourite ?? false,
                         title: accountItem?.accountInformation?.cardNumber ??
                             "no title",

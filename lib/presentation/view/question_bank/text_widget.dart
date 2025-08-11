@@ -12,7 +12,7 @@ class AnswerTextWidget extends StatelessWidget {
       "الاجابة",
       style: MainTextStyle.boldTextStyle(
         fontSize: 12,
-        color: MainColors.grayTextColors,
+        color: MainColors.onSurfaceSecondary,
       ),
     );
   }

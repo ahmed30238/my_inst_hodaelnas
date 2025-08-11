@@ -19,7 +19,7 @@ class StudentChosenAnswer extends StatelessWidget {
         32.ph,
          CustomTextFormField(
           hintText: " أكتب للبحث",
-          filledColor: MainColors.veryLightGrayFormField,
+          filledColor: MainColors.inputFill,
           prefixIconWidget: const PrefixSearchFormField(),
           suffixIconWidget: const SuffixMenuFormField(),
         ),

@@ -100,7 +100,7 @@ class _HomePageState extends State<HomePage> {
                       fit: BoxFit.scaleDown,
                       colorFilter: index != 0
                           ? ColorFilter.mode(
-                              MainColors.blueTextColor,
+                              MainColors.primary,
                               BlendMode.srcIn,
                             )
                           : null,

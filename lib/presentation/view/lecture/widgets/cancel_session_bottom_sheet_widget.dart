@@ -82,7 +82,7 @@ class _CancelSessionBottomSheetWidgetState extends State<CancelSessionBottomShee
                         },
                       );
                     },
-              color: MainColors.blueTextColor,
+              color: MainColors.primary,
               width: 343.w,
               height: 48.h,
               child: widget.cubit.postCancelSessionLoader

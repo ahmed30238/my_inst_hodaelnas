@@ -32,7 +32,7 @@ class TimeTable extends StatelessWidget {
             child: Text(
               "لا يوجد مواعيد",
               style: MainTextStyle.boldTextStyle(fontSize: 16).copyWith(
-                color: MainColors.black,
+                color: MainColors.onPrimary,
               ),
             ),
           ),

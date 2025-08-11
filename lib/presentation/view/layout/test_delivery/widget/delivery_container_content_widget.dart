@@ -39,7 +39,7 @@ class DeliveryContainerContentWidget extends StatelessWidget {
                   "الطلاب",
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 12,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
                 8.ph,

@@ -17,25 +17,25 @@ class LectureStatsBody extends StatelessWidget {
       children: [
         DoughnutWidget(chartData: doughnutChartDataList),
          DoughnutExplanationItem(
-          dotColor: MainColors.blueTextColor,
+          dotColor: MainColors.primary,
           lecState: "انتهت",
           numberText: "80 محاضرة",
           percent: "60%",
         ),
          DoughnutExplanationItem(
-          dotColor: MainColors.greenTeal,
+          dotColor: MainColors.success,
           lecState: "قادمة",
           numberText: "47 محاضرة",
           percent: "29%",
         ),
          DoughnutExplanationItem(
-          dotColor: MainColors.yellow,
+          dotColor: MainColors.tertiary,
           lecState: "فائتة",
           numberText: "28 محاضرة",
           percent: "16%",
         ),
          DoughnutExplanationItem(
-          dotColor: MainColors.red,
+          dotColor: MainColors.onError,
           lecState: "ملغية",
           numberText: "9 محاضرة",
           percent: "5%",

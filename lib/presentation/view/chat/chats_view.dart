@@ -89,8 +89,8 @@ class _ChatsViewState extends State<ChatsView>
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 12,
                         color: isSelected
-                            ? MainColors.blueTextColor
-                            : MainColors.grayTextColors,
+                            ? MainColors.primary
+                            : MainColors.onSurfaceSecondary,
                       ),
                     );
                   },
@@ -116,7 +116,7 @@ class _ChatsViewState extends State<ChatsView>
                                   cubit.studentsEntities?.data?.length ?? 0,
                               separatorBuilder: (context, index) =>
                                   SeparatedWidget(
-                                dividerColor: MainColors.lightGray,
+                                dividerColor: MainColors.surfaceVariant,
                                 verticalPadding: 8.h,
                               ),
                               itemBuilder: (context, index) {

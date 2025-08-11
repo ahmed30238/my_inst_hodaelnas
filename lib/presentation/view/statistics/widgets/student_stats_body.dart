@@ -54,18 +54,18 @@ class ChartExplanationRow extends StatelessWidget {
             titlText,
             style: MainTextStyle.mediumTextStyle(
               fontSize: 12,
-              color: MainColors.grayTextColors,
+              color: MainColors.onSurfaceSecondary,
             ),
           ),
           CustomRichText(
             text1: numberText,
             text1Style: MainTextStyle.boldTextStyle(
               fontSize: 18,
-              color: MainColors.blackText,
+              color: MainColors.onSecondary,
             ),
             text2Style: MainTextStyle.boldTextStyle(
               fontSize: 12,
-              color: MainColors.grayTextColors,
+              color: MainColors.onSurfaceSecondary,
             ),
             
             text2: numberTitle,
@@ -75,10 +75,10 @@ class ChartExplanationRow extends StatelessWidget {
             child: IconTextRow(
               icon: MyImages.risingArrow,
               text: percentText,
-              iconColor: MainColors.greenTeal,
+              iconColor: MainColors.success,
               textStyle: MainTextStyle.boldTextStyle(
                 fontSize: 12,
-                color: MainColors.greenTeal,
+                color: MainColors.success,
               ),
             ),
           ),

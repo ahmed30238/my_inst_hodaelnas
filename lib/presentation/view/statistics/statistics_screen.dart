@@ -12,8 +12,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 LinearGradient gradientColors =  LinearGradient(
   colors: [
-    MainColors.gradientTealColor,
-    MainColors.white,
+    MainColors.gradient,
+    MainColors.background,
   ],
   // stops: stops,
   begin: Alignment.topCenter,
@@ -70,8 +70,8 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
                       color: isSelected
-                          ? MainColors.blueTextColor
-                          : MainColors.grayTextColors,
+                          ? MainColors.primary
+                          : MainColors.onSurfaceSecondary,
                     ),
                   );
                 },

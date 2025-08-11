@@ -116,8 +116,8 @@ class _StudentDataViewState extends State<StudentDataView>
                             style: MainTextStyle.boldTextStyle(
                               fontSize: 12,
                               color: isSelected
-                                  ? MainColors.blueTextColor
-                                  : MainColors.grayTextColors,
+                                  ? MainColors.primary
+                                  : MainColors.onSurfaceSecondary,
                             ),
                           );
                         },
@@ -153,7 +153,7 @@ class _StudentDataViewState extends State<StudentDataView>
                 );
               },
               textSize: 14,
-              color: MainColors.blueTextColor,
+              color: MainColors.primary,
             ),
           ),
         ],

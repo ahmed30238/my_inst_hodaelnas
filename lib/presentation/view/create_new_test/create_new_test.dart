@@ -69,7 +69,7 @@ class TextedImageContainer extends StatelessWidget {
         height: 180.h,
         width: 200.w,
         decoration: BoxDecoration(
-          color: MainColors.blueTextColor,
+          color: MainColors.primary,
           borderRadius: BorderRadius.circular(24.r),
         ),
         child: Column(

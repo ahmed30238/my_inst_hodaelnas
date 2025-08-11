@@ -32,7 +32,7 @@ class QuestionTitleItem extends StatelessWidget {
         SvgPicture.asset(
           MyImages.note,
           colorFilter: ColorFilter.mode(
-            MainColors.blueTextColor,
+            MainColors.primary,
             BlendMode.srcIn,
           ),
         ),
@@ -40,7 +40,7 @@ class QuestionTitleItem extends StatelessWidget {
         Text(
           "السؤال$questionNumber",
           style: MainTextStyle.boldTextStyle(
-            color: MainColors.blueTextColor,
+            color: MainColors.primary,
             fontSize: 12,
           ),
         ),

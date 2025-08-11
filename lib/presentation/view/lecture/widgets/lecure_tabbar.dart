@@ -38,8 +38,8 @@ class LectureTabBar extends StatelessWidget {
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
                       color: isSelected
-                          ? MainColors.blueTextColor
-                          : MainColors.grayTextColors,
+                          ? MainColors.primary
+                          : MainColors.onSurfaceSecondary,
                     ),
                   ),
                 )
@@ -48,8 +48,8 @@ class LectureTabBar extends StatelessWidget {
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
                     color: isSelected
-                        ? MainColors.blueTextColor
-                        : MainColors.grayTextColors,
+                        ? MainColors.primary
+                        : MainColors.onSurfaceSecondary,
                   ),
                 );
         },

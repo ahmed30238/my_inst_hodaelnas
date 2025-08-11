@@ -25,7 +25,7 @@ class SenderDataDetails extends StatelessWidget {
                   "الراسل",
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 12,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ),
@@ -37,7 +37,7 @@ class SenderDataDetails extends StatelessWidget {
                   "المبلغ",
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 12,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ),
@@ -52,7 +52,7 @@ class SenderDataDetails extends StatelessWidget {
                   "شركة إيزيفلاي",
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 14,
-                    color: MainColors.blackText,
+                    color: MainColors.onSecondary,
                   ),
                 ),
               ),
@@ -63,7 +63,7 @@ class SenderDataDetails extends StatelessWidget {
                   "2000 ج.م",
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 14,
-                    color: MainColors.blackText,
+                    color: MainColors.onSecondary,
                   ),
                 ),
               ),

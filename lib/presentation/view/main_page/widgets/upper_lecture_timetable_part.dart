@@ -48,7 +48,7 @@ class UpperLectureTimeTablePartItem extends StatelessWidget {
                       "إسم البرنامج",
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 12,
-                        color: MainColors.grayTextColors,
+                        color: MainColors.onSurfaceSecondary,
                       ),
                     )
                   : const SizedBox(),

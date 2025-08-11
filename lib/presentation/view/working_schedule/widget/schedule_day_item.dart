@@ -31,7 +31,7 @@ class ScheduleDayItem extends StatelessWidget {
               dayText,
               style: MainTextStyle.boldTextStyle(
                 fontSize: 15,
-                color: MainColors.blackText,
+                color: MainColors.onSecondary,
               ),
             ),
           ),
@@ -42,7 +42,7 @@ class ScheduleDayItem extends StatelessWidget {
                 "لا يوجد مواعيد",
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 14,
-                  color: MainColors.blueTextColor,
+                  color: MainColors.primary,
                 ),
               )
             : Column(

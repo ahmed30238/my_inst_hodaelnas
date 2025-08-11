@@ -23,7 +23,7 @@ class CustomDrawer extends StatelessWidget {
     String currentRoute = _getCurrentRouteName(context);
     
     return Drawer(
-      backgroundColor: MainColors.white,
+      backgroundColor: MainColors.background,
       width: 236.w,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,7 +60,7 @@ class CustomDrawer extends StatelessWidget {
           Container(
             width: 236.w,
             height: 2.h,
-            color: MainColors.lightGray,
+            color: MainColors.surfaceVariant,
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
@@ -68,7 +68,7 @@ class CustomDrawer extends StatelessWidget {
               "الإدارات",
               style: MainTextStyle.boldTextStyle(
                 fontSize: 12,
-                color: MainColors.grayTextColors,
+                color: MainColors.onSurfaceSecondary,
               ),
             ),
           ),
@@ -94,7 +94,7 @@ class CustomDrawer extends StatelessWidget {
                   );
                 },
                 child: Container(
-                  color: isCurrentRoute ? MainColors.lightGray.withOpacity(0.3) : null,
+                  color: isCurrentRoute ? MainColors.surfaceVariant.withOpacity(0.3) : null,
                   child: Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: 24.w,
@@ -114,7 +114,7 @@ class CustomDrawer extends StatelessWidget {
               "لوحة التحكم",
               style: MainTextStyle.boldTextStyle(
                 fontSize: 12,
-                color: MainColors.grayTextColors,
+                color: MainColors.onSurfaceSecondary,
               ),
             ),
           ),
@@ -140,7 +140,7 @@ class CustomDrawer extends StatelessWidget {
                   );
                 },
                 child: Container(
-                  color: isCurrentRoute ? MainColors.lightGray.withOpacity(0.3) : null,
+                  color: isCurrentRoute ? MainColors.surfaceVariant.withOpacity(0.3) : null,
                   child: Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: 24.w,
@@ -160,7 +160,7 @@ class CustomDrawer extends StatelessWidget {
               "بيانات شخصية",
               style: MainTextStyle.boldTextStyle(
                 fontSize: 12,
-                color: MainColors.grayTextColors,
+                color: MainColors.onSurfaceSecondary,
               ),
             ),
           ),
@@ -180,7 +180,7 @@ class CustomDrawer extends StatelessWidget {
                   );
                 },
                 child: Container(
-                  color: isCurrentRoute ? MainColors.lightGray.withOpacity(0.3) : null,
+                  color: isCurrentRoute ? MainColors.surfaceVariant.withOpacity(0.3) : null,
                   child: Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: 24.w,

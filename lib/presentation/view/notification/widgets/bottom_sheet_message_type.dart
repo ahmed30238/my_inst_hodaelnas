@@ -34,7 +34,7 @@ class BottomSheetMessageTypeRow extends StatelessWidget {
                 messageType,
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 15,
-                  color: MainColors.blackText,
+                  color: MainColors.onSecondary,
                 ),
               ),
               4.ph,
@@ -42,14 +42,14 @@ class BottomSheetMessageTypeRow extends StatelessWidget {
                 messageData,
                 style: MainTextStyle.regularTextStyle(
                   fontSize: 12,
-                  color: MainColors.grayTextColors,
+                  color: MainColors.onSurfaceSecondary,
                 ),
               ),
             ],
           ),
           Switch.adaptive(
-            activeColor: MainColors.greenTeal,
-            inactiveThumbColor: MainColors.grayTextColors,
+            activeColor: MainColors.success,
+            inactiveThumbColor: MainColors.onSurfaceSecondary,
             value: switchValue,
             onChanged: onChange,
           )

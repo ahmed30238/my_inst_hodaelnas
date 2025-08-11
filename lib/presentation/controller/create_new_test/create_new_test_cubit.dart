@@ -219,7 +219,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
               title: l.message,
               subTitle: "هل تريد انشاء اختبار بشكل يدوي؟",
               button: CustomElevatedButton(
-                color: MainColors.blueTextColor,
+                color: MainColors.primary,
                 width: 200.w,
                 radius: 16.r,
                 text: "انشاء اختبار من البداية",

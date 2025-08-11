@@ -40,7 +40,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
       height: 435.h,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: MainColors.veryLightGrayFormField,
+        color: MainColors.inputFill,
       ),
       child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
@@ -57,7 +57,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
                     "نص التسليم",
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
-                      color: MainColors.blueTextColor,
+                      color: MainColors.primary,
                     ),
                   ),
                   TextedContainer(
@@ -84,7 +84,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
                 "إجابة الطالب",
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 12,
-                  color: MainColors.grayTextColors,
+                  color: MainColors.onSurfaceSecondary,
                 ),
               ),
             ),
@@ -98,7 +98,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
               "مرفقات الطالب",
               style: MainTextStyle.boldTextStyle(
                 fontSize: 12,
-                color: MainColors.grayTextColors,
+                color: MainColors.onSurfaceSecondary,
               ),
             ),
             16.ph,
@@ -113,16 +113,16 @@ class QuestionAndSolutionContainer extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: MainColors.lightGray,
+                    color: MainColors.surfaceVariant,
                     borderRadius: 12.cr,
                   ),
                   height: 40.h,
                   child: VoiceMessageWidget(
-                    activeSliderColor: MainColors.blueTextColor,
+                    activeSliderColor: MainColors.primary,
                     areaWidth: 260.w,
                     width: 170.w,
                     audioUrl: studentVoiceNote!,
-                    backgroundColor: MainColors.transparentColor,
+                    backgroundColor: MainColors.transparent,
                   ),
                 ),
               ),
@@ -133,7 +133,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
                   SvgPicture.asset(
                     MyImages.copyDocument,
                     colorFilter: ColorFilter.mode(
-                      MainColors.blueTextColor,
+                      MainColors.primary,
                       BlendMode.srcIn,
                     ),
                   ),
@@ -142,7 +142,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
                     "تقييم الاجابة",
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
-                      color: MainColors.blackText,
+                      color: MainColors.onSecondary,
                     ),
                   ),
                 ],
@@ -153,13 +153,13 @@ class QuestionAndSolutionContainer extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: MainColors.lightGray,
+                    color: MainColors.surfaceVariant,
                     borderRadius: 12.cr,
                   ),
                   height: 40.h,
                   child: VoiceMessageWidget(
                     audioUrl: instructorVoiceNote!,
-                    backgroundColor: MainColors.transparentColor,
+                    backgroundColor: MainColors.transparent,
                   ),
                 ),
               ),

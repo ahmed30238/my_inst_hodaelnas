@@ -49,7 +49,7 @@ class ColumnsChartArea extends StatelessWidget {
                         xValueMapper: (BarChartData data, _) => data.x,
                         yValueMapper: (BarChartData data, _) => data.y,
                         name: 'Gold',
-                        color: MainColors.greenTeal,
+                        color: MainColors.success,
                       ),
                     ],
                   ),

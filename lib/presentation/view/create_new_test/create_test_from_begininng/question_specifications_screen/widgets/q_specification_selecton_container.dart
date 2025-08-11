@@ -45,7 +45,7 @@ class QuestionSpecificationSelectionContainer extends StatelessWidget {
           height: areaHeight ?? 192.h,
           width: double.infinity,
           decoration: BoxDecoration(
-            color: MainColors.white,
+            color: MainColors.background,
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(16.r),
               bottomRight: Radius.circular(16.r),

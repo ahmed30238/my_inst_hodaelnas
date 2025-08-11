@@ -23,8 +23,8 @@ class ChooseLabelContainer extends StatelessWidget {
         height: 48.h,
         decoration: BoxDecoration(
           color: !isSelected
-              ? MainColors.formFieldgrayfillColor
-              : MainColors.lightblue,
+              ? MainColors.surfaceContainerHighest
+              : MainColors.surface,
           borderRadius: BorderRadius.circular(16.r),
         ),
         child: Align(
@@ -33,7 +33,7 @@ class ChooseLabelContainer extends StatelessWidget {
             label,
             style: MainTextStyle.boldTextStyle(
               fontSize: 14,
-              color: isSelected ? MainColors.blueTextColor : MainColors.blackText,
+              color: isSelected ? MainColors.primary : MainColors.onSecondary,
             ),
           ),
         ),

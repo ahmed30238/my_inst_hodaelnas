@@ -26,7 +26,7 @@ class LectureLink extends StatelessWidget {
       width: width ?? 127.w,
       height: 80.h,
       decoration: BoxDecoration(
-          color: MainColors.veryLightGrayFormField,
+          color: MainColors.inputFill,
           borderRadius: BorderRadius.circular(12.r)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,7 +38,7 @@ class LectureLink extends StatelessWidget {
               "الرابط",
               style: MainTextStyle.boldTextStyle(
                 fontSize: 12,
-                color: MainColors.grayTextColors,
+                color: MainColors.onSurfaceSecondary,
               ),
             ),
           ),
@@ -53,8 +53,8 @@ class LectureLink extends StatelessWidget {
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.mode(
                   state == "finished"
-                      ? MainColors.grayTextColors
-                      : MainColors.blueTextColor,
+                      ? MainColors.onSurfaceSecondary
+                      : MainColors.primary,
                   BlendMode.srcIn,
                 ),
               ),
@@ -74,13 +74,13 @@ class LectureLink extends StatelessWidget {
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 14,
                     color: state == "finished"
-                        ? MainColors.grayTextColors
-                        : MainColors.blueTextColor,
+                        ? MainColors.onSurfaceSecondary
+                        : MainColors.primary,
                   ).copyWith(
                     decoration: TextDecoration.underline,
                     decorationColor: state == "finished"
-                        ? MainColors.grayTextColors
-                        : MainColors.blueTextColor,
+                        ? MainColors.onSurfaceSecondary
+                        : MainColors.primary,
                   ),
                 ),
               ),

@@ -129,7 +129,7 @@ class _PublishTestState extends State<PublishTest> {
               }
             },
             radius: 16.r,
-            color: MainColors.blueTextColor,
+            color: MainColors.primary,
           ),
         ),
         32.ph

@@ -79,7 +79,7 @@ class _OurCommunityState extends State<OurCommunity> {
                   physics: const BouncingScrollPhysics(),
                   itemCount: chats.length,
                   separatorBuilder: (context, index) => SeparatedWidget(
-                    dividerColor: MainColors.lightGray,
+                    dividerColor: MainColors.surfaceVariant,
                     verticalPadding: 8.h,
                   ),
                   itemBuilder: (context, index) {

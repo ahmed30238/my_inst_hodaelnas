@@ -28,7 +28,7 @@ class _FinancialTransactionState extends State<FinancialTransaction> {
   @override
   Widget build(BuildContext context) {
     // FinancialTransactionsCubit cubit = FinancialTransactionsCubit.get(context);
-    Color white = MainColors.white;
+    Color white = MainColors.background;
     return Scaffold(
       appBar: CustomAppBar(
         mainTitle: "المعاملات المالية",
@@ -58,7 +58,7 @@ class _FinancialTransactionState extends State<FinancialTransaction> {
               "سجل المعاملات المالية",
               style: MainTextStyle.boldTextStyle(
                 fontSize: 12,
-                color: MainColors.grayTextColors,
+                color: MainColors.onSurfaceSecondary,
               ),
             ),
           ),

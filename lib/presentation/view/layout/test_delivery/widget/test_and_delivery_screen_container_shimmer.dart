@@ -16,7 +16,7 @@ class TestAndDeliveryScreenContainerShimmer extends StatelessWidget {
       width: 375.w,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16.r),
-        color: MainColors.veryLightGrayFormField,
+        color: MainColors.inputFill,
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -37,7 +37,7 @@ class TestAndDeliveryScreenContainerShimmer extends StatelessWidget {
                   width: 59.w,
                   height: 26.h,
                   decoration: BoxDecoration(
-                    color: MainColors.lightRed,
+                    color: MainColors.error,
                     borderRadius: 55.cr,
                   ),
                   child: const ShimmerWidget().center(),

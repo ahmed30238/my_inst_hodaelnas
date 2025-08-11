@@ -29,7 +29,7 @@ class SeparatedWidget extends StatelessWidget {
               )
             : 0.ph,
         CustomHorizontalDivider(
-          color: dividerColor ?? MainColors.veryLightGrayFormField,
+          color: dividerColor ?? MainColors.inputFill,
         ),
       ],
     );

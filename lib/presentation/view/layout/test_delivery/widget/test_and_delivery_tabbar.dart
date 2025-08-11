@@ -19,7 +19,7 @@ class TestAndDeliveryTabBar extends StatelessWidget {
       margin: EdgeInsets.symmetric(horizontal: 16.w),
       clipBehavior: Clip.antiAliasWithSaveLayer,
       decoration: BoxDecoration(
-        color: MainColors.lightblue,
+        color: MainColors.surface,
         borderRadius: 25.cr,
       ),
       height: 44.h,
@@ -38,7 +38,7 @@ class TestAndDeliveryTabBar extends StatelessWidget {
         indicatorColor: Colors.red,
         indicatorSize: TabBarIndicatorSize.tab,
         indicator: BoxDecoration(
-          color: MainColors.blueTextColor,
+          color: MainColors.primary,
           borderRadius: 25.cr,
         ),
         tabs: [
@@ -47,8 +47,8 @@ class TestAndDeliveryTabBar extends StatelessWidget {
             style: MainTextStyle.boldTextStyle(
               fontSize: 15,
               color: cubit.controller.index == 0
-                  ? MainColors.white
-                  : MainColors.blackText,
+                  ? MainColors.background
+                  : MainColors.onSecondary,
             ),
           ),
           Text(
@@ -56,8 +56,8 @@ class TestAndDeliveryTabBar extends StatelessWidget {
             style: MainTextStyle.boldTextStyle(
               fontSize: 15,
               color: cubit.controller.index == 1
-                  ? MainColors.white
-                  : MainColors.blackText,
+                  ? MainColors.background
+                  : MainColors.onSecondary,
             ),
           ),
         ],

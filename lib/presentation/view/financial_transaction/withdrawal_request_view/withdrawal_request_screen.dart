@@ -57,7 +57,7 @@ class _WithdrawalRequestScreenState extends State<WithdrawalRequestScreen> {
                       FilteringTextInputFormatter.digitsOnly
                     ],
                     validator: customValidation,
-                    enTextColor: MainColors.blackText,
+                    enTextColor: MainColors.onSecondary,
                     iconWidget: 0.ph,
                   ),
                   24.ph,
@@ -67,7 +67,7 @@ class _WithdrawalRequestScreenState extends State<WithdrawalRequestScreen> {
                     validator: customValidation,
                     controller: cubit.noteController,
                     // formfieldEnText: "ج.م",
-                    enTextColor: MainColors.blackText,
+                    enTextColor: MainColors.onSecondary,
                     iconWidget: 0.ph,
                   ),
                   24.ph,
@@ -89,7 +89,7 @@ class _WithdrawalRequestScreenState extends State<WithdrawalRequestScreen> {
                                 "أختر الطريقة المناسبة",
                                 style: MainTextStyle.boldTextStyle(
                                   fontSize: 12,
-                                  color: MainColors.grayTextColors,
+                                  color: MainColors.onSurfaceSecondary,
                                 ),
                               ),
                             ),
@@ -99,7 +99,7 @@ class _WithdrawalRequestScreenState extends State<WithdrawalRequestScreen> {
                               shrinkWrap: true,
                               itemBuilder: (context, index) => CustomListTile(
                                 iconContainerColor:
-                                    MainColors.veryLightGrayFormField,
+                                    MainColors.inputFill,
                                 isFavourite: index == 1 ? true : false,
                                 title: "Master Card",
                                 icon: MyImages.bankLogo,
@@ -146,7 +146,7 @@ class _WithdrawalRequestScreenState extends State<WithdrawalRequestScreen> {
                     : () {
                         cubit.postWithdrawRequest(context);
                       },
-                color: MainColors.blueTextColor,
+                color: MainColors.primary,
                 width: 343.w,
                 radius: 16.r,
                 child: cubit.postWithdrawLoader

@@ -25,7 +25,7 @@ class CustomRichText extends StatelessWidget {
             style: text1Style ??
                 MainTextStyle.mediumTextStyle(
                   fontSize: 12,
-                  color: MainColors.grayTextColors,
+                  color: MainColors.onSurfaceSecondary,
                 ),
           ),
           TextSpan(
@@ -33,7 +33,7 @@ class CustomRichText extends StatelessWidget {
             style: text2Style ??
                 MainTextStyle.mediumTextStyle(
                   fontSize: 11,
-                  color: MainColors.blackText,
+                  color: MainColors.onSecondary,
                 ),
           ),
         ],

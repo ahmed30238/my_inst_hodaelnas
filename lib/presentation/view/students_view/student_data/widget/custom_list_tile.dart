@@ -51,7 +51,7 @@ class CustomListTile extends StatelessWidget {
               iconWidget: SvgPicture.asset(
                 icon ?? "",
               ),
-              containerColor: iconContainerColor ?? MainColors.lightblue,
+              containerColor: iconContainerColor ?? MainColors.surface,
             ),
             16.pw,
             Column(
@@ -83,7 +83,7 @@ class CustomListTile extends StatelessWidget {
                       subTitle ?? "",
                       style: MainTextStyle.mediumTextStyle(
                         fontSize: 12,
-                        color: MainColors.grayTextColors,
+                        color: MainColors.onSurfaceSecondary,
                       ),
                     ),
                     8.pw,
@@ -92,7 +92,7 @@ class CustomListTile extends StatelessWidget {
                         secondSubTitle ?? "",
                         style: MainTextStyle.mediumTextStyle(
                           fontSize: 12,
-                          color: MainColors.grayTextColors,
+                          color: MainColors.onSurfaceSecondary,
                         ),
                       ),
                   ],

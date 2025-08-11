@@ -43,7 +43,7 @@ class LectureStats extends StatelessWidget {
               width: 109.w,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10.r),
-                color: MainColors.veryLightGrayFormField,
+                color: MainColors.inputFill,
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -52,7 +52,7 @@ class LectureStats extends StatelessWidget {
                     titleText ?? lectureStatsTitle[index],
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
-                      color: MainColors.grayTextColors,
+                      color: MainColors.onSurfaceSecondary,
                     ),
                   ),
                   index == 0
@@ -67,7 +67,7 @@ class LectureStats extends StatelessWidget {
                               areaHeigt: 30.h,
                               image: studentImage,
                               alignment: MainAxisAlignment.center,
-                              textColors: MainColors.blackText,
+                              textColors: MainColors.onSecondary,
                               avatarHeigt: 24.h,
                               avatarWidth: 24.w,
                               textPadding: 3.w,
@@ -78,7 +78,7 @@ class LectureStats extends StatelessWidget {
                               sessionDuration,
                               style: MainTextStyle.boldTextStyle(
                                 fontSize: 14,
-                                color: MainColors.blackText,
+                                color: MainColors.onSecondary,
                               ),
                             ),
                 ],
@@ -104,15 +104,15 @@ Widget lectureStates(
         width: 83.w,
         fontSize: 12,
         radius: 16.r,
-        containerColor: MainColors.lightRed,
-        textColor: MainColors.red,
+        containerColor: MainColors.error,
+        textColor: MainColors.onError,
       );
     case "pending":
       return Text(
         label ?? "12:30",
         style: MainTextStyle.boldTextStyle(
           fontSize: 14,
-          color: MainColors.blackText,
+          color: MainColors.onSecondary,
         ),
       );
     case "ended":
@@ -122,8 +122,8 @@ Widget lectureStates(
         width: 83.w,
         fontSize: 12,
         radius: 16.r,
-        containerColor: MainColors.lightGray,
-        textColor: MainColors.grayTextColors,
+        containerColor: MainColors.surfaceVariant,
+        textColor: MainColors.onSurfaceSecondary,
       );
     case "finished":
       return TextedContainer(
@@ -132,8 +132,8 @@ Widget lectureStates(
         width: 83.w,
         fontSize: 12,
         radius: 16.r,
-        containerColor: MainColors.lightRed,
-        textColor: MainColors.red,
+        containerColor: MainColors.error,
+        textColor: MainColors.onError,
       );
     case "canceled":
       return TextedContainer(
@@ -142,8 +142,8 @@ Widget lectureStates(
         width: 122.w,
         fontSize: 12,
         radius: 16.r,
-        containerColor: MainColors.lightYellow,
-        textColor: MainColors.yellow,
+        containerColor: MainColors.onTertiary,
+        textColor: MainColors.tertiary,
       );
     default:
       return const Text("Error");

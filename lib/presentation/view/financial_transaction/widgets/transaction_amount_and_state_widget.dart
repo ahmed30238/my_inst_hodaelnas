@@ -22,7 +22,7 @@ class TransactionAmountAndStateWidget extends StatelessWidget {
           "$amount ج.م",
           style: MainTextStyle.boldTextStyle(
             fontSize: 15,
-            color: MainColors.blackText,
+            color: MainColors.onSecondary,
           ),
         ),
         12.ph,

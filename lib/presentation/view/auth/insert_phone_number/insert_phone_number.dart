@@ -50,7 +50,7 @@ class InsertPhoneNumber extends StatelessWidget {
               "إدخال رقم الهاتف",
               style: MainTextStyle.boldTextStyle(
                 fontSize: 16,
-                color: MainColors.blackText,
+                color: MainColors.onSecondary,
               ),
             ),
             12.ph,
@@ -58,7 +58,7 @@ class InsertPhoneNumber extends StatelessWidget {
               text: TextSpan(
                 text: "تم إرسال رمز التأكيد الي رقم الهاتف المسجل  ",
                 style: MainTextStyle.mediumTextStyle(
-                  color: MainColors.grayTextColors,
+                  color: MainColors.onSurfaceSecondary,
                   fontSize: 12,
                 ),
                 children: [
@@ -66,7 +66,7 @@ class InsertPhoneNumber extends StatelessWidget {
                     text: " 010069554824",
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 14,
-                      color: MainColors.blackText,
+                      color: MainColors.onSecondary,
                     ),
                     recognizer: TapGestureRecognizer()..onTap = () {},
                   ),
@@ -81,9 +81,9 @@ class InsertPhoneNumber extends StatelessWidget {
               child: Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: MainColors.formFieldgrayfillColor,
+                  color: MainColors.surfaceContainerHighest,
                   border: Border.all(
-                    color: MainColors.formFieldgraySecondBorderColor,
+                    color: MainColors.outlineVariant,
                   ),
                   borderRadius: BorderRadius.circular(
                     12.r,
@@ -97,7 +97,7 @@ class InsertPhoneNumber extends StatelessWidget {
                     (index) => Container(
                       height: 3.h,
                       width: 15.w,
-                      color: MainColors.formFieldgraySecondBorderColor,
+                      color: MainColors.outlineVariant,
                     ),
                   ),
                 ),
@@ -106,7 +106,7 @@ class InsertPhoneNumber extends StatelessWidget {
             // const CustomTextFormField(hintText: "",filledColor: MainColors.lightGray,),
             105.ph,
             CustomElevatedButton(
-              color: MainColors.blueTextColor,
+              color: MainColors.primary,
               radius: 16.r,
               text: "التالي",
               onPressed: () {

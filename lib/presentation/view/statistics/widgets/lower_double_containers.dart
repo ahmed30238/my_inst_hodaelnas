@@ -24,9 +24,9 @@ class LowerDoubleContainerRow extends StatelessWidget {
               height: 88.h,
               decoration: BoxDecoration(
                 borderRadius: 8.cr,
-                color: MainColors.veryLightGrayFormField,
+                color: MainColors.inputFill,
                 border: Border.all(
-                  color: MainColors.grayBorderColor,
+                  color: MainColors.outline,
                 ),
               ),
               child: Column(
@@ -39,7 +39,7 @@ class LowerDoubleContainerRow extends StatelessWidget {
                   IconTextRow(
                     icon: MyImages.risingArrow,
                     text: "% 9.6 ",
-                    iconColor: MainColors.greenTeal,
+                    iconColor: MainColors.success,
                     textStyle: MainTextStyle.boldTextStyle(
                       fontSize: 18,
                     ),
@@ -56,9 +56,9 @@ class LowerDoubleContainerRow extends StatelessWidget {
               height: 88.h,
               decoration: BoxDecoration(
                 borderRadius: 8.cr,
-                color: MainColors.veryLightGrayFormField,
+                color: MainColors.inputFill,
                 border: Border.all(
-                  color: MainColors.grayBorderColor,
+                  color: MainColors.outline,
                 ),
               ),
               child: Column(
@@ -66,14 +66,14 @@ class LowerDoubleContainerRow extends StatelessWidget {
                   IconTextRow(
                     icon: MyImages.moneyReceive,
                     text: "إجمالي الأرباح",
-                    iconColor: MainColors.blueTextColor,
+                    iconColor: MainColors.primary,
                   ),
                   10.ph,
                   IconTextRow(
                     icon: MyImages.risingArrow,
                     text: "12012",
                     isMoney: true,
-                    iconColor: MainColors.greenTeal,
+                    iconColor: MainColors.success,
                     textStyle: MainTextStyle.boldTextStyle(
                       fontSize: 18,
                     ),

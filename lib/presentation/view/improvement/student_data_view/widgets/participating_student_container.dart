@@ -24,7 +24,7 @@ class ParticpatingStudentContainer extends StatelessWidget {
       height: 108.h,
       width: 343.w,
       decoration: BoxDecoration(
-        color: MainColors.veryLightGrayFormField,
+        color: MainColors.inputFill,
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: Column(
@@ -56,7 +56,7 @@ class ParticpatingStudentContainer extends StatelessWidget {
                   "عرض الكل",
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
-                    color: MainColors.blueTextColor,
+                    color: MainColors.primary,
                   ),
                 ),
               ),

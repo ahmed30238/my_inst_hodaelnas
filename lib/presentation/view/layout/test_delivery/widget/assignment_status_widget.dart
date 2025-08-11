@@ -19,14 +19,14 @@ class AssignmentStatus extends StatelessWidget {
       height: 26.h,
       decoration: BoxDecoration(
         color: status == "corrected"
-            ? MainColors.lightgreenTeal
-            : MainColors.lightRed,
+            ? MainColors.onSuccess
+            : MainColors.error,
         borderRadius: 55.cr,
       ),
       child: Text(
         status == "corrected" ? "تم المراجعة" : "جديد",
         style: MainTextStyle.boldTextStyle(
-          color: status == "corrected" ? MainColors.greenTeal : MainColors.red,
+          color: status == "corrected" ? MainColors.success : MainColors.onError,
           fontSize: 14,
         ),
       ).center(),

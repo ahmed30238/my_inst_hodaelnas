@@ -34,7 +34,7 @@ class _LayoutState extends State<Layout> {
       builder: (context, state) {
         var cubit = LayoutCubit.get(context);
         return Scaffold(
-          backgroundColor: MainColors.white,
+          backgroundColor: MainColors.background,
           bottomNavigationBar: AppBottomNavBar(cubit: cubit),
           drawer: const CustomDrawer(),
           appBar: cubit.index == 0

@@ -27,12 +27,12 @@ class DifficultyLevelWidget extends StatelessWidget {
               cubit.changeHardAverageIndex(index);
             },
             child: TextedContainer(
-              containerColor: isSelected ? MainColors.lightblue : Colors.white,
+              containerColor: isSelected ? MainColors.surface : Colors.white,
               borderWidth: isSelected ? 0 : 1.w,
               borderColor: isSelected
-                  ? MainColors.transparentColor
-                  : MainColors.grayBorderColor,
-              textColor: isSelected ? null : MainColors.blackText,
+                  ? MainColors.transparent
+                  : MainColors.outline,
+              textColor: isSelected ? null : MainColors.onSecondary,
               constraints: BoxConstraints(
                 minWidth: 70.w,
                 maxHeight: 45.h,

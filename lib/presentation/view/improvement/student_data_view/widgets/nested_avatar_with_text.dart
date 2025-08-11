@@ -30,7 +30,7 @@ class NestedAvatarWithText extends StatelessWidget {
                 right: 30.w * index.toDouble(),
                 child: AvatarImage(
                   height: 44.h,
-                  borderColor: MainColors.white,
+                  borderColor: MainColors.background,
                   borderWidth: 1.w,
                   imageUrl: studentImage[index],
                   width: 44.w,
@@ -45,7 +45,7 @@ class NestedAvatarWithText extends StatelessWidget {
           "$studentCount+",
           style: MainTextStyle.boldTextStyle(
             fontSize: 14,
-            color: MainColors.blueMoreTextColor,
+            color: MainColors.secondaryDark,
           ),
         ),
       ],

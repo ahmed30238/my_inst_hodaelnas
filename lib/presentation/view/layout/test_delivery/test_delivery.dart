@@ -83,14 +83,14 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
                     //   RoutePaths.createNewDeliveryPath,
                     // );
                   },
-            color: MainColors.lightblue,
+            color: MainColors.surface,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 SvgPicture.asset(
                   MyImages.folderAdd,
                   colorFilter:  ColorFilter.mode(
-                    MainColors.blueTextColor,
+                    MainColors.primary,
                     BlendMode.srcIn,
                   ),
                 ),
@@ -101,7 +101,7 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
                       : "إنشاء تسليم جديد",
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 15,
-                    color: MainColors.blueTextColor,
+                    color: MainColors.primary,
                   ),
                 ),
               ],

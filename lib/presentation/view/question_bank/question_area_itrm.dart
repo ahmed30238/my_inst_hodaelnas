@@ -29,13 +29,13 @@ class QuestionAreaItem extends StatelessWidget {
           minHeight: minHeight ?? 44.h,
         ),
         decoration: BoxDecoration(
-          color: MainColors.veryLightGrayFormField,
+          color: MainColors.inputFill,
         ),
         child: CustomTextFormField(
           controller: controller,
           validator: validator,
           hintText: qText,
-          borderColor: MainColors.transparentColor,
+          borderColor: MainColors.transparent,
           enabledBorder: null,
           border: null,
           disabledBorder: null,

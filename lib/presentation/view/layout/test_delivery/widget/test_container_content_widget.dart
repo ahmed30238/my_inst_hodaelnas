@@ -50,7 +50,7 @@ class TestContainerContentWidget extends StatelessWidget {
                       "الطلاب المسجلة ( $studentCount طالب )",
                       style: MainTextStyle.mediumTextStyle(
                         fontSize: 12,
-                        color: MainColors.grayTextColors,
+                        color: MainColors.onSurfaceSecondary,
                       ),
                     ),
                     4.ph,
@@ -74,7 +74,7 @@ class TestContainerContentWidget extends StatelessWidget {
                       "الطلاب المكتملة ( $finishedStudentCount طالب )",
                       style: MainTextStyle.mediumTextStyle(
                         fontSize: 12,
-                        color: MainColors.grayTextColors,
+                        color: MainColors.onSurfaceSecondary,
                       ),
                     ),
                     4.ph,

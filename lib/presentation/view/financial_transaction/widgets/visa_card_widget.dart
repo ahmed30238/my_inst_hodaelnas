@@ -24,7 +24,7 @@ class VisaCardWidgt extends StatelessWidget {
             height: 174.h,
             clipBehavior: Clip.antiAliasWithSaveLayer,
             decoration: BoxDecoration(
-              color: MainColors.black,
+              color: MainColors.onPrimary,
               borderRadius: 12.cr,
             ),
           ),
@@ -39,9 +39,9 @@ class VisaCardWidgt extends StatelessWidget {
               borderRadius: 12.cr,
               gradient: LinearGradient(
                 colors: [
-                  MainColors.black,
-                  MainColors.black,
-                  MainColors.white.withOpacity(.2),
+                  MainColors.onPrimary,
+                  MainColors.onPrimary,
+                  MainColors.background.withOpacity(.2),
                 ],
                 begin: Alignment.center,
                 end: Alignment.bottomLeft,

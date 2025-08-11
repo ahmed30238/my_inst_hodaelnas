@@ -25,7 +25,7 @@ class WaveformWidget extends StatelessWidget {
 
           xValueMapper: (double data, int index) => index.toDouble(),
           yValueMapper: (double data, _) => data,
-          color: MainColors.redWaveColor,
+          color: MainColors.secondary,
         ),
       ],
     );

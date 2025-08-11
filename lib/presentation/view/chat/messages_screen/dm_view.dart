@@ -65,7 +65,7 @@ class _DmViewState extends State<DmView> {
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: IconsContainer(
                     width: 48.w,
-                    containerColor: MainColors.white,
+                    containerColor: MainColors.background,
                     iconWidget: SvgPicture.asset(
                       MyImages.verticalDots,
                       fit: BoxFit.scaleDown,
@@ -84,7 +84,7 @@ class _DmViewState extends State<DmView> {
               children: [
                 Divider(
                   thickness: 1,
-                  color: MainColors.lightGray,
+                  color: MainColors.surfaceVariant,
                 ),
                 40.ph,
                 Expanded(
@@ -120,7 +120,7 @@ class _DmViewState extends State<DmView> {
                                 "لا يوجد رسائل",
                                 style: MainTextStyle.boldTextStyle(
                                   fontSize: 16,
-                                  color: MainColors.grayTextColors,
+                                  color: MainColors.onSurfaceSecondary,
                                 ),
                               ),
                             ],

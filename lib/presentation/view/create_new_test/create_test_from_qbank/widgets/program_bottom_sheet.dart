@@ -55,7 +55,7 @@ class ProgramBottomSheetItem extends StatelessWidget {
                   model?[index].title ?? "",
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
-                    color: MainColors.blackText,
+                    color: MainColors.onSecondary,
                   ),
                 ),
               ),

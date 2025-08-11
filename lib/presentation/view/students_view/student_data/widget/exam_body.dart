@@ -42,7 +42,7 @@ class ExamBodyWidget extends StatelessWidget {
             child: Text(
               "لا يوجد امتحانات",
               style: MainTextStyle.boldTextStyle(fontSize: 16).copyWith(
-                color: MainColors.black,
+                color: MainColors.onPrimary,
               ),
             ),
           ),
@@ -64,7 +64,7 @@ class ExamBodyWidget extends StatelessWidget {
           children: [
             CustomListTile(
               onTap: () {},
-              iconContainerColor: MainColors.white,
+              iconContainerColor: MainColors.background,
               title: title[index],
               subTitle: subTitle[index],
               trailing: ExamBodyCustomTrailing(

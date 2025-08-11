@@ -14,9 +14,9 @@ class AdaptiveCheckBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Checkbox.adaptive(
-      activeColor: MainColors.blueTextColor,
+      activeColor: MainColors.primary,
       visualDensity: const VisualDensity(horizontal: -4,vertical: -4),
-      side: BorderSide(width: 1.w, color: MainColors.checkBoxBorderGray),
+      side: BorderSide(width: 1.w, color: MainColors.borderPrimary),
       value: value,
       onChanged: onChanged,
     );

@@ -23,7 +23,7 @@ class TestAndDeliveryScreenContainer extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.r),
-          color: MainColors.veryLightGrayFormField,
+          color: MainColors.inputFill,
         ),
         child: containerChild,
       ),

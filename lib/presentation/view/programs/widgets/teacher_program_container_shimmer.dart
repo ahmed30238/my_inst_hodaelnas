@@ -13,7 +13,7 @@ class TeacherProgramContainerShimmer extends StatelessWidget {
       elevation: 3.r,
       clipBehavior: Clip.antiAliasWithSaveLayer,
       borderRadius: BorderRadius.circular(16.r),
-      color: MainColors.white,
+      color: MainColors.background,
       child: Container(
         height: 146.h,
         width: 343.w,
@@ -21,7 +21,7 @@ class TeacherProgramContainerShimmer extends StatelessWidget {
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
             width: 1.w,
-            color: MainColors.grayBorderColor,
+            color: MainColors.outline,
           ),
         ),
         child: Column(
@@ -43,7 +43,7 @@ class TeacherProgramContainerShimmer extends StatelessWidget {
                         border: Border.all(
                           strokeAlign: BorderSide.strokeAlignCenter,
                           width: 0,
-                          color: MainColors.transparentColor,
+                          color: MainColors.transparent,
                         ),
                         borderRadius: 8.cr,
                       ),
@@ -61,7 +61,7 @@ class TeacherProgramContainerShimmer extends StatelessWidget {
             ),
             Divider(
               thickness: 1,
-              color: MainColors.lightGray,
+              color: MainColors.surfaceVariant,
             ),
             SizedBox(
               height: 60.h,

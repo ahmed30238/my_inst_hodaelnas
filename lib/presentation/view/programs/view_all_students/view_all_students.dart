@@ -114,7 +114,7 @@ class StudentItem extends StatelessWidget {
       width: 343.w,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
-        color: MainColors.veryLightGrayFormField,
+        color: MainColors.inputFill,
         borderRadius: 16.cr,
       ),
       child: Row(
@@ -139,7 +139,7 @@ class StudentItem extends StatelessWidget {
                 age,
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 12,
-                  color: MainColors.grayTextColors,
+                  color: MainColors.onSurfaceSecondary,
                 ),
               ),
             ],

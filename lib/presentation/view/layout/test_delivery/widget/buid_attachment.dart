@@ -22,7 +22,7 @@ Widget buildAttachments(
           "لا توجد مرفقات",
           style: MainTextStyle.regularTextStyle(
             fontSize: 12,
-            color: MainColors.grayTextColors,
+            color: MainColors.onSurfaceSecondary,
           ),
         ),
         8.ph,
@@ -60,7 +60,7 @@ Widget buildAttachments(
                     width: 110.w,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(8.r),
-                      color: MainColors.lightGray,
+                      color: MainColors.surfaceVariant,
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black12,
@@ -112,7 +112,7 @@ Widget buildAttachments(
                             overflow: TextOverflow.ellipsis,
                             style: MainTextStyle.regularTextStyle(
                               fontSize: 10,
-                              color: MainColors.grayTextColors,
+                              color: MainColors.onSurfaceSecondary,
                             ),
                           ),
                         ),

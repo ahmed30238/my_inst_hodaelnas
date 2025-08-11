@@ -15,15 +15,15 @@ class AppBottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return BottomNavigationBar(
       elevation: 0,
-      backgroundColor: MainColors.veryLightGrayFormField,
-      unselectedItemColor: MainColors.grayTextColors,
+      backgroundColor: MainColors.inputFill,
+      unselectedItemColor: MainColors.onSurfaceSecondary,
       currentIndex: cubit.index,
       type: BottomNavigationBarType.fixed,
       onTap: cubit.changeIndex,
       selectedLabelStyle: MainTextStyle.mediumTextStyle(
         fontSize: 12,
       ),
-      selectedItemColor: MainColors.blueTextColor,
+      selectedItemColor: MainColors.primary,
       unselectedLabelStyle: MainTextStyle.mediumTextStyle(
         fontSize: 12,
       ),
@@ -37,8 +37,8 @@ class AppBottomNavBar extends StatelessWidget {
               height: 28.h,
               decoration: BoxDecoration(
                 color: isSelected
-                    ? MainColors.lightblue
-                    : MainColors.transparentColor,
+                    ? MainColors.surface
+                    : MainColors.transparent,
                 borderRadius: BorderRadius.circular(
                   20.r,
                 ),
@@ -46,7 +46,7 @@ class AppBottomNavBar extends StatelessWidget {
               child: SvgPicture.asset(
                 cubit.bottomNavigationBarItem[index].icon,
                 colorFilter: ColorFilter.mode(
-                  isSelected ? MainColors.blueTextColor : Colors.black,
+                  isSelected ? MainColors.primary : Colors.black,
                   BlendMode.srcIn,
                 ),
               ),

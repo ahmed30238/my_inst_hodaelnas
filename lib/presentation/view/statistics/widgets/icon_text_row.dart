@@ -29,7 +29,7 @@ class IconTextRow extends StatelessWidget {
           height: 24.h,
           fit: BoxFit.scaleDown,
           colorFilter: ColorFilter.mode(
-            iconColor ?? MainColors.blueMoreTextColor,
+            iconColor ?? MainColors.secondaryDark,
             BlendMode.srcIn,
           ),
         ),
@@ -39,7 +39,7 @@ class IconTextRow extends StatelessWidget {
           style: textStyle ??
               MainTextStyle.mediumTextStyle(
                 fontSize: 12,
-                color: MainColors.checkBoxBorderGray,
+                color: MainColors.borderPrimary,
               ),
         ),
         const Spacer(),
@@ -48,7 +48,7 @@ class IconTextRow extends StatelessWidget {
                 "ج.م",
                 style: MainTextStyle.mediumTextStyle(
                   fontSize: 12,
-                  color: MainColors.checkBoxBorderGray,
+                  color: MainColors.borderPrimary,
                 ),
               )
             : 0.pw,

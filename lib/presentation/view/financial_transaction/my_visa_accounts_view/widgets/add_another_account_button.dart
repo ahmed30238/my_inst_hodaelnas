@@ -24,7 +24,7 @@ class AddAnotherAccountButton extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 32.h),
       child: CustomElevatedButton(
-        color: MainColors.lightblue,
+        color: MainColors.surface,
         height: 37.h,
         width: 168.w,
         radius: 32.r,
@@ -72,7 +72,7 @@ class AddAnotherAccountButton extends StatelessWidget {
                               "أختر الطريقة المناسبة",
                               style: MainTextStyle.mediumTextStyle(
                                 fontSize: 12,
-                                color: MainColors.grayTextColors,
+                                color: MainColors.onSurfaceSecondary,
                               ),
                             ),
                           ),
@@ -116,7 +116,7 @@ class AddAnotherAccountButton extends StatelessWidget {
               width: 16.w,
               fit: BoxFit.scaleDown,
               colorFilter: ColorFilter.mode(
-                MainColors.blueTextColor,
+                MainColors.primary,
                 BlendMode.srcIn,
               ),
             ),
@@ -125,7 +125,7 @@ class AddAnotherAccountButton extends StatelessWidget {
               "إضافة حساب أخر",
               style: MainTextStyle.boldTextStyle(
                 fontSize: 15,
-                color: MainColors.blueTextColor,
+                color: MainColors.primary,
               ),
             ),
           ],
@@ -154,11 +154,11 @@ class TransactionMethodContainer extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         height: 48.h,
         decoration: BoxDecoration(
-          color: isSelected ? MainColors.lightblue : MainColors.white,
+          color: isSelected ? MainColors.surface : MainColors.background,
           border: Border.all(
             color: isSelected
-                ? MainColors.blueTextColor
-                : MainColors.grayBorderColor,
+                ? MainColors.primary
+                : MainColors.outline,
           ),
           borderRadius: 8.cr,
         ),
@@ -167,7 +167,7 @@ class TransactionMethodContainer extends StatelessWidget {
             SvgPicture.asset(
               MyImages.cash,
               colorFilter: ColorFilter.mode(
-                isSelected ? MainColors.blueTextColor : MainColors.blackText,
+                isSelected ? MainColors.primary : MainColors.onSecondary,
                 BlendMode.srcIn,
               ),
             ),
@@ -177,8 +177,8 @@ class TransactionMethodContainer extends StatelessWidget {
               style: MainTextStyle.boldTextStyle(
                 fontSize: 14,
                 color: isSelected
-                    ? MainColors.blueTextColor
-                    : MainColors.blackText,
+                    ? MainColors.primary
+                    : MainColors.onSecondary,
               ),
             ),
             const Spacer(),
@@ -186,7 +186,7 @@ class TransactionMethodContainer extends StatelessWidget {
               Icons.arrow_forward_ios,
               size: 10.r,
               color:
-                  isSelected ? MainColors.blueTextColor : MainColors.blackText,
+                  isSelected ? MainColors.primary : MainColors.onSecondary,
             ),
           ],
         ),

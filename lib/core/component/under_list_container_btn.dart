@@ -26,7 +26,7 @@ class UnderListContainer extends StatelessWidget {
         var cubit = context.read<ChatsCubit>();
         // cubit.initMessageListener();
         return Container(
-          color: MainColors.white,
+          color: MainColors.background,
           width: double.infinity,
           child: Padding(
             padding: EdgeInsets.only(
@@ -95,7 +95,7 @@ class UnderListContainer extends StatelessWidget {
                   },
                 );
               },
-              color: MainColors.blueTextColor,
+              color: MainColors.primary,
               radius: 16.r,
             ),
           ),

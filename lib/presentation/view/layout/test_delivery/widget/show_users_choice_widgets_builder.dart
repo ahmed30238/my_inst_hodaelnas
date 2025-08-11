@@ -28,20 +28,20 @@ class ChoiceWidgetsBuilder {
         
         if (isStudentChoice && isCorrectAnswer) {
           // إجابة الطالب صحيحة
-          optionColor = MainColors.greenTeal;
-          backgroundColor = MainColors.greenTeal.withOpacity(0.1);
+          optionColor = MainColors.success;
+          backgroundColor = MainColors.success.withOpacity(0.1);
           showBorder = true;
           statusIcon = Icons.check_circle;
         } else if (isStudentChoice && !isCorrectAnswer) {
           // إجابة الطالب خاطئة
-          optionColor = MainColors.red;
-          backgroundColor = MainColors.red.withOpacity(0.1);
+          optionColor = MainColors.onError;
+          backgroundColor = MainColors.onError.withOpacity(0.1);
           showBorder = true;
           statusIcon = Icons.cancel;
         } else if (!isStudentChoice && isCorrectAnswer) {
           // الإجابة الصحيحة (لم يختارها الطالب)
-          optionColor = MainColors.greenTeal;
-          backgroundColor = MainColors.greenTeal.withOpacity(0.05);
+          optionColor = MainColors.success;
+          backgroundColor = MainColors.success.withOpacity(0.05);
           statusIcon = Icons.check_circle_outline;
         }
 

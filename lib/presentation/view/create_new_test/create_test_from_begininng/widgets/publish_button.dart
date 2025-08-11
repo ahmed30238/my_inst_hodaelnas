@@ -81,7 +81,7 @@ class PublishButton extends StatelessWidget {
                           },
             radius: 16.r,
             height: 48.h,
-            color: MainColors.blueTextColor,
+            color: MainColors.primary,
             child: cubit.postQuestionLoader
                 ? const CircularProgressIndicator.adaptive()
                 : null,

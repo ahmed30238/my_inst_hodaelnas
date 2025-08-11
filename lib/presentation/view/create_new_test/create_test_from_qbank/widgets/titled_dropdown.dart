@@ -36,7 +36,7 @@ class TitledDropDownField extends StatelessWidget {
           title,
           style: MainTextStyle.boldTextStyle(
             fontSize: 14,
-            color: MainColors.blackText,
+            color: MainColors.onSecondary,
           ),
         ),
         8.ph,

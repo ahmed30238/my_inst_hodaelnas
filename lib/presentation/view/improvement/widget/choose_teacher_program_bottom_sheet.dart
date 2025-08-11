@@ -30,7 +30,7 @@ class ChooseTeacherProgramBottomSheet extends StatelessWidget {
               child: Text(
                 'أختر برنامج المعلم',
                 style: MainTextStyle.boldTextStyle(
-                  color: MainColors.blackText,
+                  color: MainColors.onSecondary,
                   fontSize: 16,
                 ),
               ),
@@ -73,7 +73,7 @@ class ChooseTeacherProgramBottomSheet extends StatelessWidget {
             ),
             20.ph,
             CustomElevatedButton(
-              color: MainColors.blueTextColor,
+              color: MainColors.primary,
               radius: 16.r,
               text: "عرض",
               onPressed: () {
@@ -116,7 +116,7 @@ class ChooseAllCheckBox extends StatelessWidget {
         Text(
           'إختيار الكل',
           style: MainTextStyle.boldTextStyle(
-            color: MainColors.blackText,
+            color: MainColors.onSecondary,
             fontSize: 12,
           ),
         ),

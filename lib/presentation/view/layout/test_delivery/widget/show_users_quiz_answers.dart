@@ -154,7 +154,7 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
                 allStudentLength: data.length,
                 currentStudent: cubit.currentStudentIndex + 1,
                 studentName: data[cubit.currentStudentIndex].user?.name ?? "",
-                containerColor: MainColors.formFieldgrayfillColor,
+                containerColor: MainColors.surfaceContainerHighest,
               );
             },
           ),

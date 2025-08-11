@@ -28,9 +28,9 @@ class StudentEvaluation extends StatelessWidget {
           height: 79.h,
           decoration: BoxDecoration(
             borderRadius: 12.cr,
-            color: MainColors.lightblue,
+            color: MainColors.surface,
             border: Border.all(
-              color: MainColors.blueTextColor,
+              color: MainColors.primary,
             ),
           ),
           child: StarsWidget(
@@ -57,9 +57,9 @@ class StudentEvaluation extends StatelessWidget {
           height: 44.h,
           decoration: BoxDecoration(
             borderRadius: 12.cr,
-            color: MainColors.veryLightGrayFormField,
+            color: MainColors.inputFill,
             border: Border.all(
-              color: MainColors.lightGray,
+              color: MainColors.surfaceVariant,
             ),
           ),
           child: Row(
@@ -83,7 +83,7 @@ class StudentEvaluation extends StatelessWidget {
         BlocBuilder(
           bloc: cubit,
           builder: (context, state) => CustomElevatedButton(
-            color: MainColors.blueTextColor,
+            color: MainColors.primary,
             width: 343.w,
             height: 48.h,
             radius: 16.r,

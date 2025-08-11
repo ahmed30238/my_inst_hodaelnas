@@ -126,7 +126,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                         userProfileModel: cubit.userProfileEntities!.data!,
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 14,
-                          color: MainColors.blackText,
+                          color: MainColors.onSecondary,
                         ),
                         attendancePercent: true,
                       );
@@ -302,7 +302,7 @@ class _StudentTabViews extends StatelessWidget {
           "حدث خطأ",
           style: MainTextStyle.boldTextStyle(
             fontSize: 14,
-            color: MainColors.red,
+            color: MainColors.onError,
           ),
         );
     }
@@ -327,8 +327,8 @@ class _StudentTabs extends StatelessWidget {
             style: MainTextStyle.boldTextStyle(
               fontSize: 12,
               color: isSelected
-                  ? MainColors.blueTextColor
-                  : MainColors.grayTextColors,
+                  ? MainColors.primary
+                  : MainColors.onSurfaceSecondary,
             ),
           );
         },

@@ -40,7 +40,7 @@ class FinancialTransactionHistoryRowWidget extends StatelessWidget {
                   "طلب",
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 12,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ],
@@ -54,7 +54,7 @@ class FinancialTransactionHistoryRowWidget extends StatelessWidget {
                   "إيزيفلاي",
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 14,
-                    color: MainColors.blackText,
+                    color: MainColors.onSecondary,
                   ),
                 ),
                 8.ph,
@@ -62,7 +62,7 @@ class FinancialTransactionHistoryRowWidget extends StatelessWidget {
                   day,
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 12,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ],

@@ -19,44 +19,44 @@ TimeTableModel changeLectureTypeCases(String state, String label) {
     case "pending":
       return TimeTableModel(
         buttonText: label,
-        lineColor: MainColors.blueTextColor,
-        containerColor: MainColors.lightblue,
-        buttonColor: MainColors.blueTextColor,
+        lineColor: MainColors.primary,
+        containerColor: MainColors.surface,
+        buttonColor: MainColors.primary,
       );
     case "finished":
       return TimeTableModel(
         buttonText: label,
-        lineColor: MainColors.red,
-        containerColor: MainColors.lightRed,
-        buttonColor: MainColors.red,
+        lineColor: MainColors.onError,
+        containerColor: MainColors.error,
+        buttonColor: MainColors.onError,
       );
     case "started":
       return TimeTableModel(
           buttonText: label,
-          lineColor: MainColors.greenTeal,
-          containerColor: MainColors.lightgreenTeal,
-          buttonColor: MainColors.greenTeal);
+          lineColor: MainColors.success,
+          containerColor: MainColors.onSuccess,
+          buttonColor: MainColors.success);
     case "ended":
       return TimeTableModel(
         buttonText: label,
-        lineColor: MainColors.grayTextColors,
-        containerColor: MainColors.veryLightGrayFormField,
-        buttonColor: MainColors.grayTextColors,
+        lineColor: MainColors.onSurfaceSecondary,
+        containerColor: MainColors.inputFill,
+        buttonColor: MainColors.onSurfaceSecondary,
       );
     case "canceled":
       return TimeTableModel(
         buttonText: label,
-        lineColor: MainColors.yellow,
-        containerColor: MainColors.lightYellow,
-        buttonColor: MainColors.yellow,
+        lineColor: MainColors.tertiary,
+        containerColor: MainColors.onTertiary,
+        buttonColor: MainColors.tertiary,
       );
 
     default:
       return TimeTableModel(
         buttonText: "تقرير المحاضرة",
-        lineColor: MainColors.blueTextColor,
-        containerColor: MainColors.lightblue,
-        buttonColor: MainColors.blueTextColor,
+        lineColor: MainColors.primary,
+        containerColor: MainColors.surface,
+        buttonColor: MainColors.primary,
       );
   }
 }
@@ -159,24 +159,24 @@ BtnColors studentStatus(StudentStatus state) {
   switch (state) {
     case StudentStatus.successful:
       return BtnColors(
-          containerColor: MainColors.lightgreenTeal,
-          textColor: MainColors.greenTeal,
+          containerColor: MainColors.onSuccess,
+          textColor: MainColors.success,
           text: "ناجح");
     case StudentStatus.acceptable:
       return BtnColors(
-          textColor: MainColors.blueTextColor,
-          containerColor: MainColors.lightblue,
+          textColor: MainColors.primary,
+          containerColor: MainColors.surface,
           text: "مقبول");
     case StudentStatus.failed:
       return BtnColors(
-          textColor: MainColors.red,
-          containerColor: MainColors.lightRed,
+          textColor: MainColors.onError,
+          containerColor: MainColors.error,
           text: "راسب");
 
     default:
       return BtnColors(
-          textColor: MainColors.yellow,
-          containerColor: MainColors.lightYellow,
+          textColor: MainColors.tertiary,
+          containerColor: MainColors.onTertiary,
           text: "جديد");
   }
 }
@@ -210,20 +210,20 @@ DeliverStatusModel deliveryState(DeliverStatus state) {
     case DeliverStatus.deliverDone:
       return DeliverStatusModel(
         text: "تم التسليم",
-        color: MainColors.lightgreenTeal,
-        textColor: MainColors.greenTeal,
+        color: MainColors.onSuccess,
+        textColor: MainColors.success,
       );
     case DeliverStatus.notDelivered:
       return DeliverStatusModel(
         text: "لم يتم التسليم",
-        color: MainColors.lightRed,
-        textColor: MainColors.red,
+        color: MainColors.error,
+        textColor: MainColors.onError,
       );
     case DeliverStatus.deliverUnderReview:
       return DeliverStatusModel(
         text: "قيد المراجعة",
-        color: MainColors.lightblue,
-        textColor: MainColors.blueTextColor,
+        color: MainColors.surface,
+        textColor: MainColors.primary,
       );
   }
 }

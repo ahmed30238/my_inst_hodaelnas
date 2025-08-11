@@ -38,7 +38,7 @@ class QuestionsScreen extends StatelessWidget {
                   "يجب حذف بعض الاسئلة",
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 14,
-                    color: MainColors.red,
+                    color: MainColors.onError,
                   ),
                 );
               }
@@ -98,7 +98,7 @@ class QuestionsScreen extends StatelessWidget {
                       child: CustomElevatedButton(
                         width: 149.w,
                         height: 40.h,
-                        color: MainColors.blueTextColor,
+                        color: MainColors.primary,
                         textSize: 16,
                         radius: 16.r,
                         text: "إضافة سؤال",

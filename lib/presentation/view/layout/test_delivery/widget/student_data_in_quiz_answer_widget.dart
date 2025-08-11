@@ -35,7 +35,7 @@ class StudentDataInQuizAnswerWidget extends StatelessWidget {
                   "بيانات الطالب",
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 12,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ),
@@ -75,7 +75,7 @@ class StudentDataInQuizAnswerWidget extends StatelessWidget {
                   "إسم الإختبار",
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 12,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ),

@@ -51,7 +51,7 @@ class TeacherProgramContainer extends StatelessWidget {
         elevation: elevation ?? 3.r,
         clipBehavior: Clip.antiAliasWithSaveLayer,
         borderRadius: BorderRadius.circular(16.r),
-        color: MainColors.white,
+        color: MainColors.background,
         child: Container(
           height: 146.h,
           width: width ?? 311.w,
@@ -59,7 +59,7 @@ class TeacherProgramContainer extends StatelessWidget {
             borderRadius: BorderRadius.circular(16.r),
             border: Border.all(
               width: 1.w,
-              color: MainColors.grayBorderColor,
+              color: MainColors.outline,
             ),
           ),
           child: Column(
@@ -81,7 +81,7 @@ class TeacherProgramContainer extends StatelessWidget {
                       Text(
                         model?.data?[index].title ?? "",
                         style: MainTextStyle.boldTextStyle(
-                          color: MainColors.blackText,
+                          color: MainColors.onSecondary,
                           fontSize: 14,
                         ),
                       ),
@@ -91,7 +91,7 @@ class TeacherProgramContainer extends StatelessWidget {
               ),
               Divider(
                 thickness: 1,
-                color: MainColors.lightGray,
+                color: MainColors.surfaceVariant,
               ),
               SizedBox(
                 height: 60.h,

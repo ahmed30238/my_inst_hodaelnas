@@ -17,7 +17,7 @@ class QuestionSpecificationsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     var cubit = CreateTestFromBeginningCubit.get(context);
     return Scaffold(
-      backgroundColor: MainColors.veryLightGrayFormField,
+      backgroundColor: MainColors.inputFill,
       body: Column(
         children: [
           Expanded(
@@ -65,7 +65,7 @@ class QuestionSpecificationsScreen extends StatelessWidget {
               top: 8.h,
               bottom: 32.h,
             ),
-            color: MainColors.white,
+            color: MainColors.background,
             child: CustomElevatedButton(
               text: "إختيار",
               onPressed: () {
@@ -76,7 +76,7 @@ class QuestionSpecificationsScreen extends StatelessWidget {
                 cubit.pageController.jumpToPage(0);
               },
               radius: 16,
-              color: MainColors.blueTextColor,
+              color: MainColors.primary,
             ),
           ),
         ],

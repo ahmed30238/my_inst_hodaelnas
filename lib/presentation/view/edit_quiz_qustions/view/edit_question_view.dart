@@ -179,8 +179,8 @@ class MultipleChoiceWidget extends StatelessWidget {
           height: 36.h,
           decoration: BoxDecoration(
             color: isSelected
-                ? MainColors.lightblue
-                : MainColors.veryLightGrayFormField,
+                ? MainColors.surface
+                : MainColors.inputFill,
             borderRadius: BorderRadius.circular(10.r),
           ),
           child: Center(
@@ -197,8 +197,8 @@ class MultipleChoiceWidget extends StatelessWidget {
             width: width ?? 290.w,
             height: 64.h,
             color: isSelected
-                ? MainColors.lightblue
-                : MainColors.veryLightGrayFormField,
+                ? MainColors.surface
+                : MainColors.inputFill,
             child: Align(
               alignment: Alignment.centerRight,
               child: CustomTextFormField(
@@ -206,8 +206,8 @@ class MultipleChoiceWidget extends StatelessWidget {
                   enabled: enabled,
                   filled: true,
                   filledColor: !isSelected
-                      ? MainColors.formFieldgrayfillColor
-                      : MainColors.lightblue,
+                      ? MainColors.surfaceContainerHighest
+                      : MainColors.surface,
                   validator: validator,
                   hintText: "اكتب الاختيار واختر الاجابة الصحيحة"),
             ),

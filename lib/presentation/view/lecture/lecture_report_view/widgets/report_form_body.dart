@@ -163,7 +163,7 @@ class _ReportFormBodyState extends State<ReportFormBody> {
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) => CustomElevatedButton(
-                color: MainColors.blueTextColor,
+                color: MainColors.primary,
                 width: 343.w,
                 height: 48.h,
                 radius: 16.r,
@@ -207,7 +207,7 @@ Future<dynamic> postAssignmentOptionModalSheet(
             child: Text(
               "هل تريد إنشاء تسليم ؟",
               style: MainTextStyle.boldTextStyle(
-                  fontSize: 14, color: MainColors.blackText),
+                  fontSize: 14, color: MainColors.onSecondary),
             ),
           ),
           12.ph,
@@ -215,7 +215,7 @@ Future<dynamic> postAssignmentOptionModalSheet(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CustomElevatedButton(
-                color: MainColors.blueTextColor,
+                color: MainColors.primary,
                 radius: 16.r,
                 width: 167.5.w,
                 text: "نعم",
@@ -228,7 +228,7 @@ Future<dynamic> postAssignmentOptionModalSheet(
               ),
               8.pw,
               CustomElevatedButton(
-                color: MainColors.blueTextColor,
+                color: MainColors.primary,
                 radius: 16.r,
                 width: 167.5.w,
                 text: "لا",

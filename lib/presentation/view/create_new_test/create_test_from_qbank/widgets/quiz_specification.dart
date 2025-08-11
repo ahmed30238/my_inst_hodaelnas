@@ -100,7 +100,7 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
                   "مدي صعوبة الأسئلة",
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 14,
-                    color: MainColors.blackText,
+                    color: MainColors.onSecondary,
                   ),
                 ),
                 8.ph,

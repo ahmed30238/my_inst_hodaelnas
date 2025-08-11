@@ -60,8 +60,8 @@ class _ImprovementScreenState extends State<ImprovementScreen>
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 14,
                           color: cubit.controller.index == 0
-                              ? MainColors.blueTextColor
-                              : MainColors.blackText,
+                              ? MainColors.primary
+                              : MainColors.onSecondary,
                         ),
                       ),
                     ),
@@ -74,8 +74,8 @@ class _ImprovementScreenState extends State<ImprovementScreen>
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 14,
                           color: cubit.controller.index == 1
-                              ? MainColors.blueTextColor
-                              : MainColors.blackText,
+                              ? MainColors.primary
+                              : MainColors.onSecondary,
                         ),
                       ),
                     ),
@@ -138,7 +138,7 @@ class SearchCategoryBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: MainColors.white,
+      color: MainColors.background,
       child: Column(
         children: [
           24.ph,
@@ -158,7 +158,7 @@ class SearchCategoryBottomSheet extends StatelessWidget {
                     'تصنيف حسب',
                     textAlign: TextAlign.right,
                     style: MainTextStyle.boldTextStyle(
-                      color: MainColors.blackText,
+                      color: MainColors.onSecondary,
                       fontSize: 12,
                     ),
                   ),

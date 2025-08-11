@@ -28,16 +28,16 @@ class StartTimeWidget extends StatelessWidget {
         height: 42.h,
         decoration: BoxDecoration(
           border: Border.all(
-            color: isValid && !hasOverlap ? MainColors.transparentColor : MainColors.red,
+            color: isValid && !hasOverlap ? MainColors.transparent : MainColors.onError,
           ),
-          color: isValid && !hasOverlap ? MainColors.grayBorderColor : MainColors.white,
+          color: isValid && !hasOverlap ? MainColors.outline : MainColors.background,
           borderRadius: BorderRadius.circular(8.r),
         ),
         child: Text(
           startTime,
           style: MainTextStyle.boldTextStyle(
             fontSize: 14,
-            color: MainColors.blackText,
+            color: MainColors.onSecondary,
           ),
         ).center(),
       ),

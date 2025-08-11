@@ -49,7 +49,7 @@ class DetailsRowWidget extends StatelessWidget {
                       program,
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 14,
-                        color: MainColors.blackText,
+                        color: MainColors.onSecondary,
                       ),
                     ),
                   ),
@@ -61,7 +61,7 @@ class DetailsRowWidget extends StatelessWidget {
                       nextAppointment,
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 14,
-                        color: MainColors.blackText,
+                        color: MainColors.onSecondary,
                       ),
                     ),
                   ),
