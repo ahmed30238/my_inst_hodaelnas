@@ -8,16 +8,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuestionSpecificationSelectionContainer extends StatelessWidget {
   final String title;
-  // final int myIndex;
   final List<Widget> label;
   final double? areaHeight;
   final bool? isSelected;
   final double? titleWidth;
+
   const QuestionSpecificationSelectionContainer({
     super.key,
     required this.title,
     required this.label,
-    // required this.myIndex,
     this.isSelected,
     this.areaHeight,
     this.titleWidth,
@@ -41,9 +40,12 @@ class QuestionSpecificationSelectionContainer extends StatelessWidget {
           ),
         ),
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          height: areaHeight ?? 192.h,
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
           width: double.infinity,
+          constraints: BoxConstraints(
+            minHeight: areaHeight ?? 192.h,
+            maxHeight: areaHeight ?? double.infinity,
+          ),
           decoration: BoxDecoration(
             color: MainColors.background,
             borderRadius: BorderRadius.only(
@@ -55,25 +57,23 @@ class QuestionSpecificationSelectionContainer extends StatelessWidget {
           child: BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
-              return Padding(
-                padding: EdgeInsets.symmetric(vertical: 16.h),
+              return SingleChildScrollView(
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    ListView.separated(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        return label.elementAt(index);
-                      },
-                      itemCount: label.length,
-                      separatorBuilder: (context, index) => 8.ph,
-                    ),
+                    ...label.map((widget) => Column(
+                      children: [
+                        widget,
+                        if (label.indexOf(widget) != label.length - 1) 8.ph,
+                      ],
+                    )).toList(),
                   ],
                 ),
               );
             },
           ),
         ),
+        16.ph, // مساحة بين العناصر
       ],
     );
   }

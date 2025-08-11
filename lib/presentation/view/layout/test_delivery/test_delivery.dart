@@ -83,7 +83,7 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
                     //   RoutePaths.createNewDeliveryPath,
                     // );
                   },
-            color: MainColors.surface,
+            color: MainColors.primaryLight,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -108,6 +108,7 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
             ),
           ),
         ),
+        8.ph,
       ],
     );
   }

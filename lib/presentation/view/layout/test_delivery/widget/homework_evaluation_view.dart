@@ -31,6 +31,7 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
   @override
   void initState() {
     cubit = context.read<TestsAndDeliveryCubit>();
+    cubit.fillPageIndex(0);
     cubit.getAssignemtDetails(assignmentId: widget.assignmentId);
     super.initState();
   }

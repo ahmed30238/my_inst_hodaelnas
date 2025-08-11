@@ -1,5 +1,6 @@
 import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
+import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -69,8 +70,8 @@ class TextedImageContainer extends StatelessWidget {
         height: 180.h,
         width: 200.w,
         decoration: BoxDecoration(
-          color: MainColors.primary,
-          borderRadius: BorderRadius.circular(24.r),
+          color: MainColors.background,
+          borderRadius: 24.cr,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,

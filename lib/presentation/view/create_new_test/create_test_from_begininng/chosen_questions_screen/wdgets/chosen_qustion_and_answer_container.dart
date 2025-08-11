@@ -79,7 +79,7 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
                   "حذف السؤال",
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 14,
-                    color: MainColors.onError,
+                    color: MainColors.error,
                   ),
                 ),
               ),
@@ -87,7 +87,7 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
                 onPressed: onDeleteTap,
                 icon: Icon(
                   Icons.delete,
-                  color: MainColors.onError,
+                  color: MainColors.error,
                 ),
               ),
             ],

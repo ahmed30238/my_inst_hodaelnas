@@ -1,11 +1,14 @@
+import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class ChooseLabelContainer extends StatelessWidget {
   final bool isSelected;
   final String label;
   final VoidCallback onTap;
+
   const ChooseLabelContainer({
     super.key,
     required this.label,
@@ -24,8 +27,8 @@ class ChooseLabelContainer extends StatelessWidget {
         decoration: BoxDecoration(
           color: !isSelected
               ? MainColors.surfaceContainerHighest
-              : MainColors.surface,
-          borderRadius: BorderRadius.circular(16.r),
+              : MainColors.primaryLight,
+          borderRadius: 16.cr,
         ),
         child: Align(
           alignment: Alignment.centerRight,
