@@ -318,7 +318,7 @@ class ChatsCubit extends Cubit<ChatsState> {
   GetMyStudentsUsecase getMyStudentsUsecase;
   GetMyStudentsEntity? studentsEntities;
   // List<StudentModel>students = [];
-  void getMyStudents() async {
+  Future<void> getMyStudents() async {
     emit(GetMyStudentsLoadingState());
     var res = await getMyStudentsUsecase.call(parameter: NoParameter());
     res.fold(

@@ -33,6 +33,7 @@ class ChatsView extends StatefulWidget {
 class _ChatsViewState extends State<ChatsView>
     with SingleTickerProviderStateMixin {
   late final ChatsCubit cubit;
+
   @override
   void initState() {
     cubit = ChatsCubit.get(context);
@@ -82,7 +83,7 @@ class _ChatsViewState extends State<ChatsView>
                 controller: cubit.controller!,
                 tabs: List.generate(
                   cubit.tabs.length,
-                  (index) {
+                      (index) {
                     bool isSelected = index == cubit.controller?.index;
                     return Text(
                       cubit.tabs[index],
@@ -99,86 +100,28 @@ class _ChatsViewState extends State<ChatsView>
             },
           ),
           4.ph,
-          BlocBuilder(
+          BlocBuilder<ChatsCubit, ChatsState>(
             bloc: cubit,
             builder: (context, state) => SizedBox(
               height: 600.h,
               child: TabBarView(
                 controller: cubit.controller,
                 children: [
-                  BlocBuilder(
-                    builder: (context, state) {
-                      log("${cubit.studentsEntities?.data?.length ?? 0}");
-                      return cubit.studentsEntities != null
-                          ? ListView.separated(
-                              physics: const BouncingScrollPhysics(),
-                              itemCount:
-                                  cubit.studentsEntities?.data?.length ?? 0,
-                              separatorBuilder: (context, index) =>
-                                  SeparatedWidget(
-                                dividerColor: MainColors.surfaceVariant,
-                                verticalPadding: 8.h,
-                              ),
-                              itemBuilder: (context, index) {
-                                var user = cubit
-                                    .studentsEntities?.data?[index].student;
-
-                                return BlocSelector<HomePageCubit,
-                                    HomePageState, bool>(
-                                  selector: (state) => context
-                                      .read<HomePageCubit>()
-                                      .checkChatLoader,
-                                  builder: (context, checkChatLoader) {
-                                    return ChatItem(
-                                      isFirstChat: true,
-                                      lastMessageContent: "",
-                                      profileAvatar: user?.image ?? "",
-                                      name:
-                                          "${user?.firstName} ${user?.lastName}",
-                                      time: "",
-                                      onTap: checkChatLoader
-                                          ? () {}
-                                          : () async {
-                                              var homeCubit =
-                                                  context.read<HomePageCubit>();
-                                              await homeCubit.checkChat(
-                                                receiverId:
-                                                    user?.id.toString() ?? "",
-                                              );
-
-                                              cubit.fillCurrentStudent(index);
-                                              log("current user is ${cubit.currentStudent?.name}");
-                                              Future.delayed(
-                                                const Duration(
-                                                  milliseconds: 50,
-                                                ),
-                                                () {
-                                                  Navigator.pushNamed(
-                                                    arguments: {
-                                                      "chatId": homeCubit
-                                                              .checkChatEntity
-                                                              ?.data
-                                                              ?.id
-                                                              .toString() ??
-                                                          "",
-                                                    },
-                                                    context,
-                                                    RoutePaths.dmViewPath,
-                                                  );
-                                                },
-                                              );
-                                            },
-                                    );
-                                  },
-                                );
-                              },
-                            )
-                          : const ChatItemShimmerList();
-                    },
-                    bloc: cubit,
+                  // Students Tab
+                  _buildStudentsTab(),
+                  // Other tabs
+                  const Center(
+                    child: Text(
+                      "قريباً",
+                      style: TextStyle(fontSize: 16),
+                    ),
                   ),
-                  const Text("data"),
-                  const Text("data"),
+                  const Center(
+                    child: Text(
+                      "قريباً",
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -186,5 +129,206 @@ class _ChatsViewState extends State<ChatsView>
         ],
       ),
     );
+  }
+
+  Widget _buildStudentsTab() {
+    return BlocBuilder<ChatsCubit, ChatsState>(
+      bloc: cubit,
+      builder: (context, chatsState) {
+        // Handle different loading states for students list
+        if (chatsState is GetMyStudentsLoadingState || cubit.studentsEntities == null) {
+          return const ChatItemShimmerList();
+        }
+
+        if (chatsState is GetMyStudentsErrorState) {
+          return _buildErrorWidget(chatsState.errorMessage, () => cubit.getMyStudents());
+        }
+
+        final students = cubit.studentsEntities?.data ?? [];
+
+        if (students.isEmpty) {
+          return _buildEmptyStateWidget();
+        }
+
+        return RefreshIndicator(
+          onRefresh: () async {
+            await cubit.getMyStudents();
+          },
+          child: ListView.separated(
+            physics: const BouncingScrollPhysics(),
+            itemCount: students.length,
+            separatorBuilder: (context, index) => SeparatedWidget(
+              dividerColor: MainColors.surfaceVariant,
+              verticalPadding: 8.h,
+            ),
+            itemBuilder: (context, index) {
+              final user = students[index].student;
+              return _buildChatItem(user, index);
+            },
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildChatItem(dynamic user, int index) {
+    return BlocBuilder<HomePageCubit, HomePageState>(
+      builder: (context, homeState) {
+        final isCheckingChat = context.read<HomePageCubit>().checkChatLoader;
+
+        return Stack(
+          children: [
+            ChatItem(
+              isFirstChat: true,
+              lastMessageContent: "",
+              profileAvatar: user?.image ?? "",
+              name: "${user?.firstName ?? ''} ${user?.lastName ?? ''}",
+              time: "",
+              onTap: isCheckingChat ? (){} : () => _handleChatTap(user, index),
+            ),
+            // Show loading indicator on specific item being processed
+            if (isCheckingChat && _isCurrentStudentAtIndex(index))
+              Positioned.fill(
+                child: Container(
+                  color: Colors.black.withOpacity(0.1),
+                  child: const Center(
+                    child: SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> _handleChatTap(dynamic user, int index) async {
+    if (user?.id == null) return;
+
+    try {
+      // Set current selected index for loading indicator
+      cubit.fillCurrentStudent(index);
+
+      final homeCubit = context.read<HomePageCubit>();
+
+      // Show loading state
+      await homeCubit.checkChat(receiverId: user.id.toString());
+
+      // Handle successful response
+      if (homeCubit.checkChatEntity?.data?.id != null) {
+        cubit.fillCurrentStudent(index);
+        log("current user is ${cubit.currentStudent?.name}");
+
+        // Small delay to ensure state is updated
+        await Future.delayed(const Duration(milliseconds: 50));
+
+        if (mounted) {
+          Navigator.pushNamed(
+            context,
+            RoutePaths.dmViewPath,
+            arguments: {
+              "chatId": homeCubit.checkChatEntity!.data!.id.toString(),
+            },
+          );
+        }
+      } else {
+        _showErrorSnackBar("فشل في إنشاء المحادثة");
+      }
+    } catch (e) {
+      log("Error in chat tap: $e");
+      _showErrorSnackBar("حدث خطأ أثناء فتح المحادثة");
+    } finally {
+      // Reset selected index
+      cubit.fillCurrentStudent(-1);
+    }
+  }
+
+  Widget _buildErrorWidget(String message, VoidCallback onRetry) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.error_outline,
+            size: 64,
+            color: MainColors.error,
+          ),
+          16.ph,
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: MainTextStyle.regularTextStyle(
+              fontSize: 16,
+              color: MainColors.error,
+            ),
+          ),
+          16.ph,
+          ElevatedButton(
+            onPressed: onRetry,
+            child: const Text("إعادة المحاولة"),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEmptyStateWidget() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.chat_outlined,
+            size: 64,
+            color: MainColors.onSurfaceSecondary,
+          ),
+          16.ph,
+          Text(
+            "لا توجد محادثات حالياً",
+            textAlign: TextAlign.center,
+            style: MainTextStyle.regularTextStyle(
+              fontSize: 16,
+              color: MainColors.onSurfaceSecondary,
+            ),
+          ),
+
+        ],
+      ),
+    );
+  }
+
+  bool _isCurrentStudentAtIndex(int index) {
+    try {
+      // Check if current student exists and matches the student at current index
+      if (cubit.currentStudent?.id == null ||
+          cubit.studentsEntities?.data == null ||
+          index >= cubit.studentsEntities!.data!.length) {
+        return false;
+      }
+
+      final studentAtIndex = cubit.studentsEntities!.data![index].student;
+      return studentAtIndex?.id?.toString() == cubit.currentStudent?.id?.toString();
+    } catch (e) {
+      log("Error checking current student at index: $e");
+      return false;
+    }
+  }
+
+  void _showErrorSnackBar(String message) {
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message),
+          backgroundColor: MainColors.error,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
   }
 }
