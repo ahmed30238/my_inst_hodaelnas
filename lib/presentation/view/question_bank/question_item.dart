@@ -14,6 +14,7 @@ class QuestionTitleItem extends StatelessWidget {
   final double btnWidth1;
   final double btnWidth2;
   final bool withOutBtn;
+
   const QuestionTitleItem({
     required this.text1Btn,
     required this.text2Btn,
@@ -28,7 +29,13 @@ class QuestionTitleItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        SvgPicture.asset(MyImages.note),
+        SvgPicture.asset(
+          MyImages.note,
+          colorFilter: ColorFilter.mode(
+            MainColors.blueTextColor,
+            BlendMode.srcIn,
+          ),
+        ),
         8.pw,
         Text(
           "السؤال$questionNumber",

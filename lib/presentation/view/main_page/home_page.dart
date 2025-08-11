@@ -6,6 +6,7 @@ import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
@@ -39,7 +40,7 @@ class _HomePageState extends State<HomePage> {
       jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
     );
     HomePageCubit.get(context).getSessions();
-    
+
     // Add scroll listener for pagination
     _scrollController.addListener(_onScroll);
     super.initState();
@@ -97,6 +98,12 @@ class _HomePageState extends State<HomePage> {
                     iconWidget: SvgPicture.asset(
                       iconsList[index],
                       fit: BoxFit.scaleDown,
+                      colorFilter: index != 0
+                          ? ColorFilter.mode(
+                              MainColors.blueTextColor,
+                              BlendMode.srcIn,
+                            )
+                          : null,
                     ),
                   ),
                   8.ph,
@@ -168,8 +175,8 @@ class _HomePageState extends State<HomePage> {
     }
 
     if (state is GetSessionsSuccessState || state is GetSessionsLoadMoreState) {
-      final sessionsData = state is GetSessionsSuccessState 
-          ? state.getMySessionsEntities 
+      final sessionsData = state is GetSessionsSuccessState
+          ? state.getMySessionsEntities
           : cubit.model;
 
       if (sessionsData?.data?.isEmpty ?? true) {
@@ -194,7 +201,7 @@ class _HomePageState extends State<HomePage> {
             separatorBuilder: (context, index) => 10.ph,
             itemCount: sessionsData?.data?.length ?? 0,
           ),
-          
+
           // Loading more indicator
           if (state is GetSessionsLoadMoreState)
             Padding(
@@ -217,7 +224,7 @@ class _HomePageState extends State<HomePage> {
                 ],
               ),
             ),
-          
+
           // Load more button (optional - if you prefer manual loading)
           if (cubit.hasMoreData && state is! GetSessionsLoadMoreState)
             Padding(
@@ -233,7 +240,7 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
             ),
-          
+
           10.ph,
         ],
       );

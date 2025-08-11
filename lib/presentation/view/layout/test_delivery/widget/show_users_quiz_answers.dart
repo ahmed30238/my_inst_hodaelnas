@@ -32,6 +32,7 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
   @override
   void initState() {
     cubit = context.read<TestsAndDeliveryCubit>();
+    cubit.changeCurrentStudentIndex(0);
     super.initState();
     cubit.getQuizUsersAnswer(quizId: widget.quizId);
     cubit.getQuiz(quizId: widget.quizId);

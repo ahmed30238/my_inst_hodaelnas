@@ -362,4 +362,10 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
     currentStudentIndex = val;
     emit(ChangeCurrentStudentIndexState());
   }
+
+  @override
+  Future<void> close() {
+    currentStudentIndex = 0;
+    return super.close();
+  }
 }

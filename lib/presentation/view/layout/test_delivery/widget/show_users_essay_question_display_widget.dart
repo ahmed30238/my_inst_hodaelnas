@@ -24,7 +24,6 @@ class EssayQuestionDisplayWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // تحديد لون الإجابة بناءً على التقييم
     Color answerColor = Colors.grey;
     String answerText = "لم يُجب على هذا السؤال";
     bool hasAnswer = false;
@@ -36,7 +35,7 @@ class EssayQuestionDisplayWidget extends StatelessWidget {
       
       if (studentAnswer?.mark != null) {
         final mark = double.tryParse(studentAnswer?.mark??"0.0") ?? 0;
-        answerColor = mark > 0 ? MainColors.greenTeal : MainColors.red;
+        answerColor = mark > 0 ? MainColors.greenTeal : MainColors.redWaveColor;
       }
     }
 
@@ -56,7 +55,7 @@ class EssayQuestionDisplayWidget extends StatelessWidget {
           decoration: BoxDecoration(
             color: answerColor.withOpacity(0.1),
             border: Border.all(color: answerColor, width: 1.5),
-            borderRadius: BorderRadius.circular(12.r),
+            borderRadius: 12.cr,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

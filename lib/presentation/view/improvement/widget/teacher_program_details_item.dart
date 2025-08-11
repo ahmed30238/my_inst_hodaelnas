@@ -90,14 +90,14 @@ class ProgramStatusWidget extends StatelessWidget {
           textColor: MainColors.yellow,
           fontSize: 12,
         );
-      case "publishedm":
+      case "published":
         return TextedContainer(
           width: 65.w,
           height: 26.h,
           radius: 55.r,
           text: label,
-          containerColor: MainColors.lightYellow,
-          textColor: MainColors.yellow,
+          containerColor: MainColors.lightblue,
+          textColor: MainColors.blueTextColor,
           fontSize: 12,
         );
       // case "completed":

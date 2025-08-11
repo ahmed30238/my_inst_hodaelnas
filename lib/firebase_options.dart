@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyBvMoDWLtIq7fVZ4L_nDVsD_9rYhYwykZk',
-    appId: '1:960255976764:android:74faf7f7f8fe062b152a39',
+    appId: '1:960255976764:android:fc652988c0a1e497152a39',
     messagingSenderId: '960255976764',
     projectId: 'eazifly-instructor',
     storageBucket: 'eazifly-instructor.firebasestorage.app',
@@ -59,10 +59,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDA_9_TSQs_OIMCqFSGRipuvwcxdPiqWFY',
-    appId: '1:960255976764:ios:a0743da3d3636de6152a39',
+    appId: '1:960255976764:ios:61c00794309c4ccc152a39',
     messagingSenderId: '960255976764',
     projectId: 'eazifly-instructor',
     storageBucket: 'eazifly-instructor.firebasestorage.app',
-    iosBundleId: 'com.example.eazifly',
+    iosBundleId: 'com.example.HodaElnasInstructor',
   );
+
 }

@@ -6,7 +6,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/home_notification/home_notification_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -37,7 +37,6 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller.forward();
 
-    // الانتقال للشاشة التالية بعد انتهاء المؤقت
     Future.delayed(const Duration(seconds: 3), () {
       final String token = TokenUtil.getTokenFromMemory();
       if (token.isEmpty) {
@@ -84,21 +83,21 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MainColors.white, // استخدم لونك الأساسي
+      backgroundColor: MainColors.white,
       body: Center(
         child: ScaleTransition(
           scale: _animation,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SvgPicture.asset(
-                MyImages.appIcon,
-                width: 150,
-                height: 150,
+              Image.asset(
+                MyImages.appLogo,
+                width: 150.w,
+                height: 150.h,
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: 20.h),
               const Text(
-                'EaziFly',
+                'هدى للناس',
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 24,

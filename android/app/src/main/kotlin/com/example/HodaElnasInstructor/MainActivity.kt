@@ -1,4 +1,4 @@
-package com.example.HodaElnas
+package com.example.HodaElnasInstructor
 
 import io.flutter.embedding.android.FlutterActivity
 
