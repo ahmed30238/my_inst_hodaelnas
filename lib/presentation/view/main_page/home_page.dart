@@ -111,6 +111,7 @@ class _HomePageState extends State<HomePage> {
                     textList[index],
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
+                      color: MainColors.primary
                     ),
                   ),
                 ],

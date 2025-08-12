@@ -175,9 +175,10 @@ BtnColors studentStatus(StudentStatus state) {
 
     default:
       return BtnColors(
-          textColor: MainColors.tertiary,
-          containerColor: MainColors.onTertiary,
-          text: "جديد");
+        textColor: MainColors.tertiary,
+        containerColor: MainColors.onTertiary,
+        text: "جديد",
+      );
   }
 }
 

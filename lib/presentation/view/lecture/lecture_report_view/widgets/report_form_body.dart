@@ -67,7 +67,7 @@ class _ReportFormBodyState extends State<ReportFormBody> {
               return Expanded(
                 child: ListView.separated(
                   shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
+                  // physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     var question = questionList?[index];
 
@@ -119,7 +119,7 @@ class _ReportFormBodyState extends State<ReportFormBody> {
                                 cubit.setDropdownAnswer(
                                     question!.id!, val);
                               }
-                              print("Question ${question?.id}: Selected $val");
+                              log("Question ${question?.id}: Selected $val");
                             },
                           ),
                           8.ph,
