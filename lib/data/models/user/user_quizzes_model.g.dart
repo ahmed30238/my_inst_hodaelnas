@@ -15,12 +15,12 @@ GetUserQuizzesModel _$GetUserQuizzesModelFromJson(Map<String, dynamic> json) =>
       ..message = json['message'] as String?;
 
 Map<String, dynamic> _$GetUserQuizzesModelToJson(
-        GetUserQuizzesModel instance) =>
-    <String, dynamic>{
-      'data': instance.data?.map((e) => e.toJson()).toList(),
-      'status': instance.status,
-      'message': instance.message,
-    };
+  GetUserQuizzesModel instance,
+) => <String, dynamic>{
+  'data': instance.data?.map((e) => e.toJson()).toList(),
+  'status': instance.status,
+  'message': instance.message,
+};
 
 DatumModel _$DatumModelFromJson(Map<String, dynamic> json) => DatumModel()
   ..id = (json['id'] as num?)?.toInt()

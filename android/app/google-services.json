@@ -45,9 +45,9 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:960255976764:android:71997a992b1201bf152a39",
+        "mobilesdk_app_id": "1:960255976764:android:08372e101debbaa5152a39",
         "android_client_info": {
-          "package_name": "com.example.eazifly_student"
+          "package_name": "com.hodaelnas.hodaelnasinstructor"
         }
       },
       "oauth_client": [],

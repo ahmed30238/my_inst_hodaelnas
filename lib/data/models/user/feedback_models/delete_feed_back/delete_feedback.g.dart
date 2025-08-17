@@ -10,5 +10,5 @@ DeleteFeedBackModel _$DeleteFeedBackModelFromJson(Map<String, dynamic> json) =>
     DeleteFeedBackModel();
 
 Map<String, dynamic> _$DeleteFeedBackModelToJson(
-        DeleteFeedBackModel instance) =>
-    <String, dynamic>{};
+  DeleteFeedBackModel instance,
+) => <String, dynamic>{};

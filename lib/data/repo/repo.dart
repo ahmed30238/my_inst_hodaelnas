@@ -6,6 +6,7 @@ import 'package:eazifly/data/data_source/remote_data_source.dart';
 import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
 import 'package:eazifly/data/models/auth/change_password_model.dart';
 import 'package:eazifly/data/models/auth/login_model.dart';
+import 'package:eazifly/data/models/auth/show_instructor_profile_model.dart';
 import 'package:eazifly/data/models/auth/update_profile_model.dart';
 import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
@@ -26,6 +27,7 @@ import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_m
 import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.dart';
 import 'package:eazifly/data/models/home/get_user_session/get_user_session.dart';
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
+import 'package:eazifly/data/models/hosts/add_instructor_new_host_tojson.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_favourite_payment_method_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_model.dart';
@@ -84,11 +86,16 @@ import 'package:eazifly/domain/entities/send_messages_entities.dart';
 import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
 
+import '../models/hosts/add_instructor_new_host_model.dart';
+import '../models/hosts/show_all_hosts_model.dart';
+
 class Repositroy extends BaseRepository {
   BaseRemoteDataSource baseRemoteDataSource;
+
   Repositroy({
     required this.baseRemoteDataSource,
   });
+
   @override
   Future<Either<Failure, LoginModel>> login({
     required String email,
@@ -848,6 +855,40 @@ class Repositroy extends BaseRepository {
       deleteAssigedPaymentMethod({required int paymentMethodId}) async {
     final result = await baseRemoteDataSource.deleteAssigedPaymentMethod(
         paymentMethodId: paymentMethodId);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, AddInstructorNewHostModel>> addInstructorNewHost(
+      {required AddInstructorNewHostToJson data}) async {
+    final result = await baseRemoteDataSource.addInstructorNewHost(data: data);
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ShowAllHostsModel>> showAllHosts() async {
+    final result = await baseRemoteDataSource.showAllHosts();
+    try {
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ShowInstructorProfileModel>> showInstructorProfile(
+      {required int instructorId}) async {
+    final result = await baseRemoteDataSource.showInstructorProfile(
+      instructorId: instructorId,
+    );
     try {
       return Right(result);
     } on ServerException catch (e) {

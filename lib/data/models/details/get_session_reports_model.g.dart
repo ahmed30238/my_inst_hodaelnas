@@ -7,21 +7,21 @@ part of 'get_session_reports_model.dart';
 // **************************************************************************
 
 GetSessionReportsModel _$GetSessionReportsModelFromJson(
-        Map<String, dynamic> json) =>
-    GetSessionReportsModel()
-      ..data = (json['data'] as List<dynamic>?)
-          ?.map((e) => SessionReportModel.fromJson(e as Map<String, dynamic>))
-          .toList()
-      ..status = (json['status'] as num?)?.toInt()
-      ..message = json['message'] as String?;
+  Map<String, dynamic> json,
+) => GetSessionReportsModel()
+  ..data = (json['data'] as List<dynamic>?)
+      ?.map((e) => SessionReportModel.fromJson(e as Map<String, dynamic>))
+      .toList()
+  ..status = (json['status'] as num?)?.toInt()
+  ..message = json['message'] as String?;
 
 Map<String, dynamic> _$GetSessionReportsModelToJson(
-        GetSessionReportsModel instance) =>
-    <String, dynamic>{
-      'data': instance.data?.map((e) => e.toJson()).toList(),
-      'status': instance.status,
-      'message': instance.message,
-    };
+  GetSessionReportsModel instance,
+) => <String, dynamic>{
+  'data': instance.data?.map((e) => e.toJson()).toList(),
+  'status': instance.status,
+  'message': instance.message,
+};
 
 SessionReportModel _$SessionReportModelFromJson(Map<String, dynamic> json) =>
     SessionReportModel()

@@ -1,5 +1,6 @@
 class EndPoints {
   EndPoints._();
+
   static String getMySesionsEndPoints(
           {required int currentPage, required int perPage}) =>
       "my-sessions?page=$currentPage&per_page=$perPage";
@@ -14,96 +15,137 @@ class EndPoints {
   static const checkChat = "check/chat";
   static const updateProfile = "update/profile";
   static const cancelSessionRequests = "get/requests/cancel/session";
+
   static String getQuizUsersAnswer({required int quizId}) =>
       "get/quiz/with/student/answer/$quizId";
+
   static String getUserReports({required int userId}) =>
       "get/user/reports/$userId";
   static const getRequestToCancelSession = "get/requests/cancel/session";
+
   static String getSessionAssignments({required int sessionId}) =>
       "get/session/assignment/show/$sessionId";
+
   static String getSessionDetails({required int sessionId}) =>
       "get/session/details/$sessionId";
+
   static String getProgramUsers({required int programId}) =>
       "get/program/users/$programId";
   static const postQuizWithNewQuestions = "quiz/store";
+
   static String getOldChats({required String type}) => "get/chats?type=$type";
+
   static String getMessages({required int chatId, required int offset}) =>
       "chat/get-message/?offset=$offset&chat_id=$chatId";
   static const sendMessages = "chat/send-message";
+
   static String readNotification({required int notificationID}) =>
       "notifications/read/$notificationID";
+
   static String getAssignmentDetails({required int assignmentId}) =>
       "get/users/assignments/$assignmentId";
+
   static String getMySesionsByDateEndPoints({String? date}) =>
       "my-sessions?date=$date";
   static const getMyStudentsEndPoints = "my-students";
+
   static String getMyProgramsEndPoints(
           {String? title, required bool isFilter}) =>
       !isFilter ? "my-programs" : "my-programs?title=$title";
+
   static String getLatestNotification(
           {required String type, required int offset}) =>
       "notifications?type=$type&offset=$offset";
   static const getUserAssignment = "get/users/assignments";
+
   static String getUserSession({
     required int userId,
     required int programId,
   }) =>
       "user/get/sessions?user_id=$userId&program_id=$programId";
+
   static String getUserProfileEndPoints(
           {required int userId, required int programId}) =>
       "user/profile?user_id=$userId&program_id=$programId";
+
   static String getUserFeedback({required int id}) => "user/feedback/$id";
+
   static String deleteFeedback({required int id}) =>
       "user/feedback/destroy/$id";
   static const postFeedBack = "user/feedback/store";
+
   static String getquestions({required int id}) => "question/show/$id";
   static const postQuestion = "question/store";
   static const changeQuestionStatus = "change/question/status";
   static const postQuiz = "random/quiz/store";
   static const login = "login";
+
   static String getProgramQuestionsEndPoint({required int programId}) =>
       "questions/$programId";
+
   static String updateQuestion({required int questionId}) =>
       "question/update/$questionId";
+
   static String regenerateQuiz({required int quizId}) =>
       "quiz/regenerate/$quizId";
+
   static String getSessionAssignment({required int sessionId}) =>
       "session/assignment/show/$sessionId";
   static String getCancelSessionReason = "reason/cancel/session";
   static String assignPaymentMethod = "assign/assign/payment/method";
+
   static String correctUserAssignment({required int assignmentId}) =>
       "correct/assignment/$assignmentId";
   static String postSessionAssignment = "session/assignment/store";
+
   static String getUserQuizzes({required int userId, required int programId}) =>
       "user/get/quizzes?user_id=$userId&program_id=$programId";
+
   static String getStudentAssignment(
           {required int userId, required int programId}) =>
       "user/get/assignments?user_id=$userId&program_id=$programId";
   static const postCancelSession = "cancel/session/request";
+
   static String getHomeQuizzes(
           {required int currentPage, required int perPage}) =>
       "home/get/quizzes?page=$currentPage&per_page=$perPage";
   static const instructorAvailability = "availability/time";
+
   static String destryAvailabilityTime({required int timeSlotId}) =>
       "availability/time/destroy/1";
+
   static String getSessionUsingProgramId({required int programId}) =>
       "get/program/sessions/$programId";
+
   static String getprogramQuizUsingProgramId({required int programId}) =>
       "get/program/quezzes/$programId";
+
   static String getProgramDetails({required int programId}) =>
       "program/$programId";
   static const getAvailablePaymentMethod = "available/payment/method";
   static const getAssignedPaymentMethod = "get/assign/payment/method";
   static const getReportQuestions = "get/report/questions";
+
   static String assignFavouritePaymentethod({required int paymentMethodId}) =>
       "make/payment/method/default/$paymentMethodId";
+
   static String deleteAssigedPaymentMethod({required int paymentMethodId}) =>
       "destroy/assign/payment/method/$paymentMethodId";
+
   static String getSessionReports({required int sessionId}) =>
       "get/session/reports/$sessionId";
   static const postSessionReport = "session/make/report";
+
   static String getQuiz({required int quizId}) =>
       "home/get/quiz/details/$quizId";
+
   static String updateSessionAssignment({required int assignmentId}) =>
       "session/assignment/update/$assignmentId";
+
+  static String showInstructorProfile({required int instructorId}) =>
+      "show/profile/$instructorId";
+
+  static const showAllHosts = "all/hosts";
+
+  static const addInstructorNewHosts = "meeting/host/links";
 }

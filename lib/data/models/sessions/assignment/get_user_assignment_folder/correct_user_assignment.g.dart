@@ -7,16 +7,16 @@ part of 'correct_user_assignment.dart';
 // **************************************************************************
 
 CorrectUserAssignmentModel _$CorrectUserAssignmentModelFromJson(
-        Map<String, dynamic> json) =>
-    CorrectUserAssignmentModel()
-      ..data = json['data']
-      ..status = (json['status'] as num?)?.toInt()
-      ..message = json['message'] as String?;
+  Map<String, dynamic> json,
+) => CorrectUserAssignmentModel()
+  ..data = json['data']
+  ..status = (json['status'] as num?)?.toInt()
+  ..message = json['message'] as String?;
 
 Map<String, dynamic> _$CorrectUserAssignmentModelToJson(
-        CorrectUserAssignmentModel instance) =>
-    <String, dynamic>{
-      'data': instance.data,
-      'status': instance.status,
-      'message': instance.message,
-    };
+  CorrectUserAssignmentModel instance,
+) => <String, dynamic>{
+  'data': instance.data,
+  'status': instance.status,
+  'message': instance.message,
+};

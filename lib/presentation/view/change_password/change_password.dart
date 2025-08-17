@@ -50,7 +50,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                     builder: (context, state) => TitledFormFieldItem(
                       maxLines: 1,
                       isSecured: cubit.currentPasswordVisibility,
-                      titleText: " تأكيد كلمة المرور",
+                      titleText: "كلمة المرور الحالية",
                       suffIcon: Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal: 12.w,
@@ -75,7 +75,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                     builder: (context, state) => TitledFormFieldItem(
                       maxLines: 1,
                       isSecured: cubit.newPasswordVisibility,
-                      titleText: " تأكيد كلمة المرور",
+                      titleText: "كلمة المرور الجديدة",
                       suffIcon: Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal: 12.w,

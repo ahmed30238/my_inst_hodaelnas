@@ -72,8 +72,11 @@ class CustomElevatedButton extends StatelessWidget {
   final Function() onPressed;
   final Color? color;
   final Color? textColor;
+  final Color? foregroundColor;
   final Color? borderColor;
   final TextStyle? textStyle;
+  final Color? disabledForegroundColor;
+  final Color? disabledBackgroundColor;
 
   const CustomElevatedButton({
     super.key,
@@ -89,6 +92,9 @@ class CustomElevatedButton extends StatelessWidget {
     this.height,
     this.radius,
     this.color,
+    this.foregroundColor,
+    this.disabledBackgroundColor,
+    this.disabledForegroundColor,
   });
 
   @override
@@ -105,6 +111,9 @@ class CustomElevatedButton extends StatelessWidget {
               color: borderColor ?? MainColors.transparent,
               width: borderWidth ?? 1.w),
         ),
+        foregroundColor: foregroundColor,
+        disabledBackgroundColor: disabledBackgroundColor,
+        disabledForegroundColor: disabledForegroundColor,
         backgroundColor: color ?? MainColors.inputFill,
         elevation: 0,
         fixedSize: Size(width ?? double.infinity,

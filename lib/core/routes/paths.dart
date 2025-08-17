@@ -9,6 +9,7 @@ class RoutePaths {
   static const viewAllStudents = "viewAllStudents";
   static const appointmentsPath = "appointmentsPath";
   static const showUsersQuizAnswers = "showUsersQuizAnswers";
+  static const addNewHosts = "addNewHosts";
   static const financialTransactionPath = "financialTransactionPath";
   static const notificationPath = "notificationPath";
   static const circularLoading = "circularLoading";

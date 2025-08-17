@@ -32,7 +32,8 @@ PostQuizDataModel _$PostQuizDataModelFromJson(Map<String, dynamic> json) =>
       ..instructorId = (json['instructor_id'] as num?)?.toInt()
       ..questions = (json['questions'] as List<dynamic>?)
           ?.map(
-              (e) => PostQuizQuestionModel.fromJson(e as Map<String, dynamic>))
+            (e) => PostQuizQuestionModel.fromJson(e as Map<String, dynamic>),
+          )
           .toList();
 
 Map<String, dynamic> _$PostQuizDataModelToJson(PostQuizDataModel instance) =>
@@ -48,29 +49,29 @@ Map<String, dynamic> _$PostQuizDataModelToJson(PostQuizDataModel instance) =>
     };
 
 PostQuizQuestionModel _$PostQuizQuestionModelFromJson(
-        Map<String, dynamic> json) =>
-    PostQuizQuestionModel()
-      ..id = (json['id'] as num?)?.toInt()
-      ..title = json['title'] as String?
-      ..type = json['type'] as String?
-      ..level = json['level'] as String?
-      ..mark = json['mark'] as String?
-      ..status = json['status'] as String?
-      ..options = (json['options'] as List<dynamic>?)
-          ?.map((e) => PostQuizOptionModel.fromJson(e as Map<String, dynamic>))
-          .toList();
+  Map<String, dynamic> json,
+) => PostQuizQuestionModel()
+  ..id = (json['id'] as num?)?.toInt()
+  ..title = json['title'] as String?
+  ..type = json['type'] as String?
+  ..level = json['level'] as String?
+  ..mark = json['mark'] as String?
+  ..status = json['status'] as String?
+  ..options = (json['options'] as List<dynamic>?)
+      ?.map((e) => PostQuizOptionModel.fromJson(e as Map<String, dynamic>))
+      .toList();
 
 Map<String, dynamic> _$PostQuizQuestionModelToJson(
-        PostQuizQuestionModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'title': instance.title,
-      'type': instance.type,
-      'level': instance.level,
-      'mark': instance.mark,
-      'status': instance.status,
-      'options': instance.options?.map((e) => e.toJson()).toList(),
-    };
+  PostQuizQuestionModel instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'type': instance.type,
+  'level': instance.level,
+  'mark': instance.mark,
+  'status': instance.status,
+  'options': instance.options?.map((e) => e.toJson()).toList(),
+};
 
 PostQuizOptionModel _$PostQuizOptionModelFromJson(Map<String, dynamic> json) =>
     PostQuizOptionModel()
@@ -79,9 +80,9 @@ PostQuizOptionModel _$PostQuizOptionModelFromJson(Map<String, dynamic> json) =>
       ..optionStatus = json['option_status'] as String?;
 
 Map<String, dynamic> _$PostQuizOptionModelToJson(
-        PostQuizOptionModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'title': instance.title,
-      'option_status': instance.optionStatus,
-    };
+  PostQuizOptionModel instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'option_status': instance.optionStatus,
+};

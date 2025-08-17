@@ -2,6 +2,7 @@ import "package:eazifly/core/general_failure/crashlytics_services.dart";
 import "package:eazifly/data/data_source/remote_data_source.dart";
 import "package:eazifly/data/repo/repo.dart";
 import "package:eazifly/domain/base_repo/repo.dart";
+import "package:eazifly/domain/use_cases/add_instructor_new_host_usecase.dart";
 import "package:eazifly/domain/use_cases/assign_favourite_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/assign_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/assign_users_to_quiz_usecase.dart";
@@ -56,6 +57,8 @@ import "package:eazifly/domain/use_cases/post_withdraw_request_usecase.dart";
 import "package:eazifly/domain/use_cases/read_notification_usecase.dart";
 import "package:eazifly/domain/use_cases/regenerate_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/send_messages_usecase.dart";
+import "package:eazifly/domain/use_cases/show_all_hosts_usecase.dart";
+import "package:eazifly/domain/use_cases/show_instructor_profile_usecase.dart";
 import "package:eazifly/domain/use_cases/show_user_profile_usecase.dart";
 import "package:eazifly/domain/use_cases/update_fcm_token_usecase.dart";
 import "package:eazifly/domain/use_cases/update_profile_usecase.dart";
@@ -155,6 +158,9 @@ class ServiceLocator {
     sl.registerLazySingleton(
         () => AssignUsersToQuizUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => ChangePasswordUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => AddInstructorNewHostUseCase(baseRepository: sl()));
+    sl.registerLazySingleton(() => ShowInstructorProfileUseCase(baseRepository: sl()));
+    sl.registerLazySingleton(() => ShowAllHostsUseCase(baseRepository: sl()));
     sl.registerLazySingleton(() => UpdateProfileUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => DeleteAssignedPaymentMethodUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => AssignFavouritePaymentMethodUsecase(baseRepository: sl()));

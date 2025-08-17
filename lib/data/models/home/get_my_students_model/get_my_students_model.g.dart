@@ -183,11 +183,8 @@ ProgramElementModel _$ProgramElementModelFromJson(Map<String, dynamic> json) =>
       ..image = json['image'] as String?;
 
 Map<String, dynamic> _$ProgramElementModelToJson(
-        ProgramElementModel instance) =>
-    <String, dynamic>{
-      'title': instance.title,
-      'image': instance.image,
-    };
+  ProgramElementModel instance,
+) => <String, dynamic>{'title': instance.title, 'image': instance.image};
 
 StatusLabelModel _$StatusLabelModelFromJson(Map<String, dynamic> json) =>
     StatusLabelModel()
@@ -195,7 +192,4 @@ StatusLabelModel _$StatusLabelModelFromJson(Map<String, dynamic> json) =>
       ..color = json['color'] as String?;
 
 Map<String, dynamic> _$StatusLabelModelToJson(StatusLabelModel instance) =>
-    <String, dynamic>{
-      'label': instance.label,
-      'color': instance.color,
-    };
+    <String, dynamic>{'label': instance.label, 'color': instance.color};
