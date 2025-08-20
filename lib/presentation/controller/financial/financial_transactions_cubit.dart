@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
@@ -42,6 +44,7 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
   PostWithdrawRequestUsecase postWithdrawRequestUsecase;
 
   bool postWithdrawLoader = false;
+
   void postWithdrawRequest(BuildContext context) async {
     if (withdrawFormKey.currentState!.validate()) {
       postWithdrawLoader = true;
@@ -52,16 +55,14 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
             amount: withdrawAmountController.text,
             instructorId: loginData?.id ?? -1,
             note: noteController.text,
-            instructorPaymentMethodId: 2,
+            instructorPaymentMethodId: selectedPaymentMethodIdToWithdraw,
           ),
         ),
       );
       result.fold(
         (l) {
           postWithdrawLoader = false;
-          emit(
-            WithdrawRequestErrorState(errorMessage: l.message),
-          );
+          emit(WithdrawRequestErrorState(errorMessage: l.message));
           delightfulToast(message: l.message, context: context);
         },
         (r) {
@@ -76,6 +77,7 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
   }
 
   bool isPassword = false;
+
   void changeIsPassword() {
     isPassword = !isPassword;
     emit(ChangeIsPasswordState());
@@ -89,6 +91,7 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
   GetMyRequestsEntities? getMyRequestsEntities;
   GetMyRequestsUsecase getMyRequestsUsecase;
   bool getRequestsLoader = false;
+
   void getMyRequests() async {
     getRequestsLoader = true;
     emit(GetMyRequestsLoadingState());
@@ -96,9 +99,7 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
     result.fold(
       (l) {
         getRequestsLoader = false;
-        emit(
-          GetMyRequestsErrorState(errorMessage: l.message),
-        );
+        emit(GetMyRequestsErrorState(errorMessage: l.message));
       },
       (r) {
         getRequestsLoader = false;
@@ -111,17 +112,20 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
   GetAvailablePaymentMethodsEntity? getAvailablePaymentMethodsEntity;
   GetAvailablePaymentMethodUsecase getAvailablePaymentMethodUsecase;
   bool getAvailablePaymentMethodLoader = false;
+
   void getAvailablePaymentMethod() async {
     getAvailablePaymentMethodLoader = true;
     emit(GetAvailablePaymentMethodLoadingState()); // تصحيح الـ State
-    final result =
-        await getAvailablePaymentMethodUsecase.call(parameter: NoParameter());
+    final result = await getAvailablePaymentMethodUsecase.call(
+      parameter: NoParameter(),
+    );
     result.fold(
       (l) {
         getAvailablePaymentMethodLoader = false;
         emit(
           GetAvailablePaymentMethodErrorState(
-              errorMessage: l.message), // تصحيح الـ State
+            errorMessage: l.message,
+          ), // تصحيح الـ State
         );
       },
       (r) {
@@ -140,8 +144,9 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
     getAssignedPaymentMethodLoader = true;
     emit(GetAssignedPaymentMethodsLoadingState());
 
-    final result =
-        await getAssignedPaymentMethodUsecase.call(parameter: NoParameter());
+    final result = await getAssignedPaymentMethodUsecase.call(
+      parameter: NoParameter(),
+    );
 
     result.fold(
       (l) {
@@ -161,22 +166,23 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
   bool assignPaymentMethodLoader = false;
 
   int chosenPaymentMethodIndex = -1;
+
   void changeChosenPaymentMethodIndex(int val, BuildContext context) {
     chosenPaymentMethodIndex = val;
     fillAddNewCardFields();
     back(context);
-    Future.delayed(
-      const Duration(milliseconds: 100),
-      () {
-        Navigator.pushNamed(context, RoutePaths.addNewCardPath, arguments: {
-          "cubit": this,
-        });
-      },
-    );
+    Future.delayed(const Duration(milliseconds: 100), () {
+      Navigator.pushNamed(
+        context,
+        RoutePaths.addNewCardPath,
+        arguments: {"cubit": this},
+      );
+    });
     emit(ChangeChosenPaymentMethodIndexState());
   }
 
   List<TextEditingController> addNewCardFields = [];
+
   void fillAddNewCardFields() {
     // تنظيف الـ controllers القديمة قبل إنشاء جديدة
     for (var controller in addNewCardFields) {
@@ -184,14 +190,18 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
     }
 
     addNewCardFields = List.generate(
-      getAvailablePaymentMethodsEntity?.data?[chosenPaymentMethodIndex]
-              .paymentMethodsInformation?.columns?.length ??
+      getAvailablePaymentMethodsEntity
+              ?.data?[chosenPaymentMethodIndex]
+              .paymentMethodsInformation
+              ?.columns
+              ?.length ??
           0,
       (index) => TextEditingController(), // إنشاء controller جديد لكل field
     );
   }
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
   Future<void> assignInstructorPayment(BuildContext context) async {
     // إضافة BuildContext
     if (!formKey.currentState!.validate()) {
@@ -205,13 +215,17 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
         data: AssignPaymentMethodTojson(
           accountInformation: AssignPaymentMethodAccountInformationTojson(
             name: addNewCardFields.isNotEmpty ? addNewCardFields[0].text : "",
-            password:
-                addNewCardFields.length > 1 ? addNewCardFields[1].text : "",
-            cardNumber:
-                addNewCardFields.length > 2 ? addNewCardFields[2].text : "",
+            password: addNewCardFields.length > 1
+                ? addNewCardFields[1].text
+                : "",
+            cardNumber: addNewCardFields.length > 2
+                ? addNewCardFields[2].text
+                : "",
           ),
-          instructorPaymentMethodId: getAvailablePaymentMethodsEntity
-                  ?.data?[chosenPaymentMethodIndex].id ??
+          instructorPaymentMethodId:
+              getAvailablePaymentMethodsEntity
+                  ?.data?[chosenPaymentMethodIndex]
+                  .id ??
               0,
         ),
       ),
@@ -222,15 +236,18 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
         assignPaymentMethodLoader = false;
         emit(AssignPaymentMethodErrorState(errorMessage: l.message));
         delightfulToast(
-            message: l.message, context: context); // إضافة toast للخطأ
+          message: l.message,
+          context: context,
+        ); // إضافة toast للخطأ
       },
       (r) {
         assignPaymentMethodLoader = false;
         assignInstructorPaymentEntities = r;
         emit(AssignPaymentMethodSuccessState()); // تصحيح الـ State
         delightfulToast(
-            context: context,
-            message: r.message ?? "تم إضافة وسيلة الدفع بنجاح");
+          context: context,
+          message: r.message ?? "تم إضافة وسيلة الدفع بنجاح",
+        );
         clearAddNewCardFields();
         Navigator.pop(context);
         getAssignedPaymentMethods();
@@ -245,7 +262,9 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
   bool assignFavouritePaymentMethodLoader = false;
 
   Future<void> assignFavouritePaymentMethod(
-      int paymentMethodId, BuildContext context) async {
+    int paymentMethodId,
+    BuildContext context,
+  ) async {
     assignFavouritePaymentMethodLoader = true;
     emit(AssignFavouritePaymentMethodLoadingState());
 
@@ -276,8 +295,11 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
 
   DeleteAssignedPaymentMethodEntity? deleteAssignedPaymentMethodEntity;
   bool deleteAssignedPaymentMethodLoader = false;
+
   Future<void> deleteAssigedPaymentMethod(
-      int paymentMethodId, BuildContext context) async {
+    int paymentMethodId,
+    BuildContext context,
+  ) async {
     deleteAssignedPaymentMethodLoader = true;
     emit(DeleteAssignedPaymentMethodLoadingState());
 
@@ -320,5 +342,17 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
       controller.dispose();
     }
     return super.close();
+  }
+
+  int selectedPaymentMethodIdToWithdraw = -1;
+
+  TextEditingController selectedPaymentMethodController =
+      TextEditingController();
+
+  void fillSelectedPaymentMethodToWithdraw(int id,{required String title}) {
+    selectedPaymentMethodIdToWithdraw = id;
+    selectedPaymentMethodController.text = title;
+    emit(FilledSelectedPaymentMethodController());
+    log("$selectedPaymentMethodIdToWithdraw");
   }
 }
