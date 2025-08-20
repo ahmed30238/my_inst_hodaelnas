@@ -66,23 +66,34 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
   void _initializeAudioPlayer() async {
     try {
       await audioPlayer.setUrl(widget.audioUrl);
-      
+
       // Listen to player state changes
       audioPlayer.playerStateStream.listen((state) {
         if (mounted) {
           setState(() {
             isPlaying = state.playing;
           });
-          
-          if (state.playing) {
+
+          // Handle playing state
+          if (state.playing && state.processingState != ProcessingState.completed) {
             animationController.repeat();
             widget.onPlaying?.call();
           } else {
+            // Stop animation when paused or completed
             animationController.stop();
-            widget.onPause?.call();
+            if (!state.playing && state.processingState != ProcessingState.completed) {
+              widget.onPause?.call();
+            }
           }
-          
+
+          // Handle completion
           if (state.processingState == ProcessingState.completed) {
+            setState(() {
+              isPlaying = false;
+              currentPosition = 0.0;
+              currentDuration = Duration.zero;
+            });
+            animationController.reset();
             widget.onComplete?.call();
           }
         }
@@ -103,18 +114,21 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
         if (mounted && totalDuration.inMilliseconds > 0) {
           setState(() {
             currentDuration = position;
-            currentPosition = position.inMilliseconds / totalDuration.inMilliseconds;
+            currentPosition =
+                position.inMilliseconds / totalDuration.inMilliseconds;
           });
         }
       });
 
       _validateAudioFile();
     } catch (e) {
-      setState(() {
-        errorMessage = 'خطأ في تحميل الملف الصوتي';
-        isLoading = false;
-      });
-      widget.onError?.call(e.toString());
+      if (mounted) {
+        setState(() {
+          errorMessage = 'خطأ في تحميل الملف الصوتي';
+          isLoading = false;
+        });
+        widget.onError?.call(e.toString());
+      }
     }
   }
 
@@ -124,20 +138,26 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
       final fileExtension = widget.audioUrl.split('.').last.toLowerCase();
 
       if (supportedFormats.contains(fileExtension)) {
-        setState(() {
-          isLoading = false;
-        });
+        if (mounted) {
+          setState(() {
+            isLoading = false;
+          });
+        }
       } else {
+        if (mounted) {
+          setState(() {
+            errorMessage = 'تنسيق الملف الصوتي غير مدعوم';
+            isLoading = false;
+          });
+        }
+      }
+    } else {
+      if (mounted) {
         setState(() {
-          errorMessage = 'تنسيق الملف الصوتي غير مدعوم';
+          errorMessage = 'رابط الملف الصوتي فارغ';
           isLoading = false;
         });
       }
-    } else {
-      setState(() {
-        errorMessage = 'رابط الملف الصوتي فارغ';
-        isLoading = false;
-      });
     }
   }
 
@@ -150,8 +170,8 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
 
   @override
   void dispose() {
-    audioPlayer.dispose();
     animationController.dispose();
+    audioPlayer.dispose();
     super.dispose();
   }
 
@@ -160,6 +180,10 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
       if (isPlaying) {
         await audioPlayer.pause();
       } else {
+        // If the audio has completed, seek to the beginning before playing
+        if (audioPlayer.processingState == ProcessingState.completed) {
+          await audioPlayer.seek(Duration.zero);
+        }
         await audioPlayer.play();
       }
     } catch (e) {
@@ -168,11 +192,15 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
   }
 
   void _seekToPosition(double position) async {
-    if (totalDuration.inMilliseconds > 0) {
-      final seekPosition = Duration(
-        milliseconds: (position * totalDuration.inMilliseconds).round(),
-      );
-      await audioPlayer.seek(seekPosition);
+    try {
+      if (totalDuration.inMilliseconds > 0) {
+        final seekPosition = Duration(
+          milliseconds: (position * totalDuration.inMilliseconds).round(),
+        );
+        await audioPlayer.seek(seekPosition);
+      }
+    } catch (e) {
+      widget.onError?.call(e.toString());
     }
   }
 
@@ -189,8 +217,8 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
       child: isLoading
           ? _buildLoadingWidget()
           : errorMessage != null
-              ? _buildErrorWidget()
-              : _buildVoiceWidget(),
+          ? _buildErrorWidget()
+          : _buildVoiceWidget(),
     );
   }
 
@@ -224,11 +252,7 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(
-          Icons.error_outline,
-          size: 16.sp,
-          color: Colors.red,
-        ),
+        Icon(Icons.error_outline, size: 16.sp, color: Colors.red),
         8.pw,
         Expanded(
           child: Text(
@@ -263,10 +287,14 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
             child: isPlaying
                 ? Icon(Icons.pause, size: 20.w, color: MainColors.primary)
                 : SvgPicture.asset(
-                    MyImages.playIcon,
-                    width: 20.w,
-                    height: 20.h,
-                  ),
+              MyImages.playIcon,
+              width: 20.w,
+              height: 20.h,
+              colorFilter: ColorFilter.mode(
+                MainColors.primary,
+                BlendMode.srcIn,
+              ),
+            ),
           ),
           10.pw,
         ] else ...[
@@ -364,30 +392,27 @@ class WaveformPainter extends CustomPainter {
 
     for (int i = 0; i < barsCount; i++) {
       final x = i * barWidth + barWidth / 2;
-      
+
       // Generate consistent random heights for the waveform
       final baseHeight = (random.nextDouble() * 0.7 + 0.3) * size.height;
-      
-      // Add animation effect when playing
+
+      // Add animation effect only when playing
       double height = baseHeight;
       if (isPlaying) {
-        final animationOffset = sin((animation.value * 2 * pi) + (i * 0.2)) * 0.2;
+        final animationOffset =
+            sin((animation.value * 2 * pi) + (i * 0.2)) * 0.2;
         height = baseHeight * (1 + animationOffset);
       }
-      
+
       // Determine color based on progress
       final barProgress = i / barsCount;
       paint.color = barProgress <= progress ? activeColor : inactiveColor;
-      
+
       // Draw the bar
       final startY = (size.height - height) / 2;
       final endY = startY + height;
-      
-      canvas.drawLine(
-        Offset(x, startY),
-        Offset(x, endY),
-        paint,
-      );
+
+      canvas.drawLine(Offset(x, startY), Offset(x, endY), paint);
     }
   }
 
