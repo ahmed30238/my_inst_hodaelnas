@@ -56,7 +56,7 @@ class EditVisaCardBottomSheet extends StatelessWidget {
             GestureDetector(
               onTap: () {
                 cubit
-                    .assignFavouritePaymentethod(paymentMethodIdFav, context)
+                    .assignFavouritePaymentMethod(paymentMethodIdFav, context)
                     .then(
                   (value) {
                     back(context);

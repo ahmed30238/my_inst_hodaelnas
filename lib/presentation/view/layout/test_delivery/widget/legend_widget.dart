@@ -13,15 +13,15 @@ class LegendWidget extends StatelessWidget {
       padding: EdgeInsets.all(12.w),
       margin: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
-        color: Colors.grey.shade100,
+        color: MainColors.primaryLight,
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(color: MainColors.primaryLight.withValues(alpha: .3)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           _buildLegendItem(MainColors.success, "إجابة صحيحة"),
-          _buildLegendItem(MainColors.onError, "إجابة خاطئة"),
+          _buildLegendItem(MainColors.error, "إجابة خاطئة"),
           // _buildLegendItem(Colors.grey, "لم يُجب"),
         ],
       ),

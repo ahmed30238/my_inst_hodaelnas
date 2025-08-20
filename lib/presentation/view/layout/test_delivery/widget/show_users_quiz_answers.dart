@@ -16,6 +16,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ShowUsersQuizAnswers extends StatefulWidget {
   final int quizId;
   final String quizTitle;
+
   const ShowUsersQuizAnswers({
     super.key,
     required this.quizId,
@@ -55,9 +56,15 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
             builder: (context, state) {
               var data = cubit.quizUsersAnswerEntity?.data;
               if (data == null || data.isEmpty) {
-                return const Expanded(
+                return Expanded(
                   child: Center(
-                    child: Text('لا توجد إجابات متاحة'),
+                    child: Text(
+                      'لا يوجد طلاب لهذا متاحة',
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 14,
+                        color: MainColors.primary,
+                      ),
+                    ),
                   ),
                 );
               }
@@ -102,15 +109,24 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
                                 cubit.getQuizEntities?.data?.questions;
                             final studentAnswers = datum.answers;
 
-                            if (questions == null || questions.isEmpty) {
-                              return const Center(
-                                child: Text('لا توجد أسئلة متاحة'),
+                            if (studentAnswers == null ||
+                                studentAnswers.isEmpty) {
+                              return Expanded(
+                                child: Center(
+                                  child: Text(
+                                    "لم يدخل الطالب الامتحان بعد",
+                                    style: MainTextStyle.boldTextStyle(
+                                      fontSize: 14,
+                                      color: MainColors.primary,
+                                    ),
+                                  ),
+                                ),
                               );
                             }
 
                             return Expanded(
                               child: QuizQuestionsList(
-                                questions: questions,
+                                questions: questions ?? [],
                                 studentAnswers: studentAnswers,
                               ),
                             );

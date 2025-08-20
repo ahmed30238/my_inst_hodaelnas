@@ -110,22 +110,22 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
 
   GetAvailablePaymentMethodsEntity? getAvailablePaymentMethodsEntity;
   GetAvailablePaymentMethodUsecase getAvailablePaymentMethodUsecase;
-  bool getAvailablepaymentMethodLoader = false;
+  bool getAvailablePaymentMethodLoader = false;
   void getAvailablePaymentMethod() async {
-    getAvailablepaymentMethodLoader = true;
+    getAvailablePaymentMethodLoader = true;
     emit(GetAvailablePaymentMethodLoadingState()); // تصحيح الـ State
     final result =
         await getAvailablePaymentMethodUsecase.call(parameter: NoParameter());
     result.fold(
       (l) {
-        getAvailablepaymentMethodLoader = false;
+        getAvailablePaymentMethodLoader = false;
         emit(
           GetAvailablePaymentMethodErrorState(
               errorMessage: l.message), // تصحيح الـ State
         );
       },
       (r) {
-        getAvailablepaymentMethodLoader = false;
+        getAvailablePaymentMethodLoader = false;
         getAvailablePaymentMethodsEntity = r;
         emit(GetAvailablePaymentMethodSuccessState()); // تصحيح الـ State
       },
@@ -244,7 +244,7 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
   AssignFavouritePaymentMethodEntity? assignFavouritePaymentMethodEntity;
   bool assignFavouritePaymentMethodLoader = false;
 
-  Future<void> assignFavouritePaymentethod(
+  Future<void> assignFavouritePaymentMethod(
       int paymentMethodId, BuildContext context) async {
     assignFavouritePaymentMethodLoader = true;
     emit(AssignFavouritePaymentMethodLoadingState());

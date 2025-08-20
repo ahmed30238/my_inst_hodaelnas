@@ -51,37 +51,39 @@ class QuestionsScreen extends StatelessWidget {
           //! added question
           BlocBuilder(
             bloc: cubit,
-            builder: (context, state) => ListView.separated(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemBuilder: (context, index) {
-                initVarsBeforeBuildList(context, index, cubit);
-                return Column(
-                  children: [
-                    ChosenQusetionAndAnswerContainer(
-                      isDeletable: true,
-                      onDeleteTap: () => cubit.deleteQuestion(index),
-                      onMultipleChoiceTap: () {},
-                      questionNumber: index + 1,
-                      validator: (value) {
-                        if (value!.isEmpty) {
-                          return "برجاء إدخال السؤال";
-                        }
-                        return null;
-                      },
-                      trueFalseQIndex: index,
-                      essayQuestionController:
-                          cubit.essayQuestionController[index],
-                      controller: cubit.questionController[index],
-                      difficultyLevel: cubit.difficultyLevel[index].title,
-                      qType: cubit.chosenType[index].title,
-                    ),
-                  ],
-                );
-              },
-              separatorBuilder: (context, index) => 32.ph,
-              itemCount: cubit.chosenType.length,
-            ),
+            builder: (context, state) {
+              return ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  initVarsBeforeBuildList(context, index, cubit);
+                  return Column(
+                    children: [
+                      ChosenQusetionAndAnswerContainer(
+                        isDeletable: true,
+                        onDeleteTap: () => cubit.deleteQuestion(index),
+                        onMultipleChoiceTap: () {},
+                        questionNumber: index + 1,
+                        validator: (value) {
+                          if (value!.isEmpty) {
+                            return "برجاء إدخال السؤال";
+                          }
+                          return null;
+                        },
+                        trueFalseQIndex: index,
+                        essayQuestionController:
+                            cubit.essayQuestionController[index],
+                        controller: cubit.questionController[index],
+                        difficultyLevel: cubit.difficultyLevel[index].title,
+                        qType: cubit.chosenType[index].title,
+                      ),
+                    ],
+                  );
+                },
+                separatorBuilder: (context, index) => 32.ph,
+                itemCount: cubit.chosenType.length,
+              );
+            },
           ),
           BlocBuilder(
             bloc: cubit,
@@ -131,10 +133,7 @@ initVarsBeforeBuildList(
       if (cubit.questionType.name == "multipleChoice") {
         cubit.multiOptionsIndex.add(0);
         cubit.multipleChoicesControllers.add(
-          List.generate(
-            4,
-            (index) => TextEditingController(),
-          ),
+          List.generate(4, (index) => TextEditingController()),
         );
       } else if (cubit.questionType.name == "trueFalse") {
         cubit.trueFalseOptionsIndex.add(0);

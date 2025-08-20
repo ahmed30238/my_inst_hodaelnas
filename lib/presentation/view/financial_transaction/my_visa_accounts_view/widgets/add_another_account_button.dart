@@ -43,7 +43,7 @@ class AddAnotherAccountButton extends StatelessWidget {
               child: BlocBuilder(
                 bloc: cubit,
                 builder: (context, state) {
-                  if (cubit.getAvailablepaymentMethodLoader) {
+                  if (cubit.getAvailablePaymentMethodLoader) {
                     return CustomBottomSheetDesign(
                       height: 120.h,
                       radius: 16.r,

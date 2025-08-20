@@ -39,9 +39,9 @@ class _WithdrawalRequestScreenState extends State<WithdrawalRequestScreen> {
       ),
       body: Column(
         children: [
-          Form(
-            key: cubit.withdrawFormKey,
-            child: Expanded(
+          Expanded(
+            child: Form(
+              key: cubit.withdrawFormKey,
               child: ListView(
                 physics: const BouncingScrollPhysics(),
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -66,7 +66,6 @@ class _WithdrawalRequestScreenState extends State<WithdrawalRequestScreen> {
                     formfieldHintText: "ضع ملاحظتك هنا",
                     validator: customValidation,
                     controller: cubit.noteController,
-                    // formfieldEnText: "ج.م",
                     enTextColor: MainColors.onSecondary,
                     iconWidget: 0.ph,
                   ),
@@ -98,22 +97,21 @@ class _WithdrawalRequestScreenState extends State<WithdrawalRequestScreen> {
                               physics: const NeverScrollableScrollPhysics(),
                               shrinkWrap: true,
                               itemBuilder: (context, index) => CustomListTile(
-                                iconContainerColor:
-                                    MainColors.inputFill,
+                                iconContainerColor: MainColors.inputFill,
                                 isFavourite: index == 1 ? true : false,
                                 title: "Master Card",
                                 icon: MyImages.bankLogo,
                                 secondTitle:
-                                    "54454545451".replaceRange(5, 8, "****"),
+                                "54454545451".replaceRange(5, 8, "****"),
                                 subTitle: index == 1
                                     ? "رقم الهاتف 01013514948"
-                                        .replaceRange(11, 18, "******")
+                                    .replaceRange(11, 18, "******")
                                     : "تاريخ الإنتهاء 6 / 2026",
                                 isDoubleText: index == 1 ? false : true,
                                 trailing: const Icon(Icons.more_horiz_rounded),
                               ),
                               separatorBuilder: (context, index) =>
-                                  const SeparatedWidget(
+                              const SeparatedWidget(
                                 verticalPadding: 0,
                               ),
                               itemCount: 3,
@@ -133,7 +131,6 @@ class _WithdrawalRequestScreenState extends State<WithdrawalRequestScreen> {
               ),
             ),
           ),
-          // const Spacer(),
           8.ph,
           BlocBuilder(
             bloc: cubit,
@@ -144,8 +141,8 @@ class _WithdrawalRequestScreenState extends State<WithdrawalRequestScreen> {
                 onPressed: cubit.postWithdrawLoader
                     ? () {}
                     : () {
-                        cubit.postWithdrawRequest(context);
-                      },
+                  cubit.postWithdrawRequest(context);
+                },
                 color: MainColors.primary,
                 width: 343.w,
                 radius: 16.r,

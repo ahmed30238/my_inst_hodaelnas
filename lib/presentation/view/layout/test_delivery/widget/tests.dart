@@ -36,7 +36,7 @@ class _TestScreenState extends State<TestScreen> {
   void _onScroll() {
     if (_scrollController.position.pixels >=
         _scrollController.position.maxScrollExtent - 200) {
-      // Load more when user is 200px from bottom
+      print("🔽 Tests scroll detected pagination trigger");
       TestsAndDeliveryCubit.get(context).loadMoreQuizzes();
     }
   }
@@ -53,7 +53,7 @@ class _TestScreenState extends State<TestScreen> {
             height: 600.h,
             child: ListView.separated(
               itemBuilder: (context, index) =>
-                  const TestAndDeliveryScreenContainerShimmer(),
+              const TestAndDeliveryScreenContainerShimmer(),
               separatorBuilder: (context, index) => 10.ph,
               itemCount: 4,
             ),
@@ -75,7 +75,7 @@ class _TestScreenState extends State<TestScreen> {
           );
         }
 
-        if (cubit.allQuizzes.isEmpty) {
+        if (cubit.allQuizzes.isEmpty && !cubit.getQuizzesLoader) {
           return const Center(
             child: Text('لا توجد اختبارات متاحة'),
           );
@@ -90,12 +90,12 @@ class _TestScreenState extends State<TestScreen> {
             shrinkWrap: true,
             physics: const BouncingScrollPhysics(),
             itemBuilder: (context, index) {
-              // Show quiz item
+              // عرض العناصر العادية
               if (index < cubit.allQuizzes.length) {
                 var finishedStudentList = cubit.allQuizzes[index].students
                     ?.where(
                       (element) => element.quizStatus != "pending",
-                    )
+                )
                     .toList();
                 var quiz = cubit.allQuizzes[index];
                 return InkWell(
@@ -111,14 +111,14 @@ class _TestScreenState extends State<TestScreen> {
                   child: TestAndDeliveryScreenContainer(
                     containerChild: TestContainerContentWidget(
                       finishedStudentCount:
-                          finishedStudentList?.length.toString() ?? "0",
+                      finishedStudentList?.length.toString() ?? "0",
                       finishedStudentImages: finishedStudentList
-                              ?.map((e) => e.image ?? "")
-                              .toList() ??
+                          ?.map((e) => e.image ?? "")
+                          .toList() ??
                           [],
                       studentImages:
-                          quiz.students?.map((e) => e.image ?? "").toList() ??
-                              [],
+                      quiz.students?.map((e) => e.image ?? "").toList() ??
+                          [],
                       status: quiz.status ?? "",
                       titleText: quiz.title ?? "no title yet",
                       studentCount: quiz.students?.length.toString() ?? "0",
@@ -126,9 +126,8 @@ class _TestScreenState extends State<TestScreen> {
                   ),
                 );
               }
-
-              // Show loading indicator at bottom
-              if (cubit.isLoadingMore) {
+              // عرض Loading indicator في النهاية
+              else if (cubit.isLoadingMore) {
                 return const Padding(
                   padding: EdgeInsets.all(16.0),
                   child: Center(
@@ -136,21 +135,12 @@ class _TestScreenState extends State<TestScreen> {
                   ),
                 );
               }
-
-              // Show "no more data" message
-              // if (!cubit.hasMoreData) {
-              //   return const Padding(
-              //     padding: EdgeInsets.all(16.0),
-              //     child: Center(
-              //       child: Text('لا توجد المزيد من الاختبارات'),
-              //     ),
-              //   );
-              // }
-
-              return const SizedBox.shrink();
+              // في حالة عدم وجود المزيد من البيانات
+              else {
+                return const SizedBox.shrink();
+              }
             },
-            itemCount: cubit.allQuizzes.length +
-                (cubit.isLoadingMore || !cubit.hasMoreData ? 1 : 0),
+            itemCount: cubit.allQuizzes.length + (cubit.isLoadingMore ? 1 : 0),
             separatorBuilder: (context, index) => 10.ph,
           ),
         );

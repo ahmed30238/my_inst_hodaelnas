@@ -29,19 +29,19 @@ class ChoiceWidgetsBuilder {
         if (isStudentChoice && isCorrectAnswer) {
           // إجابة الطالب صحيحة
           optionColor = MainColors.success;
-          backgroundColor = MainColors.success.withOpacity(0.1);
+          backgroundColor = MainColors.success.withValues(alpha: 0.1);
           showBorder = true;
           statusIcon = Icons.check_circle;
         } else if (isStudentChoice && !isCorrectAnswer) {
           // إجابة الطالب خاطئة
-          optionColor = MainColors.onError;
-          backgroundColor = MainColors.onError.withOpacity(0.1);
+          optionColor = MainColors.error;
+          backgroundColor = MainColors.error.withValues(alpha: 0.1);
           showBorder = true;
           statusIcon = Icons.cancel;
         } else if (!isStudentChoice && isCorrectAnswer) {
           // الإجابة الصحيحة (لم يختارها الطالب)
           optionColor = MainColors.success;
-          backgroundColor = MainColors.success.withOpacity(0.05);
+          backgroundColor = MainColors.success.withValues(alpha: 0.05);
           statusIcon = Icons.check_circle_outline;
         }
 
@@ -51,8 +51,8 @@ class ChoiceWidgetsBuilder {
           ),
           child: Container(
             decoration: BoxDecoration(
-              border: showBorder ? Border.all(color: optionColor, width: 2) : 
-                     (isCorrectAnswer ? Border.all(color: optionColor, width: 1) : null),
+              border: showBorder ? Border.all(color: optionColor, width: 2.w) :
+                     (isCorrectAnswer ? Border.all(color: optionColor, width: 1.w) : null),
               borderRadius: BorderRadius.circular(12.r),
               color: backgroundColor,
             ),
