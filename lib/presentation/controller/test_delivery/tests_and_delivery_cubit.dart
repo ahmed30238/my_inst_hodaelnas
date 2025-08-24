@@ -206,22 +206,22 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
 // غير الدوال دي بس:
 
   void getHomeQuizzes({int page = 1, bool isLoadMore = false}) async {
-    print("🔄 Starting getHomeQuizzes - page: $page, isLoadMore: $isLoadMore");
+    log("🔄 Starting getHomeQuizzes - page: $page, isLoadMore: $isLoadMore");
 
     if (isLoadMore) {
       if (isLoadingMore || !hasMoreData) {
-        print("❌ Blocking load more - isLoadingMore: $isLoadingMore, hasMoreData: $hasMoreData");
+        log("❌ Blocking load more - isLoadingMore: $isLoadingMore, hasMoreData: $hasMoreData");
         return;
       }
       isLoadingMore = true;
-      print("⏳ Setting isLoadingMore to true");
+      log("⏳ Setting isLoadingMore to true");
       emit(GetHomeQuizzesLoadingMoreState());
     } else {
       getQuizzesLoader = true;
       allQuizzes.clear();
       currentPage = 1;
       hasMoreData = true;
-      print("🔄 Refreshing - cleared ${allQuizzes.length} items");
+      log("🔄 Refreshing - cleared ${allQuizzes.length} items");
       emit(GetHomeQuizzesLoadingState());
     }
 
@@ -234,7 +234,7 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
 
     res.fold(
           (l) {
-        print("❌ API Error: ${l.message}");
+        log("❌ API Error: ${l.message}");
         if (isLoadMore) {
           isLoadingMore = false;
           emit(GetHomeQuizzesLoadMoreErrorState(errorMessage: l.message));
@@ -244,17 +244,17 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
         }
       },
           (r) {
-        print("✅ API Success - received ${r.data?.length ?? 0} items");
-        print("📊 Meta: currentPage=${r.meta?.currentPage}, lastPage=${r.meta?.lastPage}");
+        log("✅ API Success - received ${r.data?.length ?? 0} items");
+        log("📊 Meta: currentPage=${r.meta?.currentPage}, lastPage=${r.meta?.lastPage}");
 
         if (isLoadMore) {
           isLoadingMore = false;
 
           // إضافة البيانات الجديدة
-          int oldLength = allQuizzes.length;
+          // int oldLength = allQuizzes.length;
           if (r.data != null && r.data!.isNotEmpty) {
             allQuizzes.addAll(r.data!);
-            print("📈 Added ${r.data!.length} items. Total: ${allQuizzes.length}");
+            log("📈 Added ${r.data!.length} items. Total: ${allQuizzes.length}");
           }
 
           // فحص إذا كانت هناك بيانات أخرى
@@ -263,7 +263,7 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
 
           if (isLastPage || noNewData) {
             hasMoreData = false;
-            print("🚫 No more data available");
+            log("🚫 No more data available");
           }
 
           emit(GetHomeQuizzesLoadMoreSuccessState());
@@ -271,36 +271,36 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
           getQuizzesLoader = false;
           getHomeQuizzesEntities = r;
           allQuizzes = List.from(r.data ?? []);
-          print("🆕 Initial load: ${allQuizzes.length} items");
+          log("🆕 Initial load: ${allQuizzes.length} items");
 
           bool isLastPage = (r.meta?.currentPage ?? 0) >= (r.meta?.lastPage ?? 0);
           if (isLastPage) {
             hasMoreData = false;
-            print("🚫 First load is also last page");
+            log("🚫 First load is also last page");
           }
 
           emit(GetHomeQuizzesSuccessState());
         }
 
         currentPage = r.meta?.currentPage ?? 1;
-        print("📄 Updated currentPage to: $currentPage");
+        log("📄 Updated currentPage to: $currentPage");
       },
     );
   }
 
   void loadMoreQuizzes() {
-    print("🔃 loadMoreQuizzes called - hasMoreData: $hasMoreData, isLoadingMore: $isLoadingMore");
+    log("🔃 loadMoreQuizzes called - hasMoreData: $hasMoreData, isLoadingMore: $isLoadingMore");
     if (hasMoreData && !isLoadingMore) {
       int nextPage = currentPage + 1;
-      print("📄 Loading page: $nextPage");
+      log("📄 Loading page: $nextPage");
       getHomeQuizzes(page: nextPage, isLoadMore: true);
     } else {
-      print("⚠️ Skipping loadMore - hasMoreData: $hasMoreData, isLoadingMore: $isLoadingMore");
+      log("⚠️ Skipping loadMore - hasMoreData: $hasMoreData, isLoadingMore: $isLoadingMore");
     }
   }
 
   void refreshQuizzes() {
-    print("🔄 Refreshing quizzes");
+    log("🔄 Refreshing quizzes");
     getHomeQuizzes(page: 1, isLoadMore: false);
   }
 

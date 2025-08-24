@@ -21,7 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
-// import 'package:record/record.dart';
+import 'package:record/record.dart';
 
 class ChatsCubit extends Cubit<ChatsState> {
   ChatsCubit({
@@ -57,14 +57,14 @@ class ChatsCubit extends Cubit<ChatsState> {
       );
   }
 
-  List<File> images = [];
-  Future<void> pickImages() async {
-    final response = await pickMultiImageFromGallery();
-    if (response != null) {
-      images = List.from(response.map((e) => File(e.path)));
-    }
-    emit(GetGalleryImagesState());
-  }
+  // List<File> images = [];
+  // Future<void> pickImages() async {
+  //   final response = await pickMultiImageFromGallery();
+  //   if (response != null) {
+  //     images = List.from(response.map((e) => File(e.path)));
+  //   }
+  //   emit(GetGalleryImagesState());
+  // }
 
   var tabs = [
     "الطلاب",
@@ -72,22 +72,23 @@ class ChatsCubit extends Cubit<ChatsState> {
     "خدمة العملاء",
   ];
 
-  // AudioRecorder? audioRecord;
-  AudioPlayer? audioPlayer;
+  late AudioRecorder audioRecord;
+  late AudioPlayer audioPlayer;
   bool isRecording = false;
   bool isPlaying = false;
   String recordPath = "";
+
   initializeRecordVars() {
     audioPlayer = AudioPlayer();
-    // audioRecord = AudioRecorder();
-    audioPlayer?.playerStateStream.listen(
-      (event) {
-        if (event.processingState == ProcessingState.completed) {
-          isPlaying = false;
-          emit(StopPlayingRecordState());
-        }
-      },
-    );
+    audioRecord = AudioRecorder();
+
+    // Listen to player state changes
+    audioPlayer.playerStateStream.listen((PlayerState state) {
+      if (state.processingState == ProcessingState.completed) {
+        isPlaying = false;
+        emit(StopPlayingRecordState());
+      }
+    });
   }
 
   Future<String> getRecordPath() async {
@@ -95,43 +96,54 @@ class ChatsCubit extends Cubit<ChatsState> {
     return '${directory.path}/recording.wav';
   }
 
-  // Future<void> startRecording() async {
-  //   String recordPath = await getRecordPath();
-  //   if (await audioRecord!.hasPermission()) {
-  //     await audioRecord?.start(
-  //       const RecordConfig(
-  //           androidConfig: AndroidRecordConfig(
-  //         audioSource: AndroidAudioSource.mic,
-  //       )),
-  //       path: recordPath,
-  //     );
-  //     isRecording = true;
-  //     emit(StartRecordState());
-  //   }
-  // }
+  Future<void> startRecording() async {
+    recordPath = await getRecordPath(); // تم إضافة تحديث recordPath
+
+    if (await audioRecord.hasPermission()) {
+      await audioRecord.start(
+        const RecordConfig(
+          encoder: AudioEncoder.wav, // تحديد نوع الترميز
+          androidConfig: AndroidRecordConfig(
+            audioSource: AndroidAudioSource.mic,
+          ),
+        ),
+        path: recordPath,
+      );
+      isRecording = true;
+      emit(StartRecordState());
+    }
+  }
 
   Future<void> stopRecording() async {
-    // String? path = await audioRecord?.stop();
+    String? path = await audioRecord.stop(); // تم إلغاء التعليق
     isRecording = false;
-    // recordPath = path!;
+    if (path != null) {
+      recordPath = path; // تم إلغاء التعليق وإضافة null check
+    }
     emit(StopRecordState());
   }
 
   Future<void> playAudio() async {
-    if (recordPath != "") {
-      audioPlayer?.setFilePath(recordPath);
-      await audioPlayer?.play();
-      isPlaying = true;
-      emit(PlayRecordState());
+    if (recordPath.isNotEmpty && File(recordPath).existsSync()) {
+      try {
+        await audioPlayer
+            .setFilePath(recordPath); // استخدام setFilePath بدلاً من play
+        await audioPlayer.play();
+        isPlaying = true;
+        emit(PlayRecordState());
+      } catch (e) {
+        log('Error playing audio: $e');
+        isPlaying = false;
+      }
     } else {
       isPlaying = false;
+      log('No recording found to play');
     }
   }
 
   Future<void> stopAudio() async {
-    if (recordPath != "") {
-      audioPlayer?.setFilePath(recordPath);
-      await audioPlayer?.pause();
+    if (isPlaying) {
+      await audioPlayer.pause();
       isPlaying = false;
       emit(StopPlayingRecordState());
     }
@@ -175,7 +187,7 @@ class ChatsCubit extends Cubit<ChatsState> {
   final ScrollController _scrollController = ScrollController();
   ScrollController get scrollController => _scrollController;
   //
-  void initScorllController(String chatId) {
+  void initScrollController(String chatId) {
     _scrollController.addListener(
       () {
         if (_scrollController.position.pixels >=
@@ -248,19 +260,48 @@ class ChatsCubit extends Cubit<ChatsState> {
     _isFetching = false;
   }
 
+  File? image;
+
+  Future<void> pickImageFromTheGallery() async {
+    final response = await pickImageFromGallery();
+    if (response != null) {
+      image = File(response.path);
+    }
+    emit(PickImageFromGallerySuccessState());
+  }
+
   SendMessagesEntities? sendMessagesEntities;
   SendMessagesUsecase sendMessagesUsecase;
   List<MessageUIModel> uiMessages = [];
 
   // List<GetMessagesDatumModel>? messages = [];
-
   Future<void> sendMessages({
     int? userId,
+    // required String receiverId,
     required BuildContext context,
   }) async {
+    if (isRecording) {
+      await stopRecording();
+    }
+
+    String? imagePath;
+    String currentRecordPath = recordPath;
+    String messageType = "text"; // default
+
+    // إذا كان في صورة جديدة
+    if (image != null) {
+      final File file = image!;
+      if (!await file.exists()) {
+        throw Exception('Profile image file does not exist');
+      }
+      imagePath = file.path;
+      messageType = "image";
+    } else if (currentRecordPath.isNotEmpty) {
+      messageType = "voice_message";
+    }
+
     final String textToSend = messageController.text;
     messageController.clear();
-
     final tempMessage = SendMessagesTojson(
       message: textToSend,
       senderId: loginData?.id.toString() ?? "",
@@ -270,50 +311,53 @@ class ChatsCubit extends Cubit<ChatsState> {
           : currentStudent?.id.toString() ?? "0",
       receiverType: "User",
       createdAt: formatMessageTime(context, DateTime.now().toString()),
+      file: imagePath ?? currentRecordPath,
     );
 
-    // 2. ضفها للواجهة كـ isSending
+    // 2. ضفها للواجهة كـ isSending مع النوع
     uiMessages.insert(
       0,
       MessageUIModel(
         message: GetMessagesDatumModel.fromJson(tempMessage.toJson()),
         isSending: true,
+        messageType: messageType,
       ),
     );
+    image = null;
+    recordPath = "";
+
     emit(SendMesssagesLoadingState());
     final result = await sendMessagesUsecase.call(
-      parameter: SendMessagesParameters(data: tempMessage),
+      parameter: SendMessagesParameters(
+        data: tempMessage,
+      ),
     );
-    log("$result");
 
     result.fold(
-      (l) {
+          (l) {
         // فشل في الإرسال
         final failed = uiMessages[0].copyWith(
           isSending: false,
           isFailed: true,
         );
         uiMessages[0] = failed;
-
         emit(SendMessagesErrorState(errorMessage: l.message));
-        // emit(GetUiMesssagesSuccesState(uiMessages: uiMessages));
       },
-      (r) {
-        // نجح الإرسال، استبدل الرسالة المؤقتة باللي جاية من السيرفر
+          (r) {
+        // نجح الإرسال
         if (r.data != null) {
           final serverMessage =
-              GetMessagesDatumModel.fromJson(r.data!.toJson());
+          GetMessagesDatumModel.fromJson(r.data!.toJson());
           uiMessages[0] = MessageUIModel(message: serverMessage);
         } else {
           uiMessages[0] = uiMessages[0].copyWith(isSending: false);
         }
         sendMessagesEntities = r;
         emit(SendMesssagesSuccesState());
-        // emit(GetUiMesssagesSuccesState(uiMessages: uiMessages));
-        // _updateMessagesStream(); // تحديث الـ Stream
       },
     );
   }
+
 
   GetMyStudentsUsecase getMyStudentsUsecase;
   GetMyStudentsEntity? studentsEntities;
@@ -347,8 +391,8 @@ class ChatsCubit extends Cubit<ChatsState> {
   @override
   Future<void> close() {
     // _messagesStreamController.close();
-    audioPlayer?.dispose();
-    // audioRecord?.dispose();
+    audioPlayer.dispose();
+    audioRecord.dispose();
     controller?.dispose();
     messageController.dispose();
     return super.close();
@@ -360,7 +404,7 @@ class MessageUIModel {
   final GetMessagesDatumModel message;
   final bool isSending;
   final bool isFailed;
-  final String? messageType; // إضافة جديدة
+  final String? messageType;
 
   MessageUIModel({
     required this.message,

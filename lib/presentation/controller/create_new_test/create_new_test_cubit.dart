@@ -95,7 +95,6 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
 
   changeCheckBoxVal(int btnNum) {
     checked[btnNum] = !checked[btnNum];
-    ;
     emit(CheckBoxValState());
   }
 

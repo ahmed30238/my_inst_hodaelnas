@@ -66,7 +66,7 @@ class QuestionSpecificationSelectionContainer extends StatelessWidget {
                         widget,
                         if (label.indexOf(widget) != label.length - 1) 8.ph,
                       ],
-                    )).toList(),
+                    )),
                   ],
                 ),
               );

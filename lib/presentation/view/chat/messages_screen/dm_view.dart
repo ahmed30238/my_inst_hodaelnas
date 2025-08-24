@@ -39,7 +39,7 @@ class _DmViewState extends State<DmView> {
     cubit = ChatsCubit.get(context);
     cubit.hasMore = true;
     cubit.getMessages(isInitial: true, chatId: widget.chatId);
-    cubit.initScorllController(widget.chatId);
+    cubit.initScrollController(widget.chatId);
     super.initState();
   }
 

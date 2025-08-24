@@ -14,6 +14,8 @@ class RecordSecondState extends ChatsState {}
 
 class RecordThirdState extends ChatsState {}
 
+class PickImageFromGallerySuccessState extends ChatsState {}
+
 class StartRecordState extends ChatsState {}
 
 class StopRecordState extends ChatsState {}
@@ -28,6 +30,7 @@ class MessageTextChanged extends ChatsState {}
 
 class GetMesssagesSuccesState extends ChatsState {
   final List<MessageUIModel> uiMessages;
+
   GetMesssagesSuccesState({required this.uiMessages});
 }
 
