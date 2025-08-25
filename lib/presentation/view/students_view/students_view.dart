@@ -113,38 +113,22 @@ class _StudentsViewState extends State<StudentsView>
 
           // معالجة حالة التحميل
           if (cubit.getStudentsLoader) {
-            return Column(
-              children: [
-                15.ph,
-                const CustomTextFormField(
-                  hintText: "أكتب للبحث",
-                  prefixIconWidget: PrefixSearchFormField(),
-                  suffixIconWidget: SuffixMenuFormField(),
-                  enabled: false, // تعطيل أثناء التحميل
-                ),
-                24.ph,
-                const TitleRowWidget(),
-                Expanded(
-                  child: ListView.separated(
-                    itemCount: 5,
-                    separatorBuilder: (context, index) =>
-                    const SeparatedWidget(verticalPadding: 0),
-                    itemBuilder: (context, index) =>
-                    const DetailsRowWidgetShimmer(),
-                  ),
-                ),
-              ],
-            );
+            return const DetailsRowWidgetShimmer();
           }
 
           final students = cubit.studentsEntities?.data;
 
           // معالجة حالة عدم وجود بيانات
           if (students == null || students.isEmpty) {
-            return const Center(
-              child: NoDataAnimatedImageWidget(
-                message: "ليس لديك طلاب مسجلين",
-              ),
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Center(
+                  child: NoDataAnimatedImageWidget(
+                    message: "ليس لديك طلاب مسجلين",
+                  ),
+                ),
+              ],
             );
           }
 

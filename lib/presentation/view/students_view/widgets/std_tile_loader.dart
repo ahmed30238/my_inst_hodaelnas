@@ -1,4 +1,4 @@
-import 'package:eazifly/core/component/image_conainer.dart';
+import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/component/shimmer_widget.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
@@ -17,9 +17,9 @@ class StudentTitleLoader extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ImageContainer(
-            containerWidth: 40.w,
-            containerHeight: 40.h,
+          AvatarImage(
+            width: 40.w,
+            height: 40.h,
             radius: 16.r,
             child: const ShimmerWidget(),
           ),
@@ -30,7 +30,7 @@ class StudentTitleLoader extends StatelessWidget {
               children: [
                 const ShimmerWidget().sizedBox(height: 20.h, width: 60.w),
                 4.ph,
-                const ShimmerWidget().sizedBox(height: 20.h, width: 20.w),
+                const ShimmerWidget().sizedBox(height: 15.h, width: 30.w),
               ],
             ),
           )
