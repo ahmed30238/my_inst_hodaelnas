@@ -123,10 +123,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-// TODO => friday and staurday 8/8 and 9/8
-// register user + make sure chat working well after changing app name and reintegrate with firebase 
-// forget password + reset password (done)
-// update colors (done)
-// filter my programs to show only published programs (done)
-// make flashcard app
-// integrate user app with shorebird (done)
