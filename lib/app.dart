@@ -111,7 +111,7 @@ class MyApp extends StatelessWidget {
                   //     AppLocalizations.localizationsDelegates,
                   // supportedLocales: AppLocalizations.supportedLocales,
                   debugShowCheckedModeBanner: false,
-                  title: 'Flutter Demo',
+                  title: 'هدى للناس معلم',
                   // home: Layout(),
                 );
               }
