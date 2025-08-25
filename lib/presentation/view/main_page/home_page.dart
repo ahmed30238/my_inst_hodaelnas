@@ -73,6 +73,13 @@ class _HomePageState extends State<HomePage> {
             prefixIconWidget: PrefixSearchFormField(),
           ),
         ),
+        Text(
+          "add shorebird",
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 14,
+            color: MainColors.primary,
+          ),
+        ),
         16.ph,
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -85,10 +92,10 @@ class _HomePageState extends State<HomePage> {
                 index == 0
                     ? RoutePaths.lectureView
                     : index == 1
-                        ? RoutePaths.studentPath
-                        : index == 2
-                            ? RoutePaths.programsViewPath
-                            : RoutePaths.statisticsPath,
+                    ? RoutePaths.studentPath
+                    : index == 2
+                    ? RoutePaths.programsViewPath
+                    : RoutePaths.statisticsPath,
               ),
               child: Column(
                 children: [
@@ -111,7 +118,7 @@ class _HomePageState extends State<HomePage> {
                     textList[index],
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
-                      color: MainColors.onPrimary
+                      color: MainColors.onPrimary,
                     ),
                   ),
                 ],
@@ -213,9 +220,7 @@ class _HomePageState extends State<HomePage> {
                   SizedBox(
                     width: 20.w,
                     height: 20.h,
-                    child: const CircularProgressIndicator(
-                      strokeWidth: 2,
-                    ),
+                    child: const CircularProgressIndicator(strokeWidth: 2),
                   ),
                   8.pw,
                   Text(

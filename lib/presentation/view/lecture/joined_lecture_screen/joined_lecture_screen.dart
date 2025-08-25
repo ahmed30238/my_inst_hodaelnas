@@ -1,6 +1,5 @@
 import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
-import 'package:eazifly/core/component/image_conainer.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
