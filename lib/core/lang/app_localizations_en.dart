@@ -393,7 +393,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createNewDelivery => 'Create New Assignment';
 
   @override
-  String get deliveryText => 'Delivery Text';
+  String get deliveryText => 'Assignment Text';
 
   @override
   String get studentAnswer => 'Student Answer';

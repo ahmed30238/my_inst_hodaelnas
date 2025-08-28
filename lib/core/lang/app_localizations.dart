@@ -863,7 +863,7 @@ abstract class AppLocalizations {
   /// No description provided for @deliveryText.
   ///
   /// In en, this message translates to:
-  /// **'Delivery Text'**
+  /// **'Assignment Text'**
   String get deliveryText;
 
   /// No description provided for @studentAnswer.

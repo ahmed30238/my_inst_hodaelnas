@@ -66,7 +66,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get overlapError => 'لا يمكن تعديل المواعيد بسبب وجود تداخل';
 
   @override
-  String get savedSuccessfully => 'تم_الحفظ';
+  String get savedSuccessfully => 'تم الحفظ';
 
   @override
   String get students => 'الطلاب';
@@ -84,10 +84,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get favorite => 'مفضل';
 
   @override
-  String get minutesAgo => 'دقيقة';
+  String get minutesAgo => 'منذ دقيقة';
 
   @override
-  String get reEnter => 'أعادة دخول';
+  String get reEnter => 'إعادة دخول';
 
   @override
   String get days => 'يوم';
@@ -201,7 +201,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nextLecture => 'المحاضرة القادمة';
 
   @override
-  String get notifications => 'الاشعارات';
+  String get notifications => 'الإشعارات';
 
   @override
   String get data => 'بيانات';
@@ -242,13 +242,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportExample =>
-      'مثال :هذا النص هو جزء من عملية تحسين تجربة المستخدم من خلال النص. مثال :هذا النص هو جزء من عملية تحسين تجربة المستخدم من خلال النص.';
+      'مثال: هذا النص هو جزء من عملية تحسين تجربة المستخدم من خلال النص. مثال: هذا النص هو جزء من عملية تحسين تجربة المستخدم من خلال النص.';
 
   @override
   String get userName => 'الاسم';
 
   @override
-  String get live => 'live';
+  String get live => 'مباشر';
 
   @override
   String get endLecture => 'إنهاء المحاضرة';
@@ -263,16 +263,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viaZoomApp => 'عبر تطبيق زوم';
 
   @override
-  String get reEnterLecture => 'أعادة دخول المحاضرة';
+  String get reEnterLecture => 'إعادة دخول المحاضرة';
 
   @override
-  String get endLectureButton => 'إنتهاء المحاضرة';
+  String get endLectureButton => 'إنهاء المحاضرة';
 
   @override
   String get teacherLectureReport => 'تقرير المعلم عن المحاضرة';
 
   @override
-  String get createAssignment => 'انشاء تسليم';
+  String get createAssignment => 'إنشاء تسليم';
 
   @override
   String get studentEvaluation => 'تقييم الطالب';
@@ -293,7 +293,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get finished => 'انتهت';
 
   @override
-  String get underReviewForCancellation => 'قيد المراجعة للالغاء';
+  String get underReviewForCancellation => 'قيد المراجعة للإلغاء';
 
   @override
   String get sessionFinished => 'انتهت الجلسة';
@@ -311,19 +311,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get twoDay => 'يومين';
 
   @override
-  String get hour => 'س';
+  String get hour => 'ساعة';
 
   @override
-  String get minute => 'ق';
+  String get minute => 'دقيقة';
 
   @override
   String get now => 'الآن';
 
   @override
-  String get cancelLecture => 'الغاء المحاضرة';
+  String get cancelLecture => 'إلغاء المحاضرة';
 
   @override
-  String get goToLecture => 'التوجه الى المحاضرة';
+  String get goToLecture => 'التوجه إلى المحاضرة';
 
   @override
   String get lectureTimeNotYet => 'لم يحن موعد المحاضرة بعد';
@@ -332,7 +332,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get writeReport => 'كتابة التقرير';
 
   @override
-  String get whatCancelReason => 'ماهو سبب الالغاء';
+  String get whatCancelReason => 'ما هو سبب الإلغاء؟';
 
   @override
   String get submitRequest => 'تقديم طلب';
@@ -341,13 +341,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get link => 'الرابط';
 
   @override
-  String get lectureNotStarted => 'لم يحن موعد المحاضرة بعد';
+  String get lectureNotStarted => 'لم تبدأ المحاضرة بعد';
 
   @override
   String get assignmentTitle => 'عنوان التسليم';
 
   @override
-  String get example => 'مثال :';
+  String get example => 'مثال:';
 
   @override
   String get assignmentText => 'نص التسليم';
@@ -359,7 +359,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get next => 'التالي';
 
   @override
-  String get choice1 => 'اختيار1';
+  String get choice1 => 'اختيار 1';
 
   @override
   String get and => 'و';
@@ -386,13 +386,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get main => 'الرئيسية';
 
   @override
-  String get createNewTest => 'إنشاء إختبار جديد';
+  String get createNewTest => 'إنشاء اختبار جديد';
 
   @override
   String get createNewDelivery => 'إنشاء تسليم جديد';
 
   @override
-  String get deliveryText => 'Delivery Text';
+  String get deliveryText => 'نص التسليم';
 
   @override
   String get studentAnswer => 'إجابة الطالب';
@@ -401,7 +401,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studentAttachments => 'مرفقات الطالب';
 
   @override
-  String get answerEvaluation => 'تقييم الاجابة';
+  String get answerEvaluation => 'تقييم الإجابة';
 
   @override
   String get noAttachments => 'لا توجد مرفقات';
@@ -413,7 +413,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get file => 'ملف';
 
   @override
-  String get reviewed => 'تم المراجعة';
+  String get reviewed => 'تمت المراجعة';
 
   @override
   String get newWord => 'جديد';
@@ -431,7 +431,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studentsCount => 'عدد الطلاب';
 
   @override
-  String get studentLevel => 'مستوي الطالب';
+  String get studentLevel => 'مستوى الطالب';
 
   @override
   String get errorLoadingSubmissions => 'حدث خطأ أثناء تحميل التسليمات';
@@ -449,7 +449,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noStudentSubmissions => 'لم يقم أحد من الطلاب بالتسليم بعد';
 
   @override
-  String get questionsAndAnswers => 'الأسئلة و الإجابات';
+  String get questionsAndAnswers => 'الأسئلة والإجابات';
 
   @override
   String get rightAnswer => 'إجابة صحيحة';
@@ -467,16 +467,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studentDidNotTakeExam => 'لم يدخل الطالب الامتحان بعد';
 
   @override
-  String get examTitle => 'إسم الإختبار';
+  String get examTitle => 'اسم الاختبار';
 
   @override
   String get assignments => 'التسليمات';
 
   @override
-  String get registeredStudent => 'الطلاب المسجلة';
+  String get registeredStudent => 'الطلاب المسجلون';
 
   @override
-  String get completedStudent => 'الطلاب المكتملة';
+  String get completedStudent => 'الطلاب الذين أكملوا';
 
   @override
   String get show => 'عرض';

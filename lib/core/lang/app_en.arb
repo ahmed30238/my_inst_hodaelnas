@@ -126,7 +126,7 @@
     "main": "Home",
     "createNewTest": "Create New Test",
     "createNewDelivery": "Create New Assignment",
-    "deliveryText": "Delivery Text",
+    "deliveryText": "Assignment Text",
     "studentAnswer": "Student Answer",
     "studentAttachments": "Student Attachments",
     "answerEvaluation": "Answer Evaluation",
