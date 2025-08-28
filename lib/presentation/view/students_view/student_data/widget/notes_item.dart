@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/avatar_image.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -31,6 +32,7 @@ class NotesItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!; // إضافة متغير lang
     var cubit = StudentsCubit.get(context);
 
     return Slidable(
@@ -49,7 +51,7 @@ class NotesItem extends StatelessWidget {
             },
             backgroundColor: MainColors.background,
             foregroundColor: MainColors.primary,
-            label: 'مقروءة',
+            label: lang.read, // استخدام المتغير lang
           ),
         ],
       ),

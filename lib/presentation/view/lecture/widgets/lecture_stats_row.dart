@@ -49,7 +49,7 @@ class LectureStats extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   Text(
-                    titleText ?? lectureStatsTitle[index],
+                    titleText ?? lectureStatsTitle(context)[index],
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
                       color: MainColors.onSurfaceSecondary,

@@ -4,6 +4,7 @@ import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/no_data_animated_image_widget.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/texted_container.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
@@ -40,6 +41,8 @@ class _AppointmentViewState extends State<AppointmentView> {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
+
     var cubit = AppointmentsCubit.get(context);
     return Scaffold(
       body: Column(
@@ -51,13 +54,11 @@ class _AppointmentViewState extends State<AppointmentView> {
             children: [
               16.ph,
               CustomTextFormField(
-                hintText: "أكتب للبحث",
+                hintText: lang.searchHint,
                 prefixIconWidget: const PrefixSearchFormField(),
                 suffixIconWidget: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 17.w),
-                  child: SvgPicture.asset(
-                    MyImages.menu,
-                  ),
+                  child: SvgPicture.asset(MyImages.menu),
                 ),
               ),
               12.ph,
@@ -80,7 +81,7 @@ class _AppointmentViewState extends State<AppointmentView> {
                       radius: 16.r,
                       width: 86.w,
                       height: 28.h,
-                      text: "عرض اليوم",
+                      text: lang.showToday,
                     ),
                   ),
                 ],
@@ -131,16 +132,14 @@ class _AppointmentViewState extends State<AppointmentView> {
 
               // Handle loading state
               if (state is GetSessionsLoadingState) {
-                return const Expanded(
-                  child: LectureTimeTableShimmer(),
-                );
+                return const Expanded(child: LectureTimeTableShimmer());
               }
 
               // Handle error state
               if (state is GetSessionsErrorState) {
                 return Expanded(
                   child: NoDataAnimatedImageWidget(
-                    message: "Error: ${state.error}",
+                    message: "${lang.errorOccurred}: ${state.error}",
                   ),
                 );
               }
@@ -153,16 +152,15 @@ class _AppointmentViewState extends State<AppointmentView> {
                     ? ListView.separated(
                         itemBuilder: (context, index) =>
                             LectureTimeTableContainer(
-                          itemCount: index,
-                          model: cubit.getMySessionsEntities ??
-                              GetMySessionsEntity(),
-                        ),
+                              itemCount: index,
+                              model:
+                                  cubit.getMySessionsEntities ??
+                                  GetMySessionsEntity(),
+                            ),
                         separatorBuilder: (context, index) => 8.ph,
                         itemCount: sessions?.length ?? 0,
                       )
-                    : const NoDataAnimatedImageWidget(
-                        message: "No Data Available",
-                      ),
+                    : NoDataAnimatedImageWidget(message: lang.noData),
               );
             },
           ),

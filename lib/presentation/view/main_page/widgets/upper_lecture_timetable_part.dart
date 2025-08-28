@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/custom_container_button.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -17,11 +18,13 @@ class UpperLectureTimeTablePartItem extends StatelessWidget {
     required this.state,
     required this.title,
     required this.onButtonTap,
-    super.key, required this.statusLabel,
+    super.key,
+    required this.statusLabel,
   });
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -37,15 +40,13 @@ class UpperLectureTimeTablePartItem extends StatelessWidget {
               FittedBox(
                 child: Text(
                   title,
-                  style: MainTextStyle.boldTextStyle(
-                    fontSize: 12,
-                  ),
+                  style: MainTextStyle.boldTextStyle(fontSize: 12),
                 ),
               ),
               4.ph,
               state == "started"
                   ? Text(
-                      "إسم البرنامج",
+                      lang.program,
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 12,
                         color: MainColors.onSurfaceSecondary,

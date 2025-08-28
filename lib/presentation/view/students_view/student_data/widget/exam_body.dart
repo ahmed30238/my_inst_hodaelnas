@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/custom_animation.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -28,6 +29,7 @@ class ExamBodyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!; // إضافة متغير lang
     // final quizzes = model.data ?? [];
 
     if (listLength == 0) {
@@ -40,7 +42,7 @@ class ExamBodyWidget extends StatelessWidget {
           ),
           Center(
             child: Text(
-              "لا يوجد امتحانات",
+              lang.noExams,
               style: MainTextStyle.boldTextStyle(fontSize: 16).copyWith(
                 color: MainColors.onPrimary,
               ),

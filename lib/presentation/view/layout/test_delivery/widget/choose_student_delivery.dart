@@ -2,6 +2,7 @@ import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/suffix_menu_form_field.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
@@ -14,10 +15,11 @@ class ChooseStudentDelivery extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     return Scaffold(
       appBar: CustomAppBar(
         mainTitle: "إختيار تسليمات طالب",
-        leadingText: "الإختبارات",
+        leadingText: lang.exams,
         isCenterTitle: true,
         onLeadinTap: () => back(context),
       ),
@@ -26,8 +28,8 @@ class ChooseStudentDelivery extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         children: [
           32.ph,
-          const CustomTextFormField(
-            hintText: "أكتب للبحث",
+          CustomTextFormField(
+            hintText: lang.searchHint,
             prefixIconWidget: PrefixSearchFormField(),
             suffixIconWidget: SuffixMenuFormField(),
           ),
@@ -36,13 +38,16 @@ class ChooseStudentDelivery extends StatelessWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemBuilder: (context, index) => InkWell(
-                onTap: () => Navigator.pushNamed(
-                    context, RoutePaths.homeworkEvaluationPath),
-                child: const PersonaListTile(
-                  title: "محمد عصام المليجي",
-                  image: "assets/images/persona.jpg",
-                  subTitleText: "Mohamed.mohamed@gmail.com",
-                )),
+              onTap: () => Navigator.pushNamed(
+                context,
+                RoutePaths.homeworkEvaluationPath,
+              ),
+              child: const PersonaListTile(
+                title: "محمد عصام المليجي",
+                image: "assets/images/persona.jpg",
+                subTitleText: "Mohamed.mohamed@gmail.com",
+              ),
+            ),
             separatorBuilder: (context, index) => 0.ph,
             itemCount: 8,
           ),

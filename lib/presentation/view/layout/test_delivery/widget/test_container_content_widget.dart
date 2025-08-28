@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/nested_avatar_container.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -26,6 +27,7 @@ class TestContainerContentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Column(
@@ -47,7 +49,7 @@ class TestContainerContentWidget extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      "الطلاب المسجلة ( $studentCount طالب )",
+                      "${lang.registeredStudent} ( $studentCount ${lang.students} )",
                       style: MainTextStyle.mediumTextStyle(
                         fontSize: 12,
                         color: MainColors.onSurfaceSecondary,
@@ -71,7 +73,7 @@ class TestContainerContentWidget extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      "الطلاب المكتملة ( $finishedStudentCount طالب )",
+                      "${lang.completedStudent} ( $finishedStudentCount ${lang.students} )",
                       style: MainTextStyle.mediumTextStyle(
                         fontSize: 12,
                         color: MainColors.onSurfaceSecondary,

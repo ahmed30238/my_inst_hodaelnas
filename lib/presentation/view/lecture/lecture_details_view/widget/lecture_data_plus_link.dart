@@ -1,9 +1,11 @@
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_link_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class LectureDataPlusLinkRow extends StatelessWidget {
   const LectureDataPlusLinkRow({
     super.key,
@@ -11,6 +13,8 @@ class LectureDataPlusLinkRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -25,7 +29,7 @@ class LectureDataPlusLinkRow extends StatelessWidget {
             children: [
               12.ph,
               Text(
-                "بيانات المحاضرة",
+                lang.lectureData,
                 style: MainTextStyle.mediumTextStyle(
                   fontSize: 12,
                   color: MainColors.onSurfaceSecondary,
@@ -35,7 +39,7 @@ class LectureDataPlusLinkRow extends StatelessWidget {
               InkWell(
                 onTap: () {},
                 child: Text(
-                  "عبر تطبيق زوم",
+                  lang.viaZoomApp,
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 14,
                     color: MainColors.onSecondary,
@@ -49,7 +53,6 @@ class LectureDataPlusLinkRow extends StatelessWidget {
         LectureLink(
           linkAlignment: MainAxisAlignment.start,
           width: 227.w,
-    
         ),
       ],
     );

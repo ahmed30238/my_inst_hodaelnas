@@ -1,5 +1,6 @@
 import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -13,11 +14,13 @@ class LectureReportDetailsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
+
     return Scaffold(
       appBar: CustomAppBar(
         onLeadinTap: () => back(context),
-        mainTitle: "تقرير 1",
-        leadingText: "بيانات الطالب",
+        mainTitle: lang.report1,
+        leadingText: lang.studentData,
         leadingCustomWidth: 120.w,
         isCenterTitle: true,
       ),
@@ -33,7 +36,7 @@ class LectureReportDetailsView extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        "بيانات الطالب",
+                        lang.studentData,
                         style: MainTextStyle.mediumTextStyle(
                           fontSize: 12,
                           color: MainColors.onSurfaceSecondary,
@@ -42,7 +45,7 @@ class LectureReportDetailsView extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 28.w),
                         child: Text(
-                          "إسم البرنامج",
+                          lang.programName,
                           style: MainTextStyle.mediumTextStyle(
                             fontSize: 12,
                             color: MainColors.onSurfaceSecondary,
@@ -65,7 +68,7 @@ class LectureReportDetailsView extends StatelessWidget {
                           ),
                           8.pw,
                           Text(
-                            "أحمد أيمن",
+                            lang.ahmadAymen,
                             style: MainTextStyle.boldTextStyle(
                               fontSize: 12,
                               // color: MainColors.grayTextColors,
@@ -76,7 +79,7 @@ class LectureReportDetailsView extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
                         child: Text(
-                          "واجب الرياضيات للصف السادس الإبتدائي",
+                          lang.mathHomeworkGradeSixPrimary,
                           style: MainTextStyle.boldTextStyle(
                             fontSize: 12,
                             // color: MainColors.grayTextColors,
@@ -99,7 +102,7 @@ class LectureReportDetailsView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "تقرير 1",
+                        lang.report1,
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 15,
                           color: MainColors.primary,
@@ -108,7 +111,7 @@ class LectureReportDetailsView extends StatelessWidget {
                       8.ph,
                       Expanded(
                         child: Text(
-                          "مثال :هذا النص هو جزء من عملية تحسين تجربة المستخدم من خلال النص. مثال :هذا النص هو جزء من عملية تحسين تجربة المستخدم من خلال النص.",
+                          lang.reportExample,
                           style: MainTextStyle.mediumTextStyle(
                             fontSize: 12,
                             color: MainColors.onSurfaceSecondary,
@@ -123,11 +126,11 @@ class LectureReportDetailsView extends StatelessWidget {
               ],
             ),
           ),
-          const StudentsChangeItem(
+          StudentsChangeItem(
             alignment: MainAxisAlignment.spaceEvenly,
             allStudentLength: 5,
             currentStudent: 4,
-            studentName: "الاسم",
+            studentName: lang.userName,
           ),
         ],
       ),

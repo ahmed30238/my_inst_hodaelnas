@@ -16,8 +16,9 @@ import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'core/lang/app_localizations.dart';
 
 class MyApp extends StatelessWidget {
   // final HomeNotificationCubit notificationCubit;
@@ -32,7 +33,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => ApplanuageCubit()..getAppLang()),
+        BlocProvider(create: (context) => AppLanguageCubit()..getAppLang()),
         BlocProvider.value(
           value: sl<TestsAndDeliveryCubit>(),
         ),
@@ -83,7 +84,7 @@ class MyApp extends StatelessWidget {
         useInheritedMediaQuery: true,
         builder: (context, child) => GestureDetector(
           onTap: () => FocusManager.instance.primaryFocus!.unfocus(),
-          child: BlocBuilder<ApplanuageCubit, ApplanuageState>(
+          child: BlocBuilder<AppLanguageCubit, ApplanuageState>(
             builder: (context, state) {
               if (state is AppLanguageCurrentState) {
                 // var langCubit = ApplanuageCubit().get(context);
@@ -96,16 +97,10 @@ class MyApp extends StatelessWidget {
                   ),
                   onGenerateRoute: AppRouter.onGenerateRoutes,
                   initialRoute: RoutePaths.splashScreen,
-                  locale: const Locale("ar"),
-                  supportedLocales: const [
-                    Locale("ar"),
-                    Locale('en'),
-                  ],
-                  localizationsDelegates: const [
-                    GlobalMaterialLocalizations.delegate,
-                    GlobalWidgetsLocalizations.delegate,
-                    GlobalCupertinoLocalizations.delegate,
-                  ],
+                  locale: Locale(state.locale),
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  localizationsDelegates:
+                  AppLocalizations.localizationsDelegates,
 
                   // localizationsDelegates:
                   //     AppLocalizations.localizationsDelegates,

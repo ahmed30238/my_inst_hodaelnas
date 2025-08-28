@@ -28,7 +28,7 @@ class AppBottomNavBar extends StatelessWidget {
         fontSize: 12,
       ),
       items: List.generate(
-        cubit.bottomNavigationBarItem.length,
+        cubit.bottomNavigationBarItem(context).length,
         (index) {
           bool isSelected = cubit.index == index;
           return BottomNavigationBarItem(
@@ -44,14 +44,14 @@ class AppBottomNavBar extends StatelessWidget {
                 ),
               ),
               child: SvgPicture.asset(
-                cubit.bottomNavigationBarItem[index].icon,
+                cubit.bottomNavigationBarItem(context)[index].icon,
                 colorFilter: ColorFilter.mode(
                   isSelected ? MainColors.primary : Colors.black,
                   BlendMode.srcIn,
                 ),
               ),
             ),
-            label: cubit.bottomNavigationBarItem[index].label,
+            label: cubit.bottomNavigationBarItem(context)[index].label,
           );
         },
       ),

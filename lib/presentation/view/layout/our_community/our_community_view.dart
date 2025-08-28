@@ -1,5 +1,6 @@
 // ignore_for_file: unnecessary_string_interpolations
 
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -33,6 +34,7 @@ class _OurCommunityState extends State<OurCommunity> {
 
   @override
   Widget build(BuildContext context) {
+    var lang  = context.loc!;
     return Scaffold(
       body: Column(
         children: [
@@ -59,7 +61,7 @@ class _OurCommunityState extends State<OurCommunity> {
                         10.ph,
                         ElevatedButton(
                           onPressed: () => cubit.getOldChats(),
-                          child: const Text('Try Again'),
+                          child:  Text(lang.tryAgain),
                         ),
                       ],
                     ),
@@ -70,8 +72,8 @@ class _OurCommunityState extends State<OurCommunity> {
                 final chats = cubit.getOldChatsEntities?.data ?? [];
 
                 if (chats.isEmpty) {
-                  return const Center(
-                    child: Text('No chats available'),
+                  return Center(
+                    child: Text(lang.noChatsAvailable),
                   );
                 }
 

@@ -1,7 +1,7 @@
 import 'dart:developer';
-
 import 'package:eazifly/core/component/custom_animation.dart';
 import 'package:eazifly/core/enums/task_deliver_status.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -30,6 +30,7 @@ class DeliveriesBodyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!; // إضافة متغير lang
     // التحقق من أن جميع القوائم لها نفس الطول
     if (listLength == 0 ||
         title.isEmpty ||
@@ -44,7 +45,7 @@ class DeliveriesBodyWidget extends StatelessWidget {
           ),
           Center(
             child: Text(
-              "لا يوجد تسليمات",
+              lang.noDeliveries, // استخدام المتغير lang
               style: MainTextStyle.boldTextStyle(fontSize: 16).copyWith(
                 color: MainColors.onPrimary,
               ),
@@ -54,7 +55,6 @@ class DeliveriesBodyWidget extends StatelessWidget {
       );
     }
 
-    // التأكد من أن جميع القوائم لها نفس الطول
     final safeLength = [
       listLength,
       title.length,
@@ -84,13 +84,12 @@ class DeliveriesBodyWidget extends StatelessWidget {
                 state: index == 0
                     ? DeliverStatus.deliverDone
                     : index == 1
-                        ? DeliverStatus.deliverUnderReview
-                        : DeliverStatus.notDelivered,
+                    ? DeliverStatus.deliverUnderReview
+                    : DeliverStatus.notDelivered,
                 isDelivered: index == 0,
               ),
               icon: MyImages.drawerSett,
             ),
-            // تصحيح الشرط - يجب أن يكون index == safeLength - 1
             if (index == safeLength - 1) SizedBox(height: 16.h),
           ],
         );

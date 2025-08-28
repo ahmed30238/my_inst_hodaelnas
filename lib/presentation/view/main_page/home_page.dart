@@ -4,6 +4,7 @@ import 'package:eazifly/core/component/custom_animation.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -21,6 +22,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:lottie/lottie.dart';
+
+import '../../controller/language/applanuage_cubit.dart';
+import '../../controller/language/applanuage_state.dart';
 
 LoginDataModel? loginData;
 
@@ -62,30 +66,125 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     var cubit = HomePageCubit.get(context);
     return Column(
       children: [
         16.ph,
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: const CustomTextFormField(
-            hintText: "أكتب للبحث",
+          child: CustomTextFormField(
+            hintText: lang.searchHint, // استخدام المتغير lang
             prefixIconWidget: PrefixSearchFormField(),
           ),
         ),
-        Text(
-          "add shorebird",
-          style: MainTextStyle.boldTextStyle(
-            fontSize: 14,
-            color: MainColors.primary,
-          ),
+        16.ph,
+        BlocBuilder<AppLanguageCubit, ApplanuageState>(
+          builder: (context, state) {
+            return GestureDetector(
+              child: Text(lang.language), // استخدام النص من الترجمة
+              onTap: () {
+                showDialog(
+                  context: context,
+                  builder: (context) =>
+                      BlocBuilder<AppLanguageCubit, ApplanuageState>(
+                        builder: (context, state) {
+                          var appLangCubit = context.read<AppLanguageCubit>();
+                          if (state is! AppLanguageCurrentState) {
+                            return const SizedBox();
+                          }
+                          return AlertDialog(
+                            content: Container(
+                              clipBehavior: Clip.antiAliasWithSaveLayer,
+                              height: 130.h,
+                              width: 150.w,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(25),
+                              ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        appLangCubit.storeLanguage(
+                                            languageCode: 'ar');
+                                        Navigator.pop(context);
+                                      },
+                                      child: IgnorePointer(
+                                        child: Row(
+                                          children: [
+                                            Checkbox(
+                                              autofocus: true,
+                                              splashRadius: 20,
+                                              tristate: true,
+                                              shape: const CircleBorder(
+                                                  side: BorderSide(width: 2)),
+                                              value: context.isArabicLanguage,
+                                              activeColor: MainColors.primary,
+                                              onChanged: (value) {},
+                                            ),
+                                            Text(
+                                              lang.arabic, // استخدام النص من الترجمة
+                                              style:
+                                              MainTextStyle.boldTextStyle(
+                                                  fontSize: 20,
+                                                  color:
+                                                  MainColors.primary),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  // const HorizontalDivider(),
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        appLangCubit.storeLanguage(
+                                            languageCode: 'en');
+                                        Navigator.pop(context);
+                                      },
+                                      child: IgnorePointer(
+                                        child: Row(
+                                          children: [
+                                            Checkbox(
+                                              tristate: true,
+                                              shape: const CircleBorder(
+                                                  eccentricity: 0),
+                                              value: !context.isArabicLanguage,
+                                              onChanged: (value) {},
+                                            ),
+                                            Text(
+                                              lang.english, // استخدام النص من الترجمة
+                                              style:
+                                              MainTextStyle.boldTextStyle(
+                                                  fontSize: 20,
+                                                  color:
+                                                  MainColors.primary),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                );
+              },
+            );
+          },
         ),
         16.ph,
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: List.generate(
             4,
-            (index) => InkWell(
+                (index) => InkWell(
               onTap: () => Navigator.pushNamed(
                 arguments: 1,
                 context,
@@ -107,15 +206,15 @@ class _HomePageState extends State<HomePage> {
                       fit: BoxFit.scaleDown,
                       colorFilter: index != 0
                           ? ColorFilter.mode(
-                              MainColors.primary,
-                              BlendMode.srcIn,
-                            )
+                        MainColors.primary,
+                        BlendMode.srcIn,
+                      )
                           : null,
                     ),
                   ),
                   8.ph,
                   Text(
-                    textList[index],
+                    textList(context)[index], // يجب ترجمة هذه النصوص في dummy_data.dart
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
                       color: MainColors.onPrimary,
@@ -155,18 +254,18 @@ class _HomePageState extends State<HomePage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "جدول المحاضرات",
+                            lang.lectureSchedule, // استخدام المتغير lang
                             style: MainTextStyle.boldTextStyle(fontSize: 14),
                           ),
                           Text(
-                            "عرض الكل",
+                            lang.viewAll, // استخدام المتغير lang
                             style: MainTextStyle.boldTextStyle(fontSize: 12),
                           ),
                         ],
                       ),
                     ),
                     12.ph,
-                    _buildSessionsList(state, cubit),
+                    _buildSessionsList(state, cubit, lang), // تمرير متغير lang
                   ],
                 ),
               );
@@ -177,7 +276,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _buildSessionsList(HomePageState state, HomePageCubit cubit) {
+  Widget _buildSessionsList(HomePageState state, HomePageCubit cubit, dynamic lang) {
     if (state is GetSessionsLoadingState) {
       return const LectureTimeTableShimmer();
     }
@@ -224,7 +323,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                   8.pw,
                   Text(
-                    "جاري تحميل المزيد...",
+                    lang.loadingMore, // استخدام المتغير lang
                     style: MainTextStyle.regularTextStyle(fontSize: 12),
                   ),
                 ],
@@ -238,7 +337,7 @@ class _HomePageState extends State<HomePage> {
               child: TextButton(
                 onPressed: () => cubit.loadMoreSessions(),
                 child: Text(
-                  "تحميل المزيد",
+                  lang.loadMore, // استخدام المتغير lang
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
                     color: Theme.of(context).primaryColor,
@@ -267,7 +366,7 @@ class _HomePageState extends State<HomePage> {
             ElevatedButton(
               onPressed: () => cubit.refreshSessions(),
               child: Text(
-                "إعادة المحاولة",
+                lang.tryAgain, // استخدام المتغير lang
                 style: MainTextStyle.boldTextStyle(fontSize: 12),
               ),
             ),

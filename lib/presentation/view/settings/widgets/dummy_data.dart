@@ -1,5 +1,7 @@
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:flutter/cupertino.dart';
 
 List<String> settingsScreensPaths = [
   RoutePaths.accountDataPath,
@@ -13,8 +15,6 @@ List<String> settingsScreensPaths = [
   RoutePaths.changePassword,
 ];
 
-
-
 class SettingItemModel {
   final String icon;
   final String label;
@@ -22,14 +22,17 @@ class SettingItemModel {
   SettingItemModel({required this.icon, required this.label});
 }
 
-List<SettingItemModel> settingsItemsList = [
-  SettingItemModel(icon: MyImages.drawerProfile, label: "معلومات الحساب"),
-  SettingItemModel(icon: MyImages.walletMinus, label: "المواعيد"),
-  SettingItemModel(icon: MyImages.addingSquare, label: "إضافة روابط"),
-  SettingItemModel(icon: MyImages.walletMinus, label: "طلبات الغاء المحاضرة"),
-  SettingItemModel(icon: MyImages.walletMinus, label: "المعاملات المالية"),
-  SettingItemModel(icon: MyImages.walletMinus, label: "الاشعارات"),
-  SettingItemModel(icon: MyImages.walletMinus, label: "الاعدادات"),
-  SettingItemModel(icon: MyImages.walletMinus, label: "عن التطبيق"),
-  SettingItemModel(icon: MyImages.walletMinus, label: "تغيير كلمة المرور"),
-];
+List<SettingItemModel> settingsItemsList(BuildContext context) {
+  final lang = context.loc!;
+  return [
+    SettingItemModel(icon: MyImages.drawerProfile, label: lang.accountInformation),
+    SettingItemModel(icon: MyImages.walletMinus, label: lang.schedule),
+    SettingItemModel(icon: MyImages.addingSquare, label: lang.addLinks),
+    SettingItemModel(icon: MyImages.walletMinus, label: lang.lectureCancellationRequests),
+    SettingItemModel(icon: MyImages.walletMinus, label: lang.financialTransactions),
+    SettingItemModel(icon: MyImages.walletMinus, label: lang.notifications),
+    SettingItemModel(icon: MyImages.walletMinus, label: lang.settings),
+    SettingItemModel(icon: MyImages.walletMinus, label: lang.aboutApp),
+    SettingItemModel(icon: MyImages.walletMinus, label: lang.changePassword),
+  ];
+}

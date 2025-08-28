@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/custom_animation.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/notes_item.dart';
@@ -30,6 +31,7 @@ class NotesBodyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     // final notes = model.data ?? [];
 
     if (listLength == 0) {
@@ -42,7 +44,7 @@ class NotesBodyWidget extends StatelessWidget {
           ),
           Center(
             child: Text(
-              "لا يوجد ملاحظات",
+              lang.noNotes,
               style: MainTextStyle.boldTextStyle(fontSize: 16).copyWith(
                 color: MainColors.onPrimary,
               ),

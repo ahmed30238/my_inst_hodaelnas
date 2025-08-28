@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/component/show_fullscreen_image_view.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -9,17 +10,18 @@ import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-Widget buildAttachments(
-  List<String> attachments, {
+Widget buildAttachments(List<String> attachments, {
   required TestsAndDeliveryCubit cubit,
   required String title,
+  required BuildContext context,
 }) {
+  var lang = context.loc!;
   if (attachments.isEmpty || attachments.first.isEmpty) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "لا توجد مرفقات",
+          lang.noAttachments,
           style: MainTextStyle.regularTextStyle(
             fontSize: 12,
             color: MainColors.onSurfaceSecondary,
@@ -46,13 +48,14 @@ Widget buildAttachments(
                 .any((ext) => file.toLowerCase().endsWith(ext));
 
             return GestureDetector(
-              onTap: () => handleAttachmentTap(
-                fileUrl: file,
-                cubit: cubit,
-                context: context,
-                fileType: isPdf ? "pdf" : "image",
-                title: title,
-              ),
+              onTap: () =>
+                  handleAttachmentTap(
+                    fileUrl: file,
+                    cubit: cubit,
+                    context: context,
+                    fileType: isPdf ? "pdf" : "image",
+                    title: title,
+                  ),
               child: Stack(
                 alignment: Alignment.topRight,
                 children: [
@@ -80,34 +83,39 @@ Widget buildAttachments(
                           ),
                           4.ph,
                           Text(
-                            "ملف PDF",
+                           lang.pdfFile,
                             style: MainTextStyle.regularTextStyle(fontSize: 10),
                           ),
-                        ] else if (isImage) ...[
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8.r),
-                            child: AvatarImage(
-                              imageUrl: file,
-                              width: 100.w,
-                              height: 80.h,
+                        ] else
+                          if (isImage) ...[
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(8.r),
+                              child: AvatarImage(
+                                imageUrl: file,
+                                width: 100.w,
+                                height: 80.h,
+                              ),
                             ),
-                          ),
-                        ] else ...[
-                          Icon(
-                            Icons.insert_drive_file,
-                            size: 40.sp,
-                            color: Colors.blue,
-                          ),
-                          4.ph,
-                          Text(
-                            "ملف",
-                            style: MainTextStyle.regularTextStyle(fontSize: 10),
-                          ),
-                        ],
+                          ] else
+                            ...[
+                              Icon(
+                                Icons.insert_drive_file,
+                                size: 40.sp,
+                                color: Colors.blue,
+                              ),
+                              4.ph,
+                              Text(
+                               lang.file,
+                                style: MainTextStyle.regularTextStyle(
+                                    fontSize: 10),
+                              ),
+                            ],
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 4.w),
                           child: Text(
-                            file.split('/').last,
+                            file
+                                .split('/')
+                                .last,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: MainTextStyle.regularTextStyle(

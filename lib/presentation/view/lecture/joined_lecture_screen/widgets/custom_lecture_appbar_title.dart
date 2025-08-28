@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/texted_container.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -13,6 +14,8 @@ class CustomLectureAppbarTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -21,7 +24,7 @@ class CustomLectureAppbarTitle extends StatelessWidget {
         ),
         4.pw,
         TextedContainer(
-          text: "live",
+          text: lang.live,
           containerColor: MainColors.onError,
           width: 63.w,
           height: 24.h,

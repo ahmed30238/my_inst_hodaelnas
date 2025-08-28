@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/domain/entities/get_cancelation_requests_entities.dart';
 import 'package:eazifly/domain/use_cases/get_cancelation_requests_usecase.dart';
@@ -64,7 +66,7 @@ class CancelationRequestsCubit extends Cubit<CancelationRequestsState> {
                   .toList() ??
               [],
         );
-        print("approved length${approvedCancelledSessions.length}");
+        log("approved length${approvedCancelledSessions.length}");
         declindedCancelledSessions.addAll(
           data.data
                   ?.where(
@@ -81,8 +83,8 @@ class CancelationRequestsCubit extends Cubit<CancelationRequestsState> {
                   .toList() ??
               [],
         );
-        print("pending length${pendingCancelledSessions.length}");
-        print("all length${data.data?.length}");
+        log("pending length${pendingCancelledSessions.length}");
+        log("all length${data.data?.length}");
 
         emit(GetCancelationRequestsSuccessState());
       },

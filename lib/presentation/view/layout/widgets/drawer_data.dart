@@ -1,3 +1,4 @@
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -18,45 +19,63 @@ var managementRoutePaths = [
   RoutePaths.layoutPath,
   RoutePaths.layoutPath,
 ];
-
-List<DrawerListTileModel> darawerManagementItemList = [
-  DrawerListTileModel(
-    iconWidget: SvgPicture.asset(
-      MyImages.drawerBag,
-      colorFilter:
-          ColorFilter.mode(MainColors.onSecondary, BlendMode.srcIn),
+List<DrawerListTileModel> darawerManagementItemList(BuildContext context) {
+  final lang = context.loc!;
+  return [
+    DrawerListTileModel(
+      iconWidget: SvgPicture.asset(
+        MyImages.drawerBag,
+        colorFilter: ColorFilter.mode(MainColors.onSecondary, BlendMode.srcIn),
+      ),
+      lables: lang.programs,
     ),
-    lables: "البرامج",
-  ),
-  DrawerListTileModel(
+    DrawerListTileModel(
       iconWidget: SvgPicture.asset(
         MyImages.drawerProfile2User,
-        colorFilter:
-            ColorFilter.mode(MainColors.onSecondary, BlendMode.srcIn),
+        colorFilter: ColorFilter.mode(MainColors.onSecondary, BlendMode.srcIn),
       ),
-      lables: "الطلاب"),
-  DrawerListTileModel(
+      lables: lang.students,
+    ),
+    DrawerListTileModel(
       iconWidget: SvgPicture.asset(MyImages.drawerBook),
-      lables: "الإختبارات و التسليمات"),
-  DrawerListTileModel(
-      iconWidget: SvgPicture.asset(MyImages.drawerComm), lables: "مجتمعنا"),
-];
-List<DrawerListTileModel> darawerControlList = [
-  DrawerListTileModel(
+      lables: lang.examsAssignments,
+    ),
+    DrawerListTileModel(
+      iconWidget: SvgPicture.asset(MyImages.drawerComm),
+      lables: lang.community,
+    ),
+  ];
+}
+
+List<DrawerListTileModel> darawerControlList(BuildContext context) {
+  final lang = context.loc!;
+  return [
+    DrawerListTileModel(
       iconWidget: SvgPicture.asset(MyImages.drawerCalender),
-      lables: "المواعيد"),
-  DrawerListTileModel(
+      lables: lang.schedule,
+    ),
+    DrawerListTileModel(
       iconWidget: SvgPicture.asset(MyImages.drawerStatusUp),
-      lables: "الإحصائيات"),
-  DrawerListTileModel(
-    iconWidget: SvgPicture.asset(MyImages.drawerImprove),
-    lables: "تحسين",
-  ),
-];
-List<DrawerListTileModel> personalPanelList = [
-  DrawerListTileModel(
-      iconWidget: SvgPicture.asset(MyImages.drawerSett), lables: "الإعدادات"),
-  DrawerListTileModel(
+      lables: lang.statistics,
+    ),
+    DrawerListTileModel(
+      iconWidget: SvgPicture.asset(MyImages.drawerImprove),
+      lables: lang.improvement,
+    ),
+  ];
+}
+
+List<DrawerListTileModel> personalPanelList(BuildContext context) {
+  final lang = context.loc!;
+  return [
+    DrawerListTileModel(
+      iconWidget: SvgPicture.asset(MyImages.drawerSett),
+      lables: lang.settings,
+    ),
+    DrawerListTileModel(
       iconWidget: SvgPicture.asset(MyImages.drawerProfile),
-      lables: "بيانات الحساب"),
-];
+      lables: lang.accountInformation,
+    ),
+  ];
+}
+

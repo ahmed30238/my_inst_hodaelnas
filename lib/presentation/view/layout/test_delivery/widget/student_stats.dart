@@ -48,7 +48,7 @@ class StudentStats extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     Text(
-                      titleText ?? dataList[index].evaluationTitle,
+                      titleText ?? dataList(context)[index].evaluationTitle,
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 12,
                         color: MainColors.onSurfaceSecondary,
@@ -56,7 +56,7 @@ class StudentStats extends StatelessWidget {
                     ),
                     downSideWidget ??
                         Text(
-                          dataList[index].percentage,
+                          dataList(context)[index].percentage,
                           style: MainTextStyle.boldTextStyle(
                             fontSize: 12,
                             color: index == 2

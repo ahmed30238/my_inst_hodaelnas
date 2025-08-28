@@ -5,6 +5,7 @@ import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/component/under_list_container_btn.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -70,6 +71,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!; // إضافة متغير lang
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight.h),
@@ -78,8 +80,8 @@ class _StudentDataScreenState extends State<StudentDataScreen>
             var user = cubit.userProfileEntities?.data?.user;
             return CustomAppBar(
               mainTitle:
-                  user != null ? "${user.firstName} ${user.lastName}" : "",
-              leadingText: "الطلاب",
+              user != null ? "${user.firstName} ${user.lastName}" : "",
+              leadingText: lang.students, // استخدام المتغير lang
               isCenterTitle: true,
               customAction: [
                 InkWell(
@@ -108,12 +110,12 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                     return cubit.getUserProfileLoader
                         ? const CircularProgressIndicator.adaptive().center()
                         : AvatarImage(
-                            width: 100.w,
-                            height: 100.h,
-                            imageUrl: user?.image ?? "",
-                            shape: BoxShape.circle,
-                            fit: BoxFit.contain,
-                          );
+                      width: 100.w,
+                      height: 100.h,
+                      imageUrl: user?.image ?? "",
+                      shape: BoxShape.circle,
+                      fit: BoxFit.contain,
+                    );
                   },
                 ),
                 const RowTexts(staticData: true),
@@ -174,7 +176,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
               var chatId = cubit.studentsEntities?.data
                   ?.firstWhere(
                     (element) => element.student?.id == widget.userId,
-                  )
+              )
                   .student
                   ?.chatId;
               log("chat id is $chatId");
@@ -192,8 +194,12 @@ class _StudentDataScreenState extends State<StudentDataScreen>
 }
 
 class _StudentTabViews extends StatelessWidget {
+
+  const _StudentTabViews();
+
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
     final cubit = StudentsCubit.get(context);
 
     final currentIndex = cubit.controller?.index ?? 0;
@@ -207,65 +213,65 @@ class _StudentTabViews extends StatelessWidget {
         return cubit.getSessionsLoader
             ? const LectureTimeTableShimmer()
             : TimeTable(
-                model: cubit.getUserSessionsEntities!, separatorPadding: 8.h);
+            model: cubit.getUserSessionsEntities!, separatorPadding: 8.h);
       case 2:
         return cubit.getQuizzesLoader
             ? const ExamBodyShimmerList()
             : GestureDetector(
-                onTap: () => Navigator.pushNamed(
-                    context, RoutePaths.examViewPath, arguments: {
-                  "quizId": cubit.getUserQuizzesEntities?.data?.first.id
-                }),
-                child: ExamBodyWidget(
-                  listLength: cubit.getUserQuizzesEntities?.data?.length ?? 0,
-                  state: (cubit.getUserQuizzesEntities?.data
-                          ?.map((e) => e.level ?? "")
-                          .toList() ??
-                      []),
-                  subTitle: (cubit.getUserQuizzesEntities?.data
-                          ?.map((e) => e.level ?? "")
-                          .toList() ??
-                      []),
-                  title: (cubit.getUserQuizzesEntities?.data
-                          ?.map((e) => e.title ?? "not yet")
-                          .toList() ??
-                      []),
+          onTap: () => Navigator.pushNamed(
+              context, RoutePaths.examViewPath, arguments: {
+            "quizId": cubit.getUserQuizzesEntities?.data?.first.id
+          }),
+          child: ExamBodyWidget(
+            listLength: cubit.getUserQuizzesEntities?.data?.length ?? 0,
+            state: (cubit.getUserQuizzesEntities?.data
+                ?.map((e) => e.level ?? "")
+                .toList() ??
+                []),
+            subTitle: (cubit.getUserQuizzesEntities?.data
+                ?.map((e) => e.level ?? "")
+                .toList() ??
+                []),
+            title: (cubit.getUserQuizzesEntities?.data
+                ?.map((e) => e.title ?? "") // استخدام المتغير lang
+                .toList() ??
+                []),
 
-                  // model: cubit.getUserQuizzesEntities!
-                ),
-              );
+            // model: cubit.getUserQuizzesEntities!
+          ),
+        );
       case 3:
         return cubit.getAssignmentLoader
             ? const AssignmentsShimmerList()
             : DeliveriesBodyWidget(
-                listLength:
-                    cubit.getStudentAssignmentEntities?.data?.length ?? 0,
-                title: cubit.getStudentAssignmentEntities?.data
-                        ?.map((e) => e.title?.toString() ?? "بدون عنوان")
-                        .toList() ??
-                    [],
-                subTitle: cubit.getStudentAssignmentEntities?.data
-                        ?.map((e) => e.text?.toString() ?? "بدون وصف")
-                        .toList() ??
-                    [],
-                hasNote: cubit.getStudentAssignmentEntities?.data
-                        ?.map((e) => false)
-                        .toList() ??
-                    [],
-              );
+          listLength:
+          cubit.getStudentAssignmentEntities?.data?.length ?? 0,
+          title: cubit.getStudentAssignmentEntities?.data
+              ?.map((e) => e.title?.toString() ?? "") // استخدام المتغير lang
+              .toList() ??
+              [],
+          subTitle: cubit.getStudentAssignmentEntities?.data
+              ?.map((e) => e.text?.toString() ?? "") // استخدام المتغير lang
+              .toList() ??
+              [],
+          hasNote: cubit.getStudentAssignmentEntities?.data
+              ?.map((e) => false)
+              .toList() ??
+              [],
+        );
       case 4:
         var title = cubit.getUserReportsEntity?.data
-                ?.map(
-                  (e) =>
-                      "تقرير للطالب ${e.reportForName} من المعلم ${e.reportMakerName}",
-                )
-                .toList() ??
+            ?.map(
+              (e) =>
+          "${lang.reportForStudent} ${e.reportForName} ${lang.fromTeacher} ${e.reportMakerName}", // استخدام المتغير lang
+        )
+            .toList() ??
             [];
 
         var date = cubit.getUserReportsEntity?.data
-                ?.map((e) =>
-                    formatDate(e.createdAt ?? DateTime.now()).substring(0, 11))
-                .toList() ??
+            ?.map((e) =>
+            formatDate(e.createdAt ?? DateTime.now()).substring(0, 11))
+            .toList() ??
             [];
 
         return ReportBody(
@@ -278,28 +284,28 @@ class _StudentTabViews extends StatelessWidget {
         return cubit.getFeedbackLoader
             ? const NoteShimmerList()
             : NotesBodyWidget(
-                date: (cubit.getUserFeedbackEntities?.data
-                        ?.map(
-                          (e) => formatDate(e.date ?? DateTime.now())
-                              .substring(0, 11),
-                        )
-                        .toList() ??
-                    []),
-                feedback: (cubit.getUserFeedbackEntities?.data
-                        ?.map((e) => e.feedback ?? "")
-                        .toList() ??
-                    []),
-                instructor: (cubit.getUserFeedbackEntities?.data
-                        ?.map((e) => e.instructor ?? "")
-                        .toList() ??
-                    []),
-                listLength: cubit.getUserFeedbackEntities?.data?.length ?? 0,
-                isReadList: cubit.isReadNote,
-                onTap: (index) => cubit.makeFeedbackRead(index),
-              );
+          date: (cubit.getUserFeedbackEntities?.data
+              ?.map(
+                (e) => formatDate(e.date ?? DateTime.now())
+                .substring(0, 11),
+          )
+              .toList() ??
+              []),
+          feedback: (cubit.getUserFeedbackEntities?.data
+              ?.map((e) => e.feedback ?? "")
+              .toList() ??
+              []),
+          instructor: (cubit.getUserFeedbackEntities?.data
+              ?.map((e) => e.instructor ?? "")
+              .toList() ??
+              []),
+          listLength: cubit.getUserFeedbackEntities?.data?.length ?? 0,
+          isReadList: cubit.isReadNote,
+          onTap: (index) => cubit.makeFeedbackRead(index),
+        );
       default:
         return Text(
-          "حدث خطأ",
+          lang.errorOccurred, // استخدام المتغير lang
           style: MainTextStyle.boldTextStyle(
             fontSize: 14,
             color: MainColors.onError,
@@ -320,10 +326,10 @@ class _StudentTabs extends StatelessWidget {
       controller: cubit.controller!,
       tabs: List.generate(
         cubit.tabs.length,
-        (index) {
+            (index) {
           final isSelected = cubit.controller?.index == index;
           return Text(
-            cubit.tabs[index],
+            cubit.tabs[index], // يجب ترجمة هذه النصوص في StudentsCubit
             style: MainTextStyle.boldTextStyle(
               fontSize: 12,
               color: isSelected

@@ -21,18 +21,18 @@ class DeliveriesBodyWidgetTrailing extends StatelessWidget {
       children: [
         isDelivered
             ? Row(
-                children: [
-                  const Icon(
-                    Icons.star,
-                    color: Colors.yellow,
-                  ),
-                  4.pw,
-                  Text(
-                    " 10 / 9 ",
-                    style: MainTextStyle.boldTextStyle(fontSize: 14),
-                  ),
-                ],
-              )
+          children: [
+            const Icon(
+              Icons.star,
+              color: Colors.yellow,
+            ),
+            4.pw,
+            Text(
+              " 10 / 9 ",
+              style: MainTextStyle.boldTextStyle(fontSize: 14),
+            ),
+          ],
+        )
             : 0.ph,
         4.ph,
         TextedContainer(

@@ -47,7 +47,7 @@ class BottomSheetMessageTypeRow extends StatelessWidget {
             ],
           ),
           Switch.adaptive(
-            activeColor: MainColors.success,
+            activeThumbColor: MainColors.success,
             inactiveThumbColor: MainColors.onSurfaceSecondary,
             value: switchValue,
             onChanged: onChange,

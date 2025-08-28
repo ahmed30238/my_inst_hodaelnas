@@ -1,3 +1,6 @@
+import 'dart:developer';
+
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
@@ -36,13 +39,14 @@ class _TestScreenState extends State<TestScreen> {
   void _onScroll() {
     if (_scrollController.position.pixels >=
         _scrollController.position.maxScrollExtent - 200) {
-      print("🔽 Tests scroll detected pagination trigger");
+      log("🔽 Tests scroll detected pagination trigger");
       TestsAndDeliveryCubit.get(context).loadMoreQuizzes();
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     TestsAndDeliveryCubit cubit = TestsAndDeliveryCubit.get(context);
 
     return BlocBuilder(
@@ -68,7 +72,7 @@ class _TestScreenState extends State<TestScreen> {
                 Text(state.errorMessage),
                 ElevatedButton(
                   onPressed: () => cubit.refreshQuizzes(),
-                  child: const Text('إعادة المحاولة'),
+                  child: Text(lang.retry),
                 ),
               ],
             ),
@@ -76,8 +80,41 @@ class _TestScreenState extends State<TestScreen> {
         }
 
         if (cubit.allQuizzes.isEmpty && !cubit.getQuizzesLoader) {
-          return const Center(
-            child: Text('لا توجد اختبارات متاحة'),
+          return SizedBox(
+            height: 400.h,
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.quiz_outlined,
+                    size: 64.sp,
+                    color: Colors.grey.shade400,
+                  ),
+                  16.ph,
+                  Text(
+                    lang.noExams,
+                    style: TextStyle(
+                      fontSize: 18.sp,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.grey.shade700,
+                    ),
+                  ),
+
+                  24.ph,
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      cubit.getHomeQuizzes();
+                    },
+                    icon: Icon(Icons.refresh, size: 18.sp),
+                    label: Text(lang.updated, style: TextStyle(fontSize: 16.sp)),
+                    style: ElevatedButton.styleFrom(
+                      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           );
         }
 
@@ -90,7 +127,6 @@ class _TestScreenState extends State<TestScreen> {
             shrinkWrap: true,
             physics: const BouncingScrollPhysics(),
             itemBuilder: (context, index) {
-              // عرض العناصر العادية
               if (index < cubit.allQuizzes.length) {
                 var finishedStudentList = cubit.allQuizzes[index].students
                     ?.where(
@@ -126,7 +162,6 @@ class _TestScreenState extends State<TestScreen> {
                   ),
                 );
               }
-              // عرض Loading indicator في النهاية
               else if (cubit.isLoadingMore) {
                 return const Padding(
                   padding: EdgeInsets.all(16.0),
@@ -135,7 +170,6 @@ class _TestScreenState extends State<TestScreen> {
                   ),
                 );
               }
-              // في حالة عدم وجود المزيد من البيانات
               else {
                 return const SizedBox.shrink();
               }

@@ -1,3 +1,4 @@
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
@@ -13,10 +14,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LayoutCubit extends Cubit<LayoutState> {
   LayoutCubit() : super(LayoutInitial());
+
   static LayoutCubit get(context) => BlocProvider.of(context);
 
   int tapCounter = 0;
   int index = 0;
+
   void changeIndex(int inx) {
     index = inx;
     // incrementTapCounter();
@@ -37,28 +40,18 @@ class LayoutCubit extends Cubit<LayoutState> {
     ),
     const OurCommunity(),
     BlocProvider(
-      create: (context) => AppointmentsCubit(
-        getMySessionsUsecase: sl(),
-      ),
+      create: (context) => AppointmentsCubit(getMySessionsUsecase: sl()),
       child: const AppointmentView(),
-    )
-  ];
-  var bottomNavigationBarItem = [
-    BottomNavBarItemModel(
-      icon: MyImages.unFilledHome,
-      label: "الرئيسة",
-    ),
-    BottomNavBarItemModel(
-      icon: MyImages.bookTest,
-      label: "الإختبارات",
-    ),
-    BottomNavBarItemModel(
-      icon: MyImages.community,
-      label: "مجتمعنا",
-    ),
-    BottomNavBarItemModel(
-      icon: MyImages.calender,
-      label: "المواعيد",
     ),
   ];
+
+  List<BottomNavBarItemModel> bottomNavigationBarItem(BuildContext context) {
+    final lang = context.loc!;
+    return [
+      BottomNavBarItemModel(icon: MyImages.unFilledHome, label: lang.main),
+      BottomNavBarItemModel(icon: MyImages.bookTest, label: lang.exams),
+      BottomNavBarItemModel(icon: MyImages.community, label: lang.community),
+      BottomNavBarItemModel(icon: MyImages.calender, label: lang.schedule),
+    ];
+  }
 }

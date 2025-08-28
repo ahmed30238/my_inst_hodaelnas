@@ -12,6 +12,7 @@ import 'package:eazifly/presentation/view/lecture/widgets/student_change_item.da
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:eazifly/core/extensions/context.dart';
 
 class ShowUsersQuizAnswers extends StatefulWidget {
   final int quizId;
@@ -41,10 +42,11 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     return Scaffold(
       appBar: CustomAppBar(
         mainTitle: widget.quizTitle,
-        leadingText: "عودة",
+        leadingText: lang.back,
         isCenterTitle: true,
         onLeadinTap: () => back(context),
       ),
@@ -59,7 +61,7 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
                 return Expanded(
                   child: Center(
                     child: Text(
-                      'لا يوجد طلاب لهذا متاحة',
+                      lang.noStudentsAvailable,
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 14,
                         color: MainColors.primary,
@@ -90,7 +92,7 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
                           child: Align(
                             alignment: Alignment.centerRight,
                             child: Text(
-                              "الأسئلة والإجابات",
+                              lang.questionsAndAnswers,
                               style: MainTextStyle.boldTextStyle(fontSize: 14),
                             ),
                           ),
@@ -114,7 +116,7 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
                               return Expanded(
                                 child: Center(
                                   child: Text(
-                                    "لم يدخل الطالب الامتحان بعد",
+                                    lang.studentDidNotTakeExam,
                                     style: MainTextStyle.boldTextStyle(
                                       fontSize: 14,
                                       color: MainColors.primary,

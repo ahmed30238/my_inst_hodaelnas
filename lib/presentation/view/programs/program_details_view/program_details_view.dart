@@ -1,5 +1,6 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -41,6 +42,7 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
@@ -48,7 +50,7 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
           bloc: cubit,
           builder: (context, state) => CustomAppBar(
             mainTitle: cubit.getProgramDetailsEntities?.data?.title ?? "",
-            leadingText: "البرامج",
+            leadingText: lang.programs,
             isCenterTitle: true,
             leadingIcon: Icons.arrow_back_ios,
             onLeadinTap: () => Navigator.pop(context),
@@ -72,11 +74,11 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
               return CustomTabBar(
                 controller: cubit.controller,
                 tabs: List.generate(
-                  cubit.tabs.length,
+                  cubit.tabs(context).length,
                   (index) {
                     bool isSelected = index == cubit.controller.index;
                     return Text(
-                      cubit.tabs[index],
+                      cubit.tabs(context)[index],
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 12,
                         color: isSelected

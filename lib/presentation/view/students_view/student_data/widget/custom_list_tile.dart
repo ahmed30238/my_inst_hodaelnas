@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/texted_container.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -39,6 +40,7 @@ class CustomListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!; // إضافة متغير lang
     return GestureDetector(
       onTap: onTap,
       child: Padding(
@@ -71,7 +73,7 @@ class CustomListTile extends StatelessWidget {
                       ),
                     if (isFavourite)
                       TextedContainer(
-                        text: "مفضل",
+                        text: lang.favorite, // استخدام المتغير lang
                         width: 46.w,
                       )
                   ],

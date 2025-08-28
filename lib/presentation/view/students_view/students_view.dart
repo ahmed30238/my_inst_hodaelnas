@@ -5,6 +5,7 @@ import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/no_data_animated_image_widget.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/suffix_menu_form_field.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
@@ -47,6 +48,7 @@ class _StudentsViewState extends State<StudentsView>
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!; // إضافة متغير lang
     var cubit = StudentsCubit.get(context);
 
     return Scaffold(
@@ -54,7 +56,7 @@ class _StudentsViewState extends State<StudentsView>
       drawer: const CustomDrawer(),
       appBar: MainAppBar(
         rightNoification: false,
-        leadingTitle: "الطلاب",
+        leadingTitle: lang.students, // استخدام المتغير lang
         onDrawerTap: () => _scaffoldKey.currentState!.openDrawer(),
         customactions: [
           InkWell(
@@ -89,7 +91,7 @@ class _StudentsViewState extends State<StudentsView>
                   ),
                   16.ph,
                   Text(
-                    "حدث خطأ في تحميل البيانات",
+                    lang.dataLoadError, // استخدام المتغير lang
                     style: TextStyle(fontSize: 16.sp),
                   ),
                   8.ph,
@@ -104,7 +106,7 @@ class _StudentsViewState extends State<StudentsView>
                   24.ph,
                   ElevatedButton(
                     onPressed: () => cubit.getMyStudents(),
-                    child: const Text("إعادة المحاولة"),
+                    child: Text(lang.retry), // استخدام المتغير lang
                   ),
                 ],
               ),
@@ -123,9 +125,9 @@ class _StudentsViewState extends State<StudentsView>
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Center(
+                Center(
                   child: NoDataAnimatedImageWidget(
-                    message: "ليس لديك طلاب مسجلين",
+                    message: lang.noRegisteredStudents, // استخدام المتغير lang
                   ),
                 ),
               ],
@@ -138,7 +140,7 @@ class _StudentsViewState extends State<StudentsView>
               15.ph,
               CustomTextFormField(
                 controller: _searchController,
-                hintText: "أكتب للبحث",
+                hintText: lang.searchHint, // استخدام المتغير lang
                 prefixIconWidget: const PrefixSearchFormField(),
                 suffixIconWidget: const SuffixMenuFormField(),
                 onChanged: (value) {
@@ -165,7 +167,7 @@ class _StudentsViewState extends State<StudentsView>
                       image: student?.image ?? "",
                       name:
                       "${student?.firstName ?? ''} ${student?.lastName ?? ''}",
-                      age: "${student?.age} عام",
+                      age: "${student?.age} ${lang.year}", // استخدام المتغير lang
                       nextAppointment: nextSession != null
                           ? "${nextSession.year}-${nextSession.month.toString().padLeft(2, '0')}-${nextSession.day.toString().padLeft(2, '0')}"
                           : "—",

@@ -5,6 +5,7 @@ import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/component/shimmer_widget.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
@@ -29,10 +30,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LectureView extends StatefulWidget {
   final int sessionId;
-  const LectureView({
-    super.key,
-    required this.sessionId,
-  });
+
+  const LectureView({super.key, required this.sessionId});
 
   @override
   State<LectureView> createState() => _LectureViewState();
@@ -41,6 +40,7 @@ class LectureView extends StatefulWidget {
 class _LectureViewState extends State<LectureView>
     with TickerProviderStateMixin {
   late LectureCubit cubit;
+
   // late StudentsCubit studentsCubit;
 
   @override
@@ -49,22 +49,23 @@ class _LectureViewState extends State<LectureView>
     // studentsCubit = StudentsCubit.get(context);
 
     cubit.initController(
-        vsync: this,
-        sessionId: widget.sessionId,
-        context: context,
-        programId: int.tryParse(
-                cubit.getSessionDetailsEntities?.data?.programId ?? "0") ??
-            0);
+      vsync: this,
+      sessionId: widget.sessionId,
+      context: context,
+      programId:
+          int.tryParse(
+            cubit.getSessionDetailsEntities?.data?.programId ?? "0",
+          ) ??
+          0,
+    );
 
     cubit.getCancelSessionReason();
 
     super.initState();
-    cubit.getSessionDetails(sessionId: widget.sessionId).then(
-      (value) {
-        cubit.fillUserId(cubit.usersList[cubit.userIndex].id ?? -1);
-        log("user id is ${cubit.usersList[cubit.userIndex].id ?? -1}");
-      },
-    );
+    cubit.getSessionDetails(sessionId: widget.sessionId).then((value) {
+      cubit.fillUserId(cubit.usersList[cubit.userIndex].id ?? -1);
+      log("user id is ${cubit.usersList[cubit.userIndex].id ?? -1}");
+    });
 
     // WidgetsBinding.instance.addPostFrameCallback(
     //   (_) {
@@ -83,7 +84,7 @@ class _LectureViewState extends State<LectureView>
           return const LectureTimeTableShimmer();
         }
         return cubit.tabsView(context)[tabIndex];
-        // return cubit.tabsView(context)[tabIndex];
+      // return cubit.tabsView(context)[tabIndex];
 
       case 2: // تاب الامتحانات من البرامج
         if (cubit.getProgramQuizzesUsingProgramIdLoader) {
@@ -116,6 +117,7 @@ class _LectureViewState extends State<LectureView>
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight.h),
@@ -126,7 +128,7 @@ class _LectureViewState extends State<LectureView>
               : CustomAppBar(
                   mainTitle:
                       cubit.getSessionDetailsEntities?.data?.programTitle ?? "",
-                  leadingText: "المواعيد",
+                  leadingText: lang.schedule,
                   isCenterTitle: true,
                   leadingCustomWidth: 80.w,
                   onLeadinTap: () => Navigator.pop(context),
@@ -146,12 +148,9 @@ class _LectureViewState extends State<LectureView>
               return LectureStats(
                 horizontalPadding: 0,
                 stdName: model?.users?.first.userName ?? "",
-                sessionDuration: "${model?.duration} دقيقة",
-                studentImage: model?.users
-                        ?.map(
-                          (e) => e.userImage ?? "",
-                        )
-                        .toList() ??
+                sessionDuration: "${model?.duration} ${lang.minutes}",
+                studentImage:
+                    model?.users?.map((e) => e.userImage ?? "").toList() ??
                     [""],
                 subscribedStudents: model?.users?.length.toString() ?? "0",
                 state: model?.status?.key ?? "",
@@ -176,30 +175,32 @@ class _LectureViewState extends State<LectureView>
                   cubit.getSessionDetailsEntities?.data?.status?.key ==
                       "started") {
                 var model = cubit.getSessionDetailsEntities?.data;
-                int duration = int.tryParse(model?.duration ?? "0") ??
+                int duration =
+                    int.tryParse(model?.duration ?? "0") ??
                     0; // مدة المحاضرة بالدقائق
-                var timeDifference =
-                    model?.sessionDatetime?.difference(DateTime.now());
+                var timeDifference = model?.sessionDatetime?.difference(
+                  DateTime.now(),
+                );
 
-                String timeMessage = "انتهت الجلسة";
+                String timeMessage = lang.sessionFinished;
 
                 if (timeDifference != null) {
                   if (timeDifference.isNegative) {
                     final minutesPassed = timeDifference.inMinutes.abs();
 
                     if (minutesPassed > duration) {
-                      timeMessage = "انتهت الجلسة";
+                      timeMessage = lang.sessionFinished;
                       log("${widget.sessionId}");
                       context.read<HomePageCubit>().changeSessionStatus(
-                            sessionId: widget.sessionId,
-                            status: "ended",
-                          );
+                        sessionId: widget.sessionId,
+                        status: "ended",
+                      );
                     } else {
                       context.read<HomePageCubit>().changeSessionStatus(
-                            sessionId: widget.sessionId,
-                            status: "started",
-                          );
-                      timeMessage = "الجلسة جارية الآن";
+                        sessionId: widget.sessionId,
+                        status: "started",
+                      );
+                      timeMessage = lang.sessionInProgress;
                     }
                   } else {
                     final totalMinutes = timeDifference.inMinutes;
@@ -209,17 +210,22 @@ class _LectureViewState extends State<LectureView>
                     final minutes = totalMinutes % 60;
 
                     if (days > 0) {
-                      timeMessage = "بعد $days يوم${days == 2 ? "ين" : ""}";
+                      timeMessage =
+                          "${lang.after} $days ${lang.day}${days == 2
+                              ? context.isArabicLanguage
+                                    ? "ين"
+                                    : ""
+                              : ""}";
                       if (remainingHours > 0) {
-                        timeMessage += " و$remainingHours س";
+                        timeMessage += " و$remainingHours ${lang.hour}";
                       }
                     } else if (totalHours > 0) {
                       timeMessage =
-                          "بعد $totalHours س${minutes > 0 ? " و$minutes ق" : ""}";
+                          "${lang.after} $totalHours ${lang.hour}${minutes > 0 ? " ${lang.and}$minutes ${lang.minute}" : ""}";
                     } else if (minutes > 0) {
-                      timeMessage = "بعد $minutes ق";
+                      timeMessage = "${lang.after} $minutes ${lang.minute}";
                     } else {
-                      timeMessage = "الآن";
+                      timeMessage = lang.now;
                     }
                   }
                 }
@@ -227,9 +233,7 @@ class _LectureViewState extends State<LectureView>
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    LectureData(
-                      remainingTimeToLecture: timeMessage,
-                    ),
+                    LectureData(remainingTimeToLecture: timeMessage),
                     16.pw,
                     LectureLink(
                       state: model?.status?.key ?? "",
@@ -250,18 +254,20 @@ class _LectureViewState extends State<LectureView>
                 return const BtnShimmer();
               }
               var model = cubit.getSessionDetailsEntities?.data;
-              bool isVisible = model?.status?.key != "finished" &&
+              bool isVisible =
+                  model?.status?.key != "finished" &&
                   model?.status?.key != "canceled";
 
               return isVisible
                   ? Padding(
                       padding: EdgeInsets.symmetric(horizontal: 15.w),
-                      child: model?.status?.key == "pending" ||
+                      child:
+                          model?.status?.key == "pending" ||
                               model?.status?.key == "started"
                           ? Row(
                               children: [
                                 CustomElevatedButton(
-                                  text: "الغاء المحاضرة",
+                                  text: lang.cancelLecture,
                                   borderColor: MainColors.primary,
                                   onPressed: () async {
                                     showModalSheet(
@@ -289,14 +295,15 @@ class _LectureViewState extends State<LectureView>
                                 12.pw,
                                 CustomElevatedButton(
                                   width: 208.w,
-                                  text: "التوجهة الي المحاضرة",
+                                  text: lang.goToLecture,
                                   onPressed: () {
                                     if (model?.status?.key == "started") {
                                       openUrl(model?.meetingUrl ?? "");
                                     } else {
                                       delightfulToast(
-                                          message: "لم يحن موعد المحاضرة بعد",
-                                          context: context);
+                                        message: lang.lectureNotStarted,
+                                        context: context,
+                                      );
                                     }
                                   },
                                   height: 42.h,
@@ -306,21 +313,24 @@ class _LectureViewState extends State<LectureView>
                               ],
                             )
                           : model?.status?.key == "ended"
-                              ? CustomElevatedButton(
-                                  text: "كتابة التقرير",
-                                  onPressed: () => Navigator.pushNamed(
-                                      context, RoutePaths.lectureReportView,
-                                      arguments: {
-                                        "programId": int.tryParse(
-                                            model?.programId ?? "0"),
-                                        "sessionId": model?.id ?? 0,
-                                        "userId": cubit.userId,
-                                      }),
-                                  height: 42.h,
-                                  color: MainColors.primary,
-                                  radius: 16.r,
-                                )
-                              : const SizedBox.shrink(),
+                          ? CustomElevatedButton(
+                              text: lang.writeReport,
+                              onPressed: () => Navigator.pushNamed(
+                                context,
+                                RoutePaths.lectureReportView,
+                                arguments: {
+                                  "programId": int.tryParse(
+                                    model?.programId ?? "0",
+                                  ),
+                                  "sessionId": model?.id ?? 0,
+                                  "userId": cubit.userId,
+                                },
+                              ),
+                              height: 42.h,
+                              color: MainColors.primary,
+                              radius: 16.r,
+                            )
+                          : const SizedBox.shrink(),
                     )
                   : const SizedBox.shrink();
             },
@@ -347,74 +357,68 @@ class _LectureViewState extends State<LectureView>
             builder: (context, state) {
               return CustomTabBar(
                 controller: cubit.controller,
-                tabs: List.generate(
-                  cubit.tabs.length,
-                  (index) {
-                    bool isSelected = cubit.controller.index == index;
-                    bool allNotesRead = StudentsCubit.get(context)
-                        .isReadNote
-                        .every((element) => element);
+                tabs: List.generate(cubit.tabs.length, (index) {
+                  bool isSelected = cubit.controller.index == index;
+                  bool allNotesRead = StudentsCubit.get(
+                    context,
+                  ).isReadNote.every((element) => element);
 
-                    bool isLoading = false;
-                    switch (index) {
-                      case 1:
-                        isLoading = cubit.getSessionsUsingProgramIdLoader;
-                        break;
-                      case 2:
-                        isLoading = cubit.getProgramQuizzesUsingProgramIdLoader;
-                        break;
-                      case 3:
-                        isLoading = cubit.getSessionAssignmentsLoader;
-                        break;
-                      case 4:
-                        isLoading = cubit.getSessionReportsLoader;
-                        break;
-                      case 5:
-                        isLoading = cubit.getFeedbackLoader;
-                        break;
-                    }
+                  bool isLoading = false;
+                  switch (index) {
+                    case 1:
+                      isLoading = cubit.getSessionsUsingProgramIdLoader;
+                      break;
+                    case 2:
+                      isLoading = cubit.getProgramQuizzesUsingProgramIdLoader;
+                      break;
+                    case 3:
+                      isLoading = cubit.getSessionAssignmentsLoader;
+                      break;
+                    case 4:
+                      isLoading = cubit.getSessionReportsLoader;
+                      break;
+                    case 5:
+                      isLoading = cubit.getFeedbackLoader;
+                      break;
+                  }
 
-                    Widget tabWidget = Text(
-                      cubit.tabs[index],
-                      style: MainTextStyle.boldTextStyle(
-                        fontSize: 12,
-                        color: isSelected
-                            ? MainColors.primary
-                            : MainColors.onSurfaceSecondary,
-                      ),
-                    );
+                  Widget tabWidget = Text(
+                    cubit.tabs[index],
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 12,
+                      color: isSelected
+                          ? MainColors.primary
+                          : MainColors.onSurfaceSecondary,
+                    ),
+                  );
 
-                    // إضافة مؤشر التحميل للتاب النشط
-                    if (isLoading && isSelected) {
-                      tabWidget = Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          SizedBox(
-                            width: 12.w,
-                            height: 12.h,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: MainColors.primary,
-                            ),
+                  // إضافة مؤشر التحميل للتاب النشط
+                  if (isLoading && isSelected) {
+                    tabWidget = Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(
+                          width: 12.w,
+                          height: 12.h,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: MainColors.primary,
                           ),
-                          8.pw,
-                          tabWidget,
-                        ],
-                      );
-                    }
+                        ),
+                        8.pw,
+                        tabWidget,
+                      ],
+                    );
+                  }
 
-                    return index == 5
-                        ? Badge(
-                            showBadge: !allNotesRead,
-                            position: BadgePosition.topEnd(
-                              top: -10.h,
-                              end: -2.w,
-                            ),
-                            child: tabWidget,
-                          )
-                        : tabWidget;
-                  },
-                ),
+                  return index == 5
+                      ? Badge(
+                          showBadge: !allNotesRead,
+                          position: BadgePosition.topEnd(top: -10.h, end: -2.w),
+                          child: tabWidget,
+                        )
+                      : tabWidget;
+                }),
               );
             },
           ),
@@ -434,16 +438,10 @@ class _LectureViewState extends State<LectureView>
 }
 
 class BtnShimmer extends StatelessWidget {
-  const BtnShimmer({
-    super.key,
-  });
+  const BtnShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 48.h,
-      width: 343.w,
-      child: const ShimmerWidget(),
-    );
+    return SizedBox(height: 48.h, width: 343.w, child: const ShimmerWidget());
   }
 }

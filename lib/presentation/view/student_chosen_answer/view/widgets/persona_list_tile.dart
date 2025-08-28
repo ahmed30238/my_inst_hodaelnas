@@ -54,12 +54,12 @@ class PersonaListTile extends StatelessWidget {
         // decoration: BoxDecoration(
         //   borderRadius: BorderRadius.circular(radius ?? 15.r),
         //   image: DecorationImage(
-        //     fit: BoxFit.cover,
-        //     image: image == null
-        //         ? const AssetImage(
-        //             MyImages.community,
-        //           )
-        //         : NetworkImage(image ?? ""),
+        //   fit: BoxFit.cover,
+        //   image: image == null
+        //       ? const AssetImage(
+        //           MyImages.community,
+        //         )
+        //       : NetworkImage(image ?? ""),
         //   ),
         // ),
       ),

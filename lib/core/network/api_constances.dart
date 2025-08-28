@@ -3,3 +3,4 @@ class ApiConstance {
   static const String apiUrl = "$baseUrl/instructor/";
   static const String baseUrl = "https://test.eazifly.com/api";
 }
+// "https://hudaelnas.eazifly.com/api"

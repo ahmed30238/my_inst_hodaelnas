@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/account_data_appbar.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -18,6 +19,7 @@ class NotificationView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!; // إضافة متغير lang
     return Scaffold(
       appBar: AccountDataAppbar(
         onTap: () => Navigator.pop(context),
@@ -59,8 +61,8 @@ class NotificationView extends StatelessWidget {
                       ],
                     ),
                     icon: MyImages.settingNotification,
-                    title: "الاشعارات",
-                    subTitle: "بيانات",
+                    title: lang.notifications, // استخدام المتغير lang
+                    subTitle: lang.data, // استخدام المتغير lang
                   ),
                 ),
               ]);
@@ -83,45 +85,46 @@ class NotificationBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!; // إضافة متغير lang
     var cubit = NotificationCubit.get(context);
     return CustomBottomSheetDesign(
         widget: BlocBuilder(
-      builder: (context, state) => ListView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        children: [
-          24.ph,
-          Align(
-              alignment: Alignment.center,
-              child: Text(
-                "نوع المراسلة",
-                style: MainTextStyle.boldTextStyle(
-                  fontSize: 14,
+          builder: (context, state) => ListView(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            children: [
+              24.ph,
+              Align(
+                  alignment: Alignment.center,
+                  child: Text(
+                    lang.messagingType, // استخدام المتغير lang
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 14,
+                    ),
+                  )),
+              20.ph,
+              Text(
+                lang.chooseSuitableMethod, // استخدام المتغير lang
+                style: MainTextStyle.mediumTextStyle(
+                  fontSize: 12,
                 ),
-              )),
-          20.ph,
-          Text(
-            "أختر الطريقة المناسبة",
-            style: MainTextStyle.mediumTextStyle(
-              fontSize: 12,
-            ),
-          ),
-          16.ph,
-          ...List.generate(
-            messageTypeList.length,
-            (index) => Padding(
-              padding: EdgeInsets.only(bottom: 8.w),
-              child: BottomSheetMessageTypeRow(
-                messageData: "بيانات",
-                messageType: messageTypeList[index],
-                onChange: index == 0 ? onSmsTap : onwhatsappTap,
-                switchValue: index == 0 ? cubit.isSms : cubit.isWhatsApp,
               ),
-            ),
+              16.ph,
+              ...List.generate(
+                messageTypeList.length,
+                    (index) => Padding(
+                  padding: EdgeInsets.only(bottom: 8.w),
+                  child: BottomSheetMessageTypeRow(
+                    messageData: lang.data, // استخدام المتغير lang
+                    messageType: messageTypeList[index],
+                    onChange: index == 0 ? onSmsTap : onwhatsappTap,
+                    switchValue: index == 0 ? cubit.isSms : cubit.isWhatsApp,
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-      bloc: cubit,
-    ));
+          bloc: cubit,
+        ));
   }
 }
 

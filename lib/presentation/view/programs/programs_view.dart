@@ -3,6 +3,7 @@ import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly/core/component/teacher_program_container.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
@@ -35,13 +36,14 @@ class _ProgramsViewState extends State<ProgramsView> {
   @override
   Widget build(BuildContext context) {
     var cubit = ProgramsCubit.get(context);
+    final lang = context.loc!;
 
     return Scaffold(
       key: _scaffoldKey,
       drawer: const CustomDrawer(),
       appBar: MainAppBar(
         rightNoification: false,
-        leadingTitle: "البرامج",
+        leadingTitle: lang.programs,
         isCentered: true,
         onDrawerTap: () => _scaffoldKey.currentState!.openDrawer(),
         customactions: [
@@ -68,7 +70,7 @@ class _ProgramsViewState extends State<ProgramsView> {
           children: [
             16.ph,
             CustomTextFormField(
-              hintText: "أكتب للبحث",
+              hintText: lang.searchHint,
               prefixIconWidget: const PrefixSearchFormField(),
               suffixIconWidget: const SuffixMenuFormField(),
               onChanged: (value) {

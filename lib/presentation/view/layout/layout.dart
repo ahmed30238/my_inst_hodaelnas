@@ -68,10 +68,11 @@ class _LayoutState extends State<Layout> {
                       bool allNotificationsRead = homeNotificationCubit.isRead
                           .every((element) => element);
                       return MainAppBar(
+                        leadingCustomWidth: 300.w,
                         rightNoification: false,
                         isCentered: false,
                         // showBadge: ,
-                        leadingTitle: appBarModel[cubit.index].mainTitle,
+                        leadingTitle: appBarModel(context)[cubit.index].mainTitle,
                         customactions: [
                           9.pw,
                           InkWell(

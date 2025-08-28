@@ -1,3 +1,4 @@
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -15,6 +16,7 @@ class TestAndDeliveryTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 16.w),
       clipBehavior: Clip.antiAliasWithSaveLayer,
@@ -43,7 +45,7 @@ class TestAndDeliveryTabBar extends StatelessWidget {
         ),
         tabs: [
           Text(
-            "الاختبارات",
+            lang.exams,
             style: MainTextStyle.boldTextStyle(
               fontSize: 15,
               color: cubit.controller.index == 0
@@ -52,7 +54,7 @@ class TestAndDeliveryTabBar extends StatelessWidget {
             ),
           ),
           Text(
-            "التسليمات",
+            lang.assignments,
             style: MainTextStyle.boldTextStyle(
               fontSize: 15,
               color: cubit.controller.index == 1

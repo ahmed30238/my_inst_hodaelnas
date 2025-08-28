@@ -37,11 +37,11 @@ class DetailsRowWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                   StudentTitle(
+                  StudentTitle(
                     image: image,
                     name: name,
                     age: age,
-                   ),
+                  ),
                   SizedBox(
                     width: 110.w,
                     child: Text(

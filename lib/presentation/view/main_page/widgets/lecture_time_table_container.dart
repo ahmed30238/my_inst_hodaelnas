@@ -95,11 +95,11 @@ class LectureTimeTableContainer extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: List.generate(
-                    lecturetextList.length,
+                    lectureTextList(context).length,
                     (index) => Column(
                       children: [
                         Text(
-                          lecturetextList[index],
+                          lectureTextList(context)[index],
                           style: MainTextStyle.boldTextStyle(
                             fontSize: 11,
                             color: MainColors.onSurfaceSecondary,

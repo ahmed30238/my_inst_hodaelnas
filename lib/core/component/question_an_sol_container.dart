@@ -1,6 +1,7 @@
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/texted_container.dart';
 import 'package:eazifly/core/component/voice_message_widget.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -35,6 +36,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       height: 435.h,
@@ -54,7 +56,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "نص التسليم",
+                    lang.deliveryText,
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
                       color: MainColors.primary,
@@ -81,7 +83,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
             Align(
               alignment: Alignment.centerRight,
               child: Text(
-                "إجابة الطالب",
+                lang.studentAnswer,
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 12,
                   color: MainColors.onSurfaceSecondary,
@@ -95,7 +97,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
             ),
             8.ph,
             Text(
-              "مرفقات الطالب",
+              lang.studentAttachments,
               style: MainTextStyle.boldTextStyle(
                 fontSize: 12,
                 color: MainColors.onSurfaceSecondary,
@@ -105,7 +107,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
             buildAttachments(
               attachements,
               cubit: cubit,
-              title: question,
+              title: question, context: context,
             ),
             16.ph,
             if (studentVoiceNote != null)
@@ -139,7 +141,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
                   ),
                   8.pw,
                   Text(
-                    "تقييم الاجابة",
+                    lang.answerEvaluation,
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
                       color: MainColors.onSecondary,

@@ -62,7 +62,7 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
       dayIndex: dayIndex,
       startTime: timeSlots[startTimeIndex + 2],
       endTime: timeSlots[startTimeIndex + 4],
-      isditable: isEditable,
+      isEditable: isEditable,
     );
 
     if (dayIndex >= 0 && dayIndex < 7) {

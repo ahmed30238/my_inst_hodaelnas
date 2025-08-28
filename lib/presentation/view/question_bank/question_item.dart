@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -27,6 +28,7 @@ class QuestionTitleItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
     return Row(
       children: [
         SvgPicture.asset(
@@ -38,7 +40,7 @@ class QuestionTitleItem extends StatelessWidget {
         ),
         8.pw,
         Text(
-          "السؤال$questionNumber",
+          "${lang.question}$questionNumber",
           style: MainTextStyle.boldTextStyle(
             color: MainColors.primary,
             fontSize: 12,

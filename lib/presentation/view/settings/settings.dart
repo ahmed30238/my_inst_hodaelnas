@@ -2,6 +2,7 @@ import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -22,13 +23,14 @@ class SettingsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
     return Scaffold(
       key: _scaffoldKey,
       drawer: const CustomDrawer(),
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         onLeadinTap: () => _scaffoldKey.currentState!.openDrawer(),
-        mainTitle: "الإعدادات",
+        mainTitle: lang.settings,
         mainTitleFontSize: 18,
         leadingText: "",
         customLeading: Padding(
@@ -47,8 +49,8 @@ class SettingsView extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         children: [
           6.ph,
-          const CustomTextFormField(
-            hintText: "أكتب للبحث",
+           CustomTextFormField(
+            hintText: lang.searchHint,
             prefixIconWidget: PrefixSearchFormField(),
           ),
           20.ph,
@@ -65,7 +67,7 @@ class SettingsView extends StatelessWidget {
           ),
           24.ph,
           ...List.generate(
-            settingsItemsList.length,
+            settingsItemsList(context).length,
             (index) => InkWell(
               onTap: index == 5
                   ? () {}
@@ -78,7 +80,7 @@ class SettingsView extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.only(bottom: 4.h),
                 child: SettingItemWidget(
-                  model: settingsItemsList[index],
+                  model: settingsItemsList(context)[index],
                 ),
               ),
             ),

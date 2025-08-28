@@ -1,3 +1,4 @@
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
@@ -22,6 +23,7 @@ class LectureLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
     return Container(
       width: width ?? 127.w,
       height: 80.h,
@@ -35,7 +37,7 @@ class LectureLink extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 24.r),
             child: Text(
-              "الرابط",
+              lang.link,
               style: MainTextStyle.boldTextStyle(
                 fontSize: 12,
                 color: MainColors.onSurfaceSecondary,
@@ -65,12 +67,12 @@ class LectureLink extends StatelessWidget {
                         if (state == "started") {
                           openUrl(url!);
                         } else {
-                          delightfulToast(message: "لم يحن موعد المحاضرة بعد", context: context);
+                          delightfulToast(message: lang.lectureNotStarted, context: context);
                         }
                       }
                     : () {},
                 child: Text(
-                  "Zoom Link",
+                  lang.viaZoomApp,
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 14,
                     color: state == "finished"
