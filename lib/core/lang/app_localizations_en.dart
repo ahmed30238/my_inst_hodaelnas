@@ -503,4 +503,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noData => 'No Data Available';
+
+  @override
+  String get accountInfo => 'Account Information';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get usernameAr => 'Username in Arabic';
+
+  @override
+  String get usernameArHint => 'Mohamed Essam El-Meligy';
+
+  @override
+  String get usernameEn => 'Username in English';
+
+  @override
+  String get logout => 'Logout';
+
+  @override
+  String get logoutConfirmation => 'Are you sure you want to logout?';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
 }

@@ -501,4 +501,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noData => 'لا توجد بيانات';
+
+  @override
+  String get accountInfo => 'معلومات الحساب';
+
+  @override
+  String get edit => 'تعديل';
+
+  @override
+  String get usernameAr => 'إسم المستخدم بالعربية';
+
+  @override
+  String get usernameArHint => 'محمد عصام المليجي';
+
+  @override
+  String get usernameEn => 'إسم المستخدم بالإنجليزية';
+
+  @override
+  String get logout => 'تسجيل خروج';
+
+  @override
+  String get logoutConfirmation => 'هل انت متاكد من تسجيل الخروج';
+
+  @override
+  String get yes => 'نعم';
+
+  @override
+  String get no => 'لا';
 }

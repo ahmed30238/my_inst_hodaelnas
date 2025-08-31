@@ -162,5 +162,14 @@
   "refresh": "تحديث",
   "unknownError": "خطأ غير معروف",
   "showToday": "عرض اليوم",
-  "noData": "لا توجد بيانات"
+  "noData": "لا توجد بيانات",
+  "accountInfo": "معلومات الحساب",
+  "edit": "تعديل",
+  "usernameAr": "إسم المستخدم بالعربية",
+  "usernameArHint": "محمد عصام المليجي",
+  "usernameEn": "إسم المستخدم بالإنجليزية",
+  "logout": "تسجيل خروج",
+  "logoutConfirmation": "هل انت متاكد من تسجيل الخروج",
+  "yes": "نعم",
+  "no": "لا"
 }

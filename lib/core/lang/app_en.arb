@@ -162,5 +162,14 @@
     "refresh": "Refresh",
     "unknownError": "Unknown error",
     "showToday": "Show Today",
-    "noData": "No Data Available"
+    "noData": "No Data Available",
+    "accountInfo": "Account Information",
+    "edit": "Edit",
+    "usernameAr": "Username in Arabic",
+    "usernameArHint": "Mohamed Essam El-Meligy",
+    "usernameEn": "Username in English",
+    "logout": "Logout",
+    "logoutConfirmation": "Are you sure you want to logout?",
+    "yes": "Yes",
+    "no": "No"
 }

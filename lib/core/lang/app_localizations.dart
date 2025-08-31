@@ -1081,6 +1081,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Data Available'**
   String get noData;
+
+  /// No description provided for @accountInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Information'**
+  String get accountInfo;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @usernameAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Username in Arabic'**
+  String get usernameAr;
+
+  /// No description provided for @usernameArHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Mohamed Essam El-Meligy'**
+  String get usernameArHint;
+
+  /// No description provided for @usernameEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Username in English'**
+  String get usernameEn;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  /// No description provided for @logoutConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout?'**
+  String get logoutConfirmation;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
 }
 
 class _AppLocalizationsDelegate

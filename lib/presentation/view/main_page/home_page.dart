@@ -23,9 +23,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:lottie/lottie.dart';
 
-import '../../controller/language/applanuage_cubit.dart';
-import '../../controller/language/applanuage_state.dart';
-
 LoginDataModel? loginData;
 
 class HomePage extends StatefulWidget {
@@ -74,111 +71,12 @@ class _HomePageState extends State<HomePage> {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: CustomTextFormField(
-            hintText: lang.searchHint, // استخدام المتغير lang
+            hintText: lang.searchHint,
             prefixIconWidget: PrefixSearchFormField(),
           ),
         ),
-        16.ph,
-        BlocBuilder<AppLanguageCubit, ApplanuageState>(
-          builder: (context, state) {
-            return GestureDetector(
-              child: Text(lang.language), // استخدام النص من الترجمة
-              onTap: () {
-                showDialog(
-                  context: context,
-                  builder: (context) =>
-                      BlocBuilder<AppLanguageCubit, ApplanuageState>(
-                        builder: (context, state) {
-                          var appLangCubit = context.read<AppLanguageCubit>();
-                          if (state is! AppLanguageCurrentState) {
-                            return const SizedBox();
-                          }
-                          return AlertDialog(
-                            content: Container(
-                              clipBehavior: Clip.antiAliasWithSaveLayer,
-                              height: 130.h,
-                              width: 150.w,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(25),
-                              ),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Expanded(
-                                    child: InkWell(
-                                      onTap: () {
-                                        appLangCubit.storeLanguage(
-                                            languageCode: 'ar');
-                                        Navigator.pop(context);
-                                      },
-                                      child: IgnorePointer(
-                                        child: Row(
-                                          children: [
-                                            Checkbox(
-                                              autofocus: true,
-                                              splashRadius: 20,
-                                              tristate: true,
-                                              shape: const CircleBorder(
-                                                  side: BorderSide(width: 2)),
-                                              value: context.isArabicLanguage,
-                                              activeColor: MainColors.primary,
-                                              onChanged: (value) {},
-                                            ),
-                                            Text(
-                                              lang.arabic, // استخدام النص من الترجمة
-                                              style:
-                                              MainTextStyle.boldTextStyle(
-                                                  fontSize: 20,
-                                                  color:
-                                                  MainColors.primary),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  // const HorizontalDivider(),
-                                  Expanded(
-                                    child: InkWell(
-                                      onTap: () {
-                                        appLangCubit.storeLanguage(
-                                            languageCode: 'en');
-                                        Navigator.pop(context);
-                                      },
-                                      child: IgnorePointer(
-                                        child: Row(
-                                          children: [
-                                            Checkbox(
-                                              tristate: true,
-                                              shape: const CircleBorder(
-                                                  eccentricity: 0),
-                                              value: !context.isArabicLanguage,
-                                              onChanged: (value) {},
-                                            ),
-                                            Text(
-                                              lang.english, // استخدام النص من الترجمة
-                                              style:
-                                              MainTextStyle.boldTextStyle(
-                                                  fontSize: 20,
-                                                  color:
-                                                  MainColors.primary),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                );
-              },
-            );
-          },
-        ),
+        // 16.ph,
+
         16.ph,
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -379,3 +277,106 @@ class _HomePageState extends State<HomePage> {
     return const SizedBox();
   }
 }
+/*
+تغيير اللغة
+  BlocBuilder<AppLanguageCubit, ApplanuageState>(
+          builder: (context, state) {
+            return GestureDetector(
+              child: Text(lang.language), // استخدام النص من الترجمة
+              onTap: () {
+                showDialog(
+                  context: context,
+                  builder: (context) =>
+                      BlocBuilder<AppLanguageCubit, ApplanuageState>(
+                        builder: (context, state) {
+                          var appLangCubit = context.read<AppLanguageCubit>();
+                          if (state is! AppLanguageCurrentState) {
+                            return const SizedBox();
+                          }
+                          return AlertDialog(
+                            content: Container(
+                              clipBehavior: Clip.antiAliasWithSaveLayer,
+                              height: 130.h,
+                              width: 150.w,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(25),
+                              ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        appLangCubit.storeLanguage(
+                                            languageCode: 'ar');
+                                        Navigator.pop(context);
+                                      },
+                                      child: IgnorePointer(
+                                        child: Row(
+                                          children: [
+                                            Checkbox(
+                                              autofocus: true,
+                                              splashRadius: 20,
+                                              tristate: true,
+                                              shape: const CircleBorder(
+                                                  side: BorderSide(width: 2)),
+                                              value: context.isArabicLanguage,
+                                              activeColor: MainColors.primary,
+                                              onChanged: (value) {},
+                                            ),
+                                            Text(
+                                              lang.arabic, // استخدام النص من الترجمة
+                                              style:
+                                              MainTextStyle.boldTextStyle(
+                                                  fontSize: 20,
+                                                  color:
+                                                  MainColors.primary),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  // const HorizontalDivider(),
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        appLangCubit.storeLanguage(
+                                            languageCode: 'en');
+                                        Navigator.pop(context);
+                                      },
+                                      child: IgnorePointer(
+                                        child: Row(
+                                          children: [
+                                            Checkbox(
+                                              tristate: true,
+                                              shape: const CircleBorder(
+                                                  eccentricity: 0),
+                                              value: !context.isArabicLanguage,
+                                              onChanged: (value) {},
+                                            ),
+                                            Text(
+                                              lang.english, // استخدام النص من الترجمة
+                                              style:
+                                              MainTextStyle.boldTextStyle(
+                                                  fontSize: 20,
+                                                  color:
+                                                  MainColors.primary),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                );
+              },
+            );
+          },
+        ),
+*/

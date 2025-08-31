@@ -6,8 +6,15 @@ part 'get_availability_model.g.dart';
 class GetAvailabilityModel extends GetAvailabilityEntities {
   GetAvailabilityModel();
 
-  factory GetAvailabilityModel.fromJson(Map<String, dynamic> json) =>
-      _$GetAvailabilityModelFromJson(json);
+  factory GetAvailabilityModel.fromJson(Map<String, dynamic> json) {
+    var processedJson = Map<String, dynamic>.from(json);
+
+    if (json['data'] is List) {
+      // If data is an empty list, convert it to null
+      processedJson['data'] = null;
+    }
+    return _$GetAvailabilityModelFromJson(processedJson);
+  }
 
   Map<String, dynamic> toJson() => _$GetAvailabilityModelToJson(this);
 }
