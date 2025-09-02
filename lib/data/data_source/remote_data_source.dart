@@ -10,6 +10,7 @@ import 'package:eazifly/core/network/networkcall.dart';
 import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
 import 'package:eazifly/data/models/auth/change_password_model.dart';
 import 'package:eazifly/data/models/auth/login_model.dart';
+import 'package:eazifly/data/models/auth/login_tojson.dart';
 import 'package:eazifly/data/models/auth/show_instructor_profile_model.dart';
 import 'package:eazifly/data/models/auth/update_fcm_token_model.dart';
 import 'package:eazifly/data/models/auth/update_profile_model.dart';
@@ -90,7 +91,7 @@ import 'package:eazifly/data/models/user/user_quizzes_model.dart';
 import '../models/hosts/add_instructor_new_host_model.dart';
 
 abstract class BaseRemoteDataSource {
-  Future<LoginModel> login(String email, String password);
+  Future<LoginModel> login({required LoginToJson data});
 
   Future<GetMySessionsModel> getMySesions({
     String? date,
@@ -309,12 +310,12 @@ abstract class BaseRemoteDataSource {
 
 class RemoteDataSource extends BaseRemoteDataSource {
   @override
-  Future<LoginModel> login(String email, String password) async {
+  Future<LoginModel> login({required LoginToJson data}) async {
     var response = await NetworkCall().post(
       path: EndPoints.login,
-      data: FormData.fromMap({"phone": email, "password": password}),
+      data: FormData.fromMap(data.toJson()),
     );
-    log("$response $email $password");
+    log("$response ${data.loginCredential?.value} ${data.password}");
     if (response?.statusCode == 200) {
       return LoginModel.fromJson(response?.data);
     } else {
@@ -1063,8 +1064,9 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<SendMessagesModel> sendMessages(
-      {required SendMessagesTojson data}) async {
+  Future<SendMessagesModel> sendMessages({
+    required SendMessagesTojson data,
+  }) async {
     FormData formData = FormData();
     formData.fields.addAll([
       MapEntry("message", data.message),
@@ -1103,9 +1105,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return SendMessagesModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
       );
     }
   }

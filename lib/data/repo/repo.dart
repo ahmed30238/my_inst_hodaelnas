@@ -6,6 +6,7 @@ import 'package:eazifly/data/data_source/remote_data_source.dart';
 import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
 import 'package:eazifly/data/models/auth/change_password_model.dart';
 import 'package:eazifly/data/models/auth/login_model.dart';
+import 'package:eazifly/data/models/auth/login_tojson.dart';
 import 'package:eazifly/data/models/auth/show_instructor_profile_model.dart';
 import 'package:eazifly/data/models/auth/update_profile_model.dart';
 import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
@@ -89,19 +90,18 @@ import 'package:eazifly/domain/entities/update_question_entities.dart';
 import '../models/hosts/add_instructor_new_host_model.dart';
 import '../models/hosts/show_all_hosts_model.dart';
 
-class Repositroy extends BaseRepository {
+class Repository extends BaseRepository {
   BaseRemoteDataSource baseRemoteDataSource;
 
-  Repositroy({
+  Repository({
     required this.baseRemoteDataSource,
   });
 
   @override
   Future<Either<Failure, LoginModel>> login({
-    required String email,
-    required String password,
+    required LoginToJson data,
   }) async {
-    final result = await baseRemoteDataSource.login(email, password);
+    final result = await baseRemoteDataSource.login(data: data);
     try {
       return Right(result);
     } on ServerException catch (e) {

@@ -127,7 +127,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                       return RowTexts(
                         userProfileModel: cubit.userProfileEntities!.data!,
                         style: MainTextStyle.boldTextStyle(
-                          fontSize: 14,
+                          fontSize: 13,
                           color: MainColors.onSecondary,
                         ),
                         attendancePercent: true,

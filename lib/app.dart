@@ -99,7 +99,6 @@ class MyApp extends StatelessWidget {
                     return MaterialApp(
                       navigatorObservers: [navigatorObservers],
                       navigatorKey: navKey,
-
                       theme: ThemeData(
                         scaffoldBackgroundColor: MainColors.surface2,
                       ),

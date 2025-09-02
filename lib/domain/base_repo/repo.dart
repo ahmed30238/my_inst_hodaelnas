@@ -82,6 +82,7 @@ import 'package:eazifly/domain/entities/update_profile_entities.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
 import 'package:eazifly/domain/entities/update_session_assignment_entities.dart';
 
+import '../../data/models/auth/login_tojson.dart';
 import '../../data/models/hosts/add_instructor_new_host_tojson.dart';
 
 abstract class BaseRepository {
@@ -93,19 +94,24 @@ abstract class BaseRepository {
     required int userId,
   });
 
-  Future<Either<Failure, LoginEntities>> login(
-      {required String email, required String password});
+  Future<Either<Failure, LoginEntities>> login({required LoginToJson data});
 
-  Future<Either<Failure, GetMySessionsEntity>> getMySession(
-      {String? date, required int perPage, required int currentPage});
+  Future<Either<Failure, GetMySessionsEntity>> getMySession({
+    String? date,
+    required int perPage,
+    required int currentPage,
+  });
 
   Future<Either<Failure, GetMyStudentsEntity>> getMyStudents();
 
-  Future<Either<Failure, GetProgramsEntity>> getPrograms(
-      {required bool isFilter, String? title});
+  Future<Either<Failure, GetProgramsEntity>> getPrograms({
+    required bool isFilter,
+    String? title,
+  });
 
-  Future<Either<Failure, GetProgramDetailsEntity>> getProgramDetails(
-      {required int programId});
+  Future<Either<Failure, GetProgramDetailsEntity>> getProgramDetails({
+    required int programId,
+  });
 
   Future<Either<Failure, ShowUserProfileEntities>> showUserProfile({
     required int userId,
@@ -157,22 +163,24 @@ abstract class BaseRepository {
 
   Future<Either<Failure, GetUserAssignmentEntities>> getUserAssignment();
 
-  Future<Either<Failure, GetSessionAssignmentEntities>> getSessionAssignment(
-      {required int sessionId});
+  Future<Either<Failure, GetSessionAssignmentEntities>> getSessionAssignment({
+    required int sessionId,
+  });
 
   Future<Either<Failure, GetCancelSessionReasonEntities>>
-      getCancelSessionReason();
+  getCancelSessionReason();
 
   Future<Either<Failure, CorrectUserAssignmentEntities>> correctUserAssignment({
     required CorrectUserAssignmentTojson data,
     required int assignmentId,
   });
 
-  Future<Either<Failure, PostSessionAssignmentEntities>> postSessionAssignment(
-      {required PostSessionAssignmentTojson data});
+  Future<Either<Failure, PostSessionAssignmentEntities>> postSessionAssignment({
+    required PostSessionAssignmentTojson data,
+  });
 
   Future<Either<Failure, UpdateSessionAssignmentEntities>>
-      updateSessionAssignment({
+  updateSessionAssignment({
     required PostSessionAssignmentTojson data,
     required int assignmentId,
   });
@@ -182,25 +190,32 @@ abstract class BaseRepository {
     required int perPage,
   });
 
-  Future<Either<Failure, GetSessionDetailsEntities>> getSessionDetails(
-      {required int sessionId});
+  Future<Either<Failure, GetSessionDetailsEntities>> getSessionDetails({
+    required int sessionId,
+  });
 
-  Future<Either<Failure, GetMySessionsEntity>> getSessionsUsingProgramId(
-      {required int programId});
+  Future<Either<Failure, GetMySessionsEntity>> getSessionsUsingProgramId({
+    required int programId,
+  });
 
   Future<Either<Failure, GetProgramQuizzesUsingProgramIdEntities>>
-      getQuizzesUsingProgramId({required int programId});
+  getQuizzesUsingProgramId({required int programId});
 
-  Future<Either<Failure, GetUserQuizzesEntity>> getUserQuizzes(
-      {required int programId, required int userId});
+  Future<Either<Failure, GetUserQuizzesEntity>> getUserQuizzes({
+    required int programId,
+    required int userId,
+  });
 
-  Future<Either<Failure, GetStudentAssignmentEntities>> getStudentAssignment(
-      {required int programId, required int userId});
+  Future<Either<Failure, GetStudentAssignmentEntities>> getStudentAssignment({
+    required int programId,
+    required int userId,
+  });
 
   Future<Either<Failure, GetQuizEntities>> getQuiz({required int quizId});
 
-  Future<Either<Failure, PostCancelSessionEntities>> postCancelSession(
-      {required PostCancelSessionToJson data});
+  Future<Either<Failure, PostCancelSessionEntities>> postCancelSession({
+    required PostCancelSessionToJson data,
+  });
 
   Future<Either<Failure, GetMySessionsEntity>> getUserSessions({
     required int userId,
@@ -208,16 +223,17 @@ abstract class BaseRepository {
   });
 
   Future<Either<Failure, GetAvailablePaymentMethodsEntity>>
-      getAvailablePaymentMethod();
+  getAvailablePaymentMethod();
 
-  Future<Either<Failure, AssignPaymentMethodEntities>> assignPaymentMethod(
-      {required AssignPaymentMethodTojson data});
+  Future<Either<Failure, AssignPaymentMethodEntities>> assignPaymentMethod({
+    required AssignPaymentMethodTojson data,
+  });
 
   Future<Either<Failure, DestroyAvailabilityTimeEntities>>
-      destroyAvailabilityTime({required int timeSlotId});
+  destroyAvailabilityTime({required int timeSlotId});
 
   Future<Either<Failure, InstructorAvailabilityEntities>>
-      instructorAvailability({required PostAvailabilityTimeDataToJson data});
+  instructorAvailability({required PostAvailabilityTimeDataToJson data});
 
   Future<Either<Failure, GetMyRequestsEntities>> getMyRequests();
 
@@ -231,79 +247,97 @@ abstract class BaseRepository {
 
   Future<Either<Failure, GetAvailabilityEntities>> getAvailability();
 
-  Future<Either<Failure, UpdateFcmTokenEntity>> updateFcmToken(
-      {required String fcmToken});
+  Future<Either<Failure, UpdateFcmTokenEntity>> updateFcmToken({
+    required String fcmToken,
+  });
 
   Future<Either<Failure, PostQuizWithNewQuestionEntities>>
-      postQuizWithNewQuestion({required PostQuizWithNewQuestionTojson data});
+  postQuizWithNewQuestion({required PostQuizWithNewQuestionTojson data});
 
-  Future<Either<Failure, GetAssignmentDetailsEntities>> getAssignmentDetails(
-      {required int assignmentId});
+  Future<Either<Failure, GetAssignmentDetailsEntities>> getAssignmentDetails({
+    required int assignmentId,
+  });
 
-  Future<Either<Failure, GetLatestNotificationsEntities>> getLatestNotification(
-      {required String type, required int offset});
+  Future<Either<Failure, GetLatestNotificationsEntities>>
+  getLatestNotification({required String type, required int offset});
 
-  Future<Either<Failure, ReadNotificationEntities>> readNotification(
-      {required int notificationId});
+  Future<Either<Failure, ReadNotificationEntities>> readNotification({
+    required int notificationId,
+  });
 
-  Future<Either<Failure, GetMessagesEntities>> getMessages(
-      {required int chatId, required int offset});
+  Future<Either<Failure, GetMessagesEntities>> getMessages({
+    required int chatId,
+    required int offset,
+  });
 
-  Future<Either<Failure, SendMessagesEntities>> sendMessages(
-      {required SendMessagesTojson data});
+  Future<Either<Failure, SendMessagesEntities>> sendMessages({
+    required SendMessagesTojson data,
+  });
 
-  Future<Either<Failure, GetOldChatsEntities>> getOldChats(
-      {required String type});
+  Future<Either<Failure, GetOldChatsEntities>> getOldChats({
+    required String type,
+  });
 
-  Future<Either<Failure, GetProgramUsersEntities>> getProgramUsers(
-      {required int programId});
+  Future<Either<Failure, GetProgramUsersEntities>> getProgramUsers({
+    required int programId,
+  });
 
-  Future<Either<Failure, AssignUsersToQuizEntities>> assignUsersToQuiz(
-      {required AssignUsersToQuizToJson data});
+  Future<Either<Failure, AssignUsersToQuizEntities>> assignUsersToQuiz({
+    required AssignUsersToQuizToJson data,
+  });
 
-  Future<Either<Failure, ChangePasswordEntity>> changePassword(
-      {required ChangePasswordTojson data});
+  Future<Either<Failure, ChangePasswordEntity>> changePassword({
+    required ChangePasswordTojson data,
+  });
 
-  Future<Either<Failure, UpdateProfileEntity>> updateProfile(
-      {required UpdateProfileTojson data});
+  Future<Either<Failure, UpdateProfileEntity>> updateProfile({
+    required UpdateProfileTojson data,
+  });
 
   Future<Either<Failure, GetRequestToCancelSessionEntities>>
-      getRequestToCancelSession();
+  getRequestToCancelSession();
 
-  Future<Either<Failure, GetSessionAssignmentsEntities>> getSessionAssignments(
-      {required int sessionId});
+  Future<Either<Failure, GetSessionAssignmentsEntities>> getSessionAssignments({
+    required int sessionId,
+  });
 
   Future<Either<Failure, GetReportQuestionsEntity>> getReportQuestions();
 
-  Future<Either<Failure, PostSessionReportEntity>> postSessionReport(
-      {required ReportDataToJson data});
+  Future<Either<Failure, PostSessionReportEntity>> postSessionReport({
+    required ReportDataToJson data,
+  });
 
-  Future<Either<Failure, GetSessionReportsEntity>> getSessionReports(
-      {required int sessionId});
+  Future<Either<Failure, GetSessionReportsEntity>> getSessionReports({
+    required int sessionId,
+  });
 
-  Future<Either<Failure, CheckChatEntity>> checkChat(
-      {required CheckChatTojson data});
+  Future<Either<Failure, CheckChatEntity>> checkChat({
+    required CheckChatTojson data,
+  });
 
-  Future<Either<Failure, GetQuizUsersAnswersEntity>> getQuizUsersAnswer(
-      {required int quizId});
+  Future<Either<Failure, GetQuizUsersAnswersEntity>> getQuizUsersAnswer({
+    required int quizId,
+  });
 
   Future<Either<Failure, GetCancelationRequestsEntity>>
-      getCancelationRequests();
+  getCancelationRequests();
 
   Future<Either<Failure, GetAssignedPaymentMethodsEntity>>
-      getAssignedPaymentMethods();
+  getAssignedPaymentMethods();
 
   Future<Either<Failure, DeleteAssignedPaymentMethodEntity>>
-      deleteAssigedPaymentMethod({required int paymentMethodId});
+  deleteAssigedPaymentMethod({required int paymentMethodId});
 
   Future<Either<Failure, AssignFavouritePaymentMethodEntity>>
-      assignFavouritePaymentethod({required int paymentMethodId});
+  assignFavouritePaymentethod({required int paymentMethodId});
 
   Future<Either<Failure, ShowAllHostsEntities>> showAllHosts();
 
-  Future<Either<Failure, ShowInstructorProfileEntities>> showInstructorProfile(
-      {required int instructorId});
+  Future<Either<Failure, ShowInstructorProfileEntities>> showInstructorProfile({
+    required int instructorId,
+  });
 
-  Future<Either<Failure, AddInstructorNewHostEntities>> addInstructorNewHost(
-      {required AddInstructorNewHostToJson data});
+  Future<Either<Failure, AddInstructorNewHostEntities>> addInstructorNewHost({
+    required AddInstructorNewHostToJson data,
+  });
 }

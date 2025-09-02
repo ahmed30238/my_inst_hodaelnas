@@ -77,7 +77,7 @@ class ServiceLocator {
   Future<void> init() async {
     sl.registerLazySingleton<BaseRemoteDataSource>(() => RemoteDataSource());
     sl.registerLazySingleton<BaseRepository>(
-        () => Repositroy(baseRemoteDataSource: sl()));
+        () => Repository(baseRemoteDataSource: sl()));
     sl.registerLazySingleton(() => LoginUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
         () => ChangeSessionStatusUsecase(baseRepository: sl()));
