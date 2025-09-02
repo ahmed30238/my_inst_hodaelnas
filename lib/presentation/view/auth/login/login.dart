@@ -99,7 +99,7 @@ class Login extends StatelessWidget {
                     focusNode: cubit.emailFocusNode,
                     hintText: "مثال : ",
                     maxLines: 1,
-                    controller: cubit.emailController,
+                    controller: cubit.loginController,
                     onFieldSubmitted: (value) {
                       FocusScope.of(context)
                           .requestFocus(cubit.passwordFocusNode);
