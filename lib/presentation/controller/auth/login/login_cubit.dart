@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -33,10 +34,11 @@ class LoginCubit extends Cubit<LoginState> {
   TextEditingController userNameController = TextEditingController();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   TextEditingController loginController = TextEditingController();
+
   // TextEditingController passwordController = TextEditingController();
   // GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-// دالة لتحديد نوع البيانات المدخلة
+  // دالة لتحديد نوع البيانات المدخلة
   String detectInputType(String input) {
     final trimmedInput = input.trim();
 
@@ -80,7 +82,7 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
-//! ##################### api ##########################
+  //! ##################### api ##########################
 
   bool loginLoader = false;
   LoginEntities? entities;
@@ -112,16 +114,19 @@ class LoginCubit extends Cubit<LoginState> {
         );
 
         data.fold(
-              (l) {
+          (l) {
             loginLoader = false;
             emit(LoginFailedState());
           },
-              (r) async {
+          (r) async {
             if (r.data != null) {
               await TokenUtil.saveToken(r.data?.token ?? "");
               await GetStorage().write(
                 StorageEnum.loginModel.name,
                 jsonEncode(r.data),
+              );
+              log(
+                "from login cubit fcmToken is ${GetStorage().read(StorageEnum.fcmToken.name)}",
               );
               HomePageCubit.get(context).updateFcmToken(
                 fcmToken: GetStorage().read(StorageEnum.fcmToken.name),
@@ -135,10 +140,10 @@ class LoginCubit extends Cubit<LoginState> {
 
               Future.delayed(
                 Duration.zero,
-                    () => Navigator.pushNamedAndRemoveUntil(
+                () => Navigator.pushNamedAndRemoveUntil(
                   context,
                   RoutePaths.layoutPath,
-                      (route) => false,
+                  (route) => false,
                 ),
               );
             } else {
@@ -167,7 +172,7 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
-// دالة مساعدة للحصول على نوع الإدخال (اختيارية للـ UI)
+  // دالة مساعدة للحصول على نوع الإدخال (اختيارية للـ UI)
   String getInputTypeDisplayText() {
     final inputValue = loginController.text.trim();
     if (inputValue.isEmpty) return "رقم الهاتف / الإيميل / اسم المستخدم";
@@ -184,7 +189,6 @@ class LoginCubit extends Cubit<LoginState> {
         return "رقم الهاتف / الإيميل / اسم المستخدم";
     }
   }
-
 
   // GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
