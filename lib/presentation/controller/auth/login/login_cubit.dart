@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:eazifly/core/enums/storage_enum.dart';
+import 'package:eazifly/core/fire_base_helper/firebase_notifiction.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/network/handle_token.dart';
 import 'package:eazifly/core/routes/paths.dart';
@@ -125,11 +126,14 @@ class LoginCubit extends Cubit<LoginState> {
                 StorageEnum.loginModel.name,
                 jsonEncode(r.data),
               );
+              final String fcmToken =
+                  await NotificationService.instance.getFcmToken() ??
+                      "noFcmToken";
               log(
-                "from login cubit fcmToken is ${GetStorage().read(StorageEnum.fcmToken.name)}",
+                "from login cubit fcmToken is $fcmToken",
               );
               HomePageCubit.get(context).updateFcmToken(
-                fcmToken: GetStorage().read(StorageEnum.fcmToken.name),
+                fcmToken: fcmToken,
               );
 
               loginLoader = false;
@@ -248,7 +252,7 @@ class LoginCubit extends Cubit<LoginState> {
   //               jsonEncode(r.data),
   //             );
   //             await HomePageCubit.get(context).updateFcmToken(
-  //               fcmToken: GetStorage().read(StorageEnum.fcmToken.name),
+  //               fcmToken: NotificationService.instance.getFcmToken(),
   //             );
   //
   //             loginLoader = false;
