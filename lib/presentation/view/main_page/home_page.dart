@@ -1,5 +1,5 @@
 import 'dart:convert';
-
+import 'dart:developer';
 import 'package:eazifly/core/component/custom_animation.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
@@ -75,53 +75,64 @@ class _HomePageState extends State<HomePage> {
             prefixIconWidget: PrefixSearchFormField(),
           ),
         ),
-        // 16.ph,
 
+        // 16.ph,
         16.ph,
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: List.generate(
-            4,
+        BlocBuilder<HomePageCubit, HomePageState>(
+          builder: (context, state) {
+            final pendingSessions = cubit.allSessions.where(
+                    (element) => element.status?.key == "pending"
+            ).toList();
+
+            int? sessionId = pendingSessions.isNotEmpty ? pendingSessions.first.id : null;
+            log("session id is $sessionId");
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: List.generate(
+                4,
                 (index) => InkWell(
-              onTap: () => Navigator.pushNamed(
-                arguments: 1,
-                context,
-                index == 0
-                    ? RoutePaths.lectureView
-                    : index == 1
-                    ? RoutePaths.studentPath
-                    : index == 2
-                    ? RoutePaths.programsViewPath
-                    : RoutePaths.statisticsPath,
-              ),
-              child: Column(
-                children: [
-                  IconsContainer(
-                    width: 48.w,
-                    height: 48.h,
-                    iconWidget: SvgPicture.asset(
-                      iconsList[index],
-                      fit: BoxFit.scaleDown,
-                      colorFilter: index != 0
-                          ? ColorFilter.mode(
-                        MainColors.primary,
-                        BlendMode.srcIn,
-                      )
-                          : null,
-                    ),
+                  onTap: () => Navigator.pushNamed(
+                    arguments: index == 0 ? sessionId : null,
+                    context,
+                    index == 0
+                        ? RoutePaths.lectureView
+                        : index == 1
+                        ? RoutePaths.studentPath
+                        : index == 2
+                        ? RoutePaths.programsViewPath
+                        : RoutePaths.statisticsPath,
                   ),
-                  8.ph,
-                  Text(
-                    textList(context)[index], // يجب ترجمة هذه النصوص في dummy_data.dart
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: 12,
-                      color: MainColors.onPrimary,
-                    ),
+                  child: Column(
+                    children: [
+                      IconsContainer(
+                        width: 48.w,
+                        height: 48.h,
+                        iconWidget: SvgPicture.asset(
+                          iconsList[index],
+                          fit: BoxFit.scaleDown,
+                          colorFilter: index != 0
+                              ? ColorFilter.mode(
+                                  MainColors.primary,
+                                  BlendMode.srcIn,
+                                )
+                              : null,
+                        ),
+                      ),
+                      8.ph,
+                      Text(
+                        textList(context)[index],
+                        // يجب ترجمة هذه النصوص في dummy_data.dart
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 12,
+                          color: MainColors.onPrimary,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
         36.ph,
         Expanded(
@@ -152,11 +163,11 @@ class _HomePageState extends State<HomePage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            lang.lectureSchedule, // استخدام المتغير lang
+                            lang.lectureSchedule,
                             style: MainTextStyle.boldTextStyle(fontSize: 14),
                           ),
                           Text(
-                            lang.viewAll, // استخدام المتغير lang
+                            lang.viewAll,
                             style: MainTextStyle.boldTextStyle(fontSize: 12),
                           ),
                         ],
@@ -174,7 +185,11 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _buildSessionsList(HomePageState state, HomePageCubit cubit, dynamic lang) {
+  Widget _buildSessionsList(
+    HomePageState state,
+    HomePageCubit cubit,
+    dynamic lang,
+  ) {
     if (state is GetSessionsLoadingState) {
       return const LectureTimeTableShimmer();
     }
@@ -221,7 +236,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                   8.pw,
                   Text(
-                    lang.loadingMore, // استخدام المتغير lang
+                    lang.loadingMore,
                     style: MainTextStyle.regularTextStyle(fontSize: 12),
                   ),
                 ],
@@ -235,7 +250,7 @@ class _HomePageState extends State<HomePage> {
               child: TextButton(
                 onPressed: () => cubit.loadMoreSessions(),
                 child: Text(
-                  lang.loadMore, // استخدام المتغير lang
+                  lang.loadMore,
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
                     color: Theme.of(context).primaryColor,
@@ -264,7 +279,7 @@ class _HomePageState extends State<HomePage> {
             ElevatedButton(
               onPressed: () => cubit.refreshSessions(),
               child: Text(
-                lang.tryAgain, // استخدام المتغير lang
+                lang.tryAgain,
                 style: MainTextStyle.boldTextStyle(fontSize: 12),
               ),
             ),
@@ -277,6 +292,7 @@ class _HomePageState extends State<HomePage> {
     return const SizedBox();
   }
 }
+
 /*
 تغيير اللغة
   BlocBuilder<AppLanguageCubit, ApplanuageState>(

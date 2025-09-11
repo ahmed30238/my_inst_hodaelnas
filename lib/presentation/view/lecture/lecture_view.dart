@@ -66,11 +66,6 @@ class _LectureViewState extends State<LectureView>
       cubit.fillUserId(cubit.usersList[cubit.userIndex].id ?? -1);
       log("user id is ${cubit.usersList[cubit.userIndex].id ?? -1}");
     });
-
-    // WidgetsBinding.instance.addPostFrameCallback(
-    //   (_) {
-    //   },
-    // );
   }
 
   Widget _buildTabContentWithState(int tabIndex) {
@@ -130,7 +125,7 @@ class _LectureViewState extends State<LectureView>
                       cubit.getSessionDetailsEntities?.data?.programTitle ?? "",
                   leadingText: lang.schedule,
                   isCenterTitle: true,
-                  leadingCustomWidth: 80.w,
+                  leadingCustomWidth: 85.w,
                   onLeadinTap: () => Navigator.pop(context),
                 ),
         ),
@@ -175,6 +170,7 @@ class _LectureViewState extends State<LectureView>
                   cubit.getSessionDetailsEntities?.data?.status?.key ==
                       "started") {
                 var model = cubit.getSessionDetailsEntities?.data;
+                if (model != null) {}
                 int duration =
                     int.tryParse(model?.duration ?? "0") ??
                     0; // مدة المحاضرة بالدقائق
@@ -235,10 +231,7 @@ class _LectureViewState extends State<LectureView>
                   children: [
                     LectureData(remainingTimeToLecture: timeMessage),
                     16.pw,
-                    LectureLink(
-                      state: model?.status?.key ?? "",
-                      url: model?.meetingUrl ?? "",
-                    ),
+                    LectureLink(model: model!),
                   ],
                 );
               }
@@ -297,14 +290,17 @@ class _LectureViewState extends State<LectureView>
                                   width: 208.w,
                                   text: lang.goToLecture,
                                   onPressed: () {
-                                    if (model?.status?.key == "started") {
-                                      openUrl(model?.meetingUrl ?? "");
-                                    } else {
-                                      delightfulToast(
-                                        message: lang.lectureNotStarted,
-                                        context: context,
-                                      );
-                                    }
+                                    handleJoinSession(
+                                      context: context,
+                                      cubit: context.read<HomePageCubit>(),
+                                      sessionId: model?.id ?? 0,
+                                      meetingUrl: model?.meetingUrl ?? '',
+                                      sessionStartTime: model?.sessionDatetime,
+                                      duration:
+                                          int.tryParse(model?.duration ?? "") ??
+                                          0,
+                                      lectureState: model?.status?.key ?? "",
+                                    );
                                   },
                                   height: 42.h,
                                   color: MainColors.primary,

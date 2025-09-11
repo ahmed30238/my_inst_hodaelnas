@@ -185,13 +185,12 @@ class HomePageCubit extends Cubit<HomePageState> {
 
   Future<void> changeSessionStatus({
     required int sessionId,
-    required String status, // "started", "ended", إلخ...
+    required String status,
   }) async {
     changeSessionStatusLoader = true;
-    emit(ChangeSessionStatusLoadingState()); // هتضيف state جديدة للـ loading
+    emit(ChangeSessionStatusLoadingState());
 
     final result = await changeSessionStatusUsecase.call(
-      // أو usecase مخصص للتغيير لو عندك
       parameter: ChangeSessionStatusParameters(
         data: ChangeSessionStatusToJson(
           sessionId: sessionId,
@@ -203,12 +202,12 @@ class HomePageCubit extends Cubit<HomePageState> {
     result.fold(
       (failure) {
         changeSessionStatusLoader = false;
-        emit(ChangeSessionStatusErrorState(failure.message)); // state للـ error
+        emit(ChangeSessionStatusErrorState(failure.message));
       },
       (data) {
         changeSessionStatusLoader = false;
         changeSessionStatusEntity = data;
-        emit(ChangeSessionStatusSuccessState()); // state للـ success
+        emit(ChangeSessionStatusSuccessState());
       },
     );
   }

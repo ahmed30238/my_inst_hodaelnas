@@ -2,6 +2,7 @@ import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_link_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -53,6 +54,7 @@ class LectureDataPlusLinkRow extends StatelessWidget {
         LectureLink(
           linkAlignment: MainAxisAlignment.start,
           width: 227.w,
+          model: GetSessionDetailsDataModel(),
         ),
       ],
     );

@@ -4,21 +4,24 @@ import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:flutter/material.dart' hide Badge;
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../../data/models/details/get_session_details_model.dart';
 
 class LectureLink extends StatelessWidget {
   final MainAxisAlignment? linkAlignment;
   final double? width;
-  final String? state;
-  final String? url;
+  final GetSessionDetailsDataModel model;
+
   const LectureLink({
     super.key,
     this.width,
     this.linkAlignment,
-    this.state,
-    this.url,
+    required this.model,
   });
 
   @override
@@ -28,8 +31,9 @@ class LectureLink extends StatelessWidget {
       width: width ?? 127.w,
       height: 80.h,
       decoration: BoxDecoration(
-          color: MainColors.inputFill,
-          borderRadius: BorderRadius.circular(12.r)),
+        color: MainColors.inputFill,
+        borderRadius: 12.cr,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -54,7 +58,7 @@ class LectureLink extends StatelessWidget {
                 width: 20.w,
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.mode(
-                  state == "finished"
+                  model.status?.key == "finished"
                       ? MainColors.onSurfaceSecondary
                       : MainColors.primary,
                   BlendMode.srcIn,
@@ -62,28 +66,31 @@ class LectureLink extends StatelessWidget {
               ),
               4.pw,
               InkWell(
-                onTap: url != null
-                    ? () {
-                        if (state == "started") {
-                          openUrl(url!);
-                        } else {
-                          delightfulToast(message: lang.lectureNotStarted, context: context);
-                        }
-                      }
-                    : () {},
+                onTap: () {
+                  handleJoinSession(
+                    context: context,
+                    cubit: context.read<HomePageCubit>(),
+                    sessionId: model.id ?? 0,
+                    meetingUrl: model.meetingUrl,
+                    sessionStartTime: model.sessionDatetime,
+                    duration: int.tryParse(model.duration ?? "0") ?? 0,
+                    lectureState: model.status?.key ?? "",
+                  );
+                },
                 child: Text(
                   lang.viaZoomApp,
-                  style: MainTextStyle.mediumTextStyle(
-                    fontSize: 14,
-                    color: state == "finished"
-                        ? MainColors.onSurfaceSecondary
-                        : MainColors.primary,
-                  ).copyWith(
-                    decoration: TextDecoration.underline,
-                    decorationColor: state == "finished"
-                        ? MainColors.onSurfaceSecondary
-                        : MainColors.primary,
-                  ),
+                  style:
+                      MainTextStyle.mediumTextStyle(
+                        fontSize: 14,
+                        color: model.status?.key == "finished"
+                            ? MainColors.onSurfaceSecondary
+                            : MainColors.primary,
+                      ).copyWith(
+                        decoration: TextDecoration.underline,
+                        decorationColor: model.status?.key == "finished"
+                            ? MainColors.onSurfaceSecondary
+                            : MainColors.primary,
+                      ),
                 ),
               ),
             ],

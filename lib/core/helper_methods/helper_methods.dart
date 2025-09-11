@@ -6,6 +6,7 @@ import 'package:delightful_toast/toast/utils/enums.dart';
 import 'package:eazifly/core/enums/student_success_status.dart';
 import 'package:eazifly/core/enums/task_deliver_status.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/time_table_model.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:flutter/material.dart';
@@ -236,5 +237,63 @@ Future<void> openUrl(String url) async {
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   } else {
     throw 'لا يمكن فتح الرابط: $url';
+  }
+}
+Future<void> handleJoinSession({
+  required BuildContext context,
+  required HomePageCubit cubit,
+  // required dynamic programData,
+  required int sessionId,
+  required String? meetingUrl,
+  required DateTime? sessionStartTime,
+  required int duration,
+  required String lectureState,
+}) async {
+  // final nextSession = programData?.nextSession;
+  // final  = nextSession?.sessionDatetime;
+  // final duration = int.tryParse(nextSession?.duration ?? "0") ?? 0;
+
+  if (sessionStartTime == null) {
+    delightfulToast(message: "وقت الجلسة غير متوفر", context: context);
+    return;
+  }
+
+  // حساب وقت انتهاء الجلسة
+  final sessionEndTime = sessionStartTime.add(Duration(minutes: duration));
+  final now = DateTime.now();
+
+  log("Session start: $sessionStartTime");
+  log("Session end: $sessionEndTime");
+  log("Current time: $now");
+  log("Duration: $duration minutes");
+
+  // التحقق من أن الوقت الحالي ضمن فترة الجلسة
+  bool canJoinSession =
+      now.isAfter(sessionStartTime) && now.isBefore(sessionEndTime);
+
+  if (canJoinSession) {
+    if (meetingUrl != null && meetingUrl.isNotEmpty) {
+      if (lectureState != "started") {
+        await cubit.changeSessionStatus(
+          sessionId: sessionId,
+          status: "started"
+        );
+        Future.delayed(const Duration(milliseconds: 150), () {
+          openUrl(meetingUrl);
+        });
+      } else {
+        openUrl(meetingUrl);
+      }
+    } else {
+      delightfulToast(message: "رابط الاجتماع غير متوفر", context: context);
+    }
+  } else if (now.isBefore(sessionStartTime)) {
+    // الجلسة لم تبدأ بعد
+    delightfulToast(message: "الجلسة لم تبدأ بعد", context: context);
+    log("الجلسة لم تبدأ بعد");
+  } else {
+    // الجلسة انتهت
+    delightfulToast(message: "الجلسة انتهت", context: context);
+    log("الجلسة انتهت");
   }
 }
