@@ -1,8 +1,8 @@
 import 'dart:developer';
-
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/core/routes/router.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
 import 'package:eazifly/domain/entities/assign_favourite_payment_method_entity.dart';
@@ -167,28 +167,27 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
 
   int chosenPaymentMethodIndex = -1;
 
-  void changeChosenPaymentMethodIndex(int val, BuildContext context) {
+  void changeChosenPaymentMethodIndex(int val) {
     chosenPaymentMethodIndex = val;
     fillAddNewCardFields();
-    back(context);
+    navKey.currentState?.pop();
+
     Future.delayed(const Duration(milliseconds: 100), () {
-      Navigator.pushNamed(
-        context,
+      navKey.currentState?.pushNamed(
         RoutePaths.addNewCardPath,
         arguments: {"cubit": this},
       );
     });
+
     emit(ChangeChosenPaymentMethodIndexState());
   }
 
   List<TextEditingController> addNewCardFields = [];
 
   void fillAddNewCardFields() {
-    // تنظيف الـ controllers القديمة قبل إنشاء جديدة
     for (var controller in addNewCardFields) {
       controller.dispose();
     }
-
     addNewCardFields = List.generate(
       getAvailablePaymentMethodsEntity
               ?.data?[chosenPaymentMethodIndex]
@@ -196,14 +195,13 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
               ?.columns
               ?.length ??
           0,
-      (index) => TextEditingController(), // إنشاء controller جديد لكل field
+      (index) => TextEditingController(),
     );
   }
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   Future<void> assignInstructorPayment(BuildContext context) async {
-    // إضافة BuildContext
     if (!formKey.currentState!.validate()) {
       return;
     }
@@ -214,7 +212,14 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
       parameter: AssignPaymentMethodParameters(
         data: AssignPaymentMethodTojson(
           accountInformation: AssignPaymentMethodAccountInformationTojson(
-            name: addNewCardFields.isNotEmpty ? addNewCardFields[0].text : "",
+            key:
+                getAvailablePaymentMethodsEntity
+                    ?.data?[chosenPaymentMethodIndex]
+                    .paymentMethodsInformation
+                    ?.columns
+                    ?.first ??
+                "",
+            name: addNewCardFields.isNotEmpty ? addNewCardFields.first.text : "",
             password: addNewCardFields.length > 1
                 ? addNewCardFields[1].text
                 : "",
@@ -349,7 +354,7 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
   TextEditingController selectedPaymentMethodController =
       TextEditingController();
 
-  void fillSelectedPaymentMethodToWithdraw(int id,{required String title}) {
+  void fillSelectedPaymentMethodToWithdraw(int id, {required String title}) {
     selectedPaymentMethodIdToWithdraw = id;
     selectedPaymentMethodController.text = title;
     emit(FilledSelectedPaymentMethodController());

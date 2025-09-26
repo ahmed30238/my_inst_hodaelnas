@@ -14,10 +14,8 @@ import 'package:flutter_svg/svg.dart';
 
 class AddAnotherAccountButton extends StatelessWidget {
   final FinancialTransactionsCubit cubit;
-  const AddAnotherAccountButton({
-    super.key,
-    required this.cubit,
-  });
+
+  const AddAnotherAccountButton({super.key, required this.cubit});
 
   @override
   Widget build(BuildContext context) {
@@ -47,8 +45,8 @@ class AddAnotherAccountButton extends StatelessWidget {
                     return CustomBottomSheetDesign(
                       height: 120.h,
                       radius: 16.r,
-                      widget:
-                          const CircularProgressIndicator.adaptive().center(),
+                      widget: const CircularProgressIndicator.adaptive()
+                          .center(),
                     );
                   }
                   var availableMethods =
@@ -87,10 +85,7 @@ class AddAnotherAccountButton extends StatelessWidget {
                                   title: availableItem?.title ?? "",
                                   isSelected: isSelected,
                                   onTap: () {
-                                    cubit.changeChosenPaymentMethodIndex(
-                                      index,
-                                      context,
-                                    );
+                                    cubit.changeChosenPaymentMethodIndex(index);
                                   },
                                 );
                               },
@@ -139,6 +134,7 @@ class TransactionMethodContainer extends StatelessWidget {
   final bool isSelected;
   final String title;
   final void Function()? onTap;
+
   const TransactionMethodContainer({
     super.key,
     this.isSelected = false,
@@ -156,9 +152,7 @@ class TransactionMethodContainer extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected ? MainColors.surface : MainColors.background,
           border: Border.all(
-            color: isSelected
-                ? MainColors.primary
-                : MainColors.outline,
+            color: isSelected ? MainColors.primary : MainColors.outline,
           ),
           borderRadius: 8.cr,
         ),
@@ -176,17 +170,14 @@ class TransactionMethodContainer extends StatelessWidget {
               title,
               style: MainTextStyle.boldTextStyle(
                 fontSize: 14,
-                color: isSelected
-                    ? MainColors.primary
-                    : MainColors.onSecondary,
+                color: isSelected ? MainColors.primary : MainColors.onSecondary,
               ),
             ),
             const Spacer(),
             Icon(
               Icons.arrow_forward_ios,
               size: 10.r,
-              color:
-                  isSelected ? MainColors.primary : MainColors.onSecondary,
+              color: isSelected ? MainColors.primary : MainColors.onSecondary,
             ),
           ],
         ),

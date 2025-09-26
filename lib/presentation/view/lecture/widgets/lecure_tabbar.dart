@@ -18,11 +18,11 @@ class LectureTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomTabBar(
-      controller: cubit.controller,
+      controller: cubit.controller!,
       tabs: List.generate(
         cubit.tabs.length,
         (index) {
-          bool isSelected = cubit.controller.index == index;
+          bool isSelected = cubit.controller?.index == index;
           bool allNotesRead =
               StudentsCubit.get(context).isReadNote.every((element) => element);
 

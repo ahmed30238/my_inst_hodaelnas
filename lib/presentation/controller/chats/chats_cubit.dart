@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
+import 'package:eazifly/core/enums/chat_types.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/chat_model/get_messages_model.dart';
 import 'package:eazifly/data/models/chat_model/get_old_chats_model.dart';
@@ -46,15 +47,14 @@ class ChatsCubit extends Cubit<ChatsState> {
 
   TabController? controller;
   TextEditingController messageController = TextEditingController();
+
   void initController(TickerProvider vsync) {
     controller = TabController(length: tabs.length, vsync: vsync)
-      ..addListener(
-        () {
-          if (controller!.indexIsChanging) {
-            emit(ChangeTapbarState());
-          }
-        },
-      );
+      ..addListener(() {
+        if (controller!.indexIsChanging) {
+          emit(ChangeTapbarState());
+        }
+      });
   }
 
   // List<File> images = [];
@@ -66,11 +66,7 @@ class ChatsCubit extends Cubit<ChatsState> {
   //   emit(GetGalleryImagesState());
   // }
 
-  var tabs = [
-    "الطلاب",
-    "المجموعات",
-    "خدمة العملاء",
-  ];
+  var tabs = ["الطلاب", "المجموعات", "خدمة العملاء"];
 
   late AudioRecorder audioRecord;
   late AudioPlayer audioPlayer;
@@ -126,8 +122,9 @@ class ChatsCubit extends Cubit<ChatsState> {
   Future<void> playAudio() async {
     if (recordPath.isNotEmpty && File(recordPath).existsSync()) {
       try {
-        await audioPlayer
-            .setFilePath(recordPath); // استخدام setFilePath بدلاً من play
+        await audioPlayer.setFilePath(
+          recordPath,
+        ); // استخدام setFilePath بدلاً من play
         await audioPlayer.play();
         isPlaying = true;
         emit(PlayRecordState());
@@ -149,18 +146,32 @@ class ChatsCubit extends Cubit<ChatsState> {
     }
   }
 
-//! ###################### API #######################
+  //! ###################### API #######################
   GetOldChatsEntities? getOldChatsEntities;
   GetOldChatsUsecase getOldChatsUsecase;
   bool getOldChatsLoader = false;
+
   getOldChats() async {
+    String chatType;
+    switch (controller?.index) {
+      case 0:
+        chatType = ChatTypes.private.type;
+        break;
+      case 1:
+        chatType = "";
+        break;
+      case 2:
+        chatType = ChatTypes.group.type;
+        break;
+      default:
+        chatType = ChatTypes.private.type;
+        break;
+    }
     getOldChatsLoader = true;
     log("started");
     emit(GetOldChatsLoadingState());
     final result = await getOldChatsUsecase.call(
-      parameter: GetOldChatsParameter(
-        type: "instructor",
-      ),
+      parameter: GetOldChatsParameter(type: "instructor", chatType: chatType),
     );
     result.fold(
       (l) {
@@ -185,23 +196,24 @@ class ChatsCubit extends Cubit<ChatsState> {
   bool _isFetching = false;
 
   final ScrollController _scrollController = ScrollController();
+
   ScrollController get scrollController => _scrollController;
+
   //
   void initScrollController(String chatId) {
-    _scrollController.addListener(
-      () {
-        if (_scrollController.position.pixels >=
-            _scrollController.position.maxScrollExtent - 100) {
-          getMessages(chatId: chatId);
-        }
-      },
-    );
+    _scrollController.addListener(() {
+      if (_scrollController.position.pixels >=
+          _scrollController.position.maxScrollExtent - 100) {
+        getMessages(chatId: chatId);
+      }
+    });
   }
 
-  Future<void> getMessages(
-      {bool isInitial = false,
-      required String chatId,
-      bool showLoader = true}) async {
+  Future<void> getMessages({
+    bool isInitial = false,
+    required String chatId,
+    bool showLoader = true,
+  }) async {
     if (_isFetching || !hasMore) return;
 
     _isFetching = true;
@@ -233,13 +245,12 @@ class ChatsCubit extends Cubit<ChatsState> {
           log("is init");
           uiMessages.clear();
           uiMessages = newMessages
-              .map(
-                (e) => MessageUIModel(message: e),
-              )
+              .map((e) => MessageUIModel(message: e))
               .toList();
           emit(GetMesssagesSuccesState(uiMessages: uiMessages));
         } else {
-          final newUiMessages = r.data
+          final newUiMessages =
+              r.data
                   ?.map((message) => MessageUIModel(message: message))
                   .toList() ??
               [];
@@ -328,26 +339,22 @@ class ChatsCubit extends Cubit<ChatsState> {
 
     emit(SendMesssagesLoadingState());
     final result = await sendMessagesUsecase.call(
-      parameter: SendMessagesParameters(
-        data: tempMessage,
-      ),
+      parameter: SendMessagesParameters(data: tempMessage),
     );
 
     result.fold(
-          (l) {
+      (l) {
         // فشل في الإرسال
-        final failed = uiMessages[0].copyWith(
-          isSending: false,
-          isFailed: true,
-        );
+        final failed = uiMessages[0].copyWith(isSending: false, isFailed: true);
         uiMessages[0] = failed;
         emit(SendMessagesErrorState(errorMessage: l.message));
       },
-          (r) {
+      (r) {
         // نجح الإرسال
         if (r.data != null) {
-          final serverMessage =
-          GetMessagesDatumModel.fromJson(r.data!.toJson());
+          final serverMessage = GetMessagesDatumModel.fromJson(
+            r.data!.toJson(),
+          );
           uiMessages[0] = MessageUIModel(message: serverMessage);
         } else {
           uiMessages[0] = uiMessages[0].copyWith(isSending: false);
@@ -358,9 +365,9 @@ class ChatsCubit extends Cubit<ChatsState> {
     );
   }
 
-
   GetMyStudentsUsecase getMyStudentsUsecase;
   GetMyStudentsEntity? studentsEntities;
+
   // List<StudentModel>students = [];
   Future<void> getMyStudents() async {
     emit(GetMyStudentsLoadingState());
@@ -380,6 +387,7 @@ class ChatsCubit extends Cubit<ChatsState> {
   // this is a variable to use in the dm screen to get student(user) data
   // filled when the user click on the student item in the chat screen
   GetOldChatsParticipantModel? currentStudent;
+
   void fillCurrentStudent(int index) {
     if (getOldChatsEntities?.data?[index].participant1?.type == "User") {
       currentStudent = getOldChatsEntities?.data?[index].participant1;
@@ -398,7 +406,6 @@ class ChatsCubit extends Cubit<ChatsState> {
     return super.close();
   }
 }
-
 
 class MessageUIModel {
   final GetMessagesDatumModel message;

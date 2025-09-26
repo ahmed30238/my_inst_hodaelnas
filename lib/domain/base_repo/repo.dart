@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
+import 'package:eazifly/core/no_return_data_model/no_return_data_entity.dart';
 import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
 import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
@@ -53,6 +54,7 @@ import 'package:eazifly/domain/entities/get_report_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_request_to_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_session_assignment_entities.dart';
+import 'package:eazifly/domain/entities/get_session_content_using_session_id_entity.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:eazifly/domain/entities/get_session_reports_entities.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
@@ -84,6 +86,7 @@ import 'package:eazifly/domain/entities/update_session_assignment_entities.dart'
 
 import '../../data/models/auth/login_tojson.dart';
 import '../../data/models/hosts/add_instructor_new_host_tojson.dart';
+import '../../data/models/sessions/add_meeting_session_content_to_json.dart';
 
 abstract class BaseRepository {
   Future<Either<Failure, ChangeSessionStatusEntity>> changeSessionStatus({
@@ -276,6 +279,7 @@ abstract class BaseRepository {
 
   Future<Either<Failure, GetOldChatsEntities>> getOldChats({
     required String type,
+    required String chatType,
   });
 
   Future<Either<Failure, GetProgramUsersEntities>> getProgramUsers({
@@ -339,5 +343,13 @@ abstract class BaseRepository {
 
   Future<Either<Failure, AddInstructorNewHostEntities>> addInstructorNewHost({
     required AddInstructorNewHostToJson data,
+  });
+
+  Future<Either<Failure, GetSessionContentUsingSessionIdEntity>>
+  getSessionContentUsingSessionId({required int sessionId});
+
+  Future<Either<Failure, NoReturnDataEntity>>
+  addMeetingSessionContentAfterSession({
+    required AddMeetingSessionContentAfterSessionToJson data,
   });
 }

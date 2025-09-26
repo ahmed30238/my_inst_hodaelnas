@@ -11,14 +11,19 @@ class GetOldChatsUsecase
   GetOldChatsUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetOldChatsEntities>> call(
-      {required GetOldChatsParameter parameter}) async {
-    return await baseRepository.getOldChats(type: parameter.type);
+  Future<Either<Failure, GetOldChatsEntities>> call({
+    required GetOldChatsParameter parameter,
+  }) async {
+    return await baseRepository.getOldChats(
+      type: parameter.type,
+      chatType: parameter.chatType,
+    );
   }
 }
 
 class GetOldChatsParameter {
   final String type;
+  final String chatType;
 
-  GetOldChatsParameter({required this.type});
+  GetOldChatsParameter({required this.type, required this.chatType});
 }

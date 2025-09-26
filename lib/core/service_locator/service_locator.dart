@@ -71,112 +71,166 @@ import "package:eazifly/presentation/controller/test_delivery/tests_and_delivery
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:get_it/get_it.dart";
 
+import "../../domain/use_cases/add_meeting_session_content_after_session.dart";
+import "../../domain/use_cases/get_session_content_using_sessionId_usecase.dart";
+
 GetIt sl = GetIt.instance;
 
 class ServiceLocator {
   Future<void> init() async {
     sl.registerLazySingleton<BaseRemoteDataSource>(() => RemoteDataSource());
     sl.registerLazySingleton<BaseRepository>(
-        () => Repository(baseRemoteDataSource: sl()));
+      () => Repository(baseRemoteDataSource: sl()),
+    );
     sl.registerLazySingleton(() => LoginUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
-        () => ChangeSessionStatusUsecase(baseRepository: sl()));
+      () => ChangeSessionStatusUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(() => GetMySessionsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetMyStudentsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetProgramsUseCase(baseRepository: sl()));
     sl.registerLazySingleton(
-        () => ShowUserProfileUsecase(baseRepository: sl()));
+      () => ShowUserProfileUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetUserFeedbackUsecase(baseRepository: sl()));
+      () => GetUserFeedbackUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(() => GetQuestionUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => PostQuestionUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
-        () => ChangeQuestionStatusUsecase(baseRepository: sl()));
+      () => ChangeQuestionStatusUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetProgramQuestionUsecase(baseRepository: sl()));
+      () => GetProgramQuestionUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(() => UpdateQuestionUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => PostQuizUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => RegenerateQuizUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
-        () => GetUserAssignmentUsecase(baseRepository: sl()));
+      () => GetUserAssignmentUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetAssignedPaymentMethodUsecase(baseRepository: sl()));
+      () => GetAssignedPaymentMethodUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetSessionAssignmentUsecase(baseRepository: sl()));
+      () => GetSessionAssignmentUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => PostSessionAssignmentUsecase(baseRepository: sl()));
+      () => PostSessionAssignmentUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => PostCancelSessionUsecase(baseRepository: sl()));
+      () => PostCancelSessionUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => UpdateSessionAssignmentUsecase(baseRepository: sl()));
+      () => UpdateSessionAssignmentUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetUserSessionsUsecase(baseRepository: sl()));
+      () => GetUserSessionsUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(() => GetHomeQuizzesUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetQuizUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
-        () => GetSessionsUsingProgramIdUsecase(baseRepository: sl()));
+      () => GetSessionsUsingProgramIdUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetProgramQuizzesUsingProgramIdUsecase(baseRepository: sl()));
+      () => GetProgramQuizzesUsingProgramIdUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(() => GetUserQuizzesUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
-        () => GetStudentAssignmentUsecase(baseRepository: sl()));
+      () => GetStudentAssignmentUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => DestroyAvailabilityTimeUsecase(baseRepository: sl()));
+      () => DestroyAvailabilityTimeUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => InstructorAvailabilityUsecase(baseRepository: sl()));
+      () => InstructorAvailabilityUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetProgramDetailsUsecase(baseRepository: sl()));
+      () => GetProgramDetailsUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetCancelSessionReasonUsecase(baseRepository: sl()));
+      () => GetCancelSessionReasonUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(() => GetMyRequestsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
-        () => PostWithdrawRequestUsecase(baseRepository: sl()));
+      () => PostWithdrawRequestUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => MakeFeedbackReadUsecase(baseRepository: sl()));
+      () => MakeFeedbackReadUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(() => GetAvalabilityUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => UpdateFcmTokenUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
-        () => PostQuizWithNewQuestionUsecase(baseRepository: sl()));
+      () => PostQuizWithNewQuestionUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetAssignmentDetailsUsecase(baseRepository: sl()));
+      () => GetAssignmentDetailsUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetLatestNotificationUsecase(baseRepository: sl()));
+      () => GetLatestNotificationUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(() => GetMessagesUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => SendMessagesUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
-        () => ReadNotificationUsecase(baseRepository: sl()));
+      () => ReadNotificationUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(() => GetOldChatsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetUserReportsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
-        () => GetAvailablePaymentMethodUsecase(baseRepository: sl()));
+      () => GetAvailablePaymentMethodUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => AssignPaymentMethodUsecase(baseRepository: sl()));
+      () => AssignPaymentMethodUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetSessionDetailsUsecase(baseRepository: sl()));
+      () => GetSessionDetailsUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetProgramUsersUsecase(baseRepository: sl()));
+      () => GetProgramUsersUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => AssignUsersToQuizUsecase(baseRepository: sl()));
+      () => AssignUsersToQuizUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(() => ChangePasswordUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(() => AddInstructorNewHostUseCase(baseRepository: sl()));
-    sl.registerLazySingleton(() => ShowInstructorProfileUseCase(baseRepository: sl()));
+    sl.registerLazySingleton(
+      () => AddInstructorNewHostUseCase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
+      () => ShowInstructorProfileUseCase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(() => ShowAllHostsUseCase(baseRepository: sl()));
     sl.registerLazySingleton(() => UpdateProfileUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(() => DeleteAssignedPaymentMethodUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(() => AssignFavouritePaymentMethodUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
-        () => GetSessionAssignmetsUsecase(baseRepository: sl()));
+      () => DeleteAssignedPaymentMethodUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetReportQuestionsUsecase(baseRepository: sl()));
+      () => AssignFavouritePaymentMethodUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => PosSessionReportUsecase(baseRepository: sl()));
+      () => GetSessionContentUsingSessionIdUseCase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetSessionReportsUsecase(baseRepository: sl()));
+      () => AddMeetingSessionContentAfterSessionUseCase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
+      () => GetSessionAssignmetsUsecase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
+      () => GetReportQuestionsUsecase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
+      () => PosSessionReportUsecase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
+      () => GetSessionReportsUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(() => CheckChatUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
-        () => GetCancelationRequestsUsecase(baseRepository: sl()));
+      () => GetCancelationRequestsUsecase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
-        () => GetQuizUsersAnswerUsecase(baseRepository: sl()));
+      () => GetQuizUsersAnswerUsecase(baseRepository: sl()),
+    );
 
     //! Firebase Crashlytics
     sl.registerLazySingleton(() => FirebaseCrashlytics.instance);

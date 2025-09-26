@@ -15,15 +15,13 @@ import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
+import 'package:eazifly/presentation/view/lecture/widgets/build_tab_content_with_state_widget.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/cancel_session_bottom_sheet_widget.dart';
+import 'package:eazifly/presentation/view/lecture/widgets/helper_methods.dart';
+import 'package:eazifly/presentation/view/lecture/widgets/lecture_data_containers_row_widget.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_data_item.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_link_item.dart';
-import 'package:eazifly/presentation/view/lecture/widgets/lecture_stats_row.dart';
-import 'package:eazifly/presentation/view/lecture/widgets/lecture_stats_row_shimmer.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/student_change_item.dart';
-import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/assignments_shimmer.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/exam_body_shimmer.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -42,71 +40,34 @@ class _LectureViewState extends State<LectureView>
   late LectureCubit cubit;
 
   // late StudentsCubit studentsCubit;
+  void getSessionDetails() async {}
 
   @override
   void initState() {
+    super.initState();
     cubit = LectureCubit.get(context);
-    // studentsCubit = StudentsCubit.get(context);
-
+    _initializeSession();
     cubit.initController(
       vsync: this,
       sessionId: widget.sessionId,
-      context: context,
-      programId:
-          int.tryParse(
-            cubit.getSessionDetailsEntities?.data?.programId ?? "0",
-          ) ??
-          0,
     );
-
-    cubit.getCancelSessionReason();
-
-    super.initState();
-    cubit.getSessionDetails(sessionId: widget.sessionId).then((value) {
-      cubit.fillUserId(cubit.usersList[cubit.userIndex].id ?? -1);
-      log("user id is ${cubit.usersList[cubit.userIndex].id ?? -1}");
-    });
   }
 
-  Widget _buildTabContentWithState(int tabIndex) {
-    // التحقق من حالة التحميل لكل تاب
-    switch (tabIndex) {
-      case 0: // تاب الإحصائيات
-        return cubit.tabsView(context)[tabIndex];
+  Future<void> _initializeSession() async {
+    try {
+      await cubit.getSessionDetails(sessionId: widget.sessionId);
 
-      case 1: // تاب المواعيد هتيجي من البرامج
-        if (cubit.getSessionsUsingProgramIdLoader) {
-          return const LectureTimeTableShimmer();
-        }
-        return cubit.tabsView(context)[tabIndex];
-      // return cubit.tabsView(context)[tabIndex];
+      cubit.fillUserId(cubit.usersList[cubit.userIndex].id ?? -1);
+      log("user id is ${cubit.usersList[cubit.userIndex].id ?? -1}");
 
-      case 2: // تاب الامتحانات من البرامج
-        if (cubit.getProgramQuizzesUsingProgramIdLoader) {
-          return const ExamBodyShimmerList();
-        }
-        return cubit.tabsView(context)[tabIndex];
-
-      case 3: // تاب التسليمات موجودة
-        if (cubit.getSessionAssignmentsLoader) {
-          return const AssignmentsShimmerList();
-        }
-        return cubit.tabsView(context)[tabIndex];
-
-      case 4: // تاب التقارير موجوة
-        if (cubit.getSessionReportsLoader) {
-          return const ExamBodyShimmerList();
-        }
-        return cubit.tabsView(context)[tabIndex];
-
-      case 5: // تاب الملاحظات من الطلاب
-        if (cubit.getFeedbackLoader) {
-          return const ExamBodyShimmerList();
-        }
-        return cubit.tabsView(context)[tabIndex];
-
-      default:
-        return cubit.tabsView(context)[tabIndex];
+      await Future.wait([
+        Future.delayed(Duration.zero, () {
+          cubit.getCancelSessionReason();
+          cubit.getSessionContentUsingSessionId(sessionId: widget.sessionId);
+        }),
+      ]);
+    } catch (e) {
+      log("Error initializing session: $e");
     }
   }
 
@@ -119,7 +80,7 @@ class _LectureViewState extends State<LectureView>
         child: BlocBuilder(
           bloc: cubit,
           builder: (context, state) => cubit.getSessionDetailsLoading
-              ? const LinearProgressIndicator()
+              ? SizedBox(height: kToolbarHeight.h, child: ShimmerWidget())
               : CustomAppBar(
                   mainTitle:
                       cubit.getSessionDetailsEntities?.data?.programTitle ?? "",
@@ -134,97 +95,25 @@ class _LectureViewState extends State<LectureView>
         physics: const BouncingScrollPhysics(),
         children: [
           10.ph,
-          BlocBuilder<LectureCubit, LectureState>(
-            builder: (context, state) {
-              if (cubit.getSessionDetailsLoading) {
-                return const LectureStatsShimmer();
-              }
-              var model = cubit.getSessionDetailsEntities?.data;
-              return LectureStats(
-                horizontalPadding: 0,
-                stdName: model?.users?.first.userName ?? "",
-                sessionDuration: "${model?.duration} ${lang.minutes}",
-                studentImage:
-                    model?.users?.map((e) => e.userImage ?? "").toList() ??
-                    [""],
-                subscribedStudents: model?.users?.length.toString() ?? "0",
-                state: model?.status?.key ?? "",
-                statusLabel: model?.status?.label ?? "",
-              );
-            },
-            bloc: cubit,
-          ),
+          LectureDataContainersRowWidget(cubit: cubit),
           // if () ...{
           24.ph,
           BlocBuilder<LectureCubit, LectureState>(
-            bloc: cubit,
             builder: (context, state) {
               if (cubit.getSessionDetailsLoading) {
-                return const Center(
-                  child:
-                      CircularProgressIndicator(), // يمكنك استبداله بأي لودر تفضله
-                );
+                return const Center(child: CircularProgressIndicator());
               }
               if (cubit.getSessionDetailsEntities?.data?.status?.key ==
                       "pending" ||
                   cubit.getSessionDetailsEntities?.data?.status?.key ==
                       "started") {
                 var model = cubit.getSessionDetailsEntities?.data;
-                if (model != null) {}
-                int duration =
-                    int.tryParse(model?.duration ?? "0") ??
-                    0; // مدة المحاضرة بالدقائق
-                var timeDifference = model?.sessionDatetime?.difference(
-                  DateTime.now(),
+                // if (model != null) {}
+                final timeMessage = gettingSessionTimeMessage(
+                  context: context,
+                  sessionId: widget.sessionId,
+                  model: model,
                 );
-
-                String timeMessage = lang.sessionFinished;
-
-                if (timeDifference != null) {
-                  if (timeDifference.isNegative) {
-                    final minutesPassed = timeDifference.inMinutes.abs();
-
-                    if (minutesPassed > duration) {
-                      timeMessage = lang.sessionFinished;
-                      log("${widget.sessionId}");
-                      context.read<HomePageCubit>().changeSessionStatus(
-                        sessionId: widget.sessionId,
-                        status: "ended",
-                      );
-                    } else {
-                      context.read<HomePageCubit>().changeSessionStatus(
-                        sessionId: widget.sessionId,
-                        status: "started",
-                      );
-                      timeMessage = lang.sessionInProgress;
-                    }
-                  } else {
-                    final totalMinutes = timeDifference.inMinutes;
-                    final totalHours = timeDifference.inHours;
-                    final days = totalHours ~/ 24;
-                    final remainingHours = totalHours % 24;
-                    final minutes = totalMinutes % 60;
-
-                    if (days > 0) {
-                      timeMessage =
-                          "${lang.after} $days ${lang.day}${days == 2
-                              ? context.isArabicLanguage
-                                    ? "ين"
-                                    : ""
-                              : ""}";
-                      if (remainingHours > 0) {
-                        timeMessage += " و$remainingHours ${lang.hour}";
-                      }
-                    } else if (totalHours > 0) {
-                      timeMessage =
-                          "${lang.after} $totalHours ${lang.hour}${minutes > 0 ? " ${lang.and}$minutes ${lang.minute}" : ""}";
-                    } else if (minutes > 0) {
-                      timeMessage = "${lang.after} $minutes ${lang.minute}";
-                    } else {
-                      timeMessage = lang.now;
-                    }
-                  }
-                }
 
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -352,15 +241,17 @@ class _LectureViewState extends State<LectureView>
           BlocBuilder<LectureCubit, LectureState>(
             builder: (context, state) {
               return CustomTabBar(
-                controller: cubit.controller,
+                controller: cubit.controller!,
                 tabs: List.generate(cubit.tabs.length, (index) {
-                  bool isSelected = cubit.controller.index == index;
+                  bool isSelected = cubit.controller?.index == index;
                   bool allNotesRead = StudentsCubit.get(
                     context,
                   ).isReadNote.every((element) => element);
 
                   bool isLoading = false;
                   switch (index) {
+                    case 0:
+                      isLoading = cubit.getSessionContentUsingSessionIdLoader;
                     case 1:
                       isLoading = cubit.getSessionsUsingProgramIdLoader;
                       break;
@@ -396,9 +287,8 @@ class _LectureViewState extends State<LectureView>
                         SizedBox(
                           width: 12.w,
                           height: 12.h,
-                          child: CircularProgressIndicator(
+                          child: CircularProgressIndicator.adaptive(
                             strokeWidth: 2,
-                            color: MainColors.primary,
                           ),
                         ),
                         8.pw,
@@ -423,7 +313,11 @@ class _LectureViewState extends State<LectureView>
           BlocBuilder(
             bloc: cubit,
             builder: (context, states) {
-              return _buildTabContentWithState(cubit.controller.index);
+              return buildTabContentWithState(
+                cubit.controller!.index,
+                cubit,
+                context,
+              );
             },
           ),
           8.ph,

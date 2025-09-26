@@ -1,9 +1,10 @@
 class EndPoints {
   EndPoints._();
 
-  static String getMySesionsEndPoints(
-          {required int currentPage, required int perPage}) =>
-      "my-sessions?page=$currentPage&per_page=$perPage";
+  static String getMySesionsEndPoints({
+    required int currentPage,
+    required int perPage,
+  }) => "my-sessions?page=$currentPage&per_page=$perPage";
   static const getMyRequests = "withdrawal/request";
   static const changeSessionStatus = "update/session/status";
   static const postWithdrawRequest = "withdrawal/request";
@@ -15,6 +16,9 @@ class EndPoints {
   static const checkChat = "check/chat";
   static const updateProfile = "update/profile";
   static const cancelSessionRequests = "get/requests/cancel/session";
+
+  static String getSessionContentUsingSessionId({required int sessionId}) =>
+      "session/content/$sessionId";
 
   static String getQuizUsersAnswer({required int quizId}) =>
       "get/quiz/with/student/answer/$quizId";
@@ -33,7 +37,8 @@ class EndPoints {
       "get/program/users/$programId";
   static const postQuizWithNewQuestions = "quiz/store";
 
-  static String getOldChats({required String type}) => "get/chats?type=$type";
+  static String getOldChats({required String type, required String chatType}) =>
+      "get/chats?type=$type&chat_type=$chatType";
 
   static String getMessages({required int chatId, required int offset}) =>
       "chat/get-message/?offset=$offset&chat_id=$chatId";
@@ -49,24 +54,24 @@ class EndPoints {
       "my-sessions?date=$date";
   static const getMyStudentsEndPoints = "my-students";
 
-  static String getMyProgramsEndPoints(
-          {String? title, required bool isFilter}) =>
-      !isFilter ? "my-programs" : "my-programs?title=$title";
+  static String getMyProgramsEndPoints({
+    String? title,
+    required bool isFilter,
+  }) => !isFilter ? "my-programs" : "my-programs?title=$title";
 
-  static String getLatestNotification(
-          {required String type, required int offset}) =>
-      "notifications?type=$type&offset=$offset";
+  static String getLatestNotification({
+    required String type,
+    required int offset,
+  }) => "notifications?type=$type&offset=$offset";
   static const getUserAssignment = "get/users/assignments";
 
-  static String getUserSession({
-    required int userId,
-    required int programId,
-  }) =>
+  static String getUserSession({required int userId, required int programId}) =>
       "user/get/sessions?user_id=$userId&program_id=$programId";
 
-  static String getUserProfileEndPoints(
-          {required int userId, required int programId}) =>
-      "user/profile?user_id=$userId&program_id=$programId";
+  static String getUserProfileEndPoints({
+    required int userId,
+    required int programId,
+  }) => "user/profile?user_id=$userId&program_id=$programId";
 
   static String getUserFeedback({required int id}) => "user/feedback/$id";
 
@@ -101,14 +106,16 @@ class EndPoints {
   static String getUserQuizzes({required int userId, required int programId}) =>
       "user/get/quizzes?user_id=$userId&program_id=$programId";
 
-  static String getStudentAssignment(
-          {required int userId, required int programId}) =>
-      "user/get/assignments?user_id=$userId&program_id=$programId";
+  static String getStudentAssignment({
+    required int userId,
+    required int programId,
+  }) => "user/get/assignments?user_id=$userId&program_id=$programId";
   static const postCancelSession = "cancel/session/request";
 
-  static String getHomeQuizzes(
-          {required int currentPage, required int perPage}) =>
-      "home/get/quizzes?page=$currentPage&per_page=$perPage";
+  static String getHomeQuizzes({
+    required int currentPage,
+    required int perPage,
+  }) => "home/get/quizzes?page=$currentPage&per_page=$perPage";
   static const instructorAvailability = "availability/time";
 
   static String destryAvailabilityTime({required int timeSlotId}) =>
@@ -148,4 +155,5 @@ class EndPoints {
   static const showAllHosts = "all/hosts";
 
   static const addInstructorNewHosts = "meeting/host/links";
+  static const addMeetingSessionContentAfterSession = "session/assign/content";
 }

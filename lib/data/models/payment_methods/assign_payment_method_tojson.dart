@@ -2,19 +2,17 @@ class AssignPaymentMethodAccountInformationTojson {
   final String name;
   final String password;
   final String cardNumber;
+  final String key;
 
   AssignPaymentMethodAccountInformationTojson({
     required this.name,
     required this.password,
     required this.cardNumber,
+    required this.key,
   });
 
   Map<String, dynamic> toJson() {
-    return {
-      "name": name,
-      "password": password,
-      "card_number": cardNumber,
-    };
+    return {key: name, "password": password, "card_number": cardNumber};
   }
 }
 

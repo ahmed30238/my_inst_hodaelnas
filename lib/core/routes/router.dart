@@ -380,8 +380,8 @@ class AppRouter {
           BlocProvider.value(value: cubit, child: const MyVisaAccountsScreen()),
         );
       case RoutePaths.addNewCardPath:
-        var arguemtns = settings.arguments as Map<String, dynamic>;
-        var cubit = arguemtns["cubit"] as FinancialTransactionsCubit;
+        var arguments = settings.arguments as Map<String, dynamic>;
+        var cubit = arguments["cubit"] as FinancialTransactionsCubit;
         return createRoute(
           BlocProvider.value(value: cubit, child: const AddNewCardScreen()),
         );

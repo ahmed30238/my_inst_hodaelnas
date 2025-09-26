@@ -76,3 +76,25 @@ class GetUserFeedbackErrorState extends LectureState {
 }
 
 class GetUserFeedbackLoadingState extends LectureState {}
+
+
+class GetSessionContentUsingSessionIdLoadingState extends LectureState {}
+
+class GetSessionContentUsingSessionIdSuccessState extends LectureState {}
+
+class GetSessionContentUsingSessionIdErrorState extends LectureState {
+  final String errorMessage;
+  GetSessionContentUsingSessionIdErrorState({required this.errorMessage});
+}
+
+class ChangeCheckedContentValueState extends LectureState {}
+class AddSessionContentAfterSessionLoadingState extends LectureState {}
+
+class AddSessionContentAfterSessionSuccessState extends LectureState {}
+
+class AddSessionContentAfterSessionErrorState extends LectureState {
+  final String errorMessage;
+  AddSessionContentAfterSessionErrorState({required this.errorMessage});
+}
+
+

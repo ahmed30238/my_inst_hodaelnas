@@ -125,8 +125,8 @@ class TrailingWidgetForPaymentAccounts extends StatelessWidget {
       onTap: () => showModalSheet(
         context,
         isFixedSize: true,
-        minHeight: 192.h,
-        maxHeight: 192.h,
+        minHeight: 150.h, // 192 in case we added edit btn,
+        maxHeight: 150.h,
         safeArea: true,
         isDismissed: true,
         widget: EditVisaCardBottomSheet(

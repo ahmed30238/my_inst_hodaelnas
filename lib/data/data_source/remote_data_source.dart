@@ -67,6 +67,7 @@ import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/quiz/qustion/update_question_model.dart';
 import 'package:eazifly/data/models/quiz/regenerate_quiz_model.dart';
+import 'package:eazifly/data/models/sessions/add_meeting_session_content_to_json.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/get_assignment_details.dart';
@@ -76,6 +77,7 @@ import 'package:eazifly/data/models/sessions/assignment/store_assignment.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/update_assignment.dart';
 import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
+import 'package:eazifly/data/models/sessions/get_session_content_using_session_id_model.dart';
 import 'package:eazifly/data/models/sessions/reports/get_report_questions_model.dart';
 import 'package:eazifly/data/models/sessions/reports/post_report_tojson.dart';
 import 'package:eazifly/data/models/sessions/reports/post_session_report_model.dart';
@@ -88,6 +90,7 @@ import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/use
 import 'package:eazifly/data/models/user/get_student_assignment_model.dart';
 import 'package:eazifly/data/models/user/user_quizzes_model.dart';
 
+import '../../core/no_return_data_model/no_return_data_model.dart';
 import '../models/hosts/add_instructor_new_host_model.dart';
 
 abstract class BaseRemoteDataSource {
@@ -259,7 +262,10 @@ abstract class BaseRemoteDataSource {
 
   Future<SendMessagesModel> sendMessages({required SendMessagesTojson data});
 
-  Future<GetOldChatsModel> getOldChats({required String type});
+  Future<GetOldChatsModel> getOldChats({
+    required String type,
+    required String chatType,
+  });
 
   Future<ChangePasswordModel> changePassword({
     required ChangePasswordTojson data,
@@ -305,6 +311,14 @@ abstract class BaseRemoteDataSource {
 
   Future<AddInstructorNewHostModel> addInstructorNewHost({
     required AddInstructorNewHostToJson data,
+  });
+
+  Future<GetSessionContentUsingSessionIdModel> getSessionContentUsingSessionId({
+    required int sessionId,
+  });
+
+  Future<NoReturnDataModel> addSessionContentAfterSession({
+    required AddMeetingSessionContentAfterSessionToJson data,
   });
 }
 
@@ -921,9 +935,17 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return PostWithdrawRequestModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
       );
     }
   }
@@ -1111,9 +1133,12 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetOldChatsModel> getOldChats({required String type}) async {
+  Future<GetOldChatsModel> getOldChats({
+    required String type,
+    required String chatType,
+  }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getOldChats(type: type),
+      path: EndPoints.getOldChats(type: type, chatType: chatType),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
@@ -1151,9 +1176,17 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return AssignPaymentMethodModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
       );
     }
   }
@@ -1530,6 +1563,41 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
     if (response?.statusCode == 200) {
       return ShowInstructorProfileModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+      );
+    }
+  }
+
+  @override
+  Future<GetSessionContentUsingSessionIdModel> getSessionContentUsingSessionId({
+    required int sessionId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getSessionContentUsingSessionId(sessionId: sessionId),
+    );
+
+    if (response?.statusCode == 200) {
+      return GetSessionContentUsingSessionIdModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+      );
+    }
+  }
+
+  @override
+  Future<NoReturnDataModel> addSessionContentAfterSession({
+    required AddMeetingSessionContentAfterSessionToJson data,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.addMeetingSessionContentAfterSession,
+      data: FormData.fromMap(data.toJson()),
+    );
+
+    if (response?.statusCode == 200) {
+      return NoReturnDataModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(response?.data),
