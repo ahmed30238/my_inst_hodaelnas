@@ -50,16 +50,31 @@ List<Widget> tabsView({
       onChanged: (index, val) {
         cubit.changeContentCheckValue(index);
       },
-      names:
+      items:
           getSessionContentUsingSessionIdEntity?.data
-              ?.map((e) => e.title ?? '')
+              ?.map(
+                (e) => SessionContentItem(
+                  name: e.title ?? "",
+                  duration: e.duration.toString(),
+                  createdAt: e.createdAt.toString(),
+                  type: e.type == "required"
+                      ? SessionContentType.required
+                      : SessionContentType.optional,
+                  isSelected: cubit.checkedContent.first //TODO
+                ),
+              )
               .toList() ??
           [],
-      values: cubit.checkedContent,
-          // getSessionContentUsingSessionIdEntity?.data
-          //     ?.map((e) => e.type != "required" ? true : false)
-          //     .toList() ??
-          // [],
+      // names:
+      //     getSessionContentUsingSessionIdEntity?.data
+      //         ?.map((e) => e.title ?? '')
+      //         .toList() ??
+      //     [],
+      // values: cubit.checkedContent,
+      // getSessionContentUsingSessionIdEntity?.data
+      //     ?.map((e) => e.type != "required" ? true : false)
+      //     .toList() ??
+      // [],
       // onChanged: (val) {},
       // index: 0,
       // value: ,
