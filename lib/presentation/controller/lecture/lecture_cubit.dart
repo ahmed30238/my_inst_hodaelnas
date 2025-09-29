@@ -373,7 +373,7 @@ class LectureCubit extends Cubit<LectureState> {
     log("$checkedContent");
   }
 
-  changeContentCheckValue(int index) {
+  void changeContentCheckValue(int index) {
     if (checkedContent[index]) return;
     checkedContent[index] = true;
     emit(ChangeCheckedContentValueState());
@@ -417,9 +417,11 @@ class LectureCubit extends Cubit<LectureState> {
 
   Future<void> addSessionContentAfterSession({
     required String sessionId,
+    required int index,
   }) async {
     addSessionContentAfterSessionLoader = true;
     emit(AddSessionContentAfterSessionLoadingState());
+    changeContentCheckValue(index);
     var res = await addMeetingSessionContentAfterSessionUseCase.call(
       parameter: AddMeetingSessionContentAfterSessionParameters(
         data: AddMeetingSessionContentAfterSessionToJson(
@@ -435,6 +437,7 @@ class LectureCubit extends Cubit<LectureState> {
       (l) {
         addSessionContentAfterSessionLoader = false;
         log("left");
+        checkedContent[index] = false;
         emit(AddSessionContentAfterSessionErrorState(errorMessage: l.message));
       },
       (r) {

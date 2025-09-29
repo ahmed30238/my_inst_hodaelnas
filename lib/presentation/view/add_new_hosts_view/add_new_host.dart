@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../core/theme/text_styles.dart/styles.dart';
+
 class AddNewHost extends StatefulWidget {
   const AddNewHost({super.key});
 
@@ -19,7 +21,6 @@ class _AddNewHostState extends State<AddNewHost> {
   @override
   void initState() {
     super.initState();
-    // جلب قائمة الـ hosts عند تحميل الصفحة
     context.read<HostsCubit>().showAllHosts();
   }
 
@@ -38,7 +39,7 @@ class _AddNewHostState extends State<AddNewHost> {
           if (state is AddInstructorNewHostsSuccessState) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('تم إضافة الـ hosts بنجاح!'),
+                content: Text('تم إضافة الـ host بنجاح!'),
                 backgroundColor: MainColors.success,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.r),
@@ -65,9 +66,6 @@ class _AddNewHostState extends State<AddNewHost> {
 
           return Column(
             children: [
-              // Header مع معلومات الاختيار
-              _buildSelectionHeader(cubit),
-
               // محتوى الصفحة
               Expanded(
                 child: SingleChildScrollView(
@@ -75,13 +73,13 @@ class _AddNewHostState extends State<AddNewHost> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // قسم اختيار الـ Hosts
+                      // قسم اختيار الـ Host
                       _buildHostsSection(cubit, state),
 
                       SizedBox(height: 24.h),
 
-                      // قسم إضافة الروابط
-                      _buildLinksSection(cubit),
+                      // قسم إدخال الرابط
+                      _buildLinkSection(cubit),
 
                       SizedBox(height: 100.h), // مساحة للزر السفلي
                     ],
@@ -93,75 +91,6 @@ class _AddNewHostState extends State<AddNewHost> {
         },
       ),
       bottomNavigationBar: _buildBottomSubmitButton(),
-    );
-  }
-
-  Widget _buildSelectionHeader(HostsCubit cubit) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      decoration: BoxDecoration(
-        color: MainColors.primaryLight,
-        border: Border(
-          bottom: BorderSide(color: MainColors.borderPrimary, width: 1.w),
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          _buildInfoChip(
-            icon: Icons.dns_outlined,
-            label: "Hosts المختارة",
-            count: cubit.selectedHostsCount,
-            color: MainColors.primary,
-          ),
-          _buildInfoChip(
-            icon: Icons.link,
-            label: "الروابط المضافة",
-            count: cubit.linksCount,
-            color: MainColors.accent,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildInfoChip({
-    required IconData icon,
-    required String label,
-    required int count,
-    required Color color,
-  }) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-      decoration: BoxDecoration(
-        color: MainColors.surface,
-        borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: MainColors.outline),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16.sp, color: color),
-          SizedBox(width: 6.w),
-          Text(
-            "$count",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: color,
-              fontSize: 16.sp,
-            ),
-          ),
-          SizedBox(width: 4.w),
-          Text(
-            label,
-            style: TextStyle(
-              color: MainColors.onSurfaceVariant,
-              fontSize: 12.sp,
-            ),
-          ),
-        ],
-      ),
     );
   }
 
@@ -191,23 +120,13 @@ class _AddNewHostState extends State<AddNewHost> {
                 Icon(Icons.dns_outlined, color: MainColors.primary),
                 SizedBox(width: 8.w),
                 Text(
-                  "اختر الـ Hosts المطلوبة",
+                  "اختر Host",
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.bold,
                     color: MainColors.onSurface,
                   ),
                 ),
-                Spacer(),
-                if (cubit.selectedHostsCount > 0)
-                  TextButton.icon(
-                    onPressed: () => cubit.clearHostSelection(),
-                    icon: Icon(Icons.clear_all, size: 16.sp),
-                    label: Text("مسح الكل"),
-                    style: TextButton.styleFrom(
-                      foregroundColor: MainColors.error,
-                    ),
-                  ),
               ],
             ),
           ),
@@ -311,12 +230,12 @@ class _AddNewHostState extends State<AddNewHost> {
               width: 24.w,
               height: 24.h,
               decoration: BoxDecoration(
-                color: isSelected ? MainColors.primary : MainColors.surface,
+                color: isSelected ? MainColors.primary : Colors.transparent,
                 border: Border.all(
                   color: isSelected ? MainColors.primary : MainColors.outline,
                   width: 2.w,
                 ),
-                borderRadius: BorderRadius.circular(4.r),
+                shape: BoxShape.circle,
               ),
               child: isSelected
                   ? Icon(Icons.check, color: MainColors.onPrimary, size: 16.sp)
@@ -324,26 +243,23 @@ class _AddNewHostState extends State<AddNewHost> {
             ),
             title: Text(
               host.title ?? 'Unknown Host',
-              style: TextStyle(
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 12,
+                // fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 color: isSelected ? MainColors.primary : MainColors.onSurface,
               ),
             ),
-            subtitle: Text(
-              'ID: ${host.id}',
-              style: TextStyle(
-                color: MainColors.onSurfaceVariant,
-                fontSize: 12.sp,
-              ),
-            ),
-            onTap: () => cubit.toggleHostSelection(host.id ?? 0),
+            trailing: isSelected
+                ? Icon(Icons.radio_button_checked, color: MainColors.primary)
+                : Icon(Icons.radio_button_unchecked, color: MainColors.outline),
+            onTap: () => cubit.selectHost(host.id ?? 0),
           ),
         );
       },
     );
   }
 
-  Widget _buildLinksSection(HostsCubit cubit) {
+  Widget _buildLinkSection(HostsCubit cubit) {
     return Container(
       decoration: BoxDecoration(
         color: MainColors.surface,
@@ -369,23 +285,13 @@ class _AddNewHostState extends State<AddNewHost> {
                 Icon(Icons.link, color: MainColors.accent),
                 SizedBox(width: 8.w),
                 Text(
-                  "إضافة الروابط",
+                  "أدخل الرابط",
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.bold,
                     color: MainColors.onSurface,
                   ),
                 ),
-                Spacer(),
-                if (cubit.linksCount > 0)
-                  TextButton.icon(
-                    onPressed: () => cubit.clearLinks(),
-                    icon: Icon(Icons.clear_all, size: 16.sp),
-                    label: Text("مسح الكل"),
-                    style: TextButton.styleFrom(
-                      foregroundColor: MainColors.error,
-                    ),
-                  ),
               ],
             ),
           ),
@@ -393,114 +299,36 @@ class _AddNewHostState extends State<AddNewHost> {
           // Input Field
           Padding(
             padding: EdgeInsets.all(16.w),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: cubit.linkController,
-                    decoration: InputDecoration(
-                      labelText: 'أدخل الرابط',
-                      hintText: 'https://example.com',
-                      prefixIcon: Icon(Icons.link, color: MainColors.accent),
-                      filled: true,
-                      fillColor: MainColors.inputFill,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                        borderSide: BorderSide(color: MainColors.outline),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                        borderSide: BorderSide(color: MainColors.outline),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                        borderSide: BorderSide(
-                          color: MainColors.primary,
-                          width: 2.w,
-                        ),
-                      ),
-                    ),
-                    onSubmitted: (value) => cubit.addToLinks(),
+            child: TextField(
+              controller: cubit.linkController,
+              decoration: InputDecoration(
+                labelText: 'الرابط',
+                hintText: 'https://example.com',
+                prefixIcon: Icon(Icons.link, color: MainColors.accent),
+                filled: true,
+                fillColor: MainColors.inputFill,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8.r),
+                  borderSide: BorderSide(color: MainColors.outline),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8.r),
+                  borderSide: BorderSide(color: MainColors.outline),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8.r),
+                  borderSide: BorderSide(
+                    color: MainColors.primary,
+                    width: 2.w,
                   ),
                 ),
-                SizedBox(width: 12.w),
-                ElevatedButton(
-                  onPressed: () => cubit.addToLinks(),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: MainColors.accent,
-                    foregroundColor: MainColors.onPrimary,
-                    padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.r),
-                    ),
-                  ),
-                  child: Text('إضافة'),
-                ),
-              ],
+              ),
+              onChanged: (value) {
+                // تحديث الحالة عند تغيير النص
+                setState(() {});
+              },
             ),
           ),
-
-          // Links List
-          if (cubit.links.isNotEmpty)
-            Container(
-              constraints: BoxConstraints(maxHeight: 200.h),
-              child: ListView.builder(
-                padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 16.h),
-                itemCount: cubit.links.length,
-                itemBuilder: (context, index) {
-                  return Container(
-                    margin: EdgeInsets.only(bottom: 8.h),
-                    padding: EdgeInsets.all(12.w),
-                    decoration: BoxDecoration(
-                      color: MainColors.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(8.r),
-                      border: Border.all(color: MainColors.outlineVariant),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.link, color: MainColors.accent, size: 16.sp),
-                        SizedBox(width: 8.w),
-                        Expanded(
-                          child: Text(
-                            cubit.links[index],
-                            style: TextStyle(color: MainColors.onSurface),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        IconButton(
-                          onPressed: () => cubit.removeLink(index),
-                          icon: Icon(
-                            Icons.close,
-                            color: MainColors.error,
-                            size: 20.sp,
-                          ),
-                          constraints: BoxConstraints(
-                            minWidth: 32.w,
-                            minHeight: 32.h,
-                          ),
-                          padding: EdgeInsets.zero,
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            ),
-
-          if (cubit.links.isEmpty)
-            Container(
-              padding: EdgeInsets.all(24.w),
-              child: Column(
-                children: [
-                  Icon(Icons.link_off, color: MainColors.muted, size: 32.sp),
-                  SizedBox(height: 8.h),
-                  Text(
-                    'لا توجد روابط مضافة',
-                    style: TextStyle(color: MainColors.muted),
-                  ),
-                ],
-              ),
-            ),
         ],
       ),
     );
@@ -514,6 +342,10 @@ class _AddNewHostState extends State<AddNewHost> {
             state is AddInstructorNewHostsLoadingState ||
                 cubit.addInstructorNewHostsLoader;
 
+        final hasSelectedHost = cubit.hasSelectedHost;
+        final hasLink = cubit.linkController.text.trim().isNotEmpty;
+        final canSubmit = hasSelectedHost && hasLink;
+
         return Container(
           padding: EdgeInsets.all(16.w),
           decoration: BoxDecoration(
@@ -523,7 +355,8 @@ class _AddNewHostState extends State<AddNewHost> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (!cubit.canSubmit)
+              // رسالة تنبيه إذا لم يتم استيفاء الشروط
+              if (!canSubmit)
                 Container(
                   width: double.infinity,
                   padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
@@ -545,9 +378,11 @@ class _AddNewHostState extends State<AddNewHost> {
                       SizedBox(width: 8.w),
                       Expanded(
                         child: Text(
-                          cubit.selectedHostsCount == 0
-                              ? 'يرجى اختيار host واحد على الأقل'
-                              : 'يرجى إضافة رابط واحد على الأقل',
+                          !hasSelectedHost && !hasLink
+                              ? 'يجب اختيار Host وإدخال الرابط'
+                              : !hasSelectedHost
+                              ? 'يجب اختيار Host'
+                              : 'يجب إدخال الرابط',
                           style: TextStyle(
                             color: MainColors.warning,
                             fontSize: 12.sp,
@@ -558,18 +393,25 @@ class _AddNewHostState extends State<AddNewHost> {
                   ),
                 ),
 
+              // زر الإرسال
               SizedBox(
                 width: double.infinity,
                 height: 52.h,
                 child: CustomElevatedButton(
                   text: "",
-                  onPressed: isLoading || !cubit.canSubmit
+                  onPressed: isLoading || !canSubmit
                       ? () {}
-                      : () => cubit.addInstructorNewHosts(context),
-                  color: cubit.canSubmit
+                      : () {
+                    // إضافة الرابط أولاً ثم الإرسال
+                    if (cubit.linkController.text.trim().isNotEmpty) {
+                      cubit.addLink();
+                    }
+                    cubit.addInstructorNewHost(context);
+                  },
+                  color: canSubmit
                       ? MainColors.primary
                       : MainColors.muted,
-                  foregroundColor: cubit.canSubmit
+                  foregroundColor: canSubmit
                       ? MainColors.onPrimary
                       : MainColors.surface,
                   disabledBackgroundColor: MainColors.muted,
@@ -590,7 +432,7 @@ class _AddNewHostState extends State<AddNewHost> {
                         ),
                       ),
                       SizedBox(width: 12.w),
-                      Text('جارٍ الإرسال...'),
+                      Text('جارِ الإرسال...'),
                     ],
                   )
                       : Row(
@@ -599,7 +441,7 @@ class _AddNewHostState extends State<AddNewHost> {
                       Icon(Icons.send),
                       SizedBox(width: 8.w),
                       Text(
-                        'إرسال (${cubit.selectedHostsCount} hosts، ${cubit.linksCount} links)',
+                        'إرسال',
                         style: TextStyle(
                           fontSize: 16.sp,
                           fontWeight: FontWeight.bold,

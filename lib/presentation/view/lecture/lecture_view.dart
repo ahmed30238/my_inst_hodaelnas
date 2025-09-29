@@ -309,6 +309,9 @@ class _LectureViewState extends State<LectureView>
             },
           ),
           8.ph,
+          // TextButton(onPressed: (){
+          //   Navigator.push(context, MaterialPageRoute(builder: (context) => SessionContentPage(),));
+          // }, child: Text("data")),
           // محتوى التابات مع BlocBuilder للتحديث التلقائي
           BlocBuilder(
             bloc: cubit,
@@ -317,6 +320,7 @@ class _LectureViewState extends State<LectureView>
                 cubit.controller!.index,
                 cubit,
                 context,
+                widget.sessionId.toString(),
               );
             },
           ),

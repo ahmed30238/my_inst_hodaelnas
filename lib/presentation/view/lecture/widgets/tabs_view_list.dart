@@ -27,6 +27,7 @@ List<Widget> tabsView({
   GetUserFeedbackEntities? getUserFeedbackEntities,
   required List<bool> isReadNote,
   required LectureCubit cubit,
+  required String sessionId,
 }) {
   var title =
       getSessionReportsEntity?.data
@@ -48,7 +49,8 @@ List<Widget> tabsView({
     // StatsArea(chartData: chartData, gradientColors: gradientColors), تابة الاحصائيات
     SessionContentBody(
       onChanged: (index, val) {
-        cubit.changeContentCheckValue(index);
+        cubit.addSessionContentAfterSession(sessionId: sessionId, index: index);
+        // cubit.changeContentCheckValue(index);
       },
       items:
           getSessionContentUsingSessionIdEntity?.data
@@ -60,24 +62,11 @@ List<Widget> tabsView({
                   type: e.type == "required"
                       ? SessionContentType.required
                       : SessionContentType.optional,
-                  isSelected: cubit.checkedContent.first //TODO
+                  isSelected: cubit.checkedContent,
                 ),
               )
               .toList() ??
           [],
-      // names:
-      //     getSessionContentUsingSessionIdEntity?.data
-      //         ?.map((e) => e.title ?? '')
-      //         .toList() ??
-      //     [],
-      // values: cubit.checkedContent,
-      // getSessionContentUsingSessionIdEntity?.data
-      //     ?.map((e) => e.type != "required" ? true : false)
-      //     .toList() ??
-      // [],
-      // onChanged: (val) {},
-      // index: 0,
-      // value: ,
     ),
     TimeTable(
       model: getSessionsUsingProgramIdEntities ?? GetMySessionsEntity(),

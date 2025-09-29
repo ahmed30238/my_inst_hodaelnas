@@ -4,7 +4,7 @@ import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_lo
 import 'package:eazifly/presentation/view/students_view/student_data/widget/assignments_shimmer.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/exam_body_shimmer.dart';
 import 'package:flutter/material.dart' hide Badge;
-Widget buildTabContentWithState(int tabIndex,LectureCubit cubit,BuildContext context) {
+Widget buildTabContentWithState(int tabIndex,LectureCubit cubit,BuildContext context,String sessionId) {
   // التحقق من حالة التحميل لكل تاب
   switch (tabIndex) {
     case 0: // تاب الإحصائيات
@@ -12,6 +12,7 @@ Widget buildTabContentWithState(int tabIndex,LectureCubit cubit,BuildContext con
         return const ExamBodyShimmerList();
       }
       return tabsView(
+        sessionId: sessionId,
         cubit: cubit,
         context: context,
         isReadNote: cubit.isReadNote,
@@ -31,6 +32,7 @@ Widget buildTabContentWithState(int tabIndex,LectureCubit cubit,BuildContext con
         return const LectureTimeTableShimmer();
       }
       return tabsView(
+        sessionId: sessionId,
         cubit: cubit,
         context: context,
         isReadNote: cubit.isReadNote,
@@ -45,6 +47,7 @@ Widget buildTabContentWithState(int tabIndex,LectureCubit cubit,BuildContext con
         getUserFeedbackEntities: cubit.getUserFeedbackEntities,
       )[tabIndex];
   // return tabsView(
+  // sessionId: sessionId,
   // cubit: cubit,context: context,isReadNote: cubit.isReadNote,getProgramQuizzesUsingProgramIdEntities: cubit.getProgramQuizzesUsingProgramIdEntities,getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,getSessionContentUsingSessionIdEntity: cubit.getSessionContentUsingSessionIdEntity,getSessionReportsEntity: cubit.getSessionReportsEntity,getSessionsUsingProgramIdEntities: cubit.getSessionsUsingProgramIdEntities,getUserFeedbackEntities: cubit.getUserFeedbackEntities,)[tabIndex];
 
     case 2: // تاب الامتحانات من البرامج
@@ -52,6 +55,7 @@ Widget buildTabContentWithState(int tabIndex,LectureCubit cubit,BuildContext con
         return const ExamBodyShimmerList();
       }
       return tabsView(
+        sessionId: sessionId,
         cubit: cubit,
         context: context,
         isReadNote: cubit.isReadNote,
@@ -71,6 +75,7 @@ Widget buildTabContentWithState(int tabIndex,LectureCubit cubit,BuildContext con
         return const AssignmentsShimmerList();
       }
       return tabsView(
+        sessionId: sessionId,
         cubit: cubit,
         context: context,
         isReadNote: cubit.isReadNote,
@@ -90,6 +95,7 @@ Widget buildTabContentWithState(int tabIndex,LectureCubit cubit,BuildContext con
         return const ExamBodyShimmerList();
       }
       return tabsView(
+        sessionId: sessionId,
         cubit: cubit,
         context: context,
         isReadNote: cubit.isReadNote,
@@ -109,6 +115,7 @@ Widget buildTabContentWithState(int tabIndex,LectureCubit cubit,BuildContext con
         return const ExamBodyShimmerList();
       }
       return tabsView(
+        sessionId: sessionId,
         cubit: cubit,
         context: context,
         isReadNote: cubit.isReadNote,
@@ -125,6 +132,7 @@ Widget buildTabContentWithState(int tabIndex,LectureCubit cubit,BuildContext con
 
     default:
       return tabsView(
+        sessionId: sessionId,
         cubit: cubit,
         context: context,
         isReadNote: cubit.isReadNote,

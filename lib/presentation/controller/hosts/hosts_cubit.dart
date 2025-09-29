@@ -24,60 +24,56 @@ class HostsCubit extends Cubit<HostsState> {
 
   //! UI Controllers
   final TextEditingController linkController = TextEditingController();
-  List<String> links = [];
 
-  // قائمة الـ hosts المختارة
-  List<int> selectedHostIds = [];
+  // تغيير من قائمة إلى متغير واحد للرابط
+  String? selectedLink;
 
-  void addToLinks() {
+  // تغيير من قائمة إلى متغير واحد للـ host ID
+  int? selectedHostId;
+
+  void addLink() {
     String linkText = linkController.text.trim();
     if (linkText.isNotEmpty) {
-      // التحقق من عدم تكرار الرابط
-      if (!links.contains(linkText)) {
-        links.add(linkText);
+      if (_isValidUrl(linkText)) {
+        selectedLink = linkText;
         linkController.clear();
         emit(AddToLinksState());
       } else {
-        emit(AddInstructorNewHostsErrorState(errorMessage: "هذا الرابط موجود مسبقاً"));
+        emit(AddInstructorNewHostsErrorState(errorMessage: "الرابط غير صحيح"));
       }
     }
   }
 
-  void removeLink(int index) {
-    if (index >= 0 && index < links.length) {
-      links.removeAt(index);
-      emit(RemoveLinkState());
-    }
-  }
-
-  void clearLinks() {
-    links.clear();
+  void clearLink() {
+    selectedLink = null;
+    linkController.clear();
     emit(ClearLinksState());
   }
 
-  // إدارة اختيار الـ hosts
-  void toggleHostSelection(int hostId) {
+  // إدارة اختيار الـ host (عنصر واحد فقط)
+  void selectHost(int hostId) {
     // التحقق من صحة الـ host ID
     if (hostId <= 0) {
       emit(AddInstructorNewHostsErrorState(errorMessage: "معرف Host غير صحيح"));
       return;
     }
 
-    if (selectedHostIds.contains(hostId)) {
-      selectedHostIds.remove(hostId);
+    // إذا تم اختيار نفس الـ host، قم بإلغاء الاختيار
+    if (selectedHostId == hostId) {
+      selectedHostId = null;
     } else {
-      selectedHostIds.add(hostId);
+      selectedHostId = hostId;
     }
     emit(HostSelectionChangedState());
   }
 
   void clearHostSelection() {
-    selectedHostIds.clear();
+    selectedHostId = null;
     emit(HostSelectionClearedState());
   }
 
   bool isHostSelected(int hostId) {
-    return selectedHostIds.contains(hostId);
+    return selectedHostId == hostId;
   }
 
   //! Show All Hosts
@@ -139,23 +135,21 @@ class HostsCubit extends Cubit<HostsState> {
     );
   }
 
-  //! Add Instructor New Hosts
+  //! Add Instructor New Host
   AddInstructorNewHostEntities? addInstructorNewHostEntities;
   AddInstructorNewHostUseCase addInstructorNewHostUseCase;
   bool addInstructorNewHostsLoader = false;
 
-  void addInstructorNewHosts(BuildContext context) async {
+  void addInstructorNewHost(BuildContext context) async {
     // التحقق الشامل من البيانات
     String? validationError = _validateSubmissionData();
     if (validationError != null) {
       emit(AddInstructorNewHostsErrorState(errorMessage: validationError));
       delightfulToast(message: validationError, context: context);
-
       return;
     }
 
-    int instructorId = _getValidInstructorId()!; // نعرف أنه صحيح بعد التحقق
-    List<int> validHostIds = _getValidHostIds();
+    int instructorId = _getValidInstructorId()!;
 
     addInstructorNewHostsLoader = true;
     emit(AddInstructorNewHostsLoadingState());
@@ -164,8 +158,8 @@ class HostsCubit extends Cubit<HostsState> {
       parameter: AddInstructorNewHostParameters(
         data: AddInstructorNewHostToJson(
           instructorId: instructorId,
-          meetingHostIds: validHostIds,
-          links: List<String>.from(links),
+          meetingHostId: selectedHostId!,
+          link: selectedLink!,
         ),
       ),
     );
@@ -197,11 +191,6 @@ class HostsCubit extends Cubit<HostsState> {
     return null;
   }
 
-  /// الحصول على host IDs صحيحة فقط
-  List<int> _getValidHostIds() {
-    return selectedHostIds.where((id) => id > 0).toList();
-  }
-
   /// التحقق من صحة جميع البيانات قبل الإرسال
   String? _validateSubmissionData() {
     // التحقق من تسجيل الدخول
@@ -209,22 +198,19 @@ class HostsCubit extends Cubit<HostsState> {
       return "يرجى تسجيل الدخول أولاً";
     }
 
-    // التحقق من وجود hosts مختارة
-    List<int> validHostIds = _getValidHostIds();
-    if (validHostIds.isEmpty) {
-      return "يرجى اختيار host واحد صحيح على الأقل";
+    // التحقق من وجود host مختار
+    if (selectedHostId == null || selectedHostId! <= 0) {
+      return "يرجى اختيار host صحيح";
     }
 
-    // التحقق من وجود روابط
-    if (links.isEmpty) {
-      return "يرجى إضافة رابط واحد على الأقل";
+    // التحقق من وجود رابط
+    if (selectedLink == null || selectedLink!.trim().isEmpty) {
+      return "يرجى إضافة رابط";
     }
 
-    // التحقق من صحة الروابط
-    for (String link in links) {
-      if (!_isValidUrl(link)) {
-        return "الرابط '$link' غير صحيح";
-      }
+    // التحقق من صحة الرابط
+    if (!_isValidUrl(selectedLink!)) {
+      return "الرابط '$selectedLink' غير صحيح";
     }
 
     return null; // كل شيء صحيح
@@ -244,25 +230,25 @@ class HostsCubit extends Cubit<HostsState> {
 
   /// مسح جميع البيانات
   void _clearAllData() {
-    selectedHostIds.clear();
-    links.clear();
+    selectedHostId = null;
+    selectedLink = null;
     linkController.clear();
   }
 
   //! Getters محسنة
 
-  /// عدد الـ hosts المختارة (الصحيحة فقط)
-  int get selectedHostsCount => _getValidHostIds().length;
+  /// التحقق من وجود host مختار
+  bool get hasSelectedHost => selectedHostId != null && selectedHostId! > 0;
 
-  /// عدد الـ links المضافة
-  int get linksCount => links.length;
+  /// التحقق من وجود رابط مضاف
+  bool get hasSelectedLink => selectedLink != null && selectedLink!.isNotEmpty;
 
   /// التحقق من إمكانية إرسال البيانات
   bool get canSubmit {
     return _getValidInstructorId() != null &&
-        _getValidHostIds().isNotEmpty &&
-        links.isNotEmpty &&
-        links.every((link) => _isValidUrl(link));
+        hasSelectedHost &&
+        hasSelectedLink &&
+        _isValidUrl(selectedLink!);
   }
 
   /// الحصول على رسالة الحالة الحالية
@@ -270,16 +256,31 @@ class HostsCubit extends Cubit<HostsState> {
     if (_getValidInstructorId() == null) {
       return "يرجى تسجيل الدخول";
     }
-    if (_getValidHostIds().isEmpty) {
-      return "اختر hosts";
+    if (!hasSelectedHost) {
+      return "اختر host";
     }
-    if (links.isEmpty) {
-      return "أضف روابط";
+    if (!hasSelectedLink) {
+      return "أضف رابط";
     }
-    if (!links.every((link) => _isValidUrl(link))) {
-      return "تحقق من الروابط";
+    if (!_isValidUrl(selectedLink!)) {
+      return "تحقق من الرابط";
     }
     return "جاهز للإرسال";
+  }
+
+  /// الحصول على اسم الـ host المختار
+  String? get selectedHostName {
+    if (selectedHostId == null || showAllHostsEntities?.data == null) {
+      return null;
+    }
+
+    try {
+      final host = showAllHostsEntities!.data!
+          .firstWhere((host) => host.id == selectedHostId);
+      return host.title;
+    } catch (e) {
+      return "Unknown Host";
+    }
   }
 
   //! Debug Methods (للتطوير فقط)
@@ -288,8 +289,9 @@ class HostsCubit extends Cubit<HostsState> {
   void debugPrintData() {
     log("=== Debug HostsCubit ===");
     log("Instructor ID: ${_getValidInstructorId()}");
-    log("Selected Host IDs: ${_getValidHostIds()}");
-    log("Links: $links");
+    log("Selected Host ID: $selectedHostId");
+    log("Selected Host Name: $selectedHostName");
+    log("Selected Link: $selectedLink");
     log("Can Submit: $canSubmit");
     log("Status: $statusMessage");
     log("=======================");
@@ -299,12 +301,13 @@ class HostsCubit extends Cubit<HostsState> {
   Map<String, dynamic> getDebugInfo() {
     return {
       'instructorId': _getValidInstructorId(),
-      'selectedHostIds': _getValidHostIds(),
-      'links': links,
+      'selectedHostId': selectedHostId,
+      'selectedHostName': selectedHostName,
+      'selectedLink': selectedLink,
       'canSubmit': canSubmit,
       'status': statusMessage,
-      'hostsCount': selectedHostsCount,
-      'linksCount': linksCount,
+      'hasSelectedHost': hasSelectedHost,
+      'hasSelectedLink': hasSelectedLink,
     };
   }
 
