@@ -32,7 +32,7 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
   @override
   void initState() {
     cubit = context.read<WorkingScheduleCubit>();
-    cubit.getAvailability();
+    cubit.getAvailability(context);
     super.initState();
     routeObserver = RouteObserver<PageRoute>();
   }
@@ -76,7 +76,7 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
     Future.delayed(
       const Duration(milliseconds: 500),
           () async {
-        await cubit.getAvailability();
+        await cubit.getAvailability(context);
       },
     );
   }

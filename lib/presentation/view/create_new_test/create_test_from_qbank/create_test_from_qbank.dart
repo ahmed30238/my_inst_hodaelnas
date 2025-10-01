@@ -22,9 +22,7 @@ class _CreateTestFromQuestionsBankState
     extends State<CreateTestFromQuestionsBank> {
   @override
   void initState() {
-    ProgramsCubit.get(context).getPrograms(
-      isFilter: false
-    );
+    ProgramsCubit.get(context).getPrograms(isFilter: false, context: context);
     super.initState();
   }
 
@@ -62,9 +60,8 @@ class _CreateTestFromQuestionsBankState
           ),
           BlocBuilder(
             bloc: cubit,
-            builder: (context, state) => Expanded(
-              child: cubit.screens[cubit.stepperIndex],
-            ),
+            builder: (context, state) =>
+                Expanded(child: cubit.screens[cubit.stepperIndex]),
           ),
         ],
       ),

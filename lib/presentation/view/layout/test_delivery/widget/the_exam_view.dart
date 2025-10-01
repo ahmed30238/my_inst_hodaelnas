@@ -28,7 +28,7 @@ class ExamView extends StatefulWidget {
 class _ExamViewState extends State<ExamView> {
   @override
   void initState() {
-    TestsAndDeliveryCubit.get(context).getQuiz(quizId: widget.quizId);
+    TestsAndDeliveryCubit.get(context).getQuiz(quizId: widget.quizId,context: context);
     super.initState();
   }
 

@@ -185,7 +185,7 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     instructorAvailabilty();
   }
 
-  Future<void> getAvailability() async {
+  Future<void> getAvailability(BuildContext context) async {
     getAvailabilityLoading = true;
     emit(GetAvalabilityLoadingState());
 
@@ -195,6 +195,7 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
       (failure) {
         getAvailabilityLoading = false;
         emit(GetAvalabilityErrorState(failure.message));
+        delightfulToast(message: failure.message, context: context);
       },
       (data) {
         getAvailabilityLoading = false;

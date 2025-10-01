@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -36,16 +37,12 @@ class CustomDrawer extends StatelessWidget {
             padding: EdgeInsets.only(top: 66.w, right: 16.w, bottom: 16.h),
             child: Row(
               children: [
-                Container(
+                AvatarImage(
+                  imageUrl: loginData?.image,
+                  fit: BoxFit.cover,
                   width: 32.w,
                   height: 32.h,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    image: DecorationImage(
-                      fit: BoxFit.cover,
-                      image: NetworkImage(loginData?.image ?? ""),
-                    ),
-                  ),
+                  shape: BoxShape.circle,
                 ),
                 12.pw,
                 Text(

@@ -202,8 +202,6 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
   bool isLoadingMore = false;
   List<GetHomeQuizzesDatumModel> allQuizzes = [];
 
-  // في ملف tests_and_delivery_cubit.dart
-// غير الدوال دي بس:
 
   void getHomeQuizzes({int page = 1, bool isLoadMore = false}) async {
     log("🔄 Starting getHomeQuizzes - page: $page, isLoadMore: $isLoadMore");
@@ -308,7 +306,7 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
   GetQuizUsecase getQuizUsecase;
   bool quizLoader = false;
 
-  Future<void> getQuiz({required int quizId}) async {
+  Future<void> getQuiz({required int quizId,required BuildContext context}) async {
     quizLoader = true;
     emit(GetQuizLoadingState());
     var res = await getQuizUsecase.call(
@@ -318,6 +316,7 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
       (l) {
         quizLoader = false;
         emit(GetQuizErrorState(errorMessage: l.message));
+        delightfulToast(message: l.message, context: context);
       },
       (r) {
         quizLoader = false;

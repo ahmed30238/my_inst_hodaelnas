@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/chat_model/check_chat_tojson.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_tojson.dart';
 import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
@@ -15,6 +16,7 @@ import 'package:eazifly/domain/use_cases/get_program_question_usecase.dart';
 import 'package:eazifly/domain/use_cases/update_fcm_token_usecase.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_state.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomePageCubit extends Cubit<HomePageState> {
@@ -157,7 +159,7 @@ class HomePageCubit extends Cubit<HomePageState> {
   UpdateFcmTokenEntity? updateFcmTokenEntity;
   UpdateFcmTokenUsecase updateFcmTokenUsecase;
 
-  Future<void> updateFcmToken({required String fcmToken}) async {
+  Future<void> updateFcmToken({required String fcmToken,required BuildContext context}) async {
     emit(UpdateFcmTokenLoadingState());
 
     final res = await updateFcmTokenUsecase.call(
@@ -167,6 +169,7 @@ class HomePageCubit extends Cubit<HomePageState> {
     res.fold(
       (l) {
         emit(UpdateFcmTokenErrorState(errorMessage: l.message));
+        delightfulToast(message: l.message, context: context);
       },
       (r) {
         updateFcmTokenEntity = r;

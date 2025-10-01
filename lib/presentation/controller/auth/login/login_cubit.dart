@@ -134,6 +134,7 @@ class LoginCubit extends Cubit<LoginState> {
               );
               HomePageCubit.get(context).updateFcmToken(
                 fcmToken: fcmToken,
+                context: context,
               );
 
               loginLoader = false;

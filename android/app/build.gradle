@@ -38,7 +38,7 @@ android {
     defaultConfig {
         applicationId = "com.hodaelnas.hodaelnasinstructor"
         minSdkVersion = flutter.minSdkVersion              // Android 5.0+
-        targetSdk = 34           // Android 14
+        targetSdk = 35           // Android 14
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }

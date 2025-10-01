@@ -1,5 +1,6 @@
 import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/extensions/context.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_program_details_entities.dart';
 import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
@@ -56,7 +57,10 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
   GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUsecase;
   bool getSessionsUsingProgramIdLoader = false;
 
-  Future<void> getSessionsUsingProgramId({required int programId}) async {
+  Future<void> getSessionsUsingProgramId({
+    required int programId,
+    required BuildContext context,
+  }) async {
     getSessionsUsingProgramIdLoader = true;
     emit(GetSessionUsingProgramIdLoadingState());
     var res = await getSessionsUsingProgramIdUsecase.call(
@@ -66,6 +70,7 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
       (l) {
         getSessionsUsingProgramIdLoader = false;
         emit(GetSessionUsingProgramIdErrorState(errorMessage: l.message));
+        delightfulToast(message: l.message, context: context);
       },
       (r) {
         getSessionsUsingProgramIdLoader = false;

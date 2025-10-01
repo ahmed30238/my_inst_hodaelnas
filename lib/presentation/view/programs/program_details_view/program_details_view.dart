@@ -28,7 +28,7 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
   late ProgramDetailsCubit cubit;
 
   Future<void> fetch() async {
-    await cubit.getSessionsUsingProgramId(programId: widget.programId);
+    await cubit.getSessionsUsingProgramId(programId: widget.programId,context: context);
   }
 
   @override

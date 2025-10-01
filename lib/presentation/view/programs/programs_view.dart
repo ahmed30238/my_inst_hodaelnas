@@ -28,7 +28,7 @@ class _ProgramsViewState extends State<ProgramsView> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   @override
   void initState() {
-    ProgramsCubit.get(context).getPrograms(isFilter: false);
+    ProgramsCubit.get(context).getPrograms(isFilter: false,context: context);
     ChatsCubit.get(context).getOldChats();
     super.initState();
   }
@@ -77,7 +77,7 @@ class _ProgramsViewState extends State<ProgramsView> {
                 if (value.length < 3) {
                   return;
                 }
-                cubit.getPrograms(isFilter: true, title: value);
+                cubit.getPrograms(isFilter: true, title: value,context: context);
               },
               controller: cubit.searchController,
             ),

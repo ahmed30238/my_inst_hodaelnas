@@ -88,11 +88,11 @@ class HostsCubit extends Cubit<HostsState> {
     var res = await showAllHostsUseCase.call(parameter: NoParameter());
 
     res.fold(
-          (l) {
+      (l) {
         showAllHostsLoader = false;
         emit(ShowAllHostsErrorState(errorMessage: l.message));
       },
-          (r) {
+      (r) {
         showAllHostsLoader = false;
         showAllHostsEntities = r;
         emit(ShowAllHostsSuccessState());
@@ -109,7 +109,11 @@ class HostsCubit extends Cubit<HostsState> {
     // التحقق من صحة instructor ID
     int? instructorId = _getValidInstructorId();
     if (instructorId == null) {
-      emit(ShowInstructorProfileErrorState(errorMessage: "يرجى تسجيل الدخول أولاً"));
+      emit(
+        ShowInstructorProfileErrorState(
+          errorMessage: "يرجى تسجيل الدخول أولاً",
+        ),
+      );
       return;
     }
 
@@ -117,17 +121,15 @@ class HostsCubit extends Cubit<HostsState> {
     emit(ShowInstructorProfileLoadingState());
 
     var res = await showInstructorProfileUseCase.call(
-      parameter: ShowInstructorProfileParameters(
-        instructorId: instructorId,
-      ),
+      parameter: ShowInstructorProfileParameters(instructorId: instructorId),
     );
 
     res.fold(
-          (l) {
+      (l) {
         showInstructorProfileLoader = false;
         emit(ShowInstructorProfileErrorState(errorMessage: l.message));
       },
-          (r) {
+      (r) {
         showInstructorProfileLoader = false;
         showInstructorProfileEntities = r;
         emit(ShowInstructorProfileSuccessState());
@@ -141,7 +143,6 @@ class HostsCubit extends Cubit<HostsState> {
   bool addInstructorNewHostsLoader = false;
 
   void addInstructorNewHost(BuildContext context) async {
-    // التحقق الشامل من البيانات
     String? validationError = _validateSubmissionData();
     if (validationError != null) {
       emit(AddInstructorNewHostsErrorState(errorMessage: validationError));
@@ -165,11 +166,12 @@ class HostsCubit extends Cubit<HostsState> {
     );
 
     res.fold(
-          (l) {
+      (l) {
         addInstructorNewHostsLoader = false;
         emit(AddInstructorNewHostsErrorState(errorMessage: l.message));
+        delightfulToast(message: l.message, context: context);
       },
-          (r) {
+      (r) {
         addInstructorNewHostsLoader = false;
         addInstructorNewHostEntities = r;
 
@@ -275,8 +277,9 @@ class HostsCubit extends Cubit<HostsState> {
     }
 
     try {
-      final host = showAllHostsEntities!.data!
-          .firstWhere((host) => host.id == selectedHostId);
+      final host = showAllHostsEntities!.data!.firstWhere(
+        (host) => host.id == selectedHostId,
+      );
       return host.title;
     } catch (e) {
       return "Unknown Host";

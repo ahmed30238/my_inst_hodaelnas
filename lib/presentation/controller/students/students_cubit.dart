@@ -2,6 +2,7 @@
 import 'dart:developer';
 
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
@@ -154,7 +155,7 @@ class StudentsCubit extends Cubit<StudentsState> {
     isReadNote = list.map((e) => e.isRead ?? false).toList();
   }
 
-  Future<void> getMyStudents() async {
+  Future<void> getMyStudents(BuildContext context) async {
     getStudentsLoader = true;
     emit(GetMyStudentsLoadingState());
     final res = await getMyStudentsUsecase.call(parameter: NoParameter());
@@ -162,6 +163,7 @@ class StudentsCubit extends Cubit<StudentsState> {
       (l) {
         getStudentsLoader = false;
         emit(GetMyStudentsErrorState(errorMessage: l.message));
+        delightfulToast(message: l.message, context: context);
       },
       (r) {
         studentsEntities = r;

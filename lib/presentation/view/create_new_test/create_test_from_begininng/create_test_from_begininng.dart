@@ -24,6 +24,7 @@ class _CreateTestFromBegininngState extends State<CreateTestFromBegininng> {
   void initState() {
     ProgramsCubit.get(context).getPrograms(
       isFilter: false,
+      context: context
     );
     super.initState();
   }

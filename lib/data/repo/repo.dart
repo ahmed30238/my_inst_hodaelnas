@@ -153,11 +153,11 @@ class Repository extends BaseRepository {
     required bool isFilter,
     String? title,
   }) async {
-    final result = await baseRemoteDataSource.getPrograms(
-      isFilter: isFilter,
-      title: title,
-    );
     try {
+      final result = await baseRemoteDataSource.getPrograms(
+        isFilter: isFilter,
+        title: title,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
@@ -460,10 +460,10 @@ class Repository extends BaseRepository {
   @override
   Future<Either<Failure, GetSessionUsingProgramIdModel>>
   getSessionsUsingProgramId({required int programId}) async {
-    final result = await baseRemoteDataSource.getSessionsUsingProgramId(
-      programId: programId,
-    );
     try {
+      final result = await baseRemoteDataSource.getSessionsUsingProgramId(
+        programId: programId,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
@@ -593,8 +593,8 @@ class Repository extends BaseRepository {
 
   @override
   Future<Either<Failure, GetAvailabilityEntities>> getAvailability() async {
-    final result = await baseRemoteDataSource.getAvailability();
     try {
+      final result = await baseRemoteDataSource.getAvailability();
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
@@ -605,10 +605,10 @@ class Repository extends BaseRepository {
   Future<Either<Failure, UpdateFcmTokenEntity>> updateFcmToken({
     required String fcmToken,
   }) async {
-    final result = await baseRemoteDataSource.updateFcmToken(
-      fcmToken: fcmToken,
-    );
     try {
+      final result = await baseRemoteDataSource.updateFcmToken(
+        fcmToken: fcmToken,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
@@ -901,10 +901,10 @@ class Repository extends BaseRepository {
   Future<Either<Failure, GetQuizUsersAnswersEntity>> getQuizUsersAnswer({
     required int quizId,
   }) async {
-    final result = await baseRemoteDataSource.getQuizUsersAnswer(
-      quizId: quizId,
-    );
     try {
+      final result = await baseRemoteDataSource.getQuizUsersAnswer(
+        quizId: quizId,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
@@ -952,8 +952,10 @@ class Repository extends BaseRepository {
   Future<Either<Failure, AddInstructorNewHostModel>> addInstructorNewHost({
     required AddInstructorNewHostToJson data,
   }) async {
-    final result = await baseRemoteDataSource.addInstructorNewHost(data: data);
     try {
+      final result = await baseRemoteDataSource.addInstructorNewHost(
+        data: data,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

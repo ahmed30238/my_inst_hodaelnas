@@ -37,7 +37,7 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
     cubit.changeCurrentStudentIndex(0);
     super.initState();
     cubit.getQuizUsersAnswer(quizId: widget.quizId);
-    cubit.getQuiz(quizId: widget.quizId);
+    cubit.getQuiz(quizId: widget.quizId,context: context);
   }
 
   @override

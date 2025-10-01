@@ -37,7 +37,7 @@ class _StudentsViewState extends State<StudentsView>
   void initState() {
     super.initState();
     StudentsCubit.get(context).initslidablecontroller(this);
-    StudentsCubit.get(context).getMyStudents();
+    StudentsCubit.get(context).getMyStudents(context);
   }
 
   @override
@@ -105,7 +105,7 @@ class _StudentsViewState extends State<StudentsView>
                   ),
                   24.ph,
                   ElevatedButton(
-                    onPressed: () => cubit.getMyStudents(),
+                    onPressed: () => cubit.getMyStudents(context),
                     child: Text(lang.retry), // استخدام المتغير lang
                   ),
                 ],
