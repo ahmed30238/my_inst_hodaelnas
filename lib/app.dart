@@ -33,96 +33,78 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) =>
-        AppLanguageCubit()
-          ..getAppLang()),
-        BlocProvider.value(
-            value: sl<TestsAndDeliveryCubit>()
-        ),
+        BlocProvider(create: (context) => AppLanguageCubit()..getAppLang()),
+        BlocProvider.value(value: sl<TestsAndDeliveryCubit>()),
         BlocProvider(create: (context) => LayoutCubit()),
         BlocProvider.value(value: sl<ChatsCubit>()),
         BlocProvider(create: (context) => ImprovementCubit()),
         BlocProvider(create: (context) => sl<CrashtestCubit>()),
         BlocProvider(
-          create: (context) =>
-              HomeNotificationCubit(
-                getLatestNotificationsUsecase: sl(),
-                readNotificationUsecase: sl(),
-              ),
+          create: (context) => HomeNotificationCubit(
+            getLatestNotificationsUsecase: sl(),
+            readNotificationUsecase: sl(),
+          ),
+        ),
+        BlocProvider.value(value: sl<HomePageCubit>()),
+        BlocProvider(
+          create: (context) => WorkingScheduleCubit(
+            getAvalabilityUsecase: sl(),
+            destroyAvailabilityTimeUsecase: sl(),
+            instructorAvailabilityUsecase: sl(),
+          ),
         ),
         BlocProvider(
-            create: (context) =>
-                HomePageCubit(
-                  getMySessionsUsecase: sl(),
-                  updateFcmTokenUsecase: sl(),
-                  checkChatUsecase: sl(),
-                  changeSessionStatusUsecase: sl(),
-                  // postCancelSessionUsecase: sl(),
-                  getProgramQuestionUsecase: sl(),
-                )),
+          create: (context) => ProgramsCubit(getProgramsUseCase: sl()),
+        ),
         BlocProvider(
-            create: (context) =>
-                WorkingScheduleCubit(
-                  getAvalabilityUsecase: sl(),
-                  destroyAvailabilityTimeUsecase: sl(),
-                  instructorAvailabilityUsecase: sl(),
-                )),
-        BlocProvider(
-            create: (context) =>
-                ProgramsCubit(
-                  getProgramsUseCase: sl(),
-                )),
-        BlocProvider(
-          create: (context) =>
-              LectureCubit(
-                getSessionAssignmentUsecase: sl(),
-                getCancelSessionReasonUsecase: sl(),
-                getProgramQuizzesUsingProgramIdUsecase: sl(),
-                getSessionsUsingProgramIdUsecase: sl(),
-                getSessionReportsUsecase: sl(),
-                postCancelSessionUsecase: sl(),
-                getSessionDetailsUseCase: sl(),
-                getUserFeedbackUsecase: sl(),
-                addMeetingSessionContentAfterSessionUseCase: sl(),
-                getSessionContentUsingSessionIdUseCase: sl()
-              ),
+          create: (context) => LectureCubit(
+            getSessionAssignmentUsecase: sl(),
+            getCancelSessionReasonUsecase: sl(),
+            getProgramQuizzesUsingProgramIdUsecase: sl(),
+            getSessionsUsingProgramIdUsecase: sl(),
+            getSessionReportsUsecase: sl(),
+            postCancelSessionUsecase: sl(),
+            getSessionDetailsUseCase: sl(),
+            getUserFeedbackUsecase: sl(),
+            addMeetingSessionContentAfterSessionUseCase: sl(),
+            getSessionContentUsingSessionIdUseCase: sl(),
+          ),
         ),
       ],
       child: ScreenUtilInit(
         designSize: const Size(375, 812),
         useInheritedMediaQuery: true,
-        builder: (context, child) =>
-            GestureDetector(
-              onTap: () => FocusManager.instance.primaryFocus!.unfocus(),
-              child: BlocBuilder<AppLanguageCubit, ApplanuageState>(
-                builder: (context, state) {
-                  if (state is AppLanguageCurrentState) {
-                    // var langCubit = ApplanuageCubit().get(context);
-                    return MaterialApp(
-                      navigatorObservers: [navigatorObservers],
-                      navigatorKey: navKey,
-                      theme: ThemeData(
-                        scaffoldBackgroundColor: MainColors.surface2,
-                      ),
-                      onGenerateRoute: AppRouter.onGenerateRoutes,
-                      initialRoute: RoutePaths.splashScreen,
-                      locale: Locale(state.locale),
-                      supportedLocales: AppLocalizations.supportedLocales,
-                      localizationsDelegates:
+        builder: (context, child) => GestureDetector(
+          onTap: () => FocusManager.instance.primaryFocus!.unfocus(),
+          child: BlocBuilder<AppLanguageCubit, ApplanuageState>(
+            builder: (context, state) {
+              if (state is AppLanguageCurrentState) {
+                // var langCubit = ApplanuageCubit().get(context);
+                return MaterialApp(
+                  navigatorObservers: [navigatorObservers],
+                  navigatorKey: navKey,
+                  theme: ThemeData(
+                    scaffoldBackgroundColor: MainColors.surface2,
+                  ),
+                  onGenerateRoute: AppRouter.onGenerateRoutes,
+                  initialRoute: RoutePaths.splashScreen,
+                  locale: Locale(state.locale),
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  localizationsDelegates:
                       AppLocalizations.localizationsDelegates,
 
-                      // localizationsDelegates:
-                      //     AppLocalizations.localizationsDelegates,
-                      // supportedLocales: AppLocalizations.supportedLocales,
-                      debugShowCheckedModeBanner: false,
-                      title: 'هدى للناس معلم',
-                      // home: Layout(),
-                    );
-                  }
-                  return const SizedBox();
-                },
-              ),
-            ),
+                  // localizationsDelegates:
+                  //     AppLocalizations.localizationsDelegates,
+                  // supportedLocales: AppLocalizations.supportedLocales,
+                  debugShowCheckedModeBanner: false,
+                  title: 'هدى للناس معلم',
+                  // home: Layout(),
+                );
+              }
+              return const SizedBox();
+            },
+          ),
+        ),
       ),
     );
   }

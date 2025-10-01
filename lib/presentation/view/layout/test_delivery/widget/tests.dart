@@ -57,7 +57,7 @@ class _TestScreenState extends State<TestScreen> {
             height: 600.h,
             child: ListView.separated(
               itemBuilder: (context, index) =>
-              const TestAndDeliveryScreenContainerShimmer(),
+                  const TestAndDeliveryScreenContainerShimmer(),
               separatorBuilder: (context, index) => 10.ph,
               itemCount: 4,
             ),
@@ -107,9 +107,15 @@ class _TestScreenState extends State<TestScreen> {
                       cubit.getHomeQuizzes();
                     },
                     icon: Icon(Icons.refresh, size: 18.sp),
-                    label: Text(lang.updated, style: TextStyle(fontSize: 16.sp)),
+                    label: Text(
+                      lang.updated,
+                      style: TextStyle(fontSize: 16.sp),
+                    ),
                     style: ElevatedButton.styleFrom(
-                      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 24.w,
+                        vertical: 12.h,
+                      ),
                     ),
                   ),
                 ],
@@ -129,11 +135,14 @@ class _TestScreenState extends State<TestScreen> {
             itemBuilder: (context, index) {
               if (index < cubit.allQuizzes.length) {
                 var finishedStudentList = cubit.allQuizzes[index].students
-                    ?.where(
-                      (element) => element.quizStatus != "pending",
-                )
+                    ?.where((element) => element.quizStatus != "pending")
                     .toList();
                 var quiz = cubit.allQuizzes[index];
+                bool isCorrected =
+                    quiz.students?.any(
+                      (element) => element.quizStatus == "corrected",
+                    ) ??
+                    false;
                 return InkWell(
                   onTap: () {
                     if (mounted) {
@@ -147,30 +156,27 @@ class _TestScreenState extends State<TestScreen> {
                   child: TestAndDeliveryScreenContainer(
                     containerChild: TestContainerContentWidget(
                       finishedStudentCount:
-                      finishedStudentList?.length.toString() ?? "0",
-                      finishedStudentImages: finishedStudentList
-                          ?.map((e) => e.image ?? "")
-                          .toList() ??
+                          finishedStudentList?.length.toString() ?? "0",
+                      finishedStudentImages:
+                          finishedStudentList
+                              ?.map((e) => e.image ?? "")
+                              .toList() ??
                           [],
                       studentImages:
-                      quiz.students?.map((e) => e.image ?? "").toList() ??
+                          quiz.students?.map((e) => e.image ?? "").toList() ??
                           [],
-                      status: quiz.status ?? "",
+                      status: isCorrected ? "corrected" : "new",
                       titleText: quiz.title ?? "no title yet",
                       studentCount: quiz.students?.length.toString() ?? "0",
                     ),
                   ),
                 );
-              }
-              else if (cubit.isLoadingMore) {
+              } else if (cubit.isLoadingMore) {
                 return const Padding(
                   padding: EdgeInsets.all(16.0),
-                  child: Center(
-                    child: CircularProgressIndicator(),
-                  ),
+                  child: Center(child: CircularProgressIndicator()),
                 );
-              }
-              else {
+              } else {
                 return const SizedBox.shrink();
               }
             },

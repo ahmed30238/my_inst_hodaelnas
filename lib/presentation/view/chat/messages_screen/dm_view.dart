@@ -21,10 +21,8 @@ import 'package:intl/intl.dart';
 
 class DmView extends StatefulWidget {
   final String chatId;
-  const DmView({
-    super.key,
-    required this.chatId,
-  });
+
+  const DmView({super.key, required this.chatId});
 
   @override
   State<DmView> createState() => _DmViewState();
@@ -56,7 +54,9 @@ class _DmViewState extends State<DmView> {
               isCenterTitle: true,
               mainTitle: "",
               leadingText: "الرسائل",
-              dmTitle: "${cubit.currentStudent?.name}",
+              dmTitle: cubit.controller?.index == 0
+                  ? "${cubit.currentStudent?.name}"
+                  : "ادارة التطبيق",
               dmImageUrl: cubit.currentStudent?.image,
               leadingIcon: Icons.arrow_back_ios,
               onLeadinTap: () => Navigator.pop(context),
@@ -71,7 +71,7 @@ class _DmViewState extends State<DmView> {
                       fit: BoxFit.scaleDown,
                     ),
                   ),
-                )
+                ),
               ],
             );
           },
@@ -82,10 +82,7 @@ class _DmViewState extends State<DmView> {
           Expanded(
             child: Column(
               children: [
-                Divider(
-                  thickness: 1,
-                  color: MainColors.surfaceVariant,
-                ),
+                Divider(thickness: 1, color: MainColors.surfaceVariant),
                 40.ph,
                 Expanded(
                   child: BlocBuilder<ChatsCubit, ChatsState>(
@@ -104,7 +101,9 @@ class _DmViewState extends State<DmView> {
                               const SizedBox(height: 8),
                               ElevatedButton(
                                 onPressed: () => cubit.getMessages(
-                                    isInitial: true, chatId: widget.chatId),
+                                  isInitial: true,
+                                  chatId: widget.chatId,
+                                ),
                                 child: const Text("Retry"),
                               ),
                             ],
@@ -140,7 +139,8 @@ class _DmViewState extends State<DmView> {
                             return Padding(
                               padding: EdgeInsets.all(8.0.r),
                               child: const Center(
-                                  child: CircularProgressIndicator()),
+                                child: CircularProgressIndicator(),
+                              ),
                             );
                           }
                           bool isLastElement = index == messages.length - 1;
@@ -164,8 +164,8 @@ class _DmViewState extends State<DmView> {
                                 // شوف لو في file path
                                 if (message.message.file != null &&
                                     message.message.file!.isNotEmpty) {
-                                  String filePath =
-                                      message.message.file!.toLowerCase();
+                                  String filePath = message.message.file!
+                                      .toLowerCase();
                                   if (filePath.endsWith('.jpg') ||
                                       filePath.endsWith('.png') ||
                                       filePath.endsWith('.jpeg')) {
@@ -183,16 +183,20 @@ class _DmViewState extends State<DmView> {
                             messageStatus: message.isSending
                                 ? MessageStatus.sending
                                 : message.isFailed
-                                    ? MessageStatus.failed
-                                    : MessageStatus.sent,
+                                ? MessageStatus.failed
+                                : MessageStatus.sent,
                             isLastMesage: isLastElement,
                             file: message.message.file ?? "",
                             messageModel: Message(
                               createdAt: message.message.createdAt == null
                                   ? formatMessageTime(
-                                      context, DateTime.now().toString())
-                                  : formatMessageTime(context,
-                                      message.message.createdAt.toString()),
+                                      context,
+                                      DateTime.now().toString(),
+                                    )
+                                  : formatMessageTime(
+                                      context,
+                                      message.message.createdAt.toString(),
+                                    ),
                               type: getMessageType(message.messageType ?? type),
                               content: message.message.message ?? "",
                               isSender:
@@ -200,8 +204,8 @@ class _DmViewState extends State<DmView> {
                             ),
                             messageSenderAvatar:
                                 message.message.senderType == "Instructor"
-                                    ? loginData?.image ?? ""
-                                    : cubit.currentStudent?.image ?? "",
+                                ? loginData?.image ?? ""
+                                : cubit.currentStudent?.image ?? "",
                           );
                         },
                       );
@@ -232,8 +236,9 @@ String formatMessageTime(BuildContext context, String createdAt) {
     // إذا كان نفس اليوم، اعرض الوقت فقط
     if (difference.inDays == 0) {
       return DateFormat(
-              'hh:mm a', AppLanguageCubit.isArabic(context) ? "ar" : "en")
-          .format(localDateTime);
+        'hh:mm a',
+        AppLanguageCubit.isArabic(context) ? "ar" : "en",
+      ).format(localDateTime);
     }
     // إذا كان أمس
     else if (difference.inDays == 1) {
@@ -242,14 +247,16 @@ String formatMessageTime(BuildContext context, String createdAt) {
     // إذا كان خلال الأسبوع الماضي
     else if (difference.inDays < 7) {
       return DateFormat(
-              'EEEE hh:mm a', AppLanguageCubit.isArabic(context) ? "ar" : "en")
-          .format(localDateTime);
+        'EEEE hh:mm a',
+        AppLanguageCubit.isArabic(context) ? "ar" : "en",
+      ).format(localDateTime);
     }
     // إذا كان أقدم من أسبوع
     else {
-      return DateFormat('dd/MM/yyyy hh:mm a',
-              AppLanguageCubit.isArabic(context) ? "ar" : "en")
-          .format(localDateTime);
+      return DateFormat(
+        'dd/MM/yyyy hh:mm a',
+        AppLanguageCubit.isArabic(context) ? "ar" : "en",
+      ).format(localDateTime);
     }
   } catch (e) {
     // في حالة حدوث خطأ، أرجع النص الأصلي

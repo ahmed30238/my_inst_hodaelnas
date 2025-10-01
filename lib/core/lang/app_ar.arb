@@ -171,5 +171,7 @@
   "logout": "تسجيل خروج",
   "logoutConfirmation": "هل انت متاكد من تسجيل الخروج",
   "yes": "نعم",
-  "no": "لا"
+  "no": "لا",
+  "noMessagesWithClients": "لا توجد رسائل مع العملاء",
+  "startConversationWithClients": "ابدأ محادثة مع العملاء لمتابعة استفساراتهم"
 }

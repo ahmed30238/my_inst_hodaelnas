@@ -528,4 +528,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get no => 'لا';
+
+  @override
+  String get noMessagesWithClients => 'لا توجد رسائل مع العملاء';
+
+  @override
+  String get startConversationWithClients =>
+      'ابدأ محادثة مع العملاء لمتابعة استفساراتهم';
 }

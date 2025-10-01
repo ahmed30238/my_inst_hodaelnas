@@ -69,7 +69,7 @@ class _OurCommunityState extends State<OurCommunity> {
                 }
 
                 // Success state
-                final chats = cubit.getOldChatsEntities?.data ?? [];
+                final chats = cubit.userList;
 
                 if (chats.isEmpty) {
                   return Center(
@@ -101,8 +101,8 @@ class _OurCommunityState extends State<OurCommunity> {
                               .substring(0, 10) ??
                           "",
                       onTap: () {
-                        cubit.fillCurrentStudent(index);
                         int chatId = chats[index].id ?? -1;
+                        cubit.fillCurrentStudent(chatId);
                         Navigator.pushNamed(
                           context,
                           RoutePaths.dmViewPath,

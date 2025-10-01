@@ -35,6 +35,8 @@ SessionContentDatumModel _$SessionContentDatumModelFromJson(
   ..description = json['description'] as String?
   ..duration = customInt(json['duration'])
   ..type = json['type'] as String?
+  ..sort = json['sort'] as String?
+  ..checked = json['checked'] as bool?
   ..createdAt = json['created_at'] == null
       ? null
       : DateTime.parse(json['created_at'] as String);
@@ -49,5 +51,7 @@ Map<String, dynamic> _$SessionContentDatumModelToJson(
   'description': instance.description,
   'duration': instance.duration,
   'type': instance.type,
+  'sort': instance.sort,
+  'checked': instance.checked,
   'created_at': instance.createdAt?.toIso8601String(),
 };

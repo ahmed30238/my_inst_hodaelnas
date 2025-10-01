@@ -67,6 +67,7 @@ import "package:eazifly/domain/use_cases/update_session_assignment_usecase.dart"
 import "package:eazifly/domain/use_cases/usecases.dart";
 import "package:eazifly/presentation/controller/chats/chats_cubit.dart";
 import "package:eazifly/presentation/controller/crash_test_controller/crashtest_cubit.dart";
+import "package:eazifly/presentation/controller/home_page/home_page_cubit.dart";
 import "package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:get_it/get_it.dart";
@@ -255,6 +256,15 @@ class ServiceLocator {
     //   ),
     // );
     sl.registerLazySingleton(
+      () => HomePageCubit(
+        getMySessionsUsecase: sl(),
+        getProgramQuestionUsecase: sl(),
+        updateFcmTokenUsecase: sl(),
+        checkChatUsecase: sl(),
+        changeSessionStatusUsecase: sl(),
+      ),
+    );
+    sl.registerLazySingleton(
       () => TestsAndDeliveryCubit(
         getAssignmentDetailsUsecase: sl(),
         getHomeQuizzesUsecase: sl(),
@@ -265,8 +275,8 @@ class ServiceLocator {
     );
     sl.registerLazySingleton(
       () => ChatsCubit(
-        getMessagesUsecase: sl(),
-        getMyStudentsUsecase: sl(),
+        getMessagesUseCase: sl(),
+        getMyStudentsUseCase: sl(),
         sendMessagesUsecase: sl(),
         getOldChatsUsecase: sl(),
       ),

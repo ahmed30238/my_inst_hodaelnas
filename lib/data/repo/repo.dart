@@ -114,12 +114,12 @@ class Repository extends BaseRepository {
     required int perPage,
     required int currentPage,
   }) async {
-    final result = await baseRemoteDataSource.getMySesions(
-      date: date,
-      currentPage: currentPage,
-      perPage: perPage,
-    );
     try {
+      final result = await baseRemoteDataSource.getMySesions(
+        date: date,
+        currentPage: currentPage,
+        perPage: perPage,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
@@ -140,8 +140,8 @@ class Repository extends BaseRepository {
 
   @override
   Future<Either<Failure, GetMyStudentsModel>> getMyStudents() async {
-    final result = await baseRemoteDataSource.getMyStudents();
     try {
+      final result = await baseRemoteDataSource.getMyStudents();
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

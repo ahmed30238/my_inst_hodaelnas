@@ -175,7 +175,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
 
   Widget _buildSuccessState(
     TestsAndDeliveryCubit cubit,
-    List assignments,
+      List<GetUserAssignmentDatumModel> assignments,
     BuildContext ctx,
   ) {
     return RefreshIndicator(

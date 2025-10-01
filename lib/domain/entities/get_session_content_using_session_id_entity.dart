@@ -21,23 +21,22 @@ class SessionContentDatumEntity {
 
   @JsonKey(name: "id")
   int? id;
-
   @JsonKey(name: "program_id")
   int? programId;
-
   @JsonKey(name: "program")
   String? program;
-
   @JsonKey(name: "title")
   String? title;
-
   @JsonKey(name: "description")
   String? description;
   @JsonKey(name: "duration", fromJson: customInt)
   int? duration;
   @JsonKey(name: "type")
   String? type;
-
+  @JsonKey(name: "sort")
+  String? sort;
+  @JsonKey(name: "checked")
+  bool? checked;
   @JsonKey(name: "created_at")
   DateTime? createdAt;
 
@@ -48,5 +47,9 @@ class SessionContentDatumEntity {
     this.title,
     this.description,
     this.createdAt,
+    this.type,
+    this.duration,
+    this.sort,
+    this.checked
   });
 }

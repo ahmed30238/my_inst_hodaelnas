@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
+
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/enums/chat_types.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -16,7 +17,6 @@ import 'package:eazifly/domain/use_cases/get_my_students.dart';
 import 'package:eazifly/domain/use_cases/get_old_chats_usecase.dart';
 import 'package:eazifly/domain/use_cases/send_messages_usecase.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
-import 'package:eazifly/presentation/view/chat/messages_screen/dm_view.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,10 +24,12 @@ import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
+import '../../../core/enums/chat_participants_enum.dart';
+
 class ChatsCubit extends Cubit<ChatsState> {
   ChatsCubit({
-    required this.getMessagesUsecase,
-    required this.getMyStudentsUsecase,
+    required this.getMessagesUseCase,
+    required this.getMyStudentsUseCase,
     required this.sendMessagesUsecase,
     required this.getOldChatsUsecase,
   }) : super(ChatsInitial());
@@ -52,19 +54,21 @@ class ChatsCubit extends Cubit<ChatsState> {
     controller = TabController(length: tabs.length, vsync: vsync)
       ..addListener(() {
         if (controller!.indexIsChanging) {
+          switch (controller?.index) {
+            case 0:
+              usersList();
+              break;
+            case 1:
+              log("soon");
+              break;
+            case 2:
+              clientChatList();
+              break;
+          }
           emit(ChangeTapbarState());
         }
       });
   }
-
-  // List<File> images = [];
-  // Future<void> pickImages() async {
-  //   final response = await pickMultiImageFromGallery();
-  //   if (response != null) {
-  //     images = List.from(response.map((e) => File(e.path)));
-  //   }
-  //   emit(GetGalleryImagesState());
-  // }
 
   var tabs = ["الطلاب", "المجموعات", "خدمة العملاء"];
 
@@ -151,7 +155,7 @@ class ChatsCubit extends Cubit<ChatsState> {
   GetOldChatsUsecase getOldChatsUsecase;
   bool getOldChatsLoader = false;
 
-  getOldChats() async {
+  Future<void> getOldChats() async {
     String chatType;
     switch (controller?.index) {
       case 0:
@@ -183,13 +187,15 @@ class ChatsCubit extends Cubit<ChatsState> {
         log("right");
         getOldChatsLoader = false;
         getOldChatsEntities = r;
+        usersList();
+        clientChatList();
         emit(GetOldChatsSuccessState());
       },
     );
   }
 
   GetMessagesEntities? getMessagesEntities;
-  GetMessagesUsecase getMessagesUsecase;
+  GetMessagesUsecase getMessagesUseCase;
   int _offset = 0;
   final int _limit = 20;
   bool hasMore = true;
@@ -226,7 +232,7 @@ class ChatsCubit extends Cubit<ChatsState> {
       hasMore = true;
     }
 
-    final result = await getMessagesUsecase.call(
+    final result = await getMessagesUseCase.call(
       parameter: GetMessagesParameters(
         chatId: int.parse(chatId),
         offset: _offset,
@@ -286,6 +292,7 @@ class ChatsCubit extends Cubit<ChatsState> {
   List<MessageUIModel> uiMessages = [];
 
   // List<GetMessagesDatumModel>? messages = [];
+
   Future<void> sendMessages({
     int? userId,
     // required String receiverId,
@@ -310,22 +317,31 @@ class ChatsCubit extends Cubit<ChatsState> {
     } else if (currentRecordPath.isNotEmpty) {
       messageType = "voice_message";
     }
+    if (loginData?.id.toString() == currentStudent?.id) {
+      log("same id");
+      return;
+    }
 
     final String textToSend = messageController.text;
+    bool isClient = controller?.index == 2;
     messageController.clear();
+
     final tempMessage = SendMessagesTojson(
       message: textToSend,
       senderId: loginData?.id.toString() ?? "",
-      senderType: "Instructor",
-      receiverId: userId != null
+      senderType: ChatParticipantEnum.instructor.title,
+      receiverId: isClient
+          ? null
+          : userId != null
           ? userId.toString()
           : currentStudent?.id.toString() ?? "0",
-      receiverType: "User",
-      createdAt: formatMessageTime(context, DateTime.now().toString()),
+      receiverType: isClient ? null : ChatParticipantEnum.user.title,
+      createdAt: DateTime.now().toIso8601String(),
       file: imagePath ?? currentRecordPath,
+      type: isClient ? "group" : null,
+      chatId: isClient ? groupChatId ?? "" : "",
     );
 
-    // 2. ضفها للواجهة كـ isSending مع النوع
     uiMessages.insert(
       0,
       MessageUIModel(
@@ -365,13 +381,13 @@ class ChatsCubit extends Cubit<ChatsState> {
     );
   }
 
-  GetMyStudentsUsecase getMyStudentsUsecase;
+  GetMyStudentsUsecase getMyStudentsUseCase;
   GetMyStudentsEntity? studentsEntities;
 
   // List<StudentModel>students = [];
   Future<void> getMyStudents() async {
     emit(GetMyStudentsLoadingState());
-    var res = await getMyStudentsUsecase.call(parameter: NoParameter());
+    var res = await getMyStudentsUseCase.call(parameter: NoParameter());
     res.fold(
       (l) {
         emit(GetMyStudentsErrorState(errorMessage: l.message));
@@ -384,21 +400,82 @@ class ChatsCubit extends Cubit<ChatsState> {
     );
   }
 
+  String? groupChatId;
+
+  void fillCurrentGroupChatId(String value) {
+    groupChatId = value;
+    log("$groupChatId");
+  }
+
   // this is a variable to use in the dm screen to get student(user) data
   // filled when the user click on the student item in the chat screen
   GetOldChatsParticipantModel? currentStudent;
 
-  void fillCurrentStudent(int index) {
-    if (getOldChatsEntities?.data?[index].participant1?.type == "User") {
-      currentStudent = getOldChatsEntities?.data?[index].participant1;
+  void fillCurrentStudent(int chatId) {
+    final chat = getOldChatsEntities?.data?.firstWhere(
+      (element) => element.id == chatId && element.type == "private",
+      orElse: () => GetOldChatsDatumModel(),
+    );
+
+    if (chat != null) {
+      if (chat.participant1?.type == ChatParticipantEnum.user.title) {
+        currentStudent = chat.participant1;
+      } else {
+        currentStudent = chat.participant2;
+      }
+
+      log("img is ${currentStudent?.image} name ${currentStudent?.name}");
+      log("chatId is $chatId");
+      log("chat type is ${chat.type}");
     } else {
-      currentStudent = getOldChatsEntities?.data?[index].participant2;
+      log("No private chat found with id $chatId");
     }
+  }
+
+  bool isClientParticipant(GetOldChatsDatumEntities element) {
+    return element.participant1?.type == ChatParticipantEnum.client.title ||
+        element.participant2?.type == ChatParticipantEnum.client.title;
+  }
+
+  List<GetOldChatsDatumEntities> clientsList = [];
+
+  void clientChatList() {
+    log("this is client list");
+    clientsList = [];
+    clientsList.addAll(
+      getOldChatsEntities?.data?.where((element) {
+            return element.type == ChatTypes.group.type ||
+                isClientParticipant(element);
+          }) ??
+          [],
+    );
+    log("this is client list filled");
+  }
+
+  bool isUserParticipant(GetOldChatsDatumEntities element) {
+    return element.participant1?.type == ChatParticipantEnum.user.title ||
+        element.participant2?.type == ChatParticipantEnum.user.title;
+  }
+
+  List<GetOldChatsDatumEntities> userList = [];
+
+  void usersList() {
+    log("this is instructor list");
+    userList = [];
+    userList.addAll(
+      getOldChatsEntities?.data?.where((element) {
+            log("chat type is ${element.type}");
+            return element.type == ChatTypes.private.type &&
+                isUserParticipant(element);
+          }) ??
+          [],
+    );
+    // emit(FillInstructorListState());
+    log("this is instructor list filled");
   }
 
   @override
   Future<void> close() {
-    // _messagesStreamController.close();
     audioPlayer.dispose();
     audioRecord.dispose();
     controller?.dispose();

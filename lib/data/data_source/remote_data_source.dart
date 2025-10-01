@@ -1091,11 +1091,13 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }) async {
     FormData formData = FormData();
     formData.fields.addAll([
-      MapEntry("message", data.message),
-      MapEntry("receiver_id", data.receiverId),
-      MapEntry("receiver_type", data.receiverType),
+      MapEntry("message", data.message ?? ""),
+      MapEntry("receiver_id", data.receiverId ?? ""),
+      MapEntry("receiver_type", data.receiverType ?? ""),
       MapEntry("sender_id", data.senderId),
       MapEntry("sender_type", data.senderType),
+      MapEntry("type", data.type ?? ""),
+      MapEntry("chat_id", data.chatId ?? ""),
     ]);
     if (data.file != null) {
       if (data.file!.isNotEmpty) {

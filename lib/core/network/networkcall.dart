@@ -14,6 +14,7 @@ class NetworkCall {
     _dio.interceptors.add(RequestsInspectorInterceptor());
   }
 
+
   static final _instance = NetworkCall._();
 
   factory NetworkCall() => _instance;
@@ -36,6 +37,8 @@ class NetworkCall {
       var tokenFromMemory = TokenUtil.getTokenFromMemory();
       logger.debug(tokenFromMemory);
       var options = Options(
+        receiveTimeout: Duration(seconds: 5),
+        sendTimeout: Duration(seconds: 5),
         headers: withHeaders
             ? {
                 if (tokenFromMemory.isNotEmpty) ...{

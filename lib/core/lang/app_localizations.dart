@@ -1135,6 +1135,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No'**
   String get no;
+
+  /// No description provided for @noMessagesWithClients.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages with clients'**
+  String get noMessagesWithClients;
+
+  /// No description provided for @startConversationWithClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a conversation with clients to follow up on their inquiries'**
+  String get startConversationWithClients;
 }
 
 class _AppLocalizationsDelegate

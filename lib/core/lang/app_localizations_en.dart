@@ -530,4 +530,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get no => 'No';
+
+  @override
+  String get noMessagesWithClients => 'No messages with clients';
+
+  @override
+  String get startConversationWithClients =>
+      'Start a conversation with clients to follow up on their inquiries';
 }

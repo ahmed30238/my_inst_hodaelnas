@@ -52,21 +52,15 @@ class LectureCubit extends Cubit<LectureState> {
     userId = val;
   }
 
-  void initController({
-    required TickerProvider vsync,
-    required int sessionId,
-  }) {
-
+  void initController({required TickerProvider vsync, required int sessionId}) {
     controller = TabController(length: tabs.length, vsync: vsync)
       ..addListener(() {
         if (controller!.indexIsChanging) {
           emit(TabIndexState());
         }
         int programId =
-            int.tryParse(
-              getSessionDetailsEntities?.data?.programId ?? "0",
-            ) ??
-                0;
+            int.tryParse(getSessionDetailsEntities?.data?.programId ?? "0") ??
+            0;
         log("this is my program id $programId");
         switch (controller?.index) {
           case 0:
@@ -368,8 +362,7 @@ class LectureCubit extends Cubit<LectureState> {
 
   void fillCheckedContent() {
     final list = getSessionContentUsingSessionIdEntity?.data;
-    checkedContent =
-        list?.map((e) => e.type == "required" ? true : false).toList() ?? [];
+    checkedContent = list?.map((e) => e.checked ?? false).toList() ?? [];
     log("$checkedContent");
   }
 
