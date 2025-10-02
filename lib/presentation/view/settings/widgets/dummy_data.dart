@@ -10,7 +10,7 @@ List<String> settingsScreensPaths = [
   RoutePaths.cancelationRequests,
   RoutePaths.financialTransactionPath,
   RoutePaths.notificationPath,
-  RoutePaths.settingsPath,
+  RoutePaths.studentPreferencesPath,
   RoutePaths.aboutAppPath,
   RoutePaths.changePassword,
 ];
@@ -31,7 +31,7 @@ List<SettingItemModel> settingsItemsList(BuildContext context) {
     SettingItemModel(icon: MyImages.walletMinus, label: lang.lectureCancellationRequests),
     SettingItemModel(icon: MyImages.walletMinus, label: lang.financialTransactions),
     SettingItemModel(icon: MyImages.walletMinus, label: lang.notifications),
-    SettingItemModel(icon: MyImages.walletMinus, label: lang.settings),
+    SettingItemModel(icon: MyImages.walletMinus, label: lang.studentPreferences),
     SettingItemModel(icon: MyImages.walletMinus, label: lang.aboutApp),
     SettingItemModel(icon: MyImages.walletMinus, label: lang.changePassword),
   ];

@@ -1147,6 +1147,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start a conversation with clients to follow up on their inquiries'**
   String get startConversationWithClients;
+
+  /// No description provided for @studentPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Student Preferences'**
+  String get studentPreferences;
 }
 
 class _AppLocalizationsDelegate

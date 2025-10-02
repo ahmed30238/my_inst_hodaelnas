@@ -173,5 +173,6 @@
     "yes": "Yes",
     "no": "No",
     "noMessagesWithClients": "No messages with clients",
-    "startConversationWithClients": "Start a conversation with clients to follow up on their inquiries"
+    "startConversationWithClients": "Start a conversation with clients to follow up on their inquiries",
+    "studentPreferences" : "Student Preferences"
 }

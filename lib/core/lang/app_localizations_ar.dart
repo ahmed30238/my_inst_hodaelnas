@@ -535,4 +535,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get startConversationWithClients =>
       'ابدأ محادثة مع العملاء لمتابعة استفساراتهم';
+
+  @override
+  String get studentPreferences => 'تفضيلات الطلاب';
 }

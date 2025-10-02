@@ -173,5 +173,7 @@
   "yes": "نعم",
   "no": "لا",
   "noMessagesWithClients": "لا توجد رسائل مع العملاء",
-  "startConversationWithClients": "ابدأ محادثة مع العملاء لمتابعة استفساراتهم"
+  "startConversationWithClients": "ابدأ محادثة مع العملاء لمتابعة استفساراتهم",
+  "studentPreferences" : "تفضيلات الطلاب"
+
 }

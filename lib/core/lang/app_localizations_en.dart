@@ -537,4 +537,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get startConversationWithClients =>
       'Start a conversation with clients to follow up on their inquiries';
+
+  @override
+  String get studentPreferences => 'Student Preferences';
 }

@@ -17,6 +17,7 @@ import 'package:eazifly/presentation/controller/settings/accountdata_cubit.dart'
 import 'package:eazifly/presentation/controller/statistics/statistics_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
+import 'package:eazifly/presentation/controller/students_preferences/student_preferences_cubit.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/about_app/about_app.dart';
 import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
@@ -66,6 +67,8 @@ import 'package:eazifly/presentation/view/working_schedule/edit_work_hours/edit_
 import 'package:eazifly/presentation/view/working_schedule/working_schedule.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../presentation/view/settings/student_preferences/student_preferences.dart';
 
 final navKey = GlobalKey<NavigatorState>();
 final RouteObserver<PageRoute> navigatorObservers = RouteObserver<PageRoute>();
@@ -387,6 +390,13 @@ class AppRouter {
         );
       case RoutePaths.transferBillScreen:
         return createRoute(const TransferBillScreen());
+      case RoutePaths.studentPreferencesPath:
+        return createRoute(
+          BlocProvider(
+            create: (context) => StudentPreferencesCubit(),
+            child: StudentPreferences(),
+          ),
+        );
       case RoutePaths.withdrawalRequestPath:
         var cubit = settings.arguments as FinancialTransactionsCubit;
         return createRoute(
