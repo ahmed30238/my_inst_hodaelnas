@@ -545,10 +545,10 @@ class Repository extends BaseRepository {
   Future<Either<Failure, GetProgramDetailsModel>> getProgramDetails({
     required int programId,
   }) async {
-    final result = await baseRemoteDataSource.getProgramDetails(
-      programId: programId,
-    );
     try {
+      final result = await baseRemoteDataSource.getProgramDetails(
+        programId: programId,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

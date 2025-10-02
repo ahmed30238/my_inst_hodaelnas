@@ -35,7 +35,7 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
   void initState() {
     cubit = ProgramDetailsCubit.get(context);
     cubit.initController(this, widget.programId);
-    cubit.getProgramDetails(programId: widget.programId);
+    cubit.getProgramDetails(programId: widget.programId,context: context);
     fetch();
     super.initState();
   }
