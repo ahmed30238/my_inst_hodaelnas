@@ -4,11 +4,12 @@ import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../../presentation/view/layout/widgets/container_parent_item.dart';
 
 class MainAppBar extends AppBar {
   final String? customTitle;
@@ -26,6 +27,7 @@ class MainAppBar extends AppBar {
   final bool rightNoification;
   final bool showBadge;
   final List<Widget>? customactions;
+
   MainAppBar({
     super.key,
     this.customTitle,
@@ -105,11 +107,8 @@ class MainAppBar extends AppBar {
 class AppbarIconWidget extends StatelessWidget {
   final Widget? iconWidget;
   final VoidCallback? onTap;
-  const AppbarIconWidget({
-    super.key,
-    this.iconWidget,
-    this.onTap,
-  });
+
+  const AppbarIconWidget({super.key, this.iconWidget, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -122,11 +121,9 @@ class AppbarIconWidget extends StatelessWidget {
           color: MainColors.inputFill,
           borderRadius: BorderRadius.circular(15.r),
         ),
-        child: iconWidget ??
-            SvgPicture.asset(
-              MyImages.notification,
-              fit: BoxFit.scaleDown,
-            ),
+        child:
+            iconWidget ??
+            SvgPicture.asset(MyImages.notification, fit: BoxFit.scaleDown),
       ),
     );
   }
@@ -135,6 +132,7 @@ class AppbarIconWidget extends StatelessWidget {
 class CustomNotificationIcon extends StatelessWidget {
   final VoidCallback? onTap;
   final bool showBadge;
+
   const CustomNotificationIcon({
     super.key,
     required this.showBadge,
@@ -161,22 +159,15 @@ class CustomNotificationIcon extends StatelessWidget {
               borderRadius: BorderRadius.circular(4.r),
             ),
           ),
-          position: BadgePosition.topStart(
-            start: 10.w,
-            top: 10.h,
-          ),
+          position: BadgePosition.topStart(start: 10.w, top: 10.h),
           onTap: () {},
           showBadge: showBadge,
-          badgeStyle:  BadgeStyle(
+          badgeStyle: BadgeStyle(
             padding: EdgeInsets.zero,
-            borderSide: BorderSide(
-              color: MainColors.transparent,
-            ),
+            borderSide: BorderSide(color: MainColors.transparent),
           ),
-          badgeAnimation: const BadgeAnimation.fade(
-            curve: Curves.easeOut,
-          ),
-          child:  Icon(
+          badgeAnimation: const BadgeAnimation.fade(curve: Curves.easeOut),
+          child: Icon(
             Icons.notifications,
             color: MainColors.onSurfaceSecondary,
           ).center(),

@@ -63,7 +63,7 @@ class AvatarImage extends StatelessWidget {
     }
 
     final url = imageUrl ??
-        "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png";
+        "https://ui-avatars.com/api/?name=User&background=cccccc&color=ffffff&size=200";
 
     // Check if it's an asset path
     if (url.startsWith('assets/') || url.startsWith('asset/')) {

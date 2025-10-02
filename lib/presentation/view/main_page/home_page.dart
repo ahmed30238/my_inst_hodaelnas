@@ -67,7 +67,7 @@ class _HomePageState extends State<HomePage> {
     var cubit = HomePageCubit.get(context);
     return Column(
       children: [
-       if(loginData?.id == 9) Text("hhhhh"),
+       if(loginData?.id == 9) Text("only for id 9"),
         16.ph,
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),

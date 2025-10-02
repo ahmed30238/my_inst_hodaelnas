@@ -97,7 +97,7 @@ class EditVisaCardBottomSheet extends StatelessWidget {
                       back(context);
                     });
                   },
-                  child: Container(
+                  child: SizedBox(
                     height: 48.h,
                     child: Row(
                       children: [

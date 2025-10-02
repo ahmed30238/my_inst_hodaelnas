@@ -11,10 +11,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ParticpatingStudentContainer extends StatelessWidget {
   final int programId;
-  const ParticpatingStudentContainer({
-    super.key,
-    required this.programId,
-  });
+
+  const ParticpatingStudentContainer({super.key, required this.programId});
 
   @override
   Widget build(BuildContext context) {
@@ -37,19 +35,14 @@ class ParticpatingStudentContainer extends StatelessWidget {
             children: [
               Text(
                 "الطلاب المشتركين",
-                style: MainTextStyle.boldTextStyle(
-                  fontSize: 14,
-                ),
+                style: MainTextStyle.boldTextStyle(fontSize: 14),
               ),
               GestureDetector(
                 onTap: () {
                   Navigator.pushNamed(
                     context,
                     RoutePaths.viewAllStudents,
-                    arguments: {
-                      "cubit": cubit,
-                      "programId": programId,
-                    },
+                    arguments: {"cubit": cubit, "programId": programId},
                   );
                 },
                 child: Text(
@@ -94,10 +87,7 @@ class ParticpatingStudentContainer extends StatelessWidget {
                     }
                     return NestedAvatarWithText(
                       studentCount: studentCount,
-                      studentImage: users
-                          .map((e) => e.image ?? "img")
-                          .where((image) => image.isNotEmpty)
-                          .toList(),
+                      studentImage: users.map((e) => e.image).toList(),
                     );
                   }(),
           ),
