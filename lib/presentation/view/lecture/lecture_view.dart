@@ -2,25 +2,24 @@ import 'dart:developer';
 
 import 'package:badges/badges.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
-import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/component/shimmer_widget.dart';
+import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/helper_methods/helper_methods.dart';
-import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/build_tab_content_with_state_widget.dart';
-import 'package:eazifly/presentation/view/lecture/widgets/cancel_session_bottom_sheet_widget.dart';
+import 'package:eazifly/presentation/view/lecture/widgets/ended_session_buttons.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/helper_methods.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_data_containers_row_widget.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_data_item.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_link_item.dart';
+import 'package:eazifly/presentation/view/lecture/widgets/pending_session_buttons.dart';
+import 'package:eazifly/presentation/view/lecture/widgets/started_session_buttons.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/student_change_item.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -47,10 +46,7 @@ class _LectureViewState extends State<LectureView>
     super.initState();
     cubit = LectureCubit.get(context);
     _initializeSession();
-    cubit.initController(
-      vsync: this,
-      sessionId: widget.sessionId,
-    );
+    cubit.initController(vsync: this, sessionId: widget.sessionId);
   }
 
   Future<void> _initializeSession() async {
@@ -96,7 +92,6 @@ class _LectureViewState extends State<LectureView>
         children: [
           10.ph,
           LectureDataContainersRowWidget(cubit: cubit),
-          // if () ...{
           24.ph,
           BlocBuilder<LectureCubit, LectureState>(
             builder: (context, state) {
@@ -104,9 +99,9 @@ class _LectureViewState extends State<LectureView>
                 return const Center(child: CircularProgressIndicator());
               }
               if (cubit.getSessionDetailsEntities?.data?.status?.key ==
-                      "pending" ||
+                      LectureStatesEnum.pending.requestValue ||
                   cubit.getSessionDetailsEntities?.data?.status?.key ==
-                      "started") {
+                      LectureStatesEnum.started.requestValue) {
                 var model = cubit.getSessionDetailsEntities?.data;
                 // if (model != null) {}
                 final timeMessage = gettingSessionTimeMessage(
@@ -137,83 +132,38 @@ class _LectureViewState extends State<LectureView>
               }
               var model = cubit.getSessionDetailsEntities?.data;
               bool isVisible =
-                  model?.status?.key != "finished" &&
-                  model?.status?.key != "canceled";
+                  model?.status?.key !=
+                      LectureStatesEnum.finished.requestValue &&
+                  model?.status?.key !=
+                      LectureStatesEnum.canceled.requestValue &&
+                  model?.status?.key != LectureStatesEnum.missed.requestValue;
+
+              bool started =
+                  model?.status?.key == LectureStatesEnum.started.requestValue;
+              bool pending =
+                  model?.status?.key == LectureStatesEnum.pending.requestValue;
+              bool ended =
+                  model?.status?.key == LectureStatesEnum.ended.requestValue;
 
               return isVisible
                   ? Padding(
                       padding: EdgeInsets.symmetric(horizontal: 15.w),
-                      child:
-                          model?.status?.key == "pending" ||
-                              model?.status?.key == "started"
-                          ? Row(
-                              children: [
-                                CustomElevatedButton(
-                                  text: lang.cancelLecture,
-                                  borderColor: MainColors.primary,
-                                  onPressed: () async {
-                                    showModalSheet(
-                                      isFixedSize: true,
-                                      minHeight: 405.h,
-                                      context,
-                                      widget: BlocProvider.value(
-                                        value: cubit,
-                                        child: CancelSessionBottomSheetWidget(
-                                          cubit: cubit,
-                                          sessionId: widget.sessionId,
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                  textStyle: MainTextStyle.mediumTextStyle(
-                                    fontSize: 14,
-                                    color: MainColors.primary,
-                                  ),
-                                  height: 42.h,
-                                  width: 123.w,
-                                  color: MainColors.background,
-                                  radius: 16.r,
-                                ),
-                                12.pw,
-                                CustomElevatedButton(
-                                  width: 208.w,
-                                  text: lang.goToLecture,
-                                  onPressed: () {
-                                    handleJoinSession(
-                                      context: context,
-                                      cubit: context.read<HomePageCubit>(),
-                                      sessionId: model?.id ?? 0,
-                                      meetingUrl: model?.meetingUrl ?? '',
-                                      sessionStartTime: model?.sessionDatetime,
-                                      duration:
-                                          int.tryParse(model?.duration ?? "") ??
-                                          0,
-                                      lectureState: model?.status?.key ?? "",
-                                    );
-                                  },
-                                  height: 42.h,
-                                  color: MainColors.primary,
-                                  radius: 16.r,
-                                ),
-                              ],
+                      child: started
+                          ? StartedSessionButtons(
+                              sessionId: widget.sessionId,
+                              model: model,
                             )
-                          : model?.status?.key == "ended"
-                          ? CustomElevatedButton(
-                              text: lang.writeReport,
-                              onPressed: () => Navigator.pushNamed(
-                                context,
-                                RoutePaths.lectureReportView,
-                                arguments: {
-                                  "programId": int.tryParse(
-                                    model?.programId ?? "0",
-                                  ),
-                                  "sessionId": model?.id ?? 0,
-                                  "userId": cubit.userId,
-                                },
-                              ),
-                              height: 42.h,
-                              color: MainColors.primary,
-                              radius: 16.r,
+                          : pending
+                          ? PendingSessionButtons(
+                              sessionId: widget.sessionId,
+                              cubit: cubit,
+                              model: model,
+                            )
+                          : ended
+                          ? EndedSessionButtons(
+                              cubit: cubit,
+                              sessionId: widget.sessionId,
+                              model: model,
                             )
                           : const SizedBox.shrink(),
                     )
@@ -279,7 +229,6 @@ class _LectureViewState extends State<LectureView>
                     ),
                   );
 
-                  // إضافة مؤشر التحميل للتاب النشط
                   if (isLoading && isSelected) {
                     tabWidget = Row(
                       mainAxisSize: MainAxisSize.min,
@@ -309,10 +258,6 @@ class _LectureViewState extends State<LectureView>
             },
           ),
           8.ph,
-          // TextButton(onPressed: (){
-          //   Navigator.push(context, MaterialPageRoute(builder: (context) => SessionContentPage(),));
-          // }, child: Text("data")),
-          // محتوى التابات مع BlocBuilder للتحديث التلقائي
           BlocBuilder(
             bloc: cubit,
             builder: (context, states) {

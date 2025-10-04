@@ -28,7 +28,7 @@ class LectureReportView extends StatefulWidget {
 class _LectureReportViewState extends State<LectureReportView> {
   @override
   Widget build(BuildContext context) {
-    var cubit = LecturereportCubit.get(context);
+    var cubit = LectureReportCubit.get(context);
     var appBarTitles = [
       "تقرير المعلم عن المحاضرة",
       "انشاء تسليم",
@@ -53,7 +53,7 @@ class _LectureReportViewState extends State<LectureReportView> {
         ),
         children: [
           8.ph,
-          BlocConsumer<LecturereportCubit, LecturereportState>(
+          BlocConsumer<LectureReportCubit, LecturereportState>(
             listener: (context, state) {},
             builder: (context, state) {
               return CustomStepper(

@@ -349,7 +349,7 @@ class AppRouter {
         int sessionId = arguemtns['sessionId'] as int? ?? 0;
         return createRoute(
           BlocProvider(
-            create: (context) => LecturereportCubit(
+            create: (context) => LectureReportCubit(
               postSessionAssignmentUsecase: sl(),
               getReportQuestionsUsecase: sl(),
               postSessionReportUsecase: sl(),

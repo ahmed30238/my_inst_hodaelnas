@@ -3,9 +3,11 @@ import 'dart:developer';
 import 'package:eazifly/core/component/custom_animation.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
+import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -67,7 +69,6 @@ class _HomePageState extends State<HomePage> {
     var cubit = HomePageCubit.get(context);
     return Column(
       children: [
-       if(loginData?.id == 9) Text("only for id 9"),
         16.ph,
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -81,28 +82,41 @@ class _HomePageState extends State<HomePage> {
         16.ph,
         BlocBuilder<HomePageCubit, HomePageState>(
           builder: (context, state) {
-            final pendingSessions = cubit.allSessions.where(
-                    (element) => element.status?.key == "pending"
-            ).toList();
+            final nextSession = cubit.allSessions
+                .where(
+                  (element) =>
+                      element.status?.key ==
+                          LectureStatesEnum.started.requestValue ||
+                      element.status?.key ==
+                          LectureStatesEnum.pending.requestValue,
+                )
+                .toList();
 
-            int? sessionId = pendingSessions.isNotEmpty ? pendingSessions.first.id : null;
+            int? sessionId = nextSession.isNotEmpty
+                ? nextSession.first.id
+                : null;
             log("session id is $sessionId");
             return Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: List.generate(
                 4,
                 (index) => InkWell(
-                  onTap: () => Navigator.pushNamed(
-                    arguments: index == 0 ? sessionId : null,
-                    context,
-                    index == 0
-                        ? RoutePaths.lectureView
-                        : index == 1
-                        ? RoutePaths.studentPath
-                        : index == 2
-                        ? RoutePaths.programsViewPath
-                        : RoutePaths.statisticsPath,
-                  ),
+                  onTap: () {
+                    if (index == 0 && sessionId == null) {
+                      delightfulToast(message: "ليس لديك محاضرات اليوم", context: context);
+                    }
+                    Navigator.pushNamed(
+                      arguments: index == 0 ? sessionId : null,
+                      context,
+                      index == 0
+                          ? RoutePaths.lectureView
+                          : index == 1
+                          ? RoutePaths.studentPath
+                          : index == 2
+                          ? RoutePaths.programsViewPath
+                          : RoutePaths.statisticsPath,
+                    );
+                  },
                   child: Column(
                     children: [
                       IconsContainer(
@@ -289,7 +303,6 @@ class _HomePageState extends State<HomePage> {
       );
     }
 
-    // Initial state or fallback
     return const SizedBox();
   }
 }
@@ -297,7 +310,10 @@ class _HomePageState extends State<HomePage> {
 /*
 تغيير اللغة
   BlocBuilder<AppLanguageCubit, ApplanuageState>(
-          builder: (context, state) {
+          bui
+          |';p der: (context, state) {
+
+          .++          -99*
             return GestureDetector(
               child: Text(lang.language), // استخدام النص من الترجمة
               onTap: () {

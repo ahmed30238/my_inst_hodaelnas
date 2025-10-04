@@ -18,19 +18,20 @@ import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class LecturereportCubit extends Cubit<LecturereportState> {
-  LecturereportCubit({
+class LectureReportCubit extends Cubit<LecturereportState> {
+  LectureReportCubit({
     required this.postSessionAssignmentUsecase,
     required this.getReportQuestionsUsecase,
     required this.postSessionReportUsecase,
   }) : super(LecturereportInitial());
 
-  static LecturereportCubit get(context) => BlocProvider.of(context);
+  static LectureReportCubit get(context) => BlocProvider.of(context);
   int stepperIndex = 0;
   GlobalKey<FormState> assignmentFormKey = GlobalKey<FormState>();
   TextEditingController assignmentDeadlineController = TextEditingController();
   TextEditingController assignmentAddressController = TextEditingController();
   TextEditingController assignmentTextController = TextEditingController();
+
   incrementStepperIndex({bool? noAssignment = false}) {
     if (stepperIndex < 3) {
       noAssignment! ? stepperIndex += 2 : stepperIndex += 1;
@@ -48,21 +49,25 @@ class LecturereportCubit extends Cubit<LecturereportState> {
   }
 
   double rate = 1;
+
   onUpdateRate(double value) {
     rate = value;
     emit(UpdateRateState());
   }
 
   bool addAssignment = false;
+
   onAddAssignment(bool value) {
     addAssignment = value;
     emit(ToggleAddAssignmentState());
   }
+
   //! ############# API #############
 
   PostSessionAssignmentUsecase postSessionAssignmentUsecase;
   PostSessionAssignmentEntities? postSessionAssignmentEntities;
   bool postSessionAssignmentLoader = false;
+
   Future<void> postSessionAssignment({required int sessionId}) async {
     if (assignmentFormKey.currentState!.validate()) {
       postSessionAssignmentLoader = true;
@@ -76,7 +81,8 @@ class LecturereportCubit extends Cubit<LecturereportState> {
         titleEn: assignmentAddressController.text,
       );
       var res = await postSessionAssignmentUsecase.call(
-          parameter: PostSessionAssignmentParameters(data: data));
+        parameter: PostSessionAssignmentParameters(data: data),
+      );
       res.fold(
         (l) {
           postSessionAssignmentLoader = false;
@@ -96,12 +102,19 @@ class LecturereportCubit extends Cubit<LecturereportState> {
   }
 
   List<TextEditingController> answerController = [];
+  List<TextEditingController> numberController = [];
   List<TextEditingController> noteController = [];
-  Map<int, int> dropdownAnswers = {}; // لحفظ إجابات الـ dropdown questions
+  Map<int, int> dropdownAnswers = {};
 
   void fillAnswerController() {
-    int textQuestionsCount = getReportQuestionsEntity?.data
+    int textQuestionsCount =
+        getReportQuestionsEntity?.data
             ?.where((element) => element.type == "text")
+            .length ??
+        0;
+    int numberQuestionsCount =
+        getReportQuestionsEntity?.data
+            ?.where((element) => element.type == "number")
             .length ??
         0;
 
@@ -115,6 +128,15 @@ class LecturereportCubit extends Cubit<LecturereportState> {
         (index) => TextEditingController(),
       );
     }
+    if (numberController.length != numberQuestionsCount) {
+      for (var controller in numberController) {
+        controller.dispose();
+      }
+    }
+    numberController = List.generate(
+      numberQuestionsCount,
+      (index) => TextEditingController(),
+    );
   }
 
   void fillNoteController() {
@@ -132,7 +154,7 @@ class LecturereportCubit extends Cubit<LecturereportState> {
     }
   }
 
-// دالة لحفظ إجابة الـ dropdown
+  // دالة لحفظ إجابة الـ dropdown
   void setDropdownAnswer(int questionId, int answerId) {
     dropdownAnswers[questionId] = answerId;
     emit(UpdateDropdownAnswerState());
@@ -144,22 +166,30 @@ class LecturereportCubit extends Cubit<LecturereportState> {
     required int userId,
     required BuildContext context,
   }) async {
-    if (!reporFormKey.currentState!.validate()) {
+    if (!reportFormKey.currentState!.validate()) {
       return;
     }
 
     postSessionReportLoader = true;
     emit(PostSessionReportLoadingState());
 
-    // إنشاء map للأسئلة النصية
     Map<int, String> textAnswers = {};
     int textControllerIndex = 0;
+    Map<int, String> numberAnswers = {};
+    int numberControllerIndex = 0;
 
     for (ReportQuestionModel question in getReportQuestionsEntity?.data ?? []) {
       if (question.type == "text") {
         textAnswers[question.id ?? 0] =
             answerController[textControllerIndex].text;
         textControllerIndex++;
+      }
+    }
+    for (ReportQuestionModel question in getReportQuestionsEntity?.data ?? []) {
+      if (question.type == "number") {
+        numberAnswers[question.id ?? 0] =
+            numberController[numberControllerIndex].text;
+        numberControllerIndex++;
       }
     }
 
@@ -174,31 +204,31 @@ class LecturereportCubit extends Cubit<LecturereportState> {
               .asMap()
               .entries
               .map((entry) {
-            int questionIndex = entry.key;
-            ReportQuestionModel question = entry.value;
+                int questionIndex = entry.key;
+                ReportQuestionModel question = entry.value;
 
-            String? answer;
-            int? reportQuestionAnswerId;
-            String note =
-                noteController[questionIndex].text; // النوت متاحة لكل الأسئلة
+                String? answer;
+                int? reportQuestionAnswerId;
+                String note = noteController[questionIndex].text;
 
-            if (question.type == "text") {
-              // للأسئلة النصية: ابعت answer ومتبعتش reportQuestionAnswerId
-              answer = textAnswers[question.id] ?? "";
-              reportQuestionAnswerId = null;
-            } else {
-              // لأسئلة الاختيار المتعدد: ابعت reportQuestionAnswerId ومتبعتش answer
-              answer = null;
-              reportQuestionAnswerId = dropdownAnswers[question.id];
-            }
+                if (question.type == "text") {
+                  answer = textAnswers[question.id] ?? "";
+                  reportQuestionAnswerId = null;
+                } else if (question.type == "number") {
+                  answer = numberAnswers[question.id] ?? "";
+                } else {
+                  answer = null;
+                  reportQuestionAnswerId = dropdownAnswers[question.id];
+                }
 
-            return ReportQuestion(
-              reportQuestionId: question.id ?? 0,
-              answer: answer,
-              reportQuestionAnswerId: reportQuestionAnswerId,
-              note: note,
-            );
-          }).toList(),
+                return ReportQuestion(
+                  reportQuestionId: question.id ?? 0,
+                  answer: answer,
+                  reportQuestionAnswerId: reportQuestionAnswerId,
+                  note: note,
+                );
+              })
+              .toList(),
           clientId: null,
           instructorId: loginData?.id ?? -1,
           userId: userId,
@@ -214,9 +244,10 @@ class LecturereportCubit extends Cubit<LecturereportState> {
       (r) async {
         postSessionReportLoader = false;
         postSessionReportEntity = r;
-        await context
-            .read<HomePageCubit>()
-            .changeSessionStatus(sessionId: sessionId, status: "finished");
+        await context.read<HomePageCubit>().changeSessionStatus(
+          sessionId: sessionId,
+          status: "finished",
+        );
         if (r.status == 403) {
           delightfulToast(message: "${r.message}", context: context);
         }
@@ -231,19 +262,22 @@ class LecturereportCubit extends Cubit<LecturereportState> {
     for (var controller in answerController) {
       controller.dispose();
     }
+    for (var controller in numberController) {
+      controller.dispose();
+    }
     answerController.clear();
+    numberController.clear();
     dropdownAnswers.clear();
   }
 
   GetReportQuestionsEntity? getReportQuestionsEntity;
   GetReportQuestionsUsecase getReportQuestionsUsecase;
   bool getReportQuestionsLoader = false;
+
   Future<void> getReportQuestion() async {
     getReportQuestionsLoader = true;
     emit(GetReportQuestionsLoadingState());
-    var res = await getReportQuestionsUsecase.call(
-      parameter: NoParameter(),
-    );
+    var res = await getReportQuestionsUsecase.call(parameter: NoParameter());
     res.fold(
       (l) {
         getReportQuestionsLoader = false;
@@ -264,7 +298,8 @@ class LecturereportCubit extends Cubit<LecturereportState> {
   PosSessionReportUsecase postSessionReportUsecase;
   bool postSessionReportLoader = false;
 
-  GlobalKey<FormState> reporFormKey = GlobalKey<FormState>();
+  GlobalKey<FormState> reportFormKey = GlobalKey<FormState>();
+
   clearAssignmentFields() {
     assignmentAddressController.clear();
     assignmentDeadlineController.clear();

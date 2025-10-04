@@ -28,7 +28,7 @@ LoginDataModel _$LoginDataModelFromJson(Map<String, dynamic> json) =>
       ..phone = json['phone'] as String?
       ..whatsApp = json['whats_app'] as String?
       ..address = json['address'] as String?
-      ..age = DataEnities.customInt(json['age'])
+      ..age = DataEntities.customInt(json['age'])
       ..gender = json['gender'] as String?
       ..canApproveQuestion = json['can_approve_question'] as String?
       ..image = json['image'] as String?
@@ -37,7 +37,10 @@ LoginDataModel _$LoginDataModelFromJson(Map<String, dynamic> json) =>
           .toList()
       ..instructorPaymentMethodId =
           (json['instructor_payment_method_id'] as num?)?.toInt()
-      ..token = json['token'] as String?;
+      ..token = json['token'] as String?
+      ..links = (json['links'] as List<dynamic>?)
+          ?.map((e) => HostLinksModel.fromJson(e as Map<String, dynamic>))
+          .toList();
 
 Map<String, dynamic> _$LoginDataModelToJson(
   LoginDataModel instance,
@@ -55,6 +58,7 @@ Map<String, dynamic> _$LoginDataModelToJson(
   'specializations': instance.specializations?.map((e) => e.toJson()).toList(),
   'instructor_payment_method_id': instance.instructorPaymentMethodId,
   'token': instance.token,
+  'links': instance.links?.map((e) => e.toJson()).toList(),
 };
 
 Specialization _$SpecializationFromJson(Map<String, dynamic> json) =>
@@ -64,3 +68,20 @@ Specialization _$SpecializationFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$SpecializationToJson(Specialization instance) =>
     <String, dynamic>{'id': instance.id, 'title': instance.title};
+
+HostLinksModel _$HostLinksModelFromJson(Map<String, dynamic> json) =>
+    HostLinksModel()
+      ..id = (json['id'] as num?)?.toInt()
+      ..title = json['title'] as String?
+      ..icon = json['icon'] as String?
+      ..type = json['type'] as String?
+      ..link = json['link'] as String?;
+
+Map<String, dynamic> _$HostLinksModelToJson(HostLinksModel instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'title': instance.title,
+      'icon': instance.icon,
+      'type': instance.type,
+      'link': instance.link,
+    };

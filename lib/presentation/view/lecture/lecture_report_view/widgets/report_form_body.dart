@@ -10,6 +10,7 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_cubit.dart';
 import 'package:eazifly/presentation/view/notification/notification_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -17,6 +18,7 @@ class ReportFormBody extends StatefulWidget {
   final int programId;
   final int userId;
   final int sessionId;
+
   const ReportFormBody({
     super.key,
     required this.programId,
@@ -29,11 +31,15 @@ class ReportFormBody extends StatefulWidget {
 }
 
 class _ReportFormBodyState extends State<ReportFormBody> {
-  late LecturereportCubit cubit;
+  late LectureReportCubit cubit;
+
   @override
   void initState() {
-    cubit = LecturereportCubit.get(context);
-    cubit.getReportQuestion();
+    cubit = LectureReportCubit.get(context);
+    cubit.getReportQuestion().then((value) {
+      cubit.fillAnswerController();
+      cubit.fillNoteController();
+    },);
     super.initState();
   }
 
@@ -42,7 +48,7 @@ class _ReportFormBodyState extends State<ReportFormBody> {
     // var cubit = LecturereportCubit.get(context);
 
     return Form(
-      key: cubit.reporFormKey,
+      key: cubit.reportFormKey,
       child: Column(
         children: [
           24.ph,
@@ -50,18 +56,25 @@ class _ReportFormBodyState extends State<ReportFormBody> {
             bloc: cubit,
             builder: (context, state) {
               if (cubit.getReportQuestionsLoader) {
-                return const Center(
-                  child: CircularProgressIndicator(),
-                );
+                return const Center(child: CircularProgressIndicator());
               }
               var questionList = cubit.getReportQuestionsEntity?.data;
-              log("this is the length of question list ${questionList?.length}");
+              log(
+                "this is the length of question list ${questionList?.length}",
+              );
 
-              // ملء الـ controllers
-              cubit.fillAnswerController(); // للأسئلة النصية
-              cubit.fillNoteController(); // للنوتس (كل الأسئلة)
-
-              log("answer controllers count is ${cubit.answerController.length}");
+              log(
+                "answer controllers count is ${cubit.answerController.length}",
+              );
+              log(
+                "answer controllers text is ${cubit.answerController.first.text}",
+              );
+              log(
+                "number controllers count is ${cubit.numberController.length}",
+              );
+              log(
+                "number controllers text is ${cubit.numberController.first.text}",
+              );
               log("note controllers count is ${cubit.noteController.length}");
 
               return Expanded(
@@ -71,11 +84,16 @@ class _ReportFormBodyState extends State<ReportFormBody> {
                   itemBuilder: (context, index) {
                     var question = questionList?[index];
 
-                    // حساب الـ text controller index الصحيح للأسئلة النصية فقط
                     int textControllerIndex = 0;
                     for (int i = 0; i < index; i++) {
                       if (questionList?[i].type == "text") {
                         textControllerIndex++;
+                      }
+                    }
+                    int numberControllerIndex = 0;
+                    for (int i = 0; i < index; i++) {
+                      if (questionList?[i].type == "number") {
+                        numberControllerIndex++;
                       }
                     }
 
@@ -85,7 +103,6 @@ class _ReportFormBodyState extends State<ReportFormBody> {
                         Text("${question?.title}"),
                         8.ph,
                         if (question?.type == "text") ...{
-                          // حقل الإجابة النصية
                           CustomTextFormField(
                             hintText: "اكتب اجابة السؤال",
                             controller:
@@ -93,17 +110,29 @@ class _ReportFormBodyState extends State<ReportFormBody> {
                             validator: customValidation,
                           ),
                           8.ph,
-                          // حقل النوت للسؤال النصي
+                          // CustomTextFormField(
+                          //   hintText: "ملاحظات (اختياري)",
+                          //   controller: cubit.noteController[index],
+                          //   maxLines: 2,
+                          //   validator: null, // النوت اختيارية
+                          // ),
+                        } else if (question?.type == "number") ...{
                           CustomTextFormField(
-                            hintText: "ملاحظات (اختياري)",
-                            controller: cubit.noteController[index],
-                            maxLines: 2,
-                            validator: null, // النوت اختيارية
+                            maxLines: 1,
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                            ],
+                            keyboardType: TextInputType.number,
+                            hintText: "اكتب اجابة السؤال",
+                            controller:
+                                cubit.numberController[numberControllerIndex],
+                            validator: customValidation,
                           ),
+                          8.ph,
                         } else ...{
-                          // الـ dropdown للاختيار المتعدد
                           CustomizedDropdownWidget(
                             hintText: "اختر اجابة السؤال",
+
                             validator: (val) =>
                                 val == null ? "من فضلك اختر الاجابة" : null,
                             items: question?.options
@@ -116,21 +145,20 @@ class _ReportFormBodyState extends State<ReportFormBody> {
                                 .toList(),
                             onChanged: (val) {
                               if (val != null && question?.id != null) {
-                                cubit.setDropdownAnswer(
-                                    question!.id!, val);
+                                cubit.setDropdownAnswer(question!.id!, val);
                               }
                               log("Question ${question?.id}: Selected $val");
                             },
                           ),
                           8.ph,
                           // حقل النوت لسؤال الاختيار المتعدد
-                          CustomTextFormField(
-                            hintText: "ملاحظات (اختياري)",
-                            controller: cubit.noteController[index],
-                            maxLines: 2,
-                            validator: null, // النوت اختيارية
-                          ),
-                        }
+                          // CustomTextFormField(
+                          //   hintText: "ملاحظات (اختياري)",
+                          //   controller: cubit.noteController[index],
+                          //   maxLines: 2,
+                          //   validator: null, // النوت اختيارية
+                          // ),
+                        },
                       ],
                     );
                   },
@@ -163,24 +191,25 @@ class _ReportFormBodyState extends State<ReportFormBody> {
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) => CustomElevatedButton(
-                color: MainColors.primary,
-                width: 343.w,
-                height: 48.h,
-                radius: 16.r,
-                text: "التالي",
-                onPressed: cubit.postSessionReportLoader
-                    ? () {}
-                    : () async {
-                        await cubit.postSessionReport(
-                          programId: widget.programId,
-                          sessionId: widget.sessionId,
-                          userId: widget.userId,
-                          context: context,
-                        );
-                      },
-                child: cubit.postSessionReportLoader
-                    ? const CircularProgressIndicator.adaptive()
-                    : null),
+              color: MainColors.primary,
+              width: 343.w,
+              height: 48.h,
+              radius: 16.r,
+              text: "التالي",
+              onPressed: cubit.postSessionReportLoader
+                  ? () {}
+                  : () async {
+                      await cubit.postSessionReport(
+                        programId: widget.programId,
+                        sessionId: widget.sessionId,
+                        userId: widget.userId,
+                        context: context,
+                      );
+                    },
+              child: cubit.postSessionReportLoader
+                  ? const CircularProgressIndicator.adaptive()
+                  : null,
+            ),
           ),
           32.ph,
         ],
@@ -190,7 +219,9 @@ class _ReportFormBodyState extends State<ReportFormBody> {
 }
 
 Future<dynamic> postAssignmentOptionModalSheet(
-    BuildContext context, LecturereportCubit cubit) {
+  BuildContext context,
+  LectureReportCubit cubit,
+) {
   return showModalSheet(
     isFixedSize: true,
     minHeight: 161.h,
@@ -207,7 +238,9 @@ Future<dynamic> postAssignmentOptionModalSheet(
             child: Text(
               "هل تريد إنشاء تسليم ؟",
               style: MainTextStyle.boldTextStyle(
-                  fontSize: 14, color: MainColors.onSecondary),
+                fontSize: 14,
+                color: MainColors.onSecondary,
+              ),
             ),
           ),
           12.ph,
@@ -222,8 +255,8 @@ Future<dynamic> postAssignmentOptionModalSheet(
                 onPressed: () {
                   back(context);
                   cubit.incrementStepperIndex(
-                      // noAssignment: true,
-                      );
+                    // noAssignment: true,
+                  );
                 },
               ),
               8.pw,
@@ -234,13 +267,11 @@ Future<dynamic> postAssignmentOptionModalSheet(
                 text: "لا",
                 onPressed: () {
                   back(context);
-                  cubit.incrementStepperIndex(
-                    noAssignment: true,
-                  );
+                  cubit.incrementStepperIndex(noAssignment: true);
                 },
               ),
             ],
-          )
+          ),
         ],
       ),
     ),

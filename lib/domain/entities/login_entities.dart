@@ -8,6 +8,7 @@ class LoginEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
+
   LoginEntities({
     this.data,
     this.status,
@@ -15,7 +16,7 @@ class LoginEntities {
   });
 }
 
-class DataEnities {
+class DataEntities {
   static int? customInt(val) => int.tryParse(val?.toString() ?? "");
   @JsonKey(name: "id")
   int? id;
@@ -43,8 +44,11 @@ class DataEnities {
   int? instructorPaymentMethodId;
   @JsonKey(name: "token")
   String? token;
+  @JsonKey(name: "links")
+  List<HostLinksModel>? links;
 
-  DataEnities({
+
+  DataEntities({
     this.id,
     this.nameEn,
     this.nameAr,
@@ -68,4 +72,14 @@ class SpecializationEtities {
   String? title;
 
   SpecializationEtities({this.id, this.title});
+}
+
+class HostLinksEntities {
+  int? id;
+  String? title;
+  String? icon;
+  String? type;
+  String? link;
+
+  HostLinksEntities({this.title, this.id, this.type, this.icon, this.link,});
 }

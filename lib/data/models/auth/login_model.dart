@@ -12,7 +12,7 @@ class LoginModel extends LoginEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class LoginDataModel extends DataEnities {
+class LoginDataModel extends DataEntities {
   LoginDataModel();
 
   factory LoginDataModel.fromJson(Map<String, dynamic> json) =>
@@ -29,4 +29,14 @@ class Specialization extends SpecializationEtities {
       _$SpecializationFromJson(json);
 
   Map<String, dynamic> toJson() => _$SpecializationToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class HostLinksModel extends HostLinksEntities {
+  HostLinksModel();
+
+  factory HostLinksModel.fromJson(Map<String, dynamic> json) =>
+      _$HostLinksModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$HostLinksModelToJson(this);
 }

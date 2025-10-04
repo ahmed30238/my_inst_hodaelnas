@@ -17,7 +17,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class CustomDrawer extends StatelessWidget {
   const CustomDrawer({super.key});
 
-  // دالة للحصول على اسم الصفحة الحالية
   String _getCurrentRouteName(BuildContext context) {
     return ModalRoute.of(context)?.settings.name ?? '';
   }
@@ -26,7 +25,6 @@ class CustomDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = context.loc!;
     String currentRoute = _getCurrentRouteName(context);
-
     return Drawer(
       backgroundColor: MainColors.background,
       width: 236.w,

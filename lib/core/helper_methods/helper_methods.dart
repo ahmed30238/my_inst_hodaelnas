@@ -3,9 +3,12 @@ import 'dart:developer';
 import 'package:delightful_toast/delight_toast.dart';
 import 'package:delightful_toast/toast/components/toast_card.dart';
 import 'package:delightful_toast/toast/utils/enums.dart';
+import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/enums/student_success_status.dart';
 import 'package:eazifly/core/enums/task_deliver_status.dart';
+import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/time_table_model.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
@@ -80,14 +83,10 @@ delightfulToast({
     // snackbarDuration: Duration(microseconds: 400),
     builder: (context) => ToastCard(
       color: toastColor,
-      leading: const Icon(
-        Icons.flutter_dash,
-        size: 28,
-      ),
+      leading: Image.asset(MyImages.appLogo),
       title: Text(
         message,
-        style: const TextStyle(
-          fontWeight: FontWeight.w700,
+        style: MainTextStyle.boldTextStyle(
           fontSize: 14,
         ),
       ),
@@ -242,7 +241,6 @@ Future<void> openUrl(String url) async {
 Future<void> handleJoinSession({
   required BuildContext context,
   required HomePageCubit cubit,
-  // required dynamic programData,
   required int sessionId,
   required String? meetingUrl,
   required DateTime? sessionStartTime,
@@ -273,10 +271,10 @@ Future<void> handleJoinSession({
 
   if (canJoinSession) {
     if (meetingUrl != null && meetingUrl.isNotEmpty) {
-      if (lectureState != "started") {
+      if (lectureState != LectureStatesEnum.started.requestValue) {
         await cubit.changeSessionStatus(
           sessionId: sessionId,
-          status: "started"
+          status: LectureStatesEnum.started.requestValue
         );
         Future.delayed(const Duration(milliseconds: 150), () {
           openUrl(meetingUrl);

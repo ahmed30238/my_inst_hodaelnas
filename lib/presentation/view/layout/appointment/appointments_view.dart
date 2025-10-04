@@ -20,6 +20,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../../core/routes/paths.dart';
+
 class AppointmentView extends StatefulWidget {
   const AppointmentView({super.key});
 
@@ -152,6 +154,13 @@ class _AppointmentViewState extends State<AppointmentView> {
                     ? ListView.separated(
                         itemBuilder: (context, index) =>
                             LectureTimeTableContainer(
+                              onTap: () {
+                                Navigator.pushNamed(
+                                  context,
+                                  RoutePaths.lectureView,
+                                  arguments: sessions?[index].id ?? -1,
+                                );
+                              },
                               itemCount: index,
                               model:
                                   cubit.getMySessionsEntities ??

@@ -36,10 +36,7 @@ class SettingsView extends StatelessWidget {
         customLeading: Padding(
           padding: EdgeInsets.symmetric(horizontal: 12.w),
           child: AppbarIconWidget(
-            iconWidget: SvgPicture.asset(
-              fit: BoxFit.scaleDown,
-              MyImages.menu,
-            ),
+            iconWidget: SvgPicture.asset(fit: BoxFit.scaleDown, MyImages.menu),
           ),
         ),
         leadingCustomWidth: 60.w,
@@ -49,14 +46,16 @@ class SettingsView extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         children: [
           6.ph,
-           CustomTextFormField(
+          CustomTextFormField(
             hintText: lang.searchHint,
             prefixIconWidget: PrefixSearchFormField(),
           ),
           20.ph,
           PersonaListTile(
             subTitleTextStyle: MainTextStyle.regularTextStyle(
-                fontSize: 12, color: MainColors.onSurfaceSecondary),
+              fontSize: 12,
+              color: MainColors.onSurfaceSecondary,
+            ),
             imageContainerHeight: 48.h,
             imageContainerWidth: 48.w,
             titleFontSize: 16,
@@ -66,16 +65,13 @@ class SettingsView extends StatelessWidget {
             // model: model[0],
           ),
           24.ph,
-          ...List.generate(
-            settingsItemsList(context).length,
-            (index) => InkWell(
+          ...List.generate(settingsItemsList(context).length, (index) {
+            
+            return InkWell(
               onTap: index == 5
                   ? () {}
                   : () {
-                      Navigator.pushNamed(
-                        context,
-                        settingsScreensPaths[index],
-                      );
+                      Navigator.pushNamed(context, settingsScreensPaths[index]);
                     },
               child: Padding(
                 padding: EdgeInsets.only(bottom: 4.h),
@@ -83,8 +79,8 @@ class SettingsView extends StatelessWidget {
                   model: settingsItemsList(context)[index],
                 ),
               ),
-            ),
-          ),
+            );
+          }),
         ],
       ),
     );

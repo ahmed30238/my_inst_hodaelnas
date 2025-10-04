@@ -18,7 +18,7 @@ class StudentEvaluation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var cubit = LecturereportCubit.get(context);
+    var cubit = LectureReportCubit.get(context);
     return Column(
       // crossAxisAlignment: CrossAxisAlignment.start,
       children: [

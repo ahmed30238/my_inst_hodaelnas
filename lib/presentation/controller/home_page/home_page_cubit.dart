@@ -20,13 +20,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomePageCubit extends Cubit<HomePageState> {
-  HomePageCubit(
-      {required this.getMySessionsUsecase,
-      required this.getProgramQuestionUsecase,
-      required this.updateFcmTokenUsecase,
-      required this.checkChatUsecase,
-      required this.changeSessionStatusUsecase})
-      : super(HomePageInitial());
+  HomePageCubit({
+    required this.getMySessionsUsecase,
+    required this.getProgramQuestionUsecase,
+    required this.updateFcmTokenUsecase,
+    required this.checkChatUsecase,
+    required this.changeSessionStatusUsecase,
+  }) : super(HomePageInitial());
 
   static HomePageCubit get(context) => BlocProvider.of(context);
 
@@ -50,12 +50,15 @@ class HomePageCubit extends Cubit<HomePageState> {
       isLoadingMore = true;
       emit(GetSessionsLoadMoreState());
     }
-
+    var date = DateTime.now();
+    formatDate(date);
     var res = await getMySessionsUsecase.call(
-        parameter: GetMySessionsParameters(
-      currentPage: currentPage,
-      perPage: perPage,
-    ));
+      parameter: GetMySessionsParameters(
+        currentPage: currentPage,
+        perPage: perPage,
+        date: date.toString().substring(0, 11),
+      ),
+    );
 
     res.fold(
       (l) {
@@ -105,9 +108,8 @@ class HomePageCubit extends Cubit<HomePageState> {
   CheckChatUsecase checkChatUsecase;
   CheckChatEntity? checkChatEntity;
   bool checkChatLoader = false;
-  Future<void> checkChat({
-    required String receiverId,
-  }) async {
+
+  Future<void> checkChat({required String receiverId}) async {
     checkChatLoader = true;
     emit(CheckChatLoadingState());
 
@@ -159,7 +161,10 @@ class HomePageCubit extends Cubit<HomePageState> {
   UpdateFcmTokenEntity? updateFcmTokenEntity;
   UpdateFcmTokenUsecase updateFcmTokenUsecase;
 
-  Future<void> updateFcmToken({required String fcmToken,required BuildContext context}) async {
+  Future<void> updateFcmToken({
+    required String fcmToken,
+    required BuildContext context,
+  }) async {
     emit(UpdateFcmTokenLoadingState());
 
     final res = await updateFcmTokenUsecase.call(
@@ -195,10 +200,7 @@ class HomePageCubit extends Cubit<HomePageState> {
 
     final result = await changeSessionStatusUsecase.call(
       parameter: ChangeSessionStatusParameters(
-        data: ChangeSessionStatusToJson(
-          sessionId: sessionId,
-          status: status,
-        ),
+        data: ChangeSessionStatusToJson(sessionId: sessionId, status: status),
       ),
     );
 

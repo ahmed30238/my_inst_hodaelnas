@@ -1,5 +1,6 @@
 import 'package:eazifly/core/component/nested_avatar_container.dart';
 import 'package:eazifly/core/component/texted_container.dart';
+import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/dummy_data.dart';
@@ -16,6 +17,7 @@ class LectureStats extends StatelessWidget {
   final List<String> studentImage;
   final String? stdName;
   final String? statusLabel;
+
   const LectureStats({
     super.key,
     required this.subscribedStudents,
@@ -25,7 +27,8 @@ class LectureStats extends StatelessWidget {
     this.downSideWidget,
     required this.sessionDuration,
     required this.studentImage,
-    this.stdName, this.statusLabel,
+    this.stdName,
+    this.statusLabel,
   });
 
   @override
@@ -57,30 +60,32 @@ class LectureStats extends StatelessWidget {
                   ),
                   index == 0
                       ? studentImage.length == 1
-                          ? Text(
-                              stdName ?? "",
-                              style: MainTextStyle.boldTextStyle(fontSize: 12),
-                            )
-                          : NestedAvatarContainer(
-                              number: subscribedStudents,
-                              areaWidth: 60.w,
-                              areaHeigt: 30.h,
-                              image: studentImage,
-                              alignment: MainAxisAlignment.center,
-                              textColors: MainColors.onSecondary,
-                              avatarHeigt: 24.h,
-                              avatarWidth: 24.w,
-                              textPadding: 3.w,
-                            )
+                            ? Text(
+                                stdName ?? "",
+                                style: MainTextStyle.boldTextStyle(
+                                  fontSize: 12,
+                                ),
+                              )
+                            : NestedAvatarContainer(
+                                number: subscribedStudents,
+                                areaWidth: 60.w,
+                                areaHeigt: 30.h,
+                                image: studentImage,
+                                alignment: MainAxisAlignment.center,
+                                textColors: MainColors.onSecondary,
+                                avatarHeigt: 24.h,
+                                avatarWidth: 24.w,
+                                textPadding: 3.w,
+                              )
                       : index == 1
-                          ? lectureStates(state,label: statusLabel)
-                          : Text(
-                              sessionDuration,
-                              style: MainTextStyle.boldTextStyle(
-                                fontSize: 14,
-                                color: MainColors.onSecondary,
-                              ),
-                            ),
+                      ? lectureStates(state, label: statusLabel)
+                      : Text(
+                          sessionDuration,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 14,
+                            color: MainColors.onSecondary,
+                          ),
+                        ),
                 ],
               ),
             ),
@@ -91,11 +96,7 @@ class LectureStats extends StatelessWidget {
   }
 }
 
-Widget lectureStates(
-  String state, {
-  String? label,
-  // String? pendingText,
-}) {
+Widget lectureStates(String state, {String? label}) {
   switch (state) {
     case "started":
       return TextedContainer(
@@ -104,8 +105,8 @@ Widget lectureStates(
         width: 83.w,
         fontSize: 12,
         radius: 16.r,
-        containerColor: MainColors.error,
-        textColor: MainColors.onError,
+        containerColor: MainColors.onError,
+        textColor: MainColors.error,
       );
     case "pending":
       return Text(
@@ -127,7 +128,17 @@ Widget lectureStates(
       );
     case "finished":
       return TextedContainer(
-        text: "انتهت",
+        text: LectureStatesEnum.finished.title,
+        height: 28.h,
+        width: 83.w,
+        fontSize: 12,
+        radius: 16.r,
+        containerColor: MainColors.error,
+        textColor: MainColors.onError,
+      );
+    case "missed":
+      return TextedContainer(
+        text: LectureStatesEnum.missed.title,
         height: 28.h,
         width: 83.w,
         fontSize: 12,
@@ -137,7 +148,7 @@ Widget lectureStates(
       );
     case "canceled":
       return TextedContainer(
-        text: "قيد المراجعة للالغاء",
+        text: LectureStatesEnum.canceled.title,
         height: 28.h,
         width: 122.w,
         fontSize: 12,
