@@ -44,7 +44,6 @@ class _HomePageState extends State<HomePage> {
     );
     HomePageCubit.get(context).getSessions();
 
-    // Add scroll listener for pagination
     _scrollController.addListener(_onScroll);
     super.initState();
   }
@@ -69,7 +68,6 @@ class _HomePageState extends State<HomePage> {
     var cubit = HomePageCubit.get(context);
     return Column(
       children: [
-        Text("${loginData?.phone}"),
         16.ph,
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),

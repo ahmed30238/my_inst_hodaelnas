@@ -262,16 +262,11 @@ Future<void> handleJoinSession({
   required int duration,
   required String lectureState,
 }) async {
-  // final nextSession = programData?.nextSession;
-  // final  = nextSession?.sessionDatetime;
-  // final duration = int.tryParse(nextSession?.duration ?? "0") ?? 0;
-
   if (sessionStartTime == null) {
     delightfulToast(message: "وقت الجلسة غير متوفر", context: context);
     return;
   }
 
-  // حساب وقت انتهاء الجلسة
   final sessionEndTime = sessionStartTime.add(Duration(minutes: duration));
   final now = DateTime.now();
 
@@ -280,9 +275,9 @@ Future<void> handleJoinSession({
   log("Current time: $now");
   log("Duration: $duration minutes");
 
-  // التحقق من أن الوقت الحالي ضمن فترة الجلسة
   bool canJoinSession =
-      now.isAfter(sessionStartTime) && now.isBefore(sessionEndTime);
+      now.isAfter(sessionStartTime.add(Duration(minutes: -3))) &&
+      now.isBefore(sessionEndTime);
 
   if (canJoinSession) {
     if (meetingUrl != null && meetingUrl.isNotEmpty) {
@@ -301,11 +296,9 @@ Future<void> handleJoinSession({
       delightfulToast(message: "رابط الاجتماع غير متوفر", context: context);
     }
   } else if (now.isBefore(sessionStartTime)) {
-    // الجلسة لم تبدأ بعد
     delightfulToast(message: "الجلسة لم تبدأ بعد", context: context);
     log("الجلسة لم تبدأ بعد");
   } else {
-    // الجلسة انتهت
     delightfulToast(message: "الجلسة انتهت", context: context);
     log("الجلسة انتهت");
   }

@@ -13,11 +13,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class UnderListContainer extends StatelessWidget {
   final int userId;
   final int? chatId;
-  const UnderListContainer({
-    super.key,
-    required this.userId,
-    this.chatId,
-  });
+
+  const UnderListContainer({super.key, required this.userId, this.chatId});
 
   @override
   Widget build(BuildContext context) {
@@ -40,27 +37,22 @@ class UnderListContainer extends StatelessWidget {
               onPressed: () async {
                 if (chatId != null) {
                   cubit.fillCurrentStudent(
-                    cubit.getOldChatsEntities?.data?.indexWhere(
-                          (element) {
-                            log("${element.id} chat id is $chatId");
-                            return element.id == chatId;
-                          },
-                        ) ??
+                    cubit.getOldChatsEntities?.data?.indexWhere((element) {
+                          log("${element.id} chat id is $chatId");
+                          return element.id == chatId;
+                        }) ??
                         -1,
                   );
                   log("${cubit.currentStudent?.name}");
-                  Future.delayed(
-                    const Duration(milliseconds: 100),
-                    () {
+                  Future.delayed(const Duration(milliseconds: 100), () {
+                    if (context.mounted) {
                       Navigator.pushNamed(
                         context,
                         RoutePaths.dmViewPath,
-                        arguments: {
-                          "chatId": chatId.toString(),
-                        },
+                        arguments: {"chatId": chatId.toString()},
                       );
-                    },
-                  );
+                    }
+                  });
                   log("returned");
                   log("returned");
                   log("returned");
@@ -68,32 +60,33 @@ class UnderListContainer extends StatelessWidget {
                 }
                 log("shouldnt run");
                 var homeCubit = context.read<HomePageCubit>();
-                await homeCubit.checkChat(receiverId: userId.toString()).then(
-                  (value) {
-                    String chatId =
-                        homeCubit.checkChatEntity?.data?.id.toString() ?? "-1";
-                    log("this is chat index ${cubit.getOldChatsEntities?.data?.indexWhere((element) => element.id == int.tryParse(chatId))}");
-                    int chatndex = cubit.getOldChatsEntities?.data?.indexWhere(
-                            (element) => element.id == int.tryParse(chatId)) ??
-                        -1;
-                    if (chatndex != -1) {
-                      cubit.fillCurrentStudent(chatndex);
-                    }
-                    log("name is: ${cubit.currentStudent?.name} type is: ${cubit.currentStudent?.type}");
-                    Future.delayed(
-                      const Duration(milliseconds: 200),
-                      () {
-                        Navigator.pushNamed(
-                          context,
-                          RoutePaths.dmViewPath,
-                          arguments: {
-                            "chatId": chatId,
-                          },
-                        );
-                      },
+                await homeCubit.checkChat(receiverId: userId.toString()).then((
+                  value,
+                ) {
+                  String chatId =
+                      homeCubit.checkChatEntity?.data?.id.toString() ?? "-1";
+                  log(
+                    "this is chat index ${cubit.getOldChatsEntities?.data?.indexWhere((element) => element.id == int.tryParse(chatId))}",
+                  );
+                  int chatndex =
+                      cubit.getOldChatsEntities?.data?.indexWhere(
+                        (element) => element.id == int.tryParse(chatId),
+                      ) ??
+                      -1;
+                  if (chatndex != -1) {
+                    cubit.fillCurrentStudent(chatndex);
+                  }
+                  log(
+                    "name is: ${cubit.currentStudent?.name} type is: ${cubit.currentStudent?.type}",
+                  );
+                  Future.delayed(const Duration(milliseconds: 200), () {
+                    Navigator.pushNamed(
+                      context,
+                      RoutePaths.dmViewPath,
+                      arguments: {"chatId": chatId},
                     );
-                  },
-                );
+                  });
+                });
               },
               color: MainColors.primary,
               radius: 16.r,
