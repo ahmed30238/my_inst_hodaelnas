@@ -74,6 +74,7 @@ import "package:get_it/get_it.dart";
 
 import "../../domain/use_cases/add_meeting_session_content_after_session.dart";
 import "../../domain/use_cases/get_session_content_using_sessionId_usecase.dart";
+import "../../domain/use_cases/show_report_question_usecase.dart";
 
 GetIt sl = GetIt.instance;
 
@@ -218,6 +219,9 @@ class ServiceLocator {
     );
     sl.registerLazySingleton(
       () => GetReportQuestionsUsecase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
+          () => ShowReportQuestionsUsecase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
       () => PosSessionReportUsecase(baseRepository: sl()),

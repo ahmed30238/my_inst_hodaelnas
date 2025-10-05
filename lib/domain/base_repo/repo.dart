@@ -87,6 +87,7 @@ import 'package:eazifly/domain/entities/update_session_assignment_entities.dart'
 import '../../data/models/auth/login_tojson.dart';
 import '../../data/models/hosts/add_instructor_new_host_tojson.dart';
 import '../../data/models/sessions/add_meeting_session_content_to_json.dart';
+import '../entities/show_report_questions_entity.dart';
 
 abstract class BaseRepository {
   Future<Either<Failure, ChangeSessionStatusEntity>> changeSessionStatus({
@@ -351,5 +352,13 @@ abstract class BaseRepository {
   Future<Either<Failure, NoReturnDataEntity>>
   addMeetingSessionContentAfterSession({
     required AddMeetingSessionContentAfterSessionToJson data,
+  });
+
+  Future<Either<Failure, ShowReportQuestionsEntity>> showReportQuestions({
+    required String reportMakerType,
+    required String reportForType,
+    required int reportMakerId,
+    required int reportForId,
+    required int meetingSessionId,
   });
 }

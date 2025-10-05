@@ -212,6 +212,7 @@ class HomePageCubit extends Cubit<HomePageState> {
       (data) {
         changeSessionStatusLoader = false;
         changeSessionStatusEntity = data;
+
         emit(ChangeSessionStatusSuccessState());
       },
     );

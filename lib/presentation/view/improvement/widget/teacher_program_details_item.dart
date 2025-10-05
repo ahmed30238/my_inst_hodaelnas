@@ -100,16 +100,6 @@ class ProgramStatusWidget extends StatelessWidget {
           textColor: MainColors.primary,
           fontSize: 12,
         );
-      // case "completed":
-      //   return TextedContainer(
-      //     width: 65.w,
-      //     height: 26.h,
-      //     radius: 55.r,
-      //     text: "مكتمل",
-      //     containerColor: MainColors.lightgreenColor,
-      //     textColor: MainColors.greenTeal,
-      //     fontSize: 12,
-      //   );
 
       default:
         return TextedContainer(

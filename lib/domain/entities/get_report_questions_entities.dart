@@ -1,4 +1,4 @@
-// get_report_questions_entity.dart
+// show_report_questions_entity.dart
 
 import 'package:eazifly/data/models/sessions/reports/get_report_questions_model.dart';
 import 'package:json_annotation/json_annotation.dart';

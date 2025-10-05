@@ -19,8 +19,10 @@ import 'package:eazifly/presentation/view/lecture/widgets/lecture_data_container
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_data_item.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_link_item.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/pending_session_buttons.dart';
+import 'package:eazifly/presentation/view/lecture/widgets/session_data_container_shimmer.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/started_session_buttons.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/student_change_item.dart';
+import 'package:eazifly/presentation/view/lecture/widgets/student_change_item_shimmer.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -37,6 +39,7 @@ class LectureView extends StatefulWidget {
 class _LectureViewState extends State<LectureView>
     with TickerProviderStateMixin {
   late LectureCubit cubit;
+  late StudentsCubit studentsCubit;
 
   // late StudentsCubit studentsCubit;
   void getSessionDetails() async {}
@@ -45,6 +48,7 @@ class _LectureViewState extends State<LectureView>
   void initState() {
     super.initState();
     cubit = LectureCubit.get(context);
+    studentsCubit = context.read<StudentsCubit>();
     _initializeSession();
     cubit.initController(vsync: this, sessionId: widget.sessionId);
   }
@@ -96,7 +100,7 @@ class _LectureViewState extends State<LectureView>
           BlocBuilder<LectureCubit, LectureState>(
             builder: (context, state) {
               if (cubit.getSessionDetailsLoading) {
-                return const Center(child: CircularProgressIndicator());
+                return const SessionDataContainerShimmer();
               }
               if (cubit.getSessionDetailsEntities?.data?.status?.key ==
                       LectureStatesEnum.pending.requestValue ||
@@ -176,7 +180,7 @@ class _LectureViewState extends State<LectureView>
             builder: (context, state) {
               var model = cubit.getSessionDetailsEntities?.data;
               if (cubit.getSessionDetailsLoading) {
-                return const LinearProgressIndicator();
+                return const StudentChangeItemShimmer();
               }
               return StudentsChangeItem(
                 onNextTap: cubit.onNextUserTapped,
@@ -266,6 +270,8 @@ class _LectureViewState extends State<LectureView>
                 cubit,
                 context,
                 widget.sessionId.toString(),
+                studentsCubit,
+                cubit.userId,
               );
             },
           ),

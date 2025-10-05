@@ -83,10 +83,10 @@ class MyApp extends StatelessWidget {
                 return MaterialApp(
                   navigatorObservers: [navigatorObservers],
                   navigatorKey: navKey,
+                  onGenerateRoute: AppRouter.onGenerateRoutes,
                   theme: ThemeData(
                     scaffoldBackgroundColor: MainColors.surface2,
                   ),
-                  onGenerateRoute: AppRouter.onGenerateRoutes,
                   initialRoute: RoutePaths.splashScreen,
                   locale: Locale(state.locale),
                   supportedLocales: AppLocalizations.supportedLocales,

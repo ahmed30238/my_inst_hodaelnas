@@ -92,6 +92,7 @@ import 'package:eazifly/data/models/user/user_quizzes_model.dart';
 
 import '../../core/no_return_data_model/no_return_data_model.dart';
 import '../models/hosts/add_instructor_new_host_model.dart';
+import '../models/show_report_questions_model.dart';
 
 abstract class BaseRemoteDataSource {
   Future<LoginModel> login({required LoginToJson data});
@@ -319,6 +320,13 @@ abstract class BaseRemoteDataSource {
 
   Future<NoReturnDataModel> addSessionContentAfterSession({
     required AddMeetingSessionContentAfterSessionToJson data,
+  });
+  Future<ShowReportQuestionsModel> showReportQuestions({
+    required String reportMakerType,
+    required String reportForType,
+    required int reportMakerId,
+    required int reportForId,
+    required int meetingSessionId,
   });
 }
 
@@ -1662,6 +1670,33 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
     if (response?.statusCode == 200) {
       return NoReturnDataModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+      );
+    }
+  }
+
+  @override
+  Future<ShowReportQuestionsModel> showReportQuestions({
+    required String reportMakerType,
+    required String reportForType,
+    required int reportMakerId,
+    required int reportForId,
+    required int meetingSessionId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.showReportQuestions(
+        meetingSessionId: meetingSessionId,
+        reportForId: reportForId,
+        reportForType: reportForType,
+        reportMakerId: reportMakerId,
+        reportMakerType: reportMakerType,
+      ),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return ShowReportQuestionsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(response?.data),

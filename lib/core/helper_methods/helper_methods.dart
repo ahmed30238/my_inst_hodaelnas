@@ -36,10 +36,11 @@ TimeTableModel changeLectureTypeCases(String state, String label) {
       );
     case "started":
       return TimeTableModel(
-          buttonText: label,
-          lineColor: MainColors.success,
-          containerColor: MainColors.onSuccess,
-          buttonColor: MainColors.success);
+        buttonText: label,
+        lineColor: MainColors.success,
+        containerColor: MainColors.onSuccess,
+        buttonColor: MainColors.success,
+      );
     case "ended":
       return TimeTableModel(
         buttonText: label,
@@ -53,6 +54,13 @@ TimeTableModel changeLectureTypeCases(String state, String label) {
         lineColor: MainColors.tertiary,
         containerColor: MainColors.onTertiary,
         buttonColor: MainColors.tertiary,
+      );
+    case "missed":
+      return TimeTableModel(
+        buttonText: label,
+        lineColor: MainColors.error,
+        containerColor: MainColors.onError,
+        buttonColor: MainColors.error.withValues(alpha: .5),
       );
 
     default:
@@ -84,12 +92,7 @@ delightfulToast({
     builder: (context) => ToastCard(
       color: toastColor,
       leading: Image.asset(MyImages.appLogo),
-      title: Text(
-        message,
-        style: MainTextStyle.boldTextStyle(
-          fontSize: 14,
-        ),
-      ),
+      title: Text(message, style: MainTextStyle.boldTextStyle(fontSize: 14)),
     ),
   ).show(context);
 }
@@ -108,8 +111,9 @@ String formatDate(DateTime value) {
 }
 
 String formatDateTime(DateTime dateTime) {
-  final dateFormat =
-      DateFormat('yyyy/MM/dd hh:mm a'); // مثال: 2025/05/25 03:45 PM
+  final dateFormat = DateFormat(
+    'yyyy/MM/dd hh:mm a',
+  ); // مثال: 2025/05/25 03:45 PM
   return dateFormat.format(dateTime);
 }
 
@@ -159,19 +163,22 @@ BtnColors studentStatus(StudentStatus state) {
   switch (state) {
     case StudentStatus.successful:
       return BtnColors(
-          containerColor: MainColors.onSuccess,
-          textColor: MainColors.success,
-          text: "ناجح");
+        containerColor: MainColors.onSuccess,
+        textColor: MainColors.success,
+        text: "ناجح",
+      );
     case StudentStatus.acceptable:
       return BtnColors(
-          textColor: MainColors.primary,
-          containerColor: MainColors.surface,
-          text: "مقبول");
+        textColor: MainColors.primary,
+        containerColor: MainColors.surface,
+        text: "مقبول",
+      );
     case StudentStatus.failed:
       return BtnColors(
-          textColor: MainColors.onError,
-          containerColor: MainColors.error,
-          text: "راسب");
+        textColor: MainColors.onError,
+        containerColor: MainColors.error,
+        text: "راسب",
+      );
 
     default:
       return BtnColors(
@@ -200,29 +207,36 @@ List<String> generateTimeSlots24Hour() {
   for (int hour = 0; hour < 24; hour++) {
     for (int minute = 0; minute < 60; minute += 15) {
       slots.add(
-          '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}');
+        '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}',
+      );
     }
   }
   return slots;
 }
 
-DeliverStatusModel deliveryState(DeliverStatus state) {
+DeliverStatusModel deliveryState(String state) {
   switch (state) {
-    case DeliverStatus.deliverDone:
+    case "pending":
       return DeliverStatusModel(
-        text: "تم التسليم",
+        text: DeliverStatus.pending.title,
         color: MainColors.onSuccess,
         textColor: MainColors.success,
       );
-    case DeliverStatus.notDelivered:
+    case "corrected":
       return DeliverStatusModel(
-        text: "لم يتم التسليم",
-        color: MainColors.error,
-        textColor: MainColors.onError,
+        text: DeliverStatus.notDelivered.title,
+        color: MainColors.onError,
+        textColor: MainColors.error,
       );
-    case DeliverStatus.deliverUnderReview:
+    case "not_delivered":
       return DeliverStatusModel(
-        text: "قيد المراجعة",
+        text: DeliverStatus.pending.title,
+        color: MainColors.surface,
+        textColor: MainColors.primary,
+      );
+    default:
+      return DeliverStatusModel(
+        text: DeliverStatus.pending.title,
         color: MainColors.surface,
         textColor: MainColors.primary,
       );
@@ -238,6 +252,7 @@ Future<void> openUrl(String url) async {
     throw 'لا يمكن فتح الرابط: $url';
   }
 }
+
 Future<void> handleJoinSession({
   required BuildContext context,
   required HomePageCubit cubit,
@@ -274,7 +289,7 @@ Future<void> handleJoinSession({
       if (lectureState != LectureStatesEnum.started.requestValue) {
         await cubit.changeSessionStatus(
           sessionId: sessionId,
-          status: LectureStatesEnum.started.requestValue
+          status: LectureStatesEnum.started.requestValue,
         );
         Future.delayed(const Duration(milliseconds: 150), () {
           openUrl(meetingUrl);

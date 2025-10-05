@@ -34,7 +34,14 @@ GetSessionAssignmentsDatumModel _$GetSessionAssignmentsDatumModelFromJson(
   ..text = json['text'] as String?
   ..deadline = json['deadline'] == null
       ? null
-      : DateTime.parse(json['deadline'] as String);
+      : DateTime.parse(json['deadline'] as String)
+  ..studenAssignment = (json['studen_assignment'] as List<dynamic>?)
+      ?.map(
+        (e) => GetSessionAssignmentsStudentAssignmentModel.fromJson(
+          e as Map<String, dynamic>,
+        ),
+      )
+      .toList();
 
 Map<String, dynamic> _$GetSessionAssignmentsDatumModelToJson(
   GetSessionAssignmentsDatumModel instance,
@@ -43,4 +50,35 @@ Map<String, dynamic> _$GetSessionAssignmentsDatumModelToJson(
   'title': instance.title,
   'text': instance.text,
   'deadline': instance.deadline?.toIso8601String(),
+  'studen_assignment': instance.studenAssignment
+      ?.map((e) => e.toJson())
+      .toList(),
+};
+
+GetSessionAssignmentsStudentAssignmentModel
+_$GetSessionAssignmentsStudentAssignmentModelFromJson(
+  Map<String, dynamic> json,
+) => GetSessionAssignmentsStudentAssignmentModel()
+  ..id = (json['id'] as num?)?.toInt()
+  ..status = json['status'] as String?
+  ..mark = json['mark'] as String?
+  ..userId = json['user_id'] as String?
+  ..fileType = json['file_type'] as String?
+  ..file = json['file'] as String?
+  ..voiceNote = json['voice_note'] as String?
+  ..instructorNote = json['instructor_note'] as String?
+  ..instructorVoiceNote = json['instructor_voice_note'] as String?;
+
+Map<String, dynamic> _$GetSessionAssignmentsStudentAssignmentModelToJson(
+  GetSessionAssignmentsStudentAssignmentModel instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'status': instance.status,
+  'mark': instance.mark,
+  'user_id': instance.userId,
+  'file_type': instance.fileType,
+  'file': instance.file,
+  'voice_note': instance.voiceNote,
+  'instructor_note': instance.instructorNote,
+  'instructor_voice_note': instance.instructorVoiceNote,
 };

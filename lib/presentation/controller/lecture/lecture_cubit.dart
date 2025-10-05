@@ -420,7 +420,7 @@ class LectureCubit extends Cubit<LectureState> {
         data: AddMeetingSessionContentAfterSessionToJson(
           sessionId: sessionId,
           programSessionContentId:
-              getSessionContentUsingSessionIdEntity?.data?.first.id
+              getSessionContentUsingSessionIdEntity?.data?[index].id
                   .toString() ??
               "",
         ),

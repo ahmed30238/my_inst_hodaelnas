@@ -8,11 +8,8 @@ class GetStudentAssignmentEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  GetStudentAssignmentEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+
+  GetStudentAssignmentEntities({this.data, this.status, this.message});
 }
 
 class GetStudentAssignmentDatumEntities {
@@ -26,6 +23,7 @@ class GetStudentAssignmentDatumEntities {
   DateTime? deadline;
   @JsonKey(name: "studen_assignment")
   List<GetStudentAssignmentStudenAssignment>? studenAssignment;
+
   GetStudentAssignmentDatumEntities({
     this.id,
     this.title,
@@ -36,6 +34,7 @@ class GetStudentAssignmentDatumEntities {
 }
 
 class GetStudentAssignmentStudenAssignmentEntities {
+
   @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "status")
@@ -51,9 +50,10 @@ class GetStudentAssignmentStudenAssignmentEntities {
   @JsonKey(name: "voice_note")
   String? voiceNote;
   @JsonKey(name: "instructor_note")
-  dynamic instructorNote;
+  String? instructorNote;
   @JsonKey(name: "instructor_voice_note")
-  dynamic instructorVoiceNote;
+  String? instructorVoiceNote;
+
   GetStudentAssignmentStudenAssignmentEntities({
     this.id,
     this.status,

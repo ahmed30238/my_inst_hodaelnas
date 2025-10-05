@@ -40,7 +40,7 @@ class CustomListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var lang = context.loc!; // إضافة متغير lang
+    var lang = context.loc!;
     return GestureDetector(
       onTap: onTap,
       child: Padding(
@@ -50,9 +50,7 @@ class CustomListTile extends StatelessWidget {
             IconsContainer(
               height: 40.h,
               width: 40.w,
-              iconWidget: SvgPicture.asset(
-                icon ?? "",
-              ),
+              iconWidget: SvgPicture.asset(icon ?? ""),
               containerColor: iconContainerColor ?? MainColors.surface,
             ),
             16.pw,
@@ -75,7 +73,7 @@ class CustomListTile extends StatelessWidget {
                       TextedContainer(
                         text: lang.favorite, // استخدام المتغير lang
                         width: 46.w,
-                      )
+                      ),
                   ],
                 ),
                 4.ph,
@@ -106,7 +104,7 @@ class CustomListTile extends StatelessWidget {
                 Text(
                   trailingText ?? "",
                   style: MainTextStyle.boldTextStyle(fontSize: 14),
-                )
+                ),
           ],
         ),
       ),

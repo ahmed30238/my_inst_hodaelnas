@@ -24,3 +24,15 @@ class GetSessionAssignmentsDatumModel
   Map<String, dynamic> toJson() =>
       _$GetSessionAssignmentsDatumModelToJson(this);
 }
+
+@JsonSerializable(explicitToJson: true)
+class GetSessionAssignmentsStudentAssignmentModel
+    extends GetSessionAssignmentStudenAssignmentEntities {
+  GetSessionAssignmentsStudentAssignmentModel();
+
+  factory GetSessionAssignmentsStudentAssignmentModel.fromJson(Map<String, dynamic> json) =>
+      _$GetSessionAssignmentsStudentAssignmentModelFromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$GetSessionAssignmentsStudentAssignmentModelToJson(this);
+}

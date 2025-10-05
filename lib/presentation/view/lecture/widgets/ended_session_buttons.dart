@@ -1,10 +1,13 @@
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
+import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
+import 'package:eazifly/presentation/view/lecture/widgets/end_session_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -31,11 +34,28 @@ class EndedSessionButtons extends StatelessWidget {
         Expanded(
           child: CustomElevatedButton(
             text: "تسجيل غياب",
-            onPressed: () async {
-              var homeCubit = context.read<HomePageCubit>();
-              await homeCubit.changeSessionStatus(
-                sessionId: sessionId,
-                status: "ended",
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (context) => EndSessionDialog(
+                  sessionId: sessionId,
+                  onConfirmTap: () async {
+                    var homeCubit = context.read<HomePageCubit>();
+                    final lectureCubit = context.read<LectureCubit>();
+                    homeCubit
+                        .changeSessionStatus(
+                          sessionId: sessionId,
+                          status: LectureStatesEnum.missed.requestValue,
+                        )
+                        .then((value) {
+                          lectureCubit.getSessionDetails(sessionId: sessionId);
+                          homeCubit.getSessions();
+                        });
+                    back(context);
+                  },
+                  confirmationMessage:
+                      'هل أنت متأكد؟\nلن تتمكن من التراجع عن هذا الإجراء',
+                ),
               );
             },
             height: 42.h,

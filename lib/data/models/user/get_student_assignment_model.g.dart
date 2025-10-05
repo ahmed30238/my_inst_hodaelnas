@@ -64,8 +64,8 @@ _$GetStudentAssignmentStudenAssignmentFromJson(Map<String, dynamic> json) =>
       ..fileType = json['file_type'] as String?
       ..file = json['file'] as String?
       ..voiceNote = json['voice_note'] as String?
-      ..instructorNote = json['instructor_note']
-      ..instructorVoiceNote = json['instructor_voice_note'];
+      ..instructorNote = json['instructor_note'] as String?
+      ..instructorVoiceNote = json['instructor_voice_note'] as String?;
 
 Map<String, dynamic> _$GetStudentAssignmentStudenAssignmentToJson(
   GetStudentAssignmentStudenAssignment instance,

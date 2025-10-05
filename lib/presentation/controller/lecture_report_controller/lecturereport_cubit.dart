@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
+import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/reports/get_report_questions_model.dart';
@@ -13,10 +14,11 @@ import 'package:eazifly/domain/use_cases/post_session_assignment_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_session_report_usecase.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_state.dart';
-import 'package:eazifly/presentation/view/lecture/lecture_report_view/widgets/report_form_body.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../lecture/lecture_cubit.dart';
 
 class LectureReportCubit extends Cubit<LecturereportState> {
   LectureReportCubit({
@@ -31,17 +33,28 @@ class LectureReportCubit extends Cubit<LecturereportState> {
   TextEditingController assignmentDeadlineController = TextEditingController();
   TextEditingController assignmentAddressController = TextEditingController();
   TextEditingController assignmentTextController = TextEditingController();
+  bool noAssignment = false;
 
-  incrementStepperIndex({bool? noAssignment = false}) {
+  iWillNotAddAssignment() {
+    noAssignment = true;
+  }
+
+  incrementStepperIndex() {
     if (stepperIndex < 3) {
-      noAssignment! ? stepperIndex += 2 : stepperIndex += 1;
+      noAssignment ? stepperIndex += 2 : stepperIndex += 1;
     }
     emit(IncrementStepperIndexState());
   }
 
   decrementStepperIndex(BuildContext context) {
     if (stepperIndex > 0) {
-      stepperIndex--;
+      log("$noAssignment");
+      if (noAssignment) {
+        stepperIndex -= 2;
+        noAssignment = false;
+      } else {
+        stepperIndex--;
+      }
     } else {
       back(context);
     }
@@ -68,8 +81,10 @@ class LectureReportCubit extends Cubit<LecturereportState> {
   PostSessionAssignmentEntities? postSessionAssignmentEntities;
   bool postSessionAssignmentLoader = false;
 
-  Future<void> postSessionAssignment({required int sessionId}) async {
-    if (assignmentFormKey.currentState!.validate()) {
+  Future<void> postSessionAssignment({
+    required int sessionId,
+    required BuildContext context,
+  }) async {
       postSessionAssignmentLoader = true;
       emit(PostSessionAssignmentLoadingState());
       PostSessionAssignmentTojson data = PostSessionAssignmentTojson(
@@ -92,12 +107,11 @@ class LectureReportCubit extends Cubit<LecturereportState> {
         (r) {
           postSessionAssignmentLoader = false;
           postSessionAssignmentEntities = r;
+          delightfulToast(message: "تم رفع التسليم بنجاح", context: context);
           emit(PostSessionAssignmentSuccessState());
           clearAssignmentFields();
-          incrementStepperIndex();
         },
       );
-    }
     postSessionAssignmentLoader = false;
   }
 
@@ -166,16 +180,12 @@ class LectureReportCubit extends Cubit<LecturereportState> {
     required int userId,
     required BuildContext context,
   }) async {
-    if (!reportFormKey.currentState!.validate()) {
-      return;
-    }
-
     postSessionReportLoader = true;
     emit(PostSessionReportLoadingState());
 
     Map<int, String> textAnswers = {};
-    int textControllerIndex = 0;
     Map<int, String> numberAnswers = {};
+    int textControllerIndex = 0;
     int numberControllerIndex = 0;
 
     for (ReportQuestionModel question in getReportQuestionsEntity?.data ?? []) {
@@ -183,10 +193,7 @@ class LectureReportCubit extends Cubit<LecturereportState> {
         textAnswers[question.id ?? 0] =
             answerController[textControllerIndex].text;
         textControllerIndex++;
-      }
-    }
-    for (ReportQuestionModel question in getReportQuestionsEntity?.data ?? []) {
-      if (question.type == "number") {
+      } else if (question.type == "number") {
         numberAnswers[question.id ?? 0] =
             numberController[numberControllerIndex].text;
         numberControllerIndex++;
@@ -216,6 +223,7 @@ class LectureReportCubit extends Cubit<LecturereportState> {
                   reportQuestionAnswerId = null;
                 } else if (question.type == "number") {
                   answer = numberAnswers[question.id] ?? "";
+                  reportQuestionAnswerId = null;
                 } else {
                   answer = null;
                   reportQuestionAnswerId = dropdownAnswers[question.id];
@@ -244,20 +252,34 @@ class LectureReportCubit extends Cubit<LecturereportState> {
       (r) async {
         postSessionReportLoader = false;
         postSessionReportEntity = r;
-        await context.read<HomePageCubit>().changeSessionStatus(
-          sessionId: sessionId,
-          status: "finished",
-        );
+
         if (r.status == 403) {
           delightfulToast(message: "${r.message}", context: context);
+          emit(PostSessionReportSucessState());
+          return;
         }
-        postAssignmentOptionModalSheet(context, this);
+        final homeCubit = context.read<HomePageCubit>();
+        final lectureCubit = context.read<LectureCubit>();
+
+        // تغيير حالة الجلسة
+        await context
+            .read<HomePageCubit>()
+            .changeSessionStatus(
+              sessionId: sessionId,
+              status: LectureStatesEnum.finished.requestValue,
+            )
+            .then((value) {
+              lectureCubit.getSessionDetails(sessionId: sessionId);
+              homeCubit.getSessions();
+            });
+
+        delightfulToast(message: "تم رفع التقرير بنجاح", context: context);
+
         emit(PostSessionReportSucessState());
       },
     );
   }
 
-  // تنضيف البيانات
   void clearReportData() {
     for (var controller in answerController) {
       controller.dispose();

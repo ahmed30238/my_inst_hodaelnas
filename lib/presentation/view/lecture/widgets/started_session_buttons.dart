@@ -4,12 +4,14 @@ import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
+import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/component/custom_elevated_btn.dart';
+import '../../../../core/enums/lecture_states_enum.dart';
 import '../../../../data/models/details/get_session_details_model.dart';
 import 'end_session_dialog.dart';
 
@@ -31,7 +33,25 @@ class StartedSessionButtons extends StatelessWidget {
             showDialog(
               context: context,
               builder: (BuildContext context) {
-                return EndSessionDialog(sessionId: sessionId);
+                return EndSessionDialog(
+                  sessionId: sessionId,
+                  confirmationMessage:
+                      'هل أنت متأكد من إنهاء المحاضرة؟\nلن تتمكن من التراجع عن هذا الإجراء',
+                  onConfirmTap: () {
+                    final homeCubit = context.read<HomePageCubit>();
+                    final lectureCubit = context.read<LectureCubit>();
+                    homeCubit
+                        .changeSessionStatus(
+                          sessionId: sessionId,
+                          status: LectureStatesEnum.ended.requestValue,
+                        )
+                        .then((value) {
+                          lectureCubit.getSessionDetails(sessionId: sessionId);
+                          homeCubit.getSessions();
+                        });
+                    back(context);
+                  },
+                );
               },
             );
           },

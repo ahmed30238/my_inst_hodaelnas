@@ -133,6 +133,15 @@ class EndPoints {
   static const getAssignedPaymentMethod = "get/assign/payment/method";
   static const getReportQuestions = "get/report/questions";
 
+  static String showReportQuestions({
+    required String reportMakerType,
+    required String reportForType,
+    required int reportMakerId,
+    required int reportForId,
+    required int meetingSessionId,
+  }) =>
+      "report/questions?report_maker_type=$reportMakerType&report_for_type=$reportForType&report_maker_id=$reportMakerId&report_for_id=$reportForId&meeting_session_id=$meetingSessionId";
+
   static String assignFavouritePaymentethod({required int paymentMethodId}) =>
       "make/payment/method/default/$paymentMethodId";
 

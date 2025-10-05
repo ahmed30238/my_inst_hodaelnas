@@ -39,7 +39,7 @@ class _ReportFormBodyState extends State<ReportFormBody> {
     cubit.getReportQuestion().then((value) {
       cubit.fillAnswerController();
       cubit.fillNoteController();
-    },);
+    });
     super.initState();
   }
 
@@ -168,26 +168,6 @@ class _ReportFormBodyState extends State<ReportFormBody> {
               );
             },
           ),
-
-          // TitledFormFieldItem(
-          //   titleText: "سؤال 1",
-          //   iconWidget: 0.ph,
-          //   formfieldHintText: 'مثال :',
-          // ),
-          // 32.ph,
-          // TitledFormFieldItem(
-          //   titleText: "سؤال 1",
-          //   iconWidget: 0.ph,
-          //   formfieldHintText: 'مثال :',
-          // ),
-          // 32.ph,
-          // TitledFormFieldItem(
-          //   titleText: "سؤال 1",
-          //   maxLines: 5,
-          //   iconWidget: 0.ph,
-          //   formfieldHintText: 'مثال :',
-          // ),
-          // const Spacer(),
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) => CustomElevatedButton(
@@ -196,19 +176,26 @@ class _ReportFormBodyState extends State<ReportFormBody> {
               height: 48.h,
               radius: 16.r,
               text: "التالي",
-              onPressed: cubit.postSessionReportLoader
-                  ? () {}
-                  : () async {
-                      await cubit.postSessionReport(
-                        programId: widget.programId,
-                        sessionId: widget.sessionId,
-                        userId: widget.userId,
-                        context: context,
-                      );
-                    },
-              child: cubit.postSessionReportLoader
-                  ? const CircularProgressIndicator.adaptive()
-                  : null,
+              onPressed:
+                  // cubit.postSessionReportLoader
+                  //     ? () {}
+                  //     :
+                  () {
+                    if (!cubit.reportFormKey.currentState!.validate()) {
+                      return;
+                    }
+                    postAssignmentOptionModalSheet(context, cubit);
+
+                    // await cubit.postSessionReport(
+                    //   programId: widget.programId,
+                    //   sessionId: widget.sessionId,
+                    //   userId: widget.userId,
+                    //   context: context,
+                    // );
+                  },
+              // child: cubit.postSessionReportLoader
+              //     ? const CircularProgressIndicator.adaptive()
+              //     : null,
             ),
           ),
           32.ph,
@@ -267,7 +254,8 @@ Future<dynamic> postAssignmentOptionModalSheet(
                 text: "لا",
                 onPressed: () {
                   back(context);
-                  cubit.incrementStepperIndex(noAssignment: true);
+                  cubit.iWillNotAddAssignment();
+                  cubit.incrementStepperIndex();
                 },
               ),
             ],

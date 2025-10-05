@@ -14,23 +14,21 @@ class ExamBodyWidget extends StatelessWidget {
   final List<String> title;
   final List<String> subTitle;
   final List<String> state;
-  // final GetUserQuizzesEntities model;
   final double? separatorPadding;
+  final void Function (int index) onTap;
 
   const ExamBodyWidget({
     super.key,
-    // required this.model,
     required this.listLength,
     required this.title,
     required this.subTitle,
     required this.state,
-    this.separatorPadding,
+    this.separatorPadding, required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    var lang = context.loc!; // إضافة متغير lang
-    // final quizzes = model.data ?? [];
+    var lang = context.loc!;
 
     if (listLength == 0) {
       return Column(
@@ -65,7 +63,9 @@ class ExamBodyWidget extends StatelessWidget {
         return Column(
           children: [
             CustomListTile(
-              onTap: () {},
+              onTap: () {
+                onTap.call(index);
+              },
               iconContainerColor: MainColors.background,
               title: title[index],
               subTitle: subTitle[index],

@@ -12,10 +12,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class LectureAssignment extends StatelessWidget {
   final int sessionId;
-  const LectureAssignment({
-    super.key,
-    required this.sessionId,
-  });
+
+  const LectureAssignment({super.key, required this.sessionId});
 
   @override
   Widget build(BuildContext context) {
@@ -62,8 +60,9 @@ class LectureAssignment extends StatelessWidget {
                       lastDate: DateTime(2050),
                       onDateChanged: (value) {
                         var formattedDate = formatDate(value);
-                        cubit.assignmentDeadlineController.text =
-                            formattedDate.toString().substring(0, 11);
+                        cubit.assignmentDeadlineController.text = formattedDate
+                            .toString()
+                            .substring(0, 11);
                       },
                     ),
                   );
@@ -79,9 +78,7 @@ class LectureAssignment extends StatelessWidget {
                     onTap: () {},
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: SvgPicture.asset(
-                        MyImages.calender,
-                      ),
+                      child: SvgPicture.asset(MyImages.calender),
                     ),
                   ),
                 ),
@@ -95,10 +92,16 @@ class LectureAssignment extends StatelessWidget {
           builder: (context, state) => CustomElevatedButton(
             text: "التالي",
             width: 343.w,
-            onPressed: () async {
-              await cubit.postSessionAssignment(
-                sessionId: sessionId,
-              );
+            onPressed: () {
+              if (!cubit.assignmentFormKey.currentState!.validate()) {
+                return;
+              }
+              cubit.incrementStepperIndex();
+
+              // await cubit.postSessionAssignment(
+              //   sessionId: sessionId,
+              //   context: context,
+              // );
             },
             color: MainColors.primary,
             radius: 16.r,

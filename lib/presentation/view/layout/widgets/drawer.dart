@@ -72,7 +72,12 @@ class CustomDrawer extends StatelessWidget {
 
             return InkWell(
               onTap: isCurrentRoute
-                  ? null
+                  ? () {
+                      delightfulToast(
+                        message: "انت بالفعل في هذه الصفحة",
+                        context: context,
+                      );
+                    }
                   : () {
                       if (index == 2) {
                         LayoutCubit.get(
@@ -120,7 +125,12 @@ class CustomDrawer extends StatelessWidget {
 
             return InkWell(
               onTap: isCurrentRoute
-                  ? () {}
+                  ? () {
+                      delightfulToast(
+                        message: "انت بالفعل في هذه الصفحة",
+                        context: context,
+                      );
+                    }
                   : () {
                       index == 0
                           ? LayoutCubit.get(context).changeIndex(3)
@@ -165,7 +175,12 @@ class CustomDrawer extends StatelessWidget {
 
             return InkWell(
               onTap: isCurrentRoute
-                  ? null
+                  ? () {
+                      delightfulToast(
+                        message: "انت بالفعل في هذه الصفحة",
+                        context: context,
+                      );
+                    }
                   : () {
                       Navigator.pushNamed(context, targetRoute);
                     },

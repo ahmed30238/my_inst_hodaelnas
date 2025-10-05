@@ -92,6 +92,7 @@ import 'package:eazifly/domain/entities/update_question_entities.dart';
 import '../models/hosts/add_instructor_new_host_model.dart';
 import '../models/hosts/show_all_hosts_model.dart';
 import '../models/sessions/add_meeting_session_content_to_json.dart';
+import '../models/show_report_questions_model.dart';
 
 class Repository extends BaseRepository {
   BaseRemoteDataSource baseRemoteDataSource;
@@ -1007,6 +1008,28 @@ class Repository extends BaseRepository {
     try {
       final result = await baseRemoteDataSource.addSessionContentAfterSession(
         data: data,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ShowReportQuestionsModel>> showReportQuestions({
+    required String reportMakerType,
+    required String reportForType,
+    required int reportMakerId,
+    required int reportForId,
+    required int meetingSessionId,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.showReportQuestions(
+        meetingSessionId: meetingSessionId,
+        reportForId: reportForId,
+        reportForType: reportForType,
+        reportMakerId: reportMakerId,
+        reportMakerType: reportMakerType,
       );
       return Right(result);
     } on ServerException catch (e) {

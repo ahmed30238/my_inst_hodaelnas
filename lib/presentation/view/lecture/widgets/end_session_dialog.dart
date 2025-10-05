@@ -1,17 +1,21 @@
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
-import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class EndSessionDialog extends StatelessWidget {
   final int sessionId;
+  final VoidCallback onConfirmTap;
+  final String confirmationMessage;
 
-  const EndSessionDialog({super.key, required this.sessionId});
+  const EndSessionDialog({
+    super.key,
+    required this.sessionId,
+    required this.onConfirmTap,
+    required this.confirmationMessage,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,16 +29,12 @@ class EndSessionDialog extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Colors.white,
-              MainColors.primary.withValues(alpha: 0.02),
-            ],
+            colors: [Colors.white, MainColors.primary.withValues(alpha: 0.02)],
           ),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // أيقونة تحذيرية مع دائرة خلفية
             Container(
               width: 70.w,
               height: 70.h,
@@ -57,7 +57,7 @@ class EndSessionDialog extends StatelessWidget {
 
             // العنوان
             Text(
-              'تأكيد الإنهاء',
+              'تأكيد',
               style: MainTextStyle.mediumTextStyle(
                 fontSize: 20,
                 color: MainColors.primary,
@@ -69,7 +69,7 @@ class EndSessionDialog extends StatelessWidget {
 
             // النص التوضيحي
             Text(
-              'هل أنت متأكد من إنهاء المحاضرة؟\nلن تتمكن من التراجع عن هذا الإجراء',
+              confirmationMessage,
               style: MainTextStyle.mediumTextStyle(
                 fontSize: 14,
                 color: MainColors.onSurface,
@@ -118,17 +118,11 @@ class EndSessionDialog extends StatelessWidget {
                 // زر التأكيد
                 Expanded(
                   child: CustomElevatedButton(
-                    onPressed: () {
-                      context.read<HomePageCubit>().changeSessionStatus(
-                        sessionId: sessionId,
-                        status: LectureStatesEnum.ended.requestValue,
-                      );
-                      back(context);
-                    },
+                    onPressed: onConfirmTap,
                     radius: 12.r,
                     textColor: Colors.white,
                     color: MainColors.error,
-                    text: 'تأكيد الإنهاء',
+                    text: 'تأكيد',
                   ),
                 ),
               ],

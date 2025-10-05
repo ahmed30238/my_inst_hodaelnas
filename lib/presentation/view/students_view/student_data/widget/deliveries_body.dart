@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:eazifly/core/component/custom_animation.dart';
 import 'package:eazifly/core/enums/task_deliver_status.dart';
 import 'package:eazifly/core/extensions/context.dart';
@@ -18,6 +17,10 @@ class DeliveriesBodyWidget extends StatelessWidget {
   final List<String> subTitle;
   final double? separatorPadding;
   final List<bool> hasNote;
+  final Function(int index) onTap;
+  final List<String> fullMark;
+  final List<String> studentMark;
+  final List<String> state;
 
   const DeliveriesBodyWidget({
     super.key,
@@ -26,12 +29,15 @@ class DeliveriesBodyWidget extends StatelessWidget {
     required this.subTitle,
     required this.hasNote,
     this.separatorPadding,
+    required this.onTap,
+    required this.fullMark,
+    required this.studentMark,
+    required this.state,
   });
 
   @override
   Widget build(BuildContext context) {
-    var lang = context.loc!; // إضافة متغير lang
-    // التحقق من أن جميع القوائم لها نفس الطول
+    var lang = context.loc!;
     if (listLength == 0 ||
         title.isEmpty ||
         subTitle.isEmpty ||
@@ -45,10 +51,10 @@ class DeliveriesBodyWidget extends StatelessWidget {
           ),
           Center(
             child: Text(
-              lang.noDeliveries, // استخدام المتغير lang
-              style: MainTextStyle.boldTextStyle(fontSize: 16).copyWith(
-                color: MainColors.onPrimary,
-              ),
+              lang.noDeliveries,
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 16,
+              ).copyWith(color: MainColors.onPrimary),
             ),
           ),
         ],
@@ -59,7 +65,7 @@ class DeliveriesBodyWidget extends StatelessWidget {
       listLength,
       title.length,
       subTitle.length,
-      hasNote.length
+      hasNote.length,
     ].reduce((a, b) => a < b ? a : b);
 
     return ListView.separated(
@@ -71,22 +77,19 @@ class DeliveriesBodyWidget extends StatelessWidget {
           children: [
             CustomListTile(
               onTap: () {
-                log("tapped");
-                // TODO: Add navigation logic here
+                onTap.call(index);
               },
               title: title[index],
-              // التحقق من طول النص قبل استخدام substring
               subTitle: subTitle[index].length > 16
                   ? subTitle[index].substring(0, 16)
                   : subTitle[index],
               iconContainerColor: MainColors.background,
               trailing: DeliveriesBodyWidgetTrailing(
-                state: index == 0
-                    ? DeliverStatus.deliverDone
-                    : index == 1
-                    ? DeliverStatus.deliverUnderReview
-                    : DeliverStatus.notDelivered,
-                isDelivered: index == 0,
+                state: state[index],
+                isDelivered:
+                    DeliverStatus.deliverDone.requestValue == state[index],
+                fullMark: fullMark[index],
+                studentMark: studentMark[index],
               ),
               icon: MyImages.drawerSett,
             ),
@@ -95,9 +98,7 @@ class DeliveriesBodyWidget extends StatelessWidget {
         );
       },
       separatorBuilder: (context, index) {
-        return SeparatedWidget(
-          isThereNotes: hasNote[index],
-        );
+        return SeparatedWidget(isThereNotes: hasNote[index]);
       },
     );
   }

@@ -88,3 +88,12 @@ class MakeFeedBackReadErrorState extends StudentsState {
 class MakeFeedBackReadLoadingState extends StudentsState {}
 
 class FetchingDataState extends StudentsState {}
+class GetReportQuestionsLoadingState extends StudentsState {}
+
+class GetReportQuestionsErrorState extends StudentsState {
+  final String errorMessage;
+
+  GetReportQuestionsErrorState({required this.errorMessage});
+}
+
+class GetReportQuestionsSuccessState extends StudentsState {}

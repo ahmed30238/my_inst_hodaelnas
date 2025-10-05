@@ -1,4 +1,3 @@
-// import 'package:eazifly/presentation/controller/student_data_controller/student_data_state.dart';
 import 'dart:developer';
 
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
@@ -25,6 +24,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:quick_log/quick_log.dart';
 
+import '../../../domain/entities/show_report_questions_entity.dart';
+import '../../../domain/use_cases/show_report_question_usecase.dart';
+
 class StudentsCubit extends Cubit<StudentsState> {
   StudentsCubit({
     required this.getMyStudentsUsecase,
@@ -35,11 +37,11 @@ class StudentsCubit extends Cubit<StudentsState> {
     required this.getUserQuizzesUsecase,
     required this.makeFeedbackReadUsecase,
     required this.getUserReportsUsecase,
+    required this.getReportQuestionsUsecase,
   }) : super(StudentsInitial());
 
   static StudentsCubit get(BuildContext context) => BlocProvider.of(context);
 
-  // Dependencies
   final GetMyStudentsUsecase getMyStudentsUsecase;
   final ShowUserProfileUsecase showUserProfileUsecase;
   final GetUserFeedbackUsecase getUserFeedbackUsecase;
@@ -114,9 +116,9 @@ class StudentsCubit extends Cubit<StudentsState> {
 
   GetUserReportsEntity? getUserReportsEntity;
   GetUserReportsUsecase getUserReportsUsecase;
-  bool getSessionReportsLoader = false;
+  bool getUserReportsLoader = false;
   Future<void> getUserReports({required int userId}) async {
-    getSessionReportsLoader = true;
+    getUserReportsLoader = true;
     emit(GetSessionReportsLoadingState());
     var res = await getUserReportsUsecase.call(
       parameter: GetUserReportsParameters(
@@ -125,14 +127,14 @@ class StudentsCubit extends Cubit<StudentsState> {
     );
     res.fold(
       (l) {
-        getSessionReportsLoader = false;
+        getUserReportsLoader = false;
         log("left");
         emit(GetSessionReportsErrorState(errorMessage: l.message));
       },
       (r) {
         getUserReportsEntity = r;
         log("right");
-        getSessionReportsLoader = false;
+        getUserReportsLoader = false;
         emit(GetSessionReportsSuccessState());
       },
     );
@@ -290,6 +292,62 @@ class StudentsCubit extends Cubit<StudentsState> {
       },
     );
     makeFeedbackReadLoader = false;
+  }
+
+  bool getReportQuestionsLoader = false;
+  ShowReportQuestionsEntity? reportQuestionsEntity;
+  ShowReportQuestionsUsecase getReportQuestionsUsecase;
+
+  Future<void> getReportQuestions({required int index}) async {
+    log(
+      "this is report maker ${int.tryParse(getUserReportsEntity?.data?[index].reportMakerId ?? "") ?? 0}",
+    );
+    log(
+      "this is report for ${getUserReportsEntity?.data?[index].reportForId ?? "0"}",
+    );
+    getReportQuestionsLoader = true;
+    emit(GetReportQuestionsLoadingState());
+
+    final result = await getReportQuestionsUsecase.call(
+      parameter: GetQuizQuestionsParameters(
+        meetingSessionId:
+        int.tryParse(
+          getUserReportsEntity?.data?[index].meetingSessionId ?? "0",
+        ) ??
+            0,
+        reportForId:
+        int.tryParse(
+          getUserReportsEntity?.data?[index].reportForId ?? "0",
+        ) ??
+            0,
+        reportForType: getUserReportsEntity?.data?[index].reportForType ?? "",
+        reportMakerId:
+        int.tryParse(
+          getUserReportsEntity?.data?[index].reportMakerId ?? "",
+        ) ??
+            -1,
+        reportMakerType:
+        getUserReportsEntity?.data?[index].reportMakerType ?? "",
+      ),
+    );
+
+    result.fold(
+          (failure) {
+        getReportQuestionsLoader = false;
+        emit(GetReportQuestionsErrorState(errorMessage: failure.message));
+      },
+          (data) {
+        getReportQuestionsLoader = false;
+        reportQuestionsEntity = data;
+        log("${data.data?.first.program}");
+        log(
+          "${int.tryParse(getUserReportsEntity?.data?[index].reportMakerId ?? "") ?? 0}",
+        );
+        log(getUserReportsEntity?.data?[index].reportForId ?? "0");
+
+        emit(GetReportQuestionsSuccessState());
+      },
+    );
   }
 
   @override

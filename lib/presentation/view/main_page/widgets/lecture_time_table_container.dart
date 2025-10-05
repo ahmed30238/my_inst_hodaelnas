@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
@@ -46,19 +47,20 @@ class LectureTimeTableContainer extends StatelessWidget {
             height: 98.h,
             width: 3.w,
             color: changeLectureTypeCases(
-                    model.data![itemCount].status?.key ?? "",
-                    model.data![itemCount].status?.label ?? "")
-                .lineColor,
+              model.data![itemCount].status?.key ?? "",
+              model.data![itemCount].status?.label ?? "",
+            ).lineColor,
           ),
           Container(
-            height:
-                model.data![itemCount].status?.key == "started" ? 114.h : 98.h,
+            height: model.data![itemCount].status?.key == "started"
+                ? 114.h
+                : 98.h,
             width: 305.w,
             decoration: BoxDecoration(
               color: changeLectureTypeCases(
-                      model.data![itemCount].status?.key ?? "",
-                      model.data![itemCount].status?.key ?? "")
-                  .containerColor,
+                model.data![itemCount].status?.key ?? "",
+                model.data![itemCount].status?.key ?? "",
+              ).containerColor,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(10.r),
                 bottomLeft: Radius.circular(10.r),
@@ -72,17 +74,22 @@ class LectureTimeTableContainer extends StatelessWidget {
                   statusLabel: model.data?[itemCount].status?.label ?? "",
                   onButtonTap: () {
                     var state = model.data?[itemCount].status?.key ?? "";
-                    if (state == "started") {
+                    if (state == LectureStatesEnum.started.requestValue) {
                       openUrl(model.data?[itemCount].meetingUrl ?? "");
-                    } else if (state == "ended") {
-                      Navigator.pushNamed(context, RoutePaths.lectureReportView,
-                          arguments: {
-                            "programId": int.tryParse(
-                                model.data?[itemCount].programId ?? "0"),
-                            "sessionId": model.data?[itemCount].id ?? 0,
-                            "userId": model.data?[itemCount].users?.first.id ??
-                                0, // TODO
-                          });
+                    } else if (state == LectureStatesEnum.ended.requestValue) {
+                      Navigator.pushNamed(
+                        context,
+                        RoutePaths.lectureReportView,
+                        arguments: {
+                          "programId": int.tryParse(
+                            model.data?[itemCount].programId ?? "0",
+                          ),
+                          "sessionId": model.data?[itemCount].id ?? 0,
+                          "userId":
+                              model.data?[itemCount].users?.first.id ??
+                              0, // TODO
+                        },
+                      );
                     } else {
                       log("tapped");
                     }
@@ -157,7 +164,7 @@ class LectureTimeTableContainer extends StatelessWidget {
                                   ),
                                   3.pw,
                                   Text(
-                                    "${model.data?[0].users?.length ?? 0}",
+                                    "${model.data?[itemCount].users?.length ?? 0}",
                                     style: MainTextStyle.boldTextStyle(
                                       fontSize: 16,
                                       color: MainColors.secondaryDark,

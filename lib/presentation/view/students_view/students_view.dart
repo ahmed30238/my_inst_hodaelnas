@@ -48,7 +48,7 @@ class _StudentsViewState extends State<StudentsView>
 
   @override
   Widget build(BuildContext context) {
-    var lang = context.loc!; // إضافة متغير lang
+    var lang = context.loc!;
     var cubit = StudentsCubit.get(context);
 
     return Scaffold(
@@ -56,7 +56,7 @@ class _StudentsViewState extends State<StudentsView>
       drawer: const CustomDrawer(),
       appBar: MainAppBar(
         rightNoification: false,
-        leadingTitle: lang.students, // استخدام المتغير lang
+        leadingTitle: lang.students,
         onDrawerTap: () => _scaffoldKey.currentState!.openDrawer(),
         customactions: [
           InkWell(
@@ -91,7 +91,7 @@ class _StudentsViewState extends State<StudentsView>
                   ),
                   16.ph,
                   Text(
-                    lang.dataLoadError, // استخدام المتغير lang
+                    lang.dataLoadError,
                     style: TextStyle(fontSize: 16.sp),
                   ),
                   8.ph,
@@ -106,7 +106,7 @@ class _StudentsViewState extends State<StudentsView>
                   24.ph,
                   ElevatedButton(
                     onPressed: () => cubit.getMyStudents(context),
-                    child: Text(lang.retry), // استخدام المتغير lang
+                    child: Text(lang.retry),
                   ),
                 ],
               ),
@@ -127,7 +127,7 @@ class _StudentsViewState extends State<StudentsView>
               children: [
                 Center(
                   child: NoDataAnimatedImageWidget(
-                    message: lang.noRegisteredStudents, // استخدام المتغير lang
+                    message: lang.noRegisteredStudents,
                   ),
                 ),
               ],
@@ -140,7 +140,7 @@ class _StudentsViewState extends State<StudentsView>
               15.ph,
               CustomTextFormField(
                 controller: _searchController,
-                hintText: lang.searchHint, // استخدام المتغير lang
+                hintText: lang.searchHint,
                 prefixIconWidget: const PrefixSearchFormField(),
                 suffixIconWidget: const SuffixMenuFormField(),
                 onChanged: (value) {
@@ -167,7 +167,7 @@ class _StudentsViewState extends State<StudentsView>
                       image: student?.image ?? "",
                       name:
                       "${student?.firstName ?? ''} ${student?.lastName ?? ''}",
-                      age: "${student?.age} ${lang.year}", // استخدام المتغير lang
+                      age: "${student?.age} ${lang.year}",
                       nextAppointment: nextSession != null
                           ? "${nextSession.year}-${nextSession.month.toString().padLeft(2, '0')}-${nextSession.day.toString().padLeft(2, '0')}"
                           : "—",

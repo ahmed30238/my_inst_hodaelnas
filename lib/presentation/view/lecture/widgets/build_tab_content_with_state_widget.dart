@@ -1,149 +1,168 @@
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
+import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/tabs_view_list.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/assignments_shimmer.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/exam_body_shimmer.dart';
 import 'package:flutter/material.dart' hide Badge;
-Widget buildTabContentWithState(int tabIndex,LectureCubit cubit,BuildContext context,String sessionId) {
-  // التحقق من حالة التحميل لكل تاب
+
+Widget buildTabContentWithState(
+  int tabIndex,
+  LectureCubit cubit,
+  BuildContext context,
+  String sessionId,
+  StudentsCubit studentCubit,
+  int userId,
+) {
   switch (tabIndex) {
-    case 0: // تاب الإحصائيات
+    case 0:
       if (cubit.getSessionContentUsingSessionIdLoader) {
         return const ExamBodyShimmerList();
       }
       return tabsView(
+        userId: userId,
+        studentCubit: studentCubit,
         sessionId: sessionId,
         cubit: cubit,
         context: context,
         isReadNote: cubit.isReadNote,
         getProgramQuizzesUsingProgramIdEntities:
-        cubit.getProgramQuizzesUsingProgramIdEntities,
+            cubit.getProgramQuizzesUsingProgramIdEntities,
         getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
         getSessionContentUsingSessionIdEntity:
-        cubit.getSessionContentUsingSessionIdEntity,
+            cubit.getSessionContentUsingSessionIdEntity,
         getSessionReportsEntity: cubit.getSessionReportsEntity,
         getSessionsUsingProgramIdEntities:
-        cubit.getSessionsUsingProgramIdEntities,
+            cubit.getSessionsUsingProgramIdEntities,
         getUserFeedbackEntities: cubit.getUserFeedbackEntities,
       )[tabIndex];
 
-    case 1: // تاب المواعيد هتيجي من البرامج
+    case 1:
       if (cubit.getSessionsUsingProgramIdLoader) {
         return const LectureTimeTableShimmer();
       }
       return tabsView(
+        userId: userId,
+        studentCubit: studentCubit,
         sessionId: sessionId,
         cubit: cubit,
         context: context,
         isReadNote: cubit.isReadNote,
         getProgramQuizzesUsingProgramIdEntities:
-        cubit.getProgramQuizzesUsingProgramIdEntities,
+            cubit.getProgramQuizzesUsingProgramIdEntities,
         getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
         getSessionContentUsingSessionIdEntity:
-        cubit.getSessionContentUsingSessionIdEntity,
+            cubit.getSessionContentUsingSessionIdEntity,
         getSessionReportsEntity: cubit.getSessionReportsEntity,
         getSessionsUsingProgramIdEntities:
-        cubit.getSessionsUsingProgramIdEntities,
+            cubit.getSessionsUsingProgramIdEntities,
         getUserFeedbackEntities: cubit.getUserFeedbackEntities,
       )[tabIndex];
-  // return tabsView(
-  // sessionId: sessionId,
-  // cubit: cubit,context: context,isReadNote: cubit.isReadNote,getProgramQuizzesUsingProgramIdEntities: cubit.getProgramQuizzesUsingProgramIdEntities,getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,getSessionContentUsingSessionIdEntity: cubit.getSessionContentUsingSessionIdEntity,getSessionReportsEntity: cubit.getSessionReportsEntity,getSessionsUsingProgramIdEntities: cubit.getSessionsUsingProgramIdEntities,getUserFeedbackEntities: cubit.getUserFeedbackEntities,)[tabIndex];
 
-    case 2: // تاب الامتحانات من البرامج
+    case 2:
       if (cubit.getProgramQuizzesUsingProgramIdLoader) {
         return const ExamBodyShimmerList();
       }
       return tabsView(
+        userId: userId,
+        studentCubit: studentCubit,
         sessionId: sessionId,
         cubit: cubit,
         context: context,
         isReadNote: cubit.isReadNote,
         getProgramQuizzesUsingProgramIdEntities:
-        cubit.getProgramQuizzesUsingProgramIdEntities,
+            cubit.getProgramQuizzesUsingProgramIdEntities,
         getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
         getSessionContentUsingSessionIdEntity:
-        cubit.getSessionContentUsingSessionIdEntity,
+            cubit.getSessionContentUsingSessionIdEntity,
         getSessionReportsEntity: cubit.getSessionReportsEntity,
         getSessionsUsingProgramIdEntities:
-        cubit.getSessionsUsingProgramIdEntities,
+            cubit.getSessionsUsingProgramIdEntities,
         getUserFeedbackEntities: cubit.getUserFeedbackEntities,
       )[tabIndex];
 
-    case 3: // تاب التسليمات موجودة
+    case 3:
       if (cubit.getSessionAssignmentsLoader) {
         return const AssignmentsShimmerList();
       }
       return tabsView(
+        userId: userId,
+        studentCubit: studentCubit,
         sessionId: sessionId,
         cubit: cubit,
         context: context,
         isReadNote: cubit.isReadNote,
         getProgramQuizzesUsingProgramIdEntities:
-        cubit.getProgramQuizzesUsingProgramIdEntities,
+            cubit.getProgramQuizzesUsingProgramIdEntities,
         getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
         getSessionContentUsingSessionIdEntity:
-        cubit.getSessionContentUsingSessionIdEntity,
+            cubit.getSessionContentUsingSessionIdEntity,
         getSessionReportsEntity: cubit.getSessionReportsEntity,
         getSessionsUsingProgramIdEntities:
-        cubit.getSessionsUsingProgramIdEntities,
+            cubit.getSessionsUsingProgramIdEntities,
         getUserFeedbackEntities: cubit.getUserFeedbackEntities,
       )[tabIndex];
 
-    case 4: // تاب التقارير موجوة
+    case 4:
       if (cubit.getSessionReportsLoader) {
         return const ExamBodyShimmerList();
       }
       return tabsView(
+        userId: userId,
+        studentCubit: studentCubit,
         sessionId: sessionId,
         cubit: cubit,
         context: context,
         isReadNote: cubit.isReadNote,
         getProgramQuizzesUsingProgramIdEntities:
-        cubit.getProgramQuizzesUsingProgramIdEntities,
+            cubit.getProgramQuizzesUsingProgramIdEntities,
         getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
         getSessionContentUsingSessionIdEntity:
-        cubit.getSessionContentUsingSessionIdEntity,
+            cubit.getSessionContentUsingSessionIdEntity,
         getSessionReportsEntity: cubit.getSessionReportsEntity,
         getSessionsUsingProgramIdEntities:
-        cubit.getSessionsUsingProgramIdEntities,
+            cubit.getSessionsUsingProgramIdEntities,
         getUserFeedbackEntities: cubit.getUserFeedbackEntities,
       )[tabIndex];
 
-    case 5: // تاب الملاحظات من الطلاب
+    case 5:
       if (cubit.getFeedbackLoader) {
         return const ExamBodyShimmerList();
       }
       return tabsView(
+        userId: userId,
+        studentCubit: studentCubit,
         sessionId: sessionId,
         cubit: cubit,
         context: context,
         isReadNote: cubit.isReadNote,
         getProgramQuizzesUsingProgramIdEntities:
-        cubit.getProgramQuizzesUsingProgramIdEntities,
+            cubit.getProgramQuizzesUsingProgramIdEntities,
         getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
         getSessionContentUsingSessionIdEntity:
-        cubit.getSessionContentUsingSessionIdEntity,
+            cubit.getSessionContentUsingSessionIdEntity,
         getSessionReportsEntity: cubit.getSessionReportsEntity,
         getSessionsUsingProgramIdEntities:
-        cubit.getSessionsUsingProgramIdEntities,
+            cubit.getSessionsUsingProgramIdEntities,
         getUserFeedbackEntities: cubit.getUserFeedbackEntities,
       )[tabIndex];
 
     default:
       return tabsView(
+        userId: userId,
+        studentCubit: studentCubit,
         sessionId: sessionId,
         cubit: cubit,
         context: context,
         isReadNote: cubit.isReadNote,
         getProgramQuizzesUsingProgramIdEntities:
-        cubit.getProgramQuizzesUsingProgramIdEntities,
+            cubit.getProgramQuizzesUsingProgramIdEntities,
         getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
         getSessionContentUsingSessionIdEntity:
-        cubit.getSessionContentUsingSessionIdEntity,
+            cubit.getSessionContentUsingSessionIdEntity,
         getSessionReportsEntity: cubit.getSessionReportsEntity,
         getSessionsUsingProgramIdEntities:
-        cubit.getSessionsUsingProgramIdEntities,
+            cubit.getSessionsUsingProgramIdEntities,
         getUserFeedbackEntities: cubit.getUserFeedbackEntities,
       )[tabIndex];
   }
