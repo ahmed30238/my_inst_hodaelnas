@@ -22,10 +22,12 @@ class CancelSessionBottomSheetWidget extends StatefulWidget {
   final int sessionId;
 
   @override
-  State<CancelSessionBottomSheetWidget> createState() => _CancelSessionBottomSheetWidgetState();
+  State<CancelSessionBottomSheetWidget> createState() =>
+      _CancelSessionBottomSheetWidgetState();
 }
 
-class _CancelSessionBottomSheetWidgetState extends State<CancelSessionBottomSheetWidget> {
+class _CancelSessionBottomSheetWidgetState
+    extends State<CancelSessionBottomSheetWidget> {
   @override
   Widget build(BuildContext context) {
     final lang = context.loc!;
@@ -37,34 +39,29 @@ class _CancelSessionBottomSheetWidgetState extends State<CancelSessionBottomShee
           24.ph,
           Text(
             lang.whatCancelReason,
-            style: MainTextStyle.boldTextStyle(
-              fontSize: 14,
-            ),
+            style: MainTextStyle.boldTextStyle(fontSize: 14),
           ),
           20.ph,
           Expanded(
             child: BlocBuilder(
               bloc: widget.cubit,
               builder: (context, state) => ListView.separated(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 16.w,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
                 itemBuilder: (context, index) {
                   var reason =
                       widget.cubit.getCancelSessionReasonEntities?.data?[index];
                   return CancelReasonItem(
                     isSelected: index == widget.cubit.cancelReasonIndex,
                     onTap: () {
-                      widget.cubit.changeCancelReasonIndex(
-                        index,
-                      );
+                      widget.cubit.changeCancelReasonIndex(index);
                     },
                     reason: reason?.title ?? "",
                   );
                 },
                 separatorBuilder: (context, index) => 16.ph,
                 itemCount:
-                    widget.cubit.getCancelSessionReasonEntities?.data?.length ?? -1,
+                    widget.cubit.getCancelSessionReasonEntities?.data?.length ??
+                    -1,
               ),
             ),
           ),
@@ -76,13 +73,14 @@ class _CancelSessionBottomSheetWidgetState extends State<CancelSessionBottomShee
               onPressed: widget.cubit.postCancelSessionLoader
                   ? () {}
                   : () async {
-                      await widget.cubit.postCancelSession(widget.sessionId, context).then(
-                        (value) {
-                          if (mounted) {
+                      await widget.cubit
+                          .postCancelSession(widget.sessionId, context)
+                          .then((value) {
+                            if (!context.mounted) {
+                              return;
+                            }
                             back(context);
-                          }
-                        },
-                      );
+                          });
                     },
               color: MainColors.primary,
               width: 343.w,

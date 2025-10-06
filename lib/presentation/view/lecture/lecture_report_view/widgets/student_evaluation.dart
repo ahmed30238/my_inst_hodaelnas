@@ -101,6 +101,15 @@ class StudentEvaluation extends StatelessWidget {
                       );
 
                       if (cubit.noAssignment) {
+                        if (!isLoading) {
+                          if (context.mounted) {
+                            Navigator.pushReplacementNamed(
+                              context,
+                              arguments: sessionId,
+                              RoutePaths.lectureView,
+                            );
+                          }
+                        }
                         return;
                       } else {
                         if (context.mounted) {
@@ -110,12 +119,14 @@ class StudentEvaluation extends StatelessWidget {
                           );
                         }
                       }
-                      if (!isLoading && context.mounted) {
-                        Navigator.pushReplacementNamed(
-                          context,
-                          arguments: sessionId,
-                          RoutePaths.lectureView,
-                        );
+                      if (!isLoading) {
+                        if (context.mounted) {
+                          Navigator.pushReplacementNamed(
+                            context,
+                            arguments: sessionId,
+                            RoutePaths.lectureView,
+                          );
+                        }
                       }
                     },
               child: isLoading

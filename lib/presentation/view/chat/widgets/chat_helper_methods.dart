@@ -37,9 +37,15 @@ Future<void> handleChatTap(
         );
       }
     } else {
+      if (!context.mounted) {
+        return;
+      }
       showErrorSnackBar("فشل في إنشاء المحادثة", context);
     }
   } catch (e) {
+    if (!context.mounted) {
+      return;
+    }
     log("Error in chat tap: $e");
     showErrorSnackBar("حدث خطأ أثناء فتح المحادثة", context);
   }

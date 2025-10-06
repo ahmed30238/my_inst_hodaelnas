@@ -80,7 +80,6 @@ Widget buildClientsTab(ChatsCubit cubit, BuildContext context) {
         },
         child: ListView.separated(
           physics: const BouncingScrollPhysics(),
-          // تحسين الأداء للقوائم الطويلة
           cacheExtent: 500.0,
           itemCount: clients.length,
           separatorBuilder: (context, index) => const SeparatorWidget(),
@@ -98,6 +97,7 @@ Widget buildClientsTab(ChatsCubit cubit, BuildContext context) {
                   cubit: cubit,
                   onTap: (user, userChatId) {
                     final int chatId = client.id ?? 0;
+                    cubit.clearCurrentStudent();
                     cubit.fillCurrentGroupChatId(chatId.toString());
                     // cubit.fillCurrentClient(index);
                     cubit.hasMore = true;

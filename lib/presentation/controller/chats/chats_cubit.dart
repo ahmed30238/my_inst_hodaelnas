@@ -411,13 +411,26 @@ class ChatsCubit extends Cubit<ChatsState> {
   // filled when the user click on the student item in the chat screen
   GetOldChatsParticipantModel? currentStudent;
 
-  void fillCurrentStudent(int chatId) {
+  void clearCurrentStudent() {
+    currentStudent = null;
+  }
+
+  void fillCurrentStudent(
+    int chatId, {
+    String? name,
+    String? image,
+    String? id,
+    String? type,
+  }) {
+    if (getOldChatsEntities == null) {}
     final chat = getOldChatsEntities?.data?.firstWhere(
       (element) => element.id == chatId && element.type == "private",
       orElse: () => GetOldChatsDatumModel(),
     );
 
-    if (chat != null) {
+    if (chat != null &&
+        chat.participant2 != null &&
+        chat.participant1 != null) {
       if (chat.participant1?.type == ChatParticipantEnum.user.title) {
         currentStudent = chat.participant1;
       } else {
@@ -428,6 +441,13 @@ class ChatsCubit extends Cubit<ChatsState> {
       log("chatId is $chatId");
       log("chat type is ${chat.type}");
     } else {
+      currentStudent = GetOldChatsParticipantModel.fromJson({
+        "image": image,
+        "name": name,
+        "id": id,
+        "type": type,
+      });
+
       log("No private chat found with id $chatId");
     }
   }

@@ -20,6 +20,7 @@ class NotificationConstants {
       'This channel is used for important notifications.';
   static const String androidIcon = '@mipmap/ic_launcher';
   static const String chatNotificationType = 'chat';
+  static const String reportNotificationType = 'report';
   static const String chatIdKey = 'chat_id';
   static const String typeKey = 'type';
 }
@@ -44,7 +45,7 @@ class NotificationService {
 
   // Private fields
   final FlutterLocalNotificationsPlugin _localNotifications =
-  FlutterLocalNotificationsPlugin();
+      FlutterLocalNotificationsPlugin();
   bool _isFlutterLocalNotificationsInitialized = false;
   late FirebaseMessaging _messaging;
 
@@ -168,6 +169,8 @@ class NotificationService {
   void _handleBackgroundMessage(RemoteMessage message) {
     if (_isChatNotification(message)) {
       _navigateToChatScreen(message);
+    } else if (_isReportNotification(message)) {
+      // _navigateToCrateReportScreen(message);
     }
   }
 
@@ -187,8 +190,8 @@ class NotificationService {
 
     await _localNotifications
         .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-    >()
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.createNotificationChannel(channel);
   }
 
@@ -211,16 +214,16 @@ class NotificationService {
   }
 
   bool _shouldShowNotification(
-      RemoteNotification? notification,
-      AndroidNotification? android,
-      ) {
+    RemoteNotification? notification,
+    AndroidNotification? android,
+  ) {
     return notification != null && android != null;
   }
 
   Future<void> _displayLocalNotification(
-      RemoteNotification notification,
-      RemoteMessage message,
-      ) async {
+    RemoteNotification notification,
+    RemoteMessage message,
+  ) async {
     await _localNotifications.show(
       notification.hashCode,
       notification.title,
@@ -236,7 +239,7 @@ class NotificationService {
         NotificationConstants.highImportanceChannelId,
         NotificationConstants.highImportanceChannelName,
         channelDescription:
-        NotificationConstants.highImportanceChannelDescription,
+            NotificationConstants.highImportanceChannelDescription,
         importance: Importance.high,
         priority: Priority.high,
         icon: NotificationConstants.androidIcon,
@@ -287,6 +290,11 @@ class NotificationService {
         NotificationConstants.chatNotificationType;
   }
 
+  bool _isReportNotification(RemoteMessage message) {
+    return message.data[NotificationConstants.typeKey] ==
+        NotificationConstants.reportNotificationType;
+  }
+
   bool _areNotificationsEnabled(NotificationSettings settings) {
     return settings.authorizationStatus == AuthorizationStatus.authorized ||
         settings.authorizationStatus == AuthorizationStatus.provisional;
@@ -300,7 +308,9 @@ class NotificationService {
   }
 
   void _handlePendingNotification() {
-    if (_pendingNotification != null && _chatsCubit != null && navKey.currentState != null) {
+    if (_pendingNotification != null &&
+        _chatsCubit != null &&
+        navKey.currentState != null) {
       log("Processing pending notification");
       _handleBackgroundMessage(_pendingNotification!);
       _pendingNotification = null;
@@ -333,6 +343,24 @@ class NotificationService {
       arguments: {"chatId": chatId},
     );
   }
+
+  // void _navigateToCreateReportScreen(RemoteMessage message) {
+  //   final String chatId = message.data[NotificationConstants.chatIdKey];
+  //   log("from firebase service chat id is => $chatId");
+  //
+  //   if (navKey.currentState == null) {
+  //     log("Navigation key not ready yet, storing notification");
+  //     _pendingNotification = message;
+  //     return;
+  //   }
+  //
+  //   log("navigating to chat screen");
+  //   _chatsCubit?.fillCurrentStudent(int.tryParse(chatId) ?? 0);
+  //   navKey.currentState?.pushNamed(
+  //     RoutePaths.dmViewPath,
+  //     arguments: {"chatId": chatId},
+  //   );
+  // }
 
   void checkPendingNotifications() {
     _handlePendingNotification();

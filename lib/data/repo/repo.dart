@@ -389,8 +389,8 @@ class Repository extends BaseRepository {
   Future<Either<Failure, PostCancelSessionEntities>> postCancelSession({
     required PostCancelSessionToJson data,
   }) async {
-    final result = await baseRemoteDataSource.postCancelSession(data: data);
     try {
+      final result = await baseRemoteDataSource.postCancelSession(data: data);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

@@ -1,5 +1,6 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
@@ -37,6 +38,7 @@ class _LectureReportDetailsViewState extends State<LectureReportDetailsView> {
         leadingText: "بيانات الطالب",
         leadingCustomWidth: 120.w,
         isCenterTitle: true,
+        onLeadinTap: ()=> back(context),
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),

@@ -1,3 +1,4 @@
+import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:flutter/material.dart';
 
 
@@ -116,10 +117,10 @@ class _SessionContentPageState extends State<SessionContentPage> {
                                 padding: const EdgeInsets.all(14),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
-                                  borderRadius: BorderRadius.circular(10),
+                                  borderRadius: 10.cr,
                                   boxShadow: [
                                     BoxShadow(
-                                      color: Colors.black.withOpacity(0.08),
+                                      color: Colors.black.withValues(alpha: 0.08),
                                       blurRadius: 6,
                                       offset: const Offset(0, 2),
                                     ),

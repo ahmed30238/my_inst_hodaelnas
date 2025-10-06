@@ -41,7 +41,7 @@ class VisaCardWidgt extends StatelessWidget {
                 colors: [
                   MainColors.onPrimary,
                   MainColors.onPrimary,
-                  MainColors.background.withOpacity(.2),
+                  MainColors.background.withValues(alpha: .2),
                 ],
                 begin: Alignment.center,
                 end: Alignment.bottomLeft,

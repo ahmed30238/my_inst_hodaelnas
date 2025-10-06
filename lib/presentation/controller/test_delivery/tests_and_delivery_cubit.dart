@@ -71,14 +71,15 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
       _downloadingProgress[fileUrl] = 1.0;
       emit(DownLoadPdfSuccessState());
       if (context.mounted) {
-        return;
+        await _openDownloadedFile(filePath: filePath, context: context);
       }
-      await _openDownloadedFile(filePath: filePath, context: context);
     } catch (e) {
       _isDownloading[fileUrl] = false;
       _downloadingProgress.remove(fileUrl);
       emit(DownLoadPdfErrorState());
-      delightfulToast(message: 'فشل في تحميل الملف: $e', context: context);
+      if (context.mounted) {
+        delightfulToast(message: 'فشل في تحميل الملف: $e', context: context);
+      }
     }
   }
 
@@ -89,13 +90,15 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
     try {
       final result = await OpenFile.open(filePath);
       if (result.type != ResultType.done) {
-        delightfulToast(
-          message: 'لا يوجد تطبيق مناسب لفتح هذا الملف',
-          context: context,
-        );
+        if (context.mounted) {
+          delightfulToast(
+            message: 'لا يوجد تطبيق مناسب لفتح هذا الملف',
+            context: context,
+          );
+        }
       }
     } catch (e) {
-      if (context.mounted) {
+      if (!context.mounted) {
         return;
       }
       delightfulToast(message: 'فشل في فتح الملف: $e', context: context);
@@ -130,7 +133,9 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
           delightfulToast(context: context, message: "نوع الملف غير مدعوم");
       }
     } catch (e) {
-      delightfulToast(message: 'حدث خطأ في فتح الملف: $e', context: context);
+      if (context.mounted) {
+        delightfulToast(message: 'حدث خطأ في فتح الملف: $e', context: context);
+      }
     }
   }
 
@@ -202,13 +207,14 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
   bool isLoadingMore = false;
   List<GetHomeQuizzesDatumModel> allQuizzes = [];
 
-
   void getHomeQuizzes({int page = 1, bool isLoadMore = false}) async {
     log("🔄 Starting getHomeQuizzes - page: $page, isLoadMore: $isLoadMore");
 
     if (isLoadMore) {
       if (isLoadingMore || !hasMoreData) {
-        log("❌ Blocking load more - isLoadingMore: $isLoadingMore, hasMoreData: $hasMoreData");
+        log(
+          "❌ Blocking load more - isLoadingMore: $isLoadingMore, hasMoreData: $hasMoreData",
+        );
         return;
       }
       isLoadingMore = true;
@@ -224,14 +230,11 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
     }
 
     var res = await getHomeQuizzesUsecase.call(
-      parameter: HomeQuizzesParameter(
-        currentPage: page,
-        perPage: 10,
-      ),
+      parameter: HomeQuizzesParameter(currentPage: page, perPage: 10),
     );
 
     res.fold(
-          (l) {
+      (l) {
         log("❌ API Error: ${l.message}");
         if (isLoadMore) {
           isLoadingMore = false;
@@ -241,9 +244,11 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
           emit(GetHomeQuizzesErrorState(errorMessage: l.message));
         }
       },
-          (r) {
+      (r) {
         log("✅ API Success - received ${r.data?.length ?? 0} items");
-        log("📊 Meta: currentPage=${r.meta?.currentPage}, lastPage=${r.meta?.lastPage}");
+        log(
+          "📊 Meta: currentPage=${r.meta?.currentPage}, lastPage=${r.meta?.lastPage}",
+        );
 
         if (isLoadMore) {
           isLoadingMore = false;
@@ -252,11 +257,14 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
           // int oldLength = allQuizzes.length;
           if (r.data != null && r.data!.isNotEmpty) {
             allQuizzes.addAll(r.data!);
-            log("📈 Added ${r.data!.length} items. Total: ${allQuizzes.length}");
+            log(
+              "📈 Added ${r.data!.length} items. Total: ${allQuizzes.length}",
+            );
           }
 
           // فحص إذا كانت هناك بيانات أخرى
-          bool isLastPage = (r.meta?.currentPage ?? 0) >= (r.meta?.lastPage ?? 0);
+          bool isLastPage =
+              (r.meta?.currentPage ?? 0) >= (r.meta?.lastPage ?? 0);
           bool noNewData = r.data == null || r.data!.isEmpty;
 
           if (isLastPage || noNewData) {
@@ -271,7 +279,8 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
           allQuizzes = List.from(r.data ?? []);
           log("🆕 Initial load: ${allQuizzes.length} items");
 
-          bool isLastPage = (r.meta?.currentPage ?? 0) >= (r.meta?.lastPage ?? 0);
+          bool isLastPage =
+              (r.meta?.currentPage ?? 0) >= (r.meta?.lastPage ?? 0);
           if (isLastPage) {
             hasMoreData = false;
             log("🚫 First load is also last page");
@@ -287,13 +296,17 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
   }
 
   void loadMoreQuizzes() {
-    log("🔃 loadMoreQuizzes called - hasMoreData: $hasMoreData, isLoadingMore: $isLoadingMore");
+    log(
+      "🔃 loadMoreQuizzes called - hasMoreData: $hasMoreData, isLoadingMore: $isLoadingMore",
+    );
     if (hasMoreData && !isLoadingMore) {
       int nextPage = currentPage + 1;
       log("📄 Loading page: $nextPage");
       getHomeQuizzes(page: nextPage, isLoadMore: true);
     } else {
-      log("⚠️ Skipping loadMore - hasMoreData: $hasMoreData, isLoadingMore: $isLoadingMore");
+      log(
+        "⚠️ Skipping loadMore - hasMoreData: $hasMoreData, isLoadingMore: $isLoadingMore",
+      );
     }
   }
 
@@ -306,7 +319,10 @@ class TestsAndDeliveryCubit extends Cubit<TestsAndDeliveryState> {
   GetQuizUsecase getQuizUsecase;
   bool quizLoader = false;
 
-  Future<void> getQuiz({required int quizId,required BuildContext context}) async {
+  Future<void> getQuiz({
+    required int quizId,
+    required BuildContext context,
+  }) async {
     quizLoader = true;
     emit(GetQuizLoadingState());
     var res = await getQuizUsecase.call(

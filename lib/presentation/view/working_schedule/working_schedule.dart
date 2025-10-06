@@ -76,6 +76,9 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
     Future.delayed(
       const Duration(milliseconds: 500),
           () async {
+            if (!context.mounted) {
+              return;
+            }
         await cubit.getAvailability(context);
       },
     );
@@ -98,6 +101,9 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
             ).then(
                   (value) {
                 if (value == 'تم_الحفظ') {
+                  if (!context.mounted) {
+                    return;
+                  }
                   refreshData(context);
                 } else {
                   log("empty");

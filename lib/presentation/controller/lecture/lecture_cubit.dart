@@ -193,7 +193,7 @@ class LectureCubit extends Cubit<LectureState> {
   GetCancelSessionReasonUsecase getCancelSessionReasonUsecase;
   GetCancelSessionReasonEntities? getCancelSessionReasonEntities;
 
-  void getCancelSessionReason() async {
+  Future<void> getCancelSessionReason() async {
     emit(GetProgramQuestionsLoadingState());
     var res = await getCancelSessionReasonUsecase.call(
       parameter: NoParameter(),
@@ -291,10 +291,7 @@ class LectureCubit extends Cubit<LectureState> {
       (l) {
         log("cancel session error");
         cancelReasonIndex = -1;
-        delightfulToast(
-          message: "فشل ارسال الطلب برجاء المحاولة في وقت لاحق",
-          context: context,
-        );
+        delightfulToast(message: l.message, context: context);
         postCancelSessionLoader = false;
         emit(GetProgramQuestionsErrorState(errorMessage: l.message));
       },
@@ -302,8 +299,12 @@ class LectureCubit extends Cubit<LectureState> {
         postCancelSessionEntities = r;
         postCancelSessionLoader = false;
         cancelReasonIndex = -1;
+        if (r.status == 422) {
+          delightfulToast(message: r.message ?? "", context: context);
+        } else {
+          delightfulToast(message: "تم ارسال الطلب بنجاح", context: context);
+        }
         emit(GetProgramQuestionsSuccessState());
-        delightfulToast(message: "تم ارسال الطلب بنجاح", context: context);
       },
     );
   }

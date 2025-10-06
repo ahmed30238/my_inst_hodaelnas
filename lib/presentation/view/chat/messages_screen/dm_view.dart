@@ -54,7 +54,7 @@ class _DmViewState extends State<DmView> {
               isCenterTitle: true,
               mainTitle: "",
               leadingText: "الرسائل",
-              dmTitle: cubit.controller?.index == 0
+              dmTitle: cubit.currentStudent != null
                   ? "${cubit.currentStudent?.name}"
                   : "ادارة التطبيق",
               dmImageUrl: cubit.currentStudent?.image,

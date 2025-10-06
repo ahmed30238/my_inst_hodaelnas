@@ -30,9 +30,9 @@ TimeTableModel changeLectureTypeCases(String state, String label) {
     case "finished":
       return TimeTableModel(
         buttonText: label,
-        lineColor: MainColors.onError,
-        containerColor: MainColors.error,
-        buttonColor: MainColors.onError,
+        lineColor: MainColors.error,
+        containerColor: MainColors.onError,
+        buttonColor: MainColors.error,
       );
     case "started":
       return TimeTableModel(

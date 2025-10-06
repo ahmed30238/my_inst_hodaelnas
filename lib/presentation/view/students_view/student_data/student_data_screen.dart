@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
@@ -13,7 +11,6 @@ import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
@@ -58,7 +55,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
   void initState() {
     super.initState();
     cubit = StudentsCubit.get(context);
-    context.read<ChatsCubit>().getOldChats();
+    // context.read<ChatsCubit>().getOldChats();
     cubit.initController(
       vsync: this,
       programId: widget.programId,
@@ -170,18 +167,16 @@ class _StudentDataScreenState extends State<StudentDataScreen>
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
+              final user = cubit.userProfileEntities?.data;
               if (cubit.studentsEntities == null) {
                 return const CircularProgressIndicator.adaptive();
               }
-              var chatId = cubit.studentsEntities?.data
-                  ?.firstWhere(
-                    (element) => element.student?.id == widget.userId,
-                  )
-                  .student
-                  ?.chatId;
-              log("chat id is $chatId");
-
-              return UnderListContainer(userId: widget.userId, chatId: chatId);
+              return UnderListContainer(
+                userId: widget.userId,
+                studentId: user?.user?.id.toString() ?? "-1",
+                studentImage: user?.user?.image ?? "",
+                studentName: "${user?.user?.firstName} ${user?.user?.lastName}",
+              );
             },
           ),
         ],

@@ -65,7 +65,7 @@ class _ChatsViewState extends State<ChatsView>
 
   @override
   Widget build(BuildContext context) {
-    super.build(context); // مطلوب لـ AutomaticKeepAliveClientMixin
+    super.build(context);
 
     return Scaffold(
       appBar: CustomAppBar(

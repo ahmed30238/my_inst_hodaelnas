@@ -128,29 +128,31 @@ class LoginCubit extends Cubit<LoginState> {
               );
               final String fcmToken =
                   await NotificationService.instance.getFcmToken() ??
-                      "noFcmToken";
-              log(
-                "from login cubit fcmToken is $fcmToken",
-              );
-              HomePageCubit.get(context).updateFcmToken(
-                fcmToken: fcmToken,
-                context: context,
-              );
+                  "noFcmToken";
+              log("from login cubit fcmToken is $fcmToken");
+              if (context.mounted) {
+                HomePageCubit.get(
+                  context,
+                ).updateFcmToken(fcmToken: fcmToken, context: context);
+              }
 
               loginLoader = false;
               entities = r;
               emit(LoginSuccessState());
 
-              delightfulToast(message: r.message ?? "", context: context);
+              if (context.mounted) {
+                delightfulToast(message: r.message ?? "", context: context);
+              }
 
-              Future.delayed(
-                Duration.zero,
-                () => Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  RoutePaths.layoutPath,
-                  (route) => false,
-                ),
-              );
+              Future.delayed(Duration.zero, () {
+                if (context.mounted) {
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    RoutePaths.layoutPath,
+                    (route) => false,
+                  );
+                }
+              });
             } else {
               loginLoader = false;
               emit(LoginFailedState());
@@ -169,11 +171,13 @@ class LoginCubit extends Cubit<LoginState> {
     } catch (e) {
       loginLoader = false;
       emit(LoginFailedState());
-      delightfulToast(
-        message: "حدث خطأ غير متوقع",
-        context: context,
-        toastColor: MainColors.onError,
-      );
+      if (context.mounted) {
+        delightfulToast(
+          message: "حدث خطأ غير متوقع",
+          context: context,
+          toastColor: MainColors.onError,
+        );
+      }
     }
   }
 

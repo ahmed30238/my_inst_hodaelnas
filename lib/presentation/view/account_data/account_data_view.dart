@@ -153,6 +153,9 @@ class AccountData extends StatelessWidget {
                           radius: 16.r,
                           onPressed: () async {
                             await TokenUtil.clearToken().then((value) {
+                              if (!context.mounted) {
+                                return;
+                              }
                               Navigator.pushNamedAndRemoveUntil(
                                 context,
                                 RoutePaths.loginPath,

@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:badges/badges.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
@@ -9,6 +8,7 @@ import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/cancelation_requests/cancelation_requests_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
@@ -40,14 +40,14 @@ class _LectureViewState extends State<LectureView>
     with TickerProviderStateMixin {
   late LectureCubit cubit;
   late StudentsCubit studentsCubit;
+  late CancelationRequestsCubit cancelationCubit;
 
   // late StudentsCubit studentsCubit;
-  void getSessionDetails() async {}
-
   @override
   void initState() {
     super.initState();
     cubit = LectureCubit.get(context);
+    cancelationCubit = context.read<CancelationRequestsCubit>();
     studentsCubit = context.read<StudentsCubit>();
     _initializeSession();
     cubit.initController(vsync: this, sessionId: widget.sessionId);
@@ -56,10 +56,10 @@ class _LectureViewState extends State<LectureView>
   Future<void> _initializeSession() async {
     try {
       await cubit.getSessionDetails(sessionId: widget.sessionId);
-
       cubit.fillUserId(cubit.usersList[cubit.userIndex].id ?? -1);
       log("user id is ${cubit.usersList[cubit.userIndex].id ?? -1}");
 
+      await cancelationCubit.getCancelationRequests();
       await Future.wait([
         Future.delayed(Duration.zero, () {
           cubit.getCancelSessionReason();
@@ -149,6 +149,17 @@ class _LectureViewState extends State<LectureView>
               bool ended =
                   model?.status?.key == LectureStatesEnum.ended.requestValue;
 
+              bool isThereRequestToCancelThisSession = context
+                  .read<CancelationRequestsCubit>()
+                  .pendingCancelledSessions
+                  .any(
+                    (element) =>
+                        element.session?.id == widget.sessionId &&
+                        element.status ==
+                            LectureStatesEnum.pending.requestValue,
+                  );
+              log("this is request $isThereRequestToCancelThisSession");
+
               return isVisible
                   ? Padding(
                       padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -159,6 +170,8 @@ class _LectureViewState extends State<LectureView>
                             )
                           : pending
                           ? PendingSessionButtons(
+                              isThereRequestToCancelThisSession:
+                                  isThereRequestToCancelThisSession,
                               sessionId: widget.sessionId,
                               cubit: cubit,
                               model: model,

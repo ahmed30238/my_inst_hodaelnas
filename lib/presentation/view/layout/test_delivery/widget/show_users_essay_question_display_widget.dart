@@ -56,7 +56,7 @@ class EssayQuestionDisplayWidget extends StatelessWidget {
           width: double.infinity,
           padding: EdgeInsets.all(16.w),
           decoration: BoxDecoration(
-            color: answerColor.withOpacity(0.1),
+            color: answerColor.withValues(alpha: 0.1),
             border: Border.all(color: answerColor, width: 1.5),
             borderRadius: 12.cr,
           ),

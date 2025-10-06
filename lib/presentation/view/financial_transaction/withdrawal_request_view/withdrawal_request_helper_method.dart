@@ -49,10 +49,7 @@ void onChoosePaymentMethodTapped({
               ),
             ),
             8.ph,
-            BlocBuilder<
-                FinancialTransactionsCubit,
-                FinancialTransactionsState
-            >(
+            BlocBuilder<FinancialTransactionsCubit, FinancialTransactionsState>(
               builder: (context, state) {
                 var assignedPaymentMethods =
                     cubit.getAssignedPaymentMethodEntities?.data;
@@ -61,9 +58,7 @@ void onChoosePaymentMethodTapped({
                 if (cubit.getAssignedPaymentMethodLoader) {
                   return SizedBox(
                     height: 200.h,
-                    child: Center(
-                      child: CircularProgressIndicator.adaptive(),
-                    ),
+                    child: Center(child: CircularProgressIndicator.adaptive()),
                   );
                 }
 
@@ -182,36 +177,35 @@ void onChoosePaymentMethodTapped({
                         cubit.fillSelectedPaymentMethodToWithdraw(
                           assignedPaymentMethod.paymentMethodData?.id ?? -1,
                           title:
-                          assignedPaymentMethod
-                              .paymentMethodData
-                              ?.title ??
+                              assignedPaymentMethod.paymentMethodData?.title ??
                               "",
                         );
-                        Future.delayed(
-                          Duration(milliseconds: 100),
-                              () => back(context),
-                        );
+                        Future.delayed(Duration(milliseconds: 100), () {
+                          if (!context.mounted) {
+                            return;
+                          }
+                          back(context);
+                        });
                       },
                       iconContainerColor: MainColors.inputFill,
                       isFavourite: assignedPaymentMethod.isFavourite ?? false,
                       title:
-                      assignedPaymentMethod.paymentMethodData?.title ??
-                          "",
+                          assignedPaymentMethod.paymentMethodData?.title ?? "",
                       icon: MyImages.bankLogo,
                       secondTitle: getSecondTitle(
                         "${assignedPaymentMethod.accountInformation?.name}",
                       ),
                       subTitle:
-                      assignedPaymentMethod.paymentMethodData?.title ==
-                          "wallet"
+                          assignedPaymentMethod.paymentMethodData?.title ==
+                              "wallet"
                           ? "رقم الهاتف ${assignedPaymentMethod.accountInformation?.cardNumber}"
-                          .replaceRange(11, 18, "******")
+                                .replaceRange(11, 18, "******")
                           : "${assignedPaymentMethod.accountInformation?.cardNumber}",
                       trailing: const Icon(Icons.more_horiz_rounded),
                     );
                   },
                   separatorBuilder: (context, index) =>
-                  const SeparatedWidget(verticalPadding: 0),
+                      const SeparatedWidget(verticalPadding: 0),
                   itemCount: assignedPaymentMethods.length,
                 );
               },

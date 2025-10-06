@@ -273,8 +273,8 @@ Widget _buildTextWithLinks(Message message) {
       style: MainTextStyle.boldTextStyle(
         color: message.isSender
             ? MainColors.background
-                .withOpacity(0.8) // لون مختلف للروابط في رسائل المُرسل
-            : Colors.blue, // لون أزرق للروابط في رسائل المُستقبل
+                .withValues(alpha: 0.8)
+            : Colors.blue,
         fontSize: 12,
       ).copyWith(
         decoration: TextDecoration.underline,

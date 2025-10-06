@@ -82,6 +82,9 @@ class _LayoutState extends State<Layout> {
                                 const Duration(milliseconds: 100),
                                 () {
                                   if (cubit.index == 2) {
+                                    if (!context.mounted) {
+                                      return;
+                                    }
                                     Navigator.pushNamed(
                                       context,
                                       RoutePaths.chatsViewPath,

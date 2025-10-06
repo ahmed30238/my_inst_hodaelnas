@@ -30,8 +30,10 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
     required this.assignUsersToQuizUsecase,
     required this.regenerateQuizUsecase,
   }) : super(CreateNewTestInitial());
+
   static CreateNewTestCubit get(context) => BlocProvider.of(context);
   int stepperIndex = 1;
+
   void changeStepperIndex(int index) {
     stepperIndex = index;
     emit(ChangeStepperInexState());
@@ -45,6 +47,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   TextEditingController quizTitleController = TextEditingController();
 
   int hardAverageIndex = 0;
+
   void changeHardAverageIndex(int index) {
     hardAverageIndex = index;
     emit(ChangeHardAverageInexState());
@@ -80,10 +83,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
     const FirstScreen(),
     const PublishTest(),
   ];
-  List<String> trueFalseQ = [
-    "صح",
-    "خطأ",
-  ];
+  List<String> trueFalseQ = ["صح", "خطأ"];
 
   List<bool> checked = [];
   bool isAllChecked = false;
@@ -102,6 +102,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
 
   int? programId;
   String? programTitle;
+
   String updateProgramTitle(String title) {
     programTitleConrtoller.text = title;
     return programTitle = title;
@@ -110,6 +111,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   GetProgramUsersEntities? getProgramUsersEntities;
   GetProgramUsersUsecase getProgramUsersUsecase;
   bool getProgramUsersLoader = false;
+
   void getProgramUsers() async {
     getProgramUsersLoader = true;
     emit(GetProgramUsersLoadingState());
@@ -130,6 +132,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   }
 
   List<int> selectedUsersIds = [];
+
   void selectUser(int userId) {
     if (selectedUsersIds.contains(userId)) {
       log("removed user id => $userId");
@@ -145,6 +148,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   AssignUsersToQuizEntities? assignUsersToQuizEntities;
   AssignUsersToQuizUsecase assignUsersToQuizUsecase;
   bool assignUsersToQuizLoader = false;
+
   void assignUsersToQuiz(BuildContext context) async {
     assignUsersToQuizLoader = true;
     emit(GetProgramUsersLoadingState());
@@ -174,12 +178,14 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
           ),
           barrierDismissible: true,
         );
-        Future.delayed(const Duration(seconds: 2), () {
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            RoutePaths.layoutPath,
-            (route) => false,
-          );
+        Future.delayed(const Duration(milliseconds: 500), () {
+          if (context.mounted) {
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              RoutePaths.layoutPath,
+              (route) => false,
+            );
+          }
         });
         assignUsersToQuizEntities = r;
         emit(GetProgramUsersSuccessState());
@@ -191,6 +197,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   PostQuizDataEntities? postQuizEntities;
   PostQuizUsecase postQuizUsecase;
   bool postQuizLoader = false;
+
   Future<void> postQuiz(BuildContext context) async {
     if (questionsSpecificationsForm.currentState!.validate()) {
       postQuizLoader = true;
@@ -204,9 +211,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
         // questions: [1, 2],
       );
       var res = await postQuizUsecase.call(
-        parameter: PostQuizParameters(
-          data: data,
-        ),
+        parameter: PostQuizParameters(data: data),
       );
       res.fold(
         (l) {
@@ -242,9 +247,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
           clearControllers();
           emit(PostQuizSuccessState());
           Future.delayed(
-            const Duration(
-              microseconds: 200,
-            ),
+            const Duration(microseconds: 200),
             () => incrementStepperIndex(),
           );
         },
@@ -256,11 +259,13 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   RegenerateQuizEntities? regenerateQuizEntities;
   RegenerateQuizUsecase regenerateQuizUsecase;
   bool regenerateQuizLoader = false;
+
   Future<void> regenerateQuiz() async {
     regenerateQuizLoader = true;
     emit(RegenerateQuizLoadingState());
     var res = await regenerateQuizUsecase.call(
-        parameter: RegenerateQuizParamter(quizId: postQuizEntities?.id ?? -1));
+      parameter: RegenerateQuizParamter(quizId: postQuizEntities?.id ?? -1),
+    );
     res.fold(
       (l) {
         regenerateQuizLoader = false;
@@ -280,6 +285,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
     quizFinalDegreeController.clear();
     deadLineController.clear();
   }
+
   //! ################ close cubit ###################
 
   @override

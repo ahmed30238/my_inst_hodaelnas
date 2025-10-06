@@ -121,12 +121,12 @@ class AppRouter {
           settings,
         );
       case RoutePaths.lectureReportDetailsView:
-        var arguments = settings.arguments as Map<String,dynamic>;
+        var arguments = settings.arguments as Map<String, dynamic>;
         var index = arguments["index"] as int;
         var cubit = arguments["cubit"] as StudentsCubit;
         return createRoute(
           BlocProvider.value(
-           value: cubit,
+            value: cubit,
             child: LectureReportDetailsView(index: index),
           ),
           settings,
@@ -369,6 +369,11 @@ class AppRouter {
                   showUserProfileUsecase: sl(),
                   makeFeedbackReadUsecase: sl(),
                   getReportQuestionsUsecase: sl(),
+                ),
+              ),
+              BlocProvider(
+                create: (BuildContext context) => CancelationRequestsCubit(
+                  getCancelationRequestsUsecase: sl(),
                 ),
               ),
             ],

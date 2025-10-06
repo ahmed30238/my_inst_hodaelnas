@@ -12,11 +12,10 @@ class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  // ignore: library_private_types_in_public_api
-  _SplashScreenState createState() => _SplashScreenState();
+  SplashScreenState createState() => SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
+class SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
@@ -30,26 +29,24 @@ class _SplashScreenState extends State<SplashScreen>
       vsync: this,
     );
 
-    _animation = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeInOut,
-    );
+    _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
 
-    _controller.forward();
+    _controller.forward().then((_) async {
+      if (!mounted) return;
 
-    Future.delayed(const Duration(seconds: 1), () {
+      await Future.delayed(const Duration(milliseconds: 1000));
+
+      if (!mounted) return;
+
       final String token = TokenUtil.getTokenFromMemory();
       if (token.isEmpty) {
         Navigator.pushNamedAndRemoveUntil(
           context,
           RoutePaths.loginPath,
-          (route) => false,
+              (route) => false,
         );
       } else {
-        Navigator.pushReplacementNamed(
-          context,
-          RoutePaths.layoutPath,
-        );
+        Navigator.pushReplacementNamed(context, RoutePaths.layoutPath);
       }
     });
   }
@@ -61,20 +58,14 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   bool init = true;
+
   @override
   void didChangeDependencies() {
     if (init) {
-      Future.delayed(
-        const Duration(
-          milliseconds: 200,
-        ),
-        () {
-          var notificationCubit = HomeNotificationCubit.get(context);
-          var chatCubit = ChatsCubit.get(context);
-          NotificationService.instance.setCubit(notificationCubit);
-          NotificationService.instance.setChatsCubit(chatCubit);
-        },
-      );
+      var notificationCubit = HomeNotificationCubit.get(context);
+      var chatCubit = ChatsCubit.get(context);
+      NotificationService.instance.setCubit(notificationCubit);
+      NotificationService.instance.setChatsCubit(chatCubit);
     }
     init = false;
     super.didChangeDependencies();
@@ -90,11 +81,7 @@ class _SplashScreenState extends State<SplashScreen>
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset(
-                MyImages.appLogo,
-                width: 150.w,
-                height: 150.h,
-              ),
+              Image.asset(MyImages.appLogo, width: 150.w, height: 150.h),
               SizedBox(height: 20.h),
               const Text(
                 'هدى للناس',

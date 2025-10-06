@@ -11,14 +11,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CancelationRequestsCubit extends Cubit<CancelationRequestsState> {
-  CancelationRequestsCubit({
-    required this.getCancelationRequestsUsecase,
-  }) : super(CancelationRequestsInitial());
-  List<String> tabs = [
-    "قيد المراجعة",
-    "تم الموافقة عليها",
-    "تم رفضها",
-  ];
+  CancelationRequestsCubit({required this.getCancelationRequestsUsecase})
+    : super(CancelationRequestsInitial());
+  List<String> tabs = ["قيد المراجعة", "تم الموافقة عليها", "تم رفضها"];
 
   List<Widget> bodies = [
     const PendingRequestsBody(),
@@ -26,15 +21,14 @@ class CancelationRequestsCubit extends Cubit<CancelationRequestsState> {
     const DeclinedRequestsBody(),
   ];
   TabController? tabController;
+
   intitTabController(TickerProvider vsync) {
     tabController = TabController(length: tabs.length, vsync: vsync)
-      ..addListener(
-        () {
-          if (tabController!.indexIsChanging) {
-            emit(ChangeTapbarState());
-          }
-        },
-      );
+      ..addListener(() {
+        if (tabController!.indexIsChanging) {
+          emit(ChangeTapbarState());
+        }
+      });
   }
 
   GetCancelationRequestsEntity? getCancelationRequestsEntity;
@@ -43,12 +37,14 @@ class CancelationRequestsCubit extends Cubit<CancelationRequestsState> {
   List<CancelationRequestDatumEntity> pendingCancelledSessions = [];
   GetCancelationRequestsUsecase getCancelationRequestsUsecase;
   bool getCancelationRequestsLoader = false;
+
   Future<void> getCancelationRequests() async {
     getCancelationRequestsLoader = true;
     emit(GetCancelationRequestsLoadingState());
 
-    final result =
-        await getCancelationRequestsUsecase.call(parameter: NoParameter());
+    final result = await getCancelationRequestsUsecase.call(
+      parameter: NoParameter(),
+    );
 
     result.fold(
       (failure) {
@@ -60,27 +56,19 @@ class CancelationRequestsCubit extends Cubit<CancelationRequestsState> {
         getCancelationRequestsEntity = data;
         approvedCancelledSessions.addAll(
           data.data
-                  ?.where(
-                    (element) => element.status == "approved",
-                  )
+                  ?.where((element) => element.status == "approved")
                   .toList() ??
               [],
         );
         log("approved length${approvedCancelledSessions.length}");
         declindedCancelledSessions.addAll(
           data.data
-                  ?.where(
-                    (element) => element.status == "canceled",
-                  )
+                  ?.where((element) => element.status == "canceled")
                   .toList() ??
               [],
         );
         pendingCancelledSessions.addAll(
-          data.data
-                  ?.where(
-                    (element) => element.status == "pending",
-                  )
-                  .toList() ??
+          data.data?.where((element) => element.status == "pending").toList() ??
               [],
         );
         log("pending length${pendingCancelledSessions.length}");

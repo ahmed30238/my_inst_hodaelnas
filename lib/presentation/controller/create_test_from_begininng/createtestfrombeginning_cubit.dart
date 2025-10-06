@@ -208,11 +208,13 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
           barrierDismissible: true,
         );
         Future.delayed(const Duration(seconds: 2), () {
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            RoutePaths.layoutPath,
-            (route) => false,
-          );
+          if (context.mounted) {
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              RoutePaths.layoutPath,
+              (route) => false,
+            );
+          }
         });
         assignUsersToQuizEntities = r;
         emit(GetProgramUsersSuccessState());

@@ -10,18 +10,31 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../presentation/controller/home_page/home_page_state.dart';
+
 class UnderListContainer extends StatelessWidget {
   final int userId;
-  final int? chatId;
+  final String? studentName;
+  final String? studentImage;
+  final String? studentId;
 
-  const UnderListContainer({super.key, required this.userId, this.chatId});
+  // final int? chatId;
+
+  const UnderListContainer({
+    super.key,
+    required this.userId,
+    this.studentName,
+    this.studentImage,
+    this.studentId,
+  });
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ChatsCubit, ChatsState>(
       builder: (context, state) {
         var cubit = context.read<ChatsCubit>();
-        // cubit.initMessageListener();
+        var homeCubit = context.read<HomePageCubit>();
+
         return Container(
           color: MainColors.background,
           width: double.infinity,
@@ -32,64 +45,85 @@ class UnderListContainer extends StatelessWidget {
               right: 16.w,
               left: 16.w,
             ),
-            child: CustomElevatedButton(
-              text: "إرسال رسالة",
-              onPressed: () async {
-                if (chatId != null) {
-                  cubit.fillCurrentStudent(
-                    cubit.getOldChatsEntities?.data?.indexWhere((element) {
-                          log("${element.id} chat id is $chatId");
-                          return element.id == chatId;
-                        }) ??
-                        -1,
-                  );
-                  log("${cubit.currentStudent?.name}");
-                  Future.delayed(const Duration(milliseconds: 100), () {
-                    if (context.mounted) {
-                      Navigator.pushNamed(
-                        context,
-                        RoutePaths.dmViewPath,
-                        arguments: {"chatId": chatId.toString()},
-                      );
-                    }
-                  });
-                  log("returned");
-                  log("returned");
-                  log("returned");
-                  return;
-                }
-                log("shouldnt run");
-                var homeCubit = context.read<HomePageCubit>();
-                await homeCubit.checkChat(receiverId: userId.toString()).then((
-                  value,
-                ) {
-                  String chatId =
-                      homeCubit.checkChatEntity?.data?.id.toString() ?? "-1";
-                  log(
-                    "this is chat index ${cubit.getOldChatsEntities?.data?.indexWhere((element) => element.id == int.tryParse(chatId))}",
-                  );
-                  int chatndex =
-                      cubit.getOldChatsEntities?.data?.indexWhere(
-                        (element) => element.id == int.tryParse(chatId),
-                      ) ??
-                      -1;
-                  if (chatndex != -1) {
-                    cubit.fillCurrentStudent(chatndex);
-                  }
-                  log(
-                    "name is: ${cubit.currentStudent?.name} type is: ${cubit.currentStudent?.type}",
-                  );
-                  Future.delayed(const Duration(milliseconds: 200), () {
-                    Navigator.pushNamed(
-                      context,
-                      RoutePaths.dmViewPath,
-                      arguments: {"chatId": chatId},
-                    );
-                  });
-                });
+            child: BlocSelector<HomePageCubit, HomePageState, bool>(
+              selector: (state) => homeCubit.checkChatLoader,
+              builder: (context, isLoading) {
+                return CustomElevatedButton(
+                  text: "إرسال رسالة",
+                  onPressed: isLoading
+                      ? () {}
+                      : () async {
+                          var chatId = cubit.studentsEntities?.data
+                              ?.firstWhere(
+                                (element) => element.student?.id == userId,
+                              )
+                              .student
+                              ?.chatId;
+                          log("chat id is $chatId");
+                          if (chatId != null) {
+                            cubit.fillCurrentStudent(chatId);
+                            log("${cubit.currentStudent?.name}");
+                            Future.delayed(
+                              const Duration(milliseconds: 100),
+                              () {
+                                if (context.mounted) {
+                                  Navigator.pushNamed(
+                                    context,
+                                    RoutePaths.dmViewPath,
+                                    arguments: {"chatId": chatId.toString()},
+                                  );
+                                }
+                              },
+                            );
+                            log("returned");
+                            return;
+                          } else {
+                            log(
+                              "should not run if student already has a chat id",
+                            );
+                            await homeCubit
+                                .checkChat(receiverId: userId.toString())
+                                .then((_) {
+                                  String chatId =
+                                      homeCubit.checkChatEntity?.data?.id
+                                          .toString() ??
+                                      "-1";
+                                  log("created chat id is $chatId");
+                                  if (chatId != "-1") {
+                                    cubit.fillCurrentStudent(
+                                      int.tryParse(chatId) ?? -1,
+                                      name: studentName,
+                                      image: studentImage,
+                                      id: studentId,
+                                      type: "User",
+                                    );
+                                  }
+                                  log(
+                                    "name is: ${cubit.currentStudent?.name} type is: ${cubit.currentStudent?.type}",
+                                  );
+                                  Future.delayed(
+                                    const Duration(milliseconds: 200),
+                                    () {
+                                      if (context.mounted) {
+                                        Navigator.pushNamed(
+                                          context,
+                                          RoutePaths.dmViewPath,
+                                          arguments: {"chatId": chatId},
+                                        );
+                                      }
+                                    },
+                                  );
+                                });
+                          }
+                        },
+
+                  color: MainColors.primary,
+                  radius: 16.r,
+                  child: isLoading
+                      ? CircularProgressIndicator.adaptive()
+                      : null,
+                );
               },
-              color: MainColors.primary,
-              radius: 16.r,
             ),
           ),
         );
@@ -97,87 +131,3 @@ class UnderListContainer extends StatelessWidget {
     );
   }
 }
-
-// Future<dynamic> showSendMessageBottomSheet(BuildContext context,
-//     ChatsCubit cubit, int userId, StudentsCubit stdCubit) {
-//   print("$userId from bottom");
-//   return showModalSheet(
-//     context,
-//     isFixedSize: true,
-//     maxHeight: 400.h,
-//     minHeight: 400.h,
-//     widget: BlocProvider.value(
-//       value: stdCubit,
-//       // create: (context) => (),
-//       child: CustomBottomSheetDesign(
-//         widget: Column(
-//           children: [
-//             24.ph,
-//             BlocBuilder<ChatsCubit, ChatsState>(
-//               bloc: cubit,
-//               builder: (context, state) {
-//                 return Container(
-//                   color: MainColors.veryLightGrayFormField,
-//                   padding: EdgeInsets.only(bottom: 20.h, top: 8.h),
-//                   child: Padding(
-//                     padding: EdgeInsets.symmetric(horizontal: 16.w),
-//                     child: Row(
-//                       children: [
-//                         InkWell(
-//                           onTap: cubit.isMessageNotEmpty
-//                               ? () async {
-//                                   if (cubit.messageController.text.isNotEmpty) {
-//                                     await cubit.sendMessages(
-//                                         userId: userId, context: context);
-//                                     delightfulToast(
-//                                       message: "تم ارسال الرسالة بنجاح",
-//                                       context: context,
-//                                     );
-//                                   }
-//                                 }
-//                               : () {
-//                                   cubit.isRecording
-//                                       ? cubit.stopRecording()
-//                                       : cubit.startRecording();
-//                                 },
-//                           child: SizedBox(
-//                             height: 40.h,
-//                             width: 40.w,
-//                             child: SvgPicture.asset(
-//                               cubit.isMessageNotEmpty
-//                                   ? MyImages.search
-//                                   : MyImages.microphone,
-//                               fit: BoxFit.scaleDown,
-//                             ),
-//                           ),
-//                         ),
-//                         Expanded(
-//                           child: CustomTextFormField(
-//                             filledColor: MainColors.white,
-//                             controller: cubit.messageController,
-//                             hintText: "أكتب رسالتك",
-//                           ),
-//                         ),
-//                         InkWell(
-//                           onTap: () => cubit.pickImages(),
-//                           child: SizedBox(
-//                             height: 40.h,
-//                             width: 40.w,
-//                             child: SvgPicture.asset(
-//                               MyImages.gallery,
-//                               fit: BoxFit.scaleDown,
-//                             ),
-//                           ),
-//                         ),
-//                       ],
-//                     ),
-//                   ),
-//                 );
-//               },
-//             ),
-//           ],
-//         ),
-//       ),
-//     ),
-//   );
-// }

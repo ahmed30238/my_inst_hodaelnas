@@ -85,33 +85,33 @@ class LectureReportCubit extends Cubit<LecturereportState> {
     required int sessionId,
     required BuildContext context,
   }) async {
-      postSessionAssignmentLoader = true;
-      emit(PostSessionAssignmentLoadingState());
-      PostSessionAssignmentTojson data = PostSessionAssignmentTojson(
-        deadline: assignmentDeadlineController.text,
-        meetingSessionId: sessionId,
-        textAr: assignmentTextController.text,
-        textEn: assignmentTextController.text,
-        titleAr: assignmentAddressController.text,
-        titleEn: assignmentAddressController.text,
-      );
-      var res = await postSessionAssignmentUsecase.call(
-        parameter: PostSessionAssignmentParameters(data: data),
-      );
-      res.fold(
-        (l) {
-          postSessionAssignmentLoader = false;
+    postSessionAssignmentLoader = true;
+    emit(PostSessionAssignmentLoadingState());
+    PostSessionAssignmentTojson data = PostSessionAssignmentTojson(
+      deadline: assignmentDeadlineController.text,
+      meetingSessionId: sessionId,
+      textAr: assignmentTextController.text,
+      textEn: assignmentTextController.text,
+      titleAr: assignmentAddressController.text,
+      titleEn: assignmentAddressController.text,
+    );
+    var res = await postSessionAssignmentUsecase.call(
+      parameter: PostSessionAssignmentParameters(data: data),
+    );
+    res.fold(
+      (l) {
+        postSessionAssignmentLoader = false;
 
-          emit(PostSessionAssignmentErrorState(errorMessage: l.message));
-        },
-        (r) {
-          postSessionAssignmentLoader = false;
-          postSessionAssignmentEntities = r;
-          delightfulToast(message: "تم رفع التسليم بنجاح", context: context);
-          emit(PostSessionAssignmentSuccessState());
-          clearAssignmentFields();
-        },
-      );
+        emit(PostSessionAssignmentErrorState(errorMessage: l.message));
+      },
+      (r) {
+        postSessionAssignmentLoader = false;
+        postSessionAssignmentEntities = r;
+        delightfulToast(message: "تم رفع التسليم بنجاح", context: context);
+        emit(PostSessionAssignmentSuccessState());
+        clearAssignmentFields();
+      },
+    );
     postSessionAssignmentLoader = false;
   }
 
@@ -273,7 +273,9 @@ class LectureReportCubit extends Cubit<LecturereportState> {
               homeCubit.getSessions();
             });
 
-        delightfulToast(message: "تم رفع التقرير بنجاح", context: context);
+        if (context.mounted) {
+          delightfulToast(message: "تم رفع التقرير بنجاح", context: context);
+        }
 
         emit(PostSessionReportSucessState());
       },

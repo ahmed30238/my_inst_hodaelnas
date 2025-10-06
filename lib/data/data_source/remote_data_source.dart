@@ -321,6 +321,7 @@ abstract class BaseRemoteDataSource {
   Future<NoReturnDataModel> addSessionContentAfterSession({
     required AddMeetingSessionContentAfterSessionToJson data,
   });
+
   Future<ShowReportQuestionsModel> showReportQuestions({
     required String reportMakerType,
     required String reportForType,
@@ -730,9 +731,17 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return PostCancelSessionModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
       );
     }
   }

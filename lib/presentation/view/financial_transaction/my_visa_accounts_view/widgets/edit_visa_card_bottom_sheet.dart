@@ -43,6 +43,9 @@ class EditVisaCardBottomSheet extends StatelessWidget {
                       context,
                     )
                         .then((value) {
+                      if (!context.mounted) {
+                        return;
+                      }
                       back(context);
                     });
                   },
@@ -94,6 +97,9 @@ class EditVisaCardBottomSheet extends StatelessWidget {
                       context,
                     )
                         .then((value) {
+                      if (!context.mounted) {
+                        return;
+                      }
                       back(context);
                     });
                   },
