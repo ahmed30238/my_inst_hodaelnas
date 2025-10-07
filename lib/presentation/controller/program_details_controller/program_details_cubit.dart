@@ -1,9 +1,10 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_program_details_entities.dart';
-import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/use_cases/get_program_details_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart';
@@ -16,6 +17,8 @@ import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../domain/entities/get_user_quizzes_entities.dart';
 
 class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
   ProgramDetailsCubit({
@@ -42,17 +45,18 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
 
   void disposeController() {
     controller.dispose();
+    _programDetailsScrollController.dispose();
   }
 
   List<String> tabs(BuildContext context) {
     final lang = context.loc!;
-    return [
-      lang.schedule, // المواعيد
-      lang.exams, // الإمتحانات
-      lang.statistics,
-    ];
+    return [lang.schedule, lang.exams, lang.statistics];
   }
 
+  int currentPage = 1;
+  final int perPage = 10;
+  bool hasMoreData = true;
+  bool isLoadingMore = false;
   GetMySessionsEntity? getSessionsUsingProgramIdEntities;
   GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUsecase;
   bool getSessionsUsingProgramIdLoader = false;
@@ -60,27 +64,99 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
   Future<void> getSessionsUsingProgramId({
     required int programId,
     required BuildContext context,
+    bool isLoadMore = false,
   }) async {
-    getSessionsUsingProgramIdLoader = true;
-    emit(GetSessionUsingProgramIdLoadingState());
+    if (!isLoadMore) {
+      emit(GetSessionUsingProgramIdLoadingState());
+      currentPage = 1;
+      getSessionsUsingProgramIdEntities = null;
+      hasMoreData = true;
+      getSessionsUsingProgramIdLoader = true;
+    } else {
+      if (isLoadingMore || !hasMoreData) return;
+      isLoadingMore = true;
+      emit(GetSessionsLoadMoreState());
+    }
+
     var res = await getSessionsUsingProgramIdUsecase.call(
-      parameter: GetSessionsUsingProgramIdParameters(programId: programId),
+      parameter: GetSessionsUsingProgramIdParameters(
+        programId: programId,
+        currentPage: currentPage,
+        perPage: perPage,
+      ),
     );
+
     res.fold(
       (l) {
-        getSessionsUsingProgramIdLoader = false;
-        emit(GetSessionUsingProgramIdErrorState(errorMessage: l.message));
+        isLoadingMore = false;
+        if (isLoadMore) {
+          emit(GetProgramSessionsLoadMoreErrorState(errorMessage: l.message));
+        } else {
+          emit(GetSessionUsingProgramIdErrorState(errorMessage: l.message));
+          getSessionsUsingProgramIdLoader = false;
+        }
         delightfulToast(message: l.message, context: context);
       },
       (r) {
+        isLoadingMore = false;
+
+        if (isLoadMore && getSessionsUsingProgramIdEntities != null) {
+          if (r.data != null) {
+            getSessionsUsingProgramIdEntities!.data!.addAll(r.data!);
+          }
+          // تحديث الـ meta
+          if (r.meta != null) {
+            getSessionsUsingProgramIdEntities!.meta = r.meta;
+          }
+        } else {
+          // First Load: استبدال البيانات كلها
+          getSessionsUsingProgramIdEntities = r;
+        }
+
+        if (r.meta != null) {
+          hasMoreData = currentPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreData = (r.data?.length ?? 0) >= perPage;
+        }
+
+        currentPage++;
+
+        log("length is ${getSessionsUsingProgramIdEntities?.data?.length}");
+
         getSessionsUsingProgramIdLoader = false;
-        getSessionsUsingProgramIdEntities = r;
         emit(GetSessionUsingProgramIdSuccessState());
       },
     );
   }
 
-  GetProgramQuizzesUsingProgramIdEntities?
+  void loadMoreSessions({
+    required int programId,
+    required BuildContext context,
+  }) {
+    if (hasMoreData && !isLoadingMore) {
+      getSessionsUsingProgramId(
+        programId: programId,
+        context: context,
+        isLoadMore: true,
+      );
+    }
+  }
+
+  final ScrollController _programDetailsScrollController = ScrollController();
+
+  ScrollController get programDetailsScrollController =>
+      _programDetailsScrollController;
+
+  List<Widget> screens(BuildContext context) {
+    List<Widget> screens = [
+      TimeTable(model: getSessionsUsingProgramIdEntities!),
+      StudentTest(model: getProgramQuizzesUsingProgramIdEntities),
+      StatsArea(chartData: chartData, gradientColors: gradientColors),
+    ];
+    return screens;
+  }
+
+  GetQuizzesTapsEntity?
   getProgramQuizzesUsingProgramIdEntities;
   GetProgramQuizzesUsingProgramIdUsecase getProgramQuizzesUsingProgramIdUsecase;
   bool getProgramQuizzesUsingProgramIdLoader = false;
@@ -108,36 +184,14 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
     );
   }
 
-  // bool isLoading = false;
-  // Future<void> fetchData(
-  //     {required BuildContext context, required int programId}) async {
-  //   isLoading = true;
-  //   emit(FetchingDataState());
-  //   await Future.wait([
-  //     getSessionsUsingProgramId(programId: programId),
-  //     getQuizzesUsingProgramId(programId: programId),
-  //   ]);
-  //   isLoading = false;
-  //   emit(FetchingDataState());
-  // }
-
-  List<Widget> screens(BuildContext context) {
-    List<Widget> screens = [
-      TimeTable(
-        // cubit: this,
-        model: getSessionsUsingProgramIdEntities!,
-      ),
-      StudentTest(model: getProgramQuizzesUsingProgramIdEntities),
-      StatsArea(chartData: chartData, gradientColors: gradientColors),
-    ];
-    return screens;
-  }
-
   GetProgramDetailsEntity? getProgramDetailsEntities;
   GetProgramDetailsUsecase getProgramDetailsUsecase;
   bool getProgramDetailsLoader = false;
 
-  void getProgramDetails({required int programId,required BuildContext context}) async {
+  void getProgramDetails({
+    required int programId,
+    required BuildContext context,
+  }) async {
     // getProgramQuizzesUsingProgramIdEntities.data.first.
     getProgramDetailsLoader = true;
     emit(FetProgramDetailsLoadingState());

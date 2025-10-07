@@ -1,13 +1,14 @@
 import 'package:eazifly/core/component/no_data_animated_image_widget.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
-import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/test_container_content_widget.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/test_deliver_container_decoration.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../../domain/entities/get_user_quizzes_entities.dart';
+
 class StudentTest extends StatelessWidget {
-  final GetProgramQuizzesUsingProgramIdEntities? model;
+  final GetQuizzesTapsEntity? model;
   const StudentTest({
     super.key,
     required this.model,

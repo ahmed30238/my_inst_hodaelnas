@@ -36,6 +36,7 @@ import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart'
 import 'package:eazifly/domain/entities/get_cancelation_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_available_payment_method_entities.dart';
+import 'package:eazifly/domain/entities/get_instructor_max_gender_age_entities.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
@@ -44,7 +45,6 @@ import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
 import 'package:eazifly/domain/entities/get_program_details_entities.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
-import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/entities/get_questions_entities.dart';
@@ -53,7 +53,6 @@ import 'package:eazifly/domain/entities/get_quiz_users_answers_entities.dart';
 import 'package:eazifly/domain/entities/get_report_questions_entities.dart';
 import 'package:eazifly/domain/entities/get_request_to_cancel_session_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
-import 'package:eazifly/domain/entities/get_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_session_content_using_session_id_entity.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:eazifly/domain/entities/get_session_reports_entities.dart';
@@ -86,6 +85,7 @@ import 'package:eazifly/domain/entities/update_session_assignment_entities.dart'
 
 import '../../data/models/auth/login_tojson.dart';
 import '../../data/models/hosts/add_instructor_new_host_tojson.dart';
+import '../../data/models/instructor_max_gender_age/update_instructor_max_gender_age_to_json.dart';
 import '../../data/models/sessions/add_meeting_session_content_to_json.dart';
 import '../entities/show_report_questions_entity.dart';
 
@@ -200,17 +200,20 @@ abstract class BaseRepository {
 
   Future<Either<Failure, GetMySessionsEntity>> getSessionsUsingProgramId({
     required int programId,
+    required int currentPage,
+    required int perPage,
   });
 
-  Future<Either<Failure, GetProgramQuizzesUsingProgramIdEntities>>
-  getQuizzesUsingProgramId({required int programId});
+  Future<Either<Failure, GetQuizzesTapsEntity>> getQuizzesUsingProgramId({
+    required int programId,
+  });
 
-  Future<Either<Failure, GetUserQuizzesEntity>> getUserQuizzes({
+  Future<Either<Failure, GetQuizzesTapsEntity>> getUserQuizzes({
     required int programId,
     required int userId,
   });
 
-  Future<Either<Failure, GetStudentAssignmentEntities>> getStudentAssignment({
+  Future<Either<Failure, GetAssignmentsTapsEntity>> getStudentAssignment({
     required int programId,
     required int userId,
   });
@@ -224,6 +227,8 @@ abstract class BaseRepository {
   Future<Either<Failure, GetMySessionsEntity>> getUserSessions({
     required int userId,
     required int programId,
+    required int currentPage,
+    required int perPage,
   });
 
   Future<Either<Failure, GetAvailablePaymentMethodsEntity>>
@@ -302,7 +307,7 @@ abstract class BaseRepository {
   Future<Either<Failure, GetRequestToCancelSessionEntities>>
   getRequestToCancelSession();
 
-  Future<Either<Failure, GetSessionAssignmentsEntities>> getSessionAssignments({
+  Future<Either<Failure, GetAssignmentsTapsEntity>> getSessionAssignments({
     required int sessionId,
   });
 
@@ -352,6 +357,14 @@ abstract class BaseRepository {
   Future<Either<Failure, NoReturnDataEntity>>
   addMeetingSessionContentAfterSession({
     required AddMeetingSessionContentAfterSessionToJson data,
+  });
+
+  Future<Either<Failure, GetInstructorMaxGenderAgeEntity>>
+  getInstructorMaxGenderAge({required int instructorId});
+
+  Future<Either<Failure, GetInstructorMaxGenderAgeEntity>>
+  updateInstructorMaxGenderAge({
+    required UpdateInstructorMaxGenderAgeToJson data,
   });
 
   Future<Either<Failure, ShowReportQuestionsEntity>> showReportQuestions({

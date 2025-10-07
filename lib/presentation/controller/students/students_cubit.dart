@@ -74,22 +74,23 @@ class StudentsCubit extends Cubit<StudentsState> {
     "الإمتحانات",
     "التسليمات",
     "التقارير",
-    "ملاحظات"
+    "ملاحظات",
   ];
   GetMyStudentsEntity? studentsEntities;
   ShowUserProfileEntities? userProfileEntities;
   GetUserFeedbackEntities? getUserFeedbackEntities;
   GetMySessionsEntity? getUserSessionsEntities;
-  GetUserQuizzesEntity? getUserQuizzesEntities;
-  GetStudentAssignmentEntities? getStudentAssignmentEntities;
+  GetQuizzesTapsEntity? getUserQuizzesEntities;
+  GetAssignmentsTapsEntity? getStudentAssignmentEntities;
   MakeFeedbackReadEntities? makeFeedbackReadEntities;
 
   Logger logger = const Logger("StudentsCubit");
 
-  void initController(
-      {required int programId,
-      required int userId,
-      required TickerProvider vsync}) {
+  void initController({
+    required int programId,
+    required int userId,
+    required TickerProvider vsync,
+  }) {
     controller = TabController(length: tabs.length, vsync: vsync)
       ..addListener(() {
         if (controller!.indexIsChanging) emit(InitControllerState());
@@ -117,13 +118,12 @@ class StudentsCubit extends Cubit<StudentsState> {
   GetUserReportsEntity? getUserReportsEntity;
   GetUserReportsUsecase getUserReportsUsecase;
   bool getUserReportsLoader = false;
+
   Future<void> getUserReports({required int userId}) async {
     getUserReportsLoader = true;
     emit(GetSessionReportsLoadingState());
     var res = await getUserReportsUsecase.call(
-      parameter: GetUserReportsParameters(
-        userId: userId,
-      ),
+      parameter: GetUserReportsParameters(userId: userId),
     );
     res.fold(
       (l) {
@@ -145,6 +145,7 @@ class StudentsCubit extends Cubit<StudentsState> {
   }
 
   Future<void> openSlidable() async => await slidablecontroller?.openTo(.3);
+
   Future<void> closeSlidable() async => await slidablecontroller?.close();
 
   void changeNextLect() {
@@ -176,8 +177,15 @@ class StudentsCubit extends Cubit<StudentsState> {
     );
   }
 
-  Future<void> getUserProfile(
-      {required int userId, required int programId}) async {
+  final ScrollController _studentSessionScrollController = ScrollController();
+
+  ScrollController get studentSessionScrollController =>
+      _studentSessionScrollController;
+
+  Future<void> getUserProfile({
+    required int userId,
+    required int programId,
+  }) async {
     getUserProfileLoader = true;
     emit(GetUserProfileLoadingState());
     final res = await showUserProfileUsecase.call(
@@ -216,47 +224,108 @@ class StudentsCubit extends Cubit<StudentsState> {
     );
   }
 
-  Future<void> getUserSessions(
-      {required int programId, required int userId}) async {
-    getSessionsLoader = true;
-    emit(GetUserFeedbackLoadingState());
+  int currentPage = 1;
+  final int perPage = 10;
+  bool hasMoreData = true;
+  bool isLoadingMore = false;
+
+  Future<void> getUserSessions({
+    required int programId,
+    required int userId,
+    bool isLoadMore = false,
+  }) async {
+    if (!isLoadMore) {
+      getSessionsLoader = true;
+      currentPage = 1;
+      getUserSessionsEntities = null;
+      hasMoreData = true;
+      emit(GetUserFeedbackLoadingState());
+    } else {
+      if (isLoadingMore || !hasMoreData) return;
+      isLoadingMore = true;
+      emit(GetUserSessionsLoadMoreState());
+    }
+
     final res = await getUserSessionUsecase.call(
-      parameter: GetUserSessionParameters(userId: userId, programId: programId),
+      parameter: GetUserSessionParameters(
+        userId: userId,
+        programId: programId,
+        currentPage: currentPage,
+        perPage: perPage,
+      ),
     );
+
     res.fold(
-      (l) => emit(GetUserSessionsErrorState(errorMessage: l.message)),
+      (l) {
+        isLoadingMore = false;
+        if (isLoadMore) {
+          emit(GetUserSessionsLoadMoreErrorState(errorMessage: l.message));
+        } else {
+          getSessionsLoader = false;
+          emit(GetUserSessionsErrorState(errorMessage: l.message));
+        }
+      },
       (r) {
-        getUserSessionsEntities = r;
+        isLoadingMore = false;
+        if (isLoadMore && getUserSessionsEntities != null) {
+          if (r.data != null) {
+            getUserSessionsEntities!.data!.addAll(r.data!);
+          }
+          if (r.meta != null) {
+            getUserSessionsEntities!.meta = r.meta;
+          }
+        } else {
+          getUserSessionsEntities = r;
+        }
+
+        if (r.meta != null) {
+          hasMoreData = currentPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreData = (r.data?.length ?? 0) >= perPage;
+        }
+        currentPage++;
+        log("User Sessions Length: ${getUserSessionsEntities?.data?.length}");
+        getSessionsLoader = false;
         emit(GetUserSessionsSuccesState());
       },
     );
-    getSessionsLoader = false;
   }
 
-  Future<void> getUserQuizzes(
-      {required int programId, required int userId}) async {
+  void loadMoreUserSessions({required int programId, required int userId}) {
+    if (hasMoreData && !isLoadingMore) {
+      getUserSessions(programId: programId, userId: userId, isLoadMore: true);
+    }
+  }
+
+  Future<void> getUserQuizzes({
+    required int programId,
+    required int userId,
+  }) async {
     getQuizzesLoader = true;
     emit(GetUserQuizzesLoadingState());
     final res = await getUserQuizzesUsecase.call(
       parameter: GetUserQuizzesParameters(userId: userId, programId: programId),
     );
-    res.fold(
-      (l) => emit(GetUserQuizzesErrorState(errorMessage: l.message)),
-      (r) {
-        getUserQuizzesEntities = r;
-        emit(GetUserQuizzesSuccessState());
-      },
-    );
+    res.fold((l) => emit(GetUserQuizzesErrorState(errorMessage: l.message)), (
+      r,
+    ) {
+      getUserQuizzesEntities = r;
+      emit(GetUserQuizzesSuccessState());
+    });
     getQuizzesLoader = false;
   }
 
-  Future<void> getStudentAssignment(
-      {required int programId, required int userId}) async {
+  Future<void> getStudentAssignment({
+    required int programId,
+    required int userId,
+  }) async {
     getAssignmentLoader = true;
     emit(GetStudentAssignmentLoadingState());
     final res = await getStudentAssignmentUsecase.call(
-      parameter:
-          GetStudentAssignmentParameters(userId: userId, programId: programId),
+      parameter: GetStudentAssignmentParameters(
+        userId: userId,
+        programId: programId,
+      ),
     );
     res.fold(
       (l) => emit(GetStudentAssignmentErrorState(errorMessage: l.message)),
@@ -311,32 +380,32 @@ class StudentsCubit extends Cubit<StudentsState> {
     final result = await getReportQuestionsUsecase.call(
       parameter: GetQuizQuestionsParameters(
         meetingSessionId:
-        int.tryParse(
-          getUserReportsEntity?.data?[index].meetingSessionId ?? "0",
-        ) ??
+            int.tryParse(
+              getUserReportsEntity?.data?[index].meetingSessionId ?? "0",
+            ) ??
             0,
         reportForId:
-        int.tryParse(
-          getUserReportsEntity?.data?[index].reportForId ?? "0",
-        ) ??
+            int.tryParse(
+              getUserReportsEntity?.data?[index].reportForId ?? "0",
+            ) ??
             0,
         reportForType: getUserReportsEntity?.data?[index].reportForType ?? "",
         reportMakerId:
-        int.tryParse(
-          getUserReportsEntity?.data?[index].reportMakerId ?? "",
-        ) ??
+            int.tryParse(
+              getUserReportsEntity?.data?[index].reportMakerId ?? "",
+            ) ??
             -1,
         reportMakerType:
-        getUserReportsEntity?.data?[index].reportMakerType ?? "",
+            getUserReportsEntity?.data?[index].reportMakerType ?? "",
       ),
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         getReportQuestionsLoader = false;
         emit(GetReportQuestionsErrorState(errorMessage: failure.message));
       },
-          (data) {
+      (data) {
         getReportQuestionsLoader = false;
         reportQuestionsEntity = data;
         log("${data.data?.first.program}");

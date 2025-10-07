@@ -1,24 +1,22 @@
 import 'package:eazifly/data/models/user/user_quizzes_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-// ================ ENTITIES ================
-
-class GetUserQuizzesEntity {
+class GetQuizzesTapsEntity {
   @JsonKey(name: "data")
-  List<DatumModel>? data;
+  List<GetQuizzesTapsDatumModel>? data;
   @JsonKey(name: "status")
   int? status;
   @JsonKey(name: "message")
   String? message;
 
-  GetUserQuizzesEntity({
+  GetQuizzesTapsEntity({
     this.data,
     this.status,
     this.message,
   });
 }
 
-class DatumEntity {
+class GetQuizzesTapsDatumEntity {
   @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "level")
@@ -34,11 +32,13 @@ class DatumEntity {
   @JsonKey(name: "instructor_id")
   int? instructorId;
   @JsonKey(name: "questions")
-  List<QuestionModel>? questions;
+  List<GetQuizzesTapsQuestionModel>? questions;
   @JsonKey(name: "user_answer")
-  UserAnswerModel? userAnswer;
+  GetQuizzesTapsUserAnswerModel? userAnswer;
+  @JsonKey(name: "deadline")
+  DateTime? deadline;
 
-  DatumEntity({
+  GetQuizzesTapsDatumEntity({
     this.id,
     this.level,
     this.title,
@@ -48,10 +48,11 @@ class DatumEntity {
     this.instructorId,
     this.questions,
     this.userAnswer,
+    this.deadline,
   });
 }
 
-class QuestionEntity {
+class GetQuizzesTapsQuestionEntity {
   @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "title")
@@ -65,9 +66,9 @@ class QuestionEntity {
   @JsonKey(name: "status")
   String? status;
   @JsonKey(name: "options")
-  List<OptionModel>? options;
+  List<GetQuizzesTapsOptionModel>? options;
 
-  QuestionEntity({
+  GetQuizzesTapsQuestionEntity({
     this.id,
     this.title,
     this.type,
@@ -78,7 +79,7 @@ class QuestionEntity {
   });
 }
 
-class OptionEntity {
+class GetQuizzesTapsOptionEntity {
   @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "title")
@@ -86,14 +87,14 @@ class OptionEntity {
   @JsonKey(name: "option_status")
   String? optionStatus;
 
-  OptionEntity({
+  GetQuizzesTapsOptionEntity({
     this.id,
     this.title,
     this.optionStatus,
   });
 }
 
-class UserAnswerEntity {
+class GetQuizzesTapsUserAnswerEntity {
   @JsonKey(name: "status")
   String? status;
   @JsonKey(name: "total_mark")
@@ -103,7 +104,7 @@ class UserAnswerEntity {
   @JsonKey(name: "question_answer")
   List<dynamic>? questionAnswer;
 
-  UserAnswerEntity({
+  GetQuizzesTapsUserAnswerEntity({
     this.status,
     this.totalMark,
     this.fullMark,

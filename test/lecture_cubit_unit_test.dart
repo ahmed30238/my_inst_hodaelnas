@@ -7,7 +7,7 @@ import 'package:eazifly/domain/use_cases/add_meeting_session_content_after_sessi
 import 'package:eazifly/domain/use_cases/get_session_assignmets_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart';
-import 'package:eazifly/domain/use_cases/get_session_content_using_sessionId_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_session_content_using_session_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_reports_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_cancel_session_entities.dart';

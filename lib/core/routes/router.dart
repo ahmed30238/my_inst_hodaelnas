@@ -59,6 +59,7 @@ import 'package:eazifly/presentation/view/programs/program_details_view/program_
 import 'package:eazifly/presentation/view/programs/programs_view.dart';
 import 'package:eazifly/presentation/view/programs/view_all_students/view_all_students.dart';
 import 'package:eazifly/presentation/view/settings/settings.dart';
+import 'package:eazifly/presentation/view/settings/student_preferences_edit/student_preferences_edit.dart';
 import 'package:eazifly/presentation/view/splash_screen/splash_view.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/student_answer.dart';
@@ -440,8 +441,20 @@ class AppRouter {
       case RoutePaths.studentPreferencesPath:
         return createRoute(
           BlocProvider(
-            create: (context) => StudentPreferencesCubit(),
-            child: StudentPreferences(),
+            create: (context) => StudentPreferencesCubit(
+              getInstructorMaxGenderAgeUseCase: sl(),
+              updateInstructorMaxGenderAgeUseCase: sl(),
+            ),
+            child: StudentPreferencesView(),
+          ),
+          settings,
+        );
+      case RoutePaths.studentPreferencesEditPath:
+        StudentPreferencesCubit cubit = settings.arguments as StudentPreferencesCubit;
+        return createRoute(
+          BlocProvider.value(
+            value: cubit,
+            child: StudentPreferencesEdit(),
           ),
           settings,
         );

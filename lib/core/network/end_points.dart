@@ -1,7 +1,7 @@
 class EndPoints {
   EndPoints._();
 
-  static String getMySesionsEndPoints({
+  static String getMySessionsEndPoints({
     required int currentPage,
     required int perPage,
   }) => "my-sessions?page=$currentPage&per_page=$perPage";
@@ -65,8 +65,13 @@ class EndPoints {
   }) => "notifications?type=$type&offset=$offset";
   static const getUserAssignment = "get/users/assignments";
 
-  static String getUserSession({required int userId, required int programId}) =>
-      "user/get/sessions?user_id=$userId&program_id=$programId";
+  static String getUserSession({
+    required int userId,
+    required int programId,
+    required int currentPage,
+    required int perPage,
+  }) =>
+      "user/get/sessions?user_id=$userId&program_id=$programId?page=$currentPage&per_page=$perPage";
 
   static String getUserProfileEndPoints({
     required int userId,
@@ -118,11 +123,14 @@ class EndPoints {
   }) => "home/get/quizzes?page=$currentPage&per_page=$perPage";
   static const instructorAvailability = "availability/time";
 
-  static String destryAvailabilityTime({required int timeSlotId}) =>
-      "availability/time/destroy/1";
+  static String destroyAvailabilityTime({required int timeSlotId}) =>
+      "availability/time/destroy/$timeSlotId";
 
-  static String getSessionUsingProgramId({required int programId}) =>
-      "get/program/sessions/$programId";
+  static String getSessionUsingProgramId({
+    required int programId,
+    required int currentPage,
+    required int perPage,
+  }) => "get/program/sessions/$programId?page=$currentPage&per_page=$perPage";
 
   static String getprogramQuizUsingProgramId({required int programId}) =>
       "get/program/quezzes/$programId";
@@ -165,4 +173,8 @@ class EndPoints {
 
   static const addInstructorNewHosts = "meeting/host/links";
   static const addMeetingSessionContentAfterSession = "session/assign/content";
+  static const updateInstructorMaxGenderAge = "update/max/gender/age";
+
+  static String getInstructorMaxGenderAge({required int instructorId}) =>
+      "get/max/gender/age/$instructorId";
 }

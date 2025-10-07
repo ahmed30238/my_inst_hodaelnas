@@ -44,4 +44,13 @@ class GetProgramQuizzesUsingProgramIdErrorState extends ProgramDetailsState {
 
 class GetProgramQuizzesUsingProgramIdLoadingState extends ProgramDetailsState {}
 
-class FetchingDataState extends ProgramDetailsState {}
+// class FetchingDataState extends ProgramDetailsState {}
+class GetSessionsLoadMoreState extends ProgramDetailsState {}
+
+class GetProgramSessionsLoadMoreErrorState extends ProgramDetailsState {
+  final String errorMessage;
+
+  GetProgramSessionsLoadMoreErrorState({
+    required this.errorMessage
+  });
+}

@@ -78,7 +78,6 @@ class _PublishTestState extends State<PublishTest> {
                     return const Center(child: Text("لا يوجد طلاب حالياً"));
                   }
 
-                  // تأكد أن طول checked يساوي عدد الطلاب مرة واحدة فقط
                   if (cubit.checked.length != studentList.length) {
                     cubit.checked =
                         List.generate(studentList.length, (_) => false);

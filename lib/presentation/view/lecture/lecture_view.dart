@@ -41,8 +41,6 @@ class _LectureViewState extends State<LectureView>
   late LectureCubit cubit;
   late StudentsCubit studentsCubit;
   late CancelationRequestsCubit cancelationCubit;
-
-  // late StudentsCubit studentsCubit;
   @override
   void initState() {
     super.initState();
@@ -107,7 +105,6 @@ class _LectureViewState extends State<LectureView>
                   cubit.getSessionDetailsEntities?.data?.status?.key ==
                       LectureStatesEnum.started.requestValue) {
                 var model = cubit.getSessionDetailsEntities?.data;
-                // if (model != null) {}
                 final timeMessage = gettingSessionTimeMessage(
                   context: context,
                   sessionId: widget.sessionId,

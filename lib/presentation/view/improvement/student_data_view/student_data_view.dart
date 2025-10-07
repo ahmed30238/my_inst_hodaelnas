@@ -6,7 +6,6 @@ import 'package:eazifly/core/component/teacher_report_bottom_sheet_design.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_state.dart';
@@ -24,6 +23,8 @@ import 'package:eazifly/presentation/view/students_view/student_data/widget/dumm
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../domain/entities/get_user_quizzes_entities.dart';
 
 class StudentDataView extends StatefulWidget {
   final int programId;
@@ -52,7 +53,7 @@ class _StudentDataViewState extends State<StudentDataView>
         gradientColors: gradientColors,
       ),
       StudentTest(
-        model: GetProgramQuizzesUsingProgramIdEntities(),
+        model: GetQuizzesTapsEntity(),
       ),
       const StudentDeliveries(),
       const Text("Reports"),

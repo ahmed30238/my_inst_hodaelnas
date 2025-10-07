@@ -15,7 +15,6 @@ import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/chat_model/check_chat_tojson.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
-import 'package:eazifly/data/models/details/get_session_assignments_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/details/get_session_reports_model.dart';
 import 'package:eazifly/data/models/details/get_user_reports_model.dart';
@@ -31,6 +30,7 @@ import 'package:eazifly/data/models/home/get_user_session/get_user_session.dart'
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/hosts/add_instructor_new_host_tojson.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
+import 'package:eazifly/data/models/instructor_max_gender_age/update_instructor_max_gender_age_to_json.dart';
 import 'package:eazifly/data/models/payment_methods/assign_favourite_payment_method_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
@@ -61,18 +61,17 @@ import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/get_available_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_cancelation_requests_entities.dart';
+import 'package:eazifly/domain/entities/get_instructor_max_gender_age_entities.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
-import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
 import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_users_answers_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_session_content_using_session_id_entity.dart';
-import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';
@@ -93,6 +92,7 @@ import '../models/hosts/add_instructor_new_host_model.dart';
 import '../models/hosts/show_all_hosts_model.dart';
 import '../models/sessions/add_meeting_session_content_to_json.dart';
 import '../models/show_report_questions_model.dart';
+import '../models/user/get_student_assignment_model.dart';
 
 class Repository extends BaseRepository {
   BaseRemoteDataSource baseRemoteDataSource;
@@ -418,10 +418,14 @@ class Repository extends BaseRepository {
   Future<Either<Failure, GetUserSessionModel>> getUserSessions({
     required int userId,
     required int programId,
+    required int currentPage,
+    required int perPage,
   }) async {
     final result = await baseRemoteDataSource.getUserSessions(
       programId: programId,
       userId: userId,
+      perPage: perPage,
+      currentPage: currentPage,
     );
     try {
       return Right(result);
@@ -460,10 +464,16 @@ class Repository extends BaseRepository {
 
   @override
   Future<Either<Failure, GetSessionUsingProgramIdModel>>
-  getSessionsUsingProgramId({required int programId}) async {
+  getSessionsUsingProgramId({
+    required int programId,
+    required int currentPage,
+    required int perPage,
+  }) async {
     try {
       final result = await baseRemoteDataSource.getSessionsUsingProgramId(
         programId: programId,
+        currentPage: currentPage,
+        perPage: perPage,
       );
       return Right(result);
     } on ServerException catch (e) {
@@ -472,8 +482,9 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetProgramQuizzesUsingProgramIdEntities>>
-  getQuizzesUsingProgramId({required int programId}) async {
+  Future<Either<Failure, GetQuizzesTapsEntity>> getQuizzesUsingProgramId({
+    required int programId,
+  }) async {
     final result = await baseRemoteDataSource.getQuizzesUsingProgramId(
       programId: programId,
     );
@@ -485,7 +496,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetUserQuizzesEntity>> getUserQuizzes({
+  Future<Either<Failure, GetQuizzesTapsEntity>> getUserQuizzes({
     required int programId,
     required int userId,
   }) async {
@@ -501,7 +512,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetStudentAssignmentEntities>> getStudentAssignment({
+  Future<Either<Failure, GetAssignmentsTapsModel>> getStudentAssignment({
     required int programId,
     required int userId,
   }) async {
@@ -814,7 +825,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetSessionAssignmentsModel>> getSessionAssignments({
+  Future<Either<Failure, GetAssignmentsTapsModel>> getSessionAssignments({
     required int sessionId,
   }) async {
     try {
@@ -1030,6 +1041,34 @@ class Repository extends BaseRepository {
         reportForType: reportForType,
         reportMakerId: reportMakerId,
         reportMakerType: reportMakerType,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetInstructorMaxGenderAgeEntity>>
+  getInstructorMaxGenderAge({required int instructorId}) async {
+    try {
+      final result = await baseRemoteDataSource.getInstructorMaxGenderAge(
+        instructorId: instructorId,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetInstructorMaxGenderAgeEntity>>
+  updateInstructorMaxGenderAge({
+    required UpdateInstructorMaxGenderAgeToJson data,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.updateInstructorMaxGenderAge(
+        data: data,
       );
       return Right(result);
     } on ServerException catch (e) {

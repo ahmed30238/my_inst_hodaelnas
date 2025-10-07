@@ -8,8 +8,6 @@ import 'package:eazifly/data/models/sessions/add_meeting_session_content_to_json
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
-import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
-import 'package:eazifly/domain/entities/get_session_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_session_content_using_session_id_entity.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:eazifly/domain/entities/get_session_reports_entities.dart';
@@ -19,7 +17,7 @@ import 'package:eazifly/domain/use_cases/add_meeting_session_content_after_sessi
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_assignmets_usecase.dart';
-import 'package:eazifly/domain/use_cases/get_session_content_using_sessionId_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_session_content_using_session_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_details_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_reports_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart';
@@ -29,6 +27,9 @@ import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../domain/entities/get_student_assignment_entities.dart';
+import '../../../domain/entities/get_user_quizzes_entities.dart';
 
 class LectureCubit extends Cubit<LectureState> {
   LectureCubit({
@@ -139,7 +140,11 @@ class LectureCubit extends Cubit<LectureState> {
     getSessionsUsingProgramIdLoader = true;
     emit(GetSessionUsingProgramIdLoadingState());
     var res = await getSessionsUsingProgramIdUsecase.call(
-      parameter: GetSessionsUsingProgramIdParameters(programId: programId),
+      parameter: GetSessionsUsingProgramIdParameters(
+        programId: programId,
+        currentPage: 1,
+        perPage: 10,
+      ),
     );
     res.fold(
       (l) {
@@ -154,7 +159,7 @@ class LectureCubit extends Cubit<LectureState> {
     );
   }
 
-  GetProgramQuizzesUsingProgramIdEntities?
+  GetQuizzesTapsEntity?
   getProgramQuizzesUsingProgramIdEntities;
   GetProgramQuizzesUsingProgramIdUsecase getProgramQuizzesUsingProgramIdUsecase;
   bool getProgramQuizzesUsingProgramIdLoader = false;
@@ -309,7 +314,7 @@ class LectureCubit extends Cubit<LectureState> {
     );
   }
 
-  GetSessionAssignmentsEntities? getSessionAssignmentsEntities;
+  GetAssignmentsTapsEntity? getSessionAssignmentsEntities;
   GetSessionAssignmetsUsecase getSessionAssignmentUsecase;
   bool getSessionAssignmentsLoader = false;
 

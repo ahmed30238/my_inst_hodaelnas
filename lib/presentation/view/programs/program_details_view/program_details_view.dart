@@ -14,10 +14,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProgramDetailsView extends StatefulWidget {
   final int programId;
-  const ProgramDetailsView({
-    super.key,
-    required this.programId,
-  });
+
+  const ProgramDetailsView({super.key, required this.programId});
 
   @override
   State<ProgramDetailsView> createState() => _ProgramDetailsViewState();
@@ -28,16 +26,33 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
   late ProgramDetailsCubit cubit;
 
   Future<void> fetch() async {
-    await cubit.getSessionsUsingProgramId(programId: widget.programId,context: context);
+    await cubit.getSessionsUsingProgramId(
+      programId: widget.programId,
+      context: context,
+    );
   }
 
   @override
   void initState() {
     cubit = ProgramDetailsCubit.get(context);
     cubit.initController(this, widget.programId);
-    cubit.getProgramDetails(programId: widget.programId,context: context);
+    cubit.getProgramDetails(programId: widget.programId, context: context);
     fetch();
+    cubit.programDetailsScrollController.addListener(_scrollListener);
+
     super.initState();
+  }
+
+  void _scrollListener() {
+    if (cubit.programDetailsScrollController.position.pixels >=
+        cubit.programDetailsScrollController.position.maxScrollExtent * 0.8) {
+      cubit.loadMoreSessions(context: context, programId: widget.programId);
+    }
+  }
+  @override
+  void dispose() {
+    cubit.programDetailsScrollController.removeListener(_scrollListener);
+    super.dispose();
   }
 
   @override
@@ -58,36 +73,30 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
         ),
       ),
       body: ListView(
+        controller: cubit.programDetailsScrollController,
         physics: const BouncingScrollPhysics(),
         children: [
           16.ph,
-          const StudentStats(
-            horizontalPadding: 0,
-          ),
+          const StudentStats(horizontalPadding: 0),
           16.ph,
-          ParticpatingStudentContainer(
-            programId: widget.programId,
-          ),
+          ParticpatingStudentContainer(programId: widget.programId),
           16.ph,
           BlocBuilder<ProgramDetailsCubit, ProgramDetailsState>(
             builder: (context, state) {
               return CustomTabBar(
                 controller: cubit.controller,
-                tabs: List.generate(
-                  cubit.tabs(context).length,
-                  (index) {
-                    bool isSelected = index == cubit.controller.index;
-                    return Text(
-                      cubit.tabs(context)[index],
-                      style: MainTextStyle.boldTextStyle(
-                        fontSize: 12,
-                        color: isSelected
-                            ? MainColors.primary
-                            : MainColors.onSurfaceSecondary,
-                      ),
-                    );
-                  },
-                ),
+                tabs: List.generate(cubit.tabs(context).length, (index) {
+                  bool isSelected = index == cubit.controller.index;
+                  return Text(
+                    cubit.tabs(context)[index],
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 12,
+                      color: isSelected
+                          ? MainColors.primary
+                          : MainColors.onSurfaceSecondary,
+                    ),
+                  );
+                }),
               );
             },
           ),
@@ -110,6 +119,3 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
     );
   }
 }
-// void fsdfs9(){ 
-//   LectureTimeTableLoaderContainer()
-// }

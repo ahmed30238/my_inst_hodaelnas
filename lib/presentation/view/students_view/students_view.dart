@@ -20,7 +20,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 
-import '../../../data/models/home/get_my_students_model/get_my_students_model.dart'; 
+import '../../../data/models/home/get_my_students_model/get_my_students_model.dart';
 
 class StudentsView extends StatefulWidget {
   const StudentsView({super.key});

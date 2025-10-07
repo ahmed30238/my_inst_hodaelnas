@@ -57,7 +57,6 @@ class _HomePageState extends State<HomePage> {
   void _onScroll() {
     if (_scrollController.position.pixels >=
         _scrollController.position.maxScrollExtent * 0.8) {
-      // Load more when user scrolls to 80% of the content
       HomePageCubit.get(context).loadMoreSessions();
     }
   }

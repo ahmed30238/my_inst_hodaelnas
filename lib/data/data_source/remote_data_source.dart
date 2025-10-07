@@ -28,7 +28,6 @@ import 'package:eazifly/data/models/destroy_availibilty_time_model.dart';
 import 'package:eazifly/data/models/details/get_cancelation_requests_model.dart';
 import 'package:eazifly/data/models/details/get_program_users_model.dart';
 import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
-import 'package:eazifly/data/models/details/get_session_assignments_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/details/get_session_reports_model.dart';
 import 'package:eazifly/data/models/details/get_user_reports_model.dart';
@@ -36,7 +35,6 @@ import 'package:eazifly/data/models/get_availability_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_tojson.dart';
-import 'package:eazifly/data/models/home/edit/program_tabs/get_program_quizzes_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_quiz_model.dart';
@@ -48,6 +46,7 @@ import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profi
 import 'package:eazifly/data/models/hosts/add_instructor_new_host_tojson.dart';
 import 'package:eazifly/data/models/hosts/show_all_hosts_model.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
+import 'package:eazifly/data/models/instructor_max_gender_age/update_instructor_max_gender_age_to_json.dart';
 import 'package:eazifly/data/models/notification/get_latest_notification_model.dart';
 import 'package:eazifly/data/models/notification/read_notification_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_favourite_payment_method_model.dart';
@@ -92,6 +91,7 @@ import 'package:eazifly/data/models/user/user_quizzes_model.dart';
 
 import '../../core/no_return_data_model/no_return_data_model.dart';
 import '../models/hosts/add_instructor_new_host_model.dart';
+import '../models/instructor_max_gender_age/get_instructor_max_gender_age_model.dart';
 import '../models/show_report_questions_model.dart';
 
 abstract class BaseRemoteDataSource {
@@ -174,6 +174,8 @@ abstract class BaseRemoteDataSource {
   Future<GetUserSessionModel> getUserSessions({
     required int programId,
     required int userId,
+    required int perPage,
+    required int currentPage,
   });
 
   Future<GetHomeQuizzesModel> getHomeQuizzes({
@@ -183,20 +185,22 @@ abstract class BaseRemoteDataSource {
 
   Future<GetSessionUsingProgramIdModel> getSessionsUsingProgramId({
     required int programId,
+    required int perPage,
+    required int currentPage,
   });
 
-  Future<GetProgramQuizzesUsingProgramIdModel> getQuizzesUsingProgramId({
+  Future<GetQuizzesTapsModel> getQuizzesUsingProgramId({
     required int programId,
   });
 
   Future<GetQuizModel> getQuiz({required int quizId});
 
-  Future<GetUserQuizzesModel> getUserQuizzes({
+  Future<GetQuizzesTapsModel> getUserQuizzes({
     required int programId,
     required int userId,
   });
 
-  Future<GetStudentAssignmentModel> getStudentAssignment({
+  Future<GetAssignmentsTapsModel> getStudentAssignment({
     required int programId,
     required int userId,
   });
@@ -276,7 +280,7 @@ abstract class BaseRemoteDataSource {
 
   Future<GetRequestToCancelSessionsModel> getRequestToCancelSession();
 
-  Future<GetSessionAssignmentsModel> getSessionAssignments({
+  Future<GetAssignmentsTapsModel> getSessionAssignments({
     required int sessionId,
   });
 
@@ -305,6 +309,14 @@ abstract class BaseRemoteDataSource {
   });
 
   Future<ShowAllHostsModel> showAllHosts();
+
+  Future<GetInstructorMaxGenderAgeModel> getInstructorMaxGenderAge({
+    required int instructorId,
+  });
+
+  Future<GetInstructorMaxGenderAgeModel> updateInstructorMaxGenderAge({
+    required UpdateInstructorMaxGenderAgeToJson data,
+  });
 
   Future<ShowInstructorProfileModel> showInstructorProfile({
     required int instructorId,
@@ -373,7 +385,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }) async {
     var response = await NetworkCall().get(
       path: date == null
-          ? EndPoints.getMySesionsEndPoints(
+          ? EndPoints.getMySessionsEndPoints(
               currentPage: currentPage,
               perPage: perPage,
             )
@@ -769,9 +781,16 @@ class RemoteDataSource extends BaseRemoteDataSource {
   Future<GetUserSessionModel> getUserSessions({
     required int programId,
     required int userId,
+    required int perPage,
+    required int currentPage,
   }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getUserSession(programId: programId, userId: userId),
+      path: EndPoints.getUserSession(
+        programId: programId,
+        userId: userId,
+        perPage: perPage,
+        currentPage: currentPage,
+      ),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
@@ -830,9 +849,15 @@ class RemoteDataSource extends BaseRemoteDataSource {
   @override
   Future<GetSessionUsingProgramIdModel> getSessionsUsingProgramId({
     required int programId,
+    required int perPage,
+    required int currentPage,
   }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getSessionUsingProgramId(programId: programId),
+      path: EndPoints.getSessionUsingProgramId(
+        programId: programId,
+        currentPage: currentPage,
+        perPage: perPage,
+      ),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
@@ -853,7 +878,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetProgramQuizzesUsingProgramIdModel> getQuizzesUsingProgramId({
+  Future<GetQuizzesTapsModel> getQuizzesUsingProgramId({
     required int programId,
   }) async {
     var response = await NetworkCall().get(
@@ -861,7 +886,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
-      return GetProgramQuizzesUsingProgramIdModel.fromJson(response?.data);
+      return GetQuizzesTapsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(response?.data),
@@ -870,7 +895,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetUserQuizzesModel> getUserQuizzes({
+  Future<GetQuizzesTapsModel> getUserQuizzes({
     required int programId,
     required int userId,
   }) async {
@@ -879,7 +904,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
-      return GetUserQuizzesModel.fromJson(response?.data);
+      return GetQuizzesTapsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(response?.data),
@@ -888,7 +913,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetStudentAssignmentModel> getStudentAssignment({
+  Future<GetAssignmentsTapsModel> getStudentAssignment({
     required int programId,
     required int userId,
   }) async {
@@ -900,7 +925,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
-      return GetStudentAssignmentModel.fromJson(response?.data);
+      return GetAssignmentsTapsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(response?.data),
@@ -913,7 +938,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     required int timeSlotId,
   }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.destryAvailabilityTime(timeSlotId: timeSlotId),
+      path: EndPoints.destroyAvailabilityTime(timeSlotId: timeSlotId),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
@@ -1416,7 +1441,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetSessionAssignmentsModel> getSessionAssignments({
+  Future<GetAssignmentsTapsModel> getSessionAssignments({
     required int sessionId,
   }) async {
     var response = await NetworkCall().get(
@@ -1424,7 +1449,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
 
     if (response?.statusCode == 200) {
-      return GetSessionAssignmentsModel.fromJson(response?.data);
+      return GetAssignmentsTapsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(response?.data),
@@ -1706,6 +1731,41 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return ShowReportQuestionsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+      );
+    }
+  }
+
+  @override
+  Future<GetInstructorMaxGenderAgeModel> getInstructorMaxGenderAge({
+    required int instructorId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getInstructorMaxGenderAge(instructorId: instructorId),
+    );
+
+    if (response?.statusCode == 200) {
+      return GetInstructorMaxGenderAgeModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+      );
+    }
+  }
+
+  @override
+  Future<GetInstructorMaxGenderAgeModel> updateInstructorMaxGenderAge({
+    required UpdateInstructorMaxGenderAgeToJson data,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.updateInstructorMaxGenderAge,
+      data: data.toJson(),
+    );
+
+    if (response?.statusCode == 200) {
+      return GetInstructorMaxGenderAgeModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(response?.data),

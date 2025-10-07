@@ -73,8 +73,10 @@ import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:get_it/get_it.dart";
 
 import "../../domain/use_cases/add_meeting_session_content_after_session.dart";
-import "../../domain/use_cases/get_session_content_using_sessionId_usecase.dart";
+import "../../domain/use_cases/get_instructor_max_age_usecase.dart";
+import "../../domain/use_cases/get_session_content_using_session_id_usecase.dart";
 import "../../domain/use_cases/show_report_question_usecase.dart";
+import "../../domain/use_cases/update_instructor_max_gender_usecase.dart";
 
 GetIt sl = GetIt.instance;
 
@@ -221,7 +223,7 @@ class ServiceLocator {
       () => GetReportQuestionsUsecase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
-          () => ShowReportQuestionsUsecase(baseRepository: sl()),
+      () => ShowReportQuestionsUsecase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
       () => PosSessionReportUsecase(baseRepository: sl()),
@@ -230,6 +232,12 @@ class ServiceLocator {
       () => GetSessionReportsUsecase(baseRepository: sl()),
     );
     sl.registerLazySingleton(() => CheckChatUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+      () => GetInstructorMaxGenderAgeUseCase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
+      () => UpdateInstructorMaxGenderAgeUseCase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
       () => GetCancelationRequestsUsecase(baseRepository: sl()),
     );

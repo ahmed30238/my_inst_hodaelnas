@@ -104,3 +104,4 @@ class GetMySessionsUsers {
     this.userImage,
   });
 }
+

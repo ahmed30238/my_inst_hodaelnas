@@ -8,40 +8,34 @@ import 'package:eazifly/presentation/view/students_view/student_data/deliveries_
 import 'package:eazifly/presentation/view/students_view/student_data/widget/custom_list_tile.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
+import '../../../../../core/routes/paths.dart';
+import '../../../../../data/models/user/get_student_assignment_model.dart';
+import '../../../../../domain/entities/get_student_assignment_entities.dart';
+import 'package:collection/collection.dart';
+
+import '../../../../controller/test_delivery/tests_and_delivery_cubit.dart';
 
 class DeliveriesBodyWidget extends StatelessWidget {
-  final int listLength;
-  final List<String> title;
-  final List<String> subTitle;
+  final GetAssignmentsTapsEntity? data;
+
   final double? separatorPadding;
-  final List<bool> hasNote;
-  final Function(int index) onTap;
-  final List<String> fullMark;
-  final List<String> studentMark;
-  final List<String> state;
+  final int? userId;
+
 
   const DeliveriesBodyWidget({
     super.key,
-    required this.listLength,
-    required this.title,
-    required this.subTitle,
-    required this.hasNote,
+    this.userId,
     this.separatorPadding,
-    required this.onTap,
-    required this.fullMark,
-    required this.studentMark,
-    required this.state,
+    required this.data,
   });
 
   @override
   Widget build(BuildContext context) {
     var lang = context.loc!;
-    if (listLength == 0 ||
-        title.isEmpty ||
-        subTitle.isEmpty ||
-        hasNote.isEmpty) {
+    if (data?.data?.isEmpty == true) {
       return Column(
         children: [
           LottieBuilder.asset(
@@ -61,45 +55,59 @@ class DeliveriesBodyWidget extends StatelessWidget {
       );
     }
 
-    final safeLength = [
-      listLength,
-      title.length,
-      subTitle.length,
-      hasNote.length,
-    ].reduce((a, b) => a < b ? a : b);
-
     return ListView.separated(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
-      itemCount: safeLength,
+      itemCount: data?.data?.length ?? 0,
       itemBuilder: (context, index) {
+        final studentData = getStudent(index, data, userId ?? 0);
+        final text = data?.data?[index].text ?? "";
+
         return Column(
           children: [
             CustomListTile(
-              onTap: () {
-                onTap.call(index);
-              },
-              title: title[index],
-              subTitle: subTitle[index].length > 16
-                  ? subTitle[index].substring(0, 16)
-                  : subTitle[index],
+              onTap: () =>         Navigator.pushNamed(
+                context,
+                RoutePaths.homeworkEvaluationPath,
+                arguments: {
+                  "cubit":  context.read<TestsAndDeliveryCubit>(),
+                  "assignmentId": data?.data?[index].id ?? 0,
+                },
+              ),
+              title: data?.data?[index].title,
+              subTitle: text.length > 16 ? "${text.substring(0, 16)}..." : text,
               iconContainerColor: MainColors.background,
               trailing: DeliveriesBodyWidgetTrailing(
-                state: state[index],
+                state: studentData?.status?.toString() ?? "",
                 isDelivered:
-                    DeliverStatus.deliverDone.requestValue == state[index],
-                fullMark: fullMark[index],
-                studentMark: studentMark[index],
+                    DeliverStatus.deliverDone.requestValue ==
+                    studentData?.status,
+                fullMark: studentData?.mark?.toString() ?? "",
+                studentMark: studentData?.mark?.toString() ?? "",
               ),
               icon: MyImages.drawerSett,
             ),
-            if (index == safeLength - 1) SizedBox(height: 16.h),
+            if (index == (data?.data?.length ?? 0) - 1) SizedBox(height: 16.h),
           ],
         );
       },
       separatorBuilder: (context, index) {
-        return SeparatedWidget(isThereNotes: hasNote[index]);
+        final studentData = getStudent(index, data, userId ?? 0);
+
+        return SeparatedWidget(
+          isThereNotes: studentData?.instructorNote != null,
+        );
       },
     );
   }
+}
+
+GetAssignmentsTapsStudenAssignment? getStudent(
+  int index,
+  GetAssignmentsTapsEntity? data,
+  int userId,
+) {
+  return data?.data?[index].studenAssignment?.firstWhereOrNull(
+    (element) => int.tryParse(element.userId ?? "") == userId,
+  );
 }

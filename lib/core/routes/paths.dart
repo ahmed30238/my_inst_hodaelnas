@@ -51,4 +51,5 @@ class RoutePaths {
   static const lectureReportDetailsView = "lectureReportDetailsView";
   static const editProfile = "editProfile";
   static const studentPreferencesPath = "studentPreferencesPath";
+  static const studentPreferencesEditPath = "studentPreferencesEditPath";
 }

@@ -2,6 +2,7 @@ import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class OneGenderPreferencesWidget extends StatelessWidget {
   final String gender;
@@ -29,15 +30,21 @@ class OneGenderPreferencesWidget extends StatelessWidget {
           children: [
             Expanded(
               child: CustomTextFormField(
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 hintText: "من",
                 controller: fromController,
+                filledColor: MainColors.background,
               ),
             ),
             8.pw,
             Expanded(
               child: CustomTextFormField(
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 hintText: "الي",
                 controller: toController,
+                filledColor: MainColors.background,
               ),
             ),
             4.pw,

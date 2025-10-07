@@ -156,7 +156,6 @@ class LectureTimeTableContainer extends StatelessWidget {
                                             ),
                                           );
                                         } else {
-                                          // إذا لم يكن هناك يوزرز
                                           return const SizedBox();
                                         }
                                       },

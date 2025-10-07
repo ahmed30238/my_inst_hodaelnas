@@ -8,7 +8,6 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
-import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
@@ -30,8 +29,6 @@ import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
-import '../../../controller/test_delivery/tests_and_delivery_cubit.dart';
 
 class StudentDataScreen extends StatefulWidget {
   final int userId;
@@ -213,32 +210,7 @@ class _StudentTabViews extends StatelessWidget {
             ? const ExamBodyShimmerList()
             : GestureDetector(
                 child: ExamBodyWidget(
-                  onTap: (index) {
-                    Navigator.pushNamed(
-                      context,
-                      RoutePaths.examViewPath,
-                      arguments: {
-                        "quizId": cubit.getUserQuizzesEntities?.data?[index].id,
-                      },
-                    );
-                  },
-                  listLength: cubit.getUserQuizzesEntities?.data?.length ?? 0,
-                  state:
-                      (cubit.getUserQuizzesEntities?.data
-                          ?.map((e) => e.level ?? "")
-                          .toList() ??
-                      []),
-                  subTitle:
-                      (cubit.getUserQuizzesEntities?.data
-                          ?.map((e) => e.level ?? "")
-                          .toList() ??
-                      []),
-                  title:
-                      (cubit.getUserQuizzesEntities?.data
-                          ?.map((e) => e.title ?? "")
-                          .toList() ??
-                      []),
-
+                  data: cubit.getUserQuizzesEntities,
                   // model: cubit.getUserQuizzesEntities!
                 ),
               );
@@ -246,82 +218,8 @@ class _StudentTabViews extends StatelessWidget {
         return cubit.getAssignmentLoader
             ? const AssignmentsShimmerList()
             : DeliveriesBodyWidget(
-                studentMark:
-                    cubit.getStudentAssignmentEntities?.data
-                        ?.map(
-                          (e) =>
-                              e.studenAssignment
-                                  ?.firstWhere(
-                                    (element) =>
-                                        int.tryParse(element.userId ?? "0") ==
-                                        userId,
-                                  )
-                                  .mark
-                                  ?.toString() ??
-                              "",
-                        )
-                        .toList() ??
-                    [],
-                state:
-                    cubit.getStudentAssignmentEntities?.data
-                        ?.map(
-                          (e) =>
-                              e.studenAssignment
-                                  ?.firstWhere(
-                                    (element) =>
-                                        int.tryParse(element.userId ?? "0") ==
-                                        userId,
-                                  )
-                                  .status
-                                  ?.toString() ??
-                              "",
-                        )
-                        .toList() ??
-                    [],
-                fullMark:
-                    cubit.getStudentAssignmentEntities?.data
-                        ?.map(
-                          (e) =>
-                              e.studenAssignment
-                                  ?.firstWhere(
-                                    (element) =>
-                                        int.tryParse(element.userId ?? "0") ==
-                                        userId,
-                                  )
-                                  .mark // TODO => Need full assignment Mark
-                                  ?.toString() ??
-                              "0",
-                        )
-                        .toList() ??
-                    [],
-                onTap: (index) {
-                  Navigator.pushNamed(
-                    context,
-                    RoutePaths.homeworkEvaluationPath,
-                    arguments: {
-                      "cubit": context.read<TestsAndDeliveryCubit>(),
-                      "assignmentId":
-                          cubit.getStudentAssignmentEntities?.data?[index].id,
-                    },
-                  );
-                },
-                listLength:
-                    cubit.getStudentAssignmentEntities?.data?.length ?? 0,
-                title:
-                    cubit.getStudentAssignmentEntities?.data
-                        ?.map((e) => e.title?.toString() ?? "")
-                        .toList() ??
-                    [],
-                subTitle:
-                    cubit.getStudentAssignmentEntities?.data
-                        ?.map((e) => e.text?.toString() ?? "")
-                        .toList() ??
-                    [],
-                hasNote:
-                    cubit.getStudentAssignmentEntities?.data
-                        ?.map((e) => false)
-                        .toList() ??
-                    [],
+                data: cubit.getStudentAssignmentEntities,
+                userId: userId,
               );
       case 4:
         var title =
