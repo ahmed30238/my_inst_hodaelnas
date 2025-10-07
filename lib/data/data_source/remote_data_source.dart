@@ -1766,9 +1766,17 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
     if (response?.statusCode == 200) {
       return GetInstructorMaxGenderAgeModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
       );
     }
   }
@@ -1782,7 +1790,7 @@ String _extractErrorMessage(dynamic message) {
   if (message is Map<String, dynamic>) {
     for (var value in message.values) {
       if (value is List && value.isNotEmpty) {
-        return value.first.toString(); // أول خطأ في أول قائمة
+        return value.first.toString();
       } else if (value is String) {
         return value;
       }

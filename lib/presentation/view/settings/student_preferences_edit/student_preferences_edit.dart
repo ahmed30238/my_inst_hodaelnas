@@ -59,11 +59,11 @@ class _StudentPreferencesEditState extends State<StudentPreferencesEdit> {
                 backgroundColor: Colors.green,
               ),
             );
-            Navigator.pop(context); // Go back to view screen
+            Navigator.pop(context);
           }
 
           if (state is UpdateInstructorMaxGenderAgeErrorState) {
-            Navigator.pop(context); // Close loading dialog
+            Navigator.pop(context);
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(state.error), backgroundColor: Colors.red),
             );

@@ -1,6 +1,3 @@
-import 'package:dartz/dartz.dart';
-import 'package:eazifly/core/general_failure/failure.dart';
-import 'package:eazifly/domain/entities/get_instructor_max_gender_age_entities.dart';
 import 'package:eazifly/presentation/controller/students_preferences/student_preferences_state.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/cupertino.dart';
@@ -108,10 +105,9 @@ class StudentPreferencesCubit extends Cubit<StudentPreferencesState> {
           male: maleAges,
         );
 
-    Either<Failure, GetInstructorMaxGenderAgeEntity> response =
-        await updateInstructorMaxGenderAgeUseCase.call(
-          parameter: UpdateInstructorMaxGenderAgeParameters(data: requestData),
-        );
+    final response = await updateInstructorMaxGenderAgeUseCase.call(
+      parameter: UpdateInstructorMaxGenderAgeParameters(data: requestData),
+    );
 
     response.fold(
       (failure) {
