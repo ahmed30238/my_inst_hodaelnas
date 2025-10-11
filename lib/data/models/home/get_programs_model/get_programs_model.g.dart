@@ -31,7 +31,9 @@ GetProgramsDatumModel _$GetProgramsDatumModelFromJson(
   ..label = json['label'] as String?
   ..description = json['description'] as String?
   ..duration = GetProgramsDatumEntity.customInt(json['duration'])
-  ..specializationId = json['specialization_id'] as String?
+  ..specializationId = (json['specialization_id'] as List<dynamic>?)
+      ?.map((e) => (e as num).toInt())
+      .toList()
   ..renew = json['renew']
   ..sessionType = json['session_type']
   ..relationType = json['relation_type']

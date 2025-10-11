@@ -54,8 +54,12 @@ GetProgramDetailsDataModel _$GetProgramDetailsDataModelFromJson(
           json['status'] as Map<String, dynamic>,
         )
   ..faqs = json['faqs'] as List<dynamic>?
-  ..specialization = json['specialization'] as String?
-  ..specializationId = (json['specialization_id'] as num?)?.toInt()
+  ..specialization = (json['specialization'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList()
+  ..specializationId = (json['specialization_id'] as List<dynamic>?)
+      ?.map((e) => (e as num).toInt())
+      .toList()
   ..instructors = (json['instructors'] as List<dynamic>?)
       ?.map(
         (e) => GetProgramDetailsInstructorModel.fromJson(
