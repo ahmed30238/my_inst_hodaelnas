@@ -116,7 +116,7 @@ class Repository extends BaseRepository {
     required int currentPage,
   }) async {
     try {
-      final result = await baseRemoteDataSource.getMySesions(
+      final result = await baseRemoteDataSource.getMySessions(
         date: date,
         currentPage: currentPage,
         perPage: perPage,
@@ -321,8 +321,8 @@ class Repository extends BaseRepository {
 
   @override
   Future<Either<Failure, GetUserAssignmentEntities>> getUserAssignment() async {
-    final result = await baseRemoteDataSource.getUserAssignemt();
     try {
+      final result = await baseRemoteDataSource.getUserAssignment();
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
@@ -500,11 +500,11 @@ class Repository extends BaseRepository {
     required int programId,
     required int userId,
   }) async {
-    final result = await baseRemoteDataSource.getUserQuizzes(
-      programId: programId,
-      userId: userId,
-    );
     try {
+      final result = await baseRemoteDataSource.getUserQuizzes(
+        programId: programId,
+        userId: userId,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

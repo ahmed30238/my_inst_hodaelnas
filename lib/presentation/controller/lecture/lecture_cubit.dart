@@ -197,18 +197,22 @@ class LectureCubit extends Cubit<LectureState> {
   //! api
   GetCancelSessionReasonUsecase getCancelSessionReasonUsecase;
   GetCancelSessionReasonEntities? getCancelSessionReasonEntities;
+  bool getCancelSessionReasonLoader = false;
 
   Future<void> getCancelSessionReason() async {
+    getCancelSessionReasonLoader = true;
     emit(GetProgramQuestionsLoadingState());
     var res = await getCancelSessionReasonUsecase.call(
       parameter: NoParameter(),
     );
     res.fold(
       (l) {
+        getCancelSessionReasonLoader = false;
         emit(GetProgramQuestionsErrorState(errorMessage: l.message));
       },
       (r) {
         getCancelSessionReasonEntities = r;
+        getCancelSessionReasonLoader = false;
         emit(GetProgramQuestionsSuccessState());
       },
     );

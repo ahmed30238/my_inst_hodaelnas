@@ -88,7 +88,6 @@ import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/pos
 import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/user_feedback_model.dart';
 import 'package:eazifly/data/models/user/get_student_assignment_model.dart';
 import 'package:eazifly/data/models/user/user_quizzes_model.dart';
-
 import '../../core/no_return_data_model/no_return_data_model.dart';
 import '../models/hosts/add_instructor_new_host_model.dart';
 import '../models/instructor_max_gender_age/get_instructor_max_gender_age_model.dart';
@@ -97,7 +96,7 @@ import '../models/show_report_questions_model.dart';
 abstract class BaseRemoteDataSource {
   Future<LoginModel> login({required LoginToJson data});
 
-  Future<GetMySessionsModel> getMySesions({
+  Future<GetMySessionsModel> getMySessions({
     String? date,
     required int perPage,
     required int currentPage,
@@ -145,7 +144,7 @@ abstract class BaseRemoteDataSource {
 
   Future<RegenerateQuizModel> regenerateQuiz({required int quizId});
 
-  Future<GetUserAssignmentModel> getUserAssignemt();
+  Future<GetUserAssignmentModel> getUserAssignment();
 
   Future<GetCancelSessionReasonModel> getCancelSessionReason();
 
@@ -344,6 +343,7 @@ abstract class BaseRemoteDataSource {
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
+
   @override
   Future<LoginModel> login({required LoginToJson data}) async {
     var response = await NetworkCall().post(
@@ -378,7 +378,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetMySessionsModel> getMySesions({
+  Future<GetMySessionsModel> getMySessions({
     String? date,
     required int perPage,
     required int currentPage,
@@ -651,7 +651,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetUserAssignmentModel> getUserAssignemt() async {
+  Future<GetUserAssignmentModel> getUserAssignment() async {
     var response = await NetworkCall().get(path: EndPoints.getUserAssignment);
     if (response?.statusCode == 200) {
       log("${response?.data}");

@@ -1,7 +1,9 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:eazifly/core/app_constances/app_constances.dart';
 import 'package:eazifly/core/network/api_constances.dart';
 import 'package:eazifly/core/network/handle_token.dart';
+import 'package:eazifly/core/network/retry_interceptors.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/router.dart';
 import 'package:quick_log/quick_log.dart';
@@ -11,9 +13,16 @@ class NetworkCall {
   final Dio _dio = Dio();
 
   NetworkCall._() {
-    _dio.interceptors.add(RequestsInspectorInterceptor());
+    _dio.interceptors.addAll([
+      RequestsInspectorInterceptor(),
+      RetryInterceptor(
+        dio: _dio,
+        maxDelay: NetworkConfig.retryMaxDelay,
+        initialDelay: NetworkConfig.retryInitialDelay,
+        maxRetries: NetworkConfig.maxRetries,
+      ),
+    ]);
   }
-
 
   static final _instance = NetworkCall._();
 
@@ -26,7 +35,7 @@ class NetworkCall {
     Map<String, dynamic>? headers,
     ResponseType? responseType,
     Map<String, dynamic>? queryParameters,
-    
+
     bool withHeaders = true,
   }) async {
     Response? response;
@@ -37,6 +46,8 @@ class NetworkCall {
       var tokenFromMemory = TokenUtil.getTokenFromMemory();
       logger.debug(tokenFromMemory);
       var options = Options(
+        sendTimeout: Duration(seconds: 30),
+        receiveTimeout: Duration(seconds: 30),
         headers: withHeaders
             ? {
                 if (tokenFromMemory.isNotEmpty) ...{
@@ -136,8 +147,11 @@ class NetworkCall {
         responseType: responseType,
       );
 
-      response = await _dio.delete(path,
-          options: options, queryParameters: queryParameters);
+      response = await _dio.delete(
+        path,
+        options: options,
+        queryParameters: queryParameters,
+      );
     } on DioException catch (e) {
       logger.error('Error is : ${e.message}');
       response = e.response;
@@ -160,6 +174,8 @@ class NetworkCall {
     try {
       logger.fine('your url is $path');
       var options = Options(
+        sendTimeout: Duration(seconds: 30),
+        receiveTimeout: Duration(seconds: 30),
         headers: withHeaders
             ? {
                 if (customizedToken != null) ...{
@@ -176,11 +192,7 @@ class NetworkCall {
         responseType: responseType,
       );
 
-      response = await _dio.post(
-        path,
-        data: data,
-        options: options,
-      );
+      response = await _dio.post(path, data: data, options: options);
     } on DioException catch (e) {
       response = e.response;
       logger.error(response);
@@ -191,32 +203,36 @@ class NetworkCall {
 
   Future<Response?> handleResponse({required Response response}) async {
     logger.fine(response.data);
-    
+
     // التحقق من الـ HTTP status code الأساسي
     if (response.statusCode == 200) {
       // التحقق من الـ status اللي جوا الـ response body
       if (response.data is Map<String, dynamic>) {
         final responseData = response.data as Map<String, dynamic>;
         final innerStatus = responseData['status'];
-        
+
         // لو الـ status جوا الـ response هو 401، يبقى المستخدم مش مصرح له
         if (innerStatus == 401) {
           logger.warning('Unauthenticated user detected from response body');
           await TokenUtil.clearToken();
-          navKey.currentState
-              ?.pushNamedAndRemoveUntil(RoutePaths.loginPath, (route) => false);
+          navKey.currentState?.pushNamedAndRemoveUntil(
+            RoutePaths.loginPath,
+            (route) => false,
+          );
           return response; // أو ممكن ترجع null حسب احتياجك
         }
       }
-      
+
       return response;
     } else if (response.statusCode == 401) {
       // التعامل مع الـ HTTP 401 العادي
       await TokenUtil.clearToken();
-      navKey.currentState
-          ?.pushNamedAndRemoveUntil(RoutePaths.loginPath, (route) => false);
+      navKey.currentState?.pushNamedAndRemoveUntil(
+        RoutePaths.loginPath,
+        (route) => false,
+      );
     }
-    
+
     return response;
   }
 }

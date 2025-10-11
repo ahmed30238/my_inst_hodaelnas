@@ -111,15 +111,16 @@ void main() {
     ]);
   });
   group("getCancelSessionReason method testing", () {
+
+    final dataFromServer = [
+      GetCancelSessionReasonDatumModel.fromJson({"id": 1, "title": "title 1"}),
+      GetCancelSessionReasonDatumModel.fromJson({"id": 2, "title": "title 2"}),
+      GetCancelSessionReasonDatumModel.fromJson({"id": 3, "title": "title 3"}),
+    ];
     test("test success state", () async {
       // Arrange
       final mockResponse = GetCancelSessionReasonEntities(
-        data: [
-          GetCancelSessionReasonDatumModel.fromJson({
-            "id": 1,
-            "title": "title",
-          }),
-        ],
+        data: dataFromServer,
       );
       // setup
       when(
@@ -154,62 +155,25 @@ void main() {
 
       expect(ServerFailure(message: "error occured"), mockResponse);
     });
+    test("""test values """, () async {
+      final mockResponse = GetCancelSessionReasonEntities(
+        data: dataFromServer,
+      );
+      when(
+            () => mockGetCancelSessionReasonUsecase.call(parameter: NoParameter()),
+      ).thenAnswer((_) async => Right(mockResponse));
+
+      expect(sut.getCancelSessionReasonLoader, false);
+      final future = sut.getCancelSessionReason();
+      expect(sut.getCancelSessionReasonLoader, true);
+      await future;
+      verify(
+            () => mockGetCancelSessionReasonUsecase.call(parameter: NoParameter()),
+      ).called(1);
+      expect(sut.getCancelSessionReasonEntities?.data, dataFromServer);
+      expect(sut.getCancelSessionReasonLoader, false);
+    });
   });
 
-  // group("getCancelSessionReason method testing", () {
-  //   test(
-  //     "should call getCancelSessionReasonUsecase and emit success state",
-  //     () async {
-  //       // Arrange
-  //       final mockResponse = GetCancelSessionReasonEntities(
-  //         data: [
-  //           GetCancelSessionReasonDatumModel.fromJson({
-  //             "id": 1,
-  //             "title": "title",
-  //           }),
-  //         ],
-  //       );
-  //
-  //       when(
-  //         () =>
-  //             mockGetCancelSessionReasonUsecase.call(parameter: NoParameter()),
-  //       ).thenAnswer((_) async => Right(mockResponse));
-  //
-  //       // Act
-  //       await sut.getCancelSessionReason();
-  //
-  //       // Assert
-  //       verify(
-  //         () =>
-  //             mockGetCancelSessionReasonUsecase.call(parameter: NoParameter()),
-  //       ).called(1);
-  //
-  //       expect(sut.getCancelSessionReasonEntities, mockResponse);
-  //     },
-  //   );
-  //
-  //   test(
-  //     "should emit error state when getCancelSessionReasonUsecase fails",
-  //     () async {
-  //       // Arrange
-  //       final failure = ServerFailure(message: "Error occurred");
-  //
-  //       when(
-  //         () =>
-  //             mockGetCancelSessionReasonUsecase.call(parameter: NoParameter()),
-  //       ).thenAnswer((_) async => Left(failure));
-  //
-  //       // Act
-  //       await sut.getCancelSessionReason();
-  //
-  //       // Assert
-  //       verify(
-  //         () =>
-  //             mockGetCancelSessionReasonUsecase.call(parameter: NoParameter()),
-  //       ).called(1);
-  //
-  //       expect(sut.getCancelSessionReasonEntities, null);
-  //     },
-  //   );
-  // });
+
 }
