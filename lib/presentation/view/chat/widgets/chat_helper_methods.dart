@@ -11,20 +11,17 @@ import '../../../controller/home_page/home_page_cubit.dart';
 
 Future<void> handleChatTap(
   StudentModel? user,
-  int chatId,
   BuildContext context,
   ChatsCubit cubit,
 ) async {
   if (user?.id == null) return;
 
   try {
-    // cubit.fillCurrentStudent(chatId);
     final homeCubit = context.read<HomePageCubit>();
-
     await homeCubit.checkChat(receiverId: user?.id.toString() ?? "");
-
     if (homeCubit.checkChatEntity?.data?.id != null) {
-      cubit.fillCurrentStudent(homeCubit.checkChatEntity?.data?.id ?? 0);
+      final chatId = homeCubit.checkChatEntity?.data?.id ?? 0;
+      cubit.fillCurrentStudent(chatId);
       log("current user is ${cubit.currentStudent?.name}");
 
       await Future.delayed(const Duration(milliseconds: 50));
@@ -33,7 +30,7 @@ Future<void> handleChatTap(
         Navigator.pushNamed(
           context,
           RoutePaths.dmViewPath,
-          arguments: {"chatId": homeCubit.checkChatEntity!.data!.id.toString()},
+          arguments: {"chatId": chatId.toString()},
         );
       }
     } else {

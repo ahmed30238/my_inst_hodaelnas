@@ -10,26 +10,18 @@ import 'package:eazifly/presentation/view/layout/test_delivery/widget/buid_attac
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-// إضافة enum لحالة الرسالة
-enum MessageStatus {
-  sending, // جاري الإرسال
-  sent, // تم الإرسال
-  delivered, // تم التوصيل
-  read, // تم القراءة
-  failed // فشل الإرسال
-}
+import '../../../../../core/enums/message_status.dart';
 
 class TextMessageItem extends StatelessWidget {
-  final bool isLastMesage;
+  final bool isLastMessage;
   final bool? isThereImages;
   final String messageSenderAvatar;
   final Message messageModel;
-  final MessageStatus? messageStatus; // إضافة حالة الرسالة
+  final MessageStatus? messageStatus;
   final String file;
   const TextMessageItem({
     super.key,
-    this.isLastMesage = true,
+    this.isLastMessage = true,
     this.isThereImages = false,
     required this.messageModel,
     required this.messageSenderAvatar,
@@ -93,7 +85,7 @@ class TextMessageItem extends StatelessWidget {
                   const ImagesArea(),
                 },
                 8.ph,
-                if (isLastMesage) ...{
+                if (isLastMessage) ...{
                   Text(
                     '12/2/2024',
                     textAlign: TextAlign.center,
@@ -168,7 +160,7 @@ Widget _buildMessageContent(
           mainAxisSize: MainAxisSize.min,
           children: [
             Flexible(
-              child: _buildTextWithLinks(message),
+              child: _buildTextWithLinks(message,context),
             ),
             8.pw,
             Row(
@@ -181,7 +173,6 @@ Widget _buildMessageContent(
                     color: MainColors.onPrimary,
                   ),
                 ),
-                // إضافة أيقونة حالة الرسالة للمرسل فقط
                 if (message.isSender && messageStatus != null) ...[
                   4.pw,
                   _buildMessageStatusIcon(messageStatus),
@@ -196,7 +187,7 @@ Widget _buildMessageContent(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildTextWithLinks(message),
+          _buildTextWithLinks(message,context),
           8.ph,
           GestureDetector(
             onTap: () {
@@ -240,9 +231,7 @@ Widget _buildMessageContent(
   }
 }
 
-// الدالة الجديدة لبناء النص مع دعم الروابط
-Widget _buildTextWithLinks(Message message) {
-  // RegExp للبحث عن الروابط
+Widget _buildTextWithLinks(Message message,BuildContext context) {
   final urlRegex = RegExp(
     r'https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)',
     caseSensitive: false,
@@ -252,9 +241,7 @@ Widget _buildTextWithLinks(Message message) {
   String text = message.content;
   int lastIndex = 0;
 
-  // البحث عن جميع الروابط في النص
   for (Match match in urlRegex.allMatches(text)) {
-    // إضافة النص العادي قبل الرابط
     if (match.start > lastIndex) {
       spans.add(TextSpan(
         text: text.substring(lastIndex, match.start),
@@ -266,7 +253,6 @@ Widget _buildTextWithLinks(Message message) {
       ));
     }
 
-    // إضافة الرابط
     final url = match.group(0)!;
     spans.add(TextSpan(
       text: url,
@@ -279,13 +265,12 @@ Widget _buildTextWithLinks(Message message) {
       ).copyWith(
         decoration: TextDecoration.underline,
       ),
-      recognizer: TapGestureRecognizer()..onTap = () => openUrl(url),
+      recognizer: TapGestureRecognizer()..onTap = () => openUrl(url,context),
     ));
 
     lastIndex = match.end;
   }
 
-  // إضافة باقي النص بعد آخر رابط
   if (lastIndex < text.length) {
     spans.add(TextSpan(
       text: text.substring(lastIndex),
@@ -296,7 +281,6 @@ Widget _buildTextWithLinks(Message message) {
     ));
   }
 
-  // إذا لم يتم العثور على روابط، أرجع النص العادي
   if (spans.isEmpty) {
     return Text(
       message.content,

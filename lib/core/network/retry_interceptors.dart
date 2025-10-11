@@ -52,7 +52,6 @@ class RetryInterceptor extends Interceptor {
       return super.onError(e, handler);
     }
   }
-
   bool _shouldRetry(DioException err) {
     if (err.type == DioExceptionType.cancel) {
       return false;

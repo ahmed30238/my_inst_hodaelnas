@@ -19,6 +19,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/enums/message_status.dart';
+
 class DmView extends StatefulWidget {
   final String chatId;
 
@@ -185,7 +187,7 @@ class _DmViewState extends State<DmView> {
                                 : message.isFailed
                                 ? MessageStatus.failed
                                 : MessageStatus.sent,
-                            isLastMesage: isLastElement,
+                            isLastMessage: isLastElement,
                             file: message.message.file ?? "",
                             messageModel: Message(
                               createdAt: message.message.createdAt == null

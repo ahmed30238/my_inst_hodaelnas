@@ -88,14 +88,13 @@ Widget buildClientsTab(ChatsCubit cubit, BuildContext context) {
             return Column(
               children: [
                 OptimizedChatItem(
-                  key: ValueKey('chat_item_${client.id ?? index}'),
                   user: StudentModel.fromJson({
                     "first_name": "ادارة",
                     "last_name": "التطبيق",
                   }),
                   index: index,
                   cubit: cubit,
-                  onTap: (user, userChatId) {
+                  onTap: () {
                     final int chatId = client.id ?? 0;
                     cubit.clearCurrentStudent();
                     cubit.fillCurrentGroupChatId(chatId.toString());

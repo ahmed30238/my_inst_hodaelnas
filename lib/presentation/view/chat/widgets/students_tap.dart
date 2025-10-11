@@ -13,7 +13,6 @@ Widget buildStudentsTab(ChatsCubit cubit) {
   return BlocBuilder<ChatsCubit, ChatsState>(
     bloc: cubit,
     buildWhen: (previous, current) {
-      // إعادة البناء فقط عند تغيير حالة الطلاب
       return current is GetMyStudentsLoadingState ||
           current is GetMyStudentsSuccessState ||
           current is GetMyStudentsErrorState;
@@ -27,7 +26,7 @@ Widget buildStudentsTab(ChatsCubit cubit) {
       if (chatsState is GetMyStudentsErrorState) {
         return buildErrorWidget(
           chatsState.errorMessage,
-              () => cubit.getMyStudents(),
+          () => cubit.getMyStudents(),
         );
       }
 
@@ -43,19 +42,17 @@ Widget buildStudentsTab(ChatsCubit cubit) {
         },
         child: ListView.separated(
           physics: const BouncingScrollPhysics(),
-          // تحسين الأداء للقوائم الطويلة
           cacheExtent: 500.0,
           itemCount: students.length,
           separatorBuilder: (context, index) => const SeparatorWidget(),
           itemBuilder: (context, index) {
             final user = students[index].student;
             return OptimizedChatItem(
-              key: ValueKey('chat_item_${user?.id ?? index}'),
+              loader: cubit.checkChatLoader,
               user: user!,
               index: index,
               cubit: cubit,
-              onTap: (user, chatId) => handleChatTap(user, chatId, context, cubit),
-              // isCurrentStudentAtIndex: _isCurrentStudentAtIndex,
+              onTap: () => handleChatTap(user, context, cubit),
             );
           },
         ),

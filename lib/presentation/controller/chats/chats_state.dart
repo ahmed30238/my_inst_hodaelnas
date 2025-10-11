@@ -69,6 +69,7 @@ class GetMyStudentsErrorState extends ChatsState {
 }
 
 class GetOldChatsSuccessState extends ChatsState {}
+class ShowCheckChatLoader extends ChatsState {}
 
 class GetOldChatsLoadingState extends ChatsState {}
 

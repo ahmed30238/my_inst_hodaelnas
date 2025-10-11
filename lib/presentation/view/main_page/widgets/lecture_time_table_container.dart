@@ -75,7 +75,7 @@ class LectureTimeTableContainer extends StatelessWidget {
                   onButtonTap: () {
                     var state = model.data?[itemCount].status?.key ?? "";
                     if (state == LectureStatesEnum.started.requestValue) {
-                      openUrl(model.data?[itemCount].meetingUrl ?? "");
+                      openUrl(model.data?[itemCount].meetingUrl ?? "",context);
                     } else if (state == LectureStatesEnum.ended.requestValue) {
                       Navigator.pushNamed(
                         context,

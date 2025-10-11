@@ -383,9 +383,20 @@ class ChatsCubit extends Cubit<ChatsState> {
 
   GetMyStudentsUsecase getMyStudentsUseCase;
   GetMyStudentsEntity? studentsEntities;
+  List<bool> checkChatLoader = [];
+
+  void fillCheckChatLoader() {
+    checkChatLoader = List.filled(studentsEntities?.data?.length ?? 0, false);
+  }
+
+  void toggleCheckChatLoader(int index) {
+    checkChatLoader[index] = true;
+    emit(ShowCheckChatLoader());
+  }
 
   // List<StudentModel>students = [];
   Future<void> getMyStudents() async {
+    checkChatLoader = [];
     emit(GetMyStudentsLoadingState());
     var res = await getMyStudentsUseCase.call(parameter: NoParameter());
     res.fold(
@@ -395,6 +406,7 @@ class ChatsCubit extends Cubit<ChatsState> {
       (r) {
         log("studentsFilled");
         studentsEntities = r;
+        fillCheckChatLoader();
         emit(GetMyStudentsSuccessState());
       },
     );
@@ -484,13 +496,11 @@ class ChatsCubit extends Cubit<ChatsState> {
     userList = [];
     userList.addAll(
       getOldChatsEntities?.data?.where((element) {
-            log("chat type is ${element.type}");
             return element.type == ChatTypes.private.type &&
                 isUserParticipant(element);
           }) ??
           [],
     );
-    // emit(FillInstructorListState());
     log("this is instructor list filled");
   }
 

@@ -35,7 +35,7 @@ class NetworkCall {
     Map<String, dynamic>? headers,
     ResponseType? responseType,
     Map<String, dynamic>? queryParameters,
-
+    CancelToken? cancelToken,
     bool withHeaders = true,
   }) async {
     Response? response;
@@ -64,6 +64,7 @@ class NetworkCall {
       );
 
       response = await _dio.get(
+        cancelToken: cancelToken,
         path,
         options: options,
         queryParameters: queryParameters,

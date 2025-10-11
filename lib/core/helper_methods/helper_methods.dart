@@ -243,13 +243,29 @@ DeliverStatusModel deliveryState(String state) {
   }
 }
 
-Future<void> openUrl(String url) async {
+Future<void> openUrl(String url, BuildContext context) async {
   final Uri uri = Uri.parse(url);
 
   if (await canLaunchUrl(uri)) {
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      log('Failed to launch URL $url: $e');
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not open the link. Please try again.')),
+      );
+      throw Exception(
+        'Failed to launch URL: $e',
+      ); // Re-throw if it's a critical error
+    }
   } else {
-    throw 'لا يمكن فتح الرابط: $url';
+    log('Could not launch $url as no application can handle it.');
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('No application found to open this link.')),
+    );
+    throw Exception('No application found to open URL: $url');
   }
 }
 
@@ -287,10 +303,11 @@ Future<void> handleJoinSession({
           status: LectureStatesEnum.started.requestValue,
         );
         Future.delayed(const Duration(milliseconds: 150), () {
-          openUrl(meetingUrl);
+          if (!context.mounted) return;
+          openUrl(meetingUrl, context);
         });
       } else {
-        openUrl(meetingUrl);
+        openUrl(meetingUrl, context);
       }
     } else {
       delightfulToast(message: "رابط الاجتماع غير متوفر", context: context);

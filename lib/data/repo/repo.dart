@@ -878,8 +878,8 @@ class Repository extends BaseRepository {
   Future<Either<Failure, CheckChatEntity>> checkChat({
     required CheckChatTojson data,
   }) async {
-    final result = await baseRemoteDataSource.checkChat(data: data);
     try {
+      final result = await baseRemoteDataSource.checkChat(data: data);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

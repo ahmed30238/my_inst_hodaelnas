@@ -13,7 +13,6 @@ Widget buildTabBarView(ChatsCubit cubit) {
     child: BlocBuilder<ChatsCubit, ChatsState>(
       bloc: cubit,
       buildWhen: (previous, current) {
-        // إعادة البناء فقط عند تغيير البيانات المهمة
         return current is GetMyStudentsLoadingState ||
             current is GetMyStudentsSuccessState ||
             current is GetMyStudentsErrorState ||

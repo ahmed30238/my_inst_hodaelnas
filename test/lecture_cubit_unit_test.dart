@@ -85,11 +85,11 @@ void main() {
       getCancelSessionReasonUsecase: mockGetCancelSessionReasonUsecase,
       getProgramQuizzesUsingProgramIdUsecase:
           mockGetProgramQuizzesUsingProgramIdUsecase,
-      getSessionsUsingProgramIdUsecase: mockGetSessionsUsingProgramIdUsecase,
+      getSessionsUsingProgramIdUseCase: mockGetSessionsUsingProgramIdUsecase,
       getSessionReportsUsecase: mockGetSessionReportsUsecase,
       postCancelSessionUsecase: mockPostCancelSessionUsecase,
       getSessionDetailsUseCase: mockGetSessionDetailsUseCase,
-      getUserFeedbackUsecase: mockGetUserFeedbackUsecase,
+      getUserFeedbackUseCase: mockGetUserFeedbackUsecase,
       addMeetingSessionContentAfterSessionUseCase:
           mockAddMeetingSessionContentAfterSessionUseCase,
       getSessionContentUsingSessionIdUseCase:

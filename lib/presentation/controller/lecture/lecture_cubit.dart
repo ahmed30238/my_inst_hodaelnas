@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/no_return_data_model/no_return_data_entity.dart';
@@ -38,9 +37,9 @@ class LectureCubit extends Cubit<LectureState> {
     required this.getSessionReportsUsecase,
     required this.getSessionDetailsUseCase,
     required this.getSessionAssignmentUsecase,
-    required this.getSessionsUsingProgramIdUsecase,
+    required this.getSessionsUsingProgramIdUseCase,
     required this.getProgramQuizzesUsingProgramIdUsecase,
-    required this.getUserFeedbackUsecase,
+    required this.getUserFeedbackUseCase,
     required this.getSessionContentUsingSessionIdUseCase,
     required this.addMeetingSessionContentAfterSessionUseCase,
   }) : super(LectureInitial());
@@ -71,19 +70,15 @@ class LectureCubit extends Cubit<LectureState> {
             getSessionsUsingProgramId(programId: programId);
             break;
           case 2:
-            // تاب الامتحانات - استدعاء getUserQuizzes من StudentsCubit
             getQuizzesUsingProgramId(programId: programId);
             break;
           case 3:
-            // تاب التسليمات
             getSessionAssignments(sessionId: sessionId);
             break;
           case 4:
-            // تاب التقارير
             getSessionReports(sessionId: sessionId);
             break;
           case 5:
-            // تاب الملاحظات - استدعاء getUserFeedBack من StudentsCubit
             getUserFeedBack(
               getSessionDetailsEntities?.data?.users?[userIndex].id ?? 0,
             );
@@ -101,13 +96,13 @@ class LectureCubit extends Cubit<LectureState> {
   }
 
   bool getFeedbackLoader = false;
-  final GetUserFeedbackUsecase getUserFeedbackUsecase;
+  final GetUserFeedbackUsecase getUserFeedbackUseCase;
   GetUserFeedbackEntities? getUserFeedbackEntities;
 
   Future<void> getUserFeedBack(int userId) async {
     getFeedbackLoader = true;
     emit(GetUserFeedbackLoadingState());
-    final res = await getUserFeedbackUsecase.call(
+    final res = await getUserFeedbackUseCase.call(
       parameter: GetUserFeedbackParameters(userId: userId),
     );
     res.fold(
@@ -133,13 +128,13 @@ class LectureCubit extends Cubit<LectureState> {
     "ملاحظات",
   ];
   GetMySessionsEntity? getSessionsUsingProgramIdEntities;
-  GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUsecase;
+  GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUseCase;
   bool getSessionsUsingProgramIdLoader = false;
 
   Future<void> getSessionsUsingProgramId({required int programId}) async {
     getSessionsUsingProgramIdLoader = true;
     emit(GetSessionUsingProgramIdLoadingState());
-    var res = await getSessionsUsingProgramIdUsecase.call(
+    var res = await getSessionsUsingProgramIdUseCase.call(
       parameter: GetSessionsUsingProgramIdParameters(
         programId: programId,
         currentPage: 1,
@@ -159,8 +154,7 @@ class LectureCubit extends Cubit<LectureState> {
     );
   }
 
-  GetQuizzesTapsEntity?
-  getProgramQuizzesUsingProgramIdEntities;
+  GetQuizzesTapsEntity? getProgramQuizzesUsingProgramIdEntities;
   GetProgramQuizzesUsingProgramIdUsecase getProgramQuizzesUsingProgramIdUsecase;
   bool getProgramQuizzesUsingProgramIdLoader = false;
 

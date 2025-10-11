@@ -78,7 +78,6 @@ class _ChatsViewState extends State<ChatsView>
         leadingCustomWidth: 100.w,
       ),
       body: CustomScrollView(
-        // تحسين الأداء للقوائم الطويلة
         cacheExtent: 500.0,
         slivers: [
           SliverToBoxAdapter(child: 16.ph),

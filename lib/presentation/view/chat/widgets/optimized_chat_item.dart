@@ -12,9 +12,8 @@ class OptimizedChatItem extends StatelessWidget {
   final StudentModel user;
   final int index;
   final ChatsCubit cubit;
-  final Function(StudentModel user, int chatId) onTap;
-
-  // final bool Function(int index) isCurrentStudentAtIndex;
+  final Function() onTap;
+  final List<bool>? loader;
 
   const OptimizedChatItem({
     super.key,
@@ -22,23 +21,16 @@ class OptimizedChatItem extends StatelessWidget {
     required this.index,
     required this.cubit,
     required this.onTap,
-    // required this.isCurrentStudentAtIndex,
+    this.loader,
   });
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<HomePageCubit, HomePageState>(
-      buildWhen: (previous, current) {
-        // إعادة البناء فقط عند تغيير حالة التحميل
-        return current is CheckChatLoadingState ||
-            current is CheckChatSuccessState ||
-            current is CheckChatErrorState;
+    return BlocSelector<HomePageCubit, HomePageState, bool>(
+      selector: (state) {
+        return context.read<HomePageCubit>().checkChatLoader;
       },
-      builder: (context, homeState) {
-        final homeCubit = context.read<HomePageCubit>();
-        final isCheckingChat = homeCubit.checkChatLoader;
-        final chatId = homeCubit.checkChatEntity?.data?.id ?? 0;
-
+      builder: (context, isCheckingChat) {
         return Stack(
           children: [
             ChatItem(
@@ -47,13 +39,9 @@ class OptimizedChatItem extends StatelessWidget {
               profileAvatar: user.image ?? "",
               name: "${user.firstName ?? ''} ${user.lastName ?? ''}",
               time: "",
-              onTap: isCheckingChat
-                  ? () {}
-                  : () {
-                onTap(user, chatId);
-              },
+              onTap: isCheckingChat == true ? () {} : onTap,
             ),
-            if (isCheckingChat)
+            if (isCheckingChat && loader?[index] == true)
               Positioned.fill(
                 child: Container(
                   color: Colors.black.withValues(alpha: 0.1),
