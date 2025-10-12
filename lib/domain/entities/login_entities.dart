@@ -9,11 +9,7 @@ class LoginEntities {
   @JsonKey(name: "message")
   String? message;
 
-  LoginEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  LoginEntities({this.data, this.status, this.message});
 }
 
 class DataEntities {
@@ -24,6 +20,10 @@ class DataEntities {
   String? nameEn;
   @JsonKey(name: "name_ar")
   String? nameAr;
+  @JsonKey(name: "name")
+  String? name;
+  @JsonKey(name: "email")
+  String? email;
   @JsonKey(name: "phone")
   String? phone;
   @JsonKey(name: "whats_app")
@@ -47,7 +47,6 @@ class DataEntities {
   @JsonKey(name: "links")
   List<HostLinksModel>? links;
 
-
   DataEntities({
     this.id,
     this.nameEn,
@@ -62,16 +61,19 @@ class DataEntities {
     this.specializations,
     this.instructorPaymentMethodId,
     this.token,
+    this.name,
+    this.email,
+    this.links,
   });
 }
 
-class SpecializationEtities {
+class SpecializationEntities {
   @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "title")
   String? title;
 
-  SpecializationEtities({this.id, this.title});
+  SpecializationEntities({this.id, this.title});
 }
 
 class HostLinksEntities {
@@ -81,5 +83,5 @@ class HostLinksEntities {
   String? type;
   String? link;
 
-  HostLinksEntities({this.title, this.id, this.type, this.icon, this.link,});
+  HostLinksEntities({this.title, this.id, this.type, this.icon, this.link});
 }

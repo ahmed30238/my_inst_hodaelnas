@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
@@ -16,7 +15,6 @@ import 'package:eazifly/data/models/chat_model/check_chat_tojson.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
-import 'package:eazifly/data/models/details/get_session_reports_model.dart';
 import 'package:eazifly/data/models/details/get_user_reports_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_model.dart';
@@ -101,8 +99,8 @@ class Repository extends BaseRepository {
 
   @override
   Future<Either<Failure, LoginModel>> login({required LoginToJson data}) async {
-    final result = await baseRemoteDataSource.login(data: data);
     try {
+      final result = await baseRemoteDataSource.login(data: data);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
@@ -127,17 +125,17 @@ class Repository extends BaseRepository {
     }
   }
 
-  @override
-  Future<Either<Failure, ChangeSessionStatusModel>> changeSessionStatus({
-    required ChangeSessionStatusToJson data,
-  }) async {
-    try {
-      final result = await baseRemoteDataSource.changeSessionStatus(data: data);
-      return Right(result);
-    } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
-    }
-  }
+  // @override
+  // Future<Either<Failure, ChangeSessionStatusModel>> changeSessionStatus({
+  //   required ChangeSessionStatusToJson data,
+  // }) async {
+  //   try {
+  //     final result = await baseRemoteDataSource.changeSessionStatus(data: data);
+  //     return Right(result);
+  //   } on ServerException catch (e) {
+  //     return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+  //   }
+  // }
 
   @override
   Future<Either<Failure, GetMyStudentsModel>> getMyStudents() async {
@@ -266,7 +264,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetProgramQuestionEntities>> getProgramQustions({
+  Future<Either<Failure, GetProgramQuestionEntities>> getProgramQuestions({
     required int programId,
   }) async {
     final result = await baseRemoteDataSource.getProgramQuestions(
@@ -861,7 +859,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetSessionReportsModel>> getSessionReports({
+  Future<Either<Failure, GetReportsTapsModel>> getSessionReports({
     required int sessionId,
   }) async {
     try {
@@ -887,7 +885,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetUserReportsModel>> getUserReports({
+  Future<Either<Failure, GetReportsTapsModel>> getUserReports({
     required int userId,
   }) async {
     final result = await baseRemoteDataSource.getUserReports(userId: userId);
@@ -1068,6 +1066,48 @@ class Repository extends BaseRepository {
   }) async {
     try {
       final result = await baseRemoteDataSource.updateInstructorMaxGenderAge(
+        data: data,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ChangeSessionStatusModel>> changeSessionStatusToEnded({
+    required ChangeSessionStatusToJson data,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.changeSessionStatusToEnded(
+        data: data,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ChangeSessionStatusModel>>
+  changeSessionStatusToMissed({required ChangeSessionStatusToJson data}) async {
+    try {
+      final result = await baseRemoteDataSource.changeSessionStatusToMissed(
+        data: data,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ChangeSessionStatusModel>>
+  changeSessionStatusToStarted({
+    required ChangeSessionStatusToJson data,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.changeSessionStatusToStarted(
         data: data,
       );
       return Right(result);

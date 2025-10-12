@@ -1,7 +1,6 @@
 import 'dart:developer';
 
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
-import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/reports/get_report_questions_model.dart';
@@ -12,13 +11,11 @@ import 'package:eazifly/domain/entities/post_sessoin_report_entities.dart';
 import 'package:eazifly/domain/use_cases/get_report_questions_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_session_assignment_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_session_report_usecase.dart';
-import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_state.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../lecture/lecture_cubit.dart';
 
 class LectureReportCubit extends Cubit<LecturereportState> {
   LectureReportCubit({
@@ -168,7 +165,6 @@ class LectureReportCubit extends Cubit<LecturereportState> {
     }
   }
 
-  // دالة لحفظ إجابة الـ dropdown
   void setDropdownAnswer(int questionId, int answerId) {
     dropdownAnswers[questionId] = answerId;
     emit(UpdateDropdownAnswerState());
@@ -258,20 +254,20 @@ class LectureReportCubit extends Cubit<LecturereportState> {
           emit(PostSessionReportSucessState());
           return;
         }
-        final homeCubit = context.read<HomePageCubit>();
-        final lectureCubit = context.read<LectureCubit>();
-
-        // تغيير حالة الجلسة
-        await context
-            .read<HomePageCubit>()
-            .changeSessionStatus(
-              sessionId: sessionId,
-              status: LectureStatesEnum.finished.requestValue,
-            )
-            .then((value) {
-              lectureCubit.getSessionDetails(sessionId: sessionId);
-              homeCubit.getSessions();
-            });
+        // final homeCubit = context.read<HomePageCubit>();
+        // final lectureCubit = context.read<LectureCubit>();
+        //
+        // // تغيير حالة الجلسة
+        // await context
+        //     .read<HomePageCubit>()
+        //     .changeSessionStatus(
+        //       sessionId: sessionId,
+        //       status: LectureStatesEnum.finished.requestValue,
+        //     )
+        //     .then((value) {
+        //       lectureCubit.getSessionDetails(sessionId: sessionId);
+        //       homeCubit.getSessions();
+        //     });
 
         if (context.mounted) {
           delightfulToast(message: "تم رفع التقرير بنجاح", context: context);

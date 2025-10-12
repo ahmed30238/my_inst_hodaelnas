@@ -25,7 +25,7 @@ Widget buildTabContentWithState(
         sessionId: sessionId,
         cubit: cubit,
         context: context,
-        isReadNote: cubit.isReadNote,
+        isReadNote: studentCubit.isReadNote,
         getProgramQuizzesUsingProgramIdEntities:
             cubit.getProgramQuizzesUsingProgramIdEntities,
         getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
@@ -47,7 +47,7 @@ Widget buildTabContentWithState(
         sessionId: sessionId,
         cubit: cubit,
         context: context,
-        isReadNote: cubit.isReadNote,
+        isReadNote: studentCubit.isReadNote,
         getProgramQuizzesUsingProgramIdEntities:
             cubit.getProgramQuizzesUsingProgramIdEntities,
         getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
@@ -69,7 +69,7 @@ Widget buildTabContentWithState(
         sessionId: sessionId,
         cubit: cubit,
         context: context,
-        isReadNote: cubit.isReadNote,
+        isReadNote: studentCubit.isReadNote,
         getProgramQuizzesUsingProgramIdEntities:
             cubit.getProgramQuizzesUsingProgramIdEntities,
         getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
@@ -91,7 +91,7 @@ Widget buildTabContentWithState(
         sessionId: sessionId,
         cubit: cubit,
         context: context,
-        isReadNote: cubit.isReadNote,
+        isReadNote: studentCubit.isReadNote,
         getProgramQuizzesUsingProgramIdEntities:
             cubit.getProgramQuizzesUsingProgramIdEntities,
         getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
@@ -113,7 +113,7 @@ Widget buildTabContentWithState(
         sessionId: sessionId,
         cubit: cubit,
         context: context,
-        isReadNote: cubit.isReadNote,
+        isReadNote: studentCubit.isReadNote,
         getProgramQuizzesUsingProgramIdEntities:
             cubit.getProgramQuizzesUsingProgramIdEntities,
         getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
@@ -135,7 +135,7 @@ Widget buildTabContentWithState(
         sessionId: sessionId,
         cubit: cubit,
         context: context,
-        isReadNote: cubit.isReadNote,
+        isReadNote: studentCubit.isReadNote,
         getProgramQuizzesUsingProgramIdEntities:
             cubit.getProgramQuizzesUsingProgramIdEntities,
         getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
@@ -154,7 +154,7 @@ Widget buildTabContentWithState(
         sessionId: sessionId,
         cubit: cubit,
         context: context,
-        isReadNote: cubit.isReadNote,
+        isReadNote: studentCubit.isReadNote,
         getProgramQuizzesUsingProgramIdEntities:
             cubit.getProgramQuizzesUsingProgramIdEntities,
         getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,

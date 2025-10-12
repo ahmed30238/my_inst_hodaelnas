@@ -29,7 +29,6 @@ import 'package:eazifly/data/models/details/get_cancelation_requests_model.dart'
 import 'package:eazifly/data/models/details/get_program_users_model.dart';
 import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
-import 'package:eazifly/data/models/details/get_session_reports_model.dart';
 import 'package:eazifly/data/models/details/get_user_reports_model.dart';
 import 'package:eazifly/data/models/get_availability_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
@@ -220,7 +219,19 @@ abstract class BaseRemoteDataSource {
 
   Future<MakeFeedbackReadModel> makeFeedBackRead({required int feedbackId});
 
-  Future<ChangeSessionStatusModel> changeSessionStatus({
+  // Future<ChangeSessionStatusModel> changeSessionStatus({
+  //   required ChangeSessionStatusToJson data,
+  // });
+
+  Future<ChangeSessionStatusModel> changeSessionStatusToStarted({
+    required ChangeSessionStatusToJson data,
+  });
+
+  Future<ChangeSessionStatusModel> changeSessionStatusToEnded({
+    required ChangeSessionStatusToJson data,
+  });
+
+  Future<ChangeSessionStatusModel> changeSessionStatusToMissed({
     required ChangeSessionStatusToJson data,
   });
 
@@ -289,9 +300,9 @@ abstract class BaseRemoteDataSource {
     required ReportDataToJson data,
   });
 
-  Future<GetSessionReportsModel> getSessionReports({required int sessionId});
+  Future<GetReportsTapsModel> getSessionReports({required int sessionId});
 
-  Future<GetUserReportsModel> getUserReports({required int userId});
+  Future<GetReportsTapsModel> getUserReports({required int userId});
 
   Future<CheckChatModel> checkChat({required CheckChatTojson data});
 
@@ -343,7 +354,6 @@ abstract class BaseRemoteDataSource {
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
-
   @override
   Future<LoginModel> login({required LoginToJson data}) async {
     var response = await NetworkCall().post(
@@ -360,22 +370,22 @@ class RemoteDataSource extends BaseRemoteDataSource {
     }
   }
 
-  @override
-  Future<ChangeSessionStatusModel> changeSessionStatus({
-    required ChangeSessionStatusToJson data,
-  }) async {
-    var response = await NetworkCall().post(
-      path: EndPoints.changeSessionStatus,
-      data: data.toJson(),
-    );
-    if (response?.statusCode == 200) {
-      return ChangeSessionStatusModel.fromJson(response?.data);
-    } else {
-      throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
-      );
-    }
-  }
+  // @override
+  // Future<ChangeSessionStatusModel> changeSessionStatus({
+  //   required ChangeSessionStatusToJson data,
+  // }) async {
+  //   var response = await NetworkCall().post(
+  //     path: EndPoints.changeSessionStatus,
+  //     data: data.toJson(),
+  //   );
+  //   if (response?.statusCode == 200) {
+  //     return ChangeSessionStatusModel.fromJson(response?.data);
+  //   } else {
+  //     throw ServerException(
+  //       errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+  //     );
+  //   }
+  // }
 
   @override
   Future<GetMySessionsModel> getMySessions({
@@ -1489,7 +1499,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetSessionReportsModel> getSessionReports({
+  Future<GetReportsTapsModel> getSessionReports({
     required int sessionId,
   }) async {
     var response = await NetworkCall().get(
@@ -1497,7 +1507,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
 
     if (response?.statusCode == 200) {
-      return GetSessionReportsModel.fromJson(response?.data);
+      return GetReportsTapsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(response?.data),
@@ -1522,13 +1532,13 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetUserReportsModel> getUserReports({required int userId}) async {
+  Future<GetReportsTapsModel> getUserReports({required int userId}) async {
     var response = await NetworkCall().get(
       path: EndPoints.getUserReports(userId: userId),
     );
 
     if (response?.statusCode == 200) {
-      return GetUserReportsModel.fromJson(response?.data);
+      return GetReportsTapsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(response?.data),
@@ -1766,6 +1776,84 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
     if (response?.statusCode == 200) {
       return GetInstructorMaxGenderAgeModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<ChangeSessionStatusModel> changeSessionStatusToEnded({
+    required ChangeSessionStatusToJson data,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.changeSessionStatusToEnded,
+      data: data.toJson(),
+    );
+
+    if (response?.statusCode == 200) {
+      return ChangeSessionStatusModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<ChangeSessionStatusModel> changeSessionStatusToMissed({
+    required ChangeSessionStatusToJson data,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.changeSessionStatusToMissed,
+      data: data.toJson(),
+    );
+
+    if (response?.statusCode == 200) {
+      return ChangeSessionStatusModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<ChangeSessionStatusModel> changeSessionStatusToStarted({
+    required ChangeSessionStatusToJson data,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.changeSessionStatusToStarted,
+      data: data.toJson(),
+    );
+
+    if (response?.statusCode == 200) {
+      return ChangeSessionStatusModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(

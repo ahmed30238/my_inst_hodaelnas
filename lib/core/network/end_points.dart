@@ -6,7 +6,10 @@ class EndPoints {
     required int perPage,
   }) => "my-sessions?page=$currentPage&per_page=$perPage";
   static const getMyRequests = "withdrawal/request";
-  static const changeSessionStatus = "update/session/status";
+  // static const changeSessionStatus = "update/session/status";
+  static const changeSessionStatusToMissed = "update/session/status/missed";
+  static const changeSessionStatusToEnded = "update/session/status/ended";
+  static const changeSessionStatusToStarted = "update/session/status/started";
   static const postWithdrawRequest = "withdrawal/request";
   static const makeFeedbackRead = "read/feedback";
   static const getAvailability = "availability/time";

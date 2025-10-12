@@ -6,11 +6,11 @@ part of 'get_user_reports_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-GetUserReportsModel _$GetUserReportsModelFromJson(Map<String, dynamic> json) =>
-    GetUserReportsModel()
+GetReportsTapsModel _$GetReportsTapsModelFromJson(Map<String, dynamic> json) =>
+    GetReportsTapsModel()
       ..data = (json['data'] as List<dynamic>?)
           ?.map(
-            (e) => GetUserReportsDatumModel.fromJson(e as Map<String, dynamic>),
+            (e) => GetReportsTapsDatumModel.fromJson(e as Map<String, dynamic>),
           )
           .toList()
       ..status = (json['status'] as num?)?.toInt()
@@ -22,8 +22,8 @@ GetUserReportsModel _$GetUserReportsModelFromJson(Map<String, dynamic> json) =>
           ? null
           : LinksModel.fromJson(json['links'] as Map<String, dynamic>);
 
-Map<String, dynamic> _$GetUserReportsModelToJson(
-  GetUserReportsModel instance,
+Map<String, dynamic> _$GetReportsTapsModelToJson(
+  GetReportsTapsModel instance,
 ) => <String, dynamic>{
   'data': instance.data?.map((e) => e.toJson()).toList(),
   'status': instance.status,
@@ -32,9 +32,9 @@ Map<String, dynamic> _$GetUserReportsModelToJson(
   'links': instance.links?.toJson(),
 };
 
-GetUserReportsDatumModel _$GetUserReportsDatumModelFromJson(
+GetReportsTapsDatumModel _$GetReportsTapsDatumModelFromJson(
   Map<String, dynamic> json,
-) => GetUserReportsDatumModel()
+) => GetReportsTapsDatumModel()
   ..reportMakerType = json['report_maker_type'] as String?
   ..reportMakerId = json['report_maker_id'] as String?
   ..reportMakerName = json['report_maker_name'] as String?
@@ -49,8 +49,8 @@ GetUserReportsDatumModel _$GetUserReportsDatumModelFromJson(
       ? null
       : DateTime.parse(json['created_at'] as String);
 
-Map<String, dynamic> _$GetUserReportsDatumModelToJson(
-  GetUserReportsDatumModel instance,
+Map<String, dynamic> _$GetReportsTapsDatumModelToJson(
+  GetReportsTapsDatumModel instance,
 ) => <String, dynamic>{
   'report_maker_type': instance.reportMakerType,
   'report_maker_id': instance.reportMakerId,

@@ -122,7 +122,7 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
                       firstDate: DateTime.now(),
                       lastDate: DateTime(2030),
                       onDateChanged: (value) {
-                        var formattedDate = formatDate(value).substring(0, 11);
+                        var formattedDate = formatDateToYearMonthDay(value).substring(0, 11);
                         cubit.deadLineController.text = formattedDate;
                       },
                     ),

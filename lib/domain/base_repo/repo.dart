@@ -55,7 +55,6 @@ import 'package:eazifly/domain/entities/get_request_to_cancel_session_entities.d
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_session_content_using_session_id_entity.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
-import 'package:eazifly/domain/entities/get_session_reports_entities.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
@@ -90,11 +89,11 @@ import '../../data/models/sessions/add_meeting_session_content_to_json.dart';
 import '../entities/show_report_questions_entity.dart';
 
 abstract class BaseRepository {
-  Future<Either<Failure, ChangeSessionStatusEntity>> changeSessionStatus({
-    required ChangeSessionStatusToJson data,
-  });
+  // Future<Either<Failure, ChangeSessionStatusEntity>> changeSessionStatus({
+  //   required ChangeSessionStatusToJson data,
+  // });
 
-  Future<Either<Failure, GetUserReportsEntity>> getUserReports({
+  Future<Either<Failure, GetReportsTapsEntity>> getUserReports({
     required int userId,
   });
 
@@ -153,7 +152,7 @@ abstract class BaseRepository {
     required String status,
   });
 
-  Future<Either<Failure, GetProgramQuestionEntities>> getProgramQustions({
+  Future<Either<Failure, GetProgramQuestionEntities>> getProgramQuestions({
     required int programId,
   });
 
@@ -317,7 +316,7 @@ abstract class BaseRepository {
     required ReportDataToJson data,
   });
 
-  Future<Either<Failure, GetSessionReportsEntity>> getSessionReports({
+  Future<Either<Failure, GetReportsTapsEntity>> getSessionReports({
     required int sessionId,
   });
 
@@ -374,4 +373,13 @@ abstract class BaseRepository {
     required int reportForId,
     required int meetingSessionId,
   });
+
+  Future<Either<Failure, ChangeSessionStatusEntity>>
+  changeSessionStatusToStarted({required ChangeSessionStatusToJson data});
+
+  Future<Either<Failure, ChangeSessionStatusEntity>>
+  changeSessionStatusToEnded({required ChangeSessionStatusToJson data});
+
+  Future<Either<Failure, ChangeSessionStatusEntity>>
+  changeSessionStatusToMissed({required ChangeSessionStatusToJson data});
 }

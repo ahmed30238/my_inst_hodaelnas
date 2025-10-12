@@ -115,7 +115,7 @@ class StudentsCubit extends Cubit<StudentsState> {
       });
   }
 
-  GetUserReportsEntity? getUserReportsEntity;
+  GetReportsTapsEntity? getUserReportsEntity;
   GetUserReportsUsecase getUserReportsUsecase;
   bool getUserReportsLoader = false;
 

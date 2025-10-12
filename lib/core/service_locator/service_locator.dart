@@ -8,17 +8,17 @@ import "package:eazifly/domain/use_cases/assign_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/assign_users_to_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/change_password_usecase.dart";
 import "package:eazifly/domain/use_cases/change_question_status_usecase.dart";
-import "package:eazifly/domain/use_cases/change_session_status_usecase.dart";
+import "package:eazifly/domain/use_cases/change_session_status_to_started.dart";
 import "package:eazifly/domain/use_cases/check_chat_usecase.dart";
 import "package:eazifly/domain/use_cases/delete_assigned_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/destroy_availability_time_usecase.dart";
 import "package:eazifly/domain/use_cases/get_assigned_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/get_assignment_details_usecase.dart";
+import "package:eazifly/domain/use_cases/get_available_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/get_avalability_usecase.dart";
 import "package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart";
 import "package:eazifly/domain/use_cases/get_cancelation_requests_usecase.dart";
 import "package:eazifly/domain/use_cases/get_home_quizzes_usecase.dart";
-import "package:eazifly/domain/use_cases/get_available_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/get_latest_notification_usecase.dart";
 import "package:eazifly/domain/use_cases/get_messages_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_requests_usecase.dart";
@@ -47,12 +47,12 @@ import "package:eazifly/domain/use_cases/get_user_reports_usecase.dart";
 import "package:eazifly/domain/use_cases/get_user_sessions_usecase.dart";
 import "package:eazifly/domain/use_cases/instructor_availability_usecase.dart";
 import "package:eazifly/domain/use_cases/make_feedback_read_usecase.dart";
-import "package:eazifly/domain/use_cases/post_session_report_usecase.dart";
 import "package:eazifly/domain/use_cases/post_cancel_session_entities.dart";
 import "package:eazifly/domain/use_cases/post_question_usecase.dart";
 import "package:eazifly/domain/use_cases/post_quiz_usecase.dart";
 import "package:eazifly/domain/use_cases/post_quiz_with_new_question_usecase.dart";
 import "package:eazifly/domain/use_cases/post_session_assignment_usecase.dart";
+import "package:eazifly/domain/use_cases/post_session_report_usecase.dart";
 import "package:eazifly/domain/use_cases/post_withdraw_request_usecase.dart";
 import "package:eazifly/domain/use_cases/read_notification_usecase.dart";
 import "package:eazifly/domain/use_cases/regenerate_quiz_usecase.dart";
@@ -73,6 +73,8 @@ import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:get_it/get_it.dart";
 
 import "../../domain/use_cases/add_meeting_session_content_after_session.dart";
+import "../../domain/use_cases/change_session_status_to_ended.dart";
+import "../../domain/use_cases/change_session_status_to_missed.dart";
 import "../../domain/use_cases/get_instructor_max_age_usecase.dart";
 import "../../domain/use_cases/get_session_content_using_session_id_usecase.dart";
 import "../../domain/use_cases/show_report_question_usecase.dart";
@@ -87,9 +89,9 @@ class ServiceLocator {
       () => Repository(baseRemoteDataSource: sl()),
     );
     sl.registerLazySingleton(() => LoginUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(
-      () => ChangeSessionStatusUsecase(baseRepository: sl()),
-    );
+    // sl.registerLazySingleton(
+    //   () => ChangeSessionStatusUsecase(baseRepository: sl()),
+    // );
     sl.registerLazySingleton(() => GetMySessionsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetMyStudentsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetProgramsUseCase(baseRepository: sl()));
@@ -244,36 +246,29 @@ class ServiceLocator {
     sl.registerLazySingleton(
       () => GetQuizUsersAnswerUsecase(baseRepository: sl()),
     );
+    sl.registerLazySingleton(
+      () => ChangeSessionStatusToMissedUseCase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
+      () => ChangeSessionStatusToEndedUseCase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
+      () => ChangeSessionStatusToStartedUsecase(baseRepository: sl()),
+    );
 
-    //! Firebase Crashlytics
     sl.registerLazySingleton(() => FirebaseCrashlytics.instance);
-
-    // Core services
     sl.registerLazySingleton(() => CrashlyticsService(sl()));
 
-    // Cubits
     sl.registerFactory(() => CrashtestCubit(sl()));
-    // sl.registerFactory(
-    //   () => ChatsCubit(
-    //     getMessagesUsecase: sl(),
-    //     getMyStudentsUsecase: sl(),
-    //     getOldChatsUsecase: sl(),
-    //     sendMessagesUsecase: sl(),
-    //   ),
-    // );
-    // sl.registerFactory(
-    //   () => HomeNotificationCubit(
-    //     getLatestNotificationsUsecase: sl(),
-    //     readNotificationUsecase: sl(),
-    //   ),
-    // );
     sl.registerLazySingleton(
       () => HomePageCubit(
         getMySessionsUsecase: sl(),
         getProgramQuestionUsecase: sl(),
         updateFcmTokenUsecase: sl(),
         checkChatUsecase: sl(),
-        changeSessionStatusUsecase: sl(),
+        changeSessionStatusToEndedUseCase: sl(),
+        changeSessionStatusToStartedUseCase: sl(),
+        changeSessionStatusToMissedUseCase: sl(),
       ),
     );
     sl.registerLazySingleton(

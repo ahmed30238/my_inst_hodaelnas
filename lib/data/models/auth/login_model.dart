@@ -22,7 +22,7 @@ class LoginDataModel extends DataEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class Specialization extends SpecializationEtities {
+class Specialization extends SpecializationEntities {
   Specialization();
 
   factory Specialization.fromJson(Map<String, dynamic> json) =>

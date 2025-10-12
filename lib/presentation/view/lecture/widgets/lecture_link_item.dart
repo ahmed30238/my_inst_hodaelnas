@@ -1,3 +1,4 @@
+import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -58,7 +59,7 @@ class LectureLink extends StatelessWidget {
                 width: 20.w,
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.mode(
-                  model.status?.key == "finished"
+                  model.status?.key == LectureStatesEnum.finished.requestValue
                       ? MainColors.onSurfaceSecondary
                       : MainColors.primary,
                   BlendMode.srcIn,
@@ -78,16 +79,20 @@ class LectureLink extends StatelessWidget {
                   );
                 },
                 child: Text(
-                  lang.viaZoomApp,
+                  model.host ?? "",
                   style:
                       MainTextStyle.mediumTextStyle(
                         fontSize: 14,
-                        color: model.status?.key == "finished"
+                        color:
+                            model.status?.key ==
+                                LectureStatesEnum.finished.requestValue
                             ? MainColors.onSurfaceSecondary
                             : MainColors.primary,
                       ).copyWith(
                         decoration: TextDecoration.underline,
-                        decorationColor: model.status?.key == "finished"
+                        decorationColor:
+                            model.status?.key ==
+                                LectureStatesEnum.finished.requestValue
                             ? MainColors.onSurfaceSecondary
                             : MainColors.primary,
                       ),

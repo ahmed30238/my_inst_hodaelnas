@@ -114,7 +114,7 @@ class _LectureViewState extends State<LectureView>
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    LectureData(remainingTimeToLecture: timeMessage),
+                    LectureData(remainingTimeToLecture: timeMessage,host: model?.host??"",),
                     16.pw,
                     LectureLink(model: model!),
                   ],

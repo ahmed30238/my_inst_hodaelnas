@@ -9,7 +9,6 @@ import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart'
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_session_content_using_session_id_entity.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
-import 'package:eazifly/domain/entities/get_session_reports_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/use_cases/add_meeting_session_content_after_session.dart';
@@ -29,6 +28,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../domain/entities/get_student_assignment_entities.dart';
 import '../../../domain/entities/get_user_quizzes_entities.dart';
+import '../../../domain/entities/get_user_reports_entities.dart';
 
 class LectureCubit extends Cubit<LectureState> {
   LectureCubit({
@@ -88,12 +88,12 @@ class LectureCubit extends Cubit<LectureState> {
       });
   }
 
-  List<bool> isReadNote = [];
-
-  void initIsReadList() {
-    final list = getUserFeedbackEntities?.data ?? [];
-    isReadNote = list.map((e) => e.isRead ?? false).toList();
-  }
+  // List<bool> isReadNote = [];
+  //
+  // void initIsReadList() {
+  //   final list = getUserFeedbackEntities?.data ?? [];
+  //   isReadNote = list.map((e) => e.isRead ?? false).toList();
+  // }
 
   bool getFeedbackLoader = false;
   final GetUserFeedbackUsecase getUserFeedbackUseCase;
@@ -113,7 +113,7 @@ class LectureCubit extends Cubit<LectureState> {
       (r) {
         getFeedbackLoader = false;
         getUserFeedbackEntities = r;
-        initIsReadList();
+        // initIsReadList();
         emit(GetUserFeedbackSuccesState());
       },
     );
@@ -337,7 +337,7 @@ class LectureCubit extends Cubit<LectureState> {
     );
   }
 
-  GetSessionReportsEntity? getSessionReportsEntity;
+  GetReportsTapsEntity? getSessionReportsEntity;
   GetSessionReportsUsecase getSessionReportsUsecase;
   bool getSessionReportsLoader = false;
 

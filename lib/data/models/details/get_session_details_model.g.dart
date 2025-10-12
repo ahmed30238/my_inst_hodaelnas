@@ -36,6 +36,7 @@ GetSessionDetailsDataModel _$GetSessionDetailsDataModelFromJson(
       )
       .toList()
   ..meetingUrl = json['meeting_url'] as String?
+  ..host = json['host'] as String?
   ..sessionDate = json['session_date'] == null
       ? null
       : DateTime.parse(json['session_date'] as String)
@@ -59,6 +60,7 @@ Map<String, dynamic> _$GetSessionDetailsDataModelToJson(
   'instructor': instance.instructor,
   'users': instance.users?.map((e) => e.toJson()).toList(),
   'meeting_url': instance.meetingUrl,
+  'host': instance.host,
   'session_date': instance.sessionDate?.toIso8601String(),
   'session_time': instance.sessionTime,
   'session_datetime': instance.sessionDatetime?.toIso8601String(),

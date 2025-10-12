@@ -20,7 +20,7 @@ class AccountdataCubit extends Cubit<AccountdataState> {
       nameEnController.text = loginData?.nameEn ?? "no name";
       phoneController.text = loginData?.phone ?? "no name";
       whatsAppController.text = loginData?.whatsApp ?? "no name";
-      emailController.text = loginData?.phone ?? "no name";
+      emailController.text = loginData?.email ?? "no name";
       reasonController.text = "reasons";
       ageController.text = loginData?.age.toString() ?? "no age";
       addressController.text = loginData?.address ?? "no address";
@@ -51,14 +51,13 @@ class AccountdataCubit extends Cubit<AccountdataState> {
   UpdateProfileEntity? updateProfileEntity;
   UpdateProfileUsecase updateProfileUsecase;
   bool updateProfileLoader = false;
-  Future<void> updateProfile() async {
+  Future<void> updateProfile({required BuildContext context}) async {
     updateProfileLoader = true;
     emit(UpdateProfileLoadingState());
 
     try {
       String? imagePath;
 
-      // إذا كان في صورة جديدة
       if (profileImage != null) {
         final File file = profileImage!;
 
@@ -80,7 +79,7 @@ class AccountdataCubit extends Cubit<AccountdataState> {
             reason: reasonController.text,
             nameEn: nameEnController.text,
             nameAr: nameArController.text,
-            image: imagePath, // أرسل المسار كـ String
+            image: imagePath,
           ),
         ),
       );
@@ -88,11 +87,13 @@ class AccountdataCubit extends Cubit<AccountdataState> {
       result.fold(
         (l) {
           updateProfileLoader = false;
+          delightfulToast(message: l.message, context: context);
           emit(UpdateProfileErrorState(errorMessage: l.message));
         },
         (r) {
           updateProfileLoader = false;
           updateProfileEntity = r;
+          back(context);
           emit(UpdateProfileSuccessState());
         },
       );

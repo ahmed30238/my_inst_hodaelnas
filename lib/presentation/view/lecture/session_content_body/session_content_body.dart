@@ -3,8 +3,12 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../domain/entities/get_session_content_using_session_id_entity.dart';
 
 class SessionContentItem {
   final String name;
@@ -45,10 +49,20 @@ extension SessionTypeExtension on SessionContentType {
 }
 
 class SessionContentBody extends StatelessWidget {
-  final List<SessionContentItem> items;
-  final void Function(int index, bool? val)? onChanged;
+  // final List<SessionContentItem> items;
+  final GetSessionContentUsingSessionIdEntity?
+  getSessionContentUsingSessionIdEntity;
+  final String sessionId;
 
-  const SessionContentBody({super.key, required this.items, this.onChanged});
+  // final void Function(int index, bool? val)? onChanged;
+
+  const SessionContentBody({
+    super.key,
+    // required this.items,
+    // this.onChanged,
+    this.getSessionContentUsingSessionIdEntity,
+    required this.sessionId,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -56,14 +70,28 @@ class SessionContentBody extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemBuilder: (context, index) {
+        final content = getSessionContentUsingSessionIdEntity?.data?[index];
         return EnhancedContentCheckRowWidget(
-          item: items[index],
-          onChanged: (val) => onChanged?.call(index, val),
+          item: SessionContentItem(
+            name: content?.title ?? "",
+            duration: content?.duration.toString() ?? "",
+            createdAt: content?.createdAt.toString() ?? "",
+            type: content?.type == "required"
+                ? SessionContentType.required
+                : SessionContentType.optional,
+            isSelected: context.read<LectureCubit>().checkedContent
+          ),
+          onChanged: (val) {
+            context.read<LectureCubit>().addSessionContentAfterSession(
+              sessionId: sessionId,
+              index: index,
+            );
+          },
           index: index,
         );
       },
       separatorBuilder: (context, index) => 12.ph,
-      itemCount: items.length,
+      itemCount: getSessionContentUsingSessionIdEntity?.data?.length ?? 0,
     );
   }
 }

@@ -15,7 +15,7 @@ class GetProgramQuestionUsecase extends BaseUsecase<GetProgramQuestionEntities,
   @override
   Future<Either<Failure, GetProgramQuestionEntities>> call(
       {required GetProgramQuestionParameters parameter}) async {
-    return await baseRepository.getProgramQustions(
+    return await baseRepository.getProgramQuestions(
         programId: parameter.programId);
   }
 }

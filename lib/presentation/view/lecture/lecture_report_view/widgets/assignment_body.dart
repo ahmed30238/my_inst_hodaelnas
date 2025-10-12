@@ -59,7 +59,7 @@ class LectureAssignment extends StatelessWidget {
                       firstDate: DateTime.now(),
                       lastDate: DateTime(2050),
                       onDateChanged: (value) {
-                        var formattedDate = formatDate(value);
+                        var formattedDate = formatDateToYearMonthDay(value);
                         cubit.assignmentDeadlineController.text = formattedDate
                             .toString()
                             .substring(0, 11);

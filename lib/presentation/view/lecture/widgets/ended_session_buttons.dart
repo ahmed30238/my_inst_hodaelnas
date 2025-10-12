@@ -1,5 +1,4 @@
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
-import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -43,10 +42,7 @@ class EndedSessionButtons extends StatelessWidget {
                     var homeCubit = context.read<HomePageCubit>();
                     final lectureCubit = context.read<LectureCubit>();
                     homeCubit
-                        .changeSessionStatus(
-                          sessionId: sessionId,
-                          status: LectureStatesEnum.missed.requestValue,
-                        )
+                        .changeSessionStatusToMissed(sessionId: sessionId)
                         .then((value) {
                           lectureCubit.getSessionDetails(sessionId: sessionId);
                           homeCubit.getSessions();

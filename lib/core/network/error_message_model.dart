@@ -28,9 +28,8 @@ class ErrorMessageModel {
       final message = json['message'];
       if (message is String) return message;
 
-      // الرسالة نفسها عبارة عن ماب فيها تفاصيل
       if (message is Map<String, dynamic>) {
-        return _extractMessage(message); // recursive
+        return _extractMessage(message);
       }
     }
 

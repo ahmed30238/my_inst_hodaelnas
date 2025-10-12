@@ -86,7 +86,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                   ),
                 ),
               ],
-              onLeadinTap: () => Navigator.pop(context),
+              onLeadinTap: () => back(context),
             );
           },
         ),
@@ -108,7 +108,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                             height: 100.h,
                             imageUrl: user?.image ?? "",
                             shape: BoxShape.circle,
-                            fit: BoxFit.contain,
+                            // fit: BoxFit.,
                           );
                   },
                 ),
@@ -222,60 +222,19 @@ class _StudentTabViews extends StatelessWidget {
                 userId: userId,
               );
       case 4:
-        var title =
-            cubit.getUserReportsEntity?.data
-                ?.map(
-                  (e) =>
-                      "${lang.reportForStudent} ${e.reportForName} ${lang.fromTeacher} ${e.reportMakerName}",
-                )
-                .toList() ??
-            [];
-
-        var date =
-            cubit.getUserReportsEntity?.data
-                ?.map(
-                  (e) => formatDate(
-                    e.createdAt ?? DateTime.now(),
-                  ).substring(0, 11),
-                )
-                .toList() ??
-            [];
-
         return cubit.getUserReportsLoader
             ? const AssignmentsShimmerList()
             : ReportBody(
                 cubit: cubit,
-                date: date,
-                description: date,
-                title: title,
-                length: cubit.getUserReportsEntity?.data?.length ?? 0,
+                getSessionReportsEntity: cubit.getUserReportsEntity,
               );
       case 5:
         return cubit.getFeedbackLoader
             ? const NoteShimmerList()
             : NotesBodyWidget(
-                date:
-                    (cubit.getUserFeedbackEntities?.data
-                        ?.map(
-                          (e) => formatDate(
-                            e.date ?? DateTime.now(),
-                          ).substring(0, 11),
-                        )
-                        .toList() ??
-                    []),
-                feedback:
-                    (cubit.getUserFeedbackEntities?.data
-                        ?.map((e) => e.feedback ?? "")
-                        .toList() ??
-                    []),
-                instructor:
-                    (cubit.getUserFeedbackEntities?.data
-                        ?.map((e) => e.instructor ?? "")
-                        .toList() ??
-                    []),
-                listLength: cubit.getUserFeedbackEntities?.data?.length ?? 0,
-                isReadList: cubit.isReadNote,
-                onTap: (index) => cubit.makeFeedbackRead(index),
+                cubit: cubit,
+                getUserFeedbackEntities: cubit.getUserFeedbackEntities,
+                // onTap: (index) => cubit.makeFeedbackRead(index),
               );
       default:
         return Text(

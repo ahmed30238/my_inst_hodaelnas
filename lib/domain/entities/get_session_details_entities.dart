@@ -9,11 +9,7 @@ class GetSessionDetailsEntities {
   @JsonKey(name: "message")
   String? message;
 
-  GetSessionDetailsEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetSessionDetailsEntities({this.data, this.status, this.message});
 }
 
 class SessionsDetailsDatumEntities {
@@ -25,6 +21,8 @@ class SessionsDetailsDatumEntities {
   List<GetSessionDetailsUserModel>? users;
   @JsonKey(name: "meeting_url")
   String? meetingUrl;
+  @JsonKey(name: "host")
+  String? host;
   @JsonKey(name: "session_date")
   DateTime? sessionDate;
   @JsonKey(name: "session_time")
@@ -45,6 +43,7 @@ class SessionsDetailsDatumEntities {
     this.instructor,
     this.users,
     this.meetingUrl,
+    this.host,
     this.sessionDate,
     this.sessionTime,
     this.sessionDatetime,
@@ -63,9 +62,5 @@ class GetSessionDetailsUsersEntities {
   @JsonKey(name: "user_image")
   String? userImage;
 
-  GetSessionDetailsUsersEntities({
-    this.id,
-    this.userName,
-    this.userImage,
-  });
+  GetSessionDetailsUsersEntities({this.id, this.userName, this.userImage});
 }

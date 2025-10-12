@@ -36,26 +36,19 @@ class LoginCubit extends Cubit<LoginState> {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   TextEditingController loginController = TextEditingController();
 
-  // TextEditingController passwordController = TextEditingController();
-  // GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
-  // دالة لتحديد نوع البيانات المدخلة
   String detectInputType(String input) {
     final trimmedInput = input.trim();
 
-    // التحقق من الإيميل
     final emailRegExp = RegExp(r'^[^@]+@[^@]+\.[^@]+$');
     if (emailRegExp.hasMatch(trimmedInput)) {
       return 'email';
     }
 
-    // التحقق من رقم الهاتف (أرقام فقط وقد يبدأ بـ + أو 0)
     final phoneRegExp = RegExp(r'^[\+]?[0-9\s\-\(\)]{8,15}$');
     if (phoneRegExp.hasMatch(trimmedInput)) {
       return 'phone';
     }
 
-    // إذا لم يكن إيميل أو رقم هاتف، فهو اسم مستخدم
     return 'username';
   }
 
@@ -97,7 +90,6 @@ class LoginCubit extends Cubit<LoginState> {
 
       final loginData = createLoginFromSingleController();
 
-      // التحقق من وجود بيانات أساسية فقط
       if (!loginData.isValid) {
         loginLoader = false;
         emit(LoginFailedState());
@@ -180,131 +172,8 @@ class LoginCubit extends Cubit<LoginState> {
       }
     }
   }
-
-  // دالة مساعدة للحصول على نوع الإدخال (اختيارية للـ UI)
-  String getInputTypeDisplayText() {
-    final inputValue = loginController.text.trim();
-    if (inputValue.isEmpty) return "رقم الهاتف / الإيميل / اسم المستخدم";
-
-    final inputType = detectInputType(inputValue);
-    switch (inputType) {
-      case 'email':
-        return "الإيميل";
-      case 'phone':
-        return "رقم الهاتف";
-      case 'username':
-        return "اسم المستخدم";
-      default:
-        return "رقم الهاتف / الإيميل / اسم المستخدم";
-    }
-  }
-
-  // GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
-  //! ##################### api ##########################
-
-  // bool loginLoader = false;
-  // LoginEntities? entities;
-  //
-  // Future<void> tryToLogin(BuildContext context) async {
-  //   if (loginLoader) return;
-  //
-  //   try {
-  //     loginLoader = true;
-  //     emit(LoginLoadingState());
-  //
-  //     // إنشاء بيانات تسجيل الدخول
-  //     final loginData = LoginToJson(
-  //       phone: phoneController.text.trim().isEmpty
-  //           ? null
-  //           : phoneController.text.trim(),
-  //       email: emailController.text.trim().isEmpty
-  //           ? null
-  //           : emailController.text.trim(),
-  //       userName: userNameController.text.trim().isEmpty
-  //           ? null
-  //           : userNameController.text.trim(),
-  //       password: passwordController.text,
-  //     );
-  //
-  //     // التحقق من وجود بيانات أساسية فقط
-  //     if (!loginData.isValid) {
-  //       loginLoader = false;
-  //       emit(LoginFailedState());
-  //       delightfulToast(
-  //         message: "يجب إدخال رقم الهاتف أو الإيميل أو اسم المستخدم",
-  //         context: context,
-  //         toastColor: MainColors.onError,
-  //       );
-  //       return;
-  //     }
-  //
-  //     if (formKey.currentState!.validate()) {
-  //       final data = await loginUsecase.call(
-  //         parameter: LoginParameter(data: loginData),
-  //       );
-  //
-  //       data.fold(
-  //         (l) {
-  //           loginLoader = false;
-  //           emit(LoginFailedState());
-  //         },
-  //         (r) async {
-  //           if (r.data != null) {
-  //             await TokenUtil.saveToken(r.data?.token ?? "");
-  //             await GetStorage().write(
-  //               StorageEnum.loginModel.name,
-  //               jsonEncode(r.data),
-  //             );
-  //             await HomePageCubit.get(context).updateFcmToken(
-  //               fcmToken: NotificationService.instance.getFcmToken(),
-  //             );
-  //
-  //             loginLoader = false;
-  //             entities = r;
-  //             emit(LoginSuccessState());
-  //
-  //             delightfulToast(message: r.message ?? "", context: context);
-  //
-  //             Future.delayed(
-  //               Duration.zero,
-  //               () => Navigator.pushNamedAndRemoveUntil(
-  //                 context,
-  //                 RoutePaths.layoutPath,
-  //                 (route) => false,
-  //               ),
-  //             );
-  //           } else {
-  //             loginLoader = false;
-  //             emit(LoginFailedState());
-  //             delightfulToast(
-  //               message: r.message ?? "",
-  //               context: context,
-  //               toastColor: MainColors.onError,
-  //             );
-  //           }
-  //         },
-  //       );
-  //     } else {
-  //       loginLoader = false;
-  //       emit(LoginFailedState());
-  //     }
-  //   } catch (e) {
-  //     loginLoader = false;
-  //     emit(LoginFailedState());
-  //     delightfulToast(
-  //       message: "حدث خطأ غير متوقع",
-  //       context: context,
-  //       toastColor: MainColors.onError,
-  //     );
-  //   }
-  // }
-
-  // 01005813001 to login
   @override
   Future<void> close() {
-    // emailController.dispose();
-    // phoneController.dispose();
     userNameController.dispose();
     passwordController.dispose();
     return super.close();

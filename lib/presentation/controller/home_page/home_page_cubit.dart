@@ -9,6 +9,9 @@ import 'package:eazifly/domain/entities/check_chat_entity.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
+import 'package:eazifly/domain/use_cases/change_session_status_to_ended.dart';
+import 'package:eazifly/domain/use_cases/change_session_status_to_missed.dart';
+import 'package:eazifly/domain/use_cases/change_session_status_to_started.dart';
 import 'package:eazifly/domain/use_cases/change_session_status_usecase.dart';
 import 'package:eazifly/domain/use_cases/check_chat_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_my_sessions_usecase.dart';
@@ -25,7 +28,9 @@ class HomePageCubit extends Cubit<HomePageState> {
     required this.getProgramQuestionUsecase,
     required this.updateFcmTokenUsecase,
     required this.checkChatUsecase,
-    required this.changeSessionStatusUsecase,
+    required this.changeSessionStatusToMissedUseCase,
+    required this.changeSessionStatusToStartedUseCase,
+    required this.changeSessionStatusToEndedUseCase,
   }) : super(HomePageInitial());
 
   static HomePageCubit get(context) => BlocProvider.of(context);
@@ -51,7 +56,7 @@ class HomePageCubit extends Cubit<HomePageState> {
       emit(GetSessionsLoadMoreState());
     }
     var date = DateTime.now();
-    formatDate(date);
+    formatDateToYearMonthDay(date);
     var res = await getMySessionsUsecase.call(
       parameter: GetMySessionsParameters(
         currentPage: currentPage,
@@ -187,33 +192,116 @@ class HomePageCubit extends Cubit<HomePageState> {
     getSessions(isLoadMore: false);
   }
 
-  bool changeSessionStatusLoader = false;
-  ChangeSessionStatusEntity? changeSessionStatusEntity;
-  ChangeSessionStatusUsecase changeSessionStatusUsecase;
+  // bool changeSessionStatusLoader = false;
+  // ChangeSessionStatusEntity? changeSessionStatusEntity;
+  // ChangeSessionStatusUsecase changeSessionStatusUsecase;
 
-  Future<void> changeSessionStatus({
-    required int sessionId,
-    required String status,
-  }) async {
-    changeSessionStatusLoader = true;
-    emit(ChangeSessionStatusLoadingState());
+  // Future<void> changeSessionStatus({
+  //   required int sessionId,
+  //   required String status,
+  // }) async {
+  //   changeSessionStatusLoader = true;
+  //   emit(ChangeSessionStatusLoadingState());
+  //
+  //   final result = await changeSessionStatusUsecase.call(
+  //     parameter: ChangeSessionStatusParameters(
+  //       data: ChangeSessionStatusToJson(sessionId: sessionId, status: status),
+  //     ),
+  //   );
+  //
+  //   result.fold(
+  //     (failure) {
+  //       changeSessionStatusLoader = false;
+  //       emit(ChangeSessionStatusErrorState(failure.message));
+  //     },
+  //     (data) {
+  //       changeSessionStatusLoader = false;
+  //       changeSessionStatusEntity = data;
+  //
+  //       emit(ChangeSessionStatusSuccessState());
+  //     },
+  //   );
+  // }
 
-    final result = await changeSessionStatusUsecase.call(
+  bool changeSessionStatusToEndedLoader = false;
+  ChangeSessionStatusEntity? changeSessionStatusToEndedEntity;
+  ChangeSessionStatusToEndedUseCase changeSessionStatusToEndedUseCase;
+
+  Future<void> changeSessionStatusToEnded({required int sessionId}) async {
+    changeSessionStatusToEndedLoader = true;
+    emit(ChangeSessionStatusToEndedLoadingState());
+
+    final result = await changeSessionStatusToEndedUseCase.call(
       parameter: ChangeSessionStatusParameters(
-        data: ChangeSessionStatusToJson(sessionId: sessionId, status: status),
+        data: ChangeSessionStatusToJson(sessionId: sessionId),
       ),
     );
 
     result.fold(
       (failure) {
-        changeSessionStatusLoader = false;
-        emit(ChangeSessionStatusErrorState(failure.message));
+        changeSessionStatusToEndedLoader = false;
+        emit(ChangeSessionStatusToEndedErrorState(failure.message));
       },
       (data) {
-        changeSessionStatusLoader = false;
-        changeSessionStatusEntity = data;
+        changeSessionStatusToEndedLoader = false;
+        changeSessionStatusToEndedEntity = data;
 
-        emit(ChangeSessionStatusSuccessState());
+        emit(ChangeSessionStatusToEndedSuccessState());
+      },
+    );
+  }
+
+  bool changeSessionStatusToMissedLoader = false;
+  ChangeSessionStatusEntity? changeSessionStatusToMissedEntity;
+  ChangeSessionStatusToMissedUseCase changeSessionStatusToMissedUseCase;
+
+  Future<void> changeSessionStatusToMissed({required int sessionId}) async {
+    changeSessionStatusToMissedLoader = true;
+    emit(ChangeSessionStatusToMissedLoadingState());
+
+    final result = await changeSessionStatusToMissedUseCase.call(
+      parameter: ChangeSessionStatusParameters(
+        data: ChangeSessionStatusToJson(sessionId: sessionId),
+      ),
+    );
+
+    result.fold(
+      (failure) {
+        changeSessionStatusToMissedLoader = false;
+        emit(ChangeSessionStatusToMissedErrorState(failure.message));
+      },
+      (data) {
+        changeSessionStatusToMissedLoader = false;
+        changeSessionStatusToMissedEntity = data;
+
+        emit(ChangeSessionStatusToMissedSuccessState());
+      },
+    );
+  }
+
+  bool changeSessionStatusToStartedLoader = false;
+  ChangeSessionStatusEntity? changeSessionStatusToStartedEntity;
+  ChangeSessionStatusToStartedUsecase changeSessionStatusToStartedUseCase;
+
+  Future<void> changeSessionStatusToStarted({required int sessionId}) async {
+    changeSessionStatusToStartedLoader = true;
+    emit(ChangeSessionStatusToStartedLoadingState());
+
+    final result = await changeSessionStatusToStartedUseCase.call(
+      parameter: ChangeSessionStatusParameters(
+        data: ChangeSessionStatusToJson(sessionId: sessionId),
+      ),
+    );
+
+    result.fold(
+      (failure) {
+        changeSessionStatusToStartedLoader = false;
+        emit(ChangeSessionStatusToStartedErrorState(failure.message));
+      },
+      (data) {
+        changeSessionStatusToStartedLoader = false;
+        changeSessionStatusToStartedEntity = data;
+        emit(ChangeSessionStatusToStartedSuccessState());
       },
     );
   }

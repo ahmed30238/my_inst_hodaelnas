@@ -33,7 +33,7 @@ class _AppointmentViewState extends State<AppointmentView> {
   @override
   void initState() {
     var date = DateTime.now();
-    formatDate(date);
+    formatDateToYearMonthDay(date);
     AppointmentsCubit.get(context).getSessionsByDate(
       date: date.toString().substring(0, 11),
       isLoadMore: false,

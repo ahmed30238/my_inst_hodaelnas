@@ -25,6 +25,8 @@ LoginDataModel _$LoginDataModelFromJson(Map<String, dynamic> json) =>
       ..id = (json['id'] as num?)?.toInt()
       ..nameEn = json['name_en'] as String?
       ..nameAr = json['name_ar'] as String?
+      ..name = json['name'] as String?
+      ..email = json['email'] as String?
       ..phone = json['phone'] as String?
       ..whatsApp = json['whats_app'] as String?
       ..address = json['address'] as String?
@@ -48,6 +50,8 @@ Map<String, dynamic> _$LoginDataModelToJson(
   'id': instance.id,
   'name_en': instance.nameEn,
   'name_ar': instance.nameAr,
+  'name': instance.name,
+  'email': instance.email,
   'phone': instance.phone,
   'whats_app': instance.whatsApp,
   'address': instance.address,

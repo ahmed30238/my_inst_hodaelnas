@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,14 +25,12 @@ String gettingSessionTimeMessage({
       if (minutesPassed > duration) {
         timeMessage = lang.sessionFinished;
         log("$sessionId");
-        context.read<HomePageCubit>().changeSessionStatus(
+        context.read<HomePageCubit>().changeSessionStatusToEnded(
           sessionId: sessionId,
-          status: LectureStatesEnum.ended.requestValue,
         );
       } else {
-        context.read<HomePageCubit>().changeSessionStatus(
+        context.read<HomePageCubit>().changeSessionStatusToStarted(
           sessionId: sessionId,
-          status: LectureStatesEnum.started.requestValue,
         );
         timeMessage = lang.sessionInProgress;
       }

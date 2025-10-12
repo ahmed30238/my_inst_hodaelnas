@@ -11,7 +11,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/component/custom_elevated_btn.dart';
-import '../../../../core/enums/lecture_states_enum.dart';
 import '../../../../data/models/details/get_session_details_model.dart';
 import 'end_session_dialog.dart';
 
@@ -41,10 +40,7 @@ class StartedSessionButtons extends StatelessWidget {
                     final homeCubit = context.read<HomePageCubit>();
                     final lectureCubit = context.read<LectureCubit>();
                     homeCubit
-                        .changeSessionStatus(
-                          sessionId: sessionId,
-                          status: LectureStatesEnum.ended.requestValue,
-                        )
+                        .changeSessionStatusToEnded(sessionId: sessionId)
                         .then((value) {
                           lectureCubit.getSessionDetails(sessionId: sessionId);
                           homeCubit.getSessions();

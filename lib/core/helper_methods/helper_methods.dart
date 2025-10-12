@@ -97,7 +97,7 @@ delightfulToast({
   ).show(context);
 }
 
-String formatDate(DateTime value) {
+String formatDateToYearMonthDay(DateTime value) {
   String formattedDate = "";
 
   try {
@@ -110,10 +110,10 @@ String formatDate(DateTime value) {
   return formattedDate;
 }
 
-String formatDateTime(DateTime dateTime) {
+String formatDateTimeToYearMonthDayPlusHours(DateTime dateTime) {
   final dateFormat = DateFormat(
     'yyyy/MM/dd hh:mm a',
-  ); // مثال: 2025/05/25 03:45 PM
+  );
   return dateFormat.format(dateTime);
 }
 
@@ -128,7 +128,6 @@ Future<dynamic> showModalSheet(
 }) {
   return showModalBottomSheet(
     isScrollControlled: isFixedSize ?? true,
-    // clipBehavior: Clip.antiAliasWithSaveLayer,
     constraints: BoxConstraints(
       minHeight: minHeight ?? 700.h,
       maxHeight: maxHeight ?? 800.h,
@@ -136,7 +135,6 @@ Future<dynamic> showModalSheet(
 
     isDismissible: isDismissed ?? true,
     useSafeArea: safeArea ?? true,
-    // shape: ShapeBorderClipper(shape: shape),
     context: context,
     useRootNavigator: true,
     builder: (context) => widget,
@@ -257,7 +255,7 @@ Future<void> openUrl(String url, BuildContext context) async {
       );
       throw Exception(
         'Failed to launch URL: $e',
-      ); // Re-throw if it's a critical error
+      );
     }
   } else {
     log('Could not launch $url as no application can handle it.');
@@ -298,10 +296,7 @@ Future<void> handleJoinSession({
   if (canJoinSession) {
     if (meetingUrl != null && meetingUrl.isNotEmpty) {
       if (lectureState != LectureStatesEnum.started.requestValue) {
-        await cubit.changeSessionStatus(
-          sessionId: sessionId,
-          status: LectureStatesEnum.started.requestValue,
-        );
+        await cubit.changeSessionStatusToStarted(sessionId: sessionId);
         Future.delayed(const Duration(milliseconds: 150), () {
           if (!context.mounted) return;
           openUrl(meetingUrl, context);

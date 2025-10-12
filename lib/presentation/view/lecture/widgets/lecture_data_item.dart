@@ -8,8 +8,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LectureData extends StatelessWidget {
   final String remainingTimeToLecture;
+  final String host;
 
-  const LectureData({super.key, required this.remainingTimeToLecture});
+  const LectureData({super.key, required this.remainingTimeToLecture, required this.host});
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +39,7 @@ class LectureData extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text(
-                lang.viaZoomApp,
+                host,
                 style: MainTextStyle.boldTextStyle(fontSize: 12),
               ),
               TextedContainer(

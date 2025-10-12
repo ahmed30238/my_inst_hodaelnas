@@ -2,39 +2,31 @@ import 'package:eazifly/core/component/custom_animation.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/notes_item.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
 
-class NotesBodyWidget extends StatelessWidget {
-  // final GetUserFeedbackEntities model;
-  final List<bool> isReadList;
-  final List<String> instructor;
-  final List<String> feedback;
-  final List<String> date;
-  final int listLength;
+import '../../../../../core/helper_methods/helper_methods.dart';
+import '../../../../../domain/entities/get_user_feedback_entities.dart';
 
-  final void Function(int index) onTap;
+class NotesBodyWidget extends StatelessWidget {
+  final GetUserFeedbackEntities? getUserFeedbackEntities;
+  final StudentsCubit cubit;
 
   const NotesBodyWidget({
     super.key,
-    // required this.model,
-    required this.isReadList,
-    required this.instructor,
-    required this.feedback,
-    required this.date,
-    required this.onTap,
-    required this.listLength,
+    this.getUserFeedbackEntities,
+    required this.cubit,
   });
 
   @override
   Widget build(BuildContext context) {
     var lang = context.loc!;
-    // final notes = model.data ?? [];
 
-    if (listLength == 0) {
+    if (getUserFeedbackEntities?.data?.isEmpty == true) {
       return Column(
         children: [
           LottieBuilder.asset(
@@ -45,9 +37,9 @@ class NotesBodyWidget extends StatelessWidget {
           Center(
             child: Text(
               lang.noNotes,
-              style: MainTextStyle.boldTextStyle(fontSize: 16).copyWith(
-                color: MainColors.onPrimary,
-              ),
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 16,
+              ).copyWith(color: MainColors.onPrimary),
             ),
           ),
         ],
@@ -57,16 +49,23 @@ class NotesBodyWidget extends StatelessWidget {
     return ListView.separated(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
-      itemCount: listLength,
-      itemBuilder: (context, index) => NotesItem(
-        // index: index,
-        date: date[index],
-        feedback: feedback[index],
-        instructor: instructor[index],
-        onTap: () => onTap(index),
-        id: index,
-        isRead: isReadList[index],
-      ),
+      itemCount: getUserFeedbackEntities?.data?.length ?? 0,
+      itemBuilder: (context, index) {
+        final note = getUserFeedbackEntities?.data?[index];
+        return NotesItem(
+          // index: index,
+          date: formatDateToYearMonthDay(
+            note?.date ?? DateTime.now(),
+          ).substring(0, 11),
+          feedback: note?.feedback ?? "",
+          instructor: note?.instructor ?? "",
+          onTap: () {
+            cubit.makeFeedbackRead(index);
+          },
+          id: index,
+          isRead: cubit.isReadNote[index],
+        );
+      },
       separatorBuilder: (context, index) => const SeparatedWidget(),
     );
   }
