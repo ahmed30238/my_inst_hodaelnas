@@ -21,13 +21,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'core/lang/app_localizations.dart';
 
 class MyApp extends StatelessWidget {
-  // final HomeNotificationCubit notificationCubit;
-  // final ChatsCubit chatsCubit;
-  const MyApp({
-    // required this.notificationCubit,
-    // required this.chatsCubit,
-    super.key,
-  });
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -56,20 +50,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) => ProgramsCubit(getProgramsUseCase: sl()),
         ),
-        BlocProvider(
-          create: (context) => LectureCubit(
-            getSessionAssignmentUsecase: sl(),
-            getCancelSessionReasonUsecase: sl(),
-            getProgramQuizzesUsingProgramIdUsecase: sl(),
-            getSessionsUsingProgramIdUseCase: sl(),
-            getSessionReportsUsecase: sl(),
-            postCancelSessionUsecase: sl(),
-            getSessionDetailsUseCase: sl(),
-            getUserFeedbackUseCase: sl(),
-            addMeetingSessionContentAfterSessionUseCase: sl(),
-            getSessionContentUsingSessionIdUseCase: sl(),
-          ),
-        ),
+        BlocProvider.value(value: sl<LectureCubit>()),
       ],
       child: ScreenUtilInit(
         designSize: const Size(375, 812),
@@ -92,13 +73,8 @@ class MyApp extends StatelessWidget {
                   supportedLocales: AppLocalizations.supportedLocales,
                   localizationsDelegates:
                       AppLocalizations.localizationsDelegates,
-
-                  // localizationsDelegates:
-                  //     AppLocalizations.localizationsDelegates,
-                  // supportedLocales: AppLocalizations.supportedLocales,
                   debugShowCheckedModeBanner: false,
                   title: 'هدى للناس معلم',
-                  // home: Layout(),
                 );
               }
               return const SizedBox();

@@ -1,19 +1,15 @@
 import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
-
-import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/enums/chat_types.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/chat_model/get_messages_model.dart';
 import 'package:eazifly/data/models/chat_model/get_old_chats_model.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
-import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
 import 'package:eazifly/domain/entities/send_messages_entities.dart';
 import 'package:eazifly/domain/use_cases/get_messages_usecase.dart';
-import 'package:eazifly/domain/use_cases/get_my_students.dart';
 import 'package:eazifly/domain/use_cases/get_old_chats_usecase.dart';
 import 'package:eazifly/domain/use_cases/send_messages_usecase.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
@@ -23,13 +19,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
-
 import '../../../core/enums/chat_participants_enum.dart';
 
 class ChatsCubit extends Cubit<ChatsState> {
   ChatsCubit({
     required this.getMessagesUseCase,
-    required this.getMyStudentsUseCase,
+    // required this.getMyStudentsUseCase,
     required this.sendMessagesUsecase,
     required this.getOldChatsUsecase,
   }) : super(ChatsInitial());
@@ -204,6 +199,9 @@ class ChatsCubit extends Cubit<ChatsState> {
   final ScrollController _scrollController = ScrollController();
 
   ScrollController get scrollController => _scrollController;
+  final ScrollController _studentScrollController = ScrollController();
+
+  ScrollController get studentScrollController => _studentScrollController;
 
   //
   void initScrollController(String chatId) {
@@ -304,9 +302,8 @@ class ChatsCubit extends Cubit<ChatsState> {
 
     String? imagePath;
     String currentRecordPath = recordPath;
-    String messageType = "text"; // default
+    String messageType = "text";
 
-    // إذا كان في صورة جديدة
     if (image != null) {
       final File file = image!;
       if (!await file.exists()) {
@@ -360,13 +357,11 @@ class ChatsCubit extends Cubit<ChatsState> {
 
     result.fold(
       (l) {
-        // فشل في الإرسال
         final failed = uiMessages[0].copyWith(isSending: false, isFailed: true);
         uiMessages[0] = failed;
         emit(SendMessagesErrorState(errorMessage: l.message));
       },
       (r) {
-        // نجح الإرسال
         if (r.data != null) {
           final serverMessage = GetMessagesDatumModel.fromJson(
             r.data!.toJson(),
@@ -381,36 +376,38 @@ class ChatsCubit extends Cubit<ChatsState> {
     );
   }
 
-  GetMyStudentsUsecase getMyStudentsUseCase;
-  GetMyStudentsEntity? studentsEntities;
-  List<bool> checkChatLoader = [];
+  // GetMyStudentsUseCase getMyStudentsUseCase;
+  // GetMyStudentsEntity? studentsEntities;
+  // List<bool> checkChatLoader = [];
 
-  void fillCheckChatLoader() {
-    checkChatLoader = List.filled(studentsEntities?.data?.length ?? 0, false);
-  }
+  // void fillCheckChatLoader() {
+  //   checkChatLoader = List.filled(studentsEntities?.data?.length ?? 0, false);
+  // }
 
-  void toggleCheckChatLoader(int index) {
-    checkChatLoader[index] = true;
-    emit(ShowCheckChatLoader());
-  }
+  // void toggleCheckChatLoader(int index) {
+  //   checkChatLoader[index] = true;
+  //   emit(ShowCheckChatLoader());
+  // }
 
   // List<StudentModel>students = [];
-  Future<void> getMyStudents() async {
-    checkChatLoader = [];
-    emit(GetMyStudentsLoadingState());
-    var res = await getMyStudentsUseCase.call(parameter: NoParameter());
-    res.fold(
-      (l) {
-        emit(GetMyStudentsErrorState(errorMessage: l.message));
-      },
-      (r) {
-        log("studentsFilled");
-        studentsEntities = r;
-        fillCheckChatLoader();
-        emit(GetMyStudentsSuccessState());
-      },
-    );
-  }
+  // Future<void> getMyStudents() async {
+  //   checkChatLoader = [];
+  //   emit(GetMyStudentsLoadingState());
+  //   var res = await getMyStudentsUseCase.call(
+  //     parameter: GetMyStudentsParameters(currentPage: , perPage: ),
+  //   );
+  //   res.fold(
+  //     (l) {
+  //       emit(GetMyStudentsErrorState(errorMessage: l.message));
+  //     },
+  //     (r) {
+  //       log("studentsFilled");
+  //       studentsEntities = r;
+  //       fillCheckChatLoader();
+  //       emit(GetMyStudentsSuccessState());
+  //     },
+  //   );
+  // }
 
   String? groupChatId;
 

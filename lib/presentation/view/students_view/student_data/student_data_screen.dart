@@ -260,7 +260,7 @@ class _StudentTabs extends StatelessWidget {
       tabs: List.generate(cubit.tabs.length, (index) {
         final isSelected = cubit.controller?.index == index;
         return Text(
-          cubit.tabs[index], // يجب ترجمة هذه النصوص في StudentsCubit
+          cubit.tabs[index],
           style: MainTextStyle.boldTextStyle(
             fontSize: 12,
             color: isSelected

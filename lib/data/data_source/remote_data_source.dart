@@ -101,7 +101,12 @@ abstract class BaseRemoteDataSource {
     required int currentPage,
   });
 
-  Future<GetMyStudentsModel> getMyStudents();
+  Future<GetMyStudentsModel> getMyStudents({
+    required int currentPage,
+    required int perPage,
+    String? name,
+    String?phone,
+  });
 
   Future<GetProgramsModel> getPrograms({required bool isFilter, String? title});
 
@@ -396,10 +401,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
     var response = await NetworkCall().get(
       path: date == null
           ? EndPoints.getMySessionsEndPoints(
-              currentPage: currentPage,
-              perPage: perPage,
-            )
-          : EndPoints.getMySesionsByDateEndPoints(date: date),
+        currentPage: currentPage,
+        perPage: perPage,
+      )
+          : EndPoints.getMySessionsByDateEndPoints(date: date),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
@@ -412,9 +417,19 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetMyStudentsModel> getMyStudents() async {
+  Future<GetMyStudentsModel> getMyStudents({
+    required int currentPage,
+    required int perPage,
+    String? name,
+    String? phone,
+  }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getMyStudentsEndPoints,
+      path: EndPoints.getMyStudentsEndPoints(
+        currentPage: currentPage,
+        perPage: perPage,
+        name: name,
+        phone: phone,
+      ),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
@@ -1214,11 +1229,15 @@ class RemoteDataSource extends BaseRemoteDataSource {
               "file",
               await MultipartFile.fromFile(
                 data.file ?? "",
-                filename: data.file?.split('/').last,
+                filename: data.file
+                    ?.split('/')
+                    .last,
               ),
             ),
           );
-          log('file added to FormData: ${data.file?.split('/').last}');
+          log('file added to FormData: ${data.file
+              ?.split('/')
+              .last}');
         } else {
           throw Exception('file file does not exist at path: ${data.file}');
         }

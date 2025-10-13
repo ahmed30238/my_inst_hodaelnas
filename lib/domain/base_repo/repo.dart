@@ -105,7 +105,12 @@ abstract class BaseRepository {
     required int currentPage,
   });
 
-  Future<Either<Failure, GetMyStudentsEntity>> getMyStudents();
+  Future<Either<Failure, GetMyStudentsEntity>> getMyStudents({
+    required int currentPage,
+    required int perPage,
+    String? name,
+    String? phone,
+  });
 
   Future<Either<Failure, GetProgramsEntity>> getPrograms({
     required bool isFilter,

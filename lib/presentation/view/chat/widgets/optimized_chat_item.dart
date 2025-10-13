@@ -13,7 +13,6 @@ class OptimizedChatItem extends StatelessWidget {
   final int index;
   final ChatsCubit cubit;
   final Function() onTap;
-  final List<bool>? loader;
 
   const OptimizedChatItem({
     super.key,
@@ -21,7 +20,6 @@ class OptimizedChatItem extends StatelessWidget {
     required this.index,
     required this.cubit,
     required this.onTap,
-    this.loader,
   });
 
   @override
@@ -41,7 +39,7 @@ class OptimizedChatItem extends StatelessWidget {
               time: "",
               onTap: isCheckingChat == true ? () {} : onTap,
             ),
-            if (isCheckingChat && loader?[index] == true)
+            if (isCheckingChat)
               Positioned.fill(
                 child: Container(
                   color: Colors.black.withValues(alpha: 0.1),

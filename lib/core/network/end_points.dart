@@ -6,6 +6,7 @@ class EndPoints {
     required int perPage,
   }) => "my-sessions?page=$currentPage&per_page=$perPage";
   static const getMyRequests = "withdrawal/request";
+
   // static const changeSessionStatus = "update/session/status";
   static const changeSessionStatusToMissed = "update/session/status/missed";
   static const changeSessionStatusToEnded = "update/session/status/ended";
@@ -53,9 +54,29 @@ class EndPoints {
   static String getAssignmentDetails({required int assignmentId}) =>
       "get/users/assignments/$assignmentId";
 
-  static String getMySesionsByDateEndPoints({String? date}) =>
+  static String getMySessionsByDateEndPoints({String? date}) =>
       "my-sessions?date=$date";
-  static const getMyStudentsEndPoints = "my-students";
+
+  static String getMyStudentsEndPoints({
+    required int currentPage,
+    required int perPage,
+    String? name,
+    String? phone,
+  }) {
+    String url = "my-students?";
+
+    url += "page=$currentPage&per_page=$perPage";
+
+    if (name != null && name.isNotEmpty) {
+      url += "&name=$name";
+    }
+
+    if (phone != null && phone.isNotEmpty) {
+      url += "&phone=$phone";
+    }
+
+    return url;
+  }
 
   static String getMyProgramsEndPoints({
     String? title,

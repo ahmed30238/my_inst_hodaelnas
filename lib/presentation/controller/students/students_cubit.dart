@@ -1,6 +1,4 @@
 import 'dart:developer';
-
-import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
@@ -23,7 +21,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:quick_log/quick_log.dart';
-
 import '../../../domain/entities/show_report_questions_entity.dart';
 import '../../../domain/use_cases/show_report_question_usecase.dart';
 
@@ -37,12 +34,12 @@ class StudentsCubit extends Cubit<StudentsState> {
     required this.getUserQuizzesUsecase,
     required this.makeFeedbackReadUsecase,
     required this.getUserReportsUsecase,
-    required this.getReportQuestionsUsecase,
+    required this.getReportQuestionsUseCase,
   }) : super(StudentsInitial());
 
   static StudentsCubit get(BuildContext context) => BlocProvider.of(context);
 
-  final GetMyStudentsUsecase getMyStudentsUsecase;
+  final GetMyStudentsUseCase getMyStudentsUsecase;
   final ShowUserProfileUsecase showUserProfileUsecase;
   final GetUserFeedbackUsecase getUserFeedbackUsecase;
   final GetUserSessionsUsecase getUserSessionUsecase;
@@ -57,6 +54,11 @@ class StudentsCubit extends Cubit<StudentsState> {
   // States
   List<bool> isReadNote = [];
   bool isNextLect = false;
+  String studentSearchType = 'name';
+  void changeStudentSearchType(String type) {
+    studentSearchType = type;
+    emit(ChangeStudentSearchType());
+  }
 
   // Loaders
   bool getSessionsLoader = false;
@@ -158,23 +160,86 @@ class StudentsCubit extends Cubit<StudentsState> {
     isReadNote = list.map((e) => e.isRead ?? false).toList();
   }
 
-  Future<void> getMyStudents(BuildContext context) async {
-    getStudentsLoader = true;
-    emit(GetMyStudentsLoadingState());
-    final res = await getMyStudentsUsecase.call(parameter: NoParameter());
+  final TextEditingController searchController = TextEditingController();
+
+  int currentStudentPage = 1;
+  final int perStudentPage = 10;
+  bool hasMoreStudentData = true;
+  bool isLoadingMoreStudents = false;
+  final ScrollController _studentsScrollController = ScrollController();
+
+  ScrollController get studentsScrollController => _studentsScrollController;
+
+  Future<void> getMyStudents({
+    required BuildContext context,
+    bool isLoadMore = false,
+    String? name,
+    String? phone,
+  }) async {
+    if (!isLoadMore) {
+      currentStudentPage = 1;
+      hasMoreStudentData = true;
+      studentsEntities = null;
+      getStudentsLoader = true;
+      emit(GetMyStudentsLoadingState());
+    } else {
+      if (isLoadingMoreStudents || !hasMoreStudentData) return;
+      isLoadingMoreStudents = true;
+      emit(GetMyStudentsLoadingMoreState());
+    }
+    final res = await getMyStudentsUsecase.call(
+      parameter: GetMyStudentsParameters(
+        perPage: perStudentPage,
+        currentPage: currentStudentPage,
+        name: name,
+        phone: phone,
+      ),
+    );
     res.fold(
       (l) {
-        getStudentsLoader = false;
-        emit(GetMyStudentsErrorState(errorMessage: l.message));
-        delightfulToast(message: l.message, context: context);
+        isLoadingMoreStudents = false;
+        if (isLoadMore) {
+          emit(GetMyStudentsLoadingMoreErrorState(errorMessage: l.message));
+        } else {
+          getStudentsLoader = false;
+          emit(GetMyStudentsErrorState(errorMessage: l.message));
+          delightfulToast(message: l.message, context: context);
+        }
       },
       (r) {
-        studentsEntities = r;
+        isLoadingMoreStudents = false;
+
+        if (isLoadMore && studentsEntities != null) {
+          if (r.data != null) {
+            studentsEntities!.data!.addAll(r.data!);
+          }
+          if (r.meta != null) {
+            studentsEntities!.meta = r.meta;
+          }
+        } else {
+          studentsEntities = r;
+        }
+
+        if (r.meta != null) {
+          hasMoreStudentData = currentStudentPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreStudentData = (r.data?.length ?? 0) >= perStudentPage;
+        }
+
+        currentStudentPage++;
+
+        log("students Length: ${studentsEntities?.data?.length}");
+
         getStudentsLoader = false;
-        // r.data[0].program.nextSession
         emit(GetMyStudentsSuccessState());
       },
     );
+  }
+
+  void loadMoreStudents({required BuildContext context}) {
+    if (hasMoreStudentData && !isLoadingMoreStudents) {
+      getMyStudents(context: context, isLoadMore: true);
+    }
   }
 
   final ScrollController _studentSessionScrollController = ScrollController();
@@ -365,7 +430,7 @@ class StudentsCubit extends Cubit<StudentsState> {
 
   bool getReportQuestionsLoader = false;
   ShowReportQuestionsEntity? reportQuestionsEntity;
-  ShowReportQuestionsUsecase getReportQuestionsUsecase;
+  ShowReportQuestionsUsecase getReportQuestionsUseCase;
 
   Future<void> getReportQuestions({required int index}) async {
     log(
@@ -377,7 +442,7 @@ class StudentsCubit extends Cubit<StudentsState> {
     getReportQuestionsLoader = true;
     emit(GetReportQuestionsLoadingState());
 
-    final result = await getReportQuestionsUsecase.call(
+    final result = await getReportQuestionsUseCase.call(
       parameter: GetQuizQuestionsParameters(
         meetingSessionId:
             int.tryParse(
@@ -421,6 +486,7 @@ class StudentsCubit extends Cubit<StudentsState> {
 
   @override
   Future<void> close() {
+    _studentSessionScrollController.dispose();
     controller?.dispose();
     slidablecontroller?.dispose();
     return super.close();

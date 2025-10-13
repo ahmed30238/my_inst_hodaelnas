@@ -200,7 +200,7 @@ class AppRouter {
               getUserQuizzesUsecase: sl(),
               makeFeedbackReadUsecase: sl(),
               getUserReportsUsecase: sl(),
-              getReportQuestionsUsecase: sl(),
+              getReportQuestionsUseCase: sl(),
             ),
             child: const StudentsView(),
           ),
@@ -243,7 +243,23 @@ class AppRouter {
           settings,
         );
       case RoutePaths.chatsViewPath:
-        return createRoute(const ChatsView(), settings);
+        return createRoute(
+          BlocProvider(
+            create: (context) => StudentsCubit(
+              getMyStudentsUsecase: sl(),
+              showUserProfileUsecase: sl(),
+              getUserFeedbackUsecase: sl(),
+              getUserSessionUsecase: sl(),
+              getStudentAssignmentUsecase: sl(),
+              getUserQuizzesUsecase: sl(),
+              makeFeedbackReadUsecase: sl(),
+              getUserReportsUsecase: sl(),
+              getReportQuestionsUseCase: sl(),
+            ),
+            child: ChatsView(),
+          ),
+          settings,
+        );
       case RoutePaths.statisticsPath:
         return createRoute(
           BlocProvider(
@@ -369,7 +385,7 @@ class AppRouter {
                   getUserSessionUsecase: sl(),
                   showUserProfileUsecase: sl(),
                   makeFeedbackReadUsecase: sl(),
-                  getReportQuestionsUsecase: sl(),
+                  getReportQuestionsUseCase: sl(),
                 ),
               ),
               BlocProvider(
@@ -450,12 +466,10 @@ class AppRouter {
           settings,
         );
       case RoutePaths.studentPreferencesEditPath:
-        StudentPreferencesCubit cubit = settings.arguments as StudentPreferencesCubit;
+        StudentPreferencesCubit cubit =
+            settings.arguments as StudentPreferencesCubit;
         return createRoute(
-          BlocProvider.value(
-            value: cubit,
-            child: StudentPreferencesEdit(),
-          ),
+          BlocProvider.value(value: cubit, child: StudentPreferencesEdit()),
           settings,
         );
       case RoutePaths.withdrawalRequestPath:

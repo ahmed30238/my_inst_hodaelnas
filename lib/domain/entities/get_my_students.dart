@@ -1,28 +1,24 @@
+import 'package:eazifly/data/models/details/get_user_reports_model.dart';
 import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_model.dart';
 import 'package:json_annotation/json_annotation.dart';
-
-// ================ ENTITIES ================
 
 class GetMyStudentsEntity {
   List<DatumModel>? data;
   int? status;
   String? message;
+  @JsonKey(name: "meta")
+  MetaModel? meta;
+  @JsonKey(name: "links")
+  LinksModel? links;
 
-  GetMyStudentsEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetMyStudentsEntity({this.data, this.status, this.message});
 }
 
 class DatumEntity {
   StudentModel? student;
   DatumProgramModel? program;
 
-  DatumEntity({
-    this.student,
-    this.program,
-  });
+  DatumEntity({this.student, this.program});
 }
 
 class DatumProgramEntity {
@@ -117,11 +113,7 @@ class InstructurEntity {
   @JsonKey(name: "image")
   String? image;
 
-  InstructurEntity({
-    this.id,
-    this.name,
-    this.image,
-  });
+  InstructurEntity({this.id, this.name, this.image});
 }
 
 class StudentEntity {
@@ -208,10 +200,7 @@ class ProgramElementEntity {
   @JsonKey(name: "image")
   String? image;
 
-  ProgramElementEntity({
-    this.title,
-    this.image,
-  });
+  ProgramElementEntity({this.title, this.image});
 }
 
 class StatusLabelEntity {
@@ -220,8 +209,5 @@ class StatusLabelEntity {
   @JsonKey(name: "color")
   String? color;
 
-  StatusLabelEntity({
-    this.label,
-    this.color,
-  });
+  StatusLabelEntity({this.label, this.color});
 }

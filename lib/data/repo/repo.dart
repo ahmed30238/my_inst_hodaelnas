@@ -138,9 +138,19 @@ class Repository extends BaseRepository {
   // }
 
   @override
-  Future<Either<Failure, GetMyStudentsModel>> getMyStudents() async {
+  Future<Either<Failure, GetMyStudentsModel>> getMyStudents({
+    required int currentPage,
+    required int perPage,
+    String? name,
+    String? phone,
+  }) async {
     try {
-      final result = await baseRemoteDataSource.getMyStudents();
+      final result = await baseRemoteDataSource.getMyStudents(
+        currentPage: currentPage,
+        perPage: perPage,
+        name: name,
+        phone: phone,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

@@ -21,10 +21,20 @@ Future<void> handleChatTap(
     await homeCubit.checkChat(receiverId: user?.id.toString() ?? "");
     if (homeCubit.checkChatEntity?.data?.id != null) {
       final chatId = homeCubit.checkChatEntity?.data?.id ?? 0;
+      await cubit.getOldChats();
+      // عشان انا معتمد علي ال
+      // old chats
+      // في اني بملا بيانات الطالب والطالب اساسا بيتضاف لل
+      // old chats
+      // بعد ما بعمل
+      // check chats
+      // بالتالي لازم ارجع استدعي
+      // old chats
+      // عشان البيانات تتحدث
       cubit.fillCurrentStudent(chatId);
       log("current user is ${cubit.currentStudent?.name}");
 
-      await Future.delayed(const Duration(milliseconds: 50));
+      // await Future.delayed(const Duration(milliseconds: 50));
 
       if (context.mounted) {
         Navigator.pushNamed(

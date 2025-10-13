@@ -2,6 +2,7 @@ import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_model.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
+import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/view/chat/widgets/chat_item_shimmer.dart';
 import 'package:eazifly/presentation/view/chat/widgets/separator_widget.dart';
 import 'package:flutter/material.dart';
@@ -14,12 +15,15 @@ import '../../../../core/theme/text_styles.dart/styles.dart';
 import 'error_widget.dart';
 import 'optimized_chat_item.dart';
 
-Widget buildClientsTab(ChatsCubit cubit, BuildContext context) {
+Widget buildClientsTab(
+  ChatsCubit cubit,
+  BuildContext context,
+  StudentsCubit studentCubit,
+) {
   var lang = context.loc!;
   return BlocBuilder<ChatsCubit, ChatsState>(
     bloc: cubit,
     buildWhen: (previous, current) {
-      // إعادة البناء فقط عند تغيير حالة الطلاب
       return current is GetOldChatsLoadingState ||
           current is GetOldChatsSuccessState ||
           current is GetOldChatsErrorState;
@@ -32,7 +36,7 @@ Widget buildClientsTab(ChatsCubit cubit, BuildContext context) {
       if (chatsState is GetOldChatsErrorState) {
         return buildErrorWidget(
           chatsState.errorMessage,
-          () => cubit.getMyStudents(),
+          () => studentCubit.getMyStudents(context: context),
         );
       }
 
@@ -76,7 +80,7 @@ Widget buildClientsTab(ChatsCubit cubit, BuildContext context) {
 
       return RefreshIndicator(
         onRefresh: () async {
-          await cubit.getMyStudents();
+          await studentCubit.getMyStudents(context: context);
         },
         child: ListView.separated(
           physics: const BouncingScrollPhysics(),

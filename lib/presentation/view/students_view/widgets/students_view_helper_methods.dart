@@ -1,0 +1,75 @@
+import 'package:eazifly/core/enums/search_by_enum.dart';
+import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/students/students_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+void showSearchTypeMenu(BuildContext context, StudentsCubit cubit) {
+  showModalBottomSheet(
+    context: context,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+    ),
+    builder: (context) => Container(
+      padding: EdgeInsets.all(20.w),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            'البحث بواسطة',
+            style: MainTextStyle.boldTextStyle(fontSize: 18),
+          ),
+          16.ph,
+          ListTile(
+            leading: Icon(
+              Icons.person_outline,
+              color: cubit.studentSearchType == SearchByEnum.name.requestValue
+                  ? MainColors.primary
+                  : null,
+            ),
+            title: Text(
+              SearchByEnum.name.title,
+              style: MainTextStyle.boldTextStyle(fontSize: 14),
+            ),
+            trailing: cubit.studentSearchType == SearchByEnum.name.requestValue
+                ? Icon(Icons.check, color: MainColors.primary)
+                : null,
+            onTap: () {
+              cubit.changeStudentSearchType(SearchByEnum.name.requestValue);
+              cubit.searchController.clear();
+
+              back(context);
+              cubit.getMyStudents(context: context);
+            },
+          ),
+          ListTile(
+            leading: Icon(
+              Icons.phone_outlined,
+              color: cubit.studentSearchType == SearchByEnum.phone.requestValue
+                  ? MainColors.primary
+                  : null,
+            ),
+            title: Text(
+              SearchByEnum.phone.title,
+              style: MainTextStyle.boldTextStyle(fontSize: 14),
+            ),
+            trailing: cubit.studentSearchType == SearchByEnum.phone.requestValue
+                ? Icon(Icons.check, color: MainColors.primary)
+                : null,
+            onTap: () {
+              cubit.changeStudentSearchType(SearchByEnum.phone.requestValue);
+              cubit.searchController.clear();
+
+              back(context);
+              cubit.getMyStudents(context: context);
+            },
+          ),
+          16.ph,
+        ],
+      ),
+    ),
+  );
+}

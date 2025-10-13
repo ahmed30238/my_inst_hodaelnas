@@ -3,22 +3,25 @@ import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/no_data_animated_image_widget.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/suffix_menu_form_field.dart';
+import 'package:eazifly/core/enums/search_by_enum.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
 import 'package:eazifly/presentation/view/layout/widgets/drawer.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
 import 'package:eazifly/presentation/view/students_view/widgets/details_row_widget.dart';
 import 'package:eazifly/presentation/view/students_view/widgets/details_row_widget_loader.dart';
+import 'package:eazifly/presentation/view/students_view/widgets/students_view_helper_methods.dart';
 import 'package:eazifly/presentation/view/students_view/widgets/title_row_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:intl/intl.dart';
 
 import '../../../data/models/home/get_my_students_model/get_my_students_model.dart';
 
@@ -32,28 +35,29 @@ class StudentsView extends StatefulWidget {
 class _StudentsViewState extends State<StudentsView>
     with TickerProviderStateMixin {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  final TextEditingController _searchController = TextEditingController();
 
-  late final DateFormat _dateFormatter;
+  late final StudentsCubit cubit;
 
   @override
   void initState() {
+    cubit = StudentsCubit.get(context);
+
     super.initState();
-    _dateFormatter = DateFormat('yyyy-MM-dd');
-    StudentsCubit.get(context).initslidablecontroller(this);
-    StudentsCubit.get(context).getMyStudents(context);
+    cubit.initslidablecontroller(this);
+    cubit.getMyStudents(context: context);
+    cubit.studentsScrollController.addListener(_scrollListener);
   }
 
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
+  void _scrollListener() {
+    if (cubit.studentsScrollController.position.pixels >=
+        cubit.studentsScrollController.position.maxScrollExtent * 0.8) {
+      cubit.loadMoreStudents(context: context);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final lang = context.loc!;
-    final cubit = StudentsCubit.get(context);
 
     return Scaffold(
       key: _scaffoldKey,
@@ -77,30 +81,66 @@ class _StudentsViewState extends State<StudentsView>
           ),
         ],
       ),
-      body: BlocBuilder<StudentsCubit, StudentsState>(
-        builder: (context, state) {
-          // معالجة حالة الخطأ
-          if (state is GetMyStudentsErrorState) {
-            return _buildErrorState(lang, state.errorMessage, cubit);
-          }
+      body: Column(
+        children: [
+          BlocBuilder<StudentsCubit, StudentsState>(
+            builder: (context, state) {
+              return Padding(
+                padding: EdgeInsets.only(top: 15.h),
+                child: CustomTextFormField(
+                  controller: cubit.searchController,
+                  hintText:
+                      cubit.studentSearchType == SearchByEnum.name.requestValue
+                      ? lang.searchHint
+                      : 'ابحث برقم التليفون',
+                  prefixIconWidget: const PrefixSearchFormField(),
+                  suffixIconWidget: SuffixMenuFormField(
+                    onTap: () => showSearchTypeMenu(context, cubit),
+                  ),
+                  onChanged: (value) {
+                    if (cubit.studentsEntities == null) return;
+                    if (value.length >= 3) {
+                      if (cubit.studentSearchType ==
+                          SearchByEnum.name.requestValue) {
+                        cubit.getMyStudents(context: context, name: value);
+                      } else {
+                        cubit.getMyStudents(context: context, phone: value);
+                      }
+                    } else if (value.isEmpty) {
+                      cubit.getMyStudents(context: context);
+                    }
+                  },
+                ),
+              );
+            },
+          ),
+          24.ph,
+          Expanded(
+            child: BlocBuilder<StudentsCubit, StudentsState>(
+              builder: (context, state) {
+                if (state is GetMyStudentsErrorState) {
+                  return _buildErrorState(lang, state.errorMessage, cubit);
+                }
 
-          if (cubit.getStudentsLoader) {
-            return const DetailsRowWidgetShimmer();
-          }
+                if (cubit.getStudentsLoader) {
+                  return const DetailsRowWidgetShimmer();
+                }
 
-          final students = cubit.studentsEntities?.data;
+                final students = cubit.studentsEntities?.data;
 
-          if (students == null || students.isEmpty) {
-            return _buildEmptyState(lang);
-          }
+                if (students == null || students.isEmpty) {
+                  return _buildEmptyState(lang);
+                }
 
-          return _buildStudentsList(students, lang, cubit);
-        },
+                return _buildStudentsList(students, lang, cubit);
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  // ✨ Error State Widget
   Widget _buildErrorState(
     dynamic lang,
     String errorMessage,
@@ -112,16 +152,22 @@ class _StudentsViewState extends State<StudentsView>
         children: [
           Icon(Icons.error_outline, size: 64.w, color: Colors.red),
           16.ph,
-          Text(lang.dataLoadError, style: TextStyle(fontSize: 16.sp)),
+          Text(
+            lang.dataLoadError,
+            style: MainTextStyle.boldTextStyle(fontSize: 16.sp),
+          ),
           8.ph,
           Text(
             errorMessage,
-            style: TextStyle(fontSize: 14.sp, color: Colors.grey),
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 14.sp,
+              color: Colors.grey,
+            ),
             textAlign: TextAlign.center,
           ),
           24.ph,
           ElevatedButton(
-            onPressed: () => cubit.getMyStudents(context),
+            onPressed: () => cubit.getMyStudents(context: context),
             child: Text(lang.retry),
           ),
         ],
@@ -130,13 +176,8 @@ class _StudentsViewState extends State<StudentsView>
   }
 
   Widget _buildEmptyState(dynamic lang) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Center(
-          child: NoDataAnimatedImageWidget(message: lang.noRegisteredStudents),
-        ),
-      ],
+    return Center(
+      child: NoDataAnimatedImageWidget(message: lang.noRegisteredStudents),
     );
   }
 
@@ -147,25 +188,25 @@ class _StudentsViewState extends State<StudentsView>
   ) {
     return Column(
       children: [
-        15.ph,
-        CustomTextFormField(
-          controller: _searchController,
-          hintText: lang.searchHint,
-          prefixIconWidget: const PrefixSearchFormField(),
-          suffixIconWidget: const SuffixMenuFormField(),
-          onChanged: (value) {},
-        ),
-        24.ph,
         const TitleRowWidget(),
         Expanded(
           child: ListView.separated(
-            itemCount: students?.length ?? 0,
-            // ✨ Performance optimization
+            controller: cubit.studentsScrollController,
+            itemCount:
+                (students?.length ?? 0) + (cubit.isLoadingMoreStudents ? 1 : 0),
             cacheExtent: 200,
             physics: const BouncingScrollPhysics(),
-            separatorBuilder: (context, index) =>
-                const SeparatedWidget(verticalPadding: 0),
+            separatorBuilder: (context, index) {
+              if (cubit.isLoadingMoreStudents &&
+                  index == students!.length - 1) {
+                return const SizedBox.shrink();
+              }
+              return const SeparatedWidget(verticalPadding: 0);
+            },
             itemBuilder: (context, index) {
+              if (index == students?.length) {
+                return buildLoadingMoreIndicator();
+              }
               return _buildStudentItem(students?[index], cubit, context);
             },
           ),
@@ -227,7 +268,7 @@ class _StudentsViewState extends State<StudentsView>
     if (nextSession == null) return '—';
 
     try {
-      return _dateFormatter.format(nextSession);
+      return formatDateToYearMonthDay(nextSession).substring(0, 11);
     } catch (e) {
       return '${nextSession.year}-${nextSession.month.toString().padLeft(2, '0')}-${nextSession.day.toString().padLeft(2, '0')}';
     }
@@ -244,4 +285,11 @@ class _StudentsViewState extends State<StudentsView>
       arguments: {"cubit": cubit, "programId": programId, "userId": userId},
     );
   }
+}
+
+Widget buildLoadingMoreIndicator() {
+  return Padding(
+    padding: EdgeInsets.symmetric(vertical: 16.h),
+    child: const Center(child: DetailsRowWidgetLoader()),
+  );
 }

@@ -104,6 +104,16 @@ class GetReportQuestionsSuccessState extends StudentsState {}
 
 class GetUserSessionsLoadMoreState extends StudentsState {}
 
+class GetMyStudentsLoadingMoreState extends StudentsState {}
+
+class ChangeStudentSearchType extends StudentsState {}
+
+class GetMyStudentsLoadingMoreErrorState extends StudentsState {
+  final String errorMessage;
+
+  GetMyStudentsLoadingMoreErrorState({required this.errorMessage});
+}
+
 class GetUserSessionsLoadMoreErrorState extends StudentsState {
   final String errorMessage;
 

@@ -71,7 +71,6 @@ import "package:eazifly/presentation/controller/home_page/home_page_cubit.dart";
 import "package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:get_it/get_it.dart";
-
 import "../../domain/use_cases/add_meeting_session_content_after_session.dart";
 import "../../domain/use_cases/change_session_status_to_ended.dart";
 import "../../domain/use_cases/change_session_status_to_missed.dart";
@@ -79,6 +78,7 @@ import "../../domain/use_cases/get_instructor_max_age_usecase.dart";
 import "../../domain/use_cases/get_session_content_using_session_id_usecase.dart";
 import "../../domain/use_cases/show_report_question_usecase.dart";
 import "../../domain/use_cases/update_instructor_max_gender_usecase.dart";
+import "../../presentation/controller/lecture/lecture_cubit.dart";
 
 GetIt sl = GetIt.instance;
 
@@ -93,7 +93,7 @@ class ServiceLocator {
     //   () => ChangeSessionStatusUsecase(baseRepository: sl()),
     // );
     sl.registerLazySingleton(() => GetMySessionsUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(() => GetMyStudentsUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => GetMyStudentsUseCase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetProgramsUseCase(baseRepository: sl()));
     sl.registerLazySingleton(
       () => ShowUserProfileUsecase(baseRepository: sl()),
@@ -272,6 +272,20 @@ class ServiceLocator {
       ),
     );
     sl.registerLazySingleton(
+      () => LectureCubit(
+        getSessionAssignmentUsecase: sl(),
+        getCancelSessionReasonUsecase: sl(),
+        getProgramQuizzesUsingProgramIdUsecase: sl(),
+        getSessionsUsingProgramIdUseCase: sl(),
+        getSessionReportsUsecase: sl(),
+        postCancelSessionUsecase: sl(),
+        getSessionDetailsUseCase: sl(),
+        getUserFeedbackUseCase: sl(),
+        addMeetingSessionContentAfterSessionUseCase: sl(),
+        getSessionContentUsingSessionIdUseCase: sl(),
+      ),
+    );
+    sl.registerLazySingleton(
       () => TestsAndDeliveryCubit(
         getAssignmentDetailsUsecase: sl(),
         getHomeQuizzesUsecase: sl(),
@@ -283,7 +297,7 @@ class ServiceLocator {
     sl.registerLazySingleton(
       () => ChatsCubit(
         getMessagesUseCase: sl(),
-        getMyStudentsUseCase: sl(),
+        // getMyStudentsUseCase: sl(),
         sendMessagesUsecase: sl(),
         getOldChatsUsecase: sl(),
       ),

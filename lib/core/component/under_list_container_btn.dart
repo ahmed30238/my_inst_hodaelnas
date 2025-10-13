@@ -6,6 +6,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
+import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,9 +18,6 @@ class UnderListContainer extends StatelessWidget {
   final String? studentName;
   final String? studentImage;
   final String? studentId;
-
-  // final int? chatId;
-
   const UnderListContainer({
     super.key,
     required this.userId,
@@ -33,6 +31,7 @@ class UnderListContainer extends StatelessWidget {
     return BlocBuilder<ChatsCubit, ChatsState>(
       builder: (context, state) {
         var cubit = context.read<ChatsCubit>();
+        final StudentsCubit studentsCubit= context.read<StudentsCubit>();
         var homeCubit = context.read<HomePageCubit>();
 
         return Container(
@@ -53,7 +52,7 @@ class UnderListContainer extends StatelessWidget {
                   onPressed: isLoading
                       ? () {}
                       : () async {
-                          var chatId = cubit.studentsEntities?.data
+                          var chatId = studentsCubit.studentsEntities?.data
                               ?.firstWhere(
                                 (element) => element.student?.id == userId,
                               )

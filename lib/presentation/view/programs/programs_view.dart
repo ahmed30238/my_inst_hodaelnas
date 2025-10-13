@@ -26,9 +26,10 @@ class ProgramsView extends StatefulWidget {
 
 class _ProgramsViewState extends State<ProgramsView> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
   @override
   void initState() {
-    ProgramsCubit.get(context).getPrograms(isFilter: false,context: context);
+    ProgramsCubit.get(context).getPrograms(isFilter: false, context: context);
     ChatsCubit.get(context).getOldChats();
     super.initState();
   }
@@ -50,10 +51,8 @@ class _ProgramsViewState extends State<ProgramsView> {
           Padding(
             padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 24.w),
             child: InkWell(
-              onTap: () => Navigator.pushNamed(
-                context,
-                RoutePaths.chatsViewPath,
-              ),
+              onTap: () =>
+                  Navigator.pushNamed(context, RoutePaths.chatsViewPath),
               child: IconsContainer(
                 iconWidget: SvgPicture.asset(
                   MyImages.messages,
@@ -74,10 +73,18 @@ class _ProgramsViewState extends State<ProgramsView> {
               prefixIconWidget: const PrefixSearchFormField(),
               suffixIconWidget: const SuffixMenuFormField(),
               onChanged: (value) {
-                if (value.length < 3) {
+                if (cubit.getProgramEntities == null) {
                   return;
                 }
-                cubit.getPrograms(isFilter: true, title: value,context: context);
+                if (value.length >= 3) {
+                  cubit.getPrograms(
+                    isFilter: true,
+                    title: value,
+                    context: context,
+                  );
+                } else {
+                  cubit.getPrograms(isFilter: false, context: context);
+                }
               },
               controller: cubit.searchController,
             ),
@@ -105,7 +112,7 @@ class _ProgramsViewState extends State<ProgramsView> {
                               Navigator.pushNamed(
                                 arguments:
                                     cubit.getProgramEntities?.data?[index].id ??
-                                        -1,
+                                    -1,
                                 // getProgramEntities?.data?[index].id ?? -1,
                                 context,
                                 RoutePaths.programDetails,
@@ -119,7 +126,7 @@ class _ProgramsViewState extends State<ProgramsView> {
                         separatorBuilder: (context, index) => 12.ph,
                       ),
               ),
-            )
+            ),
           ],
         ),
       ),
