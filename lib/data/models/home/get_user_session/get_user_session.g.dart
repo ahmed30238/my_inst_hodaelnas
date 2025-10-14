@@ -6,23 +6,23 @@ part of 'get_user_session.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-GetUserSessionModel _$GetUserSessionModelFromJson(
-  Map<String, dynamic> json,
-) => GetUserSessionModel()
-  ..data = (json['data'] as List<dynamic>?)
-      ?.map(
-        (e) =>
-            GetMySessionsSessionsDatumModel.fromJson(e as Map<String, dynamic>),
-      )
-      .toList()
-  ..status = (json['status'] as num?)?.toInt()
-  ..message = json['message'] as String?
-  ..meta = json['meta'] == null
-      ? null
-      : GetMySessionsMetaModel.fromJson(json['meta'] as Map<String, dynamic>)
-  ..links = json['links'] == null
-      ? null
-      : GetMySessionsLinksModel.fromJson(json['links'] as Map<String, dynamic>);
+GetUserSessionModel _$GetUserSessionModelFromJson(Map<String, dynamic> json) =>
+    GetUserSessionModel()
+      ..data = (json['data'] as List<dynamic>?)
+          ?.map(
+            (e) => GetMySessionsSessionsDatumModel.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList()
+      ..status = (json['status'] as num?)?.toInt()
+      ..message = json['message'] as String?
+      ..meta = json['meta'] == null
+          ? null
+          : MetaModel.fromJson(json['meta'] as Map<String, dynamic>)
+      ..links = json['links'] == null
+          ? null
+          : LinksModel.fromJson(json['links'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$GetUserSessionModelToJson(
   GetUserSessionModel instance,

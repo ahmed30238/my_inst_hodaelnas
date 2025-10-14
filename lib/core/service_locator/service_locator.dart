@@ -222,7 +222,7 @@ class ServiceLocator {
       () => GetSessionAssignmetsUsecase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
-      () => GetReportQuestionsUsecase(baseRepository: sl()),
+      () => GetReportQuestionsUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
       () => ShowReportQuestionsUsecase(baseRepository: sl()),

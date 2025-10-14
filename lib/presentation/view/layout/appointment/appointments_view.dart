@@ -8,7 +8,6 @@ import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
-import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_state.dart';
 import 'package:eazifly/presentation/view/layout/appointment/widgets/arrow_forward_backward_item.dart';
@@ -30,14 +29,24 @@ class AppointmentView extends StatefulWidget {
 }
 
 class _AppointmentViewState extends State<AppointmentView> {
+  late final AppointmentsCubit cubit;
+
   @override
   void initState() {
+    cubit = AppointmentsCubit.get(context);
     var date = DateTime.now();
     formatDateToYearMonthDay(date);
-    AppointmentsCubit.get(context).getSessionsByDate(
+
+    cubit.getSessionsByDate(
       date: date.toString().substring(0, 11),
       isLoadMore: false,
     );
+    cubit.sessionByDateScrollController.addListener(() {
+      if (cubit.sessionByDateScrollController.position.pixels >=
+          cubit.sessionByDateScrollController.position.maxScrollExtent * 0.9) {
+        cubit.loadMoreSessions(date.toString().substring(0, 11));
+      }
+    });
     super.initState();
   }
 
@@ -45,7 +54,6 @@ class _AppointmentViewState extends State<AppointmentView> {
   Widget build(BuildContext context) {
     var lang = context.loc!;
 
-    var cubit = AppointmentsCubit.get(context);
     return Scaffold(
       body: Column(
         children: [
@@ -95,11 +103,12 @@ class _AppointmentViewState extends State<AppointmentView> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    BlocBuilder<AppointmentsCubit, AppintmentsState>(
+                    BlocBuilder<AppointmentsCubit, AppointmentsState>(
                       builder: (context, state) => SizedBox(
                         width: 340.w,
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,
+
                           itemBuilder: (context, index) {
                             bool isSelected = cubit.index == index;
                             return InkWell(
@@ -128,16 +137,12 @@ class _AppointmentViewState extends State<AppointmentView> {
               12.ph,
             ],
           ),
-          BlocBuilder<AppointmentsCubit, AppintmentsState>(
+          BlocBuilder<AppointmentsCubit, AppointmentsState>(
             builder: (context, state) {
-              log("llll is ${cubit.getMySessionsEntities?.data?.length}");
-
-              // Handle loading state
               if (state is GetSessionsLoadingState) {
                 return const Expanded(child: LectureTimeTableShimmer());
               }
 
-              // Handle error state
               if (state is GetSessionsErrorState) {
                 return Expanded(
                   child: NoDataAnimatedImageWidget(
@@ -146,28 +151,38 @@ class _AppointmentViewState extends State<AppointmentView> {
                 );
               }
 
-              // Handle success state
               final sessions = cubit.getMySessionsEntities?.data;
-
               return Expanded(
                 child: sessions?.isNotEmpty == true
                     ? ListView.separated(
-                        itemBuilder: (context, index) =>
-                            LectureTimeTableContainer(
-                              onTap: () {
-                                Navigator.pushNamed(
-                                  context,
-                                  RoutePaths.lectureView,
-                                  arguments: sessions?[index].id ?? -1,
-                                );
-                              },
-                              itemCount: index,
-                              model:
-                                  cubit.getMySessionsEntities ??
-                                  GetMySessionsEntity(),
-                            ),
-                        separatorBuilder: (context, index) => 8.ph,
-                        itemCount: sessions?.length ?? 0,
+                        controller: cubit.sessionByDateScrollController,
+                        itemBuilder: (context, index) {
+                          if (index == sessions?.length) {
+                            return LectureTimeTableLoaderContainer();
+                          }
+                          final session = sessions![index];
+
+                          return LectureTimeTableContainer(
+                            onTap: () {
+                              Navigator.pushNamed(
+                                context,
+                                RoutePaths.lectureView,
+                                arguments: session.id ?? -1,
+                              );
+                            },
+                            model: session,
+                          );
+                        },
+                        separatorBuilder: (context, index) {
+                          if (cubit.isLoadingMore &&
+                              index == sessions!.length - 1) {
+                            return const SizedBox.shrink();
+                          }
+                          return 8.ph;
+                        },
+                        itemCount:
+                            (sessions?.length ?? 0) +
+                            (cubit.isLoadingMore ? 1 : 0),
                       )
                     : NoDataAnimatedImageWidget(message: lang.noData),
               );

@@ -10,14 +10,12 @@ class CustomContainerButton extends StatelessWidget {
   final VoidCallback onTap;
   const CustomContainerButton({
     super.key,
-    required this.index,
     required this.state,
     required this.onTap,
     required this.statusLabel,
     //
   });
 
-  final int index;
 
   @override
   Widget build(BuildContext context) {

@@ -3,6 +3,8 @@
 import 'package:eazifly/data/models/sessions/reports/get_report_questions_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../data/models/details/get_user_reports_model.dart';
+
 class GetReportQuestionsEntity {
   @JsonKey(name: "data")
   List<ReportQuestionModel>? data;
@@ -10,6 +12,11 @@ class GetReportQuestionsEntity {
   int? status;
   @JsonKey(name: "message")
   String? message;
+  @JsonKey(name: "meta")
+  MetaModel? meta;
+  @JsonKey(name: "links")
+  LinksModel? links;
+
 
   GetReportQuestionsEntity({
     this.data,

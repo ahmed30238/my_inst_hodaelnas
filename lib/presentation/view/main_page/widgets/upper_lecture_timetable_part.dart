@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/custom_container_button.dart';
+import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -7,14 +8,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class UpperLectureTimeTablePartItem extends StatelessWidget {
-  final int index;
   final String state;
   final String statusLabel;
   final String title;
   final VoidCallback onButtonTap;
 
   const UpperLectureTimeTablePartItem({
-    required this.index,
     required this.state,
     required this.title,
     required this.onButtonTap,
@@ -31,7 +30,7 @@ class UpperLectureTimeTablePartItem extends StatelessWidget {
       children: [
         Padding(
           padding: EdgeInsets.only(
-            top: state == "started" ? 8.h : 12.h,
+            top: state == LectureStatesEnum.started.requestValue ? 8.h : 12.h,
             right: 4.w,
           ),
           child: Column(
@@ -44,7 +43,7 @@ class UpperLectureTimeTablePartItem extends StatelessWidget {
                 ),
               ),
               4.ph,
-              state == "started"
+              state == LectureStatesEnum.started.requestValue
                   ? Text(
                       lang.program,
                       style: MainTextStyle.boldTextStyle(
@@ -58,7 +57,6 @@ class UpperLectureTimeTablePartItem extends StatelessWidget {
         ),
         CustomContainerButton(
           onTap: onButtonTap,
-          index: index,
           state: state,
           statusLabel: statusLabel,
         ),

@@ -1,39 +1,31 @@
-import 'package:eazifly/domain/entities/get_my_sessions.dart';
-
-abstract class AppintmentsState {
-  const AppintmentsState();
+abstract class AppointmentsState {
+  const AppointmentsState();
 }
 
-class AppintmentsInitial extends AppintmentsState {}
+class AppointmentsInitial extends AppointmentsState {}
 
-class ChangeCalIndexState extends AppintmentsState {}
+class ChangeCalIndexState extends AppointmentsState {}
 
-class GetSessionsLoadMoreState extends AppintmentsState {}
+class GetSessionsLoadMoreState extends AppointmentsState {}
 
-class GetSessionsLoadMoreErrorState extends AppintmentsState {
+class GetSessionsLoadMoreErrorState extends AppointmentsState {
   final String errorMessage;
 
   GetSessionsLoadMoreErrorState({required this.errorMessage});
 }
 
-class GetSessionsSuccessState extends AppintmentsState {
-  final GetMySessionsEntity getMySessionsEntities;
-  final bool hasMoreData;
-
-  GetSessionsSuccessState({
-    required this.getMySessionsEntities,
-    this.hasMoreData = false,
-  });
+class GetSessionsSuccessState extends AppointmentsState {
+  GetSessionsSuccessState();
 }
 
-class GetSessionsErrorState extends AppintmentsState {
+class GetSessionsErrorState extends AppointmentsState {
   final String error;
 
   GetSessionsErrorState({required this.error});
 }
 
-class GetSessionsLoadingState extends AppintmentsState {}
+class GetSessionsLoadingState extends AppointmentsState {}
 
-class IncrementCalIndexState extends AppintmentsState {}
+class IncrementCalIndexState extends AppointmentsState {}
 
-class DecrementCalIndexState extends AppintmentsState {}
+class DecrementCalIndexState extends AppointmentsState {}

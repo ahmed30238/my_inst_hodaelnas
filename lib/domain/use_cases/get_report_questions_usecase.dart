@@ -4,15 +4,29 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_report_questions_entities.dart';
 
-class GetReportQuestionsUsecase
-    extends BaseUsecase<GetReportQuestionsEntity, NoParameter> {
+class GetReportQuestionsUseCase
+    extends BaseUsecase<GetReportQuestionsEntity, GetReportQuestionsParameter> {
   final BaseRepository baseRepository;
 
-  GetReportQuestionsUsecase({required this.baseRepository});
+  GetReportQuestionsUseCase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetReportQuestionsEntity>> call(
-      {required NoParameter parameter}) async {
-    return await baseRepository.getReportQuestions();
+  Future<Either<Failure, GetReportQuestionsEntity>> call({
+    required GetReportQuestionsParameter parameter,
+  }) async {
+    return await baseRepository.getReportQuestions(
+      perPage: parameter.perPage,
+      currentPage: parameter.currentPage,
+    );
   }
+}
+
+class GetReportQuestionsParameter {
+  final int currentPage;
+  final int perPage;
+
+  GetReportQuestionsParameter({
+    required this.currentPage,
+    required this.perPage,
+  });
 }

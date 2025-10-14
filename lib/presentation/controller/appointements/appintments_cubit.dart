@@ -1,16 +1,15 @@
 import 'dart:developer';
 
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
-import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/use_cases/get_my_sessions_usecase.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_state.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class AppointmentsCubit extends Cubit<AppintmentsState> {
-  AppointmentsCubit({
-    required this.getMySessionsUsecase,
-  }) : super(AppintmentsInitial());
+class AppointmentsCubit extends Cubit<AppointmentsState> {
+  AppointmentsCubit({required this.getMySessionsUsecase})
+    : super(AppointmentsInitial());
 
   static AppointmentsCubit get(context) => BlocProvider.of(context);
 
@@ -40,34 +39,29 @@ class AppointmentsCubit extends Cubit<AppintmentsState> {
     emit(DecrementCalIndexState());
   }
 
+  final ScrollController _sessionByDateScrollController = ScrollController();
+
+  ScrollController get sessionByDateScrollController =>
+      _sessionByDateScrollController;
+
   GetMySessionsUsecase getMySessionsUsecase;
   GetMySessionsEntity? getMySessionsEntities;
-
-// GetMySessionsUsecase getMySessionsUsecase;
-  // GetMySessionsEntity? model;
+  bool getMySessionsLoader = false;
   int currentPage = 1;
+  final int perPage = 10;
   bool isLoadingMore = false;
   bool hasMoreData = true;
-  List<GetMySessionsSessionsDatumModel> allSessions = []; // تخزين كل الجلسات
-
-  // GetMySessionsUsecase getMySessionsUsecase;
-  // GetMySessionsEntity? model;
-
-  // int currentPage = 1;
-  final int perPage = 10;
-  // List<GetMySessionsSessionsDatumModel> allSessions = [];
-  // bool hasMoreData = true;
-  // bool isLoadingMore = false;
 
   Future<void> getSessionsByDate({
     required String date,
     bool isLoadMore = false,
   }) async {
     if (!isLoadMore) {
-      emit(GetSessionsLoadingState());
       currentPage = 1;
-      allSessions.clear();
+      getMySessionsEntities = null;
       hasMoreData = true;
+      getMySessionsLoader = true;
+      emit(GetSessionsLoadingState());
     } else {
       if (isLoadingMore || !hasMoreData) return;
       isLoadingMore = true;
@@ -88,20 +82,22 @@ class AppointmentsCubit extends Cubit<AppintmentsState> {
         if (isLoadMore) {
           emit(GetSessionsLoadMoreErrorState(errorMessage: l.message));
         } else {
+          getMySessionsLoader = false;
           emit(GetSessionsErrorState(error: l.message));
         }
       },
       (r) {
-        // model = r;
-        getMySessionsEntities = r;
         isLoadingMore = false;
 
-        if (r.data != null) {
-          if (isLoadMore) {
-            allSessions.addAll(r.data!);
-          } else {
-            allSessions = List.from(r.data!);
+        if (isLoadMore && getMySessionsEntities != null) {
+          if (r.data != null && r.data!.isNotEmpty) {
+            getMySessionsEntities!.data!.addAll(r.data!);
           }
+          if (r.meta != null) {
+            getMySessionsEntities!.meta = r.meta;
+          }
+        } else {
+          getMySessionsEntities = r;
         }
 
         if (r.meta != null) {
@@ -112,19 +108,20 @@ class AppointmentsCubit extends Cubit<AppintmentsState> {
 
         currentPage++;
 
-        final updatedEntity = GetMySessionsEntity(
-          data: allSessions,
-          meta: r.meta,
-        );
-        log("length is ${allSessions.length}");
-        emit(GetSessionsSuccessState(getMySessionsEntities: updatedEntity));
+        log("sessions Length: ${getMySessionsEntities?.data?.length}");
+
+        getMySessionsLoader = false;
+        emit(GetSessionsSuccessState());
       },
     );
   }
 
   void loadMoreSessions(String date) {
-    if (hasMoreData && !isLoadingMore) {
-      getSessionsByDate(date: date, isLoadMore: true);
+    if (isLoadingMore || !hasMoreData) {
+      return;
     }
+
+    log("📥 Loading more sessions for page: $currentPage");
+    getSessionsByDate(date: date, isLoadMore: true);
   }
 }

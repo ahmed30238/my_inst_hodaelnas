@@ -847,9 +847,15 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetReportQuestionsModel>> getReportQuestions() async {
+  Future<Either<Failure, GetReportQuestionsModel>> getReportQuestions({
+    required int perPage,
+    required int currentPage,
+  }) async {
     try {
-      final result = await baseRemoteDataSource.getReportQuestions();
+      final result = await baseRemoteDataSource.getReportQuestions(
+        currentPage: currentPage,
+        perPage: perPage,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

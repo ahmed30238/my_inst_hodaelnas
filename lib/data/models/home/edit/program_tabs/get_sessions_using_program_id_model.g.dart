@@ -19,10 +19,10 @@ GetSessionUsingProgramIdModel _$GetSessionUsingProgramIdModelFromJson(
   ..message = json['message'] as String?
   ..meta = json['meta'] == null
       ? null
-      : GetMySessionsMetaModel.fromJson(json['meta'] as Map<String, dynamic>)
+      : MetaModel.fromJson(json['meta'] as Map<String, dynamic>)
   ..links = json['links'] == null
       ? null
-      : GetMySessionsLinksModel.fromJson(json['links'] as Map<String, dynamic>);
+      : LinksModel.fromJson(json['links'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$GetSessionUsingProgramIdModelToJson(
   GetSessionUsingProgramIdModel instance,

@@ -1,5 +1,7 @@
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
+
+import '../../../details/get_user_reports_model.dart';
 part 'get_home_quizzes.g.dart';
 
 @JsonSerializable(explicitToJson: true)
@@ -30,24 +32,4 @@ class HomeGetQuizzesStudentModel extends HomeGetQuizzesStudentEntities {
       _$HomeGetQuizzesStudentModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$HomeGetQuizzesStudentModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class GetHomeQuizzesLinksModel extends LinksEntity {
-  GetHomeQuizzesLinksModel();
-
-  factory GetHomeQuizzesLinksModel.fromJson(Map<String, dynamic> json) =>
-      _$GetHomeQuizzesLinksModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$GetHomeQuizzesLinksModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class GetHomeQuizzesMetaModel extends MetaEntity {
-  GetHomeQuizzesMetaModel();
-
-  factory GetHomeQuizzesMetaModel.fromJson(Map<String, dynamic> json) =>
-      _$GetHomeQuizzesMetaModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$GetHomeQuizzesMetaModelToJson(this);
 }

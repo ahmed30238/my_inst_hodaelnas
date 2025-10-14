@@ -105,7 +105,7 @@ abstract class BaseRemoteDataSource {
     required int currentPage,
     required int perPage,
     String? name,
-    String?phone,
+    String? phone,
   });
 
   Future<GetProgramsModel> getPrograms({required bool isFilter, String? title});
@@ -299,7 +299,10 @@ abstract class BaseRemoteDataSource {
     required int sessionId,
   });
 
-  Future<GetReportQuestionsModel> getReportQuestions();
+  Future<GetReportQuestionsModel> getReportQuestions({
+    required int perPage,
+    required int currentPage,
+  });
 
   Future<PostSessionReportModel> postSessionReport({
     required ReportDataToJson data,
@@ -399,12 +402,11 @@ class RemoteDataSource extends BaseRemoteDataSource {
     required int currentPage,
   }) async {
     var response = await NetworkCall().get(
-      path: date == null
-          ? EndPoints.getMySessionsEndPoints(
+      path: EndPoints.getMySessionsEndPoints(
         currentPage: currentPage,
         perPage: perPage,
-      )
-          : EndPoints.getMySessionsByDateEndPoints(date: date),
+        date: date,
+      ),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
@@ -1229,15 +1231,11 @@ class RemoteDataSource extends BaseRemoteDataSource {
               "file",
               await MultipartFile.fromFile(
                 data.file ?? "",
-                filename: data.file
-                    ?.split('/')
-                    .last,
+                filename: data.file?.split('/').last,
               ),
             ),
           );
-          log('file added to FormData: ${data.file
-              ?.split('/')
-              .last}');
+          log('file added to FormData: ${data.file?.split('/').last}');
         } else {
           throw Exception('file file does not exist at path: ${data.file}');
         }
@@ -1487,8 +1485,16 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetReportQuestionsModel> getReportQuestions() async {
-    var response = await NetworkCall().get(path: EndPoints.getReportQuestions);
+  Future<GetReportQuestionsModel> getReportQuestions({
+    required int perPage,
+    required int currentPage,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getReportQuestions(
+        perPage: perPage,
+        currentPage: currentPage,
+      ),
+    );
 
     if (response?.statusCode == 200) {
       return GetReportQuestionsModel.fromJson(response?.data);
@@ -1616,7 +1622,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     required int paymentMethodId,
   }) async {
     var response = await NetworkCall().post(
-      path: EndPoints.assignFavouritePaymentethod(
+      path: EndPoints.assignFavouritePaymentMethod(
         paymentMethodId: paymentMethodId,
       ),
     );
@@ -1635,7 +1641,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     required int paymentMethodId,
   }) async {
     var response = await NetworkCall().post(
-      path: EndPoints.deleteAssigedPaymentMethod(
+      path: EndPoints.deleteAssignedPaymentMethod(
         paymentMethodId: paymentMethodId,
       ),
     );

@@ -28,6 +28,14 @@ class GetReportQuestionsSuccessState extends LecturereportState {}
 
 class GetReportQuestionsLoadingState extends LecturereportState {}
 
+class GetReportQuestionsLoadingMoreState extends LecturereportState {}
+
+class GetReportQuestionsLoadingMoreErrorState extends LecturereportState {
+  final String errorMessage;
+
+  GetReportQuestionsLoadingMoreErrorState({required this.errorMessage});
+}
+
 class PostSessionReportLoadingState extends LecturereportState {}
 
 class PostSessionReportErrorState extends LecturereportState {

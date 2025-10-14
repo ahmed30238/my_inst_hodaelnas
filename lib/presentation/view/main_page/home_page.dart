@@ -187,7 +187,7 @@ class _HomePageState extends State<HomePage> {
                       ),
                     ),
                     12.ph,
-                    _buildSessionsList(state, cubit, lang), // تمرير متغير lang
+                    _buildSessionsList(state, cubit, lang),
                   ],
                 ),
               );
@@ -225,17 +225,15 @@ class _HomePageState extends State<HomePage> {
                 Navigator.pushNamed(
                   context,
                   RoutePaths.lectureView,
-                  arguments: sessionsData.data?[index].id ?? -1,
+                  arguments: sessionsData?.data?[index].id ?? -1,
                 );
               },
-              itemCount: index,
-              model: sessionsData!,
+              model: sessionsData?.data![index],
             ),
             separatorBuilder: (context, index) => 10.ph,
             itemCount: sessionsData?.data?.length ?? 0,
           ),
 
-          // Loading more indicator
           if (state is GetSessionsLoadMoreState)
             Padding(
               padding: const EdgeInsets.all(16.0),
@@ -256,7 +254,6 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
 
-          // Load more button (optional - if you prefer manual loading)
           if (cubit.hasMoreData && state is! GetSessionsLoadMoreState)
             Padding(
               padding: const EdgeInsets.all(16.0),
@@ -277,7 +274,6 @@ class _HomePageState extends State<HomePage> {
       );
     }
 
-    // Handle error state
     if (state is GetSessionsErrorState) {
       return Center(
         child: Column(

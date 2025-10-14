@@ -411,7 +411,7 @@ class AppRouter {
           BlocProvider(
             create: (context) => LectureReportCubit(
               postSessionAssignmentUsecase: sl(),
-              getReportQuestionsUsecase: sl(),
+              getReportQuestionsUseCase: sl(),
               postSessionReportUsecase: sl(),
             ),
             child: LectureReportView(

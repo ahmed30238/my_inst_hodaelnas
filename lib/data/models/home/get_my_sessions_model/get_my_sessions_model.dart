@@ -1,6 +1,6 @@
-import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:json_annotation/json_annotation.dart';
+import '../../details/get_user_reports_model.dart';
 
 part 'get_my_sessions_model.g.dart';
 
@@ -43,23 +43,4 @@ class GetMySessionsUsersModel extends GetMySessionsUsers {
       _$GetMySessionsUsersModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetMySessionsUsersModelToJson(this);
-}
-@JsonSerializable(explicitToJson: true)
-class GetMySessionsLinksModel extends LinksEntity {
-  GetMySessionsLinksModel();
-
-  factory GetMySessionsLinksModel.fromJson(Map<String, dynamic> json) =>
-      _$GetMySessionsLinksModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$GetMySessionsLinksModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class GetMySessionsMetaModel extends MetaEntity {
-  GetMySessionsMetaModel();
-
-  factory GetMySessionsMetaModel.fromJson(Map<String, dynamic> json) =>
-      _$GetMySessionsMetaModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$GetMySessionsMetaModelToJson(this);
 }

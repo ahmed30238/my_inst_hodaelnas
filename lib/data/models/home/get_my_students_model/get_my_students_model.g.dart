@@ -12,13 +12,21 @@ GetMyStudentsModel _$GetMyStudentsModelFromJson(Map<String, dynamic> json) =>
           ?.map((e) => DatumModel.fromJson(e as Map<String, dynamic>))
           .toList()
       ..status = (json['status'] as num?)?.toInt()
-      ..message = json['message'] as String?;
+      ..message = json['message'] as String?
+      ..meta = json['meta'] == null
+          ? null
+          : MetaModel.fromJson(json['meta'] as Map<String, dynamic>)
+      ..links = json['links'] == null
+          ? null
+          : LinksModel.fromJson(json['links'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$GetMyStudentsModelToJson(GetMyStudentsModel instance) =>
     <String, dynamic>{
       'data': instance.data?.map((e) => e.toJson()).toList(),
       'status': instance.status,
       'message': instance.message,
+      'meta': instance.meta?.toJson(),
+      'links': instance.links?.toJson(),
     };
 
 DatumModel _$DatumModelFromJson(Map<String, dynamic> json) => DatumModel()

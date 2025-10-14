@@ -4,7 +4,16 @@ class EndPoints {
   static String getMySessionsEndPoints({
     required int currentPage,
     required int perPage,
-  }) => "my-sessions?page=$currentPage&per_page=$perPage";
+    String? date,
+  }) {
+    String url = "my-sessions?";
+    url += "page=$currentPage&per_page=$perPage";
+    if (date != null) {
+      url += "&date=$date";
+    }
+    return url;
+  }
+
   static const getMyRequests = "withdrawal/request";
 
   // static const changeSessionStatus = "update/session/status";
@@ -53,9 +62,6 @@ class EndPoints {
 
   static String getAssignmentDetails({required int assignmentId}) =>
       "get/users/assignments/$assignmentId";
-
-  static String getMySessionsByDateEndPoints({String? date}) =>
-      "my-sessions?date=$date";
 
   static String getMyStudentsEndPoints({
     required int currentPage,
@@ -163,7 +169,11 @@ class EndPoints {
       "program/$programId";
   static const getAvailablePaymentMethod = "available/payment/method";
   static const getAssignedPaymentMethod = "get/assign/payment/method";
-  static const getReportQuestions = "get/report/questions";
+
+  static String getReportQuestions({
+    required int perPage,
+    required int currentPage,
+  }) => "get/report/questions?page=$currentPage&per_page=$perPage";
 
   static String showReportQuestions({
     required String reportMakerType,
@@ -174,10 +184,10 @@ class EndPoints {
   }) =>
       "report/questions?report_maker_type=$reportMakerType&report_for_type=$reportForType&report_maker_id=$reportMakerId&report_for_id=$reportForId&meeting_session_id=$meetingSessionId";
 
-  static String assignFavouritePaymentethod({required int paymentMethodId}) =>
+  static String assignFavouritePaymentMethod({required int paymentMethodId}) =>
       "make/payment/method/default/$paymentMethodId";
 
-  static String deleteAssigedPaymentMethod({required int paymentMethodId}) =>
+  static String deleteAssignedPaymentMethod({required int paymentMethodId}) =>
       "destroy/assign/payment/method/$paymentMethodId";
 
   static String getSessionReports({required int sessionId}) =>

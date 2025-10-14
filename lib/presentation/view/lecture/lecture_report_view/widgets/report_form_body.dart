@@ -35,18 +35,24 @@ class _ReportFormBodyState extends State<ReportFormBody> {
 
   @override
   void initState() {
-    cubit = LectureReportCubit.get(context);
-    cubit.getReportQuestion().then((value) {
-      cubit.fillAnswerController();
-      cubit.fillNoteController();
-    });
     super.initState();
+    cubit = LectureReportCubit.get(context);
+
+    // أفضل نهيّء الـ controller للـ scroll حتى لو البيانات لسه جاية
+    cubit.initController();
+
+    // جلب الأسئلة ثم تعبئة الـ controllers بعد نجاح الجلب
+    cubit.getReportQuestion().then((_) {
+      // تأكد من أن البيانات موجودة قبل الملء
+      if ((cubit.getReportQuestionsEntity?.data?.isNotEmpty ?? false)) {
+        cubit.fillAnswerController();
+        cubit.fillNoteController();
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    // var cubit = LecturereportCubit.get(context);
-
     return Form(
       key: cubit.reportFormKey,
       child: Column(
@@ -55,68 +61,98 @@ class _ReportFormBodyState extends State<ReportFormBody> {
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
-              if (cubit.getReportQuestionsLoader) {
+              final questionList = cubit.getReportQuestionsEntity?.data;
+              final loading = cubit.getReportQuestionsLoader;
+
+              if (loading || questionList == null) {
                 return const Center(child: CircularProgressIndicator());
               }
-              var questionList = cubit.getReportQuestionsEntity?.data;
-              log(
-                "this is the length of question list ${questionList?.length}",
-              );
 
+              // Logs آمنة — نتحقق من الطول قبل القراءة
+              log("this is the length of question list ${questionList.length}");
               log(
                 "answer controllers count is ${cubit.answerController.length}",
               );
-              log(
-                "answer controllers text is ${cubit.answerController.first.text}",
-              );
+              if (cubit.answerController.isNotEmpty) {
+                log(
+                  "answer controllers first text is ${cubit.answerController.first.text}",
+                );
+              }
               log(
                 "number controllers count is ${cubit.numberController.length}",
               );
-              log(
-                "number controllers text is ${cubit.numberController.first.text}",
-              );
+              if (cubit.numberController.isNotEmpty) {
+                log(
+                  "number controllers first text is ${cubit.numberController.first.text}",
+                );
+              }
               log("note controllers count is ${cubit.noteController.length}");
 
               return Expanded(
                 child: ListView.separated(
-                  shrinkWrap: true,
-                  // physics: const NeverScrollableScrollPhysics(),
+                  controller: cubit.reportQuestionScrollController,
+                  physics: const BouncingScrollPhysics(),
+                  cacheExtent: 500,
                   itemBuilder: (context, index) {
-                    var question = questionList?[index];
+                    // لو وصلنا لآخر عنصر وفي تحميل، نعرض المؤشر
+                    if (index == questionList.length) {
+                      if (cubit.isLoadingMore) {
+                        return const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12),
+                          child: Center(
+                            child: CircularProgressIndicator.adaptive(),
+                          ),
+                        );
+                      }
+                      return const SizedBox.shrink();
+                    }
+
+                    final question = questionList[index];
 
                     int textControllerIndex = 0;
-                    for (int i = 0; i < index; i++) {
-                      if (questionList?[i].type == "text") {
-                        textControllerIndex++;
-                      }
-                    }
                     int numberControllerIndex = 0;
                     for (int i = 0; i < index; i++) {
-                      if (questionList?[i].type == "number") {
-                        numberControllerIndex++;
-                      }
+                      final t = questionList[i].type;
+                      if (t == "text") textControllerIndex++;
+                      if (t == "number") numberControllerIndex++;
                     }
+
+                    TextEditingController getTextControllerSafely(int idx) {
+                      if (idx >= 0 && idx < cubit.answerController.length) {
+                        return cubit.answerController[idx];
+                      }
+                      return TextEditingController();
+                    }
+
+                    TextEditingController getNumberControllerSafely(int idx) {
+                      if (idx >= 0 && idx < cubit.numberController.length) {
+                        return cubit.numberController[idx];
+                      }
+                      return TextEditingController();
+                    }
+
+                    // TextEditingController getNoteControllerSafely(int idx) {
+                    //   if (idx >= 0 && idx < cubit.noteController.length) {
+                    //     return cubit.noteController[idx];
+                    //   }
+                    //   return TextEditingController();
+                    // }
 
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text("${question?.title}"),
+                        Text("${question.title}"),
                         8.ph,
-                        if (question?.type == "text") ...{
+                        if (question.type == "text") ...[
                           CustomTextFormField(
                             hintText: "اكتب اجابة السؤال",
-                            controller:
-                                cubit.answerController[textControllerIndex],
+                            controller: getTextControllerSafely(
+                              textControllerIndex,
+                            ),
                             validator: customValidation,
                           ),
                           8.ph,
-                          // CustomTextFormField(
-                          //   hintText: "ملاحظات (اختياري)",
-                          //   controller: cubit.noteController[index],
-                          //   maxLines: 2,
-                          //   validator: null, // النوت اختيارية
-                          // ),
-                        } else if (question?.type == "number") ...{
+                        ] else if (question.type == "number") ...[
                           CustomTextFormField(
                             maxLines: 1,
                             inputFormatters: [
@@ -124,18 +160,18 @@ class _ReportFormBodyState extends State<ReportFormBody> {
                             ],
                             keyboardType: TextInputType.number,
                             hintText: "اكتب اجابة السؤال",
-                            controller:
-                                cubit.numberController[numberControllerIndex],
+                            controller: getNumberControllerSafely(
+                              numberControllerIndex,
+                            ),
                             validator: customValidation,
                           ),
                           8.ph,
-                        } else ...{
+                        ] else ...[
                           CustomizedDropdownWidget(
                             hintText: "اختر اجابة السؤال",
-
                             validator: (val) =>
                                 val == null ? "من فضلك اختر الاجابة" : null,
-                            items: question?.options
+                            items: question.options
                                 ?.map(
                                   (e) => DropdownMenuItem(
                                     value: e.id,
@@ -144,26 +180,25 @@ class _ReportFormBodyState extends State<ReportFormBody> {
                                 )
                                 .toList(),
                             onChanged: (val) {
-                              if (val != null && question?.id != null) {
-                                cubit.setDropdownAnswer(question!.id!, val);
+                              if (val != null && question.id != null) {
+                                cubit.setDropdownAnswer(question.id!, val);
                               }
-                              log("Question ${question?.id}: Selected $val");
+                              log("Question ${question.id}: Selected $val");
                             },
                           ),
                           8.ph,
-                          // حقل النوت لسؤال الاختيار المتعدد
-                          // CustomTextFormField(
-                          //   hintText: "ملاحظات (اختياري)",
-                          //   controller: cubit.noteController[index],
-                          //   maxLines: 2,
-                          //   validator: null, // النوت اختيارية
-                          // ),
-                        },
+                        ],
+                        // CustomTextFormField(
+                        //   hintText: "ملاحظات (اختياري)",
+                        //   controller: getNoteControllerSafely(index),
+                        //   validator: null,
+                        // ),
                       ],
                     );
                   },
                   separatorBuilder: (context, index) => 32.ph,
-                  itemCount: questionList?.length ?? 0,
+                  itemCount:
+                      questionList.length + (cubit.isLoadingMore ? 1 : 0),
                 ),
               );
             },
@@ -176,26 +211,12 @@ class _ReportFormBodyState extends State<ReportFormBody> {
               height: 48.h,
               radius: 16.r,
               text: "التالي",
-              onPressed:
-                  // cubit.postSessionReportLoader
-                  //     ? () {}
-                  //     :
-                  () {
-                    if (!cubit.reportFormKey.currentState!.validate()) {
-                      return;
-                    }
-                    postAssignmentOptionModalSheet(context, cubit);
-
-                    // await cubit.postSessionReport(
-                    //   programId: widget.programId,
-                    //   sessionId: widget.sessionId,
-                    //   userId: widget.userId,
-                    //   context: context,
-                    // );
-                  },
-              // child: cubit.postSessionReportLoader
-              //     ? const CircularProgressIndicator.adaptive()
-              //     : null,
+              onPressed: () {
+                if (!cubit.reportFormKey.currentState!.validate()) {
+                  return;
+                }
+                postAssignmentOptionModalSheet(context, cubit);
+              },
             ),
           ),
           32.ph,
@@ -241,9 +262,7 @@ Future<dynamic> postAssignmentOptionModalSheet(
                 text: "نعم",
                 onPressed: () {
                   back(context);
-                  cubit.incrementStepperIndex(
-                    // noAssignment: true,
-                  );
+                  cubit.incrementStepperIndex();
                 },
               ),
               8.pw,

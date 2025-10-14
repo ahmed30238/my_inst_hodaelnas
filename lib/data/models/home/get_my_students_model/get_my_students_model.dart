@@ -1,6 +1,8 @@
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../details/get_user_reports_model.dart';
+
 part 'get_my_students_model.g.dart';
 
 // ================ MODELS ================

@@ -1,6 +1,7 @@
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/stars_widget.dart';
 import 'package:eazifly/core/component/texted_container.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/images/my_images.dart';
@@ -12,6 +13,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../../../core/helper_methods/helper_methods.dart';
+import '../../../../controller/lecture_report_controller/lecturereport_state.dart';
 
 class StudentEvaluation extends StatelessWidget {
   final int sessionId;
@@ -28,6 +32,7 @@ class StudentEvaluation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var cubit = LectureReportCubit.get(context);
+    final lang = context.loc!;
     return Column(
       children: [
         46.ph,
@@ -51,7 +56,7 @@ class StudentEvaluation extends StatelessWidget {
           child: Align(
             alignment: Alignment.centerRight,
             child: Text(
-              "سؤال",
+              lang.question,
               style: MainTextStyle.boldTextStyle(fontSize: 14),
             ),
           ),
@@ -68,8 +73,8 @@ class StudentEvaluation extends StatelessWidget {
           ),
           child: Row(
             children: [
-              TextedContainer(text: "اختيار1", height: 26.h, width: 68.w),
-              TextedContainer(text: "اختيار1", height: 26.h, width: 68.w),
+              TextedContainer(text: lang.choice1, height: 26.h, width: 68.w),
+              TextedContainer(text: lang.choice1, height: 26.h, width: 68.w),
               const Spacer(),
               SvgPicture.asset(MyImages.arrowDown),
             ],
@@ -78,7 +83,45 @@ class StudentEvaluation extends StatelessWidget {
         const Spacer(),
         BlocConsumer(
           bloc: cubit,
-          listener: (context, state) {},
+          listener: (context, state) {
+            if (state is PostSessionReportSucessState) {
+              delightfulToast(
+                message: "تم رفع التقرير بنجاح",
+                context: context,
+              );
+
+              if (cubit.noAssignment) {
+                Navigator.pushReplacementNamed(
+                  context,
+                  RoutePaths.lectureView,
+                  arguments: sessionId,
+                );
+              } else {
+                cubit.postSessionAssignment(sessionId: sessionId);
+              }
+            }
+
+            if (state is PostSessionAssignmentSuccessState) {
+              delightfulToast(
+                message: "تم رفع التسليم بنجاح",
+                context: context,
+              );
+
+              Navigator.pushReplacementNamed(
+                context,
+                RoutePaths.lectureView,
+                arguments: sessionId,
+              );
+            }
+
+            if (state is PostSessionReportErrorState) {
+              delightfulToast(message: state.errorMessage, context: context);
+            }
+
+            if (state is PostSessionAssignmentErrorState) {
+              delightfulToast(message: state.errorMessage, context: context);
+            }
+          },
           builder: (context, state) {
             bool isLoading =
                 cubit.postSessionReportLoader ||
@@ -89,49 +132,21 @@ class StudentEvaluation extends StatelessWidget {
               width: 343.w,
               height: 48.h,
               radius: 16.r,
-              text: "التالي",
+              text: lang.next,
               onPressed: isLoading
-                  ? () {}
-                  : () async {
-                      await cubit.postSessionReport(
+                  ? null
+                  : () {
+                      cubit.postSessionReport(
                         sessionId: sessionId,
                         programId: programId,
                         userId: userId,
-                        context: context,
                       );
-
-                      if (cubit.noAssignment) {
-                        if (!isLoading) {
-                          if (context.mounted) {
-                            Navigator.pushReplacementNamed(
-                              context,
-                              arguments: sessionId,
-                              RoutePaths.lectureView,
-                            );
-                          }
-                        }
-                        return;
-                      } else {
-                        if (context.mounted) {
-                          await cubit.postSessionAssignment(
-                            sessionId: sessionId,
-                            context: context,
-                          );
-                        }
-                      }
-                      if (!isLoading) {
-                        if (context.mounted) {
-                          Navigator.pushReplacementNamed(
-                            context,
-                            arguments: sessionId,
-                            RoutePaths.lectureView,
-                          );
-                        }
-                      }
                     },
               child: isLoading
                   ? CircularProgressIndicator.adaptive(
-                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        MainColors.background,
+                      ),
                     )
                   : null,
             );

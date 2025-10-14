@@ -44,8 +44,7 @@ class TimeTable extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemBuilder: (context, index) => LectureTimeTableContainer(
-        itemCount: index,
-        model: model,
+        model: model.data?[index],
         onTap: () {
           Navigator.pushNamed(
             context,

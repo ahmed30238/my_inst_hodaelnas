@@ -315,7 +315,10 @@ abstract class BaseRepository {
     required int sessionId,
   });
 
-  Future<Either<Failure, GetReportQuestionsEntity>> getReportQuestions();
+  Future<Either<Failure, GetReportQuestionsEntity>> getReportQuestions({
+    required int perPage,
+    required int currentPage,
+  });
 
   Future<Either<Failure, PostSessionReportEntity>> postSessionReport({
     required ReportDataToJson data,
