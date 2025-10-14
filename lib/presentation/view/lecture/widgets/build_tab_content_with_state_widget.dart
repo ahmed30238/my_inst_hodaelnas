@@ -36,8 +36,30 @@ Widget buildTabContentWithState(
             cubit.getSessionsUsingProgramIdEntities,
         getUserFeedbackEntities: cubit.getUserFeedbackEntities,
       )[tabIndex];
-
     case 1:
+      if (cubit.getGamesLoader) {
+        return const ExamBodyShimmerList();
+      }
+      return tabsView(
+        userId: userId,
+        studentCubit: studentCubit,
+        sessionId: sessionId,
+        cubit: cubit,
+        context: context,
+        isReadNote: studentCubit.isReadNote,
+        getGamesEntity: cubit.getGamesEntity,
+        getProgramQuizzesUsingProgramIdEntities:
+            cubit.getProgramQuizzesUsingProgramIdEntities,
+        getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
+        getSessionContentUsingSessionIdEntity:
+            cubit.getSessionContentUsingSessionIdEntity,
+        getSessionReportsEntity: cubit.getSessionReportsEntity,
+        getSessionsUsingProgramIdEntities:
+            cubit.getSessionsUsingProgramIdEntities,
+        getUserFeedbackEntities: cubit.getUserFeedbackEntities,
+      )[tabIndex];
+
+    case 2:
       if (cubit.getSessionsUsingProgramIdLoader) {
         return const LectureTimeTableShimmer();
       }
@@ -59,7 +81,7 @@ Widget buildTabContentWithState(
         getUserFeedbackEntities: cubit.getUserFeedbackEntities,
       )[tabIndex];
 
-    case 2:
+    case 3:
       if (cubit.getProgramQuizzesUsingProgramIdLoader) {
         return const ExamBodyShimmerList();
       }
@@ -81,7 +103,7 @@ Widget buildTabContentWithState(
         getUserFeedbackEntities: cubit.getUserFeedbackEntities,
       )[tabIndex];
 
-    case 3:
+    case 4:
       if (cubit.getSessionAssignmentsLoader) {
         return const AssignmentsShimmerList();
       }
@@ -103,7 +125,7 @@ Widget buildTabContentWithState(
         getUserFeedbackEntities: cubit.getUserFeedbackEntities,
       )[tabIndex];
 
-    case 4:
+    case 5:
       if (cubit.getSessionReportsLoader) {
         return const ExamBodyShimmerList();
       }
@@ -125,7 +147,7 @@ Widget buildTabContentWithState(
         getUserFeedbackEntities: cubit.getUserFeedbackEntities,
       )[tabIndex];
 
-    case 5:
+    case 6:
       if (cubit.getFeedbackLoader) {
         return const ExamBodyShimmerList();
       }

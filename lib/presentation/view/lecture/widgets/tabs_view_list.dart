@@ -1,3 +1,5 @@
+import "package:eazifly/domain/entities/get_games_entity.dart";
+import "package:eazifly/presentation/view/lecture/games_view/games_body.dart";
 import "package:flutter/material.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
 import "../../../../domain/entities/get_my_sessions.dart";
@@ -23,6 +25,7 @@ List<Widget> tabsView({
   GetQuizzesTapsEntity? getProgramQuizzesUsingProgramIdEntities,
   GetAssignmentsTapsEntity? getSessionAssignmentsEntities,
   GetUserFeedbackEntities? getUserFeedbackEntities,
+  GetGamesEntity? getGamesEntity,
   required List<bool> isReadNote,
   required LectureCubit cubit,
   required StudentsCubit studentCubit,
@@ -35,6 +38,7 @@ List<Widget> tabsView({
       getSessionContentUsingSessionIdEntity:
           getSessionContentUsingSessionIdEntity,
     ),
+    GamesBody(getGamesEntity: getGamesEntity),
     TimeTable(
       model: getSessionsUsingProgramIdEntities ?? GetMySessionsEntity(),
       separatorPadding: 8.h,

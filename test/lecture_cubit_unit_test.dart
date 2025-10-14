@@ -4,6 +4,7 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/use_cases/add_meeting_session_content_after_session.dart';
+import 'package:eazifly/domain/use_cases/get_games_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_assignmets_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart';
@@ -28,6 +29,8 @@ class MockGetProgramQuizzesUsingProgramIdUsecase extends Mock
 
 class MockGetSessionsUsingProgramIdUsecase extends Mock
     implements GetSessionsUsingProgramIdUsecase {}
+
+class MockGetGamesUseCase extends Mock implements GetGamesUseCase {}
 
 class MockGetSessionReportsUsecase extends Mock
     implements GetSessionReportsUsecase {}
@@ -63,8 +66,10 @@ void main() {
   mockAddMeetingSessionContentAfterSessionUseCase;
   late MockGetSessionContentUsingSessionIdUseCase
   mockGetSessionContentUsingSessionIdUseCase;
+  late GetGamesUseCase mockGetGamesUseCase;
 
   setUp(() {
+    mockGetSessionAssignmetsUsecase = MockGetSessionAssignmetsUsecase();
     mockGetSessionAssignmetsUsecase = MockGetSessionAssignmetsUsecase();
     mockGetCancelSessionReasonUsecase = MockGetCancelSessionReasonUsecase();
     mockGetProgramQuizzesUsingProgramIdUsecase =
@@ -75,12 +80,14 @@ void main() {
     mockPostCancelSessionUsecase = MockPostCancelSessionUsecase();
     mockGetSessionDetailsUseCase = MockGetSessionDetailsUseCase();
     mockGetUserFeedbackUsecase = MockGetUserFeedbackUsecase();
+    mockGetGamesUseCase = MockGetGamesUseCase();
     mockAddMeetingSessionContentAfterSessionUseCase =
         MockAddMeetingSessionContentAfterSessionUseCase();
     mockGetSessionContentUsingSessionIdUseCase =
         MockGetSessionContentUsingSessionIdUseCase();
 
     sut = LectureCubit(
+      getGamesUseCase: mockGetGamesUseCase,
       getSessionAssignmentUsecase: mockGetSessionAssignmetsUsecase,
       getCancelSessionReasonUsecase: mockGetCancelSessionReasonUsecase,
       getProgramQuizzesUsingProgramIdUsecase:
@@ -111,7 +118,6 @@ void main() {
     ]);
   });
   group("getCancelSessionReason method testing", () {
-
     final dataFromServer = [
       GetCancelSessionReasonDatumModel.fromJson({"id": 1, "title": "title 1"}),
       GetCancelSessionReasonDatumModel.fromJson({"id": 2, "title": "title 2"}),
@@ -119,9 +125,7 @@ void main() {
     ];
     test("test success state", () async {
       // Arrange
-      final mockResponse = GetCancelSessionReasonEntities(
-        data: dataFromServer,
-      );
+      final mockResponse = GetCancelSessionReasonEntities(data: dataFromServer);
       // setup
       when(
         () => mockGetCancelSessionReasonUsecase.call(parameter: NoParameter()),
@@ -156,11 +160,9 @@ void main() {
       expect(ServerFailure(message: "error occured"), mockResponse);
     });
     test("""test values """, () async {
-      final mockResponse = GetCancelSessionReasonEntities(
-        data: dataFromServer,
-      );
+      final mockResponse = GetCancelSessionReasonEntities(data: dataFromServer);
       when(
-            () => mockGetCancelSessionReasonUsecase.call(parameter: NoParameter()),
+        () => mockGetCancelSessionReasonUsecase.call(parameter: NoParameter()),
       ).thenAnswer((_) async => Right(mockResponse));
 
       expect(sut.getCancelSessionReasonLoader, false);
@@ -168,12 +170,10 @@ void main() {
       expect(sut.getCancelSessionReasonLoader, true);
       await future;
       verify(
-            () => mockGetCancelSessionReasonUsecase.call(parameter: NoParameter()),
+        () => mockGetCancelSessionReasonUsecase.call(parameter: NoParameter()),
       ).called(1);
       expect(sut.getCancelSessionReasonEntities?.data, dataFromServer);
       expect(sut.getCancelSessionReasonLoader, false);
     });
   });
-
-
 }

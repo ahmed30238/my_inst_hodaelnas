@@ -46,6 +46,7 @@ class GetSessionReportsSuccessState extends LectureState {}
 
 class GetSessionReportsErrorState extends LectureState {
   final String errorMessage;
+
   GetSessionReportsErrorState({required this.errorMessage});
 }
 
@@ -55,6 +56,7 @@ class GetProgramQuizzesUsingProgramIdSuccessState extends LectureState {}
 
 class GetProgramQuizzesUsingProgramIdErrorState extends LectureState {
   final String errorMessage;
+
   GetProgramQuizzesUsingProgramIdErrorState({required this.errorMessage});
 }
 
@@ -64,6 +66,7 @@ class GetSessionUsingProgramIdSuccessState extends LectureState {}
 
 class GetSessionUsingProgramIdErrorState extends LectureState {
   final String errorMessage;
+
   GetSessionUsingProgramIdErrorState({required this.errorMessage});
 }
 
@@ -77,24 +80,42 @@ class GetUserFeedbackErrorState extends LectureState {
 
 class GetUserFeedbackLoadingState extends LectureState {}
 
-
 class GetSessionContentUsingSessionIdLoadingState extends LectureState {}
 
 class GetSessionContentUsingSessionIdSuccessState extends LectureState {}
 
 class GetSessionContentUsingSessionIdErrorState extends LectureState {
   final String errorMessage;
+
   GetSessionContentUsingSessionIdErrorState({required this.errorMessage});
 }
 
 class ChangeCheckedContentValueState extends LectureState {}
+
 class AddSessionContentAfterSessionLoadingState extends LectureState {}
 
 class AddSessionContentAfterSessionSuccessState extends LectureState {}
 
 class AddSessionContentAfterSessionErrorState extends LectureState {
   final String errorMessage;
+
   AddSessionContentAfterSessionErrorState({required this.errorMessage});
 }
 
+class GetGamesLoadingState extends LectureState {}
 
+class GetGamesSuccessState extends LectureState {}
+
+class GetGamesLoadingMoreState extends LectureState {}
+
+class GetGamesLoadingMoreErrorState extends LectureState {
+  final String errorMessage;
+
+  GetGamesLoadingMoreErrorState({required this.errorMessage});
+}
+
+class GetGamesErrorState extends LectureState {
+  final String errorMessage;
+
+  GetGamesErrorState({required this.errorMessage});
+}

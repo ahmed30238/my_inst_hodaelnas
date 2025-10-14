@@ -6,6 +6,7 @@ import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/sessions/add_meeting_session_content_to_json.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
+import 'package:eazifly/domain/entities/get_games_entity.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_session_content_using_session_id_entity.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
@@ -13,6 +14,7 @@ import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/use_cases/add_meeting_session_content_after_session.dart';
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_games_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_assignmets_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_content_using_session_id_usecase.dart';
@@ -42,6 +44,7 @@ class LectureCubit extends Cubit<LectureState> {
     required this.getUserFeedbackUseCase,
     required this.getSessionContentUsingSessionIdUseCase,
     required this.addMeetingSessionContentAfterSessionUseCase,
+    required this.getGamesUseCase,
   }) : super(LectureInitial());
 
   static LectureCubit get(context) => BlocProvider.of(context);
@@ -67,18 +70,21 @@ class LectureCubit extends Cubit<LectureState> {
             getSessionContentUsingSessionId(sessionId: sessionId);
             break;
           case 1:
-            getSessionsUsingProgramId(programId: programId);
+            getGames(programId: programId);
             break;
           case 2:
-            getQuizzesUsingProgramId(programId: programId);
+            getSessionsUsingProgramId(programId: programId);
             break;
           case 3:
-            getSessionAssignments(sessionId: sessionId);
+            getQuizzesUsingProgramId(programId: programId);
             break;
           case 4:
-            getSessionReports(sessionId: sessionId);
+            getSessionAssignments(sessionId: sessionId);
             break;
           case 5:
+            getSessionReports(sessionId: sessionId);
+            break;
+          case 6:
             getUserFeedBack(
               getSessionDetailsEntities?.data?.users?[userIndex].id ?? 0,
             );
@@ -88,12 +94,92 @@ class LectureCubit extends Cubit<LectureState> {
       });
   }
 
-  // List<bool> isReadNote = [];
-  //
-  // void initIsReadList() {
-  //   final list = getUserFeedbackEntities?.data ?? [];
-  //   isReadNote = list.map((e) => e.isRead ?? false).toList();
-  // }
+  final ScrollController _gamesScrollController = ScrollController();
+
+  ScrollController get gamesScrollController => _gamesScrollController;
+
+  void initGamesScrollController({required int programId}) {
+    _gamesScrollController.addListener(() {
+      if (_gamesScrollController.position.pixels >=
+          _gamesScrollController.position.maxScrollExtent * .9) {
+        loadMoreGames(programId: programId);
+      }
+    });
+  }
+
+  GetGamesEntity? getGamesEntity;
+  GetGamesUseCase getGamesUseCase;
+  bool getGamesLoader = false;
+  bool isLoadingMoreGames = false;
+  bool hasMoreGames = false;
+  int currentGamesPage = 1;
+  static const perGamesPage = 10;
+
+  Future<void> getGames({
+    bool isLoadMore = false,
+    required int programId,
+  }) async {
+    if (!isLoadMore) {
+      currentGamesPage = 1;
+      getGamesLoader = true;
+      hasMoreGames = true;
+      getGamesEntity = null;
+      emit(GetGamesLoadingState());
+    } else {
+      if (isLoadingMoreGames || !hasMoreGames) return;
+      isLoadingMoreGames = true;
+      emit(GetGamesLoadingMoreState());
+    }
+
+    final res = await getGamesUseCase.call(
+      parameter: GetGamesParameters(
+        programId: programId,
+        currentPage: currentGamesPage,
+        perPage: perGamesPage,
+      ),
+    );
+
+    res.fold(
+      (l) {
+        isLoadingMoreGames = false;
+        if (isLoadMore) {
+          emit(GetGamesLoadingMoreErrorState(errorMessage: l.message));
+        } else {
+          getGamesLoader = false;
+          emit(GetGamesErrorState(errorMessage: l.message));
+        }
+      },
+      (r) {
+        isLoadingMoreGames = false;
+        if (isLoadMore && getGamesEntity != null) {
+          if (r.data != null) {
+            getGamesEntity!.data!.addAll(r.data!);
+          }
+          if (r.meta != null) {
+            getGamesEntity!.meta = r.meta;
+          }
+        } else {
+          getGamesEntity = r;
+        }
+
+        if (r.meta != null) {
+          hasMoreGames = currentGamesPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreGames = (r.data?.length ?? 0) >= perGamesPage;
+        }
+
+        currentGamesPage++;
+        getGamesLoader = false;
+        emit(GetGamesSuccessState());
+      },
+    );
+  }
+
+  void loadMoreGames({required int programId}) {
+    if (hasMoreGames && !isLoadingMoreGames) {
+      getGames(programId: programId, isLoadMore: true);
+    }
+  }
 
   bool getFeedbackLoader = false;
   final GetUserFeedbackUsecase getUserFeedbackUseCase;
@@ -121,6 +207,7 @@ class LectureCubit extends Cubit<LectureState> {
 
   var tabs = [
     "محتوى المحاضرة",
+    "الانشطة",
     "المواعيد",
     "الإمتحانات",
     "التسليمات",

@@ -30,6 +30,7 @@ import 'package:eazifly/data/models/details/get_program_users_model.dart';
 import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/details/get_user_reports_model.dart';
+import 'package:eazifly/data/models/games/get_games_model.dart';
 import 'package:eazifly/data/models/get_availability_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_model.dart';
@@ -358,6 +359,12 @@ abstract class BaseRemoteDataSource {
     required int reportMakerId,
     required int reportForId,
     required int meetingSessionId,
+  });
+
+  Future<GetGamesModel> getGames({
+    required int perPage,
+    required int currentPage,
+    required int programId,
   });
 }
 
@@ -1879,6 +1886,33 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
     if (response?.statusCode == 200) {
       return ChangeSessionStatusModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetGamesModel> getGames({required int perPage, required int currentPage, required int programId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getGames(
+        perPage: perPage,
+        currentPage: currentPage,
+        programId: programId
+      ),
+    );
+
+    if (response?.statusCode == 200) {
+      return GetGamesModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(

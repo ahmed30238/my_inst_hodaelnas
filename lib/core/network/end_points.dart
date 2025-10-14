@@ -211,4 +211,11 @@ class EndPoints {
 
   static String getInstructorMaxGenderAge({required int instructorId}) =>
       "get/max/gender/age/$instructorId";
+
+  static String getGames({
+    required int programId,
+    required int perPage,
+    required int currentPage,
+  }) =>
+      "word/wall/games?program_id=$programId&page=$currentPage&per_page=$perPage";
 }
