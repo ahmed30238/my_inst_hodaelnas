@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 
 import '../entities/get_student_assignment_entities.dart';
 
-class GetSessionAssignmetsUsecase extends BaseUsecase<
+class GetSessionAssignmetsUsecase extends BaseUseCase<
     GetAssignmentsTapsEntity, GetSessionAssignmentsParameters> {
   final BaseRepository baseRepository;
 

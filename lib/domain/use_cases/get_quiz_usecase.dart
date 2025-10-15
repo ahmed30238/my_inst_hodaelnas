@@ -4,7 +4,7 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
 
-class GetQuizUsecase extends BaseUsecase<GetQuizEntities, GetQuizParameters> {
+class GetQuizUsecase extends BaseUseCase<GetQuizEntities, GetQuizParameters> {
   final BaseRepository baseRepository;
 
   GetQuizUsecase({required this.baseRepository});

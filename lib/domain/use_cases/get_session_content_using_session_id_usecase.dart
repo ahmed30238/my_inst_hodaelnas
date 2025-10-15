@@ -6,7 +6,7 @@ import 'package:eazifly/domain/entities/get_session_content_using_session_id_ent
 
 class GetSessionContentUsingSessionIdUseCase
     extends
-        BaseUsecase<
+        BaseUseCase<
           GetSessionContentUsingSessionIdEntity,
           GetSessionContentUsingSessionIdParameters
         > {

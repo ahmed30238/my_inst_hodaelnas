@@ -8,7 +8,7 @@ import '../../data/models/instructor_max_gender_age/update_instructor_max_gender
 
 class UpdateInstructorMaxGenderAgeUseCase
     extends
-        BaseUsecase<
+        BaseUseCase<
           GetInstructorMaxGenderAgeEntity,
           UpdateInstructorMaxGenderAgeParameters
         > {

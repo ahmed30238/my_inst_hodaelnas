@@ -6,7 +6,7 @@ import '../base_repo/repo.dart';
 import '../entities/show_report_questions_entity.dart';
 
 class ShowReportQuestionsUsecase
-    extends BaseUsecase<ShowReportQuestionsEntity, GetQuizQuestionsParameters> {
+    extends BaseUseCase<ShowReportQuestionsEntity, GetQuizQuestionsParameters> {
   final BaseRepository baseRepository;
 
   ShowReportQuestionsUsecase({required this.baseRepository});

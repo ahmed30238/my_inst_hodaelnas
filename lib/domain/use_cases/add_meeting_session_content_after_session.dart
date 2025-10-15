@@ -8,7 +8,7 @@ import '../../data/models/sessions/add_meeting_session_content_to_json.dart';
 
 class AddMeetingSessionContentAfterSessionUseCase
     extends
-        BaseUsecase<
+        BaseUseCase<
           NoReturnDataEntity,
           AddMeetingSessionContentAfterSessionParameters
         > {

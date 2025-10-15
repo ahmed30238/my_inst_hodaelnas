@@ -6,7 +6,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
 
 class UpdateQuestionUsecase
-    extends BaseUsecase<UpdateQuestionEntities, UpdateQuestionParameters> {
+    extends BaseUseCase<UpdateQuestionEntities, UpdateQuestionParameters> {
   BaseRepository baseRepository;
   UpdateQuestionUsecase({
     required this.baseRepository,

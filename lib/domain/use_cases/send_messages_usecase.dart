@@ -6,7 +6,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/send_messages_entities.dart';
 
 class SendMessagesUsecase
-    extends BaseUsecase<SendMessagesEntities, SendMessagesParameters> {
+    extends BaseUseCase<SendMessagesEntities, SendMessagesParameters> {
   final BaseRepository baseRepository;
 
   SendMessagesUsecase({required this.baseRepository});

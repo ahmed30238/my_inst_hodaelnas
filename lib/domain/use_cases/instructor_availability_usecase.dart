@@ -5,7 +5,7 @@ import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';
 
-class InstructorAvailabilityUsecase extends BaseUsecase<
+class InstructorAvailabilityUsecase extends BaseUseCase<
     InstructorAvailabilityEntities, InstructorAvailabilityParameters> {
   final BaseRepository baseRepository;
 

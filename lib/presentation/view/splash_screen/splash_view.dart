@@ -34,6 +34,7 @@ class SplashScreenState extends State<SplashScreen>
     _controller.forward().then((_) async {
       if (!mounted) return;
 
+      NotificationService.instance.checkPendingNotifications();
       await Future.delayed(const Duration(milliseconds: 1000));
 
       if (!mounted) return;

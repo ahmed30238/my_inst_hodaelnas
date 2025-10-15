@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/read_notification_entities.dart';
 
 class ReadNotificationUsecase
-    extends BaseUsecase<ReadNotificationEntities, ReadNotificationParameters> {
+    extends BaseUseCase<ReadNotificationEntities, ReadNotificationParameters> {
   final BaseRepository baseRepository;
 
   ReadNotificationUsecase({required this.baseRepository});

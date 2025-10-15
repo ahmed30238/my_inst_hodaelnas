@@ -31,7 +31,7 @@ class LoginCubit extends Cubit<LoginState> {
   final FocusNode emailFocusNode = FocusNode();
   final FocusNode passwordFocusNode = FocusNode();
 
-  LoginUsecase loginUsecase;
+  LoginUseCase loginUsecase;
   TextEditingController userNameController = TextEditingController();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   TextEditingController loginController = TextEditingController();

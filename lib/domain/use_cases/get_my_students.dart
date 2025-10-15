@@ -7,7 +7,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 
 class GetMyStudentsUseCase
-    extends BaseUsecase<GetMyStudentsEntity, GetMyStudentsParameters> {
+    extends BaseUseCase<GetMyStudentsEntity, GetMyStudentsParameters> {
   BaseRepository baseRepository;
 
   GetMyStudentsUseCase({required this.baseRepository});

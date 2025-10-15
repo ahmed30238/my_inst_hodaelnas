@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
 
 class RegenerateQuizUsecase
-    extends BaseUsecase<RegenerateQuizEntities, RegenerateQuizParamter> {
+    extends BaseUseCase<RegenerateQuizEntities, RegenerateQuizParamter> {
   BaseRepository baseRepository;
   RegenerateQuizUsecase({required this.baseRepository});
 

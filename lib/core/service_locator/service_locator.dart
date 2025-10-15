@@ -89,7 +89,7 @@ class ServiceLocator {
     sl.registerLazySingleton<BaseRepository>(
       () => Repository(baseRemoteDataSource: sl()),
     );
-    sl.registerLazySingleton(() => LoginUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => LoginUseCase(baseRepository: sl()));
     // sl.registerLazySingleton(
     //   () => ChangeSessionStatusUsecase(baseRepository: sl()),
     // );
@@ -198,7 +198,7 @@ class ServiceLocator {
     sl.registerLazySingleton(
       () => AssignUsersToQuizUsecase(baseRepository: sl()),
     );
-    sl.registerLazySingleton(() => ChangePasswordUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => ChangePasswordUseCase(baseRepository: sl()));
     sl.registerLazySingleton(
       () => AddInstructorNewHostUseCase(baseRepository: sl()),
     );

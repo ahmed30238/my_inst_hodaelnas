@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
 
 class UpdateFcmTokenUsecase
-    extends BaseUsecase<UpdateFcmTokenEntity, UpdateFcmTokenParameter> {
+    extends BaseUseCase<UpdateFcmTokenEntity, UpdateFcmTokenParameter> {
   final BaseRepository baseRepository;
   UpdateFcmTokenUsecase({required this.baseRepository});
 

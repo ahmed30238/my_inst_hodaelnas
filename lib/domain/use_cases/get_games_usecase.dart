@@ -4,7 +4,7 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_games_entity.dart';
 
-class GetGamesUseCase extends BaseUsecase<GetGamesEntity, GetGamesParameters> {
+class GetGamesUseCase extends BaseUseCase<GetGamesEntity, GetGamesParameters> {
   final BaseRepository baseRepository;
 
   GetGamesUseCase({required this.baseRepository});

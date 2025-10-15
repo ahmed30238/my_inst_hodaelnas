@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 
 class GetProgramUsersUsecase
-    extends BaseUsecase<GetProgramUsersEntities, GetProgramUsersParameters> {
+    extends BaseUseCase<GetProgramUsersEntities, GetProgramUsersParameters> {
   final BaseRepository baseRepository;
 
   GetProgramUsersUsecase({required this.baseRepository});

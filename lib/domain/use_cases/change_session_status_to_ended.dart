@@ -6,7 +6,7 @@ import 'package:eazifly/domain/entities/change_session_status_entity.dart';
 
 import 'change_session_status_usecase.dart';
 
-class ChangeSessionStatusToEndedUseCase extends BaseUsecase<ChangeSessionStatusEntity,
+class ChangeSessionStatusToEndedUseCase extends BaseUseCase<ChangeSessionStatusEntity,
     ChangeSessionStatusParameters> {
   final BaseRepository baseRepository;
 

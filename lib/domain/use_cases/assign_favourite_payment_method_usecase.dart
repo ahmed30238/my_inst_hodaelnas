@@ -11,7 +11,7 @@ class AssignFavouritePaymentMethodParameter {
 }
 
 class AssignFavouritePaymentMethodUsecase
-    extends BaseUsecase<AssignFavouritePaymentMethodEntity, AssignFavouritePaymentMethodParameter> {
+    extends BaseUseCase<AssignFavouritePaymentMethodEntity, AssignFavouritePaymentMethodParameter> {
   final BaseRepository baseRepository;
   
   AssignFavouritePaymentMethodUsecase({required this.baseRepository});

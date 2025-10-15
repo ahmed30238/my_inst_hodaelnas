@@ -1,3 +1,4 @@
+import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -34,7 +35,7 @@ class _HtmlIframeWidgetState extends State<HtmlIframeWidget> {
         ),
       )
       ..loadHtmlString('''
-          <html>
+          <html lang="ar">
             <head>
               <meta name="viewport" content="width=device-width, initial-scale=1.0">
               <style>
@@ -64,7 +65,7 @@ class _HtmlIframeWidgetState extends State<HtmlIframeWidget> {
       duration: const Duration(milliseconds: 400),
       height: _height,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: 12.cr,
         child: WebViewWidget(controller: _controller),
       ),
     );

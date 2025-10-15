@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/show_all_hosts_entities.dart';
 
 class ShowAllHostsUseCase
-    extends BaseUsecase<ShowAllHostsEntities, NoParameter> {
+    extends BaseUseCase<ShowAllHostsEntities, NoParameter> {
   BaseRepository baseRepository;
 
   ShowAllHostsUseCase({required this.baseRepository});

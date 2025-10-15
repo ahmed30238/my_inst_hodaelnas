@@ -3,7 +3,7 @@ class ErrorMessageModel {
 
   ErrorMessageModel({required this.statusMessage});
 
-  factory ErrorMessageModel.fromjson(dynamic json) {
+  factory ErrorMessageModel.fromJson(dynamic json) {
     if (json is String) {
       return ErrorMessageModel(statusMessage: json);
     }

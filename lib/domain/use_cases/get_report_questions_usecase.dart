@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_report_questions_entities.dart';
 
 class GetReportQuestionsUseCase
-    extends BaseUsecase<GetReportQuestionsEntity, GetReportQuestionsParameter> {
+    extends BaseUseCase<GetReportQuestionsEntity, GetReportQuestionsParameter> {
   final BaseRepository baseRepository;
 
   GetReportQuestionsUseCase({required this.baseRepository});

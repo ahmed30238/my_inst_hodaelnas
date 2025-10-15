@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 
 class GetCancelSessionReasonUsecase
-    extends BaseUsecase<GetCancelSessionReasonEntities, NoParameter> {
+    extends BaseUseCase<GetCancelSessionReasonEntities, NoParameter> {
   BaseRepository baseRepository;
   GetCancelSessionReasonUsecase({required this.baseRepository});
 

@@ -4,7 +4,7 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/show_instructor_profile_entities.dart';
 
-class ShowInstructorProfileUseCase extends BaseUsecase<
+class ShowInstructorProfileUseCase extends BaseUseCase<
     ShowInstructorProfileEntities, ShowInstructorProfileParameters> {
   BaseRepository baseRepository;
 

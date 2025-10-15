@@ -5,7 +5,7 @@ import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/post_withdraw_request_entities.dart';
 
-class PostWithdrawRequestUsecase extends BaseUsecase<
+class PostWithdrawRequestUsecase extends BaseUseCase<
     PostWithdrawRequestEntities, PostWithdrawRequestParameters> {
   final BaseRepository baseRepository;
 

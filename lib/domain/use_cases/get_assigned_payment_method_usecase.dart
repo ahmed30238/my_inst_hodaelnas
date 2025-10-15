@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_assigned_payment_methods_entity.dart';
 
 class GetAssignedPaymentMethodUsecase
-    extends BaseUsecase<GetAssignedPaymentMethodsEntity, NoParameter> {
+    extends BaseUseCase<GetAssignedPaymentMethodsEntity, NoParameter> {
   final BaseRepository baseRepository;
   GetAssignedPaymentMethodUsecase({required this.baseRepository});
 

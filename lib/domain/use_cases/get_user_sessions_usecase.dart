@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 
 class GetUserSessionsUsecase
-    extends BaseUsecase<GetMySessionsEntity, GetUserSessionParameters> {
+    extends BaseUseCase<GetMySessionsEntity, GetUserSessionParameters> {
   final BaseRepository baseRepository;
 
   GetUserSessionsUsecase({required this.baseRepository});

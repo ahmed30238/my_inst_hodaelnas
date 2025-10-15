@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
 
 class GetOldChatsUsecase
-    extends BaseUsecase<GetOldChatsEntities, GetOldChatsParameter> {
+    extends BaseUseCase<GetOldChatsEntities, GetOldChatsParameter> {
   final BaseRepository baseRepository;
 
   GetOldChatsUsecase({required this.baseRepository});

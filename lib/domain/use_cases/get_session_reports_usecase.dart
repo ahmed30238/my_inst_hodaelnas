@@ -6,7 +6,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import '../entities/get_user_reports_entities.dart';
 
 class GetSessionReportsUsecase
-    extends BaseUsecase<GetReportsTapsEntity, GetSessionReportsParameters> {
+    extends BaseUseCase<GetReportsTapsEntity, GetSessionReportsParameters> {
   final BaseRepository baseRepository;
 
   GetSessionReportsUsecase({required this.baseRepository});

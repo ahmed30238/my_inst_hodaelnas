@@ -4,7 +4,7 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 
-class GetStudentAssignmentUsecase extends BaseUsecase<
+class GetStudentAssignmentUsecase extends BaseUseCase<
     GetAssignmentsTapsEntity, GetStudentAssignmentParameters> {
   final BaseRepository baseRepository;
 

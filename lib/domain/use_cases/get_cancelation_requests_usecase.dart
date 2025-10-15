@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_cancelation_requests_entities.dart';
 
 class GetCancelationRequestsUsecase
-    extends BaseUsecase<GetCancelationRequestsEntity, NoParameter> {
+    extends BaseUseCase<GetCancelationRequestsEntity, NoParameter> {
   final BaseRepository baseRepository;
 
   GetCancelationRequestsUsecase({required this.baseRepository});

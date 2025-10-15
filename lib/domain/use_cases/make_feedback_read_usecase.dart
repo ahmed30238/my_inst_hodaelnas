@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/make_feedback_read_entities.dart';
 
 class MakeFeedbackReadUsecase
-    extends BaseUsecase<MakeFeedbackReadEntities, MakeFeedbackReadParameters> {
+    extends BaseUseCase<MakeFeedbackReadEntities, MakeFeedbackReadParameters> {
   final BaseRepository baseRepository;
 
   MakeFeedbackReadUsecase({required this.baseRepository});

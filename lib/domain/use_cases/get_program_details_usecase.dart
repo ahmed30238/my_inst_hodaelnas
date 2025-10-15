@@ -4,7 +4,7 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_program_details_entities.dart';
 
-class GetProgramDetailsUsecase extends BaseUsecase<GetProgramDetailsEntity,
+class GetProgramDetailsUsecase extends BaseUseCase<GetProgramDetailsEntity,
     GetProgramDetailsParameters> {
   final BaseRepository baseRepository;
 

@@ -4,7 +4,7 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
 
-class GetLatestNotificationUsecase extends BaseUsecase<
+class GetLatestNotificationUsecase extends BaseUseCase<
     GetLatestNotificationsEntities, GetLatestNotificationParameters> {
   final BaseRepository baseRepository;
 

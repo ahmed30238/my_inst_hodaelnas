@@ -6,7 +6,7 @@ import 'package:eazifly/domain/entities/get_my_sessions.dart';
 
 class GetSessionsUsingProgramIdUsecase
     extends
-        BaseUsecase<GetMySessionsEntity, GetSessionsUsingProgramIdParameters> {
+        BaseUseCase<GetMySessionsEntity, GetSessionsUsingProgramIdParameters> {
   final BaseRepository baseRepository;
 
   GetSessionsUsingProgramIdUsecase({required this.baseRepository});

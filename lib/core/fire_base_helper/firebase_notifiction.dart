@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:eazifly/core/enums/storage_enum.dart';
@@ -25,10 +26,8 @@ class NotificationConstants {
   static const String typeKey = 'type';
 }
 
-// ✅ الحل: استخدام Firebase.apps.isEmpty للتأكد من عدم التكرار
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  // ✅ بدلما نعمل initialize مباشرة، نتأكد الأول لو مش initialized
   if (Firebase.apps.isEmpty) {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
@@ -43,7 +42,6 @@ class NotificationService {
 
   static final NotificationService instance = NotificationService._();
 
-  // Private fields
   final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
   bool _isFlutterLocalNotificationsInitialized = false;
@@ -56,9 +54,6 @@ class NotificationService {
   }
 
   ChatsCubit? _chatsCubit;
-
-  /// Initialize Firebase and get messaging instance
-  /// ✅ الحل: إضافة check قبل initialization
   Future<void> initializeFirebase() async {
     if (Firebase.apps.isEmpty) {
       await Firebase.initializeApp(
@@ -68,7 +63,6 @@ class NotificationService {
     _messaging = FirebaseMessaging.instance;
   }
 
-  /// Get FCM token and save it to storage
   Future<String?> getFcmToken() async {
     String? token = '';
     try {
@@ -308,14 +302,26 @@ class NotificationService {
   }
 
   void _handlePendingNotification() {
-    if (_pendingNotification != null &&
-        _chatsCubit != null &&
-        navKey.currentState != null) {
-      log("Processing pending notification");
-      _handleBackgroundMessage(_pendingNotification!);
-      _pendingNotification = null;
+    if (_pendingNotification != null) {
+      log("Pending notification exists: ${_pendingNotification!.data}");
+      if (_chatsCubit == null) {
+        log("ChatsCubit is null, cannot process notification");
+      }
+      if (navKey.currentState == null) {
+        log("navKey.currentState is null, cannot navigate");
+      }
+      if (_chatsCubit != null && navKey.currentState != null) {
+        log("Processing pending notification");
+        _handleBackgroundMessage(_pendingNotification!);
+        _pendingNotification = null;
+      } else {
+        log("Cannot process notification yet, will retry");
+      }
+    } else {
+      log("No pending notification");
     }
   }
+
 
   Future<void> _handleInitialMessage() async {
     final initialMessage = await _messaging.getInitialMessage();
@@ -326,7 +332,7 @@ class NotificationService {
     }
   }
 
-  void _navigateToChatScreen(RemoteMessage message) {
+  void _navigateToChatScreen(RemoteMessage message) async {
     final String chatId = message.data[NotificationConstants.chatIdKey];
     log("from firebase service chat id is => $chatId");
 
@@ -337,6 +343,7 @@ class NotificationService {
     }
 
     log("navigating to chat screen");
+    await _chatsCubit?.getOldChats();
     _chatsCubit?.fillCurrentStudent(int.tryParse(chatId) ?? 0);
     navKey.currentState?.pushNamed(
       RoutePaths.dmViewPath,
@@ -363,10 +370,45 @@ class NotificationService {
   // }
 
   void checkPendingNotifications() {
-    _handlePendingNotification();
-  }
+    if (_pendingNotification == null) {
+      log("No pending notifications to process");
+      return;
+    }
 
+    log("Checking pending notification: ${_pendingNotification!.data}");
+    _handlePendingNotification();
+
+    if (_pendingNotification != null) {
+      log("Retrying pending notification after delay");
+      Future.delayed(Duration(milliseconds: 500), () {
+        checkPendingNotifications();
+      });
+    }
+  }
   void _onNotificationTapped(NotificationResponse details) {
     log("Notification tapped with payload: ${details.payload}");
+    if (details.payload != null) {
+      try {
+        final Map<String, dynamic> data = jsonDecode(details.payload!);
+        if (data[NotificationConstants.typeKey] == NotificationConstants.chatNotificationType) {
+          final String chatId = data[NotificationConstants.chatIdKey];
+          log("Chat notification tapped with chatId: $chatId");
+          if (navKey.currentState != null && _chatsCubit != null) {
+            log("Navigating to chat screen from notification tap");
+            _chatsCubit!.fillCurrentStudent(int.tryParse(chatId) ?? 0);
+            navKey.currentState!.pushNamed(
+              RoutePaths.dmViewPath,
+              arguments: {"chatId": chatId},
+            );
+          } else {
+            log("Cannot navigate: navKey or ChatsCubit not ready, storing notification");
+            _pendingNotification = RemoteMessage(data: data);
+            checkPendingNotifications();
+          }
+        }
+      } catch (e) {
+        log("Error processing notification payload: $e");
+      }
+    }
   }
 }

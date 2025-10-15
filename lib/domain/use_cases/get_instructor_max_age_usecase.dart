@@ -6,7 +6,7 @@ import 'package:eazifly/domain/entities/get_instructor_max_gender_age_entities.d
 
 class GetInstructorMaxGenderAgeUseCase
     extends
-        BaseUsecase<
+        BaseUseCase<
           GetInstructorMaxGenderAgeEntity,
           GetInstructorMaxGenderAgeParameters
         > {

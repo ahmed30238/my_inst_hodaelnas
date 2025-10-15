@@ -11,7 +11,7 @@ class DeleteAssignedPaymentMethodParameter {
 }
 
 class DeleteAssignedPaymentMethodUsecase
-    extends BaseUsecase<DeleteAssignedPaymentMethodEntity, DeleteAssignedPaymentMethodParameter> {
+    extends BaseUseCase<DeleteAssignedPaymentMethodEntity, DeleteAssignedPaymentMethodParameter> {
   final BaseRepository baseRepository;
   
   DeleteAssignedPaymentMethodUsecase({required this.baseRepository});

@@ -6,7 +6,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 
 class GetUserAssignmentUsecase
-    extends BaseUsecase<GetUserAssignmentEntities, NoParameter> {
+    extends BaseUseCase<GetUserAssignmentEntities, NoParameter> {
   BaseRepository baseRepository;
   GetUserAssignmentUsecase({
     required this.baseRepository,

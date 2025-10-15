@@ -5,7 +5,7 @@ import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/assign_payment_method_entities.dart';
 
-class AssignPaymentMethodUsecase extends BaseUsecase<
+class AssignPaymentMethodUsecase extends BaseUseCase<
     AssignPaymentMethodEntities, AssignPaymentMethodParameters> {
   final BaseRepository baseRepository;
 

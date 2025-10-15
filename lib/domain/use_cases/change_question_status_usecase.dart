@@ -4,7 +4,7 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/change_question_status_entities.dart';
 
-class ChangeQuestionStatusUsecase extends BaseUsecase<
+class ChangeQuestionStatusUsecase extends BaseUseCase<
     ChangeQuestionStatusEntities, ChangeQuestionStatusParameters> {
   BaseRepository baseRepository;
   ChangeQuestionStatusUsecase({

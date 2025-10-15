@@ -4,7 +4,7 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 
-class GetAssignmentDetailsUsecase extends BaseUsecase<
+class GetAssignmentDetailsUsecase extends BaseUseCase<
     GetAssignmentDetailsEntities, GetAssignmentDetailsParameters> {
   final BaseRepository baseRepository;
   GetAssignmentDetailsUsecase({required this.baseRepository});

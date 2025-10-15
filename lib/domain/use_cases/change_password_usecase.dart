@@ -5,11 +5,11 @@ import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/change_password_entities.dart';
 
-class ChangePasswordUsecase
-    extends BaseUsecase<ChangePasswordEntity, ChangePasswordParameters> {
+class ChangePasswordUseCase
+    extends BaseUseCase<ChangePasswordEntity, ChangePasswordParameters> {
   final BaseRepository baseRepository;
 
-  ChangePasswordUsecase({required this.baseRepository});
+  ChangePasswordUseCase({required this.baseRepository});
 
   @override
   Future<Either<Failure, ChangePasswordEntity>> call(

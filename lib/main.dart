@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:eazifly/app.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/fire_base_helper/firebase_notifiction.dart';
@@ -24,9 +23,10 @@ void main() async {
     "this is FCMToken ${await NotificationService.instance.getFcmToken()}",
   );
   logger.debug(
-    "this is storaged FCMToken ${GetStorage().read(StorageEnum.fcmToken.name)}",
+    "this is storage FCMToken ${GetStorage().read(StorageEnum.fcmToken.name)}",
   );
-  NotificationService.instance.setupFlutterNotifications();
+  await NotificationService.instance.setupFlutterNotifications();
+  logger.debug("NotificationService initialized and setup completed");
   // Global crash reporting
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
   PlatformDispatcher.instance.onError = (error, stack) {
@@ -42,9 +42,4 @@ void main() async {
       child: MyApp(),
     ),
   );
-
-  WidgetsBinding.instance.addPostFrameCallback((_) {
-    log("try to handle notification tap from main");
-    NotificationService.instance.checkPendingNotifications();
-  });
 }
