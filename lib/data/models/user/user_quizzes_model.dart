@@ -1,6 +1,8 @@
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import '../details/get_user_reports_model.dart';
+
 part 'user_quizzes_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)

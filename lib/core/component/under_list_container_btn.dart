@@ -47,9 +47,10 @@ class UnderListContainer extends StatelessWidget {
             child: BlocSelector<HomePageCubit, HomePageState, bool>(
               selector: (state) => homeCubit.checkChatLoader,
               builder: (context, isLoading) {
+                bool totalLoader = isLoading || cubit.getOldChatsLoader;
                 return CustomElevatedButton(
                   text: "إرسال رسالة",
-                  onPressed: isLoading
+                  onPressed: totalLoader
                       ? () {}
                       : () async {
                           var chatId = studentsCubit.studentsEntities?.data
@@ -118,7 +119,7 @@ class UnderListContainer extends StatelessWidget {
 
                   color: MainColors.primary,
                   radius: 16.r,
-                  child: isLoading
+                  child: totalLoader
                       ? CircularProgressIndicator.adaptive()
                       : null,
                 );

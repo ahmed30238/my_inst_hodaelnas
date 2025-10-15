@@ -41,6 +41,7 @@ class _LectureViewState extends State<LectureView>
   late LectureCubit cubit;
   late StudentsCubit studentsCubit;
   late CancelationRequestsCubit cancelationCubit;
+
   @override
   void initState() {
     super.initState();
@@ -48,6 +49,7 @@ class _LectureViewState extends State<LectureView>
     cancelationCubit = context.read<CancelationRequestsCubit>();
     studentsCubit = context.read<StudentsCubit>();
     _initializeSession();
+    // cubit.initSessionsScrollController();
     cubit.initController(vsync: this, sessionId: widget.sessionId);
   }
 
@@ -90,7 +92,8 @@ class _LectureViewState extends State<LectureView>
         ),
       ),
       body: ListView(
-        physics: const BouncingScrollPhysics(),
+        physics: BouncingScrollPhysics(),
+        shrinkWrap: true,
         children: [
           10.ph,
           LectureDataContainersRowWidget(cubit: cubit),
@@ -114,7 +117,10 @@ class _LectureViewState extends State<LectureView>
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    LectureData(remainingTimeToLecture: timeMessage,host: model?.host??"",),
+                    LectureData(
+                      remainingTimeToLecture: timeMessage,
+                      host: model?.host ?? "",
+                    ),
                     16.pw,
                     LectureLink(model: model!),
                   ],
@@ -217,18 +223,21 @@ class _LectureViewState extends State<LectureView>
                     case 0:
                       isLoading = cubit.getSessionContentUsingSessionIdLoader;
                     case 1:
-                      isLoading = cubit.getSessionsUsingProgramIdLoader;
+                      isLoading = cubit.getGamesLoader;
                       break;
                     case 2:
-                      isLoading = cubit.getProgramQuizzesUsingProgramIdLoader;
+                      isLoading = cubit.getSessionsUsingProgramIdLoader;
                       break;
                     case 3:
-                      isLoading = cubit.getSessionAssignmentsLoader;
+                      isLoading = cubit.getProgramQuizzesUsingProgramIdLoader;
                       break;
                     case 4:
-                      isLoading = cubit.getSessionReportsLoader;
+                      isLoading = cubit.getSessionAssignmentsLoader;
                       break;
                     case 5:
+                      isLoading = cubit.getSessionReportsLoader;
+                      break;
+                    case 6:
                       isLoading = cubit.getFeedbackLoader;
                       break;
                   }
@@ -275,17 +284,30 @@ class _LectureViewState extends State<LectureView>
           BlocBuilder(
             bloc: cubit,
             builder: (context, states) {
-              return buildTabContentWithState(
-                cubit.controller!.index,
-                cubit,
-                context,
-                widget.sessionId.toString(),
-                studentsCubit,
-                cubit.userId,
+              return SizedBox(
+                height: 400.h,
+                child: buildTabContentWithState(
+                  cubit.controller!.index,
+                  cubit,
+                  context,
+                  widget.sessionId.toString(),
+                  studentsCubit,
+                  cubit.userId,
+                ),
               );
             },
           ),
           8.ph,
+          // BlocBuilder(
+          //   builder: (context, state) {
+          //     bool isLoading = cubit.isLoadingMoreGames;
+          //     if (isLoading) {
+          //       return Center(child: CircularProgressIndicator.adaptive());
+          //     } else {
+          //       return SizedBox.shrink();
+          //     }
+          //   },
+          // ),
         ],
       ),
     );

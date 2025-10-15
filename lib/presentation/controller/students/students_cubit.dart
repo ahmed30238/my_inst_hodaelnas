@@ -55,6 +55,7 @@ class StudentsCubit extends Cubit<StudentsState> {
   List<bool> isReadNote = [];
   bool isNextLect = false;
   String studentSearchType = 'name';
+
   void changeStudentSearchType(String type) {
     studentSearchType = type;
     emit(ChangeStudentSearchType());
@@ -99,6 +100,7 @@ class StudentsCubit extends Cubit<StudentsState> {
         switch (controller?.index) {
           case 1:
             getUserSessions(programId: programId, userId: userId);
+            initStudentSessionsScrollController(programId: programId, userId: userId);
             break;
           case 2:
             getUserQuizzes(programId: programId, userId: userId);
@@ -242,6 +244,18 @@ class StudentsCubit extends Cubit<StudentsState> {
     }
   }
 
+  void initStudentSessionsScrollController({
+    required int programId,
+    required int userId,
+  }) {
+    _studentSessionScrollController.addListener(() {
+      if (_studentSessionScrollController.position.pixels >=
+          _studentSessionScrollController.position.maxScrollExtent) {
+        loadMoreUserSessions(programId: programId, userId: userId);
+      }
+    });
+  }
+
   final ScrollController _studentSessionScrollController = ScrollController();
 
   ScrollController get studentSessionScrollController =>
@@ -273,7 +287,11 @@ class StudentsCubit extends Cubit<StudentsState> {
     getFeedbackLoader = true;
     emit(GetUserFeedbackLoadingState());
     final res = await getUserFeedbackUsecase.call(
-      parameter: GetUserFeedbackParameters(userId: userId),
+      parameter: GetUserFeedbackParameters(
+        userId: userId,
+        currentPage: 1,
+        perPage: 10,
+      ),
     );
     res.fold(
       (l) {

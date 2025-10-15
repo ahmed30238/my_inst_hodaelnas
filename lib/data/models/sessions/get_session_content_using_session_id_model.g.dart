@@ -15,7 +15,13 @@ _$GetSessionContentUsingSessionIdModelFromJson(Map<String, dynamic> json) =>
           )
           .toList()
       ..status = (json['status'] as num?)?.toInt()
-      ..message = json['message'] as String?;
+      ..message = json['message'] as String?
+      ..meta = json['meta'] == null
+          ? null
+          : MetaModel.fromJson(json['meta'] as Map<String, dynamic>)
+      ..links = json['links'] == null
+          ? null
+          : LinksModel.fromJson(json['links'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$GetSessionContentUsingSessionIdModelToJson(
   GetSessionContentUsingSessionIdModel instance,
@@ -23,6 +29,8 @@ Map<String, dynamic> _$GetSessionContentUsingSessionIdModelToJson(
   'data': instance.data?.map((e) => e.toJson()).toList(),
   'status': instance.status,
   'message': instance.message,
+  'meta': instance.meta?.toJson(),
+  'links': instance.links?.toJson(),
 };
 
 SessionContentDatumModel _$SessionContentDatumModelFromJson(

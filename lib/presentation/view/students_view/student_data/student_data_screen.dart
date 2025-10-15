@@ -96,6 +96,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
           Expanded(
             child: ListView(
               physics: const BouncingScrollPhysics(),
+              shrinkWrap: true,
               children: [
                 24.ph,
                 BlocBuilder<StudentsCubit, StudentsState>(
@@ -156,7 +157,10 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                 8.ph,
                 BlocBuilder(
                   bloc: cubit,
-                  builder: (context, state) => _StudentTabViews(widget.userId),
+                  builder: (context, state) => SizedBox(
+                    height: cubit.controller?.index == 0 ? 600.h : 400.h,
+                    child: _StudentTabViews(widget.userId),
+                  ),
                 ),
               ],
             ),
@@ -204,6 +208,7 @@ class _StudentTabViews extends StatelessWidget {
             : TimeTable(
                 model: cubit.getUserSessionsEntities!,
                 separatorPadding: 8.h,
+                scrollController: cubit.studentSessionScrollController, // TODO
               );
       case 2:
         return cubit.getQuizzesLoader
@@ -211,6 +216,7 @@ class _StudentTabViews extends StatelessWidget {
             : GestureDetector(
                 child: ExamBodyWidget(
                   data: cubit.getUserQuizzesEntities,
+                  scrollController: ScrollController(),
                   // model: cubit.getUserQuizzesEntities!
                 ),
               );
@@ -220,6 +226,7 @@ class _StudentTabViews extends StatelessWidget {
             : DeliveriesBodyWidget(
                 data: cubit.getStudentAssignmentEntities,
                 userId: userId,
+                scrollController: ScrollController(),
               );
       case 4:
         return cubit.getUserReportsLoader
@@ -227,6 +234,7 @@ class _StudentTabViews extends StatelessWidget {
             : ReportBody(
                 cubit: cubit,
                 getSessionReportsEntity: cubit.getUserReportsEntity,
+                scrollController: ScrollController(),
               );
       case 5:
         return cubit.getFeedbackLoader
@@ -234,6 +242,7 @@ class _StudentTabViews extends StatelessWidget {
             : NotesBodyWidget(
                 cubit: cubit,
                 getUserFeedbackEntities: cubit.getUserFeedbackEntities,
+                scrollController: ScrollController(),
                 // onTap: (index) => cubit.makeFeedbackRead(index),
               );
       default:

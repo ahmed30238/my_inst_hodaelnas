@@ -14,6 +14,7 @@ import '../../../../../domain/entities/get_user_reports_entities.dart';
 
 class ReportBody extends StatelessWidget {
   final GetReportsTapsEntity? getSessionReportsEntity;
+  final ScrollController scrollController;
 
   final StudentsCubit cubit;
 
@@ -21,6 +22,7 @@ class ReportBody extends StatelessWidget {
     super.key,
     required this.cubit,
     this.getSessionReportsEntity,
+    required this.scrollController,
   });
 
   @override

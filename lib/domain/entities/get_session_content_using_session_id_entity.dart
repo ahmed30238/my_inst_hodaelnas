@@ -1,5 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../data/models/details/get_user_reports_model.dart';
 import '../../data/models/sessions/get_session_content_using_session_id_model.dart';
 
 class GetSessionContentUsingSessionIdEntity {
@@ -11,14 +12,23 @@ class GetSessionContentUsingSessionIdEntity {
 
   @JsonKey(name: "message")
   String? message;
+  @JsonKey(name: "meta")
+  MetaModel? meta;
+  @JsonKey(name: "links")
+  LinksModel? links;
 
-  GetSessionContentUsingSessionIdEntity({this.data, this.status, this.message});
+  GetSessionContentUsingSessionIdEntity({
+    this.data,
+    this.status,
+    this.message,
+    this.meta,
+    this.links,
+  });
 }
 
 int? customInt(val) => int.tryParse(val?.toString() ?? '');
 
 class SessionContentDatumEntity {
-
   @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "program_id")
@@ -50,6 +60,6 @@ class SessionContentDatumEntity {
     this.type,
     this.duration,
     this.sort,
-    this.checked
+    this.checked,
   });
 }

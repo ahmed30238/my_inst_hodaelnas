@@ -3,6 +3,7 @@ import 'package:eazifly/data/models/details/get_user_reports_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
+
 class GetMySessionsEntity {
   @JsonKey(name: "data")
   List<GetMySessionsSessionsDatumModel>? data;
@@ -10,7 +11,9 @@ class GetMySessionsEntity {
   int? status;
   @JsonKey(name: "message")
   String? message;
+  @JsonKey(name: "meta")
   MetaModel? meta;
+  @JsonKey(name: "links")
   LinksModel? links;
 
   GetMySessionsEntity({
@@ -84,11 +87,7 @@ class GeneralStatusEntity {
   @JsonKey(name: "key")
   String? key;
 
-  GeneralStatusEntity({
-    this.label,
-    this.color,
-    this.key,
-  });
+  GeneralStatusEntity({this.label, this.color, this.key});
 }
 
 class GetMySessionsUsers {
@@ -99,10 +98,5 @@ class GetMySessionsUsers {
   @JsonKey(name: "user_image")
   String? userImage;
 
-  GetMySessionsUsers({
-    this.id,
-    this.userName,
-    this.userImage,
-  });
+  GetMySessionsUsers({this.id, this.userName, this.userImage});
 }
-

@@ -15,11 +15,13 @@ import '../../../../../domain/entities/get_user_feedback_entities.dart';
 class NotesBodyWidget extends StatelessWidget {
   final GetUserFeedbackEntities? getUserFeedbackEntities;
   final StudentsCubit cubit;
+  final ScrollController scrollController;
+
 
   const NotesBodyWidget({
     super.key,
     this.getUserFeedbackEntities,
-    required this.cubit,
+    required this.cubit, required this.scrollController,
   });
 
   @override

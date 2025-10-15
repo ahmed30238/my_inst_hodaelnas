@@ -1902,16 +1902,21 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetGamesModel> getGames({required int perPage, required int currentPage, required int programId}) async {
+  Future<GetGamesModel> getGames({
+    required int perPage,
+    required int currentPage,
+    required int programId,
+  }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getGames(
         perPage: perPage,
         currentPage: currentPage,
-        programId: programId
+        programId: programId,
       ),
     );
 
     if (response?.statusCode == 200) {
+      log("${response?.data}");
       return GetGamesModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(

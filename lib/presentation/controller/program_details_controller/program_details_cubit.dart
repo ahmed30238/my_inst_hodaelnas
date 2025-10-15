@@ -149,7 +149,7 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
 
   List<Widget> screens(BuildContext context) {
     List<Widget> screens = [
-      TimeTable(model: getSessionsUsingProgramIdEntities!),
+      TimeTable(model: getSessionsUsingProgramIdEntities!,scrollController: ScrollController(),), // todo
       StudentTest(model: getProgramQuizzesUsingProgramIdEntities),
       StatsArea(chartData: chartData, gradientColors: gradientColors),
     ];
@@ -167,6 +167,8 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
     var res = await getProgramQuizzesUsingProgramIdUsecase.call(
       parameter: GetProgramQuizzesUsingProgramIdParameters(
         programId: programId,
+        perPage: 10,
+        currentPage: 1
       ),
     );
     res.fold(

@@ -1,6 +1,8 @@
 import 'package:eazifly/data/models/user/get_student_assignment_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../data/models/details/get_user_reports_model.dart';
+
 class GetAssignmentsTapsEntity {
   @JsonKey(name: "data")
   List<GetAssignmentsTapsDatum>? data;
@@ -8,8 +10,18 @@ class GetAssignmentsTapsEntity {
   int? status;
   @JsonKey(name: "message")
   String? message;
+  @JsonKey(name: "meta")
+  MetaModel? meta;
+  @JsonKey(name: "links")
+  LinksModel? links;
 
-  GetAssignmentsTapsEntity({this.data, this.status, this.message});
+  GetAssignmentsTapsEntity({
+    this.data,
+    this.status,
+    this.message,
+    this.meta,
+    this.links,
+  });
 }
 
 class GetStudentAssignmentDatumEntities {
@@ -34,7 +46,6 @@ class GetStudentAssignmentDatumEntities {
 }
 
 class GetStudentAssignmentStudenAssignmentEntities {
-
   @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "status")

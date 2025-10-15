@@ -33,7 +33,7 @@ class MockGetSessionsUsingProgramIdUsecase extends Mock
 class MockGetGamesUseCase extends Mock implements GetGamesUseCase {}
 
 class MockGetSessionReportsUsecase extends Mock
-    implements GetSessionReportsUsecase {}
+    implements GetSessionReportsUseCase {}
 
 class MockPostCancelSessionUsecase extends Mock
     implements PostCancelSessionUsecase {}

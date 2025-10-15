@@ -47,6 +47,7 @@ class _StudentDataViewState extends State<StudentDataView>
     List<Widget> screens = [
       TimeTable(
         model: HomePageCubit.get(context).model!,
+        scrollController: ScrollController(),
       ),
       StatsArea(
         chartData: chartData,

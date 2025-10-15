@@ -1,5 +1,7 @@
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
+
+import '../details/get_user_reports_model.dart';
 part 'get_student_assignment_model.g.dart';
 @JsonSerializable(explicitToJson: true)
 class GetAssignmentsTapsModel extends GetAssignmentsTapsEntity {

@@ -19,6 +19,10 @@ import "../session_content_body/session_content_body.dart";
 
 List<Widget> tabsView({
   required BuildContext context,
+  required LectureCubit cubit,
+  required StudentsCubit studentCubit,
+  required String sessionId,
+  required int userId,
   GetReportsTapsEntity? getSessionReportsEntity,
   GetSessionContentUsingSessionIdEntity? getSessionContentUsingSessionIdEntity,
   GetMySessionsEntity? getSessionsUsingProgramIdEntities,
@@ -27,32 +31,41 @@ List<Widget> tabsView({
   GetUserFeedbackEntities? getUserFeedbackEntities,
   GetGamesEntity? getGamesEntity,
   required List<bool> isReadNote,
-  required LectureCubit cubit,
-  required StudentsCubit studentCubit,
-  required String sessionId,
-  required int userId,
 }) {
-  List<Widget> screens = [
+  return [
     SessionContentBody(
       sessionId: sessionId,
+      scrollController: cubit.sessionContentScrollController,
       getSessionContentUsingSessionIdEntity:
           getSessionContentUsingSessionIdEntity,
     ),
-    GamesBody(getGamesEntity: getGamesEntity),
-    TimeTable(
-      model: getSessionsUsingProgramIdEntities ?? GetMySessionsEntity(),
-      separatorPadding: 8.h,
+    GamesBody(
+      scrollController: cubit.gamesScrollController,
+      getGamesEntity: getGamesEntity,
     ),
-    ExamBodyWidget(data: getProgramQuizzesUsingProgramIdEntities),
-    DeliveriesBodyWidget(data: getSessionAssignmentsEntities, userId: userId),
+    TimeTable(
+      model: getSessionsUsingProgramIdEntities,
+      separatorPadding: 8.h,
+      scrollController: cubit.sessionsScrollController,
+    ),
+    ExamBodyWidget(
+      data: getProgramQuizzesUsingProgramIdEntities,
+      scrollController: cubit.quizzesScrollController,
+    ),
+    DeliveriesBodyWidget(
+      data: getSessionAssignmentsEntities,
+      userId: userId,
+      scrollController: cubit.assignmentsScrollController,
+    ),
     ReportBody(
       getSessionReportsEntity: getSessionReportsEntity,
       cubit: studentCubit,
+      scrollController: cubit.reportsScrollController,
     ),
     NotesBodyWidget(
       cubit: studentCubit,
       getUserFeedbackEntities: getUserFeedbackEntities,
+      scrollController: cubit.feedbackScrollController,
     ),
   ];
-  return screens;
 }

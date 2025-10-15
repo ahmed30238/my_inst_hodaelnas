@@ -23,12 +23,15 @@ class DeliveriesBodyWidget extends StatelessWidget {
 
   final double? separatorPadding;
   final int? userId;
+  final ScrollController scrollController;
+
 
 
   const DeliveriesBodyWidget({
     super.key,
     this.userId,
     this.separatorPadding,
+    required this.scrollController,
     required this.data,
   });
 

@@ -232,7 +232,7 @@ class ServiceLocator {
       () => PosSessionReportUsecase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
-      () => GetSessionReportsUsecase(baseRepository: sl()),
+      () => GetSessionReportsUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(() => CheckChatUsecase(baseRepository: sl()));
     sl.registerLazySingleton(

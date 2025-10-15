@@ -5,22 +5,34 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 
 import '../entities/get_user_quizzes_entities.dart';
 
-class GetProgramQuizzesUsingProgramIdUsecase extends BaseUseCase<
-    GetQuizzesTapsEntity,
-    GetProgramQuizzesUsingProgramIdParameters> {
+class GetProgramQuizzesUsingProgramIdUsecase
+    extends
+        BaseUseCase<
+          GetQuizzesTapsEntity,
+          GetProgramQuizzesUsingProgramIdParameters
+        > {
   final BaseRepository baseRepository;
 
   GetProgramQuizzesUsingProgramIdUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetQuizzesTapsEntity>> call(
-      {required GetProgramQuizzesUsingProgramIdParameters parameter}) async {
+  Future<Either<Failure, GetQuizzesTapsEntity>> call({
+    required GetProgramQuizzesUsingProgramIdParameters parameter,
+  }) async {
     return await baseRepository.getQuizzesUsingProgramId(
-        programId: parameter.programId);
+      programId: parameter.programId,
+    );
   }
 }
 
 class GetProgramQuizzesUsingProgramIdParameters {
   final int programId;
-  GetProgramQuizzesUsingProgramIdParameters({required this.programId});
+  final int currentPage;
+  final int perPage;
+
+  GetProgramQuizzesUsingProgramIdParameters({
+    required this.programId,
+    required this.perPage,
+    required this.currentPage,
+  });
 }

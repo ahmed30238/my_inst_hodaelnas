@@ -5,14 +5,19 @@ import 'package:flutter/material.dart';
 
 class GamesBody extends StatelessWidget {
   final GetGamesEntity? getGamesEntity;
+  final ScrollController scrollController;
 
-  const GamesBody({super.key, this.getGamesEntity});
+  const GamesBody({
+    super.key,
+    this.getGamesEntity,
+    required this.scrollController,
+  });
 
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      physics: const NeverScrollableScrollPhysics(),
-      shrinkWrap: true,
+      physics: const BouncingScrollPhysics(),
+      controller: scrollController,
       itemBuilder: (context, index) {
         final item = getGamesEntity?.data?[index];
 
@@ -21,10 +26,7 @@ class GamesBody extends StatelessWidget {
           children: [
             Text(
               item?.title ?? "",
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             10.ph,
             if (item?.iframeUrl != null)

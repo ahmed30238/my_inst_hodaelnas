@@ -26,6 +26,12 @@ class GetSessionContentUsingSessionIdUseCase
 
 class GetSessionContentUsingSessionIdParameters {
   final int sessionId;
+  final int currentPage;
+  final int perPage;
 
-  GetSessionContentUsingSessionIdParameters({required this.sessionId});
+  GetSessionContentUsingSessionIdParameters({
+    required this.sessionId,
+    required this.perPage,
+    required this.currentPage,
+  });
 }

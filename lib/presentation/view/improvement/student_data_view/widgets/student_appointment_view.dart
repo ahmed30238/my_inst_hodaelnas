@@ -10,14 +10,16 @@ import 'package:lottie/lottie.dart';
 import '../../../../../core/routes/paths.dart';
 
 class TimeTable extends StatelessWidget {
-  final GetMySessionsEntity model;
+  final GetMySessionsEntity? model;
+  final ScrollController scrollController;
+
   final double? separatorPadding;
 
-  const TimeTable({super.key, this.separatorPadding, required this.model});
+  const TimeTable({super.key, this.separatorPadding, required this.model,required this.scrollController});
 
   @override
   Widget build(BuildContext context) {
-    final sessions = model.data ?? [];
+    final sessions = model?.data ?? [];
 
     if (sessions.isEmpty) {
       return Column(
@@ -41,15 +43,16 @@ class TimeTable extends StatelessWidget {
 
     return ListView.separated(
       padding: EdgeInsets.symmetric(vertical: 16.h),
-      physics: const NeverScrollableScrollPhysics(),
-      shrinkWrap: true,
+      controller: scrollController,
+      // physics: const NeverScrollableScrollPhysics(),
+      // shrinkWrap: true,
       itemBuilder: (context, index) => LectureTimeTableContainer(
-        model: model.data?[index],
+        model: model?.data?[index],
         onTap: () {
           Navigator.pushNamed(
             context,
             RoutePaths.lectureView,
-            arguments: model.data?[index].id,
+            arguments: model?.data?[index].id,
           );
         },
       ),

@@ -1,6 +1,8 @@
 import 'package:eazifly/data/models/user/user_quizzes_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../data/models/details/get_user_reports_model.dart';
+
 class GetQuizzesTapsEntity {
   @JsonKey(name: "data")
   List<GetQuizzesTapsDatumModel>? data;
@@ -8,11 +10,17 @@ class GetQuizzesTapsEntity {
   int? status;
   @JsonKey(name: "message")
   String? message;
+  @JsonKey(name: "meta")
+  MetaModel? meta;
+  @JsonKey(name: "links")
+  LinksModel? links;
 
   GetQuizzesTapsEntity({
     this.data,
     this.status,
     this.message,
+    this.links,
+    this.meta,
   });
 }
 

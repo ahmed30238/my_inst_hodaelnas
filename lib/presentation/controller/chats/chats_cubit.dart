@@ -430,7 +430,8 @@ class ChatsCubit extends Cubit<ChatsState> {
     String? image,
     String? id,
     String? type,
-  }) {
+  }) async {
+    await getOldChats();
     if (getOldChatsEntities == null) {}
     final chat = getOldChatsEntities?.data?.firstWhere(
       (element) => element.id == chatId && element.type == "private",

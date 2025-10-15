@@ -42,7 +42,6 @@ class NetworkCall {
     try {
       _dio.options.baseUrl = ApiConstance.apiUrl;
       logger.fine("your url is $path");
-      logger.fine("your url is ${_dio.options.baseUrl}");
       var tokenFromMemory = TokenUtil.getTokenFromMemory();
       logger.debug(tokenFromMemory);
       var options = Options(
@@ -203,8 +202,6 @@ class NetworkCall {
   }
 
   Future<Response?> handleResponse({required Response response}) async {
-    logger.fine(response.data);
-
     // التحقق من الـ HTTP status code الأساسي
     if (response.statusCode == 200) {
       // التحقق من الـ status اللي جوا الـ response body

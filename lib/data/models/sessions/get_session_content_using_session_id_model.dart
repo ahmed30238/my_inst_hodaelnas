@@ -1,5 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 import '../../../domain/entities/get_session_content_using_session_id_entity.dart';
+import '../details/get_user_reports_model.dart';
 part 'get_session_content_using_session_id_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)

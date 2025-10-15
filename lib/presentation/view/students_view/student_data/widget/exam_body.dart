@@ -15,8 +15,10 @@ import '../../../../../domain/entities/get_user_quizzes_entities.dart';
 class ExamBodyWidget extends StatelessWidget {
   final GetQuizzesTapsEntity? data;
   final double? separatorPadding;
+  final ScrollController scrollController;
 
-  const ExamBodyWidget({super.key, this.separatorPadding, required this.data});
+
+  const ExamBodyWidget({super.key, this.separatorPadding, required this.data, required this.scrollController});
 
   @override
   Widget build(BuildContext context) {

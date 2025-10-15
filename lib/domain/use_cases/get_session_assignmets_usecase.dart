@@ -5,19 +5,31 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 
 import '../entities/get_student_assignment_entities.dart';
 
-class GetSessionAssignmetsUsecase extends BaseUseCase<
-    GetAssignmentsTapsEntity, GetSessionAssignmentsParameters> {
+class GetSessionAssignmetsUsecase
+    extends
+        BaseUseCase<GetAssignmentsTapsEntity, GetSessionAssignmentsParameters> {
   final BaseRepository baseRepository;
 
   GetSessionAssignmetsUsecase({required this.baseRepository});
+
   @override
-  Future<Either<Failure, GetAssignmentsTapsEntity>> call(
-      {required GetSessionAssignmentsParameters parameter}) async {
-   return await baseRepository.getSessionAssignments(sessionId: parameter.sessionId);
+  Future<Either<Failure, GetAssignmentsTapsEntity>> call({
+    required GetSessionAssignmentsParameters parameter,
+  }) async {
+    return await baseRepository.getSessionAssignments(
+      sessionId: parameter.sessionId,
+    );
   }
 }
 
 class GetSessionAssignmentsParameters {
   final int sessionId;
-  GetSessionAssignmentsParameters({required this.sessionId});
+  final int currentPage;
+  final int perPage;
+
+  GetSessionAssignmentsParameters({
+    required this.sessionId,
+    required this.perPage,
+    required this.currentPage,
+  });
 }

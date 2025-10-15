@@ -53,6 +53,7 @@ class SessionContentBody extends StatelessWidget {
   final GetSessionContentUsingSessionIdEntity?
   getSessionContentUsingSessionIdEntity;
   final String sessionId;
+  final ScrollController scrollController;
 
   // final void Function(int index, bool? val)? onChanged;
 
@@ -61,6 +62,7 @@ class SessionContentBody extends StatelessWidget {
     // required this.items,
     // this.onChanged,
     this.getSessionContentUsingSessionIdEntity,
+    required this.scrollController,
     required this.sessionId,
   });
 
@@ -69,6 +71,7 @@ class SessionContentBody extends StatelessWidget {
     return ListView.separated(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
+      controller: scrollController,
       itemBuilder: (context, index) {
         final content = getSessionContentUsingSessionIdEntity?.data?[index];
         return EnhancedContentCheckRowWidget(
