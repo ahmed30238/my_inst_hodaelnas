@@ -30,6 +30,7 @@ import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../data/models/games/get_games_model.dart';
 import '../../../domain/entities/get_student_assignment_entities.dart';
 import '../../../domain/entities/get_user_quizzes_entities.dart';
 import '../../../domain/entities/get_user_reports_entities.dart';
@@ -254,16 +255,18 @@ class LectureCubit extends Cubit<LectureState> {
   final ScrollController _gamesScrollController = ScrollController();
 
   ScrollController get gamesScrollController => _gamesScrollController;
-bool isGamesScrollControllerInited = false;
+  bool isGamesScrollControllerInited = false;
+
   void initGamesScrollController() {
-    if(isGamesScrollControllerInited) return;
-    log("inited for the first time");
+    if (isGamesScrollControllerInited) return;
+
     _gamesScrollController.addListener(() {
       if (_gamesScrollController.position.pixels >=
           _gamesScrollController.position.maxScrollExtent * .9) {
         loadMoreGames();
       }
     });
+
     isGamesScrollControllerInited = true;
   }
 
@@ -302,7 +305,13 @@ bool isGamesScrollControllerInited = false;
         }
       },
       (r) {
+        log(
+          "📦 API Response - Current: ${r.meta?.currentPage}, Last: ${r.meta?.lastPage}",
+        );
+        log("📦 Data count: ${r.data?.length}");
+
         isLoadingMoreGames = false;
+
         if (isLoadMore && getGamesEntity != null) {
           if (r.data != null) {
             getGamesEntity!.data!.addAll(r.data!);
@@ -315,13 +324,19 @@ bool isGamesScrollControllerInited = false;
         }
 
         if (r.meta != null) {
-          hasMoreGames = currentGamesPage < (r.meta!.lastPage ?? 1);
+          int apiCurrentPage = r.meta!.currentPage ?? currentGamesPage;
+          int apiLastPage = r.meta!.lastPage ?? 1;
+
+          currentGamesPage = apiCurrentPage + 1;
+
+          hasMoreGames = apiCurrentPage < apiLastPage;
         } else {
           hasMoreGames = (r.data?.length ?? 0) >= perGamesPage;
+          currentGamesPage++;
         }
 
-        currentGamesPage++;
         getGamesLoader = false;
+        filterGames();
         emit(GetGamesSuccessState());
       },
     );
@@ -331,6 +346,58 @@ bool isGamesScrollControllerInited = false;
     if (hasMoreGames && !isLoadingMoreGames) {
       getGames(programId: currentProgramId, isLoadMore: true);
     }
+  }
+
+  // ============================================
+  // Filtering Games Logic:
+  // ============================================
+
+  Map<String, List<GamesDatumModel>> gamesMap = {};
+  List<String> availableTitles = [];
+  String? selectedTitle; // null يعني "الكل"
+
+  void filterGames() {
+    if (getGamesEntity?.data == null) return;
+
+    gamesMap.clear();
+    availableTitles.clear();
+
+    for (var game in getGamesEntity!.data!) {
+      String title = game.category?.title ?? "بدون عنوان";
+
+      if (gamesMap.containsKey(title)) {
+        gamesMap[title]!.add(game);
+      } else {
+        gamesMap[title] = [game];
+        availableTitles.add(title);
+      }
+    }
+
+    availableTitles.sort();
+
+    emit(GamesFilteredState());
+  }
+
+  List<GamesDatumModel> get filteredGames {
+    if (selectedTitle == null) {
+      return getGamesEntity?.data ?? [];
+    } else {
+      return gamesMap[selectedTitle] ?? [];
+    }
+  }
+
+  // دالة لتغيير الـ title المختار
+  void selectTitle(String? title) {
+    selectedTitle = title;
+    if (_gamesScrollController.hasClients) {
+      _gamesScrollController.jumpTo(0);
+    }
+    emit(TitleSelectedState());
+  }
+
+  void clearFilter() {
+    selectedTitle = null;
+    emit(TitleSelectedState());
   }
 
   // ============================================

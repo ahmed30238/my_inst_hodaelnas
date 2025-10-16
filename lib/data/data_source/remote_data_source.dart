@@ -916,7 +916,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     required int programId,
   }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getprogramQuizUsingProgramId(programId: programId),
+      path: EndPoints.getProgramQuizUsingProgramId(programId: programId),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");

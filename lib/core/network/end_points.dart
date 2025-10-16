@@ -162,7 +162,7 @@ class EndPoints {
     required int perPage,
   }) => "get/program/sessions/$programId?page=$currentPage&per_page=$perPage";
 
-  static String getprogramQuizUsingProgramId({required int programId}) =>
+  static String getProgramQuizUsingProgramId({required int programId}) =>
       "get/program/quezzes/$programId";
 
   static String getProgramDetails({required int programId}) =>

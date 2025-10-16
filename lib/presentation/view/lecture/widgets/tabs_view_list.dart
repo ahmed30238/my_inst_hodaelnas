@@ -42,6 +42,11 @@ List<Widget> tabsView({
     GamesBody(
       scrollController: cubit.gamesScrollController,
       getGamesEntity: getGamesEntity,
+      availableTitles: cubit.availableTitles,
+      selectedTitle: cubit.selectedTitle,
+      filteredGames: cubit.filteredGames,
+      onTitleSelected: (title) => cubit.selectTitle(title),
+      onClearFilter: () => cubit.clearFilter(),
     ),
     TimeTable(
       model: getSessionsUsingProgramIdEntities,

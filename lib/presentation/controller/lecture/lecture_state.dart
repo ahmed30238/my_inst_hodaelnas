@@ -6,6 +6,10 @@ class TabIndexState extends LectureState {}
 
 class IncrementUserIndexState extends LectureState {}
 
+class TitleSelectedState extends LectureState {}
+
+class GamesFilteredState extends LectureState {}
+
 class DecrementUserIndexState extends LectureState {}
 
 class CancelReasonIndexState extends LectureState {}
