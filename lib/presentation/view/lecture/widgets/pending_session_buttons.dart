@@ -8,6 +8,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/cancelation_requests/cancelation_requests_cubit.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_state.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/cancel_session_bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';
@@ -97,32 +98,34 @@ class PendingSessionButtons extends StatelessWidget {
             },
 
             12.pw,
-            CustomElevatedButton(
-              width: 208.w,
-              text: lang.goToLecture,
-              onPressed: () async {
-                // var homeCubit = context
-                //     .read<HomePageCubit>();
-                // await homeCubit.changeSessionStatus(
-                //   sessionId: sessionId,
-                //   status: LectureStatesEnum
-                //       .started
-                //       .requestValue,
-                // );
-                // openUrl(model?.meetingUrl ?? '');
-                handleJoinSession(
-                  context: context,
-                  cubit: context.read<HomePageCubit>(),
-                  sessionId: model?.id ?? 0,
-                  meetingUrl: model?.meetingUrl ?? '',
-                  sessionStartTime: model?.sessionDatetime,
-                  duration: int.tryParse(model?.duration ?? "") ?? 0,
-                  lectureState: model?.status?.key ?? "",
+            BlocBuilder<HomePageCubit, HomePageState>(
+              builder: (context, state) {
+                final homeCubit = context.read<HomePageCubit>();
+                final bool isLoading =
+                    homeCubit.getMeetingUrlLoader ||
+                    homeCubit.changeSessionStatusToStartedLoader;
+                return CustomElevatedButton(
+                  width: 208.w,
+                  text: lang.goToLecture,
+                  onPressed: isLoading
+                      ? null
+                      : () async {
+                          handleJoinSession(
+                            context: context,
+                            sessionId: model?.id ?? 0,
+                            sessionStartTime: model?.sessionDatetime,
+                            duration: int.tryParse(model?.duration ?? "") ?? 0,
+                            lectureState: model?.status?.key ?? "",
+                          );
+                        },
+                  height: 42.h,
+                  color: MainColors.primary,
+                  radius: 16.r,
+                  child: isLoading
+                      ? CircularProgressIndicator.adaptive()
+                      : null,
                 );
               },
-              height: 42.h,
-              color: MainColors.primary,
-              radius: 16.r,
             ),
           ],
         );

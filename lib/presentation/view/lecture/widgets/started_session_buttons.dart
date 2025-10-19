@@ -12,6 +12,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/component/custom_elevated_btn.dart';
 import '../../../../data/models/details/get_session_details_model.dart';
+import '../../../controller/home_page/home_page_state.dart';
 import 'end_session_dialog.dart';
 
 class StartedSessionButtons extends StatelessWidget {
@@ -61,23 +62,30 @@ class StartedSessionButtons extends StatelessWidget {
           radius: 16.r,
         ),
         12.pw,
-        CustomElevatedButton(
-          width: 208.w,
-          text: lang.reEnter,
-          onPressed: () async {
-            handleJoinSession(
-              context: context,
-              cubit: context.read<HomePageCubit>(),
-              sessionId: model?.id ?? 0,
-              meetingUrl: model?.meetingUrl ?? '',
-              sessionStartTime: model?.sessionDatetime,
-              duration: int.tryParse(model?.duration ?? "") ?? 0,
-              lectureState: model?.status?.key ?? "",
+        BlocBuilder<HomePageCubit, HomePageState>(
+          builder: (context, state) {
+            final homeCubit = context.read<HomePageCubit>();
+            final bool isLoading = homeCubit.getMeetingUrlLoader;
+            return CustomElevatedButton(
+              width: 208.w,
+              text: lang.reEnter,
+              onPressed: isLoading
+                  ? null
+                  : () async {
+                      handleJoinSession(
+                        context: context,
+                        sessionId: model?.id ?? 0,
+                        sessionStartTime: model?.sessionDatetime,
+                        duration: int.tryParse(model?.duration ?? "") ?? 0,
+                        lectureState: model?.status?.key ?? "",
+                      );
+                    },
+              height: 42.h,
+              color: MainColors.primary,
+              radius: 16.r,
+              child: isLoading ? CircularProgressIndicator.adaptive() : null,
             );
           },
-          height: 42.h,
-          color: MainColors.primary,
-          radius: 16.r,
         ),
       ],
     );

@@ -35,7 +35,7 @@ GetProgramUsersProgramModel _$GetProgramUsersProgramModelFromJson(
   Map<String, dynamic> json,
 ) => GetProgramUsersProgramModel()
   ..title = json['title'] as String?
-  ..image = json['image'];
+  ..image = json['image'] as String?;
 
 Map<String, dynamic> _$GetProgramUsersProgramModelToJson(
   GetProgramUsersProgramModel instance,

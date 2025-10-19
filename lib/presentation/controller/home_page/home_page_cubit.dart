@@ -6,6 +6,7 @@ import 'package:eazifly/data/models/general_models/session_item_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_tojson.dart';
 import 'package:eazifly/domain/entities/change_session_status_entity.dart';
 import 'package:eazifly/domain/entities/check_chat_entity.dart';
+import 'package:eazifly/domain/entities/get_meeting_url_entity.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
 import 'package:eazifly/domain/use_cases/change_session_status_to_ended.dart';
@@ -13,6 +14,7 @@ import 'package:eazifly/domain/use_cases/change_session_status_to_missed.dart';
 import 'package:eazifly/domain/use_cases/change_session_status_to_started.dart';
 import 'package:eazifly/domain/use_cases/change_session_status_usecase.dart';
 import 'package:eazifly/domain/use_cases/check_chat_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_meeting_url_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_my_sessions_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_question_usecase.dart';
 import 'package:eazifly/domain/use_cases/update_fcm_token_usecase.dart';
@@ -21,6 +23,7 @@ import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../domain/entities/change_session_status_to_started_entity.dart';
 import '../../../domain/entities/general_entities/taps_entities/session_list_entities.dart';
 
 class HomePageCubit extends Cubit<HomePageState> {
@@ -32,6 +35,7 @@ class HomePageCubit extends Cubit<HomePageState> {
     required this.changeSessionStatusToMissedUseCase,
     required this.changeSessionStatusToStartedUseCase,
     required this.changeSessionStatusToEndedUseCase,
+    required this.getMeetingUrlUseCase,
   }) : super(HomePageInitial());
 
   static HomePageCubit get(context) => BlocProvider.of(context);
@@ -281,8 +285,8 @@ class HomePageCubit extends Cubit<HomePageState> {
   }
 
   bool changeSessionStatusToStartedLoader = false;
-  ChangeSessionStatusEntity? changeSessionStatusToStartedEntity;
-  ChangeSessionStatusToStartedUsecase changeSessionStatusToStartedUseCase;
+  ChangeSessionStatusToStartedEntity? changeSessionStatusToStartedEntity;
+  ChangeSessionStatusToStartedUseCase changeSessionStatusToStartedUseCase;
 
   Future<void> changeSessionStatusToStarted({required int sessionId}) async {
     changeSessionStatusToStartedLoader = true;
@@ -303,6 +307,35 @@ class HomePageCubit extends Cubit<HomePageState> {
         changeSessionStatusToStartedLoader = false;
         changeSessionStatusToStartedEntity = data;
         emit(ChangeSessionStatusToStartedSuccessState());
+      },
+    );
+  }
+
+  bool getMeetingUrlLoader = false;
+  GetMeetingUrlEntity? getMeetingUrlEntity;
+  GetMeetingUrlUseCase getMeetingUrlUseCase;
+
+  Future<void> getMeetingUrl({
+    required int sessionId,
+    required BuildContext context,
+  }) async {
+    getMeetingUrlLoader = true;
+    emit(GetMeetingUrlLoadingState());
+
+    final result = await getMeetingUrlUseCase.call(
+      parameter: GetMeetingUrlParameters(sessionId: sessionId),
+    );
+
+    result.fold(
+      (failure) {
+        getMeetingUrlLoader = false;
+        delightfulToast(message: failure.message, context: context);
+        emit(GetMeetingUrlErrorState(failure.message));
+      },
+      (data) {
+        getMeetingUrlLoader = false;
+        getMeetingUrlEntity = data;
+        emit(GetMeetingUrlSuccessState());
       },
     );
   }

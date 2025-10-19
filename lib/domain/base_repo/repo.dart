@@ -43,6 +43,7 @@ import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_available_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/get_instructor_max_gender_age_entities.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
+import 'package:eazifly/domain/entities/get_meeting_url_entity.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
@@ -87,6 +88,7 @@ import '../../data/models/auth/login_tojson.dart';
 import '../../data/models/hosts/add_instructor_new_host_tojson.dart';
 import '../../data/models/instructor_max_gender_age/update_instructor_max_gender_age_to_json.dart';
 import '../../data/models/sessions/add_meeting_session_content_to_json.dart';
+import '../entities/change_session_status_to_started_entity.dart';
 import '../entities/show_report_questions_entity.dart';
 
 abstract class BaseRepository {
@@ -387,7 +389,7 @@ abstract class BaseRepository {
     required int meetingSessionId,
   });
 
-  Future<Either<Failure, ChangeSessionStatusEntity>>
+  Future<Either<Failure, ChangeSessionStatusToStartedEntity>>
   changeSessionStatusToStarted({required ChangeSessionStatusToJson data});
 
   Future<Either<Failure, ChangeSessionStatusEntity>>
@@ -400,5 +402,9 @@ abstract class BaseRepository {
     required int programId,
     required int perPage,
     required int currentPage,
+  });
+
+  Future<Either<Failure, GetMeetingUrlEntity>> getMeetingUrl({
+    required int sessionId,
   });
 }

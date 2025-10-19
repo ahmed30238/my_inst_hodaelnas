@@ -93,7 +93,7 @@ class _HomePageState extends State<HomePage> {
             int? sessionId = nextSession.isNotEmpty
                 ? nextSession.first.id
                 : null;
-            log("session id is $sessionId");
+            log("next session id is $sessionId");
             return Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: List.generate(

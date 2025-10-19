@@ -76,6 +76,7 @@ import "../../domain/use_cases/change_session_status_to_ended.dart";
 import "../../domain/use_cases/change_session_status_to_missed.dart";
 import "../../domain/use_cases/get_games_usecase.dart";
 import "../../domain/use_cases/get_instructor_max_age_usecase.dart";
+import "../../domain/use_cases/get_meeting_url_usecase.dart";
 import "../../domain/use_cases/get_session_content_using_session_id_usecase.dart";
 import "../../domain/use_cases/show_report_question_usecase.dart";
 import "../../domain/use_cases/update_instructor_max_gender_usecase.dart";
@@ -250,15 +251,14 @@ class ServiceLocator {
     sl.registerLazySingleton(
       () => ChangeSessionStatusToMissedUseCase(baseRepository: sl()),
     );
+    sl.registerLazySingleton(() => GetMeetingUrlUseCase(baseRepository: sl()));
     sl.registerLazySingleton(
       () => ChangeSessionStatusToEndedUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
-      () => ChangeSessionStatusToStartedUsecase(baseRepository: sl()),
+      () => ChangeSessionStatusToStartedUseCase(baseRepository: sl()),
     );
-    sl.registerLazySingleton(
-      () => GetGamesUseCase(baseRepository: sl()),
-    );
+    sl.registerLazySingleton(() => GetGamesUseCase(baseRepository: sl()));
 
     sl.registerLazySingleton(() => FirebaseCrashlytics.instance);
     sl.registerLazySingleton(() => CrashlyticsService(sl()));
@@ -273,6 +273,7 @@ class ServiceLocator {
         changeSessionStatusToEndedUseCase: sl(),
         changeSessionStatusToStartedUseCase: sl(),
         changeSessionStatusToMissedUseCase: sl(),
+        getMeetingUrlUseCase: sl(),
       ),
     );
     sl.registerLazySingleton(

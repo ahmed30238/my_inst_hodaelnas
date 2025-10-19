@@ -77,6 +77,7 @@ import 'package:eazifly/data/models/sessions/assignment/store_assignment.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/update_assignment.dart';
 import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
+import 'package:eazifly/data/models/sessions/get_meeting_url_model.dart';
 import 'package:eazifly/data/models/sessions/get_session_content_using_session_id_model.dart';
 import 'package:eazifly/data/models/sessions/reports/get_report_questions_model.dart';
 import 'package:eazifly/data/models/sessions/reports/post_report_tojson.dart';
@@ -88,6 +89,7 @@ import 'package:eazifly/data/models/user/feedback_models/make_feedback_read/make
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
 
 import '../../core/no_return_data_model/no_return_data_model.dart';
+import '../models/home/change_session_status/change_session_status_to_started_model.dart';
 import '../models/hosts/add_instructor_new_host_model.dart';
 import '../models/instructor_max_gender_age/get_instructor_max_gender_age_model.dart';
 import '../models/show_report_questions_model.dart';
@@ -228,7 +230,7 @@ abstract class BaseRemoteDataSource {
   //   required ChangeSessionStatusToJson data,
   // });
 
-  Future<ChangeSessionStatusModel> changeSessionStatusToStarted({
+  Future<ChangeSessionStatusToStartedModel> changeSessionStatusToStarted({
     required ChangeSessionStatusToJson data,
   });
 
@@ -309,6 +311,8 @@ abstract class BaseRemoteDataSource {
     required int perPage,
     required int currentPage,
   });
+
+  Future<GetMeetingUrlModel> getMeetingUrl({required int sessionId});
 
   Future<PostSessionReportModel> postSessionReport({
     required ReportDataToJson data,
@@ -1895,7 +1899,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<ChangeSessionStatusModel> changeSessionStatusToStarted({
+  Future<ChangeSessionStatusToStartedModel> changeSessionStatusToStarted({
     required ChangeSessionStatusToJson data,
   }) async {
     var response = await NetworkCall().post(
@@ -1904,7 +1908,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
 
     if (response?.statusCode == 200) {
-      return ChangeSessionStatusModel.fromJson(response?.data);
+      return ChangeSessionStatusToStartedModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(
@@ -1937,6 +1941,30 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetGamesModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetMeetingUrlModel> getMeetingUrl({required int sessionId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getMeetingUrl(sessionId: sessionId),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetMeetingUrlModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(
