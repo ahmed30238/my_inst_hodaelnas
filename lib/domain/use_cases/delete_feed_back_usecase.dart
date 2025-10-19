@@ -6,7 +6,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
 
 class DeleteFeedBackUsecase
-    extends BaseUsecase<DeleteFeedbackEntities, DeleteFeedBackParameters> {
+    extends BaseUseCase<DeleteFeedbackEntities, DeleteFeedBackParameters> {
   BaseRepository baseRepository;
   DeleteFeedBackUsecase({
     required this.baseRepository,

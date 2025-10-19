@@ -2,6 +2,7 @@ import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/titled_form_field.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/network/handle_token.dart';
@@ -21,13 +22,14 @@ class AccountData extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     AccountdataCubit cubit = AccountdataCubit.get(context);
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         onLeadinTap: () => Navigator.pop(context),
-        mainTitle: "معلومات الحساب",
-        leadingText: "الاعدادات",
+        mainTitle: lang.accountInfo,
+        leadingText: lang.settings,
         isCenterTitle: true,
         customAction: [
           InkWell(
@@ -40,13 +42,9 @@ class AccountData extends StatelessWidget {
             },
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: const AppbarIconWidget(
-                iconWidget: Icon(
-                  Icons.edit,
-                ),
-              ),
+              child: const AppbarIconWidget(iconWidget: Icon(Icons.edit)),
             ),
-          )
+          ),
         ],
         leadingIcon: Icons.arrow_back_ios,
       ),
@@ -103,25 +101,25 @@ class AccountData extends StatelessWidget {
                   iconWidget: 0.ph,
                   controller: TextEditingController(text: loginData?.nameAr),
                   formfieldHintText: "محمد عصام المليجي",
-                  titleText: "إسم المستخدم بالعربية",
+                  titleText: lang.usernameAr,
                 ),
                 16.ph,
                 TitledFormFieldItem(
                   enabled: false,
                   iconWidget: 0.ph,
-                  titleText: "إسم المستخدم بالإنجليزية",
+                  titleText: lang.usernameEn,
                   formfieldHintText: "",
                   formfieldEnText: loginData?.nameEn,
                 ),
                 16.ph,
                 TitledFormFieldItem(
                   enabled: false,
-                  titleText: "البريد الالكتروني",
+                  titleText: lang.email,
                   formfieldHintText: "",
                   formfieldEnText: "${loginData?.phone}",
                   iconWidget: Icon(
                     Icons.done_all_outlined,
-                    color: MainColors.blueMoreTextColor,
+                    color: MainColors.secondaryDark,
                   ),
                 ),
                 // 16.ph,
@@ -139,7 +137,7 @@ class AccountData extends StatelessWidget {
           ),
           40.ph,
           CustomElevatedButton(
-            text: "تسجيل خروج",
+            text: lang.logout,
             onPressed: () async {
               showDialog(
                 context: context,
@@ -149,27 +147,28 @@ class AccountData extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         CustomElevatedButton(
-                          text: "نعم",
-                          color: MainColors.red,
+                          text: lang.yes,
+                          color: MainColors.error,
                           width: 110.w,
                           radius: 16.r,
                           onPressed: () async {
-                            await TokenUtil.clearToken().then(
-                              (value) {
-                                Navigator.pushNamedAndRemoveUntil(
-                                  context,
-                                  RoutePaths.loginPath,
-                                  (route) => false,
-                                );
-                              },
-                            );
+                            await TokenUtil.clearToken().then((value) {
+                              if (!context.mounted) {
+                                return;
+                              }
+                              Navigator.pushNamedAndRemoveUntil(
+                                context,
+                                RoutePaths.loginPath,
+                                (route) => false,
+                              );
+                            });
                           },
                         ),
                         CustomElevatedButton(
                           radius: 16.r,
-                          text: "لا",
+                          text: lang.no,
                           width: 110.w,
-                          color: MainColors.greenTeal,
+                          color: MainColors.success,
                           onPressed: () {
                             back(context);
                           },
@@ -178,13 +177,13 @@ class AccountData extends StatelessWidget {
                     ),
                   ],
                   title: Text(
-                    "هل انت متاكد من تسجيل الخروج",
+                    lang.logoutConfirmation,
                     style: MainTextStyle.boldTextStyle(fontSize: 18),
                   ),
                 ),
               );
             },
-            color: MainColors.blueTextColor,
+            color: MainColors.primary,
             radius: 16.r,
             height: 48.h,
             width: 343.w,

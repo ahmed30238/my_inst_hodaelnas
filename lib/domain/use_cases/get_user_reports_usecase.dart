@@ -5,13 +5,13 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_user_reports_entities.dart';
 
 class GetUserReportsUsecase
-    extends BaseUsecase<GetUserReportsEntity, GetUserReportsParameters> {
+    extends BaseUseCase<GetReportsTapsEntity, GetUserReportsParameters> {
   final BaseRepository baseRepository;
 
   GetUserReportsUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetUserReportsEntity>> call(
+  Future<Either<Failure, GetReportsTapsEntity>> call(
       {required GetUserReportsParameters parameter}) async {
     return await baseRepository.getUserReports(userId: parameter.userId);
   }

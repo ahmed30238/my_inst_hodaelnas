@@ -52,7 +52,7 @@ class FillingDataBody extends StatelessWidget {
                     firstDate: DateTime.now(),
                     lastDate: DateTime(2030),
                     onDateChanged: (value) {
-                      var formattedDate = formatDate(value);
+                      var formattedDate = formatDateToYearMonthDay(value);
                       cubit.deadlineController.text = formattedDate;
                     },
                   ),

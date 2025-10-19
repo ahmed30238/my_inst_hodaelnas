@@ -1,5 +1,6 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/enums/week_days_enum.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -16,6 +17,7 @@ class EditWorkHours extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!; // إضافة متغير lang
     WorkingScheduleCubit cubit = WorkingScheduleCubit.get(context);
 
     return Scaffold(
@@ -24,17 +26,15 @@ class EditWorkHours extends StatelessWidget {
         child: BlocBuilder<WorkingScheduleCubit, WorkingScheduleState>(
           builder: (context, state) {
             return CustomAppBar(
-              mainTitle: "تعديل ساعات العمل",
-              leadingText: "الإعدادات",
+              mainTitle: lang.editWorkHours,
+              leadingText: lang.settings,
               onLeadinTap: () {
                 if (cubit.dayAppointmentList.isEmpty) {
-                  Navigator.pop(context,);
+                  Navigator.pop(context);
                 } else if (cubit.isOverlap) {
-                  delightfulToast(
-                      message: "لا يمكن تعديل المواعيد بسبب وجود تداخل",
-                      context: context);
+                  delightfulToast(message: lang.overlapError, context: context);
                 } else {
-                  Navigator.pop(context, 'تم_الحفظ');
+                  Navigator.pop(context, "تم_الحفظ");
                 }
               },
               isCenterTitle: true,
@@ -47,15 +47,15 @@ class EditWorkHours extends StatelessWidget {
         children: [
           16.ph,
           Text(
-            "ساعات العمل الأسبوعية",
+            lang.weeklyWorkingHours,
             style: MainTextStyle.boldTextStyle(fontSize: 15),
           ),
           8.ph,
           Text(
-            "أختر ساعات العمل المناسبة",
+            lang.chooseSuitableHours,
             style: MainTextStyle.mediumTextStyle(
               fontSize: 12,
-              color: MainColors.grayTextColors,
+              color: MainColors.onSurfaceSecondary,
             ),
           ),
           24.ph,
@@ -67,7 +67,9 @@ class EditWorkHours extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) => AnimatedEditionItem(
                     index: index,
-                    day: WeekDaysEnum.values[index].title,
+                    day: context.isArabicLanguage
+                        ? WeekDaysEnum.values[index].title
+                        : WeekDaysEnum.values[index].requestValue,
                     freeDay: cubit.dayAppointmentList[index].isEmpty,
                     dayIndex: index,
                   ),

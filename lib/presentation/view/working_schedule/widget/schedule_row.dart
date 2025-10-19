@@ -1,3 +1,4 @@
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -15,7 +16,7 @@ class ScheduleRow extends StatelessWidget {
   String? endTime;
   final VoidCallback? onStartTap;
   final VoidCallback? onEndTimeTap;
-  final bool isditable;
+  final bool isEditable;
   final bool isValid;
   final bool overlapValidation;
 
@@ -26,14 +27,16 @@ class ScheduleRow extends StatelessWidget {
     this.endTime,
     this.onStartTap,
     this.onEndTimeTap,
-    required this.isditable,
+    required this.isEditable,
     this.dayIndex,
     required this.isValid,
     required this.overlapValidation,
   });
+
   @override
   Widget build(BuildContext context) {
     var cubit = WorkingScheduleCubit.get(context);
+    final lang = context.loc!;
     cubit.updateOverLap(overlapValidation);
 
     return Padding(
@@ -56,22 +59,20 @@ class ScheduleRow extends StatelessWidget {
                 endTime: "$endTime",
               ),
               10.pw,
-              isditable
+              isEditable
                   ? Padding(
                       padding: EdgeInsets.only(top: 0.h),
                       child: InkWell(
                         onTap: () {
                           if (cubit
-                              .dayAppointmentList[dayIndex ?? 0].isNotEmpty) {
+                              .dayAppointmentList[dayIndex ?? 0]
+                              .isNotEmpty) {
                             cubit.removeItem(dayIndex ?? 0, index);
                           } else {
                             cubit.changeFreeDayState();
                           }
                         },
-                        child: Icon(
-                          Icons.close,
-                          size: 18.r,
-                        ),
+                        child: Icon(Icons.close, size: 18.r),
                       ),
                     )
                   : 0.ph,
@@ -80,23 +81,23 @@ class ScheduleRow extends StatelessWidget {
           if (!isValid) ...{
             4.ph,
             Text(
-              "يجب أن يكون وقت الانتهاء بعد وقت البدء",
+              lang.endTimeAfterStart,
               style: MainTextStyle.mediumTextStyle(
                 fontSize: 11,
-                color: MainColors.red,
+                color: MainColors.onError,
               ),
             ),
           },
           if (overlapValidation) ...{
             4.ph,
             Text(
-              "هناك تداخل بين هذه الأوقات وأوقات أخرى",
+              lang.timeOverlap,
               style: MainTextStyle.mediumTextStyle(
                 fontSize: 11,
-                color: MainColors.red,
+                color: MainColors.onError,
               ),
             ),
-          }
+          },
         ],
       ),
     );

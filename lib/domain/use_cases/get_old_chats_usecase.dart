@@ -5,20 +5,25 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
 
 class GetOldChatsUsecase
-    extends BaseUsecase<GetOldChatsEntities, GetOldChatsParameter> {
+    extends BaseUseCase<GetOldChatsEntities, GetOldChatsParameter> {
   final BaseRepository baseRepository;
 
   GetOldChatsUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetOldChatsEntities>> call(
-      {required GetOldChatsParameter parameter}) async {
-    return await baseRepository.getOldChats(type: parameter.type);
+  Future<Either<Failure, GetOldChatsEntities>> call({
+    required GetOldChatsParameter parameter,
+  }) async {
+    return await baseRepository.getOldChats(
+      type: parameter.type,
+      chatType: parameter.chatType,
+    );
   }
 }
 
 class GetOldChatsParameter {
   final String type;
+  final String chatType;
 
-  GetOldChatsParameter({required this.type});
+  GetOldChatsParameter({required this.type, required this.chatType});
 }

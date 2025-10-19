@@ -38,7 +38,7 @@ class ApprovedRequestsBody extends StatelessWidget {
                     height: 150.h,
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: MainColors.lightblue,
+                      color: MainColors.surface,
                       borderRadius: 12.cr,
                     ),
                     child: Column(
@@ -57,7 +57,7 @@ class ApprovedRequestsBody extends StatelessWidget {
                               "${approvedItem.reason}",
                               style: MainTextStyle.boldTextStyle(
                                   fontSize: 12,
-                                  color: MainColors.grayTextColors),
+                                  color: MainColors.onSurfaceSecondary),
                             ),
                           ],
                         ),
@@ -72,7 +72,7 @@ class ApprovedRequestsBody extends StatelessWidget {
                               "${approvedItem.session?.sessionDate.toString().substring(0, 10)} ${approvedItem.session?.sessionDate?.hour}",
                               style: MainTextStyle.boldTextStyle(
                                   fontSize: 12,
-                                  color: MainColors.grayTextColors),
+                                  color: MainColors.onSurfaceSecondary),
                             ),
                           ],
                         ),
@@ -87,7 +87,7 @@ class ApprovedRequestsBody extends StatelessWidget {
                               "${approvedItem.session?.sessionTime?.substring(0, 5)} الي ${approvedItem.session?.sessionTimeTo?.substring(0, 5)}",
                               style: MainTextStyle.boldTextStyle(
                                   fontSize: 12,
-                                  color: MainColors.grayTextColors),
+                                  color: MainColors.onSurfaceSecondary),
                             ),
                           ],
                         ),
@@ -102,7 +102,7 @@ class ApprovedRequestsBody extends StatelessWidget {
                               "${approvedItem.status}",
                               style: MainTextStyle.boldTextStyle(
                                   fontSize: 12,
-                                  color: MainColors.grayTextColors),
+                                  color: MainColors.onSurfaceSecondary),
                             ),
                           ],
                         ),

@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_request_to_cancel_session_entities.dart';
 
 class GetRequestToCancelSessonUsecase
-    extends BaseUsecase<GetRequestToCancelSessionEntities, NoParameter> {
+    extends BaseUseCase<GetRequestToCancelSessionEntities, NoParameter> {
   final BaseRepository baseRepository;
 
   GetRequestToCancelSessonUsecase({required this.baseRepository});

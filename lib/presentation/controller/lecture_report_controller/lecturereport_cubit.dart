@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/reports/get_report_questions_model.dart';
@@ -11,36 +10,46 @@ import 'package:eazifly/domain/entities/post_sessoin_report_entities.dart';
 import 'package:eazifly/domain/use_cases/get_report_questions_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_session_assignment_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_session_report_usecase.dart';
-import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_state.dart';
-import 'package:eazifly/presentation/view/lecture/lecture_report_view/widgets/report_form_body.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class LecturereportCubit extends Cubit<LecturereportState> {
-  LecturereportCubit({
+class LectureReportCubit extends Cubit<LecturereportState> {
+  LectureReportCubit({
     required this.postSessionAssignmentUsecase,
-    required this.getReportQuestionsUsecase,
+    required this.getReportQuestionsUseCase,
     required this.postSessionReportUsecase,
   }) : super(LecturereportInitial());
 
-  static LecturereportCubit get(context) => BlocProvider.of(context);
+  static LectureReportCubit get(context) => BlocProvider.of(context);
   int stepperIndex = 0;
   GlobalKey<FormState> assignmentFormKey = GlobalKey<FormState>();
   TextEditingController assignmentDeadlineController = TextEditingController();
   TextEditingController assignmentAddressController = TextEditingController();
   TextEditingController assignmentTextController = TextEditingController();
-  incrementStepperIndex({bool? noAssignment = false}) {
+  bool noAssignment = false;
+
+  iWillNotAddAssignment() {
+    noAssignment = true;
+  }
+
+  incrementStepperIndex() {
     if (stepperIndex < 3) {
-      noAssignment! ? stepperIndex += 2 : stepperIndex += 1;
+      noAssignment ? stepperIndex += 2 : stepperIndex += 1;
     }
     emit(IncrementStepperIndexState());
   }
 
   decrementStepperIndex(BuildContext context) {
     if (stepperIndex > 0) {
-      stepperIndex--;
+      log("$noAssignment");
+      if (noAssignment) {
+        stepperIndex -= 2;
+        noAssignment = false;
+      } else {
+        stepperIndex--;
+      }
     } else {
       back(context);
     }
@@ -48,60 +57,69 @@ class LecturereportCubit extends Cubit<LecturereportState> {
   }
 
   double rate = 1;
+
   onUpdateRate(double value) {
     rate = value;
     emit(UpdateRateState());
   }
 
   bool addAssignment = false;
+
   onAddAssignment(bool value) {
     addAssignment = value;
     emit(ToggleAddAssignmentState());
   }
+
   //! ############# API #############
 
   PostSessionAssignmentUsecase postSessionAssignmentUsecase;
   PostSessionAssignmentEntities? postSessionAssignmentEntities;
   bool postSessionAssignmentLoader = false;
-  Future<void> postSessionAssignment({required int sessionId}) async {
-    if (assignmentFormKey.currentState!.validate()) {
-      postSessionAssignmentLoader = true;
-      emit(PostSessionAssignmentLoadingState());
-      PostSessionAssignmentTojson data = PostSessionAssignmentTojson(
-        deadline: assignmentDeadlineController.text,
-        meetingSessionId: sessionId,
-        textAr: assignmentTextController.text,
-        textEn: assignmentTextController.text,
-        titleAr: assignmentAddressController.text,
-        titleEn: assignmentAddressController.text,
-      );
-      var res = await postSessionAssignmentUsecase.call(
-          parameter: PostSessionAssignmentParameters(data: data));
-      res.fold(
-        (l) {
-          postSessionAssignmentLoader = false;
 
-          emit(PostSessionAssignmentErrorState(errorMessage: l.message));
-        },
-        (r) {
-          postSessionAssignmentLoader = false;
-          postSessionAssignmentEntities = r;
-          emit(PostSessionAssignmentSuccessState());
-          clearAssignmentFields();
-          incrementStepperIndex();
-        },
-      );
-    }
+  Future<void> postSessionAssignment({required int sessionId}) async {
+    postSessionAssignmentLoader = true;
+    emit(PostSessionAssignmentLoadingState());
+    PostSessionAssignmentTojson data = PostSessionAssignmentTojson(
+      deadline: assignmentDeadlineController.text,
+      meetingSessionId: sessionId,
+      textAr: assignmentTextController.text,
+      textEn: assignmentTextController.text,
+      titleAr: assignmentAddressController.text,
+      titleEn: assignmentAddressController.text,
+    );
+    var res = await postSessionAssignmentUsecase.call(
+      parameter: PostSessionAssignmentParameters(data: data),
+    );
+    res.fold(
+      (l) {
+        postSessionAssignmentLoader = false;
+
+        emit(PostSessionAssignmentErrorState(errorMessage: l.message));
+      },
+      (r) {
+        postSessionAssignmentLoader = false;
+        postSessionAssignmentEntities = r;
+        emit(PostSessionAssignmentSuccessState());
+        clearAssignmentFields();
+      },
+    );
     postSessionAssignmentLoader = false;
   }
 
   List<TextEditingController> answerController = [];
+  List<TextEditingController> numberController = [];
   List<TextEditingController> noteController = [];
-  Map<int, int> dropdownAnswers = {}; // لحفظ إجابات الـ dropdown questions
+  Map<int, int> dropdownAnswers = {};
 
   void fillAnswerController() {
-    int textQuestionsCount = getReportQuestionsEntity?.data
+    int textQuestionsCount =
+        getReportQuestionsEntity?.data
             ?.where((element) => element.type == "text")
+            .length ??
+        0;
+    int numberQuestionsCount =
+        getReportQuestionsEntity?.data
+            ?.where((element) => element.type == "number")
             .length ??
         0;
 
@@ -115,6 +133,15 @@ class LecturereportCubit extends Cubit<LecturereportState> {
         (index) => TextEditingController(),
       );
     }
+    if (numberController.length != numberQuestionsCount) {
+      for (var controller in numberController) {
+        controller.dispose();
+      }
+    }
+    numberController = List.generate(
+      numberQuestionsCount,
+      (index) => TextEditingController(),
+    );
   }
 
   void fillNoteController() {
@@ -132,7 +159,6 @@ class LecturereportCubit extends Cubit<LecturereportState> {
     }
   }
 
-// دالة لحفظ إجابة الـ dropdown
   void setDropdownAnswer(int questionId, int answerId) {
     dropdownAnswers[questionId] = answerId;
     emit(UpdateDropdownAnswerState());
@@ -142,24 +168,24 @@ class LecturereportCubit extends Cubit<LecturereportState> {
     required int sessionId,
     required int programId,
     required int userId,
-    required BuildContext context,
   }) async {
-    if (!reporFormKey.currentState!.validate()) {
-      return;
-    }
-
     postSessionReportLoader = true;
     emit(PostSessionReportLoadingState());
 
-    // إنشاء map للأسئلة النصية
     Map<int, String> textAnswers = {};
+    Map<int, String> numberAnswers = {};
     int textControllerIndex = 0;
+    int numberControllerIndex = 0;
 
     for (ReportQuestionModel question in getReportQuestionsEntity?.data ?? []) {
       if (question.type == "text") {
         textAnswers[question.id ?? 0] =
             answerController[textControllerIndex].text;
         textControllerIndex++;
+      } else if (question.type == "number") {
+        numberAnswers[question.id ?? 0] =
+            numberController[numberControllerIndex].text;
+        numberControllerIndex++;
       }
     }
 
@@ -174,31 +200,32 @@ class LecturereportCubit extends Cubit<LecturereportState> {
               .asMap()
               .entries
               .map((entry) {
-            int questionIndex = entry.key;
-            ReportQuestionModel question = entry.value;
+                int questionIndex = entry.key;
+                ReportQuestionModel question = entry.value;
 
-            String? answer;
-            int? reportQuestionAnswerId;
-            String note =
-                noteController[questionIndex].text; // النوت متاحة لكل الأسئلة
+                String? answer;
+                int? reportQuestionAnswerId;
+                String note = noteController[questionIndex].text;
 
-            if (question.type == "text") {
-              // للأسئلة النصية: ابعت answer ومتبعتش reportQuestionAnswerId
-              answer = textAnswers[question.id] ?? "";
-              reportQuestionAnswerId = null;
-            } else {
-              // لأسئلة الاختيار المتعدد: ابعت reportQuestionAnswerId ومتبعتش answer
-              answer = null;
-              reportQuestionAnswerId = dropdownAnswers[question.id];
-            }
+                if (question.type == "text") {
+                  answer = textAnswers[question.id] ?? "";
+                  reportQuestionAnswerId = null;
+                } else if (question.type == "number") {
+                  answer = numberAnswers[question.id] ?? "";
+                  reportQuestionAnswerId = null;
+                } else {
+                  answer = null;
+                  reportQuestionAnswerId = dropdownAnswers[question.id];
+                }
 
-            return ReportQuestion(
-              reportQuestionId: question.id ?? 0,
-              answer: answer,
-              reportQuestionAnswerId: reportQuestionAnswerId,
-              note: note,
-            );
-          }).toList(),
+                return ReportQuestion(
+                  reportQuestionId: question.id ?? 0,
+                  answer: answer,
+                  reportQuestionAnswerId: reportQuestionAnswerId,
+                  note: note,
+                );
+              })
+              .toList(),
           clientId: null,
           instructorId: loginData?.id ?? -1,
           userId: userId,
@@ -214,57 +241,127 @@ class LecturereportCubit extends Cubit<LecturereportState> {
       (r) async {
         postSessionReportLoader = false;
         postSessionReportEntity = r;
-        await context
-            .read<HomePageCubit>()
-            .changeSessionStatus(sessionId: sessionId, status: "finished");
+
         if (r.status == 403) {
-          delightfulToast(message: "${r.message}", context: context);
+          emit(PostSessionReportErrorState(errorMessage: r.message ?? ""));
+        } else if (r.status == 500) {
+          emit(PostSessionReportErrorState(errorMessage: r.message ?? ""));
+          return;
         }
-        postAssignmentOptionModalSheet(context, this);
         emit(PostSessionReportSucessState());
       },
     );
   }
 
-  // تنضيف البيانات
   void clearReportData() {
     for (var controller in answerController) {
       controller.dispose();
     }
+    for (var controller in numberController) {
+      controller.dispose();
+    }
     answerController.clear();
+    numberController.clear();
     dropdownAnswers.clear();
   }
 
+  final ScrollController _reportQuestionScrollController = ScrollController();
+
+  ScrollController get reportQuestionScrollController =>
+      _reportQuestionScrollController;
+
+  void initController() {
+    _reportQuestionScrollController.addListener(() {
+      if (_reportQuestionScrollController.position.pixels >=
+          _reportQuestionScrollController.position.maxScrollExtent * .9) {
+        loadMoreReportQuestions();
+      }
+    });
+  }
+
   GetReportQuestionsEntity? getReportQuestionsEntity;
-  GetReportQuestionsUsecase getReportQuestionsUsecase;
+  GetReportQuestionsUseCase getReportQuestionsUseCase;
   bool getReportQuestionsLoader = false;
-  Future<void> getReportQuestion() async {
-    getReportQuestionsLoader = true;
-    emit(GetReportQuestionsLoadingState());
-    var res = await getReportQuestionsUsecase.call(
-      parameter: NoParameter(),
+  int currentPage = 1;
+  static const perPage = 10;
+  bool isLoadingMore = false;
+  bool hasMore = false;
+
+  Future<void> getReportQuestion({bool isLoadMore = false}) async {
+
+    if (!isLoadMore) {
+      currentPage = 1;
+      getReportQuestionsLoader = true;
+      hasMore = true;
+      getReportQuestionsEntity = null;
+      emit(GetReportQuestionsLoadingState());
+    } else {
+      if (isLoadingMore || !hasMore) return;
+      isLoadingMore = true;
+      emit(GetReportQuestionsLoadingMoreState());
+    }
+
+    var res = await getReportQuestionsUseCase.call(
+      parameter: GetReportQuestionsParameter(
+        currentPage: currentPage,
+        perPage: perPage,
+      ),
     );
     res.fold(
       (l) {
-        getReportQuestionsLoader = false;
-        log("left");
-        emit(GetReportQuestionsErrorState(errorMessage: l.message));
+        isLoadingMore = false;
+        if (isLoadMore) {
+          emit(
+            GetReportQuestionsLoadingMoreErrorState(errorMessage: l.message),
+          );
+        } else {
+          getReportQuestionsLoader = false;
+          emit(GetReportQuestionsErrorState(errorMessage: l.message));
+        }
       },
       (r) {
-        getReportQuestionsEntity = r;
-        log("right");
-        log("from cubit ${r.data?.length}");
+        log("for debug thing total is ${r.meta?.total}");
+        log("for debug thing last page is ${r.meta?.lastPage}");
+        log("for debug thing total is ${r.meta?.currentPage}");
+        isLoadingMore = false;
+        if (isLoadMore && getReportQuestionsEntity != null) {
+          if (r.data != null) {
+            getReportQuestionsEntity?.data?.addAll(r.data!);
+          }
+          if (r.meta != null) {
+            getReportQuestionsEntity?.meta = r.meta;
+          }
+        } else {
+          getReportQuestionsEntity = r;
+        }
+
+        if (r.meta != null) {
+          hasMore = currentPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMore = (r.data?.length ?? 0) >= perPage;
+        }
+        currentPage++;
         getReportQuestionsLoader = false;
         emit(GetReportQuestionsSuccessState());
       },
     );
   }
 
+  void loadMoreReportQuestions() {
+    if (hasMore && !isLoadingMore) {
+      log("try to load more");
+      getReportQuestion(isLoadMore: true);
+      fillAnswerController();
+      fillNoteController();
+    }
+  }
+
   PostSessionReportEntity? postSessionReportEntity;
   PosSessionReportUsecase postSessionReportUsecase;
   bool postSessionReportLoader = false;
 
-  GlobalKey<FormState> reporFormKey = GlobalKey<FormState>();
+  GlobalKey<FormState> reportFormKey = GlobalKey<FormState>();
+
   clearAssignmentFields() {
     assignmentAddressController.clear();
     assignmentDeadlineController.clear();
@@ -277,6 +374,8 @@ class LecturereportCubit extends Cubit<LecturereportState> {
     assignmentAddressController.dispose();
     assignmentDeadlineController.dispose();
     assignmentTextController.dispose();
+    _reportQuestionScrollController.dispose();
+
     return super.close();
   }
 }

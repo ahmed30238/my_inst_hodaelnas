@@ -6,7 +6,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/post_sessoin_report_entities.dart';
 
 class PosSessionReportUsecase
-    extends BaseUsecase<PostSessionReportEntity, PostSessionReportParameters> {
+    extends BaseUseCase<PostSessionReportEntity, PostSessionReportParameters> {
   final BaseRepository baseRepository;
 
   PosSessionReportUsecase({required this.baseRepository});

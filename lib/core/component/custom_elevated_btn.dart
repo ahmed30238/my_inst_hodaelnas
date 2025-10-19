@@ -37,7 +37,7 @@ class CustomMaterialButton extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 12.w),
       height: height ?? 28.h,
       elevation: elevation ?? 0,
-      color: color ?? MainColors.lightblue,
+      color: color ?? MainColors.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radius ?? 32.r),
         side: BorderSide(
@@ -51,7 +51,7 @@ class CustomMaterialButton extends StatelessWidget {
           child: Text(
             text,
             style: MainTextStyle.boldTextStyle(
-              color: textColor ?? MainColors.blueTextColor,
+              color: textColor ?? MainColors.primary,
               fontSize: textSize ?? 14,
             ),
           ),
@@ -69,11 +69,14 @@ class CustomElevatedButton extends StatelessWidget {
   final double? radius;
   final Widget? child;
   final double? textSize;
-  final Function() onPressed;
+  final Function() ? onPressed;
   final Color? color;
   final Color? textColor;
+  final Color? foregroundColor;
   final Color? borderColor;
   final TextStyle? textStyle;
+  final Color? disabledForegroundColor;
+  final Color? disabledBackgroundColor;
 
   const CustomElevatedButton({
     super.key,
@@ -82,13 +85,16 @@ class CustomElevatedButton extends StatelessWidget {
     this.borderWidth,
     this.textStyle,
     this.textSize,
-    required this.onPressed,
+    this.onPressed,
     this.child,
     this.borderColor,
     this.width,
     this.height,
     this.radius,
     this.color,
+    this.foregroundColor,
+    this.disabledBackgroundColor,
+    this.disabledForegroundColor,
   });
 
   @override
@@ -102,10 +108,13 @@ class CustomElevatedButton extends StatelessWidget {
             radius ?? 0.r,
           ),
           side: BorderSide(
-              color: borderColor ?? MainColors.transparentColor,
+              color: borderColor ?? MainColors.transparent,
               width: borderWidth ?? 1.w),
         ),
-        backgroundColor: color ?? MainColors.veryLightGrayFormField,
+        foregroundColor: foregroundColor,
+        disabledBackgroundColor: disabledBackgroundColor,
+        disabledForegroundColor: disabledForegroundColor,
+        backgroundColor: color ?? MainColors.inputFill,
         elevation: 0,
         fixedSize: Size(width ?? double.infinity,
             height ?? 47.h),

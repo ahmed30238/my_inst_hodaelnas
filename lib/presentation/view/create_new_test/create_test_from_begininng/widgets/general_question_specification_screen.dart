@@ -92,7 +92,7 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
                           firstDate: DateTime.now(),
                           lastDate: DateTime(2030),
                           onDateChanged: (value) {
-                            var date = formatDate(value);
+                            var date = formatDateToYearMonthDay(value);
 
                             cubit.deadlineController.text =
                                 date.toString().substring(0, 11);

@@ -14,6 +14,8 @@ class RecordSecondState extends ChatsState {}
 
 class RecordThirdState extends ChatsState {}
 
+class PickImageFromGallerySuccessState extends ChatsState {}
+
 class StartRecordState extends ChatsState {}
 
 class StopRecordState extends ChatsState {}
@@ -28,6 +30,7 @@ class MessageTextChanged extends ChatsState {}
 
 class GetMesssagesSuccesState extends ChatsState {
   final List<MessageUIModel> uiMessages;
+
   GetMesssagesSuccesState({required this.uiMessages});
 }
 
@@ -55,17 +58,9 @@ class SendMessagesErrorState extends ChatsState {
   SendMessagesErrorState({required this.errorMessage});
 }
 
-class GetMyStudentsSuccessState extends ChatsState {}
-
-class GetMyStudentsLoadingState extends ChatsState {}
-
-class GetMyStudentsErrorState extends ChatsState {
-  final String errorMessage;
-
-  GetMyStudentsErrorState({required this.errorMessage});
-}
 
 class GetOldChatsSuccessState extends ChatsState {}
+class ShowCheckChatLoader extends ChatsState {}
 
 class GetOldChatsLoadingState extends ChatsState {}
 

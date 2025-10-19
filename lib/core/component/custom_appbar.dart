@@ -45,7 +45,7 @@ class CustomAppBar extends AppBar {
           elevation: customElevation,
           toolbarHeight: 40.h,
           leadingWidth: leadingCustomWidth ?? 100.w,
-          backgroundColor: MainColors.white,
+          backgroundColor: MainColors.background,
           centerTitle: isCenterTitle,
           title: onTitleTapped != null
               ? Row(

@@ -32,7 +32,7 @@ class DoughnutExplanationItem extends StatelessWidget {
                 height: 32.h,
                 decoration: BoxDecoration(
                   border: Border.all(
-                      color: MainColors.grayBorderColor, width: 1.5.w),
+                      color: MainColors.outline, width: 1.5.w),
                   borderRadius: 32.cr,
                 ),
                 child: Row(

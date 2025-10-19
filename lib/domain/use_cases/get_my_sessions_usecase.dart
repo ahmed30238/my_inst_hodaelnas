@@ -7,7 +7,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 
 class GetMySessionsUsecase
-    extends BaseUsecase<GetMySessionsEntity, GetMySessionsParameters> {
+    extends BaseUseCase<GetMySessionsEntity, GetMySessionsParameters> {
   BaseRepository baseRepository;
   GetMySessionsUsecase({required this.baseRepository});
   @override

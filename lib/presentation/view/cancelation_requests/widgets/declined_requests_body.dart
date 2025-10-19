@@ -38,7 +38,7 @@ class DeclinedRequestsBody extends StatelessWidget {
                     height: 150.h,
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: MainColors.lightblue,
+                      color: MainColors.surface,
                       borderRadius: 12.cr,
                     ),
                     child: Column(
@@ -56,7 +56,7 @@ class DeclinedRequestsBody extends StatelessWidget {
                               "${declinedItem.reason}",
                               style: MainTextStyle.boldTextStyle(
                                   fontSize: 12,
-                                  color: MainColors.grayTextColors),
+                                  color: MainColors.onSurfaceSecondary),
                             ),
                           ],
                         ),
@@ -71,7 +71,7 @@ class DeclinedRequestsBody extends StatelessWidget {
                               "${declinedItem.session?.sessionDate.toString().substring(0, 10)}",
                               style: MainTextStyle.boldTextStyle(
                                   fontSize: 12,
-                                  color: MainColors.grayTextColors),
+                                  color: MainColors.onSurfaceSecondary),
                             ),
                           ],
                         ),
@@ -86,7 +86,7 @@ class DeclinedRequestsBody extends StatelessWidget {
                               "${declinedItem.session?.sessionTime?.substring(0, 5)} الي ${declinedItem.session?.sessionTimeTo?.substring(0, 5)}",
                               style: MainTextStyle.boldTextStyle(
                                   fontSize: 12,
-                                  color: MainColors.grayTextColors),
+                                  color: MainColors.onSurfaceSecondary),
                             ),
                           ],
                         ),
@@ -101,7 +101,7 @@ class DeclinedRequestsBody extends StatelessWidget {
                               "${declinedItem.status}",
                               style: MainTextStyle.boldTextStyle(
                                   fontSize: 12,
-                                  color: MainColors.grayTextColors),
+                                  color: MainColors.onSurfaceSecondary),
                             ),
                           ],
                         ),

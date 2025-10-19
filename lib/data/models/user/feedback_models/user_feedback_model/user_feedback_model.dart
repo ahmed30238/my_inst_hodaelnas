@@ -1,8 +1,9 @@
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-part 'user_feedback_model.g.dart';
+import '../../../details/get_user_reports_model.dart';
 
+part 'user_feedback_model.g.dart';
 @JsonSerializable(explicitToJson: true)
 class GetUserFeedbackModel extends GetUserFeedbackEntities{
 

@@ -1,6 +1,7 @@
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/stars_widget.dart';
 import 'package:eazifly/core/component/texted_container.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/images/my_images.dart';
@@ -13,14 +14,26 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../../core/helper_methods/helper_methods.dart';
+import '../../../../controller/lecture_report_controller/lecturereport_state.dart';
+
 class StudentEvaluation extends StatelessWidget {
-  const StudentEvaluation({super.key});
+  final int sessionId;
+  final int programId;
+  final int userId;
+
+  const StudentEvaluation({
+    super.key,
+    required this.sessionId,
+    required this.programId,
+    required this.userId,
+  });
 
   @override
   Widget build(BuildContext context) {
-    var cubit = LecturereportCubit.get(context);
+    var cubit = LectureReportCubit.get(context);
+    final lang = context.loc!;
     return Column(
-      // crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         46.ph,
         Container(
@@ -28,10 +41,8 @@ class StudentEvaluation extends StatelessWidget {
           height: 79.h,
           decoration: BoxDecoration(
             borderRadius: 12.cr,
-            color: MainColors.lightblue,
-            border: Border.all(
-              color: MainColors.blueTextColor,
-            ),
+            color: MainColors.surface,
+            border: Border.all(color: MainColors.primary),
           ),
           child: StarsWidget(
             rating: 5,
@@ -45,7 +56,7 @@ class StudentEvaluation extends StatelessWidget {
           child: Align(
             alignment: Alignment.centerRight,
             child: Text(
-              "سؤال",
+              lang.question,
               style: MainTextStyle.boldTextStyle(fontSize: 14),
             ),
           ),
@@ -57,58 +68,89 @@ class StudentEvaluation extends StatelessWidget {
           height: 44.h,
           decoration: BoxDecoration(
             borderRadius: 12.cr,
-            color: MainColors.veryLightGrayFormField,
-            border: Border.all(
-              color: MainColors.lightGray,
-            ),
+            color: MainColors.inputFill,
+            border: Border.all(color: MainColors.surfaceVariant),
           ),
           child: Row(
             children: [
-              TextedContainer(
-                text: "اختيار1",
-                height: 26.h,
-                width: 68.w,
-              ),
-              TextedContainer(
-                text: "اختيار1",
-                height: 26.h,
-                width: 68.w,
-              ),
+              TextedContainer(text: lang.choice1, height: 26.h, width: 68.w),
+              TextedContainer(text: lang.choice1, height: 26.h, width: 68.w),
               const Spacer(),
               SvgPicture.asset(MyImages.arrowDown),
             ],
           ),
         ),
         const Spacer(),
-        BlocBuilder(
+        BlocConsumer(
           bloc: cubit,
-          builder: (context, state) => CustomElevatedButton(
-            color: MainColors.blueTextColor,
-            width: 343.w,
-            height: 48.h,
-            radius: 16.r,
-            text: "التالي",
-            onPressed: () {
-              Navigator.pushNamedAndRemoveUntil(
-                context,
-                RoutePaths.layoutPath,
-                (route) => false,
+          listener: (context, state) {
+            if (state is PostSessionReportSucessState) {
+              delightfulToast(
+                message: "تم رفع التقرير بنجاح",
+                context: context,
               );
-            },
-            // onPressed: cubit.postSessionReportLoader
-            //     ? () {}
-            //     : () async {
-            //         await cubit.postSessionReport(
-            //           programId: widget.programId,
-            //           sessionId: widget.sessionId,
-            //           userId: widget.userId,
-            //           context: context,
-            //         );
-            //       },
-            // child: cubit.postSessionReportLoader
-            //     ? const CircularProgressIndicator.adaptive()
-            //     : null,
-          ),
+
+              if (cubit.noAssignment) {
+                Navigator.pushReplacementNamed(
+                  context,
+                  RoutePaths.lectureView,
+                  arguments: sessionId,
+                );
+              } else {
+                cubit.postSessionAssignment(sessionId: sessionId);
+              }
+            }
+
+            if (state is PostSessionAssignmentSuccessState) {
+              delightfulToast(
+                message: "تم رفع التسليم بنجاح",
+                context: context,
+              );
+
+              Navigator.pushReplacementNamed(
+                context,
+                RoutePaths.lectureView,
+                arguments: sessionId,
+              );
+            }
+
+            if (state is PostSessionReportErrorState) {
+              delightfulToast(message: state.errorMessage, context: context);
+            }
+
+            if (state is PostSessionAssignmentErrorState) {
+              delightfulToast(message: state.errorMessage, context: context);
+            }
+          },
+          builder: (context, state) {
+            bool isLoading =
+                cubit.postSessionReportLoader ||
+                cubit.postSessionAssignmentLoader;
+
+            return CustomElevatedButton(
+              color: MainColors.primary,
+              width: 343.w,
+              height: 48.h,
+              radius: 16.r,
+              text: lang.next,
+              onPressed: isLoading
+                  ? null
+                  : () {
+                      cubit.postSessionReport(
+                        sessionId: sessionId,
+                        programId: programId,
+                        userId: userId,
+                      );
+                    },
+              child: isLoading
+                  ? CircularProgressIndicator.adaptive(
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        MainColors.background,
+                      ),
+                    )
+                  : null,
+            );
+          },
         ),
         32.ph,
       ],

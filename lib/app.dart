@@ -16,26 +16,19 @@ import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'core/lang/app_localizations.dart';
+
 class MyApp extends StatelessWidget {
-  // final HomeNotificationCubit notificationCubit;
-  // final ChatsCubit chatsCubit;
-  const MyApp({
-    // required this.notificationCubit,
-    // required this.chatsCubit,
-    super.key,
-  });
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => ApplanuageCubit()..getAppLang()),
-        BlocProvider.value(
-          value: sl<TestsAndDeliveryCubit>(),
-        ),
+        BlocProvider(create: (context) => AppLanguageCubit()..getAppLang()),
+        BlocProvider.value(value: sl<TestsAndDeliveryCubit>()),
         BlocProvider(create: (context) => LayoutCubit()),
         BlocProvider.value(value: sl<ChatsCubit>()),
         BlocProvider(create: (context) => ImprovementCubit()),
@@ -46,73 +39,42 @@ class MyApp extends StatelessWidget {
             readNotificationUsecase: sl(),
           ),
         ),
+        BlocProvider.value(value: sl<HomePageCubit>()),
         BlocProvider(
-            create: (context) => HomePageCubit(
-                  getMySessionsUsecase: sl(),
-                  updateFcmTokenUsecase: sl(),
-                  checkChatUsecase: sl(),
-                  changeSessionStatusUsecase: sl(),
-                  // postCancelSessionUsecase: sl(),
-                  getProgramQuestionUsecase: sl(),
-                )),
-        BlocProvider(
-            create: (context) => WorkingScheduleCubit(
-                  getAvalabilityUsecase: sl(),
-                  destroyAvailabilityTimeUsecase: sl(),
-                  instructorAvailabilityUsecase: sl(),
-                )),
-        BlocProvider(
-            create: (context) => ProgramsCubit(
-                  getProgramsUseCase: sl(),
-                )),
-        BlocProvider(
-          create: (context) => LectureCubit(
-            getSessionAssignmentUsecase: sl(),
-            getCancelSessionReasonUsecase: sl(),
-            getProgramQuizzesUsingProgramIdUsecase: sl(),
-            getSessionsUsingProgramIdUsecase: sl(),
-            getSessionReportsUsecase: sl(),
-            postCancelSessionUsecase: sl(),
-            getSessionDetailsUsecase: sl(),
-            getUserFeedbackUsecase: sl(),
+          create: (context) => WorkingScheduleCubit(
+            getAvalabilityUsecase: sl(),
+            destroyAvailabilityTimeUsecase: sl(),
+            instructorAvailabilityUsecase: sl(),
           ),
         ),
+        BlocProvider(
+          create: (context) => ProgramsCubit(getProgramsUseCase: sl()),
+        ),
+        BlocProvider.value(value: sl<LectureCubit>()),
       ],
       child: ScreenUtilInit(
         designSize: const Size(375, 812),
         useInheritedMediaQuery: true,
         builder: (context, child) => GestureDetector(
           onTap: () => FocusManager.instance.primaryFocus!.unfocus(),
-          child: BlocBuilder<ApplanuageCubit, ApplanuageState>(
+          child: BlocBuilder<AppLanguageCubit, ApplanuageState>(
             builder: (context, state) {
               if (state is AppLanguageCurrentState) {
                 // var langCubit = ApplanuageCubit().get(context);
                 return MaterialApp(
                   navigatorObservers: [navigatorObservers],
                   navigatorKey: navKey,
-
-                  theme: ThemeData(
-                    scaffoldBackgroundColor: MainColors.scaffoldWhite,
-                  ),
                   onGenerateRoute: AppRouter.onGenerateRoutes,
+                  theme: ThemeData(
+                    scaffoldBackgroundColor: MainColors.surface2,
+                  ),
                   initialRoute: RoutePaths.splashScreen,
-                  locale: const Locale("ar"),
-                  supportedLocales: const [
-                    Locale("ar"),
-                    Locale('en'),
-                  ],
-                  localizationsDelegates: const [
-                    GlobalMaterialLocalizations.delegate,
-                    GlobalWidgetsLocalizations.delegate,
-                    GlobalCupertinoLocalizations.delegate,
-                  ],
-
-                  // localizationsDelegates:
-                  //     AppLocalizations.localizationsDelegates,
-                  // supportedLocales: AppLocalizations.supportedLocales,
+                  locale: Locale(state.locale),
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  localizationsDelegates:
+                      AppLocalizations.localizationsDelegates,
                   debugShowCheckedModeBanner: false,
-                  title: 'Flutter Demo',
-                  // home: Layout(),
+                  title: 'هدى للناس معلم',
                 );
               }
               return const SizedBox();

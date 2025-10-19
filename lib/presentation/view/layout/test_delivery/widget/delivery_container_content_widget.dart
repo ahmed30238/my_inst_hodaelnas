@@ -1,3 +1,4 @@
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -9,6 +10,7 @@ class DeliveryContainerContentWidget extends StatelessWidget {
   final String studentName;
   final String titleText;
   final String status;
+
   const DeliveryContainerContentWidget({
     super.key,
     required this.titleText,
@@ -18,15 +20,13 @@ class DeliveryContainerContentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Column(
         children: [
           16.ph,
-          TestAndDeliveryContentTitleLine(
-            status: status,
-            titleText: titleText,
-          ),
+          TestAndDeliveryContentTitleLine(status: status, titleText: titleText),
           12.ph,
           SizedBox(
             height: 60.h,
@@ -36,10 +36,10 @@ class DeliveryContainerContentWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
-                  "الطلاب",
+                  lang.students,
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 12,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
                 8.ph,
@@ -49,12 +49,10 @@ class DeliveryContainerContentWidget extends StatelessWidget {
                   child: Center(
                     child: Text(
                       studentName,
-                      style: MainTextStyle.boldTextStyle(
-                        fontSize: 14,
-                      ),
+                      style: MainTextStyle.boldTextStyle(fontSize: 14),
                     ),
                   ),
-                )
+                ),
               ],
             ),
           ),

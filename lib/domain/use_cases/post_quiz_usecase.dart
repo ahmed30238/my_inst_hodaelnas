@@ -6,7 +6,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/post_quiz_entities.dart';
 
 class PostQuizUsecase
-    extends BaseUsecase<PostQuizDataEntities, PostQuizParameters> {
+    extends BaseUseCase<PostQuizDataEntities, PostQuizParameters> {
   BaseRepository baseRepository;
   PostQuizUsecase({required this.baseRepository});
   @override

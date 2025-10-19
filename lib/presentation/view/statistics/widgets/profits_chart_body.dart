@@ -60,14 +60,14 @@ class ProfitsChartBody extends StatelessWidget {
                     series: <CartesianSeries>[
                       SplineAreaSeries<SplieChartData, String>(
                         gradient: LinearGradient(
-                          colors: [MainColors.blueTextColor, MainColors.white],
+                          colors: [MainColors.primary, MainColors.background],
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                         ),
                         dataSource: splineAreaChartData,
                         xValueMapper: (SplieChartData data, _) => data.x,
                         yValueMapper: (SplieChartData data, _) => data.y,
-                        color: MainColors.blueTextColor,
+                        color: MainColors.primary,
                       ),
                     ],
                   ),

@@ -49,6 +49,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   GetProgramUsersEntities? getProgramUsersEntities;
   GetProgramUsersUsecase getProgramUsersUsecase;
   bool getProgramUsersLoader = false;
+
   void getProgramUsers() async {
     getProgramUsersLoader = true;
     emit(GetProgramUsersLoadingState());
@@ -70,6 +71,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
 
   // State Variables
   int pageIndex = 0;
+
   // int difficultyRateIndex = 0;
   QuestionType questionType = QuestionType.text;
   QuestionDifficulityEnum questionDifficulityEnum =
@@ -104,23 +106,25 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   }
 
   // App Bar Management
-  List<CustomAppBar> appBars(BuildContext context) => [
-        CustomAppBar(
-          mainTitle: "إنشاء إختبار من البداية",
-          leadingText: "عودة",
-          leadingIcon: Icons.arrow_back_ios,
-          onLeadinTap: stepperIndex > 1
-              ? () => decrementStepperIndex()
-              : () => Navigator.pop(context),
-        ),
-        CustomAppBar(
-          mainTitle: "السؤال الأول",
-          leadingText: "إنشاء إختبار",
-          leadingCustomWidth: 105.w,
-          isCenterTitle: true,
-          onLeadinTap: () => animateToPage(0),
-        )
-      ];
+  List<CustomAppBar> appBars(BuildContext context) {
+    return [
+      CustomAppBar(
+        mainTitle: "إنشاء إختبار من البداية",
+        leadingText: "عودة",
+        leadingIcon: Icons.arrow_back_ios,
+        onLeadinTap: stepperIndex > 1
+            ? () => decrementStepperIndex()
+            : () => Navigator.pop(context),
+      ),
+      CustomAppBar(
+        mainTitle: "السؤال ${questionType.requestValue.length + 1}",
+        leadingText: "إنشاء إختبار",
+        leadingCustomWidth: 105.w,
+        isCenterTitle: true,
+        onLeadinTap: () => animateToPage(0),
+      ),
+    ];
+  }
 
   List<Widget> createTestScreenList = [
     const SizedBox(),
@@ -157,6 +161,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   }
 
   List<int> selectedUsersIds = [];
+
   void selectUser(int userId) {
     if (selectedUsersIds.contains(userId)) {
       log("removed user id => $userId");
@@ -172,6 +177,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   AssignUsersToQuizEntities? assignUsersToQuizEntities;
   AssignUsersToQuizUsecase assignUsersToQuizUsecase;
   bool assignUsersToQuizLoader = false;
+
   Future<void> assignUsersToQuiz(BuildContext context) async {
     assignUsersToQuizLoader = true;
     emit(GetProgramUsersLoadingState());
@@ -202,11 +208,13 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
           barrierDismissible: true,
         );
         Future.delayed(const Duration(seconds: 2), () {
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            RoutePaths.layoutPath,
-            (route) => false,
-          );
+          if (context.mounted) {
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              RoutePaths.layoutPath,
+              (route) => false,
+            );
+          }
         });
         assignUsersToQuizEntities = r;
         emit(GetProgramUsersSuccessState());
@@ -245,6 +253,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   }
 
   List<int> multiOptionsIndex = [];
+
   changeMultiOptionIndex(int index, {required int qIndex}) {
     multiOptionsIndex[qIndex] = index;
     emit(ChangeMultiOptionsIndexState());
@@ -282,48 +291,54 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     );
   }
 
-  List<QuestionOption> _getQuestionOptions(
-      {required String type, required int qIndex}) {
+  List<QuestionOption> _getQuestionOptions({
+    required String type,
+    required int qIndex,
+  }) {
     return switch (type) {
       "true_false" => // True/False
-        List.generate(
-          2,
-          (i) => QuestionOption(
-            optionStatus:
-                i == trueFalseOptionsIndex[qIndex] ? "correct" : "incorrect",
-            ar: QuestionContent(
-                title: trueFalseOptionsControllers[qIndex][i].text),
-            en: QuestionContent(
-                title: trueFalseOptionsControllers[qIndex][i].text),
+      List.generate(
+        2,
+        (i) => QuestionOption(
+          optionStatus: i == trueFalseOptionsIndex[qIndex]
+              ? "correct"
+              : "incorrect",
+          ar: QuestionContent(
+            title: trueFalseOptionsControllers[qIndex][i].text,
+          ),
+          en: QuestionContent(
+            title: trueFalseOptionsControllers[qIndex][i].text,
           ),
         ),
+      ),
       "text" => // Text
-        List.generate(
-          2,
-          (i) => QuestionOption(
-            optionStatus: "incorrect",
-            ar: QuestionContent(title: essayQuestionController[qIndex].text),
-            en: QuestionContent(title: essayQuestionController[qIndex].text),
+      List.generate(
+        2,
+        (i) => QuestionOption(
+          optionStatus: "incorrect",
+          ar: QuestionContent(title: essayQuestionController[qIndex].text),
+          en: QuestionContent(title: essayQuestionController[qIndex].text),
+        ),
+      ),
+      "multiple_choice" => List.generate(4, (i) {
+        return QuestionOption(
+          optionStatus: i == multiOptionsIndex[qIndex]
+              ? "correct"
+              : "incorrect",
+          ar: QuestionContent(
+            title: multipleChoicesControllers[qIndex][i].text,
           ),
-        ),
-      "multiple_choice" => List.generate(
-          4,
-          (i) {
-            return QuestionOption(
-              optionStatus:
-                  i == multiOptionsIndex[qIndex] ? "correct" : "incorrect",
-              ar: QuestionContent(
-                  title: multipleChoicesControllers[qIndex][i].text),
-              en: QuestionContent(
-                  title: multipleChoicesControllers[qIndex][i].text),
-            );
-          },
-        ),
-      _ => []
+          en: QuestionContent(
+            title: multipleChoicesControllers[qIndex][i].text,
+          ),
+        );
+      }),
+      _ => [],
     };
   }
 
   int stepperIndex = 1;
+
   void changeStepperIndex(int index) {
     stepperIndex = index;
     emit(ChangeStepperInexState());
@@ -353,7 +368,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   PostQuizWithNewQuestionEntities? postQuizWithNewQuestionEntities;
   PostQuizWithNewQuestionUsecase postQuizWithNewQuestionUsecase;
 
-//! في حالة ان عدد الاختيارات كان متغير مش ثابت 4 اختيارات
+  //! في حالة ان عدد الاختيارات كان متغير مش ثابت 4 اختيارات
   // List<int> multipleChoicesCount = [];
   // void incrementMultipleChoice(int counter) {
   //   multipleChoicesCount[counter]++;
@@ -378,9 +393,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
       questions: questions,
     );
     final result = await postQuizWithNewQuestionUsecase.call(
-      parameter: PostQuizWithNewQuestionParameters(
-        data: quizData,
-      ),
+      parameter: PostQuizWithNewQuestionParameters(data: quizData),
     );
 
     result.fold(

@@ -1,8 +1,8 @@
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 
 class TitleRowWidget extends StatelessWidget {
   const TitleRowWidget({
@@ -11,6 +11,7 @@ class TitleRowWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!; // إضافة متغير lang
     return SizedBox(
       height: 33.h,
       child: Padding(
@@ -22,10 +23,10 @@ class TitleRowWidget extends StatelessWidget {
               width: 120.w,
               child: Center(
                 child: Text(
-                  "إسم الطالب",
+                  lang.studentName, // استخدام المتغير lang
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 11,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ),
@@ -34,10 +35,10 @@ class TitleRowWidget extends StatelessWidget {
               width: 100.w,
               child: Center(
                 child: Text(
-                  "البرنامج",
+                  lang.program, // استخدام المتغير lang
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 11,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ),
@@ -46,10 +47,10 @@ class TitleRowWidget extends StatelessWidget {
               width: 100.w,
               child: Center(
                 child: Text(
-                  " الموعد القادم",
+                  lang.nextAppointment, // استخدام المتغير lang
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 11,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ),

@@ -1,17 +1,26 @@
 import 'package:eazifly/data/models/user/get_student_assignment_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-class GetStudentAssignmentEntities {
+import '../../data/models/details/get_user_reports_model.dart';
+
+class GetAssignmentsTapsEntity {
   @JsonKey(name: "data")
-  List<GetStudentAssignmentDatum>? data;
+  List<GetAssignmentsTapsDatum>? data;
   @JsonKey(name: "status")
   int? status;
   @JsonKey(name: "message")
   String? message;
-  GetStudentAssignmentEntities({
+  @JsonKey(name: "meta")
+  MetaModel? meta;
+  @JsonKey(name: "links")
+  LinksModel? links;
+
+  GetAssignmentsTapsEntity({
     this.data,
     this.status,
     this.message,
+    this.meta,
+    this.links,
   });
 }
 
@@ -25,7 +34,8 @@ class GetStudentAssignmentDatumEntities {
   @JsonKey(name: "deadline")
   DateTime? deadline;
   @JsonKey(name: "studen_assignment")
-  List<GetStudentAssignmentStudenAssignment>? studenAssignment;
+  List<GetAssignmentsTapsStudenAssignment>? studenAssignment;
+
   GetStudentAssignmentDatumEntities({
     this.id,
     this.title,
@@ -51,9 +61,10 @@ class GetStudentAssignmentStudenAssignmentEntities {
   @JsonKey(name: "voice_note")
   String? voiceNote;
   @JsonKey(name: "instructor_note")
-  dynamic instructorNote;
+  String? instructorNote;
   @JsonKey(name: "instructor_voice_note")
-  dynamic instructorVoiceNote;
+  String? instructorVoiceNote;
+
   GetStudentAssignmentStudenAssignmentEntities({
     this.id,
     this.status,

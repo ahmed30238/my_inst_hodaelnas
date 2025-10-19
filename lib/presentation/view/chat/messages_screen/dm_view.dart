@@ -19,12 +19,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/enums/message_status.dart';
+
 class DmView extends StatefulWidget {
   final String chatId;
-  const DmView({
-    super.key,
-    required this.chatId,
-  });
+
+  const DmView({super.key, required this.chatId});
 
   @override
   State<DmView> createState() => _DmViewState();
@@ -39,7 +39,7 @@ class _DmViewState extends State<DmView> {
     cubit = ChatsCubit.get(context);
     cubit.hasMore = true;
     cubit.getMessages(isInitial: true, chatId: widget.chatId);
-    cubit.initScorllController(widget.chatId);
+    cubit.initScrollController(widget.chatId);
     super.initState();
   }
 
@@ -56,7 +56,9 @@ class _DmViewState extends State<DmView> {
               isCenterTitle: true,
               mainTitle: "",
               leadingText: "الرسائل",
-              dmTitle: "${cubit.currentStudent?.name}",
+              dmTitle: cubit.currentStudent != null
+                  ? "${cubit.currentStudent?.name}"
+                  : "ادارة التطبيق",
               dmImageUrl: cubit.currentStudent?.image,
               leadingIcon: Icons.arrow_back_ios,
               onLeadinTap: () => Navigator.pop(context),
@@ -65,13 +67,13 @@ class _DmViewState extends State<DmView> {
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: IconsContainer(
                     width: 48.w,
-                    containerColor: MainColors.white,
+                    containerColor: MainColors.background,
                     iconWidget: SvgPicture.asset(
                       MyImages.verticalDots,
                       fit: BoxFit.scaleDown,
                     ),
                   ),
-                )
+                ),
               ],
             );
           },
@@ -82,10 +84,7 @@ class _DmViewState extends State<DmView> {
           Expanded(
             child: Column(
               children: [
-                Divider(
-                  thickness: 1,
-                  color: MainColors.lightGray,
-                ),
+                Divider(thickness: 1, color: MainColors.surfaceVariant),
                 40.ph,
                 Expanded(
                   child: BlocBuilder<ChatsCubit, ChatsState>(
@@ -104,7 +103,9 @@ class _DmViewState extends State<DmView> {
                               const SizedBox(height: 8),
                               ElevatedButton(
                                 onPressed: () => cubit.getMessages(
-                                    isInitial: true, chatId: widget.chatId),
+                                  isInitial: true,
+                                  chatId: widget.chatId,
+                                ),
                                 child: const Text("Retry"),
                               ),
                             ],
@@ -120,7 +121,7 @@ class _DmViewState extends State<DmView> {
                                 "لا يوجد رسائل",
                                 style: MainTextStyle.boldTextStyle(
                                   fontSize: 16,
-                                  color: MainColors.grayTextColors,
+                                  color: MainColors.onSurfaceSecondary,
                                 ),
                               ),
                             ],
@@ -140,7 +141,8 @@ class _DmViewState extends State<DmView> {
                             return Padding(
                               padding: EdgeInsets.all(8.0.r),
                               child: const Center(
-                                  child: CircularProgressIndicator()),
+                                child: CircularProgressIndicator(),
+                              ),
                             );
                           }
                           bool isLastElement = index == messages.length - 1;
@@ -164,8 +166,8 @@ class _DmViewState extends State<DmView> {
                                 // شوف لو في file path
                                 if (message.message.file != null &&
                                     message.message.file!.isNotEmpty) {
-                                  String filePath =
-                                      message.message.file!.toLowerCase();
+                                  String filePath = message.message.file!
+                                      .toLowerCase();
                                   if (filePath.endsWith('.jpg') ||
                                       filePath.endsWith('.png') ||
                                       filePath.endsWith('.jpeg')) {
@@ -183,24 +185,29 @@ class _DmViewState extends State<DmView> {
                             messageStatus: message.isSending
                                 ? MessageStatus.sending
                                 : message.isFailed
-                                    ? MessageStatus.failed
-                                    : MessageStatus.sent,
-                            isLastMesage: isLastElement,
+                                ? MessageStatus.failed
+                                : MessageStatus.sent,
+                            isLastMessage: isLastElement,
                             file: message.message.file ?? "",
                             messageModel: Message(
                               createdAt: message.message.createdAt == null
                                   ? formatMessageTime(
-                                      context, DateTime.now().toString())
-                                  : formatMessageTime(context,
-                                      message.message.createdAt.toString()),
+                                      context,
+                                      DateTime.now().toString(),
+                                    )
+                                  : formatMessageTime(
+                                      context,
+                                      message.message.createdAt.toString(),
+                                    ),
                               type: getMessageType(message.messageType ?? type),
                               content: message.message.message ?? "",
-                              isSender: message.message.senderType == "User",
+                              isSender:
+                                  message.message.senderType == "Instructor",
                             ),
                             messageSenderAvatar:
-                                message.message.senderType == "User"
-                                    ? loginData?.image ?? ""
-                                    : cubit.currentStudent?.image ?? "",
+                                message.message.senderType == "Instructor"
+                                ? loginData?.image ?? ""
+                                : cubit.currentStudent?.image ?? "",
                           );
                         },
                       );
@@ -231,30 +238,34 @@ String formatMessageTime(BuildContext context, String createdAt) {
     // إذا كان نفس اليوم، اعرض الوقت فقط
     if (difference.inDays == 0) {
       return DateFormat(
-              'hh:mm a', ApplanuageCubit.isArabic(context) ? "ar" : "en")
-          .format(localDateTime);
+        'hh:mm a',
+        AppLanguageCubit.isArabic(context) ? "ar" : "en",
+      ).format(localDateTime);
     }
     // إذا كان أمس
     else if (difference.inDays == 1) {
-      return 'أمس ${DateFormat('hh:mm a', ApplanuageCubit.isArabic(context) ? "ar" : "en").format(localDateTime)}';
+      return 'أمس ${DateFormat('hh:mm a', AppLanguageCubit.isArabic(context) ? "ar" : "en").format(localDateTime)}';
     }
     // إذا كان خلال الأسبوع الماضي
     else if (difference.inDays < 7) {
       return DateFormat(
-              'EEEE hh:mm a', ApplanuageCubit.isArabic(context) ? "ar" : "en")
-          .format(localDateTime);
+        'EEEE hh:mm a',
+        AppLanguageCubit.isArabic(context) ? "ar" : "en",
+      ).format(localDateTime);
     }
     // إذا كان أقدم من أسبوع
     else {
-      return DateFormat('dd/MM/yyyy hh:mm a',
-              ApplanuageCubit.isArabic(context) ? "ar" : "en")
-          .format(localDateTime);
+      return DateFormat(
+        'dd/MM/yyyy hh:mm a',
+        AppLanguageCubit.isArabic(context) ? "ar" : "en",
+      ).format(localDateTime);
     }
   } catch (e) {
     // في حالة حدوث خطأ، أرجع النص الأصلي
     return createdAt;
   }
 }
+
 MessageTypeEnum getMessageType(String type) {
   switch (type) {
     case "text":

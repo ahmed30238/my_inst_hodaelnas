@@ -37,11 +37,11 @@ class DetailsRowWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                   StudentTitle(
+                  StudentTitle(
                     image: image,
                     name: name,
                     age: age,
-                   ),
+                  ),
                   SizedBox(
                     width: 110.w,
                     child: Text(
@@ -49,7 +49,7 @@ class DetailsRowWidget extends StatelessWidget {
                       program,
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 14,
-                        color: MainColors.blackText,
+                        color: MainColors.onSecondary,
                       ),
                     ),
                   ),
@@ -61,7 +61,7 @@ class DetailsRowWidget extends StatelessWidget {
                       nextAppointment,
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 14,
-                        color: MainColors.blackText,
+                        color: MainColors.onSecondary,
                       ),
                     ),
                   ),

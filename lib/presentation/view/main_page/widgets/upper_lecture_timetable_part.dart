@@ -1,4 +1,6 @@
 import 'package:eazifly/core/component/custom_container_button.dart';
+import 'package:eazifly/core/enums/lecture_states_enum.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -6,29 +8,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class UpperLectureTimeTablePartItem extends StatelessWidget {
-  final int index;
   final String state;
   final String statusLabel;
   final String title;
   final VoidCallback onButtonTap;
 
   const UpperLectureTimeTablePartItem({
-    required this.index,
     required this.state,
     required this.title,
     required this.onButtonTap,
-    super.key, required this.statusLabel,
+    super.key,
+    required this.statusLabel,
   });
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Padding(
           padding: EdgeInsets.only(
-            top: state == "started" ? 8.h : 12.h,
+            top: state == LectureStatesEnum.started.requestValue ? 8.h : 12.h,
             right: 4.w,
           ),
           child: Column(
@@ -37,18 +39,16 @@ class UpperLectureTimeTablePartItem extends StatelessWidget {
               FittedBox(
                 child: Text(
                   title,
-                  style: MainTextStyle.boldTextStyle(
-                    fontSize: 12,
-                  ),
+                  style: MainTextStyle.boldTextStyle(fontSize: 12),
                 ),
               ),
               4.ph,
-              state == "started"
+              state == LectureStatesEnum.started.requestValue
                   ? Text(
-                      "إسم البرنامج",
+                      lang.program,
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 12,
-                        color: MainColors.grayTextColors,
+                        color: MainColors.onSurfaceSecondary,
                       ),
                     )
                   : const SizedBox(),
@@ -57,7 +57,6 @@ class UpperLectureTimeTablePartItem extends StatelessWidget {
         ),
         CustomContainerButton(
           onTap: onButtonTap,
-          index: index,
           state: state,
           statusLabel: statusLabel,
         ),

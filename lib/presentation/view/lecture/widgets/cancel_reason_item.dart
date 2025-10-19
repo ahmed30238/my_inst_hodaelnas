@@ -23,17 +23,17 @@ class CancelReasonItem extends StatelessWidget {
         height: 45.h,
         width: double.infinity,
         decoration: BoxDecoration(
-          color: isSelected ? MainColors.lightblue : MainColors.white,
+          color: isSelected ? MainColors.surface : MainColors.background,
           borderRadius: 8.cr,
           border: Border.all(
-            color: isSelected ? MainColors.blueTextColor : MainColors.lightGray,
+            color: isSelected ? MainColors.primary : MainColors.surfaceVariant,
           ),
         ),
         child: Text(
           reason,
           style: MainTextStyle.boldTextStyle(
             fontSize: 14,
-            color: isSelected ? MainColors.blueTextColor : MainColors.black,
+            color: isSelected ? MainColors.primary : MainColors.onPrimary,
           ),
         ),
       ),

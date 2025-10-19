@@ -30,7 +30,7 @@ class CalenderTimeTableItem extends StatelessWidget {
         width: 49.w,
         decoration: BoxDecoration(
           color:
-              isSelected ? MainColors.lightblue : MainColors.transparentColor,
+              isSelected ? MainColors.surface : MainColors.transparent,
           borderRadius: BorderRadius.circular(
             8.r,
           ),
@@ -43,8 +43,8 @@ class CalenderTimeTableItem extends StatelessWidget {
               style: GoogleFonts.tajawal().copyWith(
                 fontSize: 11,
                 color: isSelected
-                    ? MainColors.blueTextColor
-                    : MainColors.blackText,
+                    ? MainColors.primary
+                    : MainColors.onSecondary,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -54,8 +54,8 @@ class CalenderTimeTableItem extends StatelessWidget {
               style: GoogleFonts.tajawal().copyWith(
                 fontSize: 14,
                 color: isSelected
-                    ? MainColors.blueTextColor
-                    : MainColors.blackText,
+                    ? MainColors.primary
+                    : MainColors.onSecondary,
                 fontWeight: FontWeight.w700,
               ),
             ),

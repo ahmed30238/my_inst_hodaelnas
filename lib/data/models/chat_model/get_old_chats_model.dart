@@ -45,3 +45,26 @@ class GetOldChatsParticipantModel extends GetOldChatsParticipantEntities {
 
   Map<String, dynamic> toJson() => _$GetOldChatsParticipantModelToJson(this);
 }
+
+@JsonSerializable(explicitToJson: true)
+class GetOldChatsParticipantElementModel
+    extends GetOldChatsParticipantElementEntity {
+  GetOldChatsParticipantElementModel();
+
+  factory GetOldChatsParticipantElementModel.fromJson(
+      Map<String, dynamic> json,
+      ) => _$GetOldChatsParticipantElementModelFromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$GetOldChatsParticipantElementModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class GetOldChatsSenderModel extends GetOldChatsSenderEntity {
+  GetOldChatsSenderModel();
+
+  factory GetOldChatsSenderModel.fromJson(Map<String, dynamic> json) =>
+      _$GetOldChatsSenderModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GetOldChatsSenderModelToJson(this);
+}

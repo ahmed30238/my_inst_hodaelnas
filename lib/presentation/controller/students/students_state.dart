@@ -7,8 +7,11 @@ class InitControllerState extends StudentsState {}
 class ChangeTextColorState extends StudentsState {}
 
 class ChangeNextLectState extends StudentsState {}
+
 class GetSessionReportsLoadingState extends StudentsState {}
+
 class GetSessionReportsSuccessState extends StudentsState {}
+
 class GetSessionReportsErrorState extends StudentsState {
   final String errorMessage;
 
@@ -88,3 +91,31 @@ class MakeFeedBackReadErrorState extends StudentsState {
 class MakeFeedBackReadLoadingState extends StudentsState {}
 
 class FetchingDataState extends StudentsState {}
+
+class GetReportQuestionsLoadingState extends StudentsState {}
+
+class GetReportQuestionsErrorState extends StudentsState {
+  final String errorMessage;
+
+  GetReportQuestionsErrorState({required this.errorMessage});
+}
+
+class GetReportQuestionsSuccessState extends StudentsState {}
+
+class GetUserSessionsLoadMoreState extends StudentsState {}
+
+class GetMyStudentsLoadingMoreState extends StudentsState {}
+
+class ChangeStudentSearchType extends StudentsState {}
+
+class GetMyStudentsLoadingMoreErrorState extends StudentsState {
+  final String errorMessage;
+
+  GetMyStudentsLoadingMoreErrorState({required this.errorMessage});
+}
+
+class GetUserSessionsLoadMoreErrorState extends StudentsState {
+  final String errorMessage;
+
+  GetUserSessionsLoadMoreErrorState({required this.errorMessage});
+}

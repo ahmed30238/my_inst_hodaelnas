@@ -5,7 +5,7 @@ import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/update_session_assignment_entities.dart';
 
-class UpdateSessionAssignmentUsecase extends BaseUsecase<
+class UpdateSessionAssignmentUsecase extends BaseUseCase<
     UpdateSessionAssignmentEntities, UpdateSessionAssignmentParameters> {
   final BaseRepository baseRepository;
 

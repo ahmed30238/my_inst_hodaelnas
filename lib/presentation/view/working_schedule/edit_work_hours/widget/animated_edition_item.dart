@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:eazifly/core/enums/week_days_enum.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -31,6 +32,7 @@ class AnimatedEditionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!; // إضافة متغير lang
     var cubit = WorkingScheduleCubit.get(context);
     return Container(
       width: freeDay! ? 260.w : 343.w,
@@ -52,10 +54,10 @@ class AnimatedEditionItem extends StatelessWidget {
                     child: SizedBox(
                       width: 50.w,
                       child: Text(
-                        day ?? "",
+                        day ?? "", // يجب ترجمة هذه النصوص في WeekDaysEnum
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 15,
-                          color: MainColors.blackText,
+                          color: MainColors.onSecondary,
                         ),
                       ),
                     ),
@@ -63,67 +65,67 @@ class AnimatedEditionItem extends StatelessWidget {
                   15.pw,
                   !freeDay!
                       ? Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: List.generate(
-                            cubit.dayAppointmentList[dayIndex].length,
-                            (index) {
-                              final currentAppointment =
-                                  cubit.dayAppointmentList[dayIndex][index];
-                              return cubit.dayAppointmentList[dayIndex].map(
-                                (e) {
-                                  bool hasOverLap =
-                                      TimeSlotValidator.hasOverlap(
-                                    currentIndex: index,
-                                    existingAppointments:
-                                        cubit.dayAppointmentList[dayIndex],
-                                    newStartTime: e.startTime ?? "",
-                                    newEndTime: e.endTime ?? "",
-                                  );
-                                  cubit.updateOverLap(hasOverLap);
-                                  log(WeekDaysEnum
-                                      .values[dayIndex].requestValue);
-                                  return ScheduleRow(
-                                    overlapValidation: hasOverLap,
-                                    isValid: timeDiffValidation(
-                                        startTime:
-                                            currentAppointment.startTime ?? "",
-                                        endTime:
-                                            currentAppointment.endTime ?? ""),
-                                    index: index,
-                                    isditable: true,
-                                    startTime:
-                                        "${currentAppointment.startTime}",
-                                    endTime: currentAppointment.endTime,
-                                    onEndTimeTap: () {
-                                      onEndSlotTapped(
-                                        context: context,
-                                        cubit: cubit,
-                                        dayIndex: dayIndex,
-                                        index: index,
-                                      );
-                                    },
-                                    onStartTap: () {
-                                      onStartSlotTapped(
-                                        context: context,
-                                        cubit: cubit,
-                                        index: index,
-                                        dayIndex: dayIndex,
-                                      );
-                                    },
-                                    dayIndex: dayIndex,
-                                  );
-                                },
-                              ).toList()[index];
-                            },
-                          ),
-                        )
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: List.generate(
+                      cubit.dayAppointmentList[dayIndex].length,
+                          (index) {
+                        final currentAppointment =
+                        cubit.dayAppointmentList[dayIndex][index];
+                        return cubit.dayAppointmentList[dayIndex].map(
+                              (e) {
+                            bool hasOverLap =
+                            TimeSlotValidator.hasOverlap(
+                              currentIndex: index,
+                              existingAppointments:
+                              cubit.dayAppointmentList[dayIndex],
+                              newStartTime: e.startTime ?? "",
+                              newEndTime: e.endTime ?? "",
+                            );
+                            cubit.updateOverLap(hasOverLap);
+                            log(WeekDaysEnum
+                                .values[dayIndex].requestValue);
+                            return ScheduleRow(
+                              overlapValidation: hasOverLap,
+                              isValid: timeDiffValidation(
+                                  startTime:
+                                  currentAppointment.startTime ?? "",
+                                  endTime:
+                                  currentAppointment.endTime ?? ""),
+                              index: index,
+                              isEditable: true,
+                              startTime:
+                              "${currentAppointment.startTime}",
+                              endTime: currentAppointment.endTime,
+                              onEndTimeTap: () {
+                                onEndSlotTapped(
+                                  context: context,
+                                  cubit: cubit,
+                                  dayIndex: dayIndex,
+                                  index: index,
+                                );
+                              },
+                              onStartTap: () {
+                                onStartSlotTapped(
+                                  context: context,
+                                  cubit: cubit,
+                                  index: index,
+                                  dayIndex: dayIndex,
+                                );
+                              },
+                              dayIndex: dayIndex,
+                            );
+                          },
+                        ).toList()[index];
+                      },
+                    ),
+                  )
                       : Text(
-                          "لا يوجد مواعيد",
-                          style: MainTextStyle.boldTextStyle(
-                            fontSize: 14,
-                            color: MainColors.blueTextColor,
-                          ),
-                        ),
+                    lang.noDates,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 14,
+                      color: MainColors.primary,
+                    ),
+                  ),
                 ],
               ),
 
@@ -147,14 +149,14 @@ class AnimatedEditionItem extends StatelessWidget {
               //! copy icon
               !freeDay!
                   ? Padding(
-                      padding: EdgeInsets.only(top: 10.h),
-                      child: InkWell(
-                        onTap: () {},
-                        child: SvgPicture.asset(
-                          MyImages.copyDocument,
-                        ),
-                      ),
-                    )
+                padding: EdgeInsets.only(top: 10.h),
+                child: InkWell(
+                  onTap: () {},
+                  child: SvgPicture.asset(
+                    MyImages.copyDocument,
+                  ),
+                ),
+              )
                   : 0.pw,
             ],
           );

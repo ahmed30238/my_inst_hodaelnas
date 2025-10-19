@@ -12,10 +12,12 @@ import 'package:eazifly/presentation/view/lecture/widgets/student_change_item.da
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:eazifly/core/extensions/context.dart';
 
 class ShowUsersQuizAnswers extends StatefulWidget {
   final int quizId;
   final String quizTitle;
+
   const ShowUsersQuizAnswers({
     super.key,
     required this.quizId,
@@ -32,17 +34,19 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
   @override
   void initState() {
     cubit = context.read<TestsAndDeliveryCubit>();
+    cubit.changeCurrentStudentIndex(0);
     super.initState();
     cubit.getQuizUsersAnswer(quizId: widget.quizId);
-    cubit.getQuiz(quizId: widget.quizId);
+    cubit.getQuiz(quizId: widget.quizId,context: context);
   }
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     return Scaffold(
       appBar: CustomAppBar(
         mainTitle: widget.quizTitle,
-        leadingText: "عودة",
+        leadingText: lang.back,
         isCenterTitle: true,
         onLeadinTap: () => back(context),
       ),
@@ -54,9 +58,15 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
             builder: (context, state) {
               var data = cubit.quizUsersAnswerEntity?.data;
               if (data == null || data.isEmpty) {
-                return const Expanded(
+                return Expanded(
                   child: Center(
-                    child: Text('لا توجد إجابات متاحة'),
+                    child: Text(
+                      lang.noStudentsAvailable,
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 14,
+                        color: MainColors.primary,
+                      ),
+                    ),
                   ),
                 );
               }
@@ -82,7 +92,7 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
                           child: Align(
                             alignment: Alignment.centerRight,
                             child: Text(
-                              "الأسئلة والإجابات",
+                              lang.questionsAndAnswers,
                               style: MainTextStyle.boldTextStyle(fontSize: 14),
                             ),
                           ),
@@ -101,15 +111,24 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
                                 cubit.getQuizEntities?.data?.questions;
                             final studentAnswers = datum.answers;
 
-                            if (questions == null || questions.isEmpty) {
-                              return const Center(
-                                child: Text('لا توجد أسئلة متاحة'),
+                            if (studentAnswers == null ||
+                                studentAnswers.isEmpty) {
+                              return Expanded(
+                                child: Center(
+                                  child: Text(
+                                    lang.studentDidNotTakeExam,
+                                    style: MainTextStyle.boldTextStyle(
+                                      fontSize: 14,
+                                      color: MainColors.primary,
+                                    ),
+                                  ),
+                                ),
                               );
                             }
 
                             return Expanded(
                               child: QuizQuestionsList(
-                                questions: questions,
+                                questions: questions ?? [],
                                 studentAnswers: studentAnswers,
                               ),
                             );
@@ -153,7 +172,7 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
                 allStudentLength: data.length,
                 currentStudent: cubit.currentStudentIndex + 1,
                 studentName: data[cubit.currentStudentIndex].user?.name ?? "",
-                containerColor: MainColors.formFieldgrayfillColor,
+                containerColor: MainColors.surfaceContainerHighest,
               );
             },
           ),

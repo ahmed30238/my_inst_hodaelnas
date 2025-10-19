@@ -6,23 +6,35 @@ part of 'user_quizzes_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-GetUserQuizzesModel _$GetUserQuizzesModelFromJson(Map<String, dynamic> json) =>
-    GetUserQuizzesModel()
+GetQuizzesTapsModel _$GetQuizzesTapsModelFromJson(Map<String, dynamic> json) =>
+    GetQuizzesTapsModel()
       ..data = (json['data'] as List<dynamic>?)
-          ?.map((e) => DatumModel.fromJson(e as Map<String, dynamic>))
+          ?.map(
+            (e) => GetQuizzesTapsDatumModel.fromJson(e as Map<String, dynamic>),
+          )
           .toList()
       ..status = (json['status'] as num?)?.toInt()
-      ..message = json['message'] as String?;
+      ..message = json['message'] as String?
+      ..meta = json['meta'] == null
+          ? null
+          : MetaModel.fromJson(json['meta'] as Map<String, dynamic>)
+      ..links = json['links'] == null
+          ? null
+          : LinksModel.fromJson(json['links'] as Map<String, dynamic>);
 
-Map<String, dynamic> _$GetUserQuizzesModelToJson(
-        GetUserQuizzesModel instance) =>
-    <String, dynamic>{
-      'data': instance.data?.map((e) => e.toJson()).toList(),
-      'status': instance.status,
-      'message': instance.message,
-    };
+Map<String, dynamic> _$GetQuizzesTapsModelToJson(
+  GetQuizzesTapsModel instance,
+) => <String, dynamic>{
+  'data': instance.data?.map((e) => e.toJson()).toList(),
+  'status': instance.status,
+  'message': instance.message,
+  'meta': instance.meta?.toJson(),
+  'links': instance.links?.toJson(),
+};
 
-DatumModel _$DatumModelFromJson(Map<String, dynamic> json) => DatumModel()
+GetQuizzesTapsDatumModel _$GetQuizzesTapsDatumModelFromJson(
+  Map<String, dynamic> json,
+) => GetQuizzesTapsDatumModel()
   ..id = (json['id'] as num?)?.toInt()
   ..level = json['level'] as String?
   ..title = json['title'] as String?
@@ -33,71 +45,89 @@ DatumModel _$DatumModelFromJson(Map<String, dynamic> json) => DatumModel()
   ..programId = (json['program_id'] as num?)?.toInt()
   ..instructorId = (json['instructor_id'] as num?)?.toInt()
   ..questions = (json['questions'] as List<dynamic>?)
-      ?.map((e) => QuestionModel.fromJson(e as Map<String, dynamic>))
+      ?.map(
+        (e) => GetQuizzesTapsQuestionModel.fromJson(e as Map<String, dynamic>),
+      )
       .toList()
   ..userAnswer = json['user_answer'] == null
       ? null
-      : UserAnswerModel.fromJson(json['user_answer'] as Map<String, dynamic>);
+      : GetQuizzesTapsUserAnswerModel.fromJson(
+          json['user_answer'] as Map<String, dynamic>,
+        )
+  ..deadline = json['deadline'] == null
+      ? null
+      : DateTime.parse(json['deadline'] as String);
 
-Map<String, dynamic> _$DatumModelToJson(DatumModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'level': instance.level,
-      'title': instance.title,
-      'number_of_questions': instance.numberOfQuestions,
-      'created_at': instance.createdAt?.toIso8601String(),
-      'program_id': instance.programId,
-      'instructor_id': instance.instructorId,
-      'questions': instance.questions?.map((e) => e.toJson()).toList(),
-      'user_answer': instance.userAnswer?.toJson(),
-    };
+Map<String, dynamic> _$GetQuizzesTapsDatumModelToJson(
+  GetQuizzesTapsDatumModel instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'level': instance.level,
+  'title': instance.title,
+  'number_of_questions': instance.numberOfQuestions,
+  'created_at': instance.createdAt?.toIso8601String(),
+  'program_id': instance.programId,
+  'instructor_id': instance.instructorId,
+  'questions': instance.questions?.map((e) => e.toJson()).toList(),
+  'user_answer': instance.userAnswer?.toJson(),
+  'deadline': instance.deadline?.toIso8601String(),
+};
 
-QuestionModel _$QuestionModelFromJson(Map<String, dynamic> json) =>
-    QuestionModel()
-      ..id = (json['id'] as num?)?.toInt()
-      ..title = json['title'] as String?
-      ..type = json['type'] as String?
-      ..level = json['level'] as String?
-      ..mark = json['mark'] as String?
-      ..status = json['status'] as String?
-      ..options = (json['options'] as List<dynamic>?)
-          ?.map((e) => OptionModel.fromJson(e as Map<String, dynamic>))
-          .toList();
+GetQuizzesTapsQuestionModel _$GetQuizzesTapsQuestionModelFromJson(
+  Map<String, dynamic> json,
+) => GetQuizzesTapsQuestionModel()
+  ..id = (json['id'] as num?)?.toInt()
+  ..title = json['title'] as String?
+  ..type = json['type'] as String?
+  ..level = json['level'] as String?
+  ..mark = json['mark'] as String?
+  ..status = json['status'] as String?
+  ..options = (json['options'] as List<dynamic>?)
+      ?.map(
+        (e) => GetQuizzesTapsOptionModel.fromJson(e as Map<String, dynamic>),
+      )
+      .toList();
 
-Map<String, dynamic> _$QuestionModelToJson(QuestionModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'title': instance.title,
-      'type': instance.type,
-      'level': instance.level,
-      'mark': instance.mark,
-      'status': instance.status,
-      'options': instance.options?.map((e) => e.toJson()).toList(),
-    };
+Map<String, dynamic> _$GetQuizzesTapsQuestionModelToJson(
+  GetQuizzesTapsQuestionModel instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'type': instance.type,
+  'level': instance.level,
+  'mark': instance.mark,
+  'status': instance.status,
+  'options': instance.options?.map((e) => e.toJson()).toList(),
+};
 
-OptionModel _$OptionModelFromJson(Map<String, dynamic> json) => OptionModel()
+GetQuizzesTapsOptionModel _$GetQuizzesTapsOptionModelFromJson(
+  Map<String, dynamic> json,
+) => GetQuizzesTapsOptionModel()
   ..id = (json['id'] as num?)?.toInt()
   ..title = json['title'] as String?
   ..optionStatus = json['option_status'] as String?;
 
-Map<String, dynamic> _$OptionModelToJson(OptionModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'title': instance.title,
-      'option_status': instance.optionStatus,
-    };
+Map<String, dynamic> _$GetQuizzesTapsOptionModelToJson(
+  GetQuizzesTapsOptionModel instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'option_status': instance.optionStatus,
+};
 
-UserAnswerModel _$UserAnswerModelFromJson(Map<String, dynamic> json) =>
-    UserAnswerModel()
-      ..status = json['status'] as String?
-      ..totalMark = json['total_mark'] as String?
-      ..fullMark = json['full_mark'] as String?
-      ..questionAnswer = json['question_answer'] as List<dynamic>?;
+GetQuizzesTapsUserAnswerModel _$GetQuizzesTapsUserAnswerModelFromJson(
+  Map<String, dynamic> json,
+) => GetQuizzesTapsUserAnswerModel()
+  ..status = json['status'] as String?
+  ..totalMark = json['total_mark'] as String?
+  ..fullMark = json['full_mark'] as String?
+  ..questionAnswer = json['question_answer'] as List<dynamic>?;
 
-Map<String, dynamic> _$UserAnswerModelToJson(UserAnswerModel instance) =>
-    <String, dynamic>{
-      'status': instance.status,
-      'total_mark': instance.totalMark,
-      'full_mark': instance.fullMark,
-      'question_answer': instance.questionAnswer,
-    };
+Map<String, dynamic> _$GetQuizzesTapsUserAnswerModelToJson(
+  GetQuizzesTapsUserAnswerModel instance,
+) => <String, dynamic>{
+  'status': instance.status,
+  'total_mark': instance.totalMark,
+  'full_mark': instance.fullMark,
+  'question_answer': instance.questionAnswer,
+};

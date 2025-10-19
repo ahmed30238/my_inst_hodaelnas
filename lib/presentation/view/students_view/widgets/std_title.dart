@@ -39,7 +39,7 @@ class StudentTitle extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
-                    color: MainColors.blackText,
+                    color: MainColors.onSecondary,
                   ),
                 ),
                 4.ph,
@@ -47,7 +47,7 @@ class StudentTitle extends StatelessWidget {
                   age,
                   style: MainTextStyle.regularTextStyle(
                     fontSize: 12,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ],

@@ -7,43 +7,45 @@ part of 'show_user_profile_model.dart';
 // **************************************************************************
 
 ShowUserProfileModel _$ShowUserProfileModelFromJson(
-        Map<String, dynamic> json) =>
-    ShowUserProfileModel()
-      ..data = json['data'] == null
-          ? null
-          : UserProfileDataModel.fromJson(json['data'] as Map<String, dynamic>)
-      ..status = (json['status'] as num?)?.toInt()
-      ..message = json['message'] as String?;
+  Map<String, dynamic> json,
+) => ShowUserProfileModel()
+  ..data = json['data'] == null
+      ? null
+      : UserProfileDataModel.fromJson(json['data'] as Map<String, dynamic>)
+  ..status = (json['status'] as num?)?.toInt()
+  ..message = json['message'] as String?;
 
 Map<String, dynamic> _$ShowUserProfileModelToJson(
-        ShowUserProfileModel instance) =>
-    <String, dynamic>{
-      'data': instance.data?.toJson(),
-      'status': instance.status,
-      'message': instance.message,
-    };
+  ShowUserProfileModel instance,
+) => <String, dynamic>{
+  'data': instance.data?.toJson(),
+  'status': instance.status,
+  'message': instance.message,
+};
 
 UserProfileDataModel _$UserProfileDataModelFromJson(
-        Map<String, dynamic> json) =>
-    UserProfileDataModel()
-      ..user = json['user'] == null
-          ? null
-          : UserModel.fromJson(json['user'] as Map<String, dynamic>)
-      ..userReports = (json['user_reports'] as List<dynamic>?)
-          ?.map((e) => ShowUserProfileUserReportModel.fromJson(
-              e as Map<String, dynamic>))
-          .toList()
-      ..renewDate = json['renew_date'] == null
-          ? null
-          : DateTime.parse(json['renew_date'] as String);
+  Map<String, dynamic> json,
+) => UserProfileDataModel()
+  ..user = json['user'] == null
+      ? null
+      : UserModel.fromJson(json['user'] as Map<String, dynamic>)
+  ..userReports = (json['user_reports'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            ShowUserProfileUserReportModel.fromJson(e as Map<String, dynamic>),
+      )
+      .toList()
+  ..renewDate = json['renew_date'] == null
+      ? null
+      : DateTime.parse(json['renew_date'] as String);
 
 Map<String, dynamic> _$UserProfileDataModelToJson(
-        UserProfileDataModel instance) =>
-    <String, dynamic>{
-      'user': instance.user?.toJson(),
-      'user_reports': instance.userReports?.map((e) => e.toJson()).toList(),
-      'renew_date': instance.renewDate?.toIso8601String(),
-    };
+  UserProfileDataModel instance,
+) => <String, dynamic>{
+  'user': instance.user?.toJson(),
+  'user_reports': instance.userReports?.map((e) => e.toJson()).toList(),
+  'renew_date': instance.renewDate?.toIso8601String(),
+};
 
 UserModel _$UserModelFromJson(Map<String, dynamic> json) => UserModel()
   ..id = (json['id'] as num?)?.toInt()
@@ -66,23 +68,23 @@ UserModel _$UserModelFromJson(Map<String, dynamic> json) => UserModel()
   ..fcmToken = json['fcm_token'];
 
 Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
-      'id': instance.id,
-      'first_name': instance.firstName,
-      'last_name': instance.lastName,
-      'user_name': instance.userName,
-      'email': instance.email,
-      'phone': instance.phone,
-      'whats_app': instance.whatsApp,
-      'image': instance.image,
-      'gender': instance.gender,
-      'parent_name': instance.parentName,
-      'user_coupon': instance.userCoupon,
-      'bonus': instance.bonus,
-      'age': instance.age,
-      'feedback': instance.feedback?.map((e) => e.toJson()).toList(),
-      'token': instance.token,
-      'fcm_token': instance.fcmToken,
-    };
+  'id': instance.id,
+  'first_name': instance.firstName,
+  'last_name': instance.lastName,
+  'user_name': instance.userName,
+  'email': instance.email,
+  'phone': instance.phone,
+  'whats_app': instance.whatsApp,
+  'image': instance.image,
+  'gender': instance.gender,
+  'parent_name': instance.parentName,
+  'user_coupon': instance.userCoupon,
+  'bonus': instance.bonus,
+  'age': instance.age,
+  'feedback': instance.feedback?.map((e) => e.toJson()).toList(),
+  'token': instance.token,
+  'fcm_token': instance.fcmToken,
+};
 
 FeedbackModel _$FeedbackModelFromJson(Map<String, dynamic> json) =>
     FeedbackModel()
@@ -104,9 +106,9 @@ Map<String, dynamic> _$FeedbackModelToJson(FeedbackModel instance) =>
     };
 
 ShowUserProfileUserReportModel _$ShowUserProfileUserReportModelFromJson(
-        Map<String, dynamic> json) =>
-    ShowUserProfileUserReportModel();
+  Map<String, dynamic> json,
+) => ShowUserProfileUserReportModel();
 
 Map<String, dynamic> _$ShowUserProfileUserReportModelToJson(
-        ShowUserProfileUserReportModel instance) =>
-    <String, dynamic>{};
+  ShowUserProfileUserReportModel instance,
+) => <String, dynamic>{};

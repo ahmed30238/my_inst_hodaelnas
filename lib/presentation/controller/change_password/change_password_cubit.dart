@@ -32,7 +32,7 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
   }
 
   ChangePasswordEntity? changePasswordEntity;
-  ChangePasswordUsecase changePasswordUsecase;
+  ChangePasswordUseCase changePasswordUsecase;
   bool changePasswordoader = false;
   String? validateCurrentPassword(String? value) {
     if (value == null || value.isEmpty) {

@@ -4,22 +4,33 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 
-class GetSessionsUsingProgramIdUsecase extends BaseUsecase<
-    GetMySessionsEntity, GetSessionsUsingProgramIdParameters> {
+class GetSessionsUsingProgramIdUsecase
+    extends
+        BaseUseCase<GetMySessionsEntity, GetSessionsUsingProgramIdParameters> {
   final BaseRepository baseRepository;
 
   GetSessionsUsingProgramIdUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetMySessionsEntity>> call(
-      {required GetSessionsUsingProgramIdParameters parameter}) async {
+  Future<Either<Failure, GetMySessionsEntity>> call({
+    required GetSessionsUsingProgramIdParameters parameter,
+  }) async {
     return baseRepository.getSessionsUsingProgramId(
-        programId: parameter.programId);
+      programId: parameter.programId,
+      perPage: parameter.perPage,
+      currentPage: parameter.currentPage,
+    );
   }
 }
 
 class GetSessionsUsingProgramIdParameters {
   final int programId;
+  final int perPage;
+  final int currentPage;
 
-  GetSessionsUsingProgramIdParameters({required this.programId});
+  GetSessionsUsingProgramIdParameters({
+    required this.perPage,
+    required this.currentPage,
+    required this.programId,
+  });
 }

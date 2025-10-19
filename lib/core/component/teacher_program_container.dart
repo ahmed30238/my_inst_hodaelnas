@@ -44,27 +44,26 @@ class TeacherProgramContainer extends StatelessWidget {
         icon: MyImages.community,
       ),
     ];
-    var pogram = model?.data?[index];
+    var program = model?.data?[index];
     return InkWell(
       onTap: onTap,
       child: Material(
         elevation: elevation ?? 3.r,
         clipBehavior: Clip.antiAliasWithSaveLayer,
         borderRadius: BorderRadius.circular(16.r),
-        color: MainColors.white,
+        color: MainColors.background,
         child: Container(
           height: 146.h,
           width: width ?? 311.w,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16.r),
+            borderRadius: 16.cr,
             border: Border.all(
               width: 1.w,
-              color: MainColors.grayBorderColor,
+              color: MainColors.outline,
             ),
           ),
           child: Column(
             children: [
-              // 20.ph, //image top padding
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: SizedBox(
@@ -73,7 +72,7 @@ class TeacherProgramContainer extends StatelessWidget {
                     children: [
                       // 12.ph,
                       AvatarImage(
-                        imageUrl: pogram?.image,
+                        imageUrl: program?.image,
                         height: 32.h,
                         width: 48.w,
                       ),
@@ -81,7 +80,7 @@ class TeacherProgramContainer extends StatelessWidget {
                       Text(
                         model?.data?[index].title ?? "",
                         style: MainTextStyle.boldTextStyle(
-                          color: MainColors.blackText,
+                          color: MainColors.onSecondary,
                           fontSize: 14,
                         ),
                       ),
@@ -91,7 +90,7 @@ class TeacherProgramContainer extends StatelessWidget {
               ),
               Divider(
                 thickness: 1,
-                color: MainColors.lightGray,
+                color: MainColors.surfaceVariant,
               ),
               SizedBox(
                 height: 60.h,

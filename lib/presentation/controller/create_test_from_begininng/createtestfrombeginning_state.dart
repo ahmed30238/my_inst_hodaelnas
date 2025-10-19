@@ -5,8 +5,11 @@ class CreatetestfrombeginningInitial extends CreatetestfrombeginningState {}
 class ChangeIndexState extends CreatetestfrombeginningState {}
 
 class ChangeDifficultyRateIndexState extends CreatetestfrombeginningState {}
+
 class DecrementMultipleChoiceCountState extends CreatetestfrombeginningState {}
+
 class IncrementMultipleChoiceCountState extends CreatetestfrombeginningState {}
+
 class GetProgramUsersSuccessState extends CreatetestfrombeginningState {}
 
 class GetProgramUsersErrorState extends CreatetestfrombeginningState {
@@ -16,11 +19,13 @@ class GetProgramUsersErrorState extends CreatetestfrombeginningState {
 }
 
 class GetProgramUsersLoadingState extends CreatetestfrombeginningState {}
+
 class GetQuestionsErrorState extends CreatetestfrombeginningState {
   final String errorMessage;
 
   GetQuestionsErrorState({required this.errorMessage});
 }
+
 class SelectedUsersIdsState extends CreatetestfrombeginningState {}
 
 class CheckBoxValState extends CreatetestfrombeginningState {}
@@ -96,3 +101,5 @@ class PostQuizWithNewQuestionErrorState extends CreatetestfrombeginningState {
 
 class PostQuizWithNewQuestionLoadingState
     extends CreatetestfrombeginningState {}
+
+class ChangeQuestionIndex extends CreatetestfrombeginningState {}

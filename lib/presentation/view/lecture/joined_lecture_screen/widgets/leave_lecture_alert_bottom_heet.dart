@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
@@ -15,6 +16,8 @@ class LeaveLectureAlertBottomSheetDesign extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
+
     return Container(
       height: 175.h,
       width: double.infinity,
@@ -38,10 +41,10 @@ class LeaveLectureAlertBottomSheetDesign extends StatelessWidget {
                   MyImages.arrowDown,
                 ),
                 Text(
-                  "إنهاء المحاضرة",
+                  lang.endLecture,
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 18,
-                    color: MainColors.red,
+                    color: MainColors.onError,
                   ),
                 ),
                 const Spacer(),
@@ -55,19 +58,19 @@ class LeaveLectureAlertBottomSheetDesign extends StatelessWidget {
             ),
             8.ph,
             Text(
-              "هل تريد إنهاء المحاضرة ؟",
+              lang.doYouWantToEndLecture,
               style: MainTextStyle.mediumTextStyle(
                 fontSize: 14,
               ),
             ),
             23.ph,
             CustomElevatedButton(
-              text: "إنهاء المحاضرة",
+              text: lang.endLecture,
               width: double.infinity,
               radius: 16.r,
               height: 48.h,
-              textColor: MainColors.white,
-              color: MainColors.red,
+              textColor: MainColors.background,
+              color: MainColors.onError,
               onPressed: () {
                 Navigator.pushNamed(
                   context,

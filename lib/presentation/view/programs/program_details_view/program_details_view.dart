@@ -1,5 +1,6 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -13,10 +14,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProgramDetailsView extends StatefulWidget {
   final int programId;
-  const ProgramDetailsView({
-    super.key,
-    required this.programId,
-  });
+
+  const ProgramDetailsView({super.key, required this.programId});
 
   @override
   State<ProgramDetailsView> createState() => _ProgramDetailsViewState();
@@ -27,20 +26,38 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
   late ProgramDetailsCubit cubit;
 
   Future<void> fetch() async {
-    await cubit.getSessionsUsingProgramId(programId: widget.programId);
+    await cubit.getSessionsUsingProgramId(
+      programId: widget.programId,
+      context: context,
+    );
   }
 
   @override
   void initState() {
     cubit = ProgramDetailsCubit.get(context);
     cubit.initController(this, widget.programId);
-    cubit.getProgramDetails(programId: widget.programId);
+    cubit.getProgramDetails(programId: widget.programId, context: context);
     fetch();
+    cubit.programDetailsScrollController.addListener(_scrollListener);
+
     super.initState();
+  }
+
+  void _scrollListener() {
+    if (cubit.programDetailsScrollController.position.pixels >=
+        cubit.programDetailsScrollController.position.maxScrollExtent * 0.8) {
+      cubit.loadMoreSessions(context: context, programId: widget.programId);
+    }
+  }
+  @override
+  void dispose() {
+    cubit.programDetailsScrollController.removeListener(_scrollListener);
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
@@ -48,7 +65,7 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
           bloc: cubit,
           builder: (context, state) => CustomAppBar(
             mainTitle: cubit.getProgramDetailsEntities?.data?.title ?? "",
-            leadingText: "البرامج",
+            leadingText: lang.programs,
             isCenterTitle: true,
             leadingIcon: Icons.arrow_back_ios,
             onLeadinTap: () => Navigator.pop(context),
@@ -56,36 +73,30 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
         ),
       ),
       body: ListView(
+        controller: cubit.programDetailsScrollController,
         physics: const BouncingScrollPhysics(),
         children: [
           16.ph,
-          const StudentStats(
-            horizontalPadding: 0,
-          ),
+          const StudentStats(horizontalPadding: 0),
           16.ph,
-          ParticpatingStudentContainer(
-            programId: widget.programId,
-          ),
+          ParticpatingStudentContainer(programId: widget.programId),
           16.ph,
           BlocBuilder<ProgramDetailsCubit, ProgramDetailsState>(
             builder: (context, state) {
               return CustomTabBar(
                 controller: cubit.controller,
-                tabs: List.generate(
-                  cubit.tabs.length,
-                  (index) {
-                    bool isSelected = index == cubit.controller.index;
-                    return Text(
-                      cubit.tabs[index],
-                      style: MainTextStyle.boldTextStyle(
-                        fontSize: 12,
-                        color: isSelected
-                            ? MainColors.blueTextColor
-                            : MainColors.grayTextColors,
-                      ),
-                    );
-                  },
-                ),
+                tabs: List.generate(cubit.tabs(context).length, (index) {
+                  bool isSelected = index == cubit.controller.index;
+                  return Text(
+                    cubit.tabs(context)[index],
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 12,
+                      color: isSelected
+                          ? MainColors.primary
+                          : MainColors.onSurfaceSecondary,
+                    ),
+                  );
+                }),
               );
             },
           ),
@@ -108,6 +119,3 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
     );
   }
 }
-// void fsdfs9(){ 
-//   LectureTimeTableLoaderContainer()
-// }

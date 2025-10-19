@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/post_feedback_entities.dart';
 
 class PostUserFeedbackUsecase
-    extends BaseUsecase<PostFeedbackEntities, PostUserFeedbackParameters> {
+    extends BaseUseCase<PostFeedbackEntities, PostUserFeedbackParameters> {
   BaseRepository baseRepository;
   PostUserFeedbackUsecase({required this.baseRepository});
 

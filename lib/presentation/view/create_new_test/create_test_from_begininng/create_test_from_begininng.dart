@@ -7,6 +7,7 @@ import 'package:eazifly/presentation/view/create_new_test/create_test_from_begin
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_qbank/widgets/custom_stepper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CreateTestFromBegininng extends StatefulWidget {
   const CreateTestFromBegininng({
@@ -23,6 +24,7 @@ class _CreateTestFromBegininngState extends State<CreateTestFromBegininng> {
   void initState() {
     ProgramsCubit.get(context).getPrograms(
       isFilter: false,
+      context: context
     );
     super.initState();
   }
@@ -32,7 +34,7 @@ class _CreateTestFromBegininngState extends State<CreateTestFromBegininng> {
     var cubit = CreateTestFromBeginningCubit.get(context);
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(kToolbarHeight),
+        preferredSize: Size.fromHeight(kToolbarHeight.h),
         child: BlocBuilder<CreateTestFromBeginningCubit,
             CreatetestfrombeginningState>(
           builder: (context, state) => cubit.appBars(context)[cubit.pageIndex],

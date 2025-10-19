@@ -34,7 +34,7 @@ class _LayoutState extends State<Layout> {
       builder: (context, state) {
         var cubit = LayoutCubit.get(context);
         return Scaffold(
-          backgroundColor: MainColors.white,
+          backgroundColor: MainColors.background,
           bottomNavigationBar: AppBottomNavBar(cubit: cubit),
           drawer: const CustomDrawer(),
           appBar: cubit.index == 0
@@ -68,10 +68,11 @@ class _LayoutState extends State<Layout> {
                       bool allNotificationsRead = homeNotificationCubit.isRead
                           .every((element) => element);
                       return MainAppBar(
+                        leadingCustomWidth: 300.w,
                         rightNoification: false,
                         isCentered: false,
                         // showBadge: ,
-                        leadingTitle: appBarModel[cubit.index].mainTitle,
+                        leadingTitle: appBarModel(context)[cubit.index].mainTitle,
                         customactions: [
                           9.pw,
                           InkWell(
@@ -81,6 +82,9 @@ class _LayoutState extends State<Layout> {
                                 const Duration(milliseconds: 100),
                                 () {
                                   if (cubit.index == 2) {
+                                    if (!context.mounted) {
+                                      return;
+                                    }
                                     Navigator.pushNamed(
                                       context,
                                       RoutePaths.chatsViewPath,

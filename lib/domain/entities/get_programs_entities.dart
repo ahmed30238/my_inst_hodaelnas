@@ -30,7 +30,7 @@ class GetProgramsDatumEntity {
   @JsonKey(name: "duration", fromJson: customInt)
   int? duration;
   @JsonKey(name: "specialization_id")
-  String? specializationId;
+  List<int>? specializationId;
   @JsonKey(name: "renew")
   dynamic renew;
   @JsonKey(name: "session_type")

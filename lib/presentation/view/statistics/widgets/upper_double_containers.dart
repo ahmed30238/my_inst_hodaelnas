@@ -23,9 +23,9 @@ class UpperDoubleContainerRow extends StatelessWidget {
               height: 88.h,
               decoration: BoxDecoration(
                 borderRadius: 8.cr,
-                color: MainColors.veryLightGrayFormField,
+                color: MainColors.inputFill,
                 border: Border.all(
-                  color: MainColors.grayBorderColor,
+                  color: MainColors.outline,
                 ),
               ),
               child: Column(
@@ -38,7 +38,7 @@ class UpperDoubleContainerRow extends StatelessWidget {
                   IconTextRow(
                     icon: MyImages.fallingArrow,
                     text: "244",
-                    iconColor: MainColors.red,
+                    iconColor: MainColors.onError,
                     textStyle: MainTextStyle.boldTextStyle(
                       fontSize: 18,
                     ),
@@ -54,9 +54,9 @@ class UpperDoubleContainerRow extends StatelessWidget {
               height: 88.h,
               decoration: BoxDecoration(
                 borderRadius: 8.cr,
-                color: MainColors.veryLightGrayFormField,
+                color: MainColors.inputFill,
                 border: Border.all(
-                  color: MainColors.grayBorderColor,
+                  color: MainColors.outline,
                 ),
               ),
               child: Column(
@@ -64,13 +64,13 @@ class UpperDoubleContainerRow extends StatelessWidget {
                   IconTextRow(
                     icon: MyImages.broadcasting,
                     text: "إجمالي عدد اللقاءات",
-                    iconColor: MainColors.red,
+                    iconColor: MainColors.onError,
                   ),
                   10.ph,
                   IconTextRow(
                     icon: MyImages.risingArrow,
                     text: "244",
-                    iconColor: MainColors.greenTeal,
+                    iconColor: MainColors.success,
                     textStyle: MainTextStyle.boldTextStyle(
                       fontSize: 18,
                     ),

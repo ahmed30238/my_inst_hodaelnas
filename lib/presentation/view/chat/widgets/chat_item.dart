@@ -63,7 +63,7 @@ class ChatItem extends StatelessWidget {
                                   Text(
                                     name,
                                     style: MainTextStyle.boldTextStyle(
-                                      color: MainColors.blackText,
+                                      color: MainColors.onSecondary,
                                       fontSize: 15,
                                     ),
                                   ),
@@ -71,7 +71,7 @@ class ChatItem extends StatelessWidget {
                                     time,
                                     textAlign: TextAlign.right,
                                     style: MainTextStyle.regularTextStyle(
-                                      color: MainColors.grayTextColors,
+                                      color: MainColors.onSurfaceSecondary,
                                       fontSize: 12,
                                     ),
                                   )
@@ -82,7 +82,7 @@ class ChatItem extends StatelessWidget {
                                 child: Text(
                                   lastMessageContent,
                                   style: MainTextStyle.regularTextStyle(
-                                    color: MainColors.grayTextColors,
+                                    color: MainColors.onSurfaceSecondary,
                                     fontSize: 12,
                                   ),
                                 ),
@@ -93,7 +93,7 @@ class ChatItem extends StatelessWidget {
                       : Text(
                           name,
                           style: MainTextStyle.boldTextStyle(
-                            color: MainColors.blackText,
+                            color: MainColors.onSecondary,
                             fontSize: 15,
                           ),
                         ),

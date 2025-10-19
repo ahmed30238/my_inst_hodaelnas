@@ -10,6 +10,8 @@ import 'package:eazifly/core/network/networkcall.dart';
 import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
 import 'package:eazifly/data/models/auth/change_password_model.dart';
 import 'package:eazifly/data/models/auth/login_model.dart';
+import 'package:eazifly/data/models/auth/login_tojson.dart';
+import 'package:eazifly/data/models/auth/show_instructor_profile_model.dart';
 import 'package:eazifly/data/models/auth/update_fcm_token_model.dart';
 import 'package:eazifly/data/models/auth/update_profile_model.dart';
 import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
@@ -26,15 +28,13 @@ import 'package:eazifly/data/models/destroy_availibilty_time_model.dart';
 import 'package:eazifly/data/models/details/get_cancelation_requests_model.dart';
 import 'package:eazifly/data/models/details/get_program_users_model.dart';
 import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
-import 'package:eazifly/data/models/details/get_session_assignments_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
-import 'package:eazifly/data/models/details/get_session_reports_model.dart';
 import 'package:eazifly/data/models/details/get_user_reports_model.dart';
+import 'package:eazifly/data/models/games/get_games_model.dart';
 import 'package:eazifly/data/models/get_availability_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_tojson.dart';
-import 'package:eazifly/data/models/home/edit/program_tabs/get_program_quizzes_model.dart';
 import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_quiz_model.dart';
@@ -43,7 +43,10 @@ import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_m
 import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.dart';
 import 'package:eazifly/data/models/home/get_user_session/get_user_session.dart';
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
+import 'package:eazifly/data/models/hosts/add_instructor_new_host_tojson.dart';
+import 'package:eazifly/data/models/hosts/show_all_hosts_model.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
+import 'package:eazifly/data/models/instructor_max_gender_age/update_instructor_max_gender_age_to_json.dart';
 import 'package:eazifly/data/models/notification/get_latest_notification_model.dart';
 import 'package:eazifly/data/models/notification/read_notification_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_favourite_payment_method_model.dart';
@@ -63,6 +66,7 @@ import 'package:eazifly/data/models/quiz/qustion/get_questions.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/quiz/qustion/update_question_model.dart';
 import 'package:eazifly/data/models/quiz/regenerate_quiz_model.dart';
+import 'package:eazifly/data/models/sessions/add_meeting_session_content_to_json.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/get_assignment_details.dart';
@@ -72,6 +76,7 @@ import 'package:eazifly/data/models/sessions/assignment/store_assignment.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/update_assignment.dart';
 import 'package:eazifly/data/models/sessions/get_cancel_reasons.dart';
+import 'package:eazifly/data/models/sessions/get_session_content_using_session_id_model.dart';
 import 'package:eazifly/data/models/sessions/reports/get_report_questions_model.dart';
 import 'package:eazifly/data/models/sessions/reports/post_report_tojson.dart';
 import 'package:eazifly/data/models/sessions/reports/post_session_report_model.dart';
@@ -83,240 +88,397 @@ import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/pos
 import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/user_feedback_model.dart';
 import 'package:eazifly/data/models/user/get_student_assignment_model.dart';
 import 'package:eazifly/data/models/user/user_quizzes_model.dart';
+import '../../core/no_return_data_model/no_return_data_model.dart';
+import '../models/hosts/add_instructor_new_host_model.dart';
+import '../models/instructor_max_gender_age/get_instructor_max_gender_age_model.dart';
+import '../models/show_report_questions_model.dart';
 
 abstract class BaseRemoteDataSource {
-  Future<LoginModel> login(String email, String password);
-  Future<GetMySessionsModel> getMySesions(
-      {String? date, required int perPage, required int currentPage});
-  Future<GetMyStudentsModel> getMyStudents();
+  Future<LoginModel> login({required LoginToJson data});
+
+  Future<GetMySessionsModel> getMySessions({
+    String? date,
+    required int perPage,
+    required int currentPage,
+  });
+
+  Future<GetMyStudentsModel> getMyStudents({
+    required int currentPage,
+    required int perPage,
+    String? name,
+    String? phone,
+  });
+
   Future<GetProgramsModel> getPrograms({required bool isFilter, String? title});
+
   Future<GetProgramDetailsModel> getProgramDetails({required int programId});
+
   Future<ShowUserProfileModel> showUserProfile({
     required int userId,
     required int programId,
   });
-  Future<GetQuestionsModel> getQuestions({
-    required int questionId,
-  });
+
+  Future<GetQuestionsModel> getQuestions({required int questionId});
+
   Future<GetProgramQuestionsModel> getProgramQuestions({
     required int programId,
   });
-  Future<PostQuestionModel> postQuestions({
-    required QuestionDataToJson data,
-  });
+
+  Future<PostQuestionModel> postQuestions({required QuestionDataToJson data});
+
   Future<UpdateQuestionsModel> updateQuestions({
     required QuestionDataToJson data,
     required int questionId,
   });
+
   Future<ChangeQuestionStatusModel> changeQuestionStatus({
     required String status,
     required int questionId,
   });
-  Future<GetUserFeedbackModel> getUserFeedback({
-    required int userId,
-  });
+
+  Future<GetUserFeedbackModel> getUserFeedback({required int userId});
+
   Future<PostFeedbackModel> postFeedback({
     required int userId,
     required String feedback,
   });
-  Future<DeleteFeedBackModel> deleteFeedback({
-    required int feedbackId,
-  });
-  Future<PostQuizDataModel> postQuiz({
-    required PostQuizDataToJson data,
-  });
-  Future<RegenerateQuizModel> regenerateQuiz({
-    required int quizId,
-  });
-  Future<GetUserAssignmentModel> getUserAssignemt();
+
+  Future<DeleteFeedBackModel> deleteFeedback({required int feedbackId});
+
+  Future<PostQuizDataModel> postQuiz({required PostQuizDataToJson data});
+
+  Future<RegenerateQuizModel> regenerateQuiz({required int quizId});
+
+  Future<GetUserAssignmentModel> getUserAssignment();
+
   Future<GetCancelSessionReasonModel> getCancelSessionReason();
-  Future<GetSessionAssignmentModel> getSessionAssignemt(
-      {required int sessionId});
+
+  Future<GetSessionAssignmentModel> getSessionAssignemt({
+    required int sessionId,
+  });
+
   Future<CorrectUserAssignmentModel> correctUserAssignemnt({
     required int assignmentId,
     required CorrectUserAssignmentTojson data,
   });
+
   Future<PostSessionAssignmentModel> postSessionAssignment({
     required PostSessionAssignmentTojson data,
   });
+
   Future<UpdateSessionAssignmentModel> updateSessionAssignment({
     required int assignmentId,
     required PostSessionAssignmentTojson data,
   });
-  Future<PostCancelSessionModel> postCancelSession(
-      {required PostCancelSessionToJson data});
+
+  Future<PostCancelSessionModel> postCancelSession({
+    required PostCancelSessionToJson data,
+  });
+
   Future<GetUserSessionModel> getUserSessions({
     required int programId,
     required int userId,
+    required int perPage,
+    required int currentPage,
   });
+
   Future<GetHomeQuizzesModel> getHomeQuizzes({
     required int currentPage,
     required int perPage,
   });
-  Future<GetSessionUsingProgramIdModel> getSessionsUsingProgramId(
-      {required int programId});
-  Future<GetProgramQuizzesUsingProgramIdModel> getQuizzesUsingProgramId(
-      {required int programId});
-  Future<GetQuizModel> getQuiz({required int quizId});
-  Future<GetUserQuizzesModel> getUserQuizzes(
-      {required int programId, required int userId});
-  Future<GetStudentAssignmentModel> getStudentAssignment(
-      {required int programId, required int userId});
-  Future<DestroyAvailabilityTimeModel> destroyAvailabilityTime(
-      {required int timeSlotId});
-  Future<InstructorAvailabilityModel> instructorAvailabilityTime(
-      {required PostAvailabilityTimeDataToJson data});
-  Future<GetMyRequestsModel> getMyRequests();
-  Future<PostWithdrawRequestModel> postWithdrawRequest(
-      {required PostWithdrawRequestToJson data});
-  Future<MakeFeedbackReadModel> makeFeedBackRead({
-    required int feedbackId,
+
+  Future<GetSessionUsingProgramIdModel> getSessionsUsingProgramId({
+    required int programId,
+    required int perPage,
+    required int currentPage,
   });
-  Future<ChangeSessionStatusModel> changeSessionStatus(
-      {required ChangeSessionStatusToJson data});
+
+  Future<GetQuizzesTapsModel> getQuizzesUsingProgramId({
+    required int programId,
+  });
+
+  Future<GetQuizModel> getQuiz({required int quizId});
+
+  Future<GetQuizzesTapsModel> getUserQuizzes({
+    required int programId,
+    required int userId,
+  });
+
+  Future<GetAssignmentsTapsModel> getStudentAssignment({
+    required int programId,
+    required int userId,
+  });
+
+  Future<DestroyAvailabilityTimeModel> destroyAvailabilityTime({
+    required int timeSlotId,
+  });
+
+  Future<InstructorAvailabilityModel> instructorAvailabilityTime({
+    required PostAvailabilityTimeDataToJson data,
+  });
+
+  Future<GetMyRequestsModel> getMyRequests();
+
+  Future<PostWithdrawRequestModel> postWithdrawRequest({
+    required PostWithdrawRequestToJson data,
+  });
+
+  Future<MakeFeedbackReadModel> makeFeedBackRead({required int feedbackId});
+
+  // Future<ChangeSessionStatusModel> changeSessionStatus({
+  //   required ChangeSessionStatusToJson data,
+  // });
+
+  Future<ChangeSessionStatusModel> changeSessionStatusToStarted({
+    required ChangeSessionStatusToJson data,
+  });
+
+  Future<ChangeSessionStatusModel> changeSessionStatusToEnded({
+    required ChangeSessionStatusToJson data,
+  });
+
+  Future<ChangeSessionStatusModel> changeSessionStatusToMissed({
+    required ChangeSessionStatusToJson data,
+  });
+
   Future<GetAvailabilityModel> getAvailability();
-  Future<AssignPaymentMethodModel> assignPaymentMethod(
-      {required AssignPaymentMethodTojson data});
+
+  Future<AssignPaymentMethodModel> assignPaymentMethod({
+    required AssignPaymentMethodTojson data,
+  });
+
   Future<UpdateFcmTokenModel> updateFcmToken({required String fcmToken});
-  Future<CreateQuizWithNewQuestionModel> postQuizWithNewQuestion(
-      {required PostQuizWithNewQuestionTojson data});
-  Future<GetAssignmentDetailsModel> getAssignmentDetails(
-      {required int assignmentId});
-  Future<GetLatestNotificationModel> getLatestNotification(
-      {required int offset, required String type});
+
+  Future<CreateQuizWithNewQuestionModel> postQuizWithNewQuestion({
+    required PostQuizWithNewQuestionTojson data,
+  });
+
+  Future<GetAssignmentDetailsModel> getAssignmentDetails({
+    required int assignmentId,
+  });
+
+  Future<GetLatestNotificationModel> getLatestNotification({
+    required int offset,
+    required String type,
+  });
+
   Future<GetInstructorPaymentMethodModel> getAvailablePaymentMethod();
+
   Future<GetAssignedPaymentMethodsModel> getAssignedPaymentMethods();
+
   Future<ReadNotificationModel> readNotification({required int notificationId});
+
   Future<GetMessagesModel> getMessages({
     required int chatId,
     required int offset,
   });
-  Future<GetProgramUsersModel> getProgramUsers({
-    required int programId,
-  });
+
+  Future<GetProgramUsersModel> getProgramUsers({required int programId});
+
   Future<AssignUserToQuizModel> assignUsersToQuiz({
     required AssignUsersToQuizToJson data,
   });
-  Future<GetSessionDetailsModel> getSessionDetails({
-    required int sessionId,
-  });
-  Future<SendMessagesModel> sendMessages({
-    required SendMessagesTojson data,
-  });
+
+  Future<GetSessionDetailsModel> getSessionDetails({required int sessionId});
+
+  Future<SendMessagesModel> sendMessages({required SendMessagesTojson data});
+
   Future<GetOldChatsModel> getOldChats({
     required String type,
+    required String chatType,
   });
+
   Future<ChangePasswordModel> changePassword({
     required ChangePasswordTojson data,
   });
-  Future<UpdateProfileModel> updateProfile({
-    required UpdateProfileTojson data,
-  });
+
+  Future<UpdateProfileModel> updateProfile({required UpdateProfileTojson data});
+
   Future<GetRequestToCancelSessionsModel> getRequestToCancelSession();
-  Future<GetSessionAssignmentsModel> getSessionAssignments(
-      {required int sessionId});
-  Future<GetReportQuestionsModel> getReportQuestions();
-  Future<PostSessionReportModel> postSessionReport(
-      {required ReportDataToJson data});
-  Future<GetSessionReportsModel> getSessionReports({required int sessionId});
-  Future<GetUserReportsModel> getUserReports({required int userId});
+
+  Future<GetAssignmentsTapsModel> getSessionAssignments({
+    required int sessionId,
+  });
+
+  Future<GetReportQuestionsModel> getReportQuestions({
+    required int perPage,
+    required int currentPage,
+  });
+
+  Future<PostSessionReportModel> postSessionReport({
+    required ReportDataToJson data,
+  });
+
+  Future<GetReportsTapsModel> getSessionReports({required int sessionId});
+
+  Future<GetReportsTapsModel> getUserReports({required int userId});
+
   Future<CheckChatModel> checkChat({required CheckChatTojson data});
+
   Future<GetCancelationRequestsModel> getCancelationRequests();
+
   Future<GetQuizUsersAnswersModel> getQuizUsersAnswer({required int quizId});
-  Future<AssignFavouritePaymentMethodModel> assignFavouritePaymentethod(
-      {required int paymentMethodId});
-  Future<DeleteAssignedPaymentMethodModel> deleteAssigedPaymentMethod(
-      {required int paymentMethodId});
+
+  Future<AssignFavouritePaymentMethodModel> assignFavouritePaymentethod({
+    required int paymentMethodId,
+  });
+
+  Future<DeleteAssignedPaymentMethodModel> deleteAssigedPaymentMethod({
+    required int paymentMethodId,
+  });
+
+  Future<ShowAllHostsModel> showAllHosts();
+
+  Future<GetInstructorMaxGenderAgeModel> getInstructorMaxGenderAge({
+    required int instructorId,
+  });
+
+  Future<GetInstructorMaxGenderAgeModel> updateInstructorMaxGenderAge({
+    required UpdateInstructorMaxGenderAgeToJson data,
+  });
+
+  Future<ShowInstructorProfileModel> showInstructorProfile({
+    required int instructorId,
+  });
+
+  Future<AddInstructorNewHostModel> addInstructorNewHost({
+    required AddInstructorNewHostToJson data,
+  });
+
+  Future<GetSessionContentUsingSessionIdModel> getSessionContentUsingSessionId({
+    required int sessionId,
+  });
+
+  Future<NoReturnDataModel> addSessionContentAfterSession({
+    required AddMeetingSessionContentAfterSessionToJson data,
+  });
+
+  Future<ShowReportQuestionsModel> showReportQuestions({
+    required String reportMakerType,
+    required String reportForType,
+    required int reportMakerId,
+    required int reportForId,
+    required int meetingSessionId,
+  });
+
+  Future<GetGamesModel> getGames({
+    required int perPage,
+    required int currentPage,
+    required int programId,
+  });
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
   @override
-  Future<LoginModel> login(String email, String password) async {
+  Future<LoginModel> login({required LoginToJson data}) async {
     var response = await NetworkCall().post(
-        path: EndPoints.login,
-        data: FormData.fromMap({
-          "phone": email,
-          "password": password,
-        }));
-    log("$response $email $password");
+      path: EndPoints.login,
+      data: FormData.fromMap(data.toJson()),
+    );
+    log("$response ${data.loginCredential?.value} ${data.password}");
     if (response?.statusCode == 200) {
       return LoginModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
-  @override
-  Future<ChangeSessionStatusModel> changeSessionStatus(
-      {required ChangeSessionStatusToJson data}) async {
-    var response = await NetworkCall()
-        .post(path: EndPoints.changeSessionStatus, data: data.toJson());
-    if (response?.statusCode == 200) {
-      return ChangeSessionStatusModel.fromJson(response?.data);
-    } else {
-      throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
-      );
-    }
-  }
+  // @override
+  // Future<ChangeSessionStatusModel> changeSessionStatus({
+  //   required ChangeSessionStatusToJson data,
+  // }) async {
+  //   var response = await NetworkCall().post(
+  //     path: EndPoints.changeSessionStatus,
+  //     data: data.toJson(),
+  //   );
+  //   if (response?.statusCode == 200) {
+  //     return ChangeSessionStatusModel.fromJson(response?.data);
+  //   } else {
+  //     throw ServerException(
+  //       errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+  //     );
+  //   }
+  // }
 
   @override
-  Future<GetMySessionsModel> getMySesions(
-      {String? date, required int perPage, required int currentPage}) async {
+  Future<GetMySessionsModel> getMySessions({
+    String? date,
+    required int perPage,
+    required int currentPage,
+  }) async {
     var response = await NetworkCall().get(
-      path: date == null
-          ? EndPoints.getMySesionsEndPoints(
-              currentPage: currentPage, perPage: perPage)
-          : EndPoints.getMySesionsByDateEndPoints(date: date),
+      path: EndPoints.getMySessionsEndPoints(
+        currentPage: currentPage,
+        perPage: perPage,
+        date: date,
+      ),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetMySessionsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetMyStudentsModel> getMyStudents() async {
+  Future<GetMyStudentsModel> getMyStudents({
+    required int currentPage,
+    required int perPage,
+    String? name,
+    String? phone,
+  }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getMyStudentsEndPoints,
+      path: EndPoints.getMyStudentsEndPoints(
+        currentPage: currentPage,
+        perPage: perPage,
+        name: name,
+        phone: phone,
+      ),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetMyStudentsModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
         ),
       );
     }
   }
 
   @override
-  Future<GetProgramsModel> getPrograms(
-      {required bool isFilter, String? title}) async {
+  Future<GetProgramsModel> getPrograms({
+    required bool isFilter,
+    String? title,
+  }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getMyProgramsEndPoints(isFilter: isFilter, title: title),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetProgramsModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
         ),
       );
     }
@@ -338,9 +500,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return ShowUserProfileModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
@@ -348,78 +508,71 @@ class RemoteDataSource extends BaseRemoteDataSource {
   @override
   Future<GetUserFeedbackModel> getUserFeedback({required int userId}) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getUserFeedback(
-        id: userId,
-      ),
+      path: EndPoints.getUserFeedback(id: userId),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetUserFeedbackModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<PostFeedbackModel> postFeedback(
-      {required int userId, required String feedback}) async {
+  Future<PostFeedbackModel> postFeedback({
+    required int userId,
+    required String feedback,
+  }) async {
     var response = await NetworkCall().post(
-        path: EndPoints.postFeedBack,
-        data: FormData.fromMap({
-          "user_id": userId,
-          "feedback": feedback,
-        }));
+      path: EndPoints.postFeedBack,
+      data: FormData.fromMap({"user_id": userId, "feedback": feedback}),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return PostFeedbackModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
   Future<DeleteFeedBackModel> deleteFeedback({required int feedbackId}) async {
-    var response = await NetworkCall()
-        .post(path: EndPoints.deleteFeedback(id: feedbackId));
+    var response = await NetworkCall().post(
+      path: EndPoints.deleteFeedback(id: feedbackId),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return DeleteFeedBackModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
   Future<GetQuestionsModel> getQuestions({required int questionId}) async {
-    var response =
-        await NetworkCall().get(path: EndPoints.getquestions(id: questionId));
+    var response = await NetworkCall().get(
+      path: EndPoints.getquestions(id: questionId),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetQuestionsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<PostQuestionModel> postQuestions(
-      {required QuestionDataToJson data}) async {
+  Future<PostQuestionModel> postQuestions({
+    required QuestionDataToJson data,
+  }) async {
     var response = await NetworkCall().post(
       path: EndPoints.postQuestion,
       data: FormData.fromMap(data.toJson()),
@@ -429,55 +582,52 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return PostQuestionModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<ChangeQuestionStatusModel> changeQuestionStatus(
-      {required String status, required int questionId}) async {
+  Future<ChangeQuestionStatusModel> changeQuestionStatus({
+    required String status,
+    required int questionId,
+  }) async {
     var response = await NetworkCall().post(
       path: EndPoints.changeQuestionStatus,
-      data: FormData.fromMap({
-        "status": status,
-        "question_id": questionId,
-      }),
+      data: FormData.fromMap({"status": status, "question_id": questionId}),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return ChangeQuestionStatusModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetProgramQuestionsModel> getProgramQuestions(
-      {required int programId}) async {
-    var response = await NetworkCall()
-        .get(path: EndPoints.getProgramQuestionsEndPoint(programId: programId));
+  Future<GetProgramQuestionsModel> getProgramQuestions({
+    required int programId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getProgramQuestionsEndPoint(programId: programId),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetProgramQuestionsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<UpdateQuestionsModel> updateQuestions(
-      {required QuestionDataToJson data, required int questionId}) async {
+  Future<UpdateQuestionsModel> updateQuestions({
+    required QuestionDataToJson data,
+    required int questionId,
+  }) async {
     var response = await NetworkCall().post(
       path: EndPoints.updateQuestion(questionId: questionId),
       data: FormData.fromMap(data.toJson()),
@@ -487,9 +637,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return UpdateQuestionsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
@@ -504,7 +652,8 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200 && response?.data['data'] != null) {
       log("${response?.data}");
       return PostQuizDataModel.fromJson(
-          response?.data['data']); // ✅ فقط البيانات مش الرسالة كلها
+        response?.data['data'],
+      ); // ✅ فقط البيانات مش الرسالة كلها
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(
@@ -530,149 +679,159 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return RegenerateQuizModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetUserAssignmentModel> getUserAssignemt() async {
+  Future<GetUserAssignmentModel> getUserAssignment() async {
     var response = await NetworkCall().get(path: EndPoints.getUserAssignment);
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetUserAssignmentModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetSessionAssignmentModel> getSessionAssignemt(
-      {required int sessionId}) async {
-    var response = await NetworkCall()
-        .get(path: EndPoints.getSessionAssignment(sessionId: sessionId));
+  Future<GetSessionAssignmentModel> getSessionAssignemt({
+    required int sessionId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getSessionAssignment(sessionId: sessionId),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetSessionAssignmentModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
   Future<GetCancelSessionReasonModel> getCancelSessionReason() async {
-    var response =
-        await NetworkCall().get(path: EndPoints.getCancelSessionReason);
+    var response = await NetworkCall().get(
+      path: EndPoints.getCancelSessionReason,
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetCancelSessionReasonModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<CorrectUserAssignmentModel> correctUserAssignemnt(
-      {required int assignmentId,
-      required CorrectUserAssignmentTojson data}) async {
+  Future<CorrectUserAssignmentModel> correctUserAssignemnt({
+    required int assignmentId,
+    required CorrectUserAssignmentTojson data,
+  }) async {
     var response = await NetworkCall().post(
-        path: EndPoints.correctUserAssignment(assignmentId: assignmentId),
-        data: FormData.fromMap(data.toJson()));
+      path: EndPoints.correctUserAssignment(assignmentId: assignmentId),
+      data: FormData.fromMap(data.toJson()),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return CorrectUserAssignmentModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<PostSessionAssignmentModel> postSessionAssignment(
-      {required PostSessionAssignmentTojson data}) async {
+  Future<PostSessionAssignmentModel> postSessionAssignment({
+    required PostSessionAssignmentTojson data,
+  }) async {
     var response = await NetworkCall().post(
-        path: EndPoints.postSessionAssignment,
-        data: FormData.fromMap(data.tojson()));
+      path: EndPoints.postSessionAssignment,
+      data: FormData.fromMap(data.tojson()),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return PostSessionAssignmentModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<PostCancelSessionModel> postCancelSession(
-      {required PostCancelSessionToJson data}) async {
+  Future<PostCancelSessionModel> postCancelSession({
+    required PostCancelSessionToJson data,
+  }) async {
     var response = await NetworkCall().post(
-        path: EndPoints.postCancelSession,
-        data: FormData.fromMap(data.toJson()));
+      path: EndPoints.postCancelSession,
+      data: FormData.fromMap(data.toJson()),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return PostCancelSessionModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
         ),
       );
     }
   }
 
   @override
-  Future<UpdateSessionAssignmentModel> updateSessionAssignment(
-      {required int assignmentId,
-      required PostSessionAssignmentTojson data}) async {
+  Future<UpdateSessionAssignmentModel> updateSessionAssignment({
+    required int assignmentId,
+    required PostSessionAssignmentTojson data,
+  }) async {
     var response = await NetworkCall().post(
-        path: EndPoints.updateSessionAssignment(assignmentId: assignmentId),
-        data: FormData.fromMap(data.tojson()));
+      path: EndPoints.updateSessionAssignment(assignmentId: assignmentId),
+      data: FormData.fromMap(data.tojson()),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return UpdateSessionAssignmentModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetUserSessionModel> getUserSessions(
-      {required int programId, required int userId}) async {
+  Future<GetUserSessionModel> getUserSessions({
+    required int programId,
+    required int userId,
+    required int perPage,
+    required int currentPage,
+  }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getUserSession(programId: programId, userId: userId),
+      path: EndPoints.getUserSession(
+        programId: programId,
+        userId: userId,
+        perPage: perPage,
+        currentPage: currentPage,
+      ),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetUserSessionModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
@@ -683,17 +842,17 @@ class RemoteDataSource extends BaseRemoteDataSource {
     required int perPage,
   }) async {
     var response = await NetworkCall().get(
-      path:
-          EndPoints.getHomeQuizzes(currentPage: currentPage, perPage: perPage),
+      path: EndPoints.getHomeQuizzes(
+        currentPage: currentPage,
+        perPage: perPage,
+      ),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetHomeQuizzesModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
@@ -706,69 +865,92 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetQuizModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
         ),
       );
     }
   }
 
   @override
-  Future<GetSessionUsingProgramIdModel> getSessionsUsingProgramId(
-      {required int programId}) async {
-    var response = await NetworkCall()
-        .get(path: EndPoints.getSessionUsingProgramId(programId: programId));
+  Future<GetSessionUsingProgramIdModel> getSessionsUsingProgramId({
+    required int programId,
+    required int perPage,
+    required int currentPage,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getSessionUsingProgramId(
+        programId: programId,
+        currentPage: currentPage,
+        perPage: perPage,
+      ),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetSessionUsingProgramIdModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
         ),
       );
     }
   }
 
   @override
-  Future<GetProgramQuizzesUsingProgramIdModel> getQuizzesUsingProgramId(
-      {required int programId}) async {
+  Future<GetQuizzesTapsModel> getQuizzesUsingProgramId({
+    required int programId,
+  }) async {
     var response = await NetworkCall().get(
-        path: EndPoints.getprogramQuizUsingProgramId(programId: programId));
+      path: EndPoints.getProgramQuizUsingProgramId(programId: programId),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
-      return GetProgramQuizzesUsingProgramIdModel.fromJson(response?.data);
+      return GetQuizzesTapsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetUserQuizzesModel> getUserQuizzes(
-      {required int programId, required int userId}) async {
+  Future<GetQuizzesTapsModel> getUserQuizzes({
+    required int programId,
+    required int userId,
+  }) async {
     var response = await NetworkCall().get(
-        path: EndPoints.getUserQuizzes(userId: userId, programId: programId));
+      path: EndPoints.getUserQuizzes(userId: userId, programId: programId),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
-      return GetUserQuizzesModel.fromJson(response?.data);
+      return GetQuizzesTapsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetStudentAssignmentModel> getStudentAssignment(
-      {required int programId, required int userId}) async {
+  Future<GetAssignmentsTapsModel> getStudentAssignment({
+    required int programId,
+    required int userId,
+  }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getStudentAssignment(
         userId: userId,
@@ -777,91 +959,89 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
-      return GetStudentAssignmentModel.fromJson(response?.data);
+      return GetAssignmentsTapsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<DestroyAvailabilityTimeModel> destroyAvailabilityTime(
-      {required int timeSlotId}) async {
-    var response = await NetworkCall()
-        .get(path: EndPoints.destryAvailabilityTime(timeSlotId: timeSlotId));
+  Future<DestroyAvailabilityTimeModel> destroyAvailabilityTime({
+    required int timeSlotId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.destroyAvailabilityTime(timeSlotId: timeSlotId),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return DestroyAvailabilityTimeModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<InstructorAvailabilityModel> instructorAvailabilityTime(
-      {required PostAvailabilityTimeDataToJson data}) async {
+  Future<InstructorAvailabilityModel> instructorAvailabilityTime({
+    required PostAvailabilityTimeDataToJson data,
+  }) async {
     var response = await NetworkCall().post(
-        path: EndPoints.instructorAvailability,
-        data: FormData.fromMap(
-          data.toJson(),
-        ));
+      path: EndPoints.instructorAvailability,
+      data: FormData.fromMap(data.toJson()),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return InstructorAvailabilityModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetProgramDetailsModel> getProgramDetails(
-      {required int programId}) async {
+  Future<GetProgramDetailsModel> getProgramDetails({
+    required int programId,
+  }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getProgramDetails(programId: programId),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetProgramDetailsModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
   Future<GetMyRequestsModel> getMyRequests() async {
-    var response = await NetworkCall().get(
-      path: EndPoints.getMyRequests,
-    );
+    var response = await NetworkCall().get(path: EndPoints.getMyRequests);
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetMyRequestsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<PostWithdrawRequestModel> postWithdrawRequest(
-      {required PostWithdrawRequestToJson data}) async {
+  Future<PostWithdrawRequestModel> postWithdrawRequest({
+    required PostWithdrawRequestToJson data,
+  }) async {
     var response = await NetworkCall().post(
       data: FormData.fromMap(data.toJson()),
       path: EndPoints.postWithdrawRequest,
@@ -869,24 +1049,27 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return PostWithdrawRequestModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
         ),
       );
     }
   }
 
   @override
-  Future<MakeFeedbackReadModel> makeFeedBackRead(
-      {required int feedbackId}) async {
+  Future<MakeFeedbackReadModel> makeFeedBackRead({
+    required int feedbackId,
+  }) async {
     var response = await NetworkCall().post(
-      data: FormData.fromMap(
-        {
-          "feedback_id": feedbackId,
-        },
-      ),
+      data: FormData.fromMap({"feedback_id": feedbackId}),
       path: EndPoints.makeFeedbackRead,
     );
     if (response?.statusCode == 200) {
@@ -894,25 +1077,27 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return MakeFeedbackReadModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
   Future<GetAvailabilityModel> getAvailability() async {
-    var response = await NetworkCall().get(
-      path: EndPoints.getAvailability,
-    );
+    var response = await NetworkCall().get(path: EndPoints.getAvailability);
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetAvailabilityModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
         ),
       );
     }
@@ -921,26 +1106,31 @@ class RemoteDataSource extends BaseRemoteDataSource {
   @override
   Future<UpdateFcmTokenModel> updateFcmToken({required String fcmToken}) async {
     var response = await NetworkCall().post(
-      data: FormData.fromMap({
-        "fcm_token": fcmToken,
-      }),
+      data: FormData.fromMap({"fcm_token": fcmToken}),
       path: EndPoints.updateFcmToken,
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return UpdateFcmTokenModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
         ),
       );
     }
   }
 
   @override
-  Future<CreateQuizWithNewQuestionModel> postQuizWithNewQuestion(
-      {required PostQuizWithNewQuestionTojson data}) async {
+  Future<CreateQuizWithNewQuestionModel> postQuizWithNewQuestion({
+    required PostQuizWithNewQuestionTojson data,
+  }) async {
     var response = await NetworkCall().post(
       data: FormData.fromMap(data.toJson()),
       path: EndPoints.postQuizWithNewQuestions,
@@ -950,16 +1140,15 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return CreateQuizWithNewQuestionModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetAssignmentDetailsModel> getAssignmentDetails(
-      {required int assignmentId}) async {
+  Future<GetAssignmentDetailsModel> getAssignmentDetails({
+    required int assignmentId,
+  }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getAssignmentDetails(assignmentId: assignmentId),
     );
@@ -968,16 +1157,16 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetAssignmentDetailsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetLatestNotificationModel> getLatestNotification(
-      {required int offset, required String type}) async {
+  Future<GetLatestNotificationModel> getLatestNotification({
+    required int offset,
+    required String type,
+  }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getLatestNotification(type: type, offset: offset),
     );
@@ -986,16 +1175,15 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetLatestNotificationModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<ReadNotificationModel> readNotification(
-      {required int notificationId}) async {
+  Future<ReadNotificationModel> readNotification({
+    required int notificationId,
+  }) async {
     var response = await NetworkCall().post(
       path: EndPoints.readNotification(notificationID: notificationId),
     );
@@ -1004,16 +1192,16 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return ReadNotificationModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetMessagesModel> getMessages(
-      {required int chatId, required int offset}) async {
+  Future<GetMessagesModel> getMessages({
+    required int chatId,
+    required int offset,
+  }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getMessages(chatId: chatId, offset: offset),
     );
@@ -1022,18 +1210,48 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetMessagesModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<SendMessagesModel> sendMessages(
-      {required SendMessagesTojson data}) async {
+  Future<SendMessagesModel> sendMessages({
+    required SendMessagesTojson data,
+  }) async {
+    FormData formData = FormData();
+    formData.fields.addAll([
+      MapEntry("message", data.message ?? ""),
+      MapEntry("receiver_id", data.receiverId ?? ""),
+      MapEntry("receiver_type", data.receiverType ?? ""),
+      MapEntry("sender_id", data.senderId),
+      MapEntry("sender_type", data.senderType),
+      MapEntry("type", data.type ?? ""),
+      MapEntry("chat_id", data.chatId ?? ""),
+    ]);
+    if (data.file != null) {
+      if (data.file!.isNotEmpty) {
+        final File fileFile = File(data.file ?? "");
+        if (await fileFile.exists()) {
+          formData.files.add(
+            MapEntry(
+              "file",
+              await MultipartFile.fromFile(
+                data.file ?? "",
+                filename: data.file?.split('/').last,
+              ),
+            ),
+          );
+          log('file added to FormData: ${data.file?.split('/').last}');
+        } else {
+          throw Exception('file file does not exist at path: ${data.file}');
+        }
+      }
+    }
+    log('FormData fields: ${formData.fields.length}');
+    log('FormData files: ${formData.files.length}');
     var response = await NetworkCall().post(
-      data: FormData.fromMap(data.toJson()),
+      data: formData,
       path: EndPoints.sendMessages,
     );
     if (response?.statusCode == 200) {
@@ -1041,26 +1259,25 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return SendMessagesModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetOldChatsModel> getOldChats({required String type}) async {
+  Future<GetOldChatsModel> getOldChats({
+    required String type,
+    required String chatType,
+  }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getOldChats(type: type),
+      path: EndPoints.getOldChats(type: type, chatType: chatType),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetOldChatsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
@@ -1075,34 +1292,41 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetInstructorPaymentMethodModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<AssignPaymentMethodModel> assignPaymentMethod(
-      {required AssignPaymentMethodTojson data}) async {
+  Future<AssignPaymentMethodModel> assignPaymentMethod({
+    required AssignPaymentMethodTojson data,
+  }) async {
     var response = await NetworkCall().post(
-        path: EndPoints.assignPaymentMethod,
-        data: FormData.fromMap(data.toJson()));
+      path: EndPoints.assignPaymentMethod,
+      data: FormData.fromMap(data.toJson()),
+    );
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return AssignPaymentMethodModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
         ),
       );
     }
   }
 
   @override
-  Future<GetSessionDetailsModel> getSessionDetails(
-      {required int sessionId}) async {
+  Future<GetSessionDetailsModel> getSessionDetails({
+    required int sessionId,
+  }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getSessionDetails(sessionId: sessionId),
     );
@@ -1111,9 +1335,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetSessionDetailsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
@@ -1128,9 +1350,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetProgramUsersModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
@@ -1151,16 +1371,15 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return AssignUserToQuizModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<ChangePasswordModel> changePassword(
-      {required ChangePasswordTojson data}) async {
+  Future<ChangePasswordModel> changePassword({
+    required ChangePasswordTojson data,
+  }) async {
     var response = await NetworkCall().post(
       path: EndPoints.changePassword,
       data: FormData.fromMap(data.toJson()), // إرسال JSON مباشرة بدون FormData
@@ -1170,16 +1389,15 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return ChangePasswordModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<UpdateProfileModel> updateProfile(
-      {required UpdateProfileTojson data}) async {
+  Future<UpdateProfileModel> updateProfile({
+    required UpdateProfileTojson data,
+  }) async {
     try {
       FormData formData = FormData();
 
@@ -1208,10 +1426,13 @@ class RemoteDataSource extends BaseRemoteDataSource {
               ),
             ),
           );
-          log('Profile image added to FormData: ${data.image!.split('/').last}');
+          log(
+            'Profile image added to FormData: ${data.image!.split('/').last}',
+          );
         } else {
           throw Exception(
-              'Profile image file does not exist at path: ${data.image}');
+            'Profile image file does not exist at path: ${data.image}',
+          );
         }
       }
 
@@ -1229,7 +1450,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       } else {
         log('UpdateProfile Error response: ${response?.data}');
         throw ServerException(
-          errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+          errorMessageModel: ErrorMessageModel.fromJson(response?.data),
         );
       }
     } catch (e) {
@@ -1248,80 +1469,80 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetRequestToCancelSessionsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetSessionAssignmentsModel> getSessionAssignments(
-      {required int sessionId}) async {
+  Future<GetAssignmentsTapsModel> getSessionAssignments({
+    required int sessionId,
+  }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getSessionAssignments(sessionId: sessionId),
     );
 
     if (response?.statusCode == 200) {
-      return GetSessionAssignmentsModel.fromJson(response?.data);
+      return GetAssignmentsTapsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetReportQuestionsModel> getReportQuestions() async {
+  Future<GetReportQuestionsModel> getReportQuestions({
+    required int perPage,
+    required int currentPage,
+  }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getReportQuestions,
+      path: EndPoints.getReportQuestions(
+        perPage: perPage,
+        currentPage: currentPage,
+      ),
     );
 
     if (response?.statusCode == 200) {
       return GetReportQuestionsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<PostSessionReportModel> postSessionReport(
-      {required ReportDataToJson data}) async {
+  Future<PostSessionReportModel> postSessionReport({
+    required ReportDataToJson data,
+  }) async {
     var response = await NetworkCall().post(
-        path: EndPoints.postSessionReport,
-        data: FormData.fromMap(data.toJson()));
+      path: EndPoints.postSessionReport,
+      data: FormData.fromMap(data.toJson()),
+    );
 
     if (response?.statusCode == 200) {
       return PostSessionReportModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetSessionReportsModel> getSessionReports(
-      {required int sessionId}) async {
+  Future<GetReportsTapsModel> getSessionReports({
+    required int sessionId,
+  }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getSessionReports(sessionId: sessionId),
     );
 
     if (response?.statusCode == 200) {
-      return GetSessionReportsModel.fromJson(response?.data);
+      return GetReportsTapsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
@@ -1337,26 +1558,22 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return CheckChatModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetUserReportsModel> getUserReports({required int userId}) async {
+  Future<GetReportsTapsModel> getUserReports({required int userId}) async {
     var response = await NetworkCall().get(
       path: EndPoints.getUserReports(userId: userId),
     );
 
     if (response?.statusCode == 200) {
-      return GetUserReportsModel.fromJson(response?.data);
+      return GetReportsTapsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
@@ -1370,16 +1587,15 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetCancelationRequestsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<GetQuizUsersAnswersModel> getQuizUsersAnswer(
-      {required int quizId}) async {
+  Future<GetQuizUsersAnswersModel> getQuizUsersAnswer({
+    required int quizId,
+  }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getQuizUsersAnswer(quizId: quizId),
     );
@@ -1388,62 +1604,330 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetQuizUsersAnswersModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
   Future<GetAssignedPaymentMethodsModel> getAssignedPaymentMethods() async {
-    var response =
-        await NetworkCall().get(path: EndPoints.getAssignedPaymentMethod);
+    var response = await NetworkCall().get(
+      path: EndPoints.getAssignedPaymentMethod,
+    );
 
     if (response?.statusCode == 200) {
       return GetAssignedPaymentMethodsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<AssignFavouritePaymentMethodModel> assignFavouritePaymentethod(
-      {required int paymentMethodId}) async {
+  Future<AssignFavouritePaymentMethodModel> assignFavouritePaymentethod({
+    required int paymentMethodId,
+  }) async {
     var response = await NetworkCall().post(
-      path: EndPoints.assignFavouritePaymentethod(
-          paymentMethodId: paymentMethodId),
+      path: EndPoints.assignFavouritePaymentMethod(
+        paymentMethodId: paymentMethodId,
+      ),
     );
 
     if (response?.statusCode == 200) {
       return AssignFavouritePaymentMethodModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
-        ),
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
       );
     }
   }
 
   @override
-  Future<DeleteAssignedPaymentMethodModel> deleteAssigedPaymentMethod(
-      {required int paymentMethodId}) async {
+  Future<DeleteAssignedPaymentMethodModel> deleteAssigedPaymentMethod({
+    required int paymentMethodId,
+  }) async {
     var response = await NetworkCall().post(
-      path: EndPoints.deleteAssigedPaymentMethod(
-          paymentMethodId: paymentMethodId),
+      path: EndPoints.deleteAssignedPaymentMethod(
+        paymentMethodId: paymentMethodId,
+      ),
     );
 
     if (response?.statusCode == 200) {
       return DeleteAssignedPaymentMethodModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(
-          response?.data,
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
+      );
+    }
+  }
+
+  @override
+  Future<AddInstructorNewHostModel> addInstructorNewHost({
+    required AddInstructorNewHostToJson data,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.addInstructorNewHosts,
+      data: data.toJson(),
+    );
+
+    if (response?.statusCode == 200) {
+      return AddInstructorNewHostModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<ShowAllHostsModel> showAllHosts() async {
+    var response = await NetworkCall().get(path: EndPoints.showAllHosts);
+
+    if (response?.statusCode == 200) {
+      return ShowAllHostsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
+      );
+    }
+  }
+
+  @override
+  Future<ShowInstructorProfileModel> showInstructorProfile({
+    required int instructorId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.showInstructorProfile(instructorId: instructorId),
+    );
+
+    if (response?.statusCode == 200) {
+      return ShowInstructorProfileModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
+      );
+    }
+  }
+
+  @override
+  Future<GetSessionContentUsingSessionIdModel> getSessionContentUsingSessionId({
+    required int sessionId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getSessionContentUsingSessionId(sessionId: sessionId),
+    );
+
+    if (response?.statusCode == 200) {
+      return GetSessionContentUsingSessionIdModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
+      );
+    }
+  }
+
+  @override
+  Future<NoReturnDataModel> addSessionContentAfterSession({
+    required AddMeetingSessionContentAfterSessionToJson data,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.addMeetingSessionContentAfterSession,
+      data: FormData.fromMap(data.toJson()),
+    );
+
+    if (response?.statusCode == 200) {
+      return NoReturnDataModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
+      );
+    }
+  }
+
+  @override
+  Future<ShowReportQuestionsModel> showReportQuestions({
+    required String reportMakerType,
+    required String reportForType,
+    required int reportMakerId,
+    required int reportForId,
+    required int meetingSessionId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.showReportQuestions(
+        meetingSessionId: meetingSessionId,
+        reportForId: reportForId,
+        reportForType: reportForType,
+        reportMakerId: reportMakerId,
+        reportMakerType: reportMakerType,
+      ),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return ShowReportQuestionsModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
+      );
+    }
+  }
+
+  @override
+  Future<GetInstructorMaxGenderAgeModel> getInstructorMaxGenderAge({
+    required int instructorId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getInstructorMaxGenderAge(instructorId: instructorId),
+    );
+
+    if (response?.statusCode == 200) {
+      return GetInstructorMaxGenderAgeModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromJson(response?.data),
+      );
+    }
+  }
+
+  @override
+  Future<GetInstructorMaxGenderAgeModel> updateInstructorMaxGenderAge({
+    required UpdateInstructorMaxGenderAgeToJson data,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.updateInstructorMaxGenderAge,
+      data: data.toJson(),
+    );
+
+    if (response?.statusCode == 200) {
+      return GetInstructorMaxGenderAgeModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<ChangeSessionStatusModel> changeSessionStatusToEnded({
+    required ChangeSessionStatusToJson data,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.changeSessionStatusToEnded,
+      data: data.toJson(),
+    );
+
+    if (response?.statusCode == 200) {
+      return ChangeSessionStatusModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<ChangeSessionStatusModel> changeSessionStatusToMissed({
+    required ChangeSessionStatusToJson data,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.changeSessionStatusToMissed,
+      data: data.toJson(),
+    );
+
+    if (response?.statusCode == 200) {
+      return ChangeSessionStatusModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<ChangeSessionStatusModel> changeSessionStatusToStarted({
+    required ChangeSessionStatusToJson data,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.changeSessionStatusToStarted,
+      data: data.toJson(),
+    );
+
+    if (response?.statusCode == 200) {
+      return ChangeSessionStatusModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetGamesModel> getGames({
+    required int perPage,
+    required int currentPage,
+    required int programId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getGames(
+        perPage: perPage,
+        currentPage: currentPage,
+        programId: programId,
+      ),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetGamesModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
         ),
       );
     }
@@ -1458,7 +1942,7 @@ String _extractErrorMessage(dynamic message) {
   if (message is Map<String, dynamic>) {
     for (var value in message.values) {
       if (value is List && value.isNotEmpty) {
-        return value.first.toString(); // أول خطأ في أول قائمة
+        return value.first.toString();
       } else if (value is String) {
         return value;
       }

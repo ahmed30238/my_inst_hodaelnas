@@ -24,7 +24,7 @@ class ReceivingMetodDataWidget extends StatelessWidget {
               "بيانات طريقة الإستقبال",
               style: MainTextStyle.mediumTextStyle(
                 fontSize: 12,
-                color: MainColors.grayTextColors,
+                color: MainColors.onSurfaceSecondary,
               ),
             ),
           ),

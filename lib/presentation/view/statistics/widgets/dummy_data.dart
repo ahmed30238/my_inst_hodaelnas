@@ -3,10 +3,10 @@ import 'dart:ui';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 
 final List<Color> doughnutColors = [
-  MainColors.blueTextColor,
-  MainColors.greenTeal,
-  MainColors.yellow,
-  MainColors.red,
+  MainColors.primary,
+  MainColors.success,
+  MainColors.tertiary,
+  MainColors.onError,
 ];
 
 class DoughnutChartData {

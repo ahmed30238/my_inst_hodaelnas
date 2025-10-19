@@ -18,7 +18,7 @@ Future<dynamic> studentDataTitleBottomSheet(BuildContext context) {
       width: double.infinity,
       height: 341.h,
       decoration: BoxDecoration(
-        color: MainColors.white,
+        color: MainColors.background,
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(16.r),
           topRight: Radius.circular(16.r),
@@ -59,7 +59,7 @@ Future<dynamic> studentDataTitleBottomSheet(BuildContext context) {
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: CustomElevatedButton(
                 text: "عرض",
-                color: MainColors.blueTextColor,
+                color: MainColors.primary,
                 height: 48.h,
                 radius: 16.r,
                 width: 311.w,

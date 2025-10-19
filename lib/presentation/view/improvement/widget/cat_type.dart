@@ -23,7 +23,7 @@ class CategoryType extends StatelessWidget {
           ),
           child: Container(
             decoration: BoxDecoration(
-              color: isSelected ? MainColors.lightblue : MainColors.white,
+              color: isSelected ? MainColors.surface : MainColors.background,
               borderRadius: BorderRadius.circular(8.r),
             ),
             height: 42.h,
@@ -38,8 +38,8 @@ class CategoryType extends StatelessWidget {
                   textAlign: TextAlign.right,
                   style: MainTextStyle.boldTextStyle(
                     color: isSelected
-                        ? MainColors.blueTextColor
-                        : MainColors.blackText,
+                        ? MainColors.primary
+                        : MainColors.onSecondary,
                     fontSize: 12,
                   ),
                 ),

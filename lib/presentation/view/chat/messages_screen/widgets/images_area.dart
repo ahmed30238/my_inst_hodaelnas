@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
@@ -18,16 +20,14 @@ class ImagesArea extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
-          var pickedFile = (cubit.images)[index];
+          var pickedFile = (cubit.image);
           return Container(
             height: 84.h,
             width: 104.w,
             clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8.r),
-            ),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(8.r)),
             child: Image.file(
-              pickedFile,
+              pickedFile ?? File("path"),
               height: 84.h,
               width: 104.w,
               fit: BoxFit.cover,
@@ -35,7 +35,7 @@ class ImagesArea extends StatelessWidget {
           );
         },
         separatorBuilder: (context, index) => 8.pw,
-        itemCount: cubit.images.length,
+        itemCount: 1,
       ),
     );
   }

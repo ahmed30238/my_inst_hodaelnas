@@ -10,13 +10,12 @@ import 'package:flutter/services.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:quick_log/quick_log.dart';
 import 'package:requests_inspector/requests_inspector.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Logger logger = const Logger("Main Logger");
   await ServiceLocator().init();
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-  ]);
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await GetStorage.init();
   await TokenUtil.loadTokenToMemory();
   await NotificationService.instance.initialize();
@@ -24,8 +23,10 @@ void main() async {
     "this is FCMToken ${await NotificationService.instance.getFcmToken()}",
   );
   logger.debug(
-      "this is storaged FCMToken ${GetStorage().read(StorageEnum.fcmToken.name)}");
-  NotificationService.instance.setupFlutterNotifications();
+    "this is storage FCMToken ${GetStorage().read(StorageEnum.fcmToken.name)}",
+  );
+  await NotificationService.instance.setupFlutterNotifications();
+  logger.debug("NotificationService initialized and setup completed");
   // Global crash reporting
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
   PlatformDispatcher.instance.onError = (error, stack) {

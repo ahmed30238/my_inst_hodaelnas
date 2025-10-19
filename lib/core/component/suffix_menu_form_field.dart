@@ -4,17 +4,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class SuffixMenuFormField extends StatelessWidget {
-  const SuffixMenuFormField({
-    super.key,
-  });
+  final VoidCallback? onTap;
+
+  const SuffixMenuFormField({super.key, this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 17.w),
-      child: SvgPicture.asset(
-        fit: BoxFit.scaleDown,
-        MyImages.formFieldMenu,
+    return GestureDetector(
+      onTap: onTap,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 17.w),
+        child: SvgPicture.asset(fit: BoxFit.scaleDown, MyImages.formFieldMenu),
       ),
     );
   }

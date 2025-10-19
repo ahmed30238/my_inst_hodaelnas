@@ -1,9 +1,9 @@
 import 'package:eazifly/data/models/details/get_user_reports_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-class GetUserReportsEntity {
+class GetReportsTapsEntity {
   @JsonKey(name: "data")
-  List<GetUserReportsDatumModel>? data;
+  List<GetReportsTapsDatumModel>? data;
   @JsonKey(name: "status")
   int? status;
   @JsonKey(name: "message")
@@ -13,7 +13,7 @@ class GetUserReportsEntity {
   @JsonKey(name: "links")
   LinksModel? links;
 
-  GetUserReportsEntity({
+  GetReportsTapsEntity({
     this.data,
     this.status,
     this.message,
@@ -22,9 +22,7 @@ class GetUserReportsEntity {
   });
 }
 
-class GetUserReportsDatumEntity {
-  // @JsonKey(name: "id")
-  // int? id;
+class GetReportsTapsDatumEntity {
   @JsonKey(name: "report_maker_type")
   String? reportMakerType;
   @JsonKey(name: "report_maker_id")
@@ -48,7 +46,7 @@ class GetUserReportsDatumEntity {
   @JsonKey(name: "created_at")
   DateTime? createdAt;
 
-  GetUserReportsDatumEntity({
+  GetReportsTapsDatumEntity({
     this.reportMakerType,
     this.reportMakerName,
     this.createdAt,
@@ -62,25 +60,3 @@ class GetUserReportsDatumEntity {
     this.meetingSessionId,
   });
 }
-
-// class MetaEntity {
-//   @JsonKey(name: "current_page")
-//   int? currentPage;
-//   @JsonKey(name: "last_page")
-//   int? lastPage;
-//   @JsonKey(name: "per_page")
-//   int? perPage;
-//   @JsonKey(name: "total")
-//   int? total;
-
-//   MetaEntity({
-//     this.currentPage,
-//     this.lastPage,
-//     this.perPage,
-//     this.total,
-//   });
-// }
-
-// class LinksEntity {
-//   LinksEntity();
-// }

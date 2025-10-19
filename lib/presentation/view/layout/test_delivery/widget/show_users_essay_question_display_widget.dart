@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/essay_question_area.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -24,19 +25,20 @@ class EssayQuestionDisplayWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // تحديد لون الإجابة بناءً على التقييم
+    var lang = context.loc!;
+
     Color answerColor = Colors.grey;
     String answerText = "لم يُجب على هذا السؤال";
     bool hasAnswer = false;
 
-    if (studentAnswer?.answer != null && 
+    if (studentAnswer?.answer != null &&
         studentAnswer!.answer.toString().trim().isNotEmpty) {
       hasAnswer = true;
-      answerText = studentAnswer?.answer.toString()??"";
-      
+      answerText = studentAnswer?.answer.toString() ?? "";
+
       if (studentAnswer?.mark != null) {
-        final mark = double.tryParse(studentAnswer?.mark??"0.0") ?? 0;
-        answerColor = mark > 0 ? MainColors.greenTeal : MainColors.red;
+        final mark = double.tryParse(studentAnswer?.mark ?? "0.0") ?? 0;
+        answerColor = mark > 0 ? MainColors.success : MainColors.secondary;
       }
     }
 
@@ -54,9 +56,9 @@ class EssayQuestionDisplayWidget extends StatelessWidget {
           width: double.infinity,
           padding: EdgeInsets.all(16.w),
           decoration: BoxDecoration(
-            color: answerColor.withOpacity(0.1),
+            color: answerColor.withValues(alpha: 0.1),
             border: Border.all(color: answerColor, width: 1.5),
-            borderRadius: BorderRadius.circular(12.r),
+            borderRadius: 12.cr,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,15 +66,17 @@ class EssayQuestionDisplayWidget extends StatelessWidget {
               Row(
                 children: [
                   Icon(
-                    hasAnswer 
-                      ? (answerColor == MainColors.greenTeal ? Icons.check_circle : Icons.error)
-                      : Icons.help_outline,
+                    hasAnswer
+                        ? (answerColor == MainColors.success
+                              ? Icons.check_circle
+                              : Icons.error)
+                        : Icons.help_outline,
                     color: answerColor,
                     size: 16.sp,
                   ),
                   8.pw,
                   Text(
-                    "إجابة الطالب:",
+                    "${lang.studentAnswer}:",
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
                       color: answerColor,
@@ -101,13 +105,16 @@ class EssayQuestionDisplayWidget extends StatelessWidget {
               if (studentAnswer?.mark != null) ...[
                 12.ph,
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 6.h,
+                  ),
                   decoration: BoxDecoration(
                     color: answerColor,
                     borderRadius: BorderRadius.circular(16.r),
                   ),
                   child: Text(
-                    "الدرجة: ${studentAnswer!.mark}",
+                    "${lang.mark}: ${studentAnswer!.mark}",
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 10,
                       color: Colors.white,

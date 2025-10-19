@@ -1,6 +1,8 @@
 import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:json_annotation/json_annotation.dart';
+
+import '../../details/get_user_reports_model.dart';
 part 'get_user_session.g.dart';
 
 @JsonSerializable(explicitToJson: true)

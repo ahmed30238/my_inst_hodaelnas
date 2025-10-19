@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,7 +24,7 @@ class CustomStepper extends StatelessWidget {
       children: List.generate(
         stepperBars,
         (index) {
-          print((stepperBars / 2).floor());
+          log("${(stepperBars / 2).floor()}");
           return Container(
             margin: EdgeInsets.symmetric(
                 horizontal: index == (stepperBars / 2).floor()
@@ -32,8 +34,8 @@ class CustomStepper extends StatelessWidget {
             height: 4.h,
             decoration: BoxDecoration(
               color: stepperIndex >= index
-                  ? MainColors.blackText
-                  : MainColors.lightGray,
+                  ? MainColors.onSecondary
+                  : MainColors.surfaceVariant,
               borderRadius: BorderRadius.circular(4.r),
             ),
           );

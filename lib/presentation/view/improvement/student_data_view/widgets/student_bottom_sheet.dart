@@ -22,7 +22,7 @@ Future<dynamic> studentBottomSheet(
       value: cubit,
       child: Container(
         decoration: BoxDecoration(
-          color: MainColors.white,
+          color: MainColors.background,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(16.r),
             topRight: Radius.circular(16.r),
@@ -88,7 +88,7 @@ Future<dynamic> studentBottomSheet(
                 child: CustomElevatedButton(
                   text: "عرض",
                   onPressed: () {},
-                  color: MainColors.blueTextColor,
+                  color: MainColors.primary,
                   width: double.infinity,
                   height: 48.h,
                   radius: 16.r,

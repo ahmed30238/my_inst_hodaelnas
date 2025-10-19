@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/avatar_image.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -19,6 +20,7 @@ class StudentDataInQuizAnswerWidget extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Row(
@@ -32,10 +34,10 @@ class StudentDataInQuizAnswerWidget extends StatelessWidget {
                 width: 80.w,
                 margin: EdgeInsets.symmetric(horizontal: 12.w),
                 child: Text(
-                  "بيانات الطالب",
+                  lang.studentData,
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 12,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ),
@@ -72,10 +74,10 @@ class StudentDataInQuizAnswerWidget extends StatelessWidget {
                 width: 80.w,
                 margin: EdgeInsets.symmetric(horizontal: 12.w),
                 child: Text(
-                  "إسم الإختبار",
+                 lang.examTitle,
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 12,
-                    color: MainColors.grayTextColors,
+                    color: MainColors.onSurfaceSecondary,
                   ),
                 ),
               ),

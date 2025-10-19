@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -21,12 +22,15 @@ class CancelSessionBottomSheetWidget extends StatefulWidget {
   final int sessionId;
 
   @override
-  State<CancelSessionBottomSheetWidget> createState() => _CancelSessionBottomSheetWidgetState();
+  State<CancelSessionBottomSheetWidget> createState() =>
+      _CancelSessionBottomSheetWidgetState();
 }
 
-class _CancelSessionBottomSheetWidgetState extends State<CancelSessionBottomSheetWidget> {
+class _CancelSessionBottomSheetWidgetState
+    extends State<CancelSessionBottomSheetWidget> {
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
     return CustomBottomSheetDesign(
       radius: 16.r,
       height: 405.h,
@@ -34,55 +38,51 @@ class _CancelSessionBottomSheetWidgetState extends State<CancelSessionBottomShee
         children: [
           24.ph,
           Text(
-            "ماهو سبب الالغاء",
-            style: MainTextStyle.boldTextStyle(
-              fontSize: 14,
-            ),
+            lang.whatCancelReason,
+            style: MainTextStyle.boldTextStyle(fontSize: 14),
           ),
           20.ph,
           Expanded(
             child: BlocBuilder(
               bloc: widget.cubit,
               builder: (context, state) => ListView.separated(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 16.w,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
                 itemBuilder: (context, index) {
                   var reason =
                       widget.cubit.getCancelSessionReasonEntities?.data?[index];
                   return CancelReasonItem(
                     isSelected: index == widget.cubit.cancelReasonIndex,
                     onTap: () {
-                      widget.cubit.changeCancelReasonIndex(
-                        index,
-                      );
+                      widget.cubit.changeCancelReasonIndex(index);
                     },
                     reason: reason?.title ?? "",
                   );
                 },
                 separatorBuilder: (context, index) => 16.ph,
                 itemCount:
-                    widget.cubit.getCancelSessionReasonEntities?.data?.length ?? -1,
+                    widget.cubit.getCancelSessionReasonEntities?.data?.length ??
+                    -1,
               ),
             ),
           ),
           BlocBuilder(
             bloc: widget.cubit,
             builder: (context, state) => CustomElevatedButton(
-              text: "تقديم طلب",
+              text: lang.submitRequest,
               radius: 16.r,
               onPressed: widget.cubit.postCancelSessionLoader
                   ? () {}
                   : () async {
-                      await widget.cubit.postCancelSession(widget.sessionId, context).then(
-                        (value) {
-                          if (mounted) {
+                      await widget.cubit
+                          .postCancelSession(widget.sessionId, context)
+                          .then((value) {
+                            if (!context.mounted) {
+                              return;
+                            }
                             back(context);
-                          }
-                        },
-                      );
+                          });
                     },
-              color: MainColors.blueTextColor,
+              color: MainColors.primary,
               width: 343.w,
               height: 48.h,
               child: widget.cubit.postCancelSessionLoader

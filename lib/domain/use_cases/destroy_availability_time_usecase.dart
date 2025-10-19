@@ -4,7 +4,7 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
 
-class DestroyAvailabilityTimeUsecase extends BaseUsecase<
+class DestroyAvailabilityTimeUsecase extends BaseUseCase<
     DestroyAvailabilityTimeEntities, DestroyAvailabilityTimeParameters> {
   final BaseRepository baseRepository;
   DestroyAvailabilityTimeUsecase({

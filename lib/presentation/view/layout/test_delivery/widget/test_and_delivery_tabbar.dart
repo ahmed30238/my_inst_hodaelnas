@@ -1,3 +1,5 @@
+import 'package:eazifly/core/extensions/context.dart';
+import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
@@ -14,12 +16,14 @@ class TestAndDeliveryTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 16.w),
       clipBehavior: Clip.antiAliasWithSaveLayer,
       decoration: BoxDecoration(
-          color: MainColors.lightblue,
-          borderRadius: BorderRadius.circular(25.r)),
+        color: MainColors.surface,
+        borderRadius: 25.cr,
+      ),
       height: 44.h,
       width: 343.w,
       child: TabBar(
@@ -36,26 +40,26 @@ class TestAndDeliveryTabBar extends StatelessWidget {
         indicatorColor: Colors.red,
         indicatorSize: TabBarIndicatorSize.tab,
         indicator: BoxDecoration(
-          color: const Color(0xff2563EB),
-          borderRadius: BorderRadius.circular(25.r),
+          color: MainColors.primary,
+          borderRadius: 25.cr,
         ),
         tabs: [
           Text(
-            "الاختبارات",
+            lang.exams,
             style: MainTextStyle.boldTextStyle(
               fontSize: 15,
               color: cubit.controller.index == 0
-                  ? MainColors.white
-                  : MainColors.blackText,
+                  ? MainColors.background
+                  : MainColors.onSecondary,
             ),
           ),
           Text(
-            "التسليمات",
+            lang.assignments,
             style: MainTextStyle.boldTextStyle(
               fontSize: 15,
               color: cubit.controller.index == 1
-                  ? MainColors.white
-                  : MainColors.blackText,
+                  ? MainColors.background
+                  : MainColors.onSecondary,
             ),
           ),
         ],

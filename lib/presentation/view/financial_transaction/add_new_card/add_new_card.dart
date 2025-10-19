@@ -121,7 +121,7 @@ class _AddNewCardScreenState extends State<AddNewCardScreen> {
                       : () {
                           cubit.assignInstructorPayment(context);
                         },
-                  color: MainColors.blueTextColor,
+                  color: MainColors.primary,
                   width: 343.w,
                   height: 48.h,
                   radius: 16.r,
@@ -157,7 +157,7 @@ class BankChooseItem extends StatelessWidget {
       height: 52.h,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: isSelected ? MainColors.lightblue : MainColors.white,
+        color: isSelected ? MainColors.surface : MainColors.background,
         borderRadius: 8.cr,
       ),
       child: Text(
@@ -165,7 +165,7 @@ class BankChooseItem extends StatelessWidget {
         style: MainTextStyle.boldTextStyle(
           fontSize: 14,
           color:
-              isSelected ? MainColors.blueMoreTextColor : MainColors.blackText,
+              isSelected ? MainColors.secondaryDark : MainColors.onSecondary,
         ),
       ),
     );

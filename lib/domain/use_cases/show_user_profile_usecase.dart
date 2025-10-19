@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 
 class ShowUserProfileUsecase
-    extends BaseUsecase<ShowUserProfileEntities, UserProfileParameters> {
+    extends BaseUseCase<ShowUserProfileEntities, UserProfileParameters> {
   BaseRepository baseRepository;
   ShowUserProfileUsecase({required this.baseRepository});
   @override

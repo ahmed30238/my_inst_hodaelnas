@@ -4,10 +4,10 @@ import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/no_data_animated_image_widget.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/texted_container.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
-import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_state.dart';
 import 'package:eazifly/presentation/view/layout/appointment/widgets/arrow_forward_backward_item.dart';
@@ -19,6 +19,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../../core/routes/paths.dart';
+
 class AppointmentView extends StatefulWidget {
   const AppointmentView({super.key});
 
@@ -27,20 +29,31 @@ class AppointmentView extends StatefulWidget {
 }
 
 class _AppointmentViewState extends State<AppointmentView> {
+  late final AppointmentsCubit cubit;
+
   @override
   void initState() {
+    cubit = AppointmentsCubit.get(context);
     var date = DateTime.now();
-    formatDate(date);
-    AppointmentsCubit.get(context).getSessionsByDate(
+    formatDateToYearMonthDay(date);
+
+    cubit.getSessionsByDate(
       date: date.toString().substring(0, 11),
       isLoadMore: false,
     );
+    cubit.sessionByDateScrollController.addListener(() {
+      if (cubit.sessionByDateScrollController.position.pixels >=
+          cubit.sessionByDateScrollController.position.maxScrollExtent * 0.9) {
+        cubit.loadMoreSessions(date.toString().substring(0, 11));
+      }
+    });
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    var cubit = AppointmentsCubit.get(context);
+    var lang = context.loc!;
+
     return Scaffold(
       body: Column(
         children: [
@@ -51,13 +64,11 @@ class _AppointmentViewState extends State<AppointmentView> {
             children: [
               16.ph,
               CustomTextFormField(
-                hintText: "أكتب للبحث",
+                hintText: lang.searchHint,
                 prefixIconWidget: const PrefixSearchFormField(),
                 suffixIconWidget: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 17.w),
-                  child: SvgPicture.asset(
-                    MyImages.menu,
-                  ),
+                  child: SvgPicture.asset(MyImages.menu),
                 ),
               ),
               12.ph,
@@ -80,7 +91,7 @@ class _AppointmentViewState extends State<AppointmentView> {
                       radius: 16.r,
                       width: 86.w,
                       height: 28.h,
-                      text: "عرض اليوم",
+                      text: lang.showToday,
                     ),
                   ),
                 ],
@@ -92,11 +103,12 @@ class _AppointmentViewState extends State<AppointmentView> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    BlocBuilder<AppointmentsCubit, AppintmentsState>(
+                    BlocBuilder<AppointmentsCubit, AppointmentsState>(
                       builder: (context, state) => SizedBox(
                         width: 340.w,
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,
+
                           itemBuilder: (context, index) {
                             bool isSelected = cubit.index == index;
                             return InkWell(
@@ -125,44 +137,54 @@ class _AppointmentViewState extends State<AppointmentView> {
               12.ph,
             ],
           ),
-          BlocBuilder<AppointmentsCubit, AppintmentsState>(
+          BlocBuilder<AppointmentsCubit, AppointmentsState>(
             builder: (context, state) {
-              log("llll is ${cubit.getMySessionsEntities?.data?.length}");
-
-              // Handle loading state
               if (state is GetSessionsLoadingState) {
-                return const Expanded(
-                  child: LectureTimeTableShimmer(),
-                );
+                return const Expanded(child: LectureTimeTableShimmer());
               }
 
-              // Handle error state
               if (state is GetSessionsErrorState) {
                 return Expanded(
                   child: NoDataAnimatedImageWidget(
-                    message: "Error: ${state.error}",
+                    message: "${lang.errorOccurred}: ${state.error}",
                   ),
                 );
               }
 
-              // Handle success state
               final sessions = cubit.getMySessionsEntities?.data;
-
               return Expanded(
                 child: sessions?.isNotEmpty == true
                     ? ListView.separated(
-                        itemBuilder: (context, index) =>
-                            LectureTimeTableContainer(
-                          itemCount: index,
-                          model: cubit.getMySessionsEntities ??
-                              GetMySessionsEntity(),
-                        ),
-                        separatorBuilder: (context, index) => 8.ph,
-                        itemCount: sessions?.length ?? 0,
+                        controller: cubit.sessionByDateScrollController,
+                        itemBuilder: (context, index) {
+                          if (index == sessions?.length) {
+                            return LectureTimeTableLoaderContainer();
+                          }
+                          final session = sessions![index];
+
+                          return LectureTimeTableContainer(
+                            onTap: () {
+                              Navigator.pushNamed(
+                                context,
+                                RoutePaths.lectureView,
+                                arguments: session.id ?? -1,
+                              );
+                            },
+                            model: session,
+                          );
+                        },
+                        separatorBuilder: (context, index) {
+                          if (cubit.isLoadingMore &&
+                              index == sessions!.length - 1) {
+                            return const SizedBox.shrink();
+                          }
+                          return 8.ph;
+                        },
+                        itemCount:
+                            (sessions?.length ?? 0) +
+                            (cubit.isLoadingMore ? 1 : 0),
                       )
-                    : const NoDataAnimatedImageWidget(
-                        message: "No Data Available",
-                      ),
+                    : NoDataAnimatedImageWidget(message: lang.noData),
               );
             },
           ),

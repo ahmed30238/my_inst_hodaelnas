@@ -4,8 +4,8 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 
-class GetStudentAssignmentUsecase extends BaseUsecase<
-    GetStudentAssignmentEntities, GetStudentAssignmentParameters> {
+class GetStudentAssignmentUsecase extends BaseUseCase<
+    GetAssignmentsTapsEntity, GetStudentAssignmentParameters> {
   final BaseRepository baseRepository;
 
   GetStudentAssignmentUsecase({
@@ -13,7 +13,7 @@ class GetStudentAssignmentUsecase extends BaseUsecase<
   });
 
   @override
-  Future<Either<Failure, GetStudentAssignmentEntities>> call(
+  Future<Either<Failure, GetAssignmentsTapsEntity>> call(
       {required GetStudentAssignmentParameters parameter}) async {
     return await baseRepository.getStudentAssignment(
       programId: parameter.programId,

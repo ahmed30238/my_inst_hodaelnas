@@ -34,7 +34,7 @@ class UpperSideCardWidget extends StatelessWidget {
                 "Current Balance",
                 style: GoogleFonts.mPlusRounded1c().copyWith(
                   fontFamily: "SF Pro Display",
-                  color: MainColors.white,
+                  color: MainColors.background,
                   fontWeight: FontWeight.w600,
                 ),
               ),

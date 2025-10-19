@@ -1,3 +1,4 @@
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
 import 'package:eazifly/domain/use_cases/get_programs.dart';
 import 'package:eazifly/presentation/controller/programs/programs_state.dart';
@@ -18,6 +19,7 @@ class ProgramsCubit extends Cubit<ProgramsState> {
   void getPrograms({
     required bool isFilter,
     String? title,
+    required BuildContext context,
   }) async {
     getProgramsLoader = true;
     emit(GetProgramsLoadingState());
@@ -30,6 +32,7 @@ class ProgramsCubit extends Cubit<ProgramsState> {
       (l) {
         getProgramsLoader = false;
         emit(GetProgramsErrorState(errorMessage: l.message));
+        delightfulToast(message: l.message, context: context);
       },
       (r) {
         getProgramsLoader = false;

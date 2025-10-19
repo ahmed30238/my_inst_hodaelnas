@@ -60,7 +60,7 @@ class RowTexts extends StatelessWidget {
                       text = userProfileModel?.renewDate != null
                           ? userProfileModel!.renewDate!
                               .toIso8601String()
-                              .substring(0, 9)
+                              .substring(0, 10)
                           : '';
                       break;
                     case 3:
@@ -79,11 +79,11 @@ class RowTexts extends StatelessWidget {
                       maxLines: 1,
                       textAlign: TextAlign.center,
                       style: style?.copyWith(
-                            color: index == 3 ? MainColors.blueTextColor : null,
+                            color: index == 3 ? MainColors.primary : null,
                           ) ??
                           MainTextStyle.mediumTextStyle(
                             fontSize: 12,
-                            color: MainColors.grayTextColors,
+                            color: MainColors.onSurfaceSecondary,
                           ),
                     ),
                   ),

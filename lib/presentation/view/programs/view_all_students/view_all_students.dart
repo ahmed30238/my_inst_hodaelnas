@@ -3,6 +3,7 @@ import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/suffix_menu_form_field.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -32,6 +33,7 @@ class _ViewAllStudentsState extends State<ViewAllStudents> {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!; // إضافة متغير lang
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight.h),
@@ -40,7 +42,7 @@ class _ViewAllStudentsState extends State<ViewAllStudents> {
           builder: (context, state) => CustomAppBar(
             leadingCustomWidth: 80.w,
             mainTitle: cubit.getProgramDetailsEntities?.data?.title ?? "",
-            leadingText: "عودة",
+            leadingText: lang.back,
             isCenterTitle: true,
             onLeadinTap: () => back(context),
           ),
@@ -54,7 +56,7 @@ class _ViewAllStudentsState extends State<ViewAllStudents> {
             prefixIconWidget: const PrefixSearchFormField(),
             controller: TextEditingController(),
             suffixIconWidget: const SuffixMenuFormField(),
-            hintText: "أكتب للبحث",
+            hintText: lang.searchHint,
           ),
           20.ph,
           BlocBuilder<ProgramDetailsCubit, ProgramDetailsState>(
@@ -68,7 +70,7 @@ class _ViewAllStudentsState extends State<ViewAllStudents> {
 
               // إذا لا توجد بيانات
               if (studentList == null || studentList.isEmpty) {
-                return const Center(child: Text("لا يوجد طلاب حالياً"));
+                return Center(child: Text(lang.noStudentsCurrently));
               }
 
               return ListView.separated(
@@ -77,7 +79,7 @@ class _ViewAllStudentsState extends State<ViewAllStudents> {
                 itemBuilder: (context, index) {
                   var student = studentList[index];
                   return StudentItem(
-                    age: "${student.age} عام",
+                    age: "${student.age} ${lang.year}",
                     image: "${student.image}",
                     name: "${student.firstName} ${student.lastName}",
                     nextDate: "",
@@ -114,7 +116,7 @@ class StudentItem extends StatelessWidget {
       width: 343.w,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
-        color: MainColors.veryLightGrayFormField,
+        color: MainColors.inputFill,
         borderRadius: 16.cr,
       ),
       child: Row(
@@ -139,7 +141,7 @@ class StudentItem extends StatelessWidget {
                 age,
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 12,
-                  color: MainColors.grayTextColors,
+                  color: MainColors.onSurfaceSecondary,
                 ),
               ),
             ],
@@ -150,7 +152,7 @@ class StudentItem extends StatelessWidget {
           //   crossAxisAlignment: CrossAxisAlignment.center,
           //   children: [
           //     Text(
-          //       "المحاضرة القادمة",
+          //       lang.nextLecture,
           //       style: MainTextStyle.boldTextStyle(
           //         fontSize: 12,
           //         color: MainColors.grayTextColors,

@@ -54,12 +54,12 @@ class PersonaListTile extends StatelessWidget {
         // decoration: BoxDecoration(
         //   borderRadius: BorderRadius.circular(radius ?? 15.r),
         //   image: DecorationImage(
-        //     fit: BoxFit.cover,
-        //     image: image == null
-        //         ? const AssetImage(
-        //             MyImages.community,
-        //           )
-        //         : NetworkImage(image ?? ""),
+        //   fit: BoxFit.cover,
+        //   image: image == null
+        //       ? const AssetImage(
+        //           MyImages.community,
+        //         )
+        //       : NetworkImage(image ?? ""),
         //   ),
         // ),
       ),
@@ -69,7 +69,7 @@ class PersonaListTile extends StatelessWidget {
           title,
           style: MainTextStyle.boldTextStyle(
             fontSize: titleFontSize ?? 12,
-            color: MainColors.blackText,
+            color: MainColors.onSecondary,
           ),
         ),
       ),
@@ -81,7 +81,7 @@ class PersonaListTile extends StatelessWidget {
             style: subTitleTextStyle ??
                 MainTextStyle.boldTextStyle(
                   fontSize: subTitleFontSize ?? 14,
-                  color: MainColors.grayTextColors,
+                  color: MainColors.onSurfaceSecondary,
                 ),
           ),
       minTileHeight: 0.h,

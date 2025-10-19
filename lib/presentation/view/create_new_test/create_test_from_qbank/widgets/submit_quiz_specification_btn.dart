@@ -29,7 +29,7 @@ class SubmitQuizSpecificatiobBtn extends StatelessWidget {
                 : () async {
                     await cubit.postQuiz(context);
                   },
-            color: MainColors.blueTextColor,
+            color: MainColors.primary,
             radius: 16.r,
             child: cubit.postQuizLoader
                 ? const CircularProgressIndicator.adaptive()

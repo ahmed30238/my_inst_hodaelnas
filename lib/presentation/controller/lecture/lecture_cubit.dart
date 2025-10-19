@@ -1,338 +1,900 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
-import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
+import 'package:eazifly/core/no_return_data_model/no_return_data_entity.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
+import 'package:eazifly/data/models/sessions/add_meeting_session_content_to_json.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
+import 'package:eazifly/domain/entities/get_games_entity.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
-import 'package:eazifly/domain/entities/get_program_quizzes_using_program_id_entities.dart';
-import 'package:eazifly/domain/entities/get_session_assignment_entities.dart';
+import 'package:eazifly/domain/entities/get_session_content_using_session_id_entity.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
-import 'package:eazifly/domain/entities/get_session_reports_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
+import 'package:eazifly/domain/use_cases/add_meeting_session_content_after_session.dart';
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_games_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_assignmets_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_session_content_using_session_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_details_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_reports_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_feedback_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_cancel_session_entities.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
-import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
-import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/deliveries_body.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/exam_body.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/notes_body.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/report_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../data/models/games/get_games_model.dart';
+import '../../../domain/entities/get_student_assignment_entities.dart';
+import '../../../domain/entities/get_user_quizzes_entities.dart';
+import '../../../domain/entities/get_user_reports_entities.dart';
 
 class LectureCubit extends Cubit<LectureState> {
   LectureCubit({
     required this.getCancelSessionReasonUsecase,
     required this.postCancelSessionUsecase,
     required this.getSessionReportsUsecase,
-    required this.getSessionDetailsUsecase,
+    required this.getSessionDetailsUseCase,
     required this.getSessionAssignmentUsecase,
-    required this.getSessionsUsingProgramIdUsecase,
+    required this.getSessionsUsingProgramIdUseCase,
     required this.getProgramQuizzesUsingProgramIdUsecase,
-    required this.getUserFeedbackUsecase,
+    required this.getUserFeedbackUseCase,
+    required this.getSessionContentUsingSessionIdUseCase,
+    required this.addMeetingSessionContentAfterSessionUseCase,
+    required this.getGamesUseCase,
   }) : super(LectureInitial());
 
   static LectureCubit get(context) => BlocProvider.of(context);
-  late TabController controller;
+  TabController? controller;
   int userId = -1;
+
   void fillUserId(int val) {
     userId = val;
   }
 
-  void initController({
-    required TickerProvider vsync,
-    required int sessionId,
-    required int programId,
-    BuildContext? context,
-  }) {
-    if (context != null) {}
+  int currentProgramId = -1;
 
-    controller = TabController(length: tabs.length, vsync: vsync)
-      ..addListener(
-        () {
-          if (controller.indexIsChanging) {
-            emit(TabIndexState());
-          }
-          switch (controller.index) {
-            case 0:
-              // تاب الإحصائيات - البيانات متوفرة بالفعل
-              break;
-            case 1:
-              getSessionsUsingProgramId(programId: programId);
-              break;
-            case 2:
-              // تاب الامتحانات - استدعاء getUserQuizzes من StudentsCubit
-              getQuizzesUsingProgramId(programId: programId);
-              break;
-            case 3:
-              // تاب التسليمات
-              getSessionAssignments(sessionId: sessionId);
-              break;
-            case 4:
-              // تاب التقارير
-              getSessionReports(sessionId: sessionId);
-              break;
-            case 5:
-              // تاب الملاحظات - استدعاء getUserFeedBack من StudentsCubit
-              getUserFeedBack(
-                  getSessionDetailsEntities?.data?.users?[userIndex].id ?? 0);
-              break;
-            default:
-          }
-        },
-      );
-  }
-
-  List<bool> isReadNote = [];
-
-  void initIsReadList() {
-    final list = getUserFeedbackEntities?.data ?? [];
-    isReadNote = list.map((e) => e.isRead ?? false).toList();
-  }
-
-  bool getFeedbackLoader = false;
-  final GetUserFeedbackUsecase getUserFeedbackUsecase;
-  GetUserFeedbackEntities? getUserFeedbackEntities;
-
-  Future<void> getUserFeedBack(int userId) async {
-    getFeedbackLoader = true;
-    emit(GetUserFeedbackLoadingState());
-    final res = await getUserFeedbackUsecase.call(
-      parameter: GetUserFeedbackParameters(userId: userId),
-    );
-    res.fold(
-      (l) {
-        getFeedbackLoader = false;
-        emit(GetUserFeedbackErrorState(errorMessage: l.message));
-      },
-      (r) {
-        getFeedbackLoader = false;
-        getUserFeedbackEntities = r;
-        initIsReadList();
-        emit(GetUserFeedbackSuccesState());
-      },
-    );
-  }
-
-  List<Widget> tabsView(BuildContext context) {
-    // var studentsCubit = StudentsCubit.get(context);
-    var title = getSessionReportsEntity?.data
-            ?.map(
-              (e) =>
-                  "تقرير للطالب ${e.reportForName} من المعلم ${e.reportMakerName}",
-            )
-            .toList() ??
-        [];
-
-    var date = getSessionReportsEntity?.data
-            ?.map((e) =>
-                formatDate(e.createdAt ?? DateTime.now()).substring(0, 10))
-            .toList() ??
-        [];
-    List<Widget> screens = [
-      StatsArea(
-        chartData: chartData,
-        gradientColors: gradientColors,
-      ),
-      TimeTable(
-        model: getSessionsUsingProgramIdEntities ?? GetMySessionsEntity(),
-        separatorPadding: 8.h,
-      ),
-      ExamBodyWidget(
-        listLength: getProgramQuizzesUsingProgramIdEntities?.data?.length ?? 0,
-        state: (getProgramQuizzesUsingProgramIdEntities?.data
-                ?.map((e) => e.level ?? "اسم الامتحان")
-                .toList() ??
-            []),
-        subTitle: (getProgramQuizzesUsingProgramIdEntities?.data
-                ?.map((e) => formatDateTime(e.deadline ?? DateTime.now()))
-                .toList() ??
-            []),
-        title: (getProgramQuizzesUsingProgramIdEntities?.data
-                ?.map((e) => e.title ?? "not yet")
-                .toList() ??
-            []),
-
-        // model: getProgramQuizzesUsingProgramIdEntities!
-      ),
-      DeliveriesBodyWidget(
-        listLength: getSessionAssignmentsEntities?.data?.length ?? 0,
-        title: getSessionAssignmentsEntities?.data
-                ?.map((e) => e.title?.toString() ?? "بدون عنوان")
-                .toList() ??
-            [],
-        subTitle: getSessionAssignmentsEntities?.data
-                ?.map((e) => e.text?.toString() ?? "بدون وصف")
-                .toList() ??
-            [],
-        hasNote:
-            getSessionAssignmentsEntities?.data?.map((e) => false).toList() ??
-                [],
-      ),
-      ReportBody(
-        date: date,
-        description: date,
-        title: title,
-        length: getSessionReportsEntity?.data?.length ?? 0,
-      ),
-      NotesBodyWidget(
-        date: (getUserFeedbackEntities?.data
-                ?.map(
-                  (e) => formatDate(e.date ?? DateTime.now()).substring(0, 11),
-                )
-                .toList() ??
-            []),
-        feedback: (getUserFeedbackEntities?.data
-                ?.map((e) => e.feedback ?? "")
-                .toList() ??
-            []),
-        instructor: (getUserFeedbackEntities?.data
-                ?.map((e) => e.instructor ?? "")
-                .toList() ??
-            []),
-        listLength: getUserFeedbackEntities?.data?.length ?? 0,
-        isReadList: isReadNote,
-        onTap: (index) => makeFeedbackRead(index),
-      ),
-    ];
-    return screens;
-  }
-
-  void makeFeedbackRead(int index) async {
-    // if (isReadNote[index]) return;
-
-    // isReadNote[index] = true;
-    // makeFeedbackReadLoader = true;
-    // emit(MakeFeedBackReadLoadingState());
-
-    // final result = await makeFeedbackReadUsecase.call(
-    //   parameter: MakeFeedbackReadParameters(
-    //     feedbackId: getUserFeedbackEntities?.data?[index].id ?? -1,
-    //   ),
-    // );
-
-    // result.fold(
-    //   (l) {
-    //     isReadNote[index] = false;
-    //     emit(MakeFeedBackReadErrorState(errorMessage: l.message));
-    //   },
-    //   (r) {
-    //     makeFeedbackReadEntities = r;
-    //     emit(MakeFeedBackReadSuccessState());
-    //   },
-    // );
-    // makeFeedbackReadLoader = false;
+  fillCurrentProgramId(int id) {
+    currentProgramId = id;
   }
 
   var tabs = [
-    "الإحصائيات",
+    "محتوى المحاضرة",
+    "الانشطة",
     "المواعيد",
     "الإمتحانات",
     "التسليمات",
     "التقارير",
     "ملاحظات",
   ];
-  GetMySessionsEntity? getSessionsUsingProgramIdEntities;
-  GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUsecase;
-  bool getSessionsUsingProgramIdLoader = false;
-  Future<void> getSessionsUsingProgramId({required int programId}) async {
-    getSessionsUsingProgramIdLoader = true;
-    emit(GetSessionUsingProgramIdLoadingState());
-    var res = await getSessionsUsingProgramIdUsecase.call(
-      parameter: GetSessionsUsingProgramIdParameters(
-        programId: programId,
+
+  // Initialize TabController
+  void initController({required TickerProvider vsync, required int sessionId}) {
+    controller = TabController(length: tabs.length, vsync: vsync)
+      ..addListener(() {
+        if (controller!.indexIsChanging) {
+          emit(TabIndexState());
+        }
+        int programId =
+            int.tryParse(getSessionDetailsEntities?.data?.programId ?? "0") ??
+            0;
+        fillCurrentProgramId(programId);
+        switch (controller?.index) {
+          case 0:
+            getSessionContentUsingSessionId(sessionId: sessionId);
+            initSessionContentScrollController(sessionId: sessionId);
+            break;
+          case 1:
+            getGames(programId: programId);
+            initGamesScrollController();
+            break;
+          case 2:
+            getSessionsUsingProgramId(programId: programId);
+            initSessionsScrollController();
+            break;
+          case 3:
+            getQuizzesUsingProgramId(programId: programId);
+            initQuizzesScrollController();
+            break;
+          case 4:
+            getSessionAssignments(sessionId: sessionId);
+            initAssignmentsScrollController(sessionId: sessionId);
+            break;
+          case 5:
+            getSessionReports(sessionId: sessionId);
+            initReportsScrollController(sessionId: sessionId);
+            break;
+          case 6:
+            getUserFeedBack(userId);
+            initFeedbackScrollController(userId);
+            break;
+          default:
+        }
+      });
+  }
+
+  @override
+  Future<void> close() {
+    controller?.dispose();
+    _gamesScrollController.dispose();
+    _sessionContentScrollController.dispose();
+    _sessionsScrollController.dispose();
+    _quizzesScrollController.dispose();
+    _assignmentsScrollController.dispose();
+    _reportsScrollController.dispose();
+    _feedbackScrollController.dispose();
+    return super.close();
+  }
+
+  // ============================================
+  // Tab 0: Session Content
+  // ============================================
+  GetSessionContentUsingSessionIdEntity? getSessionContentUsingSessionIdEntity;
+  GetSessionContentUsingSessionIdUseCase getSessionContentUsingSessionIdUseCase;
+  bool getSessionContentUsingSessionIdLoader = false;
+  bool isLoadingMoreSessionContent = false;
+  bool hasMoreSessionContent = false;
+  int currentSessionContentPage = 1;
+  static const perSessionContentPage = 10;
+  List<bool> checkedContent = [];
+
+  final ScrollController _sessionContentScrollController = ScrollController();
+
+  ScrollController get sessionContentScrollController =>
+      _sessionContentScrollController;
+
+  void initSessionContentScrollController({required int sessionId}) {
+    _sessionContentScrollController.addListener(() {
+      if (_sessionContentScrollController.position.pixels >=
+          _sessionContentScrollController.position.maxScrollExtent * .9) {
+        loadMoreSessionContent(sessionId: sessionId);
+      }
+    });
+  }
+
+  void fillCheckedContent() {
+    final list = getSessionContentUsingSessionIdEntity?.data;
+    checkedContent = list?.map((e) => e.checked ?? false).toList() ?? [];
+  }
+
+  void changeContentCheckValue(int index) {
+    if (checkedContent[index]) return;
+    checkedContent[index] = true;
+    emit(ChangeCheckedContentValueState());
+  }
+
+  Future<void> getSessionContentUsingSessionId({
+    required int sessionId,
+    bool isLoadMore = false,
+  }) async {
+    if (!isLoadMore) {
+      currentSessionContentPage = 1;
+      getSessionContentUsingSessionIdLoader = true;
+      hasMoreSessionContent = true;
+      getSessionContentUsingSessionIdEntity = null;
+      emit(GetSessionContentUsingSessionIdLoadingState());
+    } else {
+      if (isLoadingMoreSessionContent || !hasMoreSessionContent) return;
+      isLoadingMoreSessionContent = true;
+      emit(GetSessionContentUsingSessionIdLoadingMoreState());
+    }
+
+    var res = await getSessionContentUsingSessionIdUseCase.call(
+      parameter: GetSessionContentUsingSessionIdParameters(
+        sessionId: sessionId,
+        currentPage: currentSessionContentPage,
+        perPage: perSessionContentPage,
       ),
     );
+
     res.fold(
       (l) {
-        getSessionsUsingProgramIdLoader = false;
-        emit(GetSessionUsingProgramIdErrorState(errorMessage: l.message));
+        isLoadingMoreSessionContent = false;
+        if (isLoadMore) {
+          emit(
+            GetSessionContentUsingSessionIdLoadingMoreErrorState(
+              errorMessage: l.message,
+            ),
+          );
+        } else {
+          getSessionContentUsingSessionIdLoader = false;
+          emit(
+            GetSessionContentUsingSessionIdErrorState(errorMessage: l.message),
+          );
+        }
       },
       (r) {
+        isLoadingMoreSessionContent = false;
+        if (isLoadMore && getSessionContentUsingSessionIdEntity != null) {
+          if (r.data != null) {
+            getSessionContentUsingSessionIdEntity!.data!.addAll(r.data!);
+          }
+        } else {
+          getSessionContentUsingSessionIdEntity = r;
+        }
+
+        if (r.meta != null) {
+          hasMoreSessionContent =
+              currentSessionContentPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreSessionContent =
+              (r.data?.length ?? 0) >= perSessionContentPage;
+        }
+
+        currentSessionContentPage++;
+        getSessionContentUsingSessionIdLoader = false;
+        fillCheckedContent();
+        emit(GetSessionContentUsingSessionIdSuccessState());
+      },
+    );
+  }
+
+  void loadMoreSessionContent({required int sessionId}) {
+    if (hasMoreSessionContent && !isLoadingMoreSessionContent) {
+      getSessionContentUsingSessionId(sessionId: sessionId, isLoadMore: true);
+    }
+  }
+
+  // ============================================
+  // Tab 1: Games
+  // ============================================
+  GetGamesEntity? getGamesEntity;
+  GetGamesUseCase getGamesUseCase;
+  bool getGamesLoader = false;
+  bool isLoadingMoreGames = false;
+  bool hasMoreGames = false;
+  int currentGamesPage = 1;
+  static const perGamesPage = 10;
+
+  final ScrollController _gamesScrollController = ScrollController();
+
+  ScrollController get gamesScrollController => _gamesScrollController;
+  bool isGamesScrollControllerInited = false;
+
+  void initGamesScrollController() {
+    if (isGamesScrollControllerInited) return;
+
+    _gamesScrollController.addListener(() {
+      if (_gamesScrollController.position.pixels >=
+          _gamesScrollController.position.maxScrollExtent * .9) {
+        loadMoreGames();
+      }
+    });
+
+    isGamesScrollControllerInited = true;
+  }
+
+  Future<void> getGames({
+    bool isLoadMore = false,
+    required int programId,
+  }) async {
+    if (!isLoadMore) {
+      currentGamesPage = 1;
+      getGamesLoader = true;
+      hasMoreGames = true;
+      getGamesEntity = null;
+      emit(GetGamesLoadingState());
+    } else {
+      if (isLoadingMoreGames || !hasMoreGames) return;
+      isLoadingMoreGames = true;
+      emit(GetGamesLoadingMoreState());
+    }
+
+    final res = await getGamesUseCase.call(
+      parameter: GetGamesParameters(
+        programId: programId,
+        currentPage: currentGamesPage,
+        perPage: perGamesPage,
+      ),
+    );
+
+    res.fold(
+      (l) {
+        isLoadingMoreGames = false;
+        if (isLoadMore) {
+          emit(GetGamesLoadingMoreErrorState(errorMessage: l.message));
+        } else {
+          getGamesLoader = false;
+          emit(GetGamesErrorState(errorMessage: l.message));
+        }
+      },
+      (r) {
+        log(
+          "📦 API Response - Current: ${r.meta?.currentPage}, Last: ${r.meta?.lastPage}",
+        );
+        log("📦 Data count: ${r.data?.length}");
+
+        isLoadingMoreGames = false;
+
+        if (isLoadMore && getGamesEntity != null) {
+          if (r.data != null) {
+            getGamesEntity!.data!.addAll(r.data!);
+          }
+          if (r.meta != null) {
+            getGamesEntity!.meta = r.meta;
+          }
+        } else {
+          getGamesEntity = r;
+        }
+
+        if (r.meta != null) {
+          int apiCurrentPage = r.meta!.currentPage ?? currentGamesPage;
+          int apiLastPage = r.meta!.lastPage ?? 1;
+
+          currentGamesPage = apiCurrentPage + 1;
+
+          hasMoreGames = apiCurrentPage < apiLastPage;
+        } else {
+          hasMoreGames = (r.data?.length ?? 0) >= perGamesPage;
+          currentGamesPage++;
+        }
+
+        getGamesLoader = false;
+        filterGames();
+        emit(GetGamesSuccessState());
+      },
+    );
+  }
+
+  void loadMoreGames() {
+    if (hasMoreGames && !isLoadingMoreGames) {
+      getGames(programId: currentProgramId, isLoadMore: true);
+    }
+  }
+
+  // ============================================
+  // Filtering Games Logic:
+  // ============================================
+
+  Map<String, List<GamesDatumModel>> gamesMap = {};
+  List<String> availableTitles = [];
+  String? selectedTitle; // null يعني "الكل"
+
+  void filterGames() {
+    if (getGamesEntity?.data == null) return;
+
+    gamesMap.clear();
+    availableTitles.clear();
+
+    for (var game in getGamesEntity!.data!) {
+      String title = game.category?.title ?? "بدون عنوان";
+
+      if (gamesMap.containsKey(title)) {
+        gamesMap[title]!.add(game);
+      } else {
+        gamesMap[title] = [game];
+        availableTitles.add(title);
+      }
+    }
+
+    availableTitles.sort();
+
+    emit(GamesFilteredState());
+  }
+
+  List<GamesDatumModel> get filteredGames {
+    if (selectedTitle == null) {
+      return getGamesEntity?.data ?? [];
+    } else {
+      return gamesMap[selectedTitle] ?? [];
+    }
+  }
+
+  // دالة لتغيير الـ title المختار
+  void selectTitle(String? title) {
+    selectedTitle = title;
+    if (_gamesScrollController.hasClients) {
+      _gamesScrollController.jumpTo(0);
+    }
+    emit(TitleSelectedState());
+  }
+
+  void clearFilter() {
+    selectedTitle = null;
+    emit(TitleSelectedState());
+  }
+
+  // ============================================
+  // Tab 2: Sessions (Timetable)
+  // ============================================
+  GetMySessionsEntity? getSessionsUsingProgramIdEntities;
+  GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUseCase;
+  bool getSessionsUsingProgramIdLoader = false;
+  bool isLoadingMoreSessions = false;
+  bool hasMoreSessions = false;
+  int currentSessionsPage = 1;
+  static const perSessionsPage = 10;
+
+  final ScrollController _sessionsScrollController = ScrollController();
+
+  ScrollController get sessionsScrollController => _sessionsScrollController;
+  bool isInited = false;
+
+  void initSessionsScrollController() {
+    if (isInited) return;
+    log("init more than once");
+    _sessionsScrollController.addListener(() {
+      if (_sessionsScrollController.position.pixels >=
+          _sessionsScrollController.position.maxScrollExtent * .9) {
+        loadMoreSessions();
+      }
+    });
+    isInited = true;
+  }
+
+  Future<void> getSessionsUsingProgramId({
+    required int programId,
+    bool isLoadMore = false,
+  }) async {
+    if (!isLoadMore) {
+      currentSessionsPage = 1;
+      getSessionsUsingProgramIdLoader = true;
+      hasMoreSessions = true;
+      getSessionsUsingProgramIdEntities = null;
+      emit(GetSessionUsingProgramIdLoadingState());
+    } else {
+      if (isLoadingMoreSessions || !hasMoreSessions) return;
+      isLoadingMoreSessions = true;
+      emit(GetSessionUsingProgramIdLoadingMoreState());
+    }
+
+    var res = await getSessionsUsingProgramIdUseCase.call(
+      parameter: GetSessionsUsingProgramIdParameters(
+        programId: programId,
+        currentPage: currentSessionsPage,
+        perPage: perSessionsPage,
+      ),
+    );
+
+    res.fold(
+      (l) {
+        isLoadingMoreSessions = false;
+        if (isLoadMore) {
+          emit(
+            GetSessionUsingProgramIdLoadingMoreErrorState(
+              errorMessage: l.message,
+            ),
+          );
+        } else {
+          getSessionsUsingProgramIdLoader = false;
+          emit(GetSessionUsingProgramIdErrorState(errorMessage: l.message));
+        }
+      },
+      (r) {
+        isLoadingMoreSessions = false;
+        if (isLoadMore && getSessionsUsingProgramIdEntities != null) {
+          if (r.data != null) {
+            getSessionsUsingProgramIdEntities!.data!.addAll(r.data!);
+          }
+        } else {
+          getSessionsUsingProgramIdEntities = r;
+        }
+
+        if (r.meta != null) {
+          hasMoreSessions = currentSessionsPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreSessions = (r.data?.length ?? 0) >= perSessionsPage;
+        }
+
+        currentSessionsPage++;
         getSessionsUsingProgramIdLoader = false;
-        getSessionsUsingProgramIdEntities = r;
         emit(GetSessionUsingProgramIdSuccessState());
       },
     );
   }
 
-  GetProgramQuizzesUsingProgramIdEntities?
-      getProgramQuizzesUsingProgramIdEntities;
+  void loadMoreSessions() {
+    if (hasMoreSessions && !isLoadingMoreSessions) {
+      getSessionsUsingProgramId(programId: currentProgramId, isLoadMore: true);
+    }
+  }
+
+  // ============================================
+  // Tab 3: Quizzes
+  // ============================================
+  GetQuizzesTapsEntity? getProgramQuizzesUsingProgramIdEntities;
   GetProgramQuizzesUsingProgramIdUsecase getProgramQuizzesUsingProgramIdUsecase;
   bool getProgramQuizzesUsingProgramIdLoader = false;
-  Future<void> getQuizzesUsingProgramId({required int programId}) async {
-    getProgramQuizzesUsingProgramIdLoader = true;
-    emit(GetProgramQuizzesUsingProgramIdLoadingState());
+  bool isLoadingMoreQuizzes = false;
+  bool hasMoreQuizzes = false;
+  int currentQuizzesPage = 1;
+  static const perQuizzesPage = 10;
+
+  final ScrollController _quizzesScrollController = ScrollController();
+
+  ScrollController get quizzesScrollController => _quizzesScrollController;
+
+  void initQuizzesScrollController() {
+    _quizzesScrollController.addListener(() {
+      if (_quizzesScrollController.position.pixels >=
+          _quizzesScrollController.position.maxScrollExtent * .9) {
+        loadMoreQuizzes();
+      }
+    });
+  }
+
+  Future<void> getQuizzesUsingProgramId({
+    required int programId,
+    bool isLoadMore = false,
+  }) async {
+    if (!isLoadMore) {
+      currentQuizzesPage = 1;
+      getProgramQuizzesUsingProgramIdLoader = true;
+      hasMoreQuizzes = true;
+      getProgramQuizzesUsingProgramIdEntities = null;
+      emit(GetProgramQuizzesUsingProgramIdLoadingState());
+    } else {
+      if (isLoadingMoreQuizzes || !hasMoreQuizzes) return;
+      isLoadingMoreQuizzes = true;
+      emit(GetProgramQuizzesUsingProgramIdLoadingMoreState());
+    }
+
     var res = await getProgramQuizzesUsingProgramIdUsecase.call(
       parameter: GetProgramQuizzesUsingProgramIdParameters(
         programId: programId,
+        currentPage: currentQuizzesPage,
+        perPage: perQuizzesPage,
       ),
     );
+
     res.fold(
       (l) {
-        getProgramQuizzesUsingProgramIdLoader = false;
-        emit(
-            GetProgramQuizzesUsingProgramIdErrorState(errorMessage: l.message));
+        isLoadingMoreQuizzes = false;
+        if (isLoadMore) {
+          emit(
+            GetProgramQuizzesUsingProgramIdLoadingMoreErrorState(
+              errorMessage: l.message,
+            ),
+          );
+        } else {
+          getProgramQuizzesUsingProgramIdLoader = false;
+          emit(
+            GetProgramQuizzesUsingProgramIdErrorState(errorMessage: l.message),
+          );
+        }
       },
       (r) {
+        isLoadingMoreQuizzes = false;
+        if (isLoadMore && getProgramQuizzesUsingProgramIdEntities != null) {
+          if (r.data != null) {
+            getProgramQuizzesUsingProgramIdEntities!.data!.addAll(r.data!);
+          }
+        } else {
+          getProgramQuizzesUsingProgramIdEntities = r;
+        }
+
+        if (r.meta != null) {
+          hasMoreQuizzes = currentQuizzesPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreQuizzes = (r.data?.length ?? 0) >= perQuizzesPage;
+        }
+
+        currentQuizzesPage++;
         getProgramQuizzesUsingProgramIdLoader = false;
-        getProgramQuizzesUsingProgramIdEntities = r;
         emit(GetProgramQuizzesUsingProgramIdSuccessState());
       },
     );
   }
 
+  void loadMoreQuizzes() {
+    if (hasMoreQuizzes && !isLoadingMoreQuizzes) {
+      getQuizzesUsingProgramId(programId: currentProgramId, isLoadMore: true);
+    }
+  }
+
+  // ============================================
+  // Tab 4: Assignments
+  // ============================================
+  GetAssignmentsTapsEntity? getSessionAssignmentsEntities;
+  GetSessionAssignmetsUsecase getSessionAssignmentUsecase;
+  bool getSessionAssignmentsLoader = false;
+  bool isLoadingMoreAssignments = false;
+  bool hasMoreAssignments = false;
+  int currentAssignmentsPage = 1;
+  static const perAssignmentsPage = 10;
+
+  final ScrollController _assignmentsScrollController = ScrollController();
+
+  ScrollController get assignmentsScrollController =>
+      _assignmentsScrollController;
+
+  void initAssignmentsScrollController({required int sessionId}) {
+    _assignmentsScrollController.addListener(() {
+      if (_assignmentsScrollController.position.pixels >=
+          _assignmentsScrollController.position.maxScrollExtent * .9) {
+        loadMoreAssignments(sessionId: sessionId);
+      }
+    });
+  }
+
+  Future<void> getSessionAssignments({
+    required int sessionId,
+    bool isLoadMore = false,
+  }) async {
+    if (!isLoadMore) {
+      currentAssignmentsPage = 1;
+      getSessionAssignmentsLoader = true;
+      hasMoreAssignments = true;
+      getSessionAssignmentsEntities = null;
+      emit(GetSessionAssignmentsLoadingState());
+    } else {
+      if (isLoadingMoreAssignments || !hasMoreAssignments) return;
+      isLoadingMoreAssignments = true;
+      emit(GetSessionAssignmentsLoadingMoreState());
+    }
+
+    var res = await getSessionAssignmentUsecase.call(
+      parameter: GetSessionAssignmentsParameters(
+        sessionId: sessionId,
+        currentPage: currentAssignmentsPage,
+        perPage: perAssignmentsPage,
+      ),
+    );
+
+    res.fold(
+      (l) {
+        isLoadingMoreAssignments = false;
+        if (isLoadMore) {
+          emit(
+            GetSessionAssignmentsLoadingMoreErrorState(errorMessage: l.message),
+          );
+        } else {
+          getSessionAssignmentsLoader = false;
+          emit(GetSessionAssignmentsErrorState(errorMessage: l.message));
+        }
+      },
+      (r) {
+        isLoadingMoreAssignments = false;
+        if (isLoadMore && getSessionAssignmentsEntities != null) {
+          if (r.data != null) {
+            getSessionAssignmentsEntities!.data!.addAll(r.data!);
+          }
+        } else {
+          getSessionAssignmentsEntities = r;
+        }
+
+        if (r.meta != null) {
+          hasMoreAssignments = currentAssignmentsPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreAssignments = (r.data?.length ?? 0) >= perAssignmentsPage;
+        }
+
+        currentAssignmentsPage++;
+        getSessionAssignmentsLoader = false;
+        emit(GetSessionAssignmentsSuccessState());
+      },
+    );
+  }
+
+  void loadMoreAssignments({required int sessionId}) {
+    if (hasMoreAssignments && !isLoadingMoreAssignments) {
+      getSessionAssignments(sessionId: sessionId, isLoadMore: true);
+    }
+  }
+
+  // ============================================
+  // Tab 5: Reports
+  // ============================================
+  GetReportsTapsEntity? getSessionReportsEntity;
+  GetSessionReportsUseCase getSessionReportsUsecase;
+  bool getSessionReportsLoader = false;
+  bool isLoadingMoreReports = false;
+  bool hasMoreReports = false;
+  int currentReportsPage = 1;
+  static const perReportsPage = 10;
+
+  final ScrollController _reportsScrollController = ScrollController();
+
+  ScrollController get reportsScrollController => _reportsScrollController;
+
+  void initReportsScrollController({required int sessionId}) {
+    _reportsScrollController.addListener(() {
+      if (_reportsScrollController.position.pixels >=
+          _reportsScrollController.position.maxScrollExtent * .9) {
+        loadMoreReports(sessionId: sessionId);
+      }
+    });
+  }
+
+  Future<void> getSessionReports({
+    required int sessionId,
+    bool isLoadMore = false,
+  }) async {
+    if (!isLoadMore) {
+      currentReportsPage = 1;
+      getSessionReportsLoader = true;
+      hasMoreReports = true;
+      getSessionReportsEntity = null;
+      emit(GetSessionReportsLoadingState());
+    } else {
+      if (isLoadingMoreReports || !hasMoreReports) return;
+      isLoadingMoreReports = true;
+      emit(GetSessionReportsLoadingMoreState());
+    }
+
+    var res = await getSessionReportsUsecase.call(
+      parameter: GetSessionReportsParameters(
+        sessionId: sessionId,
+        currentPage: currentReportsPage,
+        perPage: perReportsPage,
+      ),
+    );
+
+    res.fold(
+      (l) {
+        isLoadingMoreReports = false;
+        if (isLoadMore) {
+          emit(GetSessionReportsLoadingMoreErrorState(errorMessage: l.message));
+        } else {
+          getSessionReportsLoader = false;
+          emit(GetSessionReportsErrorState(errorMessage: l.message));
+        }
+      },
+      (r) {
+        isLoadingMoreReports = false;
+        if (isLoadMore && getSessionReportsEntity != null) {
+          if (r.data != null) {
+            getSessionReportsEntity!.data!.addAll(r.data!);
+          }
+        } else {
+          getSessionReportsEntity = r;
+        }
+
+        if (r.meta != null) {
+          hasMoreReports = currentReportsPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreReports = (r.data?.length ?? 0) >= perReportsPage;
+        }
+
+        currentReportsPage++;
+        getSessionReportsLoader = false;
+        emit(GetSessionReportsSuccessState());
+      },
+    );
+  }
+
+  void loadMoreReports({required int sessionId}) {
+    if (hasMoreReports && !isLoadingMoreReports) {
+      getSessionReports(sessionId: sessionId, isLoadMore: true);
+    }
+  }
+
+  // ============================================
+  // Tab 6: User Feedback
+  // ============================================
+  GetUserFeedbackEntities? getUserFeedbackEntities;
+  final GetUserFeedbackUsecase getUserFeedbackUseCase;
+  bool getFeedbackLoader = false;
+  bool isLoadingMoreFeedback = false;
+  bool hasMoreFeedback = false;
+  int currentFeedbackPage = 1;
+  static const perFeedbackPage = 10;
+
+  final ScrollController _feedbackScrollController = ScrollController();
+
+  ScrollController get feedbackScrollController => _feedbackScrollController;
+
+  void initFeedbackScrollController(int userId) {
+    _feedbackScrollController.addListener(() {
+      if (_feedbackScrollController.position.pixels >=
+          _feedbackScrollController.position.maxScrollExtent * .9) {
+        loadMoreFeedback(userId);
+      }
+    });
+  }
+
+  Future<void> getUserFeedBack(int userId, {bool isLoadMore = false}) async {
+    if (!isLoadMore) {
+      currentFeedbackPage = 1;
+      getFeedbackLoader = true;
+      hasMoreFeedback = true;
+      getUserFeedbackEntities = null;
+      emit(GetUserFeedbackLoadingState());
+    } else {
+      if (isLoadingMoreFeedback || !hasMoreFeedback) return;
+      isLoadingMoreFeedback = true;
+      emit(GetUserFeedbackLoadingMoreState());
+    }
+
+    final res = await getUserFeedbackUseCase.call(
+      parameter: GetUserFeedbackParameters(
+        userId: userId,
+        currentPage: currentFeedbackPage,
+        perPage: perFeedbackPage,
+      ),
+    );
+
+    res.fold(
+      (l) {
+        isLoadingMoreFeedback = false;
+        if (isLoadMore) {
+          emit(GetUserFeedbackLoadingMoreErrorState(errorMessage: l.message));
+        } else {
+          getFeedbackLoader = false;
+          emit(GetUserFeedbackErrorState(errorMessage: l.message));
+        }
+      },
+      (r) {
+        isLoadingMoreFeedback = false;
+        if (isLoadMore && getUserFeedbackEntities != null) {
+          if (r.data != null) {
+            getUserFeedbackEntities!.data!.addAll(r.data!);
+          }
+        } else {
+          getUserFeedbackEntities = r;
+        }
+
+        if (r.meta != null) {
+          hasMoreFeedback = currentFeedbackPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreFeedback = (r.data?.length ?? 0) >= perFeedbackPage;
+        }
+
+        currentFeedbackPage++;
+        getFeedbackLoader = false;
+        emit(GetUserFeedbackSuccesState());
+      },
+    );
+  }
+
+  void loadMoreFeedback(int userId) {
+    if (hasMoreFeedback && !isLoadingMoreFeedback) {
+      getUserFeedBack(userId, isLoadMore: true);
+    }
+  }
+
+  // ============================================
+  // Rest of the code (cancel session, session details, etc.)
+  // ============================================
+
   int cancelReasonIndex = -1;
+
   changeCancelReasonIndex(int index) {
     cancelReasonIndex = index;
     emit(CancelReasonIndexState());
   }
 
-  //! api
   GetCancelSessionReasonUsecase getCancelSessionReasonUsecase;
   GetCancelSessionReasonEntities? getCancelSessionReasonEntities;
-  void getCancelSessionReason() async {
+  bool getCancelSessionReasonLoader = false;
+
+  Future<void> getCancelSessionReason() async {
+    getCancelSessionReasonLoader = true;
     emit(GetProgramQuestionsLoadingState());
-    var res =
-        await getCancelSessionReasonUsecase.call(parameter: NoParameter());
+    var res = await getCancelSessionReasonUsecase.call(
+      parameter: NoParameter(),
+    );
     res.fold(
       (l) {
+        getCancelSessionReasonLoader = false;
         emit(GetProgramQuestionsErrorState(errorMessage: l.message));
       },
       (r) {
         getCancelSessionReasonEntities = r;
+        getCancelSessionReasonLoader = false;
         emit(GetProgramQuestionsSuccessState());
       },
     );
   }
 
   GetSessionDetailsEntities? getSessionDetailsEntities;
-  GetSessionDetailsUsecase getSessionDetailsUsecase;
+  GetSessionDetailsUsecase getSessionDetailsUseCase;
   bool getSessionDetailsLoading = false;
   List<GetSessionDetailsUserModel> usersList = [];
   int userIndex = 0;
+
   void onNextUserTapped() {
     if (userIndex < usersList.length - 1) {
       userIndex++;
       fillUserId(usersList[userIndex].id ?? -1);
       getSessionDetails(sessionId: 1); //TODO
-      log("can increment");
     }
-    log("can't increment");
     emit(IncrementUserIndexState());
   }
 
@@ -340,30 +902,25 @@ class LectureCubit extends Cubit<LectureState> {
     if (userIndex > 0) {
       userIndex--;
       fillUserId(usersList[userIndex].id ?? -1);
-      log("can decrement");
     }
-    log("can't decrement");
     emit(DecrementUserIndexState());
   }
 
   Future<void> getSessionDetails({required int sessionId}) async {
     usersList = [];
-    log("started");
     getSessionDetailsLoading = true;
     emit(GetSessionDetailsLoadingState());
-    var res = await getSessionDetailsUsecase.call(
-        parameter: GetSessionDetailsParameters(sessionId));
+    var res = await getSessionDetailsUseCase.call(
+      parameter: GetSessionDetailsParameters(sessionId),
+    );
     res.fold(
       (l) {
         getSessionDetailsLoading = false;
-        log("left");
         emit(GetSessionDetailsErrorState(errorMessage: l.message));
       },
       (r) {
         getSessionDetailsEntities = r;
         usersList.addAll(r.data?.users ?? []);
-        log("name is ${usersList.first.userName} length is ${usersList.length}");
-        log("right");
         getSessionDetailsLoading = false;
         emit(GetSessionDetailsSuccessState());
       },
@@ -373,11 +930,14 @@ class LectureCubit extends Cubit<LectureState> {
   PostCancelSessionEntities? postCancelSessionEntities;
   PostCancelSessionUsecase postCancelSessionUsecase;
   bool postCancelSessionLoader = false;
+
   Future<void> postCancelSession(int sessionId, BuildContext context) async {
     if (getCancelSessionReasonEntities?.data?.isEmpty == true ||
         cancelReasonIndex == -1) {
       delightfulToast(
-          message: "يجب اختيار سبب الغاء المحاضرة", context: context);
+        message: "يجب اختيار سبب الغاء المحاضرة",
+        context: context,
+      );
       return;
     }
     postCancelSessionLoader = true;
@@ -389,15 +949,12 @@ class LectureCubit extends Cubit<LectureState> {
     );
     emit(GetProgramQuestionsLoadingState());
     var res = await postCancelSessionUsecase.call(
-        parameter: PostCancelSessionParameters(data: data));
+      parameter: PostCancelSessionParameters(data: data),
+    );
     res.fold(
       (l) {
-        log("cancel session error");
         cancelReasonIndex = -1;
-        delightfulToast(
-          message: "فشل ارسال الطلب برجاء المحاولة في وقت لاحق",
-          context: context,
-        );
+        delightfulToast(message: l.message, context: context);
         postCancelSessionLoader = false;
         emit(GetProgramQuestionsErrorState(errorMessage: l.message));
       },
@@ -405,57 +962,49 @@ class LectureCubit extends Cubit<LectureState> {
         postCancelSessionEntities = r;
         postCancelSessionLoader = false;
         cancelReasonIndex = -1;
+        if (r.status == 422) {
+          delightfulToast(message: r.message ?? "", context: context);
+        } else {
+          delightfulToast(message: "تم ارسال الطلب بنجاح", context: context);
+        }
         emit(GetProgramQuestionsSuccessState());
-        delightfulToast(message: "تم ارسال الطلب بنجاح", context: context);
       },
     );
   }
 
-  GetSessionAssignmentsEntities? getSessionAssignmentsEntities;
-  GetSessionAssignmetsUsecase getSessionAssignmentUsecase;
-  bool getSessionAssignmentsLoader = false;
-  Future<void> getSessionAssignments({required int sessionId}) async {
-    getSessionAssignmentsLoader = true;
-    emit(GetSessionAssignmentsLoadingState());
-    var res = await getSessionAssignmentUsecase.call(
-        parameter: GetSessionAssignmentsParameters(sessionId: sessionId));
-    res.fold(
-      (l) {
-        getSessionAssignmentsLoader = false;
-        log("left");
-        emit(GetSessionAssignmentsErrorState(errorMessage: l.message));
-      },
-      (r) {
-        getSessionAssignmentsEntities = r;
-        log("right");
-        getSessionAssignmentsLoader = false;
-        emit(GetSessionAssignmentsSuccessState());
-      },
-    );
-  }
+  AddMeetingSessionContentAfterSessionUseCase
+  addMeetingSessionContentAfterSessionUseCase;
+  NoReturnDataEntity? noReturnDataEntity;
+  bool addSessionContentAfterSessionLoader = false;
 
-  GetSessionReportsEntity? getSessionReportsEntity;
-  GetSessionReportsUsecase getSessionReportsUsecase;
-  bool getSessionReportsLoader = false;
-  Future<void> getSessionReports({required int sessionId}) async {
-    getSessionReportsLoader = true;
-    emit(GetSessionReportsLoadingState());
-    var res = await getSessionReportsUsecase.call(
-      parameter: GetSessionReportsParameters(
-        sessionId: sessionId,
+  Future<void> addSessionContentAfterSession({
+    required String sessionId,
+    required int index,
+  }) async {
+    addSessionContentAfterSessionLoader = true;
+    emit(AddSessionContentAfterSessionLoadingState());
+    changeContentCheckValue(index);
+    var res = await addMeetingSessionContentAfterSessionUseCase.call(
+      parameter: AddMeetingSessionContentAfterSessionParameters(
+        data: AddMeetingSessionContentAfterSessionToJson(
+          sessionId: sessionId,
+          programSessionContentId:
+              getSessionContentUsingSessionIdEntity?.data?[index].id
+                  .toString() ??
+              "",
+        ),
       ),
     );
     res.fold(
       (l) {
-        getSessionReportsLoader = false;
-        log("left");
-        emit(GetSessionReportsErrorState(errorMessage: l.message));
+        addSessionContentAfterSessionLoader = false;
+        checkedContent[index] = false;
+        emit(AddSessionContentAfterSessionErrorState(errorMessage: l.message));
       },
       (r) {
-        getSessionReportsEntity = r;
-        log("right");
-        getSessionReportsLoader = false;
-        emit(GetSessionReportsSuccessState());
+        noReturnDataEntity = r;
+        addSessionContentAfterSessionLoader = false;
+        emit(AddSessionContentAfterSessionSuccessState());
       },
     );
   }

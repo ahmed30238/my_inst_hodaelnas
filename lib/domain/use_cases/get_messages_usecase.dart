@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 
 class GetMessagesUsecase
-    extends BaseUsecase<GetMessagesEntities, GetMessagesParameters> {
+    extends BaseUseCase<GetMessagesEntities, GetMessagesParameters> {
   final BaseRepository baseRepository;
 
   GetMessagesUsecase({required this.baseRepository});

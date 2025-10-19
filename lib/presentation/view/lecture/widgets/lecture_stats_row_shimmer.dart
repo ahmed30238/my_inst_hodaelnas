@@ -21,7 +21,7 @@ class LectureStatsShimmer extends StatelessWidget {
               width: 109.w,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10.r),
-                color: MainColors.veryLightGrayFormField,
+                color: MainColors.inputFill,
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,

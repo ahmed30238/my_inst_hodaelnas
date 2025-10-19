@@ -18,6 +18,11 @@ class GetOldChatsEntities {
 class GetOldChatsDatumEntities {
   @JsonKey(name: "id")
   int? id;
+  @JsonKey(name: "type")
+  String? type;
+  @JsonKey(name: "participants")
+  List<GetOldChatsParticipantElementModel>? participants;
+
   @JsonKey(name: "participant1")
   GetOldChatsParticipantModel? participant1;
   @JsonKey(name: "participant2")
@@ -32,6 +37,8 @@ class GetOldChatsDatumEntities {
     this.participant2,
     this.createdAt,
     this.latestMessage,
+    this.type,
+    this.participants,
   });
 }
 
@@ -44,11 +51,24 @@ class GetOldChatsLatestMessageEntities {
   String? senderType;
   @JsonKey(name: "message")
   String? message;
+  @JsonKey(name: "created_at")
+  DateTime? createdAt;
+  @JsonKey(name: "file")
+  String? file;
+  @JsonKey(name: "file_type")
+  String? fileType;
+  @JsonKey(name: "sender")
+  GetOldChatsSenderModel? sender;
+
   GetOldChatsLatestMessageEntities({
     this.id,
     this.chatId,
     this.senderType,
     this.message,
+    this.createdAt,
+    this.file,
+    this.fileType,
+    this.sender,
   });
 }
 
@@ -66,5 +86,41 @@ class GetOldChatsParticipantEntities {
     this.id,
     this.name,
     this.image,
+  });
+}
+class GetOldChatsSenderEntity {
+  @JsonKey(name: "id")
+  int? id;
+  @JsonKey(name: "name")
+  String? name;
+  @JsonKey(name: "image")
+  String? image;
+
+  GetOldChatsSenderEntity({this.id, this.name, this.image});
+}
+class GetOldChatsParticipantElementEntity {
+  @JsonKey(name: "id")
+  int? id;
+  @JsonKey(name: "chat_id")
+  String? chatId;
+  @JsonKey(name: "participant_type")
+  String? participantType;
+  @JsonKey(name: "participant_id")
+  String? participantId;
+  @JsonKey(name: "participant")
+  GetOldChatsSenderModel? participant;
+  @JsonKey(name: "created_at")
+  DateTime? createdAt;
+  @JsonKey(name: "updated_at")
+  DateTime? updatedAt;
+
+  GetOldChatsParticipantElementEntity({
+    this.id,
+    this.chatId,
+    this.participantType,
+    this.participantId,
+    this.participant,
+    this.createdAt,
+    this.updatedAt,
   });
 }

@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/presentation/controller/home_notification/home_notification_cubit.dart';
 import 'package:eazifly/presentation/controller/home_notification/home_notification_state.dart';
@@ -26,13 +27,13 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     var cubit = HomeNotificationCubit.get(context);
     return Scaffold(
       appBar: CustomAppBar(
-        
         isCenterTitle: true,
-        mainTitle: "الاشعارات",
-        leadingText: "عودة",
+        mainTitle: lang.notifications,
+        leadingText: lang.back,
         onLeadinTap: () => back(context),
       ),
       body: BlocBuilder(
@@ -47,7 +48,7 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
             // Show error UI when there's an error and no notifications
             return ErrorWidget(
               // ignore: unnecessary_type_check
-              'Unknown error',
+              lang.unknownError,
               // onRetry: () => cubit.fetchNotifications(
               //   isInitial: true,
               // ),
@@ -96,6 +97,7 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
   }
 
   Widget _buildEmptyState() {
+    var lang = context.loc!;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -107,7 +109,7 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
           ),
           SizedBox(height: 20.h),
           Text(
-            "لا توجد إشعارات",
+            lang.noNotifications,
             style: TextStyle(
               fontSize: 20.sp,
               fontWeight: FontWeight.bold,
@@ -116,18 +118,16 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
           ),
           SizedBox(height: 8.h),
           Text(
-            "لم يتم العثور على أي إشعارات حتى الآن",
-            style: TextStyle(
-              fontSize: 14.sp,
-              color: Colors.grey[500],
-            ),
+            lang.noNotificationsFound,
+            style: TextStyle(fontSize: 14.sp, color: Colors.grey[500]),
             textAlign: TextAlign.center,
           ),
           SizedBox(height: 30.h),
           ElevatedButton(
             onPressed: () {
-              HomeNotificationCubit.get(context)
-                  .fetchNotifications(isInitial: true);
+              HomeNotificationCubit.get(
+                context,
+              ).fetchNotifications(isInitial: true);
             },
             style: ElevatedButton.styleFrom(
               padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
@@ -135,10 +135,7 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
                 borderRadius: BorderRadius.circular(8.r),
               ),
             ),
-            child: Text(
-              "تحديث",
-              style: TextStyle(fontSize: 16.sp),
-            ),
+            child: Text(lang.refresh, style: TextStyle(fontSize: 16.sp)),
           ),
         ],
       ),
@@ -147,7 +144,8 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
 }
 
 String formatDateTime(DateTime dateTime) {
-  final dateFormat =
-      DateFormat('yyyy/MM/dd hh:mm a'); // مثال: 2025/05/25 03:45 PM
+  final dateFormat = DateFormat(
+    'yyyy/MM/dd hh:mm a',
+  ); // مثال: 2025/05/25 03:45 PM
   return dateFormat.format(dateTime);
 }

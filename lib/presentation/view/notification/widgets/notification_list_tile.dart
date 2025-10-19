@@ -2,7 +2,6 @@ import 'package:eazifly/core/component/texted_container.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -52,7 +51,7 @@ class CustomNotificationListTile extends StatelessWidget {
                 title,
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 15,
-                  color: MainColors.blackText,
+                  color: MainColors.onSecondary,
                 ),
               ),
               4.ph,
@@ -60,7 +59,7 @@ class CustomNotificationListTile extends StatelessWidget {
                 subTitle,
                 style: MainTextStyle.regularTextStyle(
                   fontSize: 12,
-                  color: MainColors.blackText,
+                  color: MainColors.onSecondary,
                 ),
               ),
 

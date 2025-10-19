@@ -8,7 +8,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/post_question_entities.dart';
 
 class PostQuestionUsecase
-    extends BaseUsecase<PostQuestionEntities, PostQuestionParameters> {
+    extends BaseUseCase<PostQuestionEntities, PostQuestionParameters> {
   BaseRepository baseRepository;
   PostQuestionUsecase({
     required this.baseRepository,

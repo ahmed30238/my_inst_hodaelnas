@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
@@ -23,6 +24,7 @@ class TestAndDelivery extends StatefulWidget {
 class _TestAndDeliveryState extends State<TestAndDelivery>
     with SingleTickerProviderStateMixin {
   late TestsAndDeliveryCubit cubit;
+
   @override
   void initState() {
     cubit = TestsAndDeliveryCubit.get(context);
@@ -35,79 +37,83 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
     // var cubit =
     return Column(
       children: [
-        Expanded(
-          child: ListView(
-            children: [
-              2.ph,
-              BlocBuilder<TestsAndDeliveryCubit, TestsAndDeliveryState>(
-                builder: (context, state) {
-                  return TestAndDeliveryTabBar(cubit: cubit);
-                },
-              ),
-              23.ph,
-              StudentStats(
-                horizontalPadding: 0,
-                onSecondItemTap: cubit.controller.index == 1
-                    ? () => Navigator.pushNamed(
-                        context, RoutePaths.chooseStudentDelivery)
-                    : () {},
-              ),
-              16.ph,
-              //! body is here
-              BlocBuilder(
-                bloc: cubit,
-                builder: (context, state) => cubit.body[cubit.controller.index],
-              ),
+        2.ph,
+        BlocBuilder<TestsAndDeliveryCubit, TestsAndDeliveryState>(
+          builder: (context, state) {
+            return TestAndDeliveryTabBar(cubit: cubit);
+          },
+        ),
+        23.ph,
+        StudentStats(
+          horizontalPadding: 0,
+          onSecondItemTap: cubit.controller.index == 1
+              ? () => Navigator.pushNamed(
+                  context,
+                  RoutePaths.chooseStudentDelivery,
+                )
+              : () {},
+        ),
+        16.ph,
+        //! body is here
+        BlocBuilder(
+          bloc: cubit,
+          builder: (context, state) {
+            return Expanded(child: cubit.body[cubit.controller.index]);
+          },
+        ),
 
-              8.ph,
-            ],
-          ),
-        ),
-        Align(
-          alignment: Alignment.bottomCenter,
-          child: CustomElevatedButton(
-            width: 188.w,
-            height: 39.h,
-            text: "",
-            radius: 32.r,
-            onPressed: cubit.controller.index == 0
-                ? () {
-                    Navigator.pushNamed(
-                      context,
-                      RoutePaths.createNewTestPath,
-                    );
-                  }
-                : () {
-                    // Navigator.pushNamed(
-                    //   context,
-                    //   RoutePaths.createNewDeliveryPath,
-                    // );
-                  },
-            color: MainColors.lightblue,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  MyImages.folderAdd,
-                  colorFilter:  ColorFilter.mode(
-                    MainColors.blueTextColor,
-                    BlendMode.srcIn,
-                  ),
+        8.ph,
+        BlocBuilder(
+          bloc: cubit,
+          builder: (context, state) {
+            return Align(
+              alignment: Alignment.bottomCenter,
+              child: CustomElevatedButton(
+                width: cubit.controller.index == 1 ? 240.w : 188.w,
+                height: 39.h,
+                text: "",
+                radius: 32.r,
+                onPressed: cubit.controller.index == 0
+                    ? () {
+                        Navigator.pushNamed(
+                          context,
+                          RoutePaths.createNewTestPath,
+                        );
+                      }
+                    : () {
+                        // Navigator.pushNamed(
+                        //   context,
+                        //   RoutePaths.createNewDeliveryPath,
+                        // );
+                      },
+                color: MainColors.primaryLight,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SvgPicture.asset(
+                      MyImages.folderAdd,
+                      colorFilter: ColorFilter.mode(
+                        MainColors.primary,
+                        BlendMode.srcIn,
+                      ),
+                    ),
+                    8.pw,
+                    Text(
+                      cubit.controller.index == 0
+                          ? context.loc!.createNewTest
+                          : context.loc!.createNewDelivery,
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 15,
+                        color: MainColors.primary,
+                      ),
+                    ),
+                  ],
                 ),
-                8.pw,
-                Text(
-                  cubit.controller.index == 0
-                      ? "إنشاء إختبار  جديد"
-                      : "إنشاء تسليم جديد",
-                  style: MainTextStyle.boldTextStyle(
-                    fontSize: 15,
-                    color: MainColors.blueTextColor,
-                  ),
-                ),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         ),
+        8.ph,
       ],
     );
   }

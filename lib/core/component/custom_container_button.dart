@@ -1,3 +1,4 @@
+import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
@@ -9,20 +10,18 @@ class CustomContainerButton extends StatelessWidget {
   final VoidCallback onTap;
   const CustomContainerButton({
     super.key,
-    required this.index,
     required this.state,
     required this.onTap,
     required this.statusLabel,
     //
   });
 
-  final int index;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(
-        top: state == "started" ? 16.h : 8.h,
+        top: state == LectureStatesEnum.started.requestValue ? 16.h : 8.h,
         left: 8.w,
       ),
       child: InkWell(

@@ -2,6 +2,7 @@ class MyImages {
   MyImages._();
   static const grad = "assets/images/gradstud.png";
   static const appIcon = "assets/icons/app_icon.svg";
+  static const appLogo = "assets/images/app_logo.png";
   static const search = "assets/icons/search-normal.svg";
   static const eyeOff = "assets/icons/eye-off.svg";
   static const directInbox = "assets/icons/direct-inbox.svg";

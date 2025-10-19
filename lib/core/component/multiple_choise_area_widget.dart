@@ -55,7 +55,7 @@ class MultipleChoiseAreaWidget extends StatelessWidget {
               textAlign: TextAlign.left,
               "يمكن تعديل الاجابة بالضغط عليها",
               style: MainTextStyle.mediumTextStyle(
-                color: MainColors.blueTextColor,
+                color: MainColors.primary,
                 fontSize: 11,
               ),
             ),

@@ -14,17 +14,15 @@ import 'package:flutter_svg/svg.dart';
 
 class AddAnotherAccountButton extends StatelessWidget {
   final FinancialTransactionsCubit cubit;
-  const AddAnotherAccountButton({
-    super.key,
-    required this.cubit,
-  });
+
+  const AddAnotherAccountButton({super.key, required this.cubit});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 32.h),
       child: CustomElevatedButton(
-        color: MainColors.lightblue,
+        color: MainColors.surface,
         height: 37.h,
         width: 168.w,
         radius: 32.r,
@@ -43,12 +41,12 @@ class AddAnotherAccountButton extends StatelessWidget {
               child: BlocBuilder(
                 bloc: cubit,
                 builder: (context, state) {
-                  if (cubit.getAvailablepaymentMethodLoader) {
+                  if (cubit.getAvailablePaymentMethodLoader) {
                     return CustomBottomSheetDesign(
                       height: 120.h,
                       radius: 16.r,
-                      widget:
-                          const CircularProgressIndicator.adaptive().center(),
+                      widget: const CircularProgressIndicator.adaptive()
+                          .center(),
                     );
                   }
                   var availableMethods =
@@ -72,7 +70,7 @@ class AddAnotherAccountButton extends StatelessWidget {
                               "أختر الطريقة المناسبة",
                               style: MainTextStyle.mediumTextStyle(
                                 fontSize: 12,
-                                color: MainColors.grayTextColors,
+                                color: MainColors.onSurfaceSecondary,
                               ),
                             ),
                           ),
@@ -87,10 +85,7 @@ class AddAnotherAccountButton extends StatelessWidget {
                                   title: availableItem?.title ?? "",
                                   isSelected: isSelected,
                                   onTap: () {
-                                    cubit.changeChosenPaymentMethodIndex(
-                                      index,
-                                      context,
-                                    );
+                                    cubit.changeChosenPaymentMethodIndex(index);
                                   },
                                 );
                               },
@@ -116,7 +111,7 @@ class AddAnotherAccountButton extends StatelessWidget {
               width: 16.w,
               fit: BoxFit.scaleDown,
               colorFilter: ColorFilter.mode(
-                MainColors.blueTextColor,
+                MainColors.primary,
                 BlendMode.srcIn,
               ),
             ),
@@ -125,7 +120,7 @@ class AddAnotherAccountButton extends StatelessWidget {
               "إضافة حساب أخر",
               style: MainTextStyle.boldTextStyle(
                 fontSize: 15,
-                color: MainColors.blueTextColor,
+                color: MainColors.primary,
               ),
             ),
           ],
@@ -139,6 +134,7 @@ class TransactionMethodContainer extends StatelessWidget {
   final bool isSelected;
   final String title;
   final void Function()? onTap;
+
   const TransactionMethodContainer({
     super.key,
     this.isSelected = false,
@@ -154,11 +150,9 @@ class TransactionMethodContainer extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         height: 48.h,
         decoration: BoxDecoration(
-          color: isSelected ? MainColors.lightblue : MainColors.white,
+          color: isSelected ? MainColors.surface : MainColors.background,
           border: Border.all(
-            color: isSelected
-                ? MainColors.blueTextColor
-                : MainColors.grayBorderColor,
+            color: isSelected ? MainColors.primary : MainColors.outline,
           ),
           borderRadius: 8.cr,
         ),
@@ -167,7 +161,7 @@ class TransactionMethodContainer extends StatelessWidget {
             SvgPicture.asset(
               MyImages.cash,
               colorFilter: ColorFilter.mode(
-                isSelected ? MainColors.blueTextColor : MainColors.blackText,
+                isSelected ? MainColors.primary : MainColors.onSecondary,
                 BlendMode.srcIn,
               ),
             ),
@@ -176,17 +170,14 @@ class TransactionMethodContainer extends StatelessWidget {
               title,
               style: MainTextStyle.boldTextStyle(
                 fontSize: 14,
-                color: isSelected
-                    ? MainColors.blueTextColor
-                    : MainColors.blackText,
+                color: isSelected ? MainColors.primary : MainColors.onSecondary,
               ),
             ),
             const Spacer(),
             Icon(
               Icons.arrow_forward_ios,
               size: 10.r,
-              color:
-                  isSelected ? MainColors.blueTextColor : MainColors.blackText,
+              color: isSelected ? MainColors.primary : MainColors.onSecondary,
             ),
           ],
         ),

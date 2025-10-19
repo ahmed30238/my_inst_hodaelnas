@@ -10,5 +10,5 @@ ChangePasswordModel _$ChangePasswordModelFromJson(Map<String, dynamic> json) =>
     ChangePasswordModel();
 
 Map<String, dynamic> _$ChangePasswordModelToJson(
-        ChangePasswordModel instance) =>
-    <String, dynamic>{};
+  ChangePasswordModel instance,
+) => <String, dynamic>{};

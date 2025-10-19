@@ -5,23 +5,23 @@ part 'get_user_reports_model.g.dart';
 
 
 @JsonSerializable(explicitToJson: true)
-class GetUserReportsModel extends GetUserReportsEntity {
-  GetUserReportsModel();
+class GetReportsTapsModel extends GetReportsTapsEntity {
+  GetReportsTapsModel();
 
-  factory GetUserReportsModel.fromJson(Map<String, dynamic> json) =>
-      _$GetUserReportsModelFromJson(json);
+  factory GetReportsTapsModel.fromJson(Map<String, dynamic> json) =>
+      _$GetReportsTapsModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetUserReportsModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetReportsTapsModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetUserReportsDatumModel extends GetUserReportsDatumEntity {
-  GetUserReportsDatumModel();
+class GetReportsTapsDatumModel extends GetReportsTapsDatumEntity {
+  GetReportsTapsDatumModel();
 
-  factory GetUserReportsDatumModel.fromJson(Map<String, dynamic> json) =>
-      _$GetUserReportsDatumModelFromJson(json);
+  factory GetReportsTapsDatumModel.fromJson(Map<String, dynamic> json) =>
+      _$GetReportsTapsDatumModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetUserReportsDatumModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetReportsTapsDatumModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)

@@ -54,7 +54,7 @@ class TrueFalseQuestionAreaWidget extends StatelessWidget {
               textAlign: TextAlign.left,
               "حدد الاجابة الصحيحة بالضغط عليها ",
               style: MainTextStyle.mediumTextStyle(
-                color: MainColors.blueTextColor,
+                color: MainColors.primary,
                 fontSize: 11,
               ),
             ),

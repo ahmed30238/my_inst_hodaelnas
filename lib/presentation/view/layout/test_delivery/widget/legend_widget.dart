@@ -1,3 +1,4 @@
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -9,19 +10,21 @@ class LegendWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
+
     return Container(
       padding: EdgeInsets.all(12.w),
       margin: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
-        color: Colors.grey.shade100,
+        color: MainColors.primaryLight,
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(color: MainColors.primaryLight.withValues(alpha: .3)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _buildLegendItem(MainColors.greenTeal, "إجابة صحيحة"),
-          _buildLegendItem(MainColors.red, "إجابة خاطئة"),
+          _buildLegendItem(MainColors.success, lang.rightAnswer),
+          _buildLegendItem(MainColors.error, lang.wrongAnswer),
           // _buildLegendItem(Colors.grey, "لم يُجب"),
         ],
       ),

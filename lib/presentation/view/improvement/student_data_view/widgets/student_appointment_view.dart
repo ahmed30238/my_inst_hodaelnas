@@ -7,18 +7,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
 
+import '../../../../../core/routes/paths.dart';
+
 class TimeTable extends StatelessWidget {
-  final GetMySessionsEntity model;
+  final GetMySessionsEntity? model;
+  final ScrollController scrollController;
+
   final double? separatorPadding;
-  const TimeTable({
-    super.key,
-    this.separatorPadding,
-    required this.model,
-  });
+
+  const TimeTable({super.key, this.separatorPadding, required this.model,required this.scrollController});
 
   @override
   Widget build(BuildContext context) {
-    final sessions = model.data ?? [];
+    final sessions = model?.data ?? [];
 
     if (sessions.isEmpty) {
       return Column(
@@ -31,9 +32,9 @@ class TimeTable extends StatelessWidget {
           Center(
             child: Text(
               "لا يوجد مواعيد",
-              style: MainTextStyle.boldTextStyle(fontSize: 16).copyWith(
-                color: MainColors.black,
-              ),
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 16,
+              ).copyWith(color: MainColors.onPrimary),
             ),
           ),
         ],
@@ -41,21 +42,23 @@ class TimeTable extends StatelessWidget {
     }
 
     return ListView.separated(
-      physics: const NeverScrollableScrollPhysics(),
-      shrinkWrap: true,
-      itemBuilder: (context, index) => Column(
-        children: [
-          LectureTimeTableContainer(
-            itemCount: index,
-            model: model,
-          ),
-          if (index == sessions.length - 1) SizedBox(height: 16.h),
-        ],
+      padding: EdgeInsets.symmetric(vertical: 16.h),
+      controller: scrollController,
+      // physics: const NeverScrollableScrollPhysics(),
+      // shrinkWrap: true,
+      itemBuilder: (context, index) => LectureTimeTableContainer(
+        model: model?.data?[index],
+        onTap: () {
+          Navigator.pushNamed(
+            context,
+            RoutePaths.lectureView,
+            arguments: model?.data?[index].id,
+          );
+        },
       ),
       itemCount: sessions.length,
-      separatorBuilder: (context, index) => SizedBox(
-        height: separatorPadding ?? 16.h,
-      ),
+      separatorBuilder: (context, index) =>
+          SizedBox(height: separatorPadding ?? 16.h),
     );
   }
 }

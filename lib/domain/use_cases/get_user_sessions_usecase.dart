@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_my_sessions.dart';
 
 class GetUserSessionsUsecase
-    extends BaseUsecase<GetMySessionsEntity, GetUserSessionParameters> {
+    extends BaseUseCase<GetMySessionsEntity, GetUserSessionParameters> {
   final BaseRepository baseRepository;
 
   GetUserSessionsUsecase({required this.baseRepository});
@@ -16,6 +16,8 @@ class GetUserSessionsUsecase
     return await baseRepository.getUserSessions(
       userId: parameter.userId,
       programId: parameter.programId,
+      perPage: parameter.perPage,
+      currentPage: parameter.currentPage,
     );
   }
 }
@@ -23,9 +25,12 @@ class GetUserSessionsUsecase
 class GetUserSessionParameters {
   final int userId;
   final int programId;
-
+  final int perPage;
+  final int currentPage;
   GetUserSessionParameters({
     required this.userId,
     required this.programId,
+    required this.perPage,
+    required this.currentPage,
   });
 }

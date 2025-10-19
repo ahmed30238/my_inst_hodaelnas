@@ -82,7 +82,7 @@ class LectureTimeTableLoaderContainer extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: List.generate(
-                  lecturetextList.length,
+                  lectureTextList(context).length,
                   (index) => Column(
                     children: [
                       SizedBox(

@@ -14,6 +14,7 @@ class LectureReportView extends StatefulWidget {
   final int programId;
   final int userId;
   final int sessionId;
+
   const LectureReportView({
     super.key,
     required this.programId,
@@ -28,11 +29,11 @@ class LectureReportView extends StatefulWidget {
 class _LectureReportViewState extends State<LectureReportView> {
   @override
   Widget build(BuildContext context) {
-    var cubit = LecturereportCubit.get(context);
+    var cubit = LectureReportCubit.get(context);
     var appBarTitles = [
       "تقرير المعلم عن المحاضرة",
       "انشاء تسليم",
-      "تقييم الطالب"
+      "تقييم الطالب",
     ];
     return Scaffold(
       appBar: PreferredSize(
@@ -48,12 +49,10 @@ class _LectureReportViewState extends State<LectureReportView> {
         ),
       ),
       body: ListView(
-        padding: EdgeInsets.symmetric(
-          horizontal: 16.w,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
         children: [
           8.ph,
-          BlocConsumer<LecturereportCubit, LecturereportState>(
+          BlocConsumer<LectureReportCubit, LecturereportState>(
             listener: (context, state) {},
             builder: (context, state) {
               return CustomStepper(
@@ -67,21 +66,23 @@ class _LectureReportViewState extends State<LectureReportView> {
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) => SizedBox(
-                height: 700.h,
-                child: switch (cubit.stepperIndex) {
-                  0 => ReportFormBody(
-                      programId: widget.programId,
-                      sessionId: widget.sessionId,
-                      userId: widget.userId,
-                    ),
-                  1 => LectureAssignment(
-                      sessionId: widget.sessionId,
-                    ),
-                  2 => const StudentEvaluation(),
-                  _ => const SizedBox.shrink(),
-                }
-                //  cubit.bodiesList[cubit.stepperIndex],
+              height: 700.h,
+              child: switch (cubit.stepperIndex) {
+                0 => ReportFormBody(
+                  programId: widget.programId,
+                  sessionId: widget.sessionId,
+                  userId: widget.userId,
                 ),
+                1 => LectureAssignment(sessionId: widget.sessionId),
+                2 => StudentEvaluation(
+                  sessionId: widget.sessionId,
+                  userId: widget.userId,
+                  programId: widget.programId,
+                ),
+                _ => const SizedBox.shrink(),
+              },
+              //  cubit.bodiesList[cubit.stepperIndex],
+            ),
           ),
         ],
       ),

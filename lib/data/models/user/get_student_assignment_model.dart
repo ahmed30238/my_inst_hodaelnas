@@ -1,35 +1,37 @@
 import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
+
+import '../details/get_user_reports_model.dart';
 part 'get_student_assignment_model.g.dart';
 @JsonSerializable(explicitToJson: true)
-class GetStudentAssignmentModel extends GetStudentAssignmentEntities {
-  GetStudentAssignmentModel();
+class GetAssignmentsTapsModel extends GetAssignmentsTapsEntity {
+  GetAssignmentsTapsModel();
 
-  factory GetStudentAssignmentModel.fromJson(Map<String, dynamic> json) =>
-      _$GetStudentAssignmentModelFromJson(json);
+  factory GetAssignmentsTapsModel.fromJson(Map<String, dynamic> json) =>
+      _$GetAssignmentsTapsModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetStudentAssignmentModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetAssignmentsTapsModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetStudentAssignmentDatum extends GetStudentAssignmentDatumEntities {
-  GetStudentAssignmentDatum();
+class GetAssignmentsTapsDatum extends GetStudentAssignmentDatumEntities {
+  GetAssignmentsTapsDatum();
 
-  factory GetStudentAssignmentDatum.fromJson(Map<String, dynamic> json) =>
-      _$GetStudentAssignmentDatumFromJson(json);
+  factory GetAssignmentsTapsDatum.fromJson(Map<String, dynamic> json) =>
+      _$GetAssignmentsTapsDatumFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetStudentAssignmentDatumToJson(this);
+  Map<String, dynamic> toJson() => _$GetAssignmentsTapsDatumToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetStudentAssignmentStudenAssignment
+class GetAssignmentsTapsStudenAssignment
     extends GetStudentAssignmentStudenAssignmentEntities {
-  GetStudentAssignmentStudenAssignment();
+  GetAssignmentsTapsStudenAssignment();
 
-  factory GetStudentAssignmentStudenAssignment.fromJson(
+  factory GetAssignmentsTapsStudenAssignment.fromJson(
           Map<String, dynamic> json) =>
-      _$GetStudentAssignmentStudenAssignmentFromJson(json);
+      _$GetAssignmentsTapsStudenAssignmentFromJson(json);
 
   Map<String, dynamic> toJson() =>
-      _$GetStudentAssignmentStudenAssignmentToJson(this);
+      _$GetAssignmentsTapsStudenAssignmentToJson(this);
 }

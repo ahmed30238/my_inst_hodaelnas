@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 
 class GetHomeQuizzesUsecase
-    extends BaseUsecase<GetHomeQuizzesEntities, HomeQuizzesParameter> {
+    extends BaseUseCase<GetHomeQuizzesEntities, HomeQuizzesParameter> {
   final BaseRepository baseRepository;
 
   GetHomeQuizzesUsecase({required this.baseRepository});

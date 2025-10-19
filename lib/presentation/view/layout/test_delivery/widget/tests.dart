@@ -1,3 +1,6 @@
+import 'dart:developer';
+
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
@@ -36,13 +39,14 @@ class _TestScreenState extends State<TestScreen> {
   void _onScroll() {
     if (_scrollController.position.pixels >=
         _scrollController.position.maxScrollExtent - 200) {
-      // Load more when user is 200px from bottom
+      log("🔽 Tests scroll detected pagination trigger");
       TestsAndDeliveryCubit.get(context).loadMoreQuizzes();
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     TestsAndDeliveryCubit cubit = TestsAndDeliveryCubit.get(context);
 
     return BlocBuilder(
@@ -68,16 +72,55 @@ class _TestScreenState extends State<TestScreen> {
                 Text(state.errorMessage),
                 ElevatedButton(
                   onPressed: () => cubit.refreshQuizzes(),
-                  child: const Text('إعادة المحاولة'),
+                  child: Text(lang.retry),
                 ),
               ],
             ),
           );
         }
 
-        if (cubit.allQuizzes.isEmpty) {
-          return const Center(
-            child: Text('لا توجد اختبارات متاحة'),
+        if (cubit.allQuizzes.isEmpty && !cubit.getQuizzesLoader) {
+          return SizedBox(
+            height: 400.h,
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.quiz_outlined,
+                    size: 64.sp,
+                    color: Colors.grey.shade400,
+                  ),
+                  16.ph,
+                  Text(
+                    lang.noExams,
+                    style: TextStyle(
+                      fontSize: 18.sp,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.grey.shade700,
+                    ),
+                  ),
+
+                  24.ph,
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      cubit.getHomeQuizzes();
+                    },
+                    icon: Icon(Icons.refresh, size: 18.sp),
+                    label: Text(
+                      lang.updated,
+                      style: TextStyle(fontSize: 16.sp),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 24.w,
+                        vertical: 12.h,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           );
         }
 
@@ -90,14 +133,16 @@ class _TestScreenState extends State<TestScreen> {
             shrinkWrap: true,
             physics: const BouncingScrollPhysics(),
             itemBuilder: (context, index) {
-              // Show quiz item
               if (index < cubit.allQuizzes.length) {
                 var finishedStudentList = cubit.allQuizzes[index].students
-                    ?.where(
-                      (element) => element.quizStatus != "pending",
-                    )
+                    ?.where((element) => element.quizStatus != "pending")
                     .toList();
                 var quiz = cubit.allQuizzes[index];
+                bool isCorrected =
+                    quiz.students?.any(
+                      (element) => element.quizStatus == "corrected",
+                    ) ??
+                    false;
                 return InkWell(
                   onTap: () {
                     if (mounted) {
@@ -112,45 +157,30 @@ class _TestScreenState extends State<TestScreen> {
                     containerChild: TestContainerContentWidget(
                       finishedStudentCount:
                           finishedStudentList?.length.toString() ?? "0",
-                      finishedStudentImages: finishedStudentList
+                      finishedStudentImages:
+                          finishedStudentList
                               ?.map((e) => e.image ?? "")
                               .toList() ??
                           [],
                       studentImages:
                           quiz.students?.map((e) => e.image ?? "").toList() ??
-                              [],
-                      status: quiz.status ?? "",
+                          [],
+                      status: isCorrected ? "corrected" : "new",
                       titleText: quiz.title ?? "no title yet",
                       studentCount: quiz.students?.length.toString() ?? "0",
                     ),
                   ),
                 );
-              }
-
-              // Show loading indicator at bottom
-              if (cubit.isLoadingMore) {
+              } else if (cubit.isLoadingMore) {
                 return const Padding(
                   padding: EdgeInsets.all(16.0),
-                  child: Center(
-                    child: CircularProgressIndicator(),
-                  ),
+                  child: Center(child: CircularProgressIndicator()),
                 );
+              } else {
+                return const SizedBox.shrink();
               }
-
-              // Show "no more data" message
-              // if (!cubit.hasMoreData) {
-              //   return const Padding(
-              //     padding: EdgeInsets.all(16.0),
-              //     child: Center(
-              //       child: Text('لا توجد المزيد من الاختبارات'),
-              //     ),
-              //   );
-              // }
-
-              return const SizedBox.shrink();
             },
-            itemCount: cubit.allQuizzes.length +
-                (cubit.isLoadingMore || !cubit.hasMoreData ? 1 : 0),
+            itemCount: cubit.allQuizzes.length + (cubit.isLoadingMore ? 1 : 0),
             separatorBuilder: (context, index) => 10.ph,
           ),
         );

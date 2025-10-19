@@ -1,3 +1,4 @@
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -20,6 +21,7 @@ class ScheduleDayItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -31,7 +33,7 @@ class ScheduleDayItem extends StatelessWidget {
               dayText,
               style: MainTextStyle.boldTextStyle(
                 fontSize: 15,
-                color: MainColors.blackText,
+                color: MainColors.onSecondary,
               ),
             ),
           ),
@@ -39,10 +41,10 @@ class ScheduleDayItem extends StatelessWidget {
         8.pw,
         noDates!
             ? Text(
-                "لا يوجد مواعيد",
+                lang.noDates,
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 14,
-                  color: MainColors.blueTextColor,
+                  color: MainColors.primary,
                 ),
               )
             : Column(

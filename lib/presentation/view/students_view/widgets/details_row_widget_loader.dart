@@ -9,12 +9,11 @@ class DetailsRowWidgetShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: ListView.separated(
-        itemBuilder: (context, index) => const DetailsRowWidgetLoader(),
-        separatorBuilder: (context, index) => 10.ph,
-        itemCount: 4,
-      ),
+    return ListView.separated(
+      padding: EdgeInsets.symmetric(vertical: 24.h),
+      itemBuilder: (context, index) => const DetailsRowWidgetLoader(),
+      separatorBuilder: (context, index) => 10.ph,
+      itemCount: 8,
     );
   }
 }
@@ -24,33 +23,31 @@ class DetailsRowWidgetLoader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        12.ph,
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: SizedBox(
-            height: 50.h,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const StudentTitleLoader(),
-                SizedBox(
-                  width: 100.w,
-                  height: 20.h,
-                  child: const ShimmerWidget(),
-                ),
-                SizedBox(
-                  width: 100.w,
-                  height: 20.h,
-                  child: const ShimmerWidget(),
-                ),
-              ],
-            ),
+    return  SizedBox(
+      height: 50.h,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const StudentTitleLoader(),
+          SizedBox(
+            width: 100.w,
+            height: 20.h,
+            child: const ShimmerWidget(),
           ),
-        ),
-      ],
+          SizedBox(
+            width: 100.w,
+            height: 20.h,
+            child: const ShimmerWidget(),
+          ),
+        ],
+      ),
     );
+    //   Column(
+    //   children: [
+    //     12.ph,
+    //
+    //   ],
+    // );
   }
 }

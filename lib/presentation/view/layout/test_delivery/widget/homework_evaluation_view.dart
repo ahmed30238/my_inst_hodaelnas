@@ -1,5 +1,6 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/question_an_sol_container.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/extensions/widgets_extensions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -16,10 +17,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class HomeWorkEvaluationView extends StatefulWidget {
   final int assignmentId;
 
-  const HomeWorkEvaluationView({
-    super.key,
-    required this.assignmentId,
-  });
+  const HomeWorkEvaluationView({super.key, required this.assignmentId});
 
   @override
   State<HomeWorkEvaluationView> createState() => _HomeWorkEvaluationViewState();
@@ -31,12 +29,15 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
   @override
   void initState() {
     cubit = context.read<TestsAndDeliveryCubit>();
+    cubit.fillPageIndex(0);
     cubit.getAssignemtDetails(assignmentId: widget.assignmentId);
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
+
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight.h),
@@ -49,7 +50,7 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
                 ? CustomAppBar(
                     mainTitleFontSize: 15,
                     mainTitle: model.first.title ?? "Loading...",
-                    leadingText: "الإختبارات",
+                    leadingText: lang.exams,
                     isCenterTitle: true,
                     onLeadinTap: () => back(context),
                   )
@@ -78,7 +79,7 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
           if (model.isEmpty == true) {
             return Center(
               child: Text(
-                "لم يقم احد من الطلاب بالتسليم بعد",
+                lang.noStudentSubmissions,
                 style: MainTextStyle.boldTextStyle(fontSize: 14),
               ),
             );
@@ -107,7 +108,7 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
                         ),
                         44.ph,
                         Text(
-                          "الأسئلة و الإجابات",
+                          lang.questionsAndAnswers,
                           style: MainTextStyle.boldTextStyle(fontSize: 14),
                         ).symPadding(horizontal: 16.w),
                         12.ph,
@@ -134,9 +135,10 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
                   return StudentsChangeItem(
                     onNextTap: () {
                       cubit.pageViewController.animateToPage(
-                          cubit.pageIndex + 1,
-                          duration: const Duration(milliseconds: 300),
-                          curve: Curves.bounceIn);
+                        cubit.pageIndex + 1,
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.bounceIn,
+                      );
                     },
                     onPreviousTap: () {
                       cubit.pageViewController.animateToPage(
@@ -149,7 +151,7 @@ class _HomeWorkEvaluationViewState extends State<HomeWorkEvaluationView> {
                     allStudentLength: assignments.length,
                     currentStudent: cubit.pageIndex + 1,
                     studentName: assignments[cubit.pageIndex].user ?? "",
-                    containerColor: MainColors.formFieldgrayfillColor,
+                    containerColor: MainColors.surfaceContainerHighest,
                   );
                 },
               ),

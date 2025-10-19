@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/custom_animation.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -8,29 +9,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
 
-class ExamBodyWidget extends StatelessWidget {
-  final int listLength;
-  final List<String> title;
-  final List<String> subTitle;
-  final List<String> state;
-  // final GetUserQuizzesEntities model;
-  final double? separatorPadding;
+import '../../../../../core/routes/paths.dart';
+import '../../../../../domain/entities/get_user_quizzes_entities.dart';
 
-  const ExamBodyWidget({
-    super.key,
-    // required this.model,
-    required this.listLength,
-    required this.title,
-    required this.subTitle,
-    required this.state,
-    this.separatorPadding,
-  });
+class ExamBodyWidget extends StatelessWidget {
+  final GetQuizzesTapsEntity? data;
+  final double? separatorPadding;
+  final ScrollController scrollController;
+
+
+  const ExamBodyWidget({super.key, this.separatorPadding, required this.data, required this.scrollController});
 
   @override
   Widget build(BuildContext context) {
-    // final quizzes = model.data ?? [];
+    var lang = context.loc!;
 
-    if (listLength == 0) {
+    if (data?.data?.isEmpty == true) {
       return Column(
         children: [
           LottieBuilder.asset(
@@ -40,46 +34,45 @@ class ExamBodyWidget extends StatelessWidget {
           ),
           Center(
             child: Text(
-              "لا يوجد امتحانات",
-              style: MainTextStyle.boldTextStyle(fontSize: 16).copyWith(
-                color: MainColors.black,
-              ),
+              lang.noExams,
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 16,
+              ).copyWith(color: MainColors.onPrimary),
             ),
           ),
         ],
       );
     }
-    final safeLength = [
-      listLength,
-      title.length,
-      subTitle.length,
-    ].reduce((a, b) => a < b ? a : b);
     return ListView.separated(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
-      itemCount: safeLength,
+      itemCount: data?.data?.length ?? 0,
       itemBuilder: (context, index) {
-        // final quiz = quizzes[index];
         return Column(
           children: [
             CustomListTile(
-              onTap: () {},
-              iconContainerColor: MainColors.white,
-              title: title[index],
-              subTitle: subTitle[index],
+              onTap: () {
+                Navigator.pushNamed(
+                  context,
+                  RoutePaths.examViewPath,
+                  arguments: {"quizId": data?.data?[index].id},
+                );
+              },
+              iconContainerColor: MainColors.background,
+              title: data?.data?[index].title,
+              subTitle: data?.data?[index].level,
               trailing: ExamBodyCustomTrailing(
-                statusString: state[index],
+                statusString: data?.data?[index].level ?? "",
                 isNewStudent: index == 0,
               ),
               icon: MyImages.drawerSett,
             ),
-            if (index == safeLength - 1) SizedBox(height: 16.h),
+            if (index == (data?.data?.length ?? 0) - 1) SizedBox(height: 16.h),
           ],
         );
       },
-      separatorBuilder: (context, index) => SizedBox(
-        height: separatorPadding ?? 16.h,
-      ),
+      separatorBuilder: (context, index) =>
+          SizedBox(height: separatorPadding ?? 16.h),
     );
   }
 }

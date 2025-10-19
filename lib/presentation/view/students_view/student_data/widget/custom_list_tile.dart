@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/texted_container.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -39,6 +40,7 @@ class CustomListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     return GestureDetector(
       onTap: onTap,
       child: Padding(
@@ -48,10 +50,8 @@ class CustomListTile extends StatelessWidget {
             IconsContainer(
               height: 40.h,
               width: 40.w,
-              iconWidget: SvgPicture.asset(
-                icon ?? "",
-              ),
-              containerColor: iconContainerColor ?? MainColors.lightblue,
+              iconWidget: SvgPicture.asset(icon ?? ""),
+              containerColor: iconContainerColor ?? MainColors.surface,
             ),
             16.pw,
             Column(
@@ -71,9 +71,9 @@ class CustomListTile extends StatelessWidget {
                       ),
                     if (isFavourite)
                       TextedContainer(
-                        text: "مفضل",
+                        text: lang.favorite, // استخدام المتغير lang
                         width: 46.w,
-                      )
+                      ),
                   ],
                 ),
                 4.ph,
@@ -83,7 +83,7 @@ class CustomListTile extends StatelessWidget {
                       subTitle ?? "",
                       style: MainTextStyle.mediumTextStyle(
                         fontSize: 12,
-                        color: MainColors.grayTextColors,
+                        color: MainColors.onSurfaceSecondary,
                       ),
                     ),
                     8.pw,
@@ -92,7 +92,7 @@ class CustomListTile extends StatelessWidget {
                         secondSubTitle ?? "",
                         style: MainTextStyle.mediumTextStyle(
                           fontSize: 12,
-                          color: MainColors.grayTextColors,
+                          color: MainColors.onSurfaceSecondary,
                         ),
                       ),
                   ],
@@ -104,7 +104,7 @@ class CustomListTile extends StatelessWidget {
                 Text(
                   trailingText ?? "",
                   style: MainTextStyle.boldTextStyle(fontSize: 14),
-                )
+                ),
           ],
         ),
       ),

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 class TimeSlotValidator {
   static bool hasOverlap({
     required List<dynamic> existingAppointments,
@@ -26,7 +28,7 @@ class TimeSlotValidator {
       }
       return false;
     } catch (e) {
-      print('Error in overlap validation: $e');
+      log('Error in overlap validation: $e');
       return true;
     }
   }

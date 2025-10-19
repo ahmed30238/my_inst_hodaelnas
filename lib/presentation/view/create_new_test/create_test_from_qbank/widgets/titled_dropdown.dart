@@ -4,12 +4,13 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 
-class TitledDropDownField extends StatelessWidget {
+class TitledDropDownField<T> extends StatelessWidget {
   final TextEditingController? controller;
   final String? Function(Object? value)? validator;
   final String hintText;
   final String title;
   final bool enabled;
+  final T? initialValue;
   final void Function()? onTap;
   final void Function(Object?)? onChanged;
 
@@ -23,9 +24,10 @@ class TitledDropDownField extends StatelessWidget {
     this.onChanged,
     required this.title,
     this.onTap,
+    this.initialValue,
   });
 
-  final List<DropdownMenuItem<Object>>? items;
+  final List<DropdownMenuItem<T>>? items;
 
   @override
   Widget build(BuildContext context) {
@@ -36,11 +38,12 @@ class TitledDropDownField extends StatelessWidget {
           title,
           style: MainTextStyle.boldTextStyle(
             fontSize: 14,
-            color: MainColors.blackText,
+            color: MainColors.onSecondary,
           ),
         ),
         8.ph,
-        CustomizedDropdownWidget(
+        CustomizedDropdownWidget<T>(
+          initialValue: initialValue,
           controller: controller,
           enabled: enabled,
           onTap: onTap,

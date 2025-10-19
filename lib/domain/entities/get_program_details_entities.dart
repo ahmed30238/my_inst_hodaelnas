@@ -62,9 +62,9 @@ class GetProgramDetailsData {
   @JsonKey(name: "faqs")
   List<dynamic>? faqs;
   @JsonKey(name: "specialization")
-  String? specialization;
+  List<String>? specialization;
   @JsonKey(name: "specialization_id")
-  int? specializationId;
+  List<int>? specializationId;
   @JsonKey(name: "instructors")
   List<GetProgramDetailsInstructorModel>? instructors;
   @JsonKey(name: "users")

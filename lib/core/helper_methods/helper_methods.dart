@@ -3,9 +3,13 @@ import 'dart:developer';
 import 'package:delightful_toast/delight_toast.dart';
 import 'package:delightful_toast/toast/components/toast_card.dart';
 import 'package:delightful_toast/toast/utils/enums.dart';
+import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/enums/student_success_status.dart';
 import 'package:eazifly/core/enums/task_deliver_status.dart';
+import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/time_table_model.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:flutter/material.dart';
@@ -19,44 +23,52 @@ TimeTableModel changeLectureTypeCases(String state, String label) {
     case "pending":
       return TimeTableModel(
         buttonText: label,
-        lineColor: MainColors.blueTextColor,
-        containerColor: MainColors.lightblue,
-        buttonColor: MainColors.blueTextColor,
+        lineColor: MainColors.primary,
+        containerColor: MainColors.surface,
+        buttonColor: MainColors.primary,
       );
     case "finished":
       return TimeTableModel(
         buttonText: label,
-        lineColor: MainColors.red,
-        containerColor: MainColors.lightRed,
-        buttonColor: MainColors.red,
+        lineColor: MainColors.error,
+        containerColor: MainColors.onError,
+        buttonColor: MainColors.error,
       );
     case "started":
       return TimeTableModel(
-          buttonText: label,
-          lineColor: MainColors.greenTeal,
-          containerColor: MainColors.lightgreenTeal,
-          buttonColor: MainColors.greenTeal);
+        buttonText: label,
+        lineColor: MainColors.success,
+        containerColor: MainColors.onSuccess,
+        buttonColor: MainColors.success,
+      );
     case "ended":
       return TimeTableModel(
         buttonText: label,
-        lineColor: MainColors.grayTextColors,
-        containerColor: MainColors.veryLightGrayFormField,
-        buttonColor: MainColors.grayTextColors,
+        lineColor: MainColors.onSurfaceSecondary,
+        containerColor: MainColors.inputFill,
+        buttonColor: MainColors.onSurfaceSecondary,
       );
     case "canceled":
       return TimeTableModel(
         buttonText: label,
-        lineColor: MainColors.yellow,
-        containerColor: MainColors.lightYellow,
-        buttonColor: MainColors.yellow,
+        lineColor: MainColors.tertiary,
+        containerColor: MainColors.onTertiary,
+        buttonColor: MainColors.tertiary,
+      );
+    case "missed":
+      return TimeTableModel(
+        buttonText: label,
+        lineColor: MainColors.error,
+        containerColor: MainColors.onError,
+        buttonColor: MainColors.error.withValues(alpha: .5),
       );
 
     default:
       return TimeTableModel(
         buttonText: "تقرير المحاضرة",
-        lineColor: MainColors.blueTextColor,
-        containerColor: MainColors.lightblue,
-        buttonColor: MainColors.blueTextColor,
+        lineColor: MainColors.primary,
+        containerColor: MainColors.surface,
+        buttonColor: MainColors.primary,
       );
   }
 }
@@ -79,22 +91,13 @@ delightfulToast({
     // snackbarDuration: Duration(microseconds: 400),
     builder: (context) => ToastCard(
       color: toastColor,
-      leading: const Icon(
-        Icons.flutter_dash,
-        size: 28,
-      ),
-      title: Text(
-        message,
-        style: const TextStyle(
-          fontWeight: FontWeight.w700,
-          fontSize: 14,
-        ),
-      ),
+      leading: Image.asset(MyImages.appLogo),
+      title: Text(message, style: MainTextStyle.boldTextStyle(fontSize: 14)),
     ),
   ).show(context);
 }
 
-String formatDate(DateTime value) {
+String formatDateToYearMonthDay(DateTime value) {
   String formattedDate = "";
 
   try {
@@ -107,9 +110,10 @@ String formatDate(DateTime value) {
   return formattedDate;
 }
 
-String formatDateTime(DateTime dateTime) {
-  final dateFormat =
-      DateFormat('yyyy/MM/dd hh:mm a'); // مثال: 2025/05/25 03:45 PM
+String formatDateTimeToYearMonthDayPlusHours(DateTime dateTime) {
+  final dateFormat = DateFormat(
+    'yyyy/MM/dd hh:mm a',
+  );
   return dateFormat.format(dateTime);
 }
 
@@ -124,7 +128,6 @@ Future<dynamic> showModalSheet(
 }) {
   return showModalBottomSheet(
     isScrollControlled: isFixedSize ?? true,
-    // clipBehavior: Clip.antiAliasWithSaveLayer,
     constraints: BoxConstraints(
       minHeight: minHeight ?? 700.h,
       maxHeight: maxHeight ?? 800.h,
@@ -132,7 +135,6 @@ Future<dynamic> showModalSheet(
 
     isDismissible: isDismissed ?? true,
     useSafeArea: safeArea ?? true,
-    // shape: ShapeBorderClipper(shape: shape),
     context: context,
     useRootNavigator: true,
     builder: (context) => widget,
@@ -159,25 +161,29 @@ BtnColors studentStatus(StudentStatus state) {
   switch (state) {
     case StudentStatus.successful:
       return BtnColors(
-          containerColor: MainColors.lightgreenTeal,
-          textColor: MainColors.greenTeal,
-          text: "ناجح");
+        containerColor: MainColors.onSuccess,
+        textColor: MainColors.success,
+        text: "ناجح",
+      );
     case StudentStatus.acceptable:
       return BtnColors(
-          textColor: MainColors.blueTextColor,
-          containerColor: MainColors.lightblue,
-          text: "مقبول");
+        textColor: MainColors.primary,
+        containerColor: MainColors.surface,
+        text: "مقبول",
+      );
     case StudentStatus.failed:
       return BtnColors(
-          textColor: MainColors.red,
-          containerColor: MainColors.lightRed,
-          text: "راسب");
+        textColor: MainColors.onError,
+        containerColor: MainColors.error,
+        text: "راسب",
+      );
 
     default:
       return BtnColors(
-          textColor: MainColors.yellow,
-          containerColor: MainColors.lightYellow,
-          text: "جديد");
+        textColor: MainColors.tertiary,
+        containerColor: MainColors.onTertiary,
+        text: "جديد",
+      );
   }
 }
 
@@ -199,41 +205,113 @@ List<String> generateTimeSlots24Hour() {
   for (int hour = 0; hour < 24; hour++) {
     for (int minute = 0; minute < 60; minute += 15) {
       slots.add(
-          '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}');
+        '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}',
+      );
     }
   }
   return slots;
 }
 
-DeliverStatusModel deliveryState(DeliverStatus state) {
+DeliverStatusModel deliveryState(String state) {
   switch (state) {
-    case DeliverStatus.deliverDone:
+    case "pending":
       return DeliverStatusModel(
-        text: "تم التسليم",
-        color: MainColors.lightgreenTeal,
-        textColor: MainColors.greenTeal,
+        text: DeliverStatus.pending.title,
+        color: MainColors.onSuccess,
+        textColor: MainColors.success,
       );
-    case DeliverStatus.notDelivered:
+    case "corrected":
       return DeliverStatusModel(
-        text: "لم يتم التسليم",
-        color: MainColors.lightRed,
-        textColor: MainColors.red,
+        text: DeliverStatus.notDelivered.title,
+        color: MainColors.onError,
+        textColor: MainColors.error,
       );
-    case DeliverStatus.deliverUnderReview:
+    case "not_delivered":
       return DeliverStatusModel(
-        text: "قيد المراجعة",
-        color: MainColors.lightblue,
-        textColor: MainColors.blueTextColor,
+        text: DeliverStatus.pending.title,
+        color: MainColors.surface,
+        textColor: MainColors.primary,
+      );
+    default:
+      return DeliverStatusModel(
+        text: DeliverStatus.pending.title,
+        color: MainColors.surface,
+        textColor: MainColors.primary,
       );
   }
 }
 
-Future<void> openUrl(String url) async {
+Future<void> openUrl(String url, BuildContext context) async {
   final Uri uri = Uri.parse(url);
 
   if (await canLaunchUrl(uri)) {
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      log('Failed to launch URL $url: $e');
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not open the link. Please try again.')),
+      );
+      throw Exception(
+        'Failed to launch URL: $e',
+      );
+    }
   } else {
-    throw 'لا يمكن فتح الرابط: $url';
+    log('Could not launch $url as no application can handle it.');
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('No application found to open this link.')),
+    );
+    throw Exception('No application found to open URL: $url');
+  }
+}
+
+Future<void> handleJoinSession({
+  required BuildContext context,
+  required HomePageCubit cubit,
+  required int sessionId,
+  required String? meetingUrl,
+  required DateTime? sessionStartTime,
+  required int duration,
+  required String lectureState,
+}) async {
+  if (sessionStartTime == null) {
+    delightfulToast(message: "وقت الجلسة غير متوفر", context: context);
+    return;
+  }
+
+  final sessionEndTime = sessionStartTime.add(Duration(minutes: duration));
+  final now = DateTime.now();
+
+  log("Session start: $sessionStartTime");
+  log("Session end: $sessionEndTime");
+  log("Current time: $now");
+  log("Duration: $duration minutes");
+
+  bool canJoinSession =
+      now.isAfter(sessionStartTime.add(Duration(minutes: -3))) &&
+      now.isBefore(sessionEndTime);
+
+  if (canJoinSession) {
+    if (meetingUrl != null && meetingUrl.isNotEmpty) {
+      if (lectureState != LectureStatesEnum.started.requestValue) {
+        await cubit.changeSessionStatusToStarted(sessionId: sessionId);
+        Future.delayed(const Duration(milliseconds: 150), () {
+          if (!context.mounted) return;
+          openUrl(meetingUrl, context);
+        });
+      } else {
+        openUrl(meetingUrl, context);
+      }
+    } else {
+      delightfulToast(message: "رابط الاجتماع غير متوفر", context: context);
+    }
+  } else if (now.isBefore(sessionStartTime)) {
+    delightfulToast(message: "الجلسة لم تبدأ بعد", context: context);
+    log("الجلسة لم تبدأ بعد");
+  } else {
+    delightfulToast(message: "الجلسة انتهت", context: context);
+    log("الجلسة انتهت");
   }
 }

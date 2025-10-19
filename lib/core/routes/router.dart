@@ -1,5 +1,6 @@
 import 'package:eazifly/core/component/loading_screen.dart';
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/core/routes/route_observer.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
@@ -9,6 +10,7 @@ import 'package:eazifly/presentation/controller/create_new_delivery/createnewdel
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
 import 'package:eazifly/presentation/controller/financial/financial_transactions_cubit.dart';
+import 'package:eazifly/presentation/controller/hosts/hosts_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_cubit.dart';
 import 'package:eazifly/presentation/controller/notification/notification_cubit.dart';
 import 'package:eazifly/presentation/controller/program_details_controller/program_details_cubit.dart';
@@ -16,10 +18,12 @@ import 'package:eazifly/presentation/controller/settings/accountdata_cubit.dart'
 import 'package:eazifly/presentation/controller/statistics/statistics_cubit.dart';
 import 'package:eazifly/presentation/controller/student_data_controller/student_data_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
+import 'package:eazifly/presentation/controller/students_preferences/student_preferences_cubit.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
 import 'package:eazifly/presentation/view/about_app/about_app.dart';
 import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
 import 'package:eazifly/presentation/view/account_data/edit_profile_view/edit_profile_view.dart';
+import 'package:eazifly/presentation/view/add_new_hosts_view/add_new_host.dart';
 import 'package:eazifly/presentation/view/auth/insert_phone_number/insert_phone_number.dart';
 import 'package:eazifly/presentation/view/auth/login/login.dart';
 import 'package:eazifly/presentation/view/cancelation_requests/cancelation_requests.dart';
@@ -55,6 +59,7 @@ import 'package:eazifly/presentation/view/programs/program_details_view/program_
 import 'package:eazifly/presentation/view/programs/programs_view.dart';
 import 'package:eazifly/presentation/view/programs/view_all_students/view_all_students.dart';
 import 'package:eazifly/presentation/view/settings/settings.dart';
+import 'package:eazifly/presentation/view/settings/student_preferences_edit/student_preferences_edit.dart';
 import 'package:eazifly/presentation/view/splash_screen/splash_view.dart';
 import 'package:eazifly/presentation/view/statistics/statistics_screen.dart';
 import 'package:eazifly/presentation/view/student_chosen_answer/view/student_answer.dart';
@@ -65,26 +70,39 @@ import 'package:eazifly/presentation/view/working_schedule/working_schedule.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../presentation/view/settings/student_preferences/student_preferences.dart';
+
 final navKey = GlobalKey<NavigatorState>();
-final RouteObserver<PageRoute> navigatorObservers = RouteObserver<PageRoute>();
+final CustomRouteObserver navigatorObservers = CustomRouteObserver();
 
 class AppRouter {
   static Route<dynamic>? onGenerateRoutes(RouteSettings settings) {
     switch (settings.name) {
       case RoutePaths.layoutPath:
-        return createRoute(const Layout());
+        return createRoute(const Layout(), settings);
       case RoutePaths.insertPhoneNumPath:
-        return createRoute(InsertPhoneNumber());
+        return createRoute(InsertPhoneNumber(), settings);
       case RoutePaths.loginPath:
         return createRoute(
           BlocProvider(
             create: (context) => LoginCubit(sl()),
             child: const Login(),
           ),
+          settings,
         );
       case RoutePaths.settingsPath:
+        return createRoute(SettingsView(), settings);
+      case RoutePaths.addNewHosts:
         return createRoute(
-          SettingsView(),
+          BlocProvider(
+            create: (context) => HostsCubit(
+              showAllHostsUseCase: sl(),
+              showInstructorProfileUseCase: sl(),
+              addInstructorNewHostUseCase: sl(),
+            ),
+            child: AddNewHost(),
+          ),
+          settings,
         );
       case RoutePaths.viewAllStudents:
         var arguments = settings.arguments as Map<String, dynamic>;
@@ -93,62 +111,64 @@ class AppRouter {
         return createRoute(
           BlocProvider.value(
             value: cubit,
-            child: ViewAllStudents(
-              programId: programId,
-            ),
+            child: ViewAllStudents(programId: programId),
           ),
+          settings,
         );
       case RoutePaths.editProfile:
         var cubit = settings.arguments as AccountdataCubit;
         return createRoute(
-          BlocProvider.value(
-            value: cubit,
-            child: const EditProfile(),
-          ),
+          BlocProvider.value(value: cubit, child: const EditProfile()),
+          settings,
         );
       case RoutePaths.lectureReportDetailsView:
+        var arguments = settings.arguments as Map<String, dynamic>;
+        var index = arguments["index"] as int;
+        var cubit = arguments["cubit"] as StudentsCubit;
         return createRoute(
-          const LectureReportDetailsView(),
+          BlocProvider.value(
+            value: cubit,
+            child: LectureReportDetailsView(index: index),
+          ),
+          settings,
         );
       case RoutePaths.createNewDeliveryPath:
         return createRoute(
           BlocProvider(
             create: (context) => CreatenewdeliveryCubit(
-                // postSessionAssignmentUsecase: sl(),
-                updateSessionAssignmentUsecase: sl()),
+              // postSessionAssignmentUsecase: sl(),
+              updateSessionAssignmentUsecase: sl(),
+            ),
             child: const CreateNewDelivery(),
           ),
+          settings,
         );
       case RoutePaths.accountDataPath:
         return createRoute(
           BlocProvider(
-            create: (context) => AccountdataCubit(
-              updateProfileUsecase: sl(),
-            ),
+            create: (context) => AccountdataCubit(updateProfileUsecase: sl()),
             child: const AccountData(),
           ),
+          settings,
         );
       case RoutePaths.aboutAppPath:
-        return createRoute(
-          const AboutApp(),
-        );
+        return createRoute(const AboutApp(), settings);
       case RoutePaths.changePassword:
         return createRoute(
           BlocProvider(
-            create: (context) => ChangePasswordCubit(
-              changePasswordUsecase: sl(),
-            ),
+            create: (context) =>
+                ChangePasswordCubit(changePasswordUsecase: sl()),
             child: const ChangePasswordView(),
           ),
+          settings,
         );
       case RoutePaths.appointmentsPath:
         return createRoute(
           BlocProvider(
-            create: (context) => AppointmentsCubit(
-              getMySessionsUsecase: sl(),
-            ),
+            create: (context) => AppointmentsCubit(getMySessionsUsecase: sl()),
             child: const AppointmentView(),
           ),
+          settings,
         );
       case RoutePaths.financialTransactionPath:
         return createRoute(
@@ -160,15 +180,14 @@ class AppRouter {
               assignPaymentMethodUsecase: sl(),
               getAssignedPaymentMethodUsecase: sl(),
               assignFavouritePaymentMethodUsecase: sl(),
-              deleteAssignedPaymentMethodUsecase: sl()
+              deleteAssignedPaymentMethodUsecase: sl(),
             ),
             child: const FinancialTransaction(),
           ),
+          settings,
         );
       case RoutePaths.programsViewPath:
-        return createRoute(
-          const ProgramsView(),
-        );
+        return createRoute(const ProgramsView(), settings);
       case RoutePaths.studentPath:
         return createRoute(
           BlocProvider(
@@ -181,9 +200,11 @@ class AppRouter {
               getUserQuizzesUsecase: sl(),
               makeFeedbackReadUsecase: sl(),
               getUserReportsUsecase: sl(),
+              getReportQuestionsUseCase: sl(),
             ),
             child: const StudentsView(),
           ),
+          settings,
         );
       case RoutePaths.studentDataScreenPath:
         var arguemtns = settings.arguments as Map<String, dynamic>;
@@ -193,11 +214,9 @@ class AppRouter {
         return createRoute(
           BlocProvider.value(
             value: cubit,
-            child: StudentDataScreen(
-              programId: programId,
-              userId: userId,
-            ),
+            child: StudentDataScreen(programId: programId, userId: userId),
           ),
+          settings,
         );
       case RoutePaths.notificationPath:
         return createRoute(
@@ -205,28 +224,41 @@ class AppRouter {
             create: (context) => NotificationCubit(),
             child: const NotificationView(),
           ),
+          settings,
         );
       case RoutePaths.improvementPath:
-        return createRoute(
-          const ImprovementScreen(),
-        );
+        return createRoute(const ImprovementScreen(), settings);
       case RoutePaths.programDetails:
         int programId = settings.arguments as int;
         return createRoute(
           BlocProvider(
             create: (context) => ProgramDetailsCubit(
-                getProgramDetailsUsecase: sl(),
-                getProgramUsersUsecase: sl(),
-                getSessionsUsingProgramIdUsecase: sl(),
-                getProgramQuizzesUsingProgramIdUsecase: sl()),
-            child: ProgramDetailsView(
-              programId: programId,
+              getProgramDetailsUsecase: sl(),
+              getProgramUsersUsecase: sl(),
+              getSessionsUsingProgramIdUsecase: sl(),
+              getProgramQuizzesUsingProgramIdUsecase: sl(),
             ),
+            child: ProgramDetailsView(programId: programId),
           ),
+          settings,
         );
       case RoutePaths.chatsViewPath:
         return createRoute(
-          const ChatsView(),
+          BlocProvider(
+            create: (context) => StudentsCubit(
+              getMyStudentsUsecase: sl(),
+              showUserProfileUsecase: sl(),
+              getUserFeedbackUsecase: sl(),
+              getUserSessionUsecase: sl(),
+              getStudentAssignmentUsecase: sl(),
+              getUserQuizzesUsecase: sl(),
+              makeFeedbackReadUsecase: sl(),
+              getUserReportsUsecase: sl(),
+              getReportQuestionsUseCase: sl(),
+            ),
+            child: ChatsView(),
+          ),
+          settings,
         );
       case RoutePaths.statisticsPath:
         return createRoute(
@@ -234,15 +266,12 @@ class AppRouter {
             create: (context) => StatisticsCubit(),
             child: const StatisticsScreen(),
           ),
+          settings,
         );
       case RoutePaths.studenChosenAnswer:
-        return createRoute(
-          const StudentChosenAnswer(),
-        );
+        return createRoute(const StudentChosenAnswer(), settings);
       case RoutePaths.splashScreen:
-        return createRoute(
-          const SplashScreen(),
-        );
+        return createRoute(const SplashScreen(), settings);
       case RoutePaths.questionSpecificationsScreen:
         var cubit = settings.arguments as CreateTestFromBeginningCubit;
         return createRoute(
@@ -250,6 +279,7 @@ class AppRouter {
             value: cubit,
             child: const QuestionSpecificationsScreen(),
           ),
+          settings,
         );
       // case RoutePaths.questionBankPath:
       //   return createRoute(
@@ -259,12 +289,14 @@ class AppRouter {
         return createRoute(
           BlocProvider(
             create: (context) => CreateNewTestCubit(
-                assignUsersToQuizUsecase: sl(),
-                getProgramUsersUsecase: sl(),
-                postQuizUsecase: sl(),
-                regenerateQuizUsecase: sl()),
+              assignUsersToQuizUsecase: sl(),
+              getProgramUsersUsecase: sl(),
+              postQuizUsecase: sl(),
+              regenerateQuizUsecase: sl(),
+            ),
             child: const CreateNewTest(),
           ),
+          settings,
         );
       case RoutePaths.createTestFromBegininng:
         return createRoute(
@@ -278,6 +310,7 @@ class AppRouter {
             ),
             child: const CreateTestFromBegininng(),
           ),
+          settings,
         );
       case RoutePaths.createTestFromQuestionsBank:
         var cubit = settings.arguments as CreateNewTestCubit;
@@ -286,14 +319,14 @@ class AppRouter {
             value: cubit,
             child: const CreateTestFromQuestionsBank(),
           ),
+          settings,
         );
 
       case RoutePaths.dmViewPath:
         var arguemtns = settings.arguments as Map<String, dynamic>;
         return createRoute(
-          DmView(
-            chatId: arguemtns['chatId'] as String,
-          ),
+          DmView(chatId: arguemtns['chatId'] as String),
+          settings,
         );
       case RoutePaths.studentDataViewPath:
         var arguemtns = settings.arguments as Map<String, dynamic>;
@@ -303,11 +336,10 @@ class AppRouter {
             create: (context) => StudentDataCubit(),
             child: StudentDataView(programId: programId),
           ),
+          settings,
         );
       case RoutePaths.workingSchedule:
-        return createRoute(
-          const WorkingSchedule(),
-        );
+        return createRoute(const WorkingSchedule(), settings);
       case RoutePaths.examViewPath:
         var arguemtns = settings.arguments as Map<String, dynamic>;
         // var cubit = arguemtns['cubit'] as TestsAndDeliveryCubit;
@@ -315,33 +347,28 @@ class AppRouter {
         return createRoute(
           BlocProvider.value(
             value: sl<TestsAndDeliveryCubit>(),
-            child: ExamView(
-              quizId: quizId,
-            ),
+            child: ExamView(quizId: quizId),
           ),
+          settings,
         );
       case RoutePaths.editWorkHours:
-        return createRoute(
-          const EditWorkHours(),
-        );
+        return createRoute(const EditWorkHours(), settings);
       case RoutePaths.showUsersQuizAnswers:
         var arguemtns = settings.arguments as Map<String, dynamic>;
         int quizId = arguemtns["quizId"] as int? ?? -1;
         String quizTitle = arguemtns["quizTitle"] as String? ?? "null title";
         return createRoute(
-          ShowUsersQuizAnswers(
-            quizTitle: quizTitle,
-            quizId: quizId,
-          ),
+          ShowUsersQuizAnswers(quizTitle: quizTitle, quizId: quizId),
+          settings,
         );
       case RoutePaths.cancelationRequests:
         return createRoute(
           BlocProvider(
-            create: (context) => CancelationRequestsCubit(
-              getCancelationRequestsUsecase: sl(),
-            ),
+            create: (context) =>
+                CancelationRequestsCubit(getCancelationRequestsUsecase: sl()),
             child: const CancelationRequests(),
           ),
+          settings,
         );
       case RoutePaths.lectureView:
         int sessionId = settings.arguments as int;
@@ -358,22 +385,23 @@ class AppRouter {
                   getUserSessionUsecase: sl(),
                   showUserProfileUsecase: sl(),
                   makeFeedbackReadUsecase: sl(),
+                  getReportQuestionsUseCase: sl(),
+                ),
+              ),
+              BlocProvider(
+                create: (BuildContext context) => CancelationRequestsCubit(
+                  getCancelationRequestsUsecase: sl(),
                 ),
               ),
             ],
-            child: LectureView(
-              sessionId: sessionId,
-            ),
+            child: LectureView(sessionId: sessionId),
           ),
+          settings,
         );
       case RoutePaths.lectureDetailsView:
-        return createRoute(
-          const LectureDetailsView(),
-        );
+        return createRoute(const LectureDetailsView(), settings);
       case RoutePaths.homeNotificationView:
-        return createRoute(
-          const HomeNotificationView(),
-        );
+        return createRoute(const HomeNotificationView(), settings);
       case RoutePaths.lectureReportView:
         var arguemtns = settings.arguments as Map<String, dynamic>;
         int programId = arguemtns['programId'] as int? ?? 0;
@@ -381,9 +409,9 @@ class AppRouter {
         int sessionId = arguemtns['sessionId'] as int? ?? 0;
         return createRoute(
           BlocProvider(
-            create: (context) => LecturereportCubit(
+            create: (context) => LectureReportCubit(
               postSessionAssignmentUsecase: sl(),
-              getReportQuestionsUsecase: sl(),
+              getReportQuestionsUseCase: sl(),
               postSessionReportUsecase: sl(),
             ),
             child: LectureReportView(
@@ -392,6 +420,7 @@ class AppRouter {
               sessionId: sessionId,
             ),
           ),
+          settings,
         );
       case RoutePaths.homeworkEvaluationPath:
         var arguments = settings.arguments as Map<String, dynamic>;
@@ -400,43 +429,48 @@ class AppRouter {
         return createRoute(
           BlocProvider.value(
             value: cubit,
-            child: HomeWorkEvaluationView(
-              assignmentId: assignmentId,
-            ),
+            child: HomeWorkEvaluationView(assignmentId: assignmentId),
           ),
+          settings,
         );
       case RoutePaths.circularLoading:
-        return createRoute(
-          const CircularProgressIndicatorScreen(),
-        );
+        return createRoute(const CircularProgressIndicatorScreen(), settings);
       case RoutePaths.chooseStudentDelivery:
-        return createRoute(
-          const ChooseStudentDelivery(),
-        );
+        return createRoute(const ChooseStudentDelivery(), settings);
       case RoutePaths.joinedLectureScreen:
-        return createRoute(
-          const JoinedLectureScreen(),
-        );
+        return createRoute(const JoinedLectureScreen(), settings);
       case RoutePaths.myVisaAccountPath:
         var cubit = settings.arguments as FinancialTransactionsCubit;
         return createRoute(
-          BlocProvider.value(
-            value: cubit,
-            child: const MyVisaAccountsScreen(),
-          ),
+          BlocProvider.value(value: cubit, child: const MyVisaAccountsScreen()),
+          settings,
         );
       case RoutePaths.addNewCardPath:
-        var arguemtns = settings.arguments as Map<String, dynamic>;
-        var cubit = arguemtns["cubit"] as FinancialTransactionsCubit;
+        var arguments = settings.arguments as Map<String, dynamic>;
+        var cubit = arguments["cubit"] as FinancialTransactionsCubit;
         return createRoute(
-          BlocProvider.value(
-            value: cubit,
-            child: const AddNewCardScreen(),
-          ),
+          BlocProvider.value(value: cubit, child: const AddNewCardScreen()),
+          settings,
         );
       case RoutePaths.transferBillScreen:
+        return createRoute(const TransferBillScreen(), settings);
+      case RoutePaths.studentPreferencesPath:
         return createRoute(
-          const TransferBillScreen(),
+          BlocProvider(
+            create: (context) => StudentPreferencesCubit(
+              getInstructorMaxGenderAgeUseCase: sl(),
+              updateInstructorMaxGenderAgeUseCase: sl(),
+            ),
+            child: StudentPreferencesView(),
+          ),
+          settings,
+        );
+      case RoutePaths.studentPreferencesEditPath:
+        StudentPreferencesCubit cubit =
+            settings.arguments as StudentPreferencesCubit;
+        return createRoute(
+          BlocProvider.value(value: cubit, child: StudentPreferencesEdit()),
+          settings,
         );
       case RoutePaths.withdrawalRequestPath:
         var cubit = settings.arguments as FinancialTransactionsCubit;
@@ -445,27 +479,25 @@ class AppRouter {
             value: cubit,
             child: const WithdrawalRequestScreen(),
           ),
+          settings,
         );
+
       default:
-        return createRoute(
-          const Layout(),
-        );
+        return createRoute(const Layout(), settings);
     }
   }
 }
 
-Route createRoute(Widget widget, {BuildContext? context}) {
+Route createRoute(Widget widget, RouteSettings settings) {
   return PageRouteBuilder(
+    settings: settings,
     pageBuilder: (context, animation, secondaryAnimation) => widget,
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
       const begin = Offset(0.0, 1.0);
       const end = Offset.zero;
       const curve = Curves.ease;
       var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-      return SlideTransition(
-        position: animation.drive(tween),
-        child: child,
-      );
+      return SlideTransition(position: animation.drive(tween), child: child);
     },
   );
 }

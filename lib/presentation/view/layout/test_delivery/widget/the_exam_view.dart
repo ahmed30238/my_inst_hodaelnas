@@ -3,6 +3,7 @@ import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/essay_question_area.dart';
 import 'package:eazifly/core/component/multiple_choise_area_widget.dart';
 import 'package:eazifly/core/component/true_false_question_area_widget.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
@@ -27,13 +28,14 @@ class ExamView extends StatefulWidget {
 class _ExamViewState extends State<ExamView> {
   @override
   void initState() {
-    TestsAndDeliveryCubit.get(context).getQuiz(quizId: widget.quizId);
+    TestsAndDeliveryCubit.get(context).getQuiz(quizId: widget.quizId,context: context);
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     var cubit = TestsAndDeliveryCubit.get(context);
+    var lang = context.loc!;
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
@@ -41,7 +43,7 @@ class _ExamViewState extends State<ExamView> {
           bloc: cubit,
           builder: (BuildContext context, state) => CustomAppBar(
             mainTitle: cubit.getQuizEntities?.data?.title ?? "no title",
-            leadingText: "عودة",
+            leadingText: lang.back,
             isCenterTitle: true,
             onLeadinTap: () => Navigator.pop(context),
             customAction: [
@@ -78,7 +80,7 @@ class _ExamViewState extends State<ExamView> {
             child: Align(
               alignment: Alignment.centerRight,
               child: Text(
-                "الاسالة والاجابات",
+                lang.questionsAndAnswers,
                 style: MainTextStyle.boldTextStyle(fontSize: 14),
               ),
             ),
@@ -172,8 +174,8 @@ class _ExamViewState extends State<ExamView> {
           ),
           8.ph,
           CustomElevatedButton(
-            text: "عرض",
-            color: MainColors.blueTextColor,
+            text: lang.show,
+            color: MainColors.primary,
             width: 343.w,
             height: 48.h,
             radius: 16.r,

@@ -10,6 +10,7 @@ class CustomTextFormField extends StatelessWidget {
   final String? suffixText;
   final String? prefixText;
   final int? maxLines;
+  final int? minLines;
   final Widget? suffixIconWidget;
   final Color? filledColor;
   final Color? borderColor;
@@ -46,6 +47,7 @@ class CustomTextFormField extends StatelessWidget {
     this.focusedBorder,
     this.disabledBorder,
     this.maxLines,
+    this.minLines,
     this.borderColor,
     this.isSecured,
     this.suffixIconWidget,
@@ -68,6 +70,7 @@ class CustomTextFormField extends StatelessWidget {
       inputFormatters: inputFormatters,
       keyboardType: keyboardType,
       maxLines: maxLines,
+      minLines: minLines,
       validator: validator,
       obscureText: isSecured ?? false,
       controller: controller,
@@ -75,17 +78,17 @@ class CustomTextFormField extends StatelessWidget {
         hintText: hintText,
         hintStyle: MainTextStyle.boldTextStyle(
           fontSize: 12,
-          color: MainColors.formFieldgrayTextColor,
+          color: MainColors.onSurfaceVariant,
         ),
         suffixText: suffixText ?? "",
         suffixStyle: MainTextStyle.boldTextStyle(
           fontSize: 12,
-          color: MainColors.formFieldgrayTextColor,
+          color: MainColors.onSurfaceVariant,
         ),
         prefixText: prefixText ?? "",
         prefixStyle: MainTextStyle.boldTextStyle(
           fontSize: 12,
-          color: MainColors.formFieldgrayTextColor,
+          color: MainColors.onSurfaceVariant,
         ),
         suffixIconConstraints: BoxConstraints(
           minHeight: 2.h,
@@ -99,7 +102,7 @@ class CustomTextFormField extends StatelessWidget {
             OutlineInputBorder(
               borderSide: BorderSide(
                 width: 1.5.w,
-                color: MainColors.grayBorderColor,
+                color: MainColors.outline,
               ),
               borderRadius: BorderRadius.circular(
                 12.r,
@@ -118,7 +121,7 @@ class CustomTextFormField extends StatelessWidget {
             OutlineInputBorder(
               borderSide: BorderSide(
                 width: 1.5.w,
-                color: MainColors.grayBorderColor,
+                color: MainColors.outline,
               ),
               borderRadius: BorderRadius.circular(
                 12.r,
@@ -126,7 +129,7 @@ class CustomTextFormField extends StatelessWidget {
             ),
         enabled: enabled ?? true,
         filled: filled ?? true,
-        fillColor: filledColor ?? MainColors.veryLightGrayFormField,
+        fillColor: filledColor ?? MainColors.inputFill,
         border: border ??
             OutlineInputBorder(
               borderSide: BorderSide(
@@ -140,7 +143,7 @@ class CustomTextFormField extends StatelessWidget {
             OutlineInputBorder(
               borderSide: BorderSide(
                 width: 1.5.w,
-                color: borderColor ?? MainColors.lightGray,
+                color: borderColor ?? MainColors.surfaceVariant,
               ),
               borderRadius: BorderRadius.circular(
                 12.r,

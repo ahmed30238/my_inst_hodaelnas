@@ -6,8 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class NestedAvatarWithText extends StatelessWidget {
-  final List<String> studentImage;
+  final List<String?>? studentImage;
   final int studentCount;
+
   const NestedAvatarWithText({
     super.key,
     required this.studentImage,
@@ -21,7 +22,7 @@ class NestedAvatarWithText extends StatelessWidget {
       children: [
         SizedBox(
           height: 44.h,
-          width: 34.w * studentCount,
+          width: 34.w * (studentCount > 5 ? 5 : studentCount),
           child: Stack(
             alignment: Alignment.centerRight,
             children: List.generate(
@@ -30,9 +31,9 @@ class NestedAvatarWithText extends StatelessWidget {
                 right: 30.w * index.toDouble(),
                 child: AvatarImage(
                   height: 44.h,
-                  borderColor: MainColors.white,
+                  borderColor: MainColors.background,
                   borderWidth: 1.w,
-                  imageUrl: studentImage[index],
+                  imageUrl: studentImage?[index],
                   width: 44.w,
                   radius: 12.r,
                 ),
@@ -45,7 +46,7 @@ class NestedAvatarWithText extends StatelessWidget {
           "$studentCount+",
           style: MainTextStyle.boldTextStyle(
             fontSize: 14,
-            color: MainColors.blueMoreTextColor,
+            color: MainColors.secondaryDark,
           ),
         ),
       ],

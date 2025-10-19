@@ -31,7 +31,7 @@ class TeacherProgramDetailsItem extends StatelessWidget {
           Text(
             model.title,
             style: MainTextStyle.mediumTextStyle(
-              color: MainColors.grayTextColors,
+              color: MainColors.onSurfaceSecondary,
               fontSize: 12,
             ),
           ),
@@ -49,7 +49,7 @@ class TeacherProgramDetailsItem extends StatelessWidget {
                       model.icon,
                       fit: BoxFit.scaleDown,
                       colorFilter: ColorFilter.mode(
-                        MainColors.blueTextColor,
+                        MainColors.primary,
                         BlendMode.srcIn,
                       ),
                     ),
@@ -57,7 +57,7 @@ class TeacherProgramDetailsItem extends StatelessWidget {
                     Text(
                       model.subTitle,
                       style: MainTextStyle.boldTextStyle(
-                        color: MainColors.blackText,
+                        color: MainColors.onSecondary,
                         fontSize: 14,
                       ),
                     ),
@@ -80,37 +80,37 @@ class ProgramStatusWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     switch (state) {
-    case "archived":
-    return TextedContainer(
-      width: 65.w,
-      height: 26.h,
-      radius: 55.r,
-      text: label,
-      containerColor: MainColors.lightYellow,
-      textColor: MainColors.yellow,
-      fontSize: 12,
-    );
-    // case "completed":
-    //   return TextedContainer(
-    //     width: 65.w,
-    //     height: 26.h,
-    //     radius: 55.r,
-    //     text: "مكتمل",
-    //     containerColor: MainColors.lightgreenColor,
-    //     textColor: MainColors.greenTeal,
-    //     fontSize: 12,
-    //   );
+      case "archived":
+        return TextedContainer(
+          width: 65.w,
+          height: 26.h,
+          radius: 55.r,
+          text: label,
+          containerColor: MainColors.onTertiary,
+          textColor: MainColors.tertiary,
+          fontSize: 12,
+        );
+      case "published":
+        return TextedContainer(
+          width: 65.w,
+          height: 26.h,
+          radius: 55.r,
+          text: label,
+          containerColor: MainColors.surface,
+          textColor: MainColors.primary,
+          fontSize: 12,
+        );
 
-    default:
-      return TextedContainer(
-        width: 65.w,
-        height: 26.h,
-        radius: 55.r,
-        text: "مشكلة",
-        containerColor: MainColors.lightgreenColor,
-        textColor: MainColors.greenTeal,
-        fontSize: 12,
-      );
+      default:
+        return TextedContainer(
+          width: 65.w,
+          height: 26.h,
+          radius: 55.r,
+          text: "مشكلة",
+          containerColor: MainColors.primaryLight,
+          textColor: MainColors.success,
+          fontSize: 12,
+        );
     }
   }
 }

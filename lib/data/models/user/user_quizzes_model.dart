@@ -1,53 +1,56 @@
 import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
+
+import '../details/get_user_reports_model.dart';
+
 part 'user_quizzes_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
-class GetUserQuizzesModel extends GetUserQuizzesEntity {
-  GetUserQuizzesModel();
+class GetQuizzesTapsModel extends GetQuizzesTapsEntity {
+  GetQuizzesTapsModel();
 
-  factory GetUserQuizzesModel.fromJson(Map<String, dynamic> json) =>
-      _$GetUserQuizzesModelFromJson(json);
+  factory GetQuizzesTapsModel.fromJson(Map<String, dynamic> json) =>
+      _$GetQuizzesTapsModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetUserQuizzesModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetQuizzesTapsModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class DatumModel extends DatumEntity {
-  DatumModel();
+class GetQuizzesTapsDatumModel extends GetQuizzesTapsDatumEntity {
+  GetQuizzesTapsDatumModel();
 
-  factory DatumModel.fromJson(Map<String, dynamic> json) =>
-      _$DatumModelFromJson(json);
+  factory GetQuizzesTapsDatumModel.fromJson(Map<String, dynamic> json) =>
+      _$GetQuizzesTapsDatumModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$DatumModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetQuizzesTapsDatumModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class QuestionModel extends QuestionEntity {
-  QuestionModel();
+class GetQuizzesTapsQuestionModel extends GetQuizzesTapsQuestionEntity {
+  GetQuizzesTapsQuestionModel();
 
-  factory QuestionModel.fromJson(Map<String, dynamic> json) =>
-      _$QuestionModelFromJson(json);
+  factory GetQuizzesTapsQuestionModel.fromJson(Map<String, dynamic> json) =>
+      _$GetQuizzesTapsQuestionModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$QuestionModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetQuizzesTapsQuestionModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class OptionModel extends OptionEntity {
-  OptionModel();
+class GetQuizzesTapsOptionModel extends GetQuizzesTapsOptionEntity {
+  GetQuizzesTapsOptionModel();
 
-  factory OptionModel.fromJson(Map<String, dynamic> json) =>
-      _$OptionModelFromJson(json);
+  factory GetQuizzesTapsOptionModel.fromJson(Map<String, dynamic> json) =>
+      _$GetQuizzesTapsOptionModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$OptionModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetQuizzesTapsOptionModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class UserAnswerModel extends UserAnswerEntity {
-  UserAnswerModel();
+class GetQuizzesTapsUserAnswerModel extends GetQuizzesTapsUserAnswerEntity {
+  GetQuizzesTapsUserAnswerModel();
 
-  factory UserAnswerModel.fromJson(Map<String, dynamic> json) =>
-      _$UserAnswerModelFromJson(json);
+  factory GetQuizzesTapsUserAnswerModel.fromJson(Map<String, dynamic> json) =>
+      _$GetQuizzesTapsUserAnswerModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$UserAnswerModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetQuizzesTapsUserAnswerModelToJson(this);
 }

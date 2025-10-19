@@ -67,11 +67,33 @@ class CheckChatErrorState extends HomePageState {
 }
 
 class CheckChatLoadingState extends HomePageState {}
-class ChangeSessionStatusSuccessState extends HomePageState {}
 
-class ChangeSessionStatusLoadingState extends HomePageState {}
+class ChangeSessionStatusToStartedSuccessState extends HomePageState {}
 
-class ChangeSessionStatusErrorState extends HomePageState {
+class ChangeSessionStatusToStartedLoadingState extends HomePageState {}
+
+class ChangeSessionStatusToStartedErrorState extends HomePageState {
   final String errorMessage;
-  ChangeSessionStatusErrorState(this.errorMessage);
+
+  ChangeSessionStatusToStartedErrorState(this.errorMessage);
+}
+
+class ChangeSessionStatusToMissedSuccessState extends HomePageState {}
+
+class ChangeSessionStatusToMissedLoadingState extends HomePageState {}
+
+class ChangeSessionStatusToMissedErrorState extends HomePageState {
+  final String errorMessage;
+
+  ChangeSessionStatusToMissedErrorState(this.errorMessage);
+}
+
+class ChangeSessionStatusToEndedSuccessState extends HomePageState {}
+
+class ChangeSessionStatusToEndedLoadingState extends HomePageState {}
+
+class ChangeSessionStatusToEndedErrorState extends HomePageState {
+  final String errorMessage;
+
+  ChangeSessionStatusToEndedErrorState(this.errorMessage);
 }

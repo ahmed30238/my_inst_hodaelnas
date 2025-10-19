@@ -1,3 +1,4 @@
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/get_user_assignment_model.dart';
@@ -22,9 +23,9 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
   void initState() {
     super.initState();
     // Move this after super.initState() to ensure context is properly initialized
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
       TestsAndDeliveryCubit.get(context).getUserAssignemt();
-    });
+    // });
   }
 
   @override
@@ -34,13 +35,17 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
     return BlocBuilder<TestsAndDeliveryCubit, TestsAndDeliveryState>(
       bloc: cubit,
       builder: (context, state) {
-        return _buildContent(cubit, state);
+        return _buildContent(cubit, state, context);
       },
     );
   }
 
   Widget _buildContent(
-      TestsAndDeliveryCubit cubit, TestsAndDeliveryState state) {
+    TestsAndDeliveryCubit cubit,
+    TestsAndDeliveryState state,
+    BuildContext context,
+  ) {
+
     // Handle loading state
     if (cubit.getAssignmentsLoader) {
       return _buildLoadingState();
@@ -48,17 +53,17 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
 
     // Handle error state
     if (state is GetUserAssignmentErrorState) {
-      return _buildErrorState(cubit, state.errorMessage);
+      return _buildErrorState(cubit, state.errorMessage, context);
     }
 
     // Handle empty state
     final assignments = cubit.getUserAssignmentEntities?.data;
     if (assignments == null || assignments.isEmpty) {
-      return _buildEmptyState(cubit);
+      return _buildEmptyState(cubit,context);
     }
 
     // Handle success state with data
-    return _buildSuccessState(cubit, assignments);
+    return _buildSuccessState(cubit, assignments, context);
   }
 
   Widget _buildLoadingState() {
@@ -76,21 +81,22 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
     );
   }
 
-  Widget _buildErrorState(TestsAndDeliveryCubit cubit, String? errorMessage) {
+  Widget _buildErrorState(
+    TestsAndDeliveryCubit cubit,
+    String? errorMessage,
+    BuildContext context,
+  ) {
+    var lang = context.loc!;
     return SizedBox(
       height: 400.h,
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.error_outline,
-              size: 64.sp,
-              color: Colors.red.shade400,
-            ),
+            Icon(Icons.error_outline, size: 64.sp, color: Colors.red.shade400),
             16.ph,
             Text(
-              'حدث خطأ أثناء تحميل التسليمات',
+              lang.assignmentError,
               style: TextStyle(
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w600,
@@ -116,15 +122,9 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
                 cubit.getUserAssignemt();
               },
               icon: Icon(Icons.refresh, size: 18.sp),
-              label: Text(
-                'إعادة المحاولة',
-                style: TextStyle(fontSize: 16.sp),
-              ),
+              label: Text(lang.retry, style: TextStyle(fontSize: 16.sp)),
               style: ElevatedButton.styleFrom(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 24.w,
-                  vertical: 12.h,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
               ),
             ),
           ],
@@ -133,7 +133,8 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
     );
   }
 
-  Widget _buildEmptyState(TestsAndDeliveryCubit cubit) {
+  Widget _buildEmptyState(TestsAndDeliveryCubit cubit, BuildContext context) {
+    var lang = context.loc!;
     return SizedBox(
       height: 400.h,
       child: Center(
@@ -147,36 +148,23 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
             ),
             16.ph,
             Text(
-              'لا توجد تسليمات متاحة',
+              lang.noAssignments,
               style: TextStyle(
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w600,
                 color: Colors.grey.shade700,
               ),
             ),
-            8.ph,
-            Text(
-              'لم يتم العثور على أي تسليمات في الوقت الحالي',
-              style: TextStyle(
-                fontSize: 14.sp,
-                color: Colors.grey.shade600,
-              ),
-            ),
+
             24.ph,
             ElevatedButton.icon(
               onPressed: () {
                 cubit.getUserAssignemt();
               },
               icon: Icon(Icons.refresh, size: 18.sp),
-              label: Text(
-                'تحديث',
-                style: TextStyle(fontSize: 16.sp),
-              ),
+              label: Text(lang.updated, style: TextStyle(fontSize: 16.sp)),
               style: ElevatedButton.styleFrom(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 24.w,
-                  vertical: 12.h,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
               ),
             ),
           ],
@@ -185,7 +173,11 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
     );
   }
 
-  Widget _buildSuccessState(TestsAndDeliveryCubit cubit, List assignments) {
+  Widget _buildSuccessState(
+    TestsAndDeliveryCubit cubit,
+      List<GetUserAssignmentDatumModel> assignments,
+    BuildContext ctx,
+  ) {
     return RefreshIndicator(
       onRefresh: () async {
         cubit.getUserAssignemt();
@@ -195,7 +187,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         itemBuilder: (context, index) {
           final datum = assignments[index];
-          return _buildAssignmentItem(cubit, datum);
+          return _buildAssignmentItem(cubit, datum, ctx);
         },
         itemCount: assignments.length,
         separatorBuilder: (context, index) => 10.ph,
@@ -204,16 +196,16 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
   }
 
   Widget _buildAssignmentItem(
-      TestsAndDeliveryCubit cubit, GetUserAssignmentDatumModel datum) {
+    TestsAndDeliveryCubit cubit,
+    GetUserAssignmentDatumModel datum,
+    BuildContext ctx,
+  ) {
     return InkWell(
       onTap: () {
         Navigator.pushNamed(
           context,
           RoutePaths.homeworkEvaluationPath,
-          arguments: {
-            "cubit": cubit,
-            "assignmentId": datum.id ?? 0,
-          },
+          arguments: {"cubit": cubit, "assignmentId": datum.id ?? 0},
         );
       },
       borderRadius: BorderRadius.circular(12.r),
@@ -223,17 +215,18 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
           containerChild: DeliveryContainerContentWidget(
             status: datum.status ?? "",
             titleText: datum.title ?? "",
-            studentName: _getStudentDisplayName(datum),
+            studentName: _getStudentDisplayName(datum, ctx),
           ),
         ),
       ),
     );
   }
 
-  String _getStudentDisplayName(dynamic datum) {
+  String _getStudentDisplayName(dynamic datum, BuildContext context) {
+    var lang = context.loc!;
     final numberOfUsers = datum?.numberOfUsers ?? 0;
     if (numberOfUsers > 1) {
-      return "$numberOfUsers طلاب";
+      return "$numberOfUsers ${lang.students}";
     }
     return datum?.userName ?? "غير محدد";
   }

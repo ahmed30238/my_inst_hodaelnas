@@ -75,7 +75,7 @@ class _MyVisaAccountsScreenState extends State<MyVisaAccountsScreen> {
                     return SizedBox(
                       height: 67.h,
                       child: CustomListTile(
-                        iconContainerColor: MainColors.veryLightGrayFormField,
+                        iconContainerColor: MainColors.inputFill,
                         isFavourite: accountItem?.isFavourite ?? false,
                         title: accountItem?.accountInformation?.cardNumber ??
                             "no title",
@@ -125,8 +125,8 @@ class TrailingWidgetForPaymentAccounts extends StatelessWidget {
       onTap: () => showModalSheet(
         context,
         isFixedSize: true,
-        minHeight: 192.h,
-        maxHeight: 192.h,
+        minHeight: 150.h, // 192 in case we added edit btn,
+        maxHeight: 150.h,
         safeArea: true,
         isDismissed: true,
         widget: EditVisaCardBottomSheet(

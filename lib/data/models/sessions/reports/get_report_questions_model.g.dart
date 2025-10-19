@@ -7,21 +7,29 @@ part of 'get_report_questions_model.dart';
 // **************************************************************************
 
 GetReportQuestionsModel _$GetReportQuestionsModelFromJson(
-        Map<String, dynamic> json) =>
-    GetReportQuestionsModel()
-      ..data = (json['data'] as List<dynamic>?)
-          ?.map((e) => ReportQuestionModel.fromJson(e as Map<String, dynamic>))
-          .toList()
-      ..status = (json['status'] as num?)?.toInt()
-      ..message = json['message'] as String?;
+  Map<String, dynamic> json,
+) => GetReportQuestionsModel()
+  ..data = (json['data'] as List<dynamic>?)
+      ?.map((e) => ReportQuestionModel.fromJson(e as Map<String, dynamic>))
+      .toList()
+  ..status = (json['status'] as num?)?.toInt()
+  ..message = json['message'] as String?
+  ..meta = json['meta'] == null
+      ? null
+      : MetaModel.fromJson(json['meta'] as Map<String, dynamic>)
+  ..links = json['links'] == null
+      ? null
+      : LinksModel.fromJson(json['links'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$GetReportQuestionsModelToJson(
-        GetReportQuestionsModel instance) =>
-    <String, dynamic>{
-      'data': instance.data?.map((e) => e.toJson()).toList(),
-      'status': instance.status,
-      'message': instance.message,
-    };
+  GetReportQuestionsModel instance,
+) => <String, dynamic>{
+  'data': instance.data?.map((e) => e.toJson()).toList(),
+  'status': instance.status,
+  'message': instance.message,
+  'meta': instance.meta?.toJson(),
+  'links': instance.links?.toJson(),
+};
 
 ReportQuestionModel _$ReportQuestionModelFromJson(Map<String, dynamic> json) =>
     ReportQuestionModel()
@@ -33,13 +41,13 @@ ReportQuestionModel _$ReportQuestionModelFromJson(Map<String, dynamic> json) =>
           .toList();
 
 Map<String, dynamic> _$ReportQuestionModelToJson(
-        ReportQuestionModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'title': instance.title,
-      'type': instance.type,
-      'options': instance.options?.map((e) => e.toJson()).toList(),
-    };
+  ReportQuestionModel instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'type': instance.type,
+  'options': instance.options?.map((e) => e.toJson()).toList(),
+};
 
 ReportOptionModel _$ReportOptionModelFromJson(Map<String, dynamic> json) =>
     ReportOptionModel()
@@ -47,7 +55,4 @@ ReportOptionModel _$ReportOptionModelFromJson(Map<String, dynamic> json) =>
       ..title = json['title'] as String?;
 
 Map<String, dynamic> _$ReportOptionModelToJson(ReportOptionModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'title': instance.title,
-    };
+    <String, dynamic>{'id': instance.id, 'title': instance.title};

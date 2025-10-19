@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/custom_appbar.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_details_view/widget/lecture_data_plus_link.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_details_view/widget/row_buttons.dart';
@@ -11,10 +12,12 @@ class LectureDetailsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.loc!;
+
     return Scaffold(
       appBar: CustomAppBar(
-        mainTitle: "محاضرة رياضيات للصف السادس",
-        leadingText: "المواعيد",
+        mainTitle: lang.mathLectureGradeSix,
+        leadingText: lang.schedule,
         leadingCustomWidth: 80.w,
         onLeadinTap: () => Navigator.pop(context),
       ),

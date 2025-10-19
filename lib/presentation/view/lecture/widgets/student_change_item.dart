@@ -36,7 +36,7 @@ class StudentsChangeItem extends StatelessWidget {
         width: double.infinity,
         height: height ?? 60.h,
         decoration: BoxDecoration(
-          color: containerColor ?? MainColors.veryLightGrayFormField,
+          color: containerColor ?? MainColors.inputFill,
         ),
         child: Row(
           mainAxisAlignment: alignment ?? MainAxisAlignment.spaceBetween,

@@ -2,25 +2,19 @@ abstract class LectureState {}
 
 class LectureInitial extends LectureState {}
 
-class DecrementUserIndexState extends LectureState {}
+class TabIndexState extends LectureState {}
 
 class IncrementUserIndexState extends LectureState {}
 
-class TabIndexState extends LectureState {}
+class TitleSelectedState extends LectureState {}
+
+class GamesFilteredState extends LectureState {}
+
+class DecrementUserIndexState extends LectureState {}
 
 class CancelReasonIndexState extends LectureState {}
 
-class GetProgramQuestionsLoadingState extends LectureState {}
-
-class GetProgramQuestionsErrorState extends LectureState {
-  final String errorMessage;
-
-  GetProgramQuestionsErrorState({required this.errorMessage});
-}
-
-class GetProgramQuestionsSuccessState extends LectureState {}
-
-class GetSessionDetailsLoadingState extends LectureState {}
+class ChangeCheckedContentValueState extends LectureState {}
 
 class GetSessionDetailsErrorState extends LectureState {
   final String errorMessage;
@@ -28,11 +22,99 @@ class GetSessionDetailsErrorState extends LectureState {
   GetSessionDetailsErrorState({required this.errorMessage});
 }
 
-class GetSessionDetailsSuccessState extends LectureState {}
+class AddSessionContentAfterSessionLoadingState extends LectureState {}
+
+class GetSessionDetailsLoadingState extends LectureState {}
+
+class AddSessionContentAfterSessionSuccessState extends LectureState {}
+
+class GetGamesLoadingState extends LectureState {}
+
+class GetProgramQuizzesUsingProgramIdLoadingMoreErrorState
+    extends LectureState {
+  final String errorMessage;
+
+  GetProgramQuizzesUsingProgramIdLoadingMoreErrorState({
+    required this.errorMessage,
+  });
+}
+
+class GetSessionContentUsingSessionIdErrorState extends LectureState {
+  final String errorMessage;
+
+  GetSessionContentUsingSessionIdErrorState({required this.errorMessage});
+}
+
+class GetSessionReportsLoadingState extends LectureState {}
+
+class AddSessionContentAfterSessionErrorState extends LectureState {
+  final String errorMessage;
+
+  AddSessionContentAfterSessionErrorState({required this.errorMessage});
+}
+
+class GetGamesSuccessState extends LectureState {}
+
+class GetSessionContentUsingSessionIdLoadingMoreErrorState
+    extends LectureState {
+  final String errorMessage;
+
+  GetSessionContentUsingSessionIdLoadingMoreErrorState({
+    required this.errorMessage,
+  });
+}
+
+class GetUserFeedbackLoadingMoreErrorState extends LectureState {
+  final String errorMessage;
+
+  GetUserFeedbackLoadingMoreErrorState({required this.errorMessage});
+}
+
+class GetProgramQuizzesUsingProgramIdLoadingState extends LectureState {}
+
+class GetSessionUsingProgramIdErrorState extends LectureState {
+  final String errorMessage;
+
+  GetSessionUsingProgramIdErrorState({required this.errorMessage});
+}
+
+class GetSessionReportsLoadingMoreState extends LectureState {}
+
+class GetSessionContentUsingSessionIdLoadingState extends LectureState {}
+
+class GetSessionUsingProgramIdLoadingMoreErrorState extends LectureState {
+  final String errorMessage;
+
+  GetSessionUsingProgramIdLoadingMoreErrorState({required this.errorMessage});
+}
+
+class GetProgramQuestionsErrorState extends LectureState {
+  final String errorMessage;
+
+  GetProgramQuestionsErrorState({required this.errorMessage});
+}
+
+class GetSessionUsingProgramIdLoadingMoreState extends LectureState {}
+
+class GetUserFeedbackLoadingState extends LectureState {}
+
+class GetUserFeedbackLoadingMoreState extends LectureState {}
+
+class GetGamesErrorState extends LectureState {
+  final String errorMessage;
+
+  GetGamesErrorState({required this.errorMessage});
+}
 
 class GetSessionAssignmentsLoadingState extends LectureState {}
 
-class GetSessionAssignmentsSuccessState extends LectureState {}
+class GetProgramQuestionsSuccessState extends LectureState {}
+
+class GetGamesLoadingMoreErrorState extends LectureState {
+  final String errorMessage;
+
+  GetGamesLoadingMoreErrorState({required this.errorMessage});
+}
 
 class GetSessionAssignmentsErrorState extends LectureState {
   final String errorMessage;
@@ -40,34 +122,47 @@ class GetSessionAssignmentsErrorState extends LectureState {
   GetSessionAssignmentsErrorState({required this.errorMessage});
 }
 
-class GetSessionReportsLoadingState extends LectureState {}
+class GetGamesLoadingMoreState extends LectureState {}
+
+class GetSessionContentUsingSessionIdLoadingMoreState extends LectureState {}
+
+class GetSessionContentUsingSessionIdSuccessState extends LectureState {}
+
+class GetUserFeedbackSuccesState extends LectureState {}
 
 class GetSessionReportsSuccessState extends LectureState {}
 
-class GetSessionReportsErrorState extends LectureState {
-  final String errorMessage;
-  GetSessionReportsErrorState({required this.errorMessage});
-}
-
-class GetProgramQuizzesUsingProgramIdLoadingState extends LectureState {}
-
-class GetProgramQuizzesUsingProgramIdSuccessState extends LectureState {}
+class GetSessionUsingProgramIdLoadingState extends LectureState {}
 
 class GetProgramQuizzesUsingProgramIdErrorState extends LectureState {
   final String errorMessage;
+
   GetProgramQuizzesUsingProgramIdErrorState({required this.errorMessage});
 }
 
-class GetSessionUsingProgramIdLoadingState extends LectureState {}
+class GetSessionAssignmentsLoadingMoreState extends LectureState {}
+
+class GetProgramQuizzesUsingProgramIdLoadingMoreState extends LectureState {}
 
 class GetSessionUsingProgramIdSuccessState extends LectureState {}
 
-class GetSessionUsingProgramIdErrorState extends LectureState {
+class GetSessionReportsLoadingMoreErrorState extends LectureState {
   final String errorMessage;
-  GetSessionUsingProgramIdErrorState({required this.errorMessage});
+
+  GetSessionReportsLoadingMoreErrorState({required this.errorMessage});
 }
 
-class GetUserFeedbackSuccesState extends LectureState {}
+class GetProgramQuizzesUsingProgramIdSuccessState extends LectureState {}
+
+class GetSessionDetailsSuccessState extends LectureState {}
+
+class GetSessionAssignmentsLoadingMoreErrorState extends LectureState {
+  final String errorMessage;
+
+  GetSessionAssignmentsLoadingMoreErrorState({required this.errorMessage});
+}
+
+class GetSessionAssignmentsSuccessState extends LectureState {}
 
 class GetUserFeedbackErrorState extends LectureState {
   final String errorMessage;
@@ -75,4 +170,10 @@ class GetUserFeedbackErrorState extends LectureState {
   GetUserFeedbackErrorState({required this.errorMessage});
 }
 
-class GetUserFeedbackLoadingState extends LectureState {}
+class GetProgramQuestionsLoadingState extends LectureState {}
+
+class GetSessionReportsErrorState extends LectureState {
+  final String errorMessage;
+
+  GetSessionReportsErrorState({required this.errorMessage});
+}

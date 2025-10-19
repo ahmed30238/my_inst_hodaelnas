@@ -76,7 +76,7 @@ class CreateNewDelivery extends StatelessWidget {
                                     ),
                                   );
                           },
-                color: MainColors.blueTextColor,
+                color: MainColors.primary,
                 radius: 16.r,
                 // child: cubit.postSessionAssignmentLoader
                 //     ? const CircularProgressIndicator.adaptive()

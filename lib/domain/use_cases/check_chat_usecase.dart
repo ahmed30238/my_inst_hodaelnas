@@ -5,7 +5,7 @@ import 'package:eazifly/data/models/chat_model/check_chat_tojson.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/check_chat_entity.dart';
 
-class CheckChatUsecase extends BaseUsecase<CheckChatEntity,
+class CheckChatUsecase extends BaseUseCase<CheckChatEntity,
     CheckChatParameters> {
   final BaseRepository baseRepository;
 

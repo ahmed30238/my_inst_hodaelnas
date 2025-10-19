@@ -10,26 +10,18 @@ import 'package:eazifly/presentation/view/layout/test_delivery/widget/buid_attac
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-// إضافة enum لحالة الرسالة
-enum MessageStatus {
-  sending, // جاري الإرسال
-  sent, // تم الإرسال
-  delivered, // تم التوصيل
-  read, // تم القراءة
-  failed // فشل الإرسال
-}
+import '../../../../../core/enums/message_status.dart';
 
 class TextMessageItem extends StatelessWidget {
-  final bool isLastMesage;
+  final bool isLastMessage;
   final bool? isThereImages;
   final String messageSenderAvatar;
   final Message messageModel;
-  final MessageStatus? messageStatus; // إضافة حالة الرسالة
+  final MessageStatus? messageStatus;
   final String file;
   const TextMessageItem({
     super.key,
-    this.isLastMesage = true,
+    this.isLastMessage = true,
     this.isThereImages = false,
     required this.messageModel,
     required this.messageSenderAvatar,
@@ -69,9 +61,9 @@ class TextMessageItem extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: messageModel.isSender
                         ? messageModel.type == MessageTypeEnum.voiceMessage
-                            ? MainColors.grayBorderColor
-                            : MainColors.greenTeal
-                        : MainColors.grayBorderColor,
+                            ? MainColors.outline
+                            : MainColors.success
+                        : MainColors.outline,
                     borderRadius: BorderRadius.only(
                       topLeft:
                           Radius.circular(messageModel.isSender ? 16.r : 0),
@@ -93,12 +85,12 @@ class TextMessageItem extends StatelessWidget {
                   const ImagesArea(),
                 },
                 8.ph,
-                if (isLastMesage) ...{
+                if (isLastMessage) ...{
                   Text(
                     '12/2/2024',
                     textAlign: TextAlign.center,
                     style: MainTextStyle.regularTextStyle(
-                      color: MainColors.grayTextColors,
+                      color: MainColors.onSurfaceSecondary,
                       fontSize: 11,
                     ),
                   )
@@ -123,26 +115,26 @@ Widget _buildMessageStatusIcon(MessageStatus? status) {
         height: 12.h,
         child: CircularProgressIndicator(
           strokeWidth: 1.5,
-          valueColor: AlwaysStoppedAnimation<Color>(MainColors.grayTextColors),
+          valueColor: AlwaysStoppedAnimation<Color>(MainColors.onSurfaceSecondary),
         ),
       );
     case MessageStatus.sent:
       return Icon(
         Icons.check,
         size: 14.sp,
-        color: MainColors.grayTextColors,
+        color: MainColors.onSurfaceSecondary,
       );
     case MessageStatus.delivered:
       return Icon(
         Icons.done_all,
         size: 14.sp,
-        color: MainColors.grayTextColors,
+        color: MainColors.onSurfaceSecondary,
       );
     case MessageStatus.read:
       return Icon(
         Icons.done_all,
         size: 14.sp,
-        color: MainColors.greenTeal,
+        color: MainColors.success,
       );
     case MessageStatus.failed:
       return Icon(
@@ -168,7 +160,7 @@ Widget _buildMessageContent(
           mainAxisSize: MainAxisSize.min,
           children: [
             Flexible(
-              child: _buildTextWithLinks(message),
+              child: _buildTextWithLinks(message,context),
             ),
             8.pw,
             Row(
@@ -178,10 +170,9 @@ Widget _buildMessageContent(
                   message.createdAt,
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 11,
-                    color: MainColors.black,
+                    color: MainColors.onPrimary,
                   ),
                 ),
-                // إضافة أيقونة حالة الرسالة للمرسل فقط
                 if (message.isSender && messageStatus != null) ...[
                   4.pw,
                   _buildMessageStatusIcon(messageStatus),
@@ -196,7 +187,7 @@ Widget _buildMessageContent(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildTextWithLinks(message),
+          _buildTextWithLinks(message,context),
           8.ph,
           GestureDetector(
             onTap: () {
@@ -220,7 +211,7 @@ Widget _buildMessageContent(
                     message.createdAt,
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 11,
-                      color: MainColors.black,
+                      color: MainColors.onPrimary,
                     ),
                   ),
                   4.pw,
@@ -235,14 +226,12 @@ Widget _buildMessageContent(
       return VoiceMessageWidget(
         width: 200.w,
         audioUrl: file,
-        backgroundColor: MainColors.transparentColor,
+        backgroundColor: MainColors.transparent,
       );
   }
 }
 
-// الدالة الجديدة لبناء النص مع دعم الروابط
-Widget _buildTextWithLinks(Message message) {
-  // RegExp للبحث عن الروابط
+Widget _buildTextWithLinks(Message message,BuildContext context) {
   final urlRegex = RegExp(
     r'https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)',
     caseSensitive: false,
@@ -252,56 +241,51 @@ Widget _buildTextWithLinks(Message message) {
   String text = message.content;
   int lastIndex = 0;
 
-  // البحث عن جميع الروابط في النص
   for (Match match in urlRegex.allMatches(text)) {
-    // إضافة النص العادي قبل الرابط
     if (match.start > lastIndex) {
       spans.add(TextSpan(
         text: text.substring(lastIndex, match.start),
         style: MainTextStyle.boldTextStyle(
           color:
-              message.isSender ? MainColors.white : MainColors.grayTextColors,
+              message.isSender ? MainColors.background : MainColors.onSurfaceSecondary,
           fontSize: 12,
         ),
       ));
     }
 
-    // إضافة الرابط
     final url = match.group(0)!;
     spans.add(TextSpan(
       text: url,
       style: MainTextStyle.boldTextStyle(
         color: message.isSender
-            ? MainColors.white
-                .withOpacity(0.8) // لون مختلف للروابط في رسائل المُرسل
-            : Colors.blue, // لون أزرق للروابط في رسائل المُستقبل
+            ? MainColors.background
+                .withValues(alpha: 0.8)
+            : Colors.blue,
         fontSize: 12,
       ).copyWith(
         decoration: TextDecoration.underline,
       ),
-      recognizer: TapGestureRecognizer()..onTap = () => openUrl(url),
+      recognizer: TapGestureRecognizer()..onTap = () => openUrl(url,context),
     ));
 
     lastIndex = match.end;
   }
 
-  // إضافة باقي النص بعد آخر رابط
   if (lastIndex < text.length) {
     spans.add(TextSpan(
       text: text.substring(lastIndex),
       style: MainTextStyle.boldTextStyle(
-        color: message.isSender ? MainColors.white : MainColors.grayTextColors,
+        color: message.isSender ? MainColors.background : MainColors.onSurfaceSecondary,
         fontSize: 12,
       ),
     ));
   }
 
-  // إذا لم يتم العثور على روابط، أرجع النص العادي
   if (spans.isEmpty) {
     return Text(
       message.content,
       style: MainTextStyle.boldTextStyle(
-        color: message.isSender ? MainColors.white : MainColors.grayTextColors,
+        color: message.isSender ? MainColors.background : MainColors.onSurfaceSecondary,
         fontSize: 12,
       ),
       softWrap: true,

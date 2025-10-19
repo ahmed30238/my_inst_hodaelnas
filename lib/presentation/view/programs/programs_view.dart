@@ -3,6 +3,7 @@ import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly/core/component/teacher_program_container.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
@@ -25,9 +26,10 @@ class ProgramsView extends StatefulWidget {
 
 class _ProgramsViewState extends State<ProgramsView> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
   @override
   void initState() {
-    ProgramsCubit.get(context).getPrograms(isFilter: false);
+    ProgramsCubit.get(context).getPrograms(isFilter: false, context: context);
     ChatsCubit.get(context).getOldChats();
     super.initState();
   }
@@ -35,23 +37,22 @@ class _ProgramsViewState extends State<ProgramsView> {
   @override
   Widget build(BuildContext context) {
     var cubit = ProgramsCubit.get(context);
+    final lang = context.loc!;
 
     return Scaffold(
       key: _scaffoldKey,
       drawer: const CustomDrawer(),
       appBar: MainAppBar(
         rightNoification: false,
-        leadingTitle: "البرامج",
+        leadingTitle: lang.programs,
         isCentered: true,
         onDrawerTap: () => _scaffoldKey.currentState!.openDrawer(),
         customactions: [
           Padding(
             padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 24.w),
             child: InkWell(
-              onTap: () => Navigator.pushNamed(
-                context,
-                RoutePaths.chatsViewPath,
-              ),
+              onTap: () =>
+                  Navigator.pushNamed(context, RoutePaths.chatsViewPath),
               child: IconsContainer(
                 iconWidget: SvgPicture.asset(
                   MyImages.messages,
@@ -68,14 +69,22 @@ class _ProgramsViewState extends State<ProgramsView> {
           children: [
             16.ph,
             CustomTextFormField(
-              hintText: "أكتب للبحث",
+              hintText: lang.searchHint,
               prefixIconWidget: const PrefixSearchFormField(),
               suffixIconWidget: const SuffixMenuFormField(),
               onChanged: (value) {
-                if (value.length < 3) {
+                if (cubit.getProgramEntities == null) {
                   return;
                 }
-                cubit.getPrograms(isFilter: true, title: value);
+                if (value.length >= 3) {
+                  cubit.getPrograms(
+                    isFilter: true,
+                    title: value,
+                    context: context,
+                  );
+                } else {
+                  cubit.getPrograms(isFilter: false, context: context);
+                }
               },
               controller: cubit.searchController,
             ),
@@ -103,7 +112,7 @@ class _ProgramsViewState extends State<ProgramsView> {
                               Navigator.pushNamed(
                                 arguments:
                                     cubit.getProgramEntities?.data?[index].id ??
-                                        -1,
+                                    -1,
                                 // getProgramEntities?.data?[index].id ?? -1,
                                 context,
                                 RoutePaths.programDetails,
@@ -117,7 +126,7 @@ class _ProgramsViewState extends State<ProgramsView> {
                         separatorBuilder: (context, index) => 12.ph,
                       ),
               ),
-            )
+            ),
           ],
         ),
       ),

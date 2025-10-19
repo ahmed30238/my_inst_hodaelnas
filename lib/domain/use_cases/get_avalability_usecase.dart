@@ -5,7 +5,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
 
 class GetAvalabilityUsecase
-    extends BaseUsecase<GetAvailabilityEntities, NoParameter> {
+    extends BaseUseCase<GetAvailabilityEntities, NoParameter> {
   final BaseRepository baseRepository;
   GetAvalabilityUsecase({required this.baseRepository});
 

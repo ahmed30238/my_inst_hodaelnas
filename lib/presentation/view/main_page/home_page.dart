@@ -1,11 +1,15 @@
 import 'dart:convert';
-
+import 'dart:developer';
 import 'package:eazifly/core/component/custom_animation.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
+import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
+import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/data/models/auth/login_model.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
@@ -39,8 +43,7 @@ class _HomePageState extends State<HomePage> {
       jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
     );
     HomePageCubit.get(context).getSessions();
-    
-    // Add scroll listener for pagination
+
     _scrollController.addListener(_onScroll);
     super.initState();
   }
@@ -54,62 +57,95 @@ class _HomePageState extends State<HomePage> {
   void _onScroll() {
     if (_scrollController.position.pixels >=
         _scrollController.position.maxScrollExtent * 0.8) {
-      // Load more when user scrolls to 80% of the content
       HomePageCubit.get(context).loadMoreSessions();
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!;
     var cubit = HomePageCubit.get(context);
     return Column(
       children: [
         16.ph,
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: const CustomTextFormField(
-            hintText: "أكتب للبحث",
+          child: CustomTextFormField(
+            hintText: lang.searchHint,
             prefixIconWidget: PrefixSearchFormField(),
           ),
         ),
+
+        // 16.ph,
         16.ph,
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: List.generate(
-            4,
-            (index) => InkWell(
-              onTap: () => Navigator.pushNamed(
-                arguments: 1,
-                context,
-                index == 0
-                    ? RoutePaths.lectureView
-                    : index == 1
-                        ? RoutePaths.studentPath
-                        : index == 2
-                            ? RoutePaths.programsViewPath
-                            : RoutePaths.statisticsPath,
-              ),
-              child: Column(
-                children: [
-                  IconsContainer(
-                    width: 48.w,
-                    height: 48.h,
-                    iconWidget: SvgPicture.asset(
-                      iconsList[index],
-                      fit: BoxFit.scaleDown,
-                    ),
+        BlocBuilder<HomePageCubit, HomePageState>(
+          builder: (context, state) {
+            final nextSession = cubit.allSessions
+                .where(
+                  (element) =>
+                      element.status?.key ==
+                          LectureStatesEnum.started.requestValue ||
+                      element.status?.key ==
+                          LectureStatesEnum.pending.requestValue,
+                )
+                .toList();
+
+            int? sessionId = nextSession.isNotEmpty
+                ? nextSession.first.id
+                : null;
+            log("session id is $sessionId");
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: List.generate(
+                4,
+                (index) => InkWell(
+                  onTap: () {
+                    if (index == 0 && sessionId == null) {
+                      delightfulToast(message: "ليس لديك محاضرات اليوم", context: context);
+                    }
+                    Navigator.pushNamed(
+                      arguments: index == 0 ? sessionId : null,
+                      context,
+                      index == 0
+                          ? RoutePaths.lectureView
+                          : index == 1
+                          ? RoutePaths.studentPath
+                          : index == 2
+                          ? RoutePaths.programsViewPath
+                          : RoutePaths.statisticsPath,
+                    );
+                  },
+                  child: Column(
+                    children: [
+                      IconsContainer(
+                        width: 48.w,
+                        height: 48.h,
+                        iconWidget: SvgPicture.asset(
+                          iconsList[index],
+                          fit: BoxFit.scaleDown,
+                          colorFilter: index != 0
+                              ? ColorFilter.mode(
+                                  MainColors.primary,
+                                  BlendMode.srcIn,
+                                )
+                              : null,
+                        ),
+                      ),
+                      8.ph,
+                      Text(
+                        textList(context)[index],
+                        // يجب ترجمة هذه النصوص في dummy_data.dart
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 12,
+                          color: MainColors.onPrimary,
+                        ),
+                      ),
+                    ],
                   ),
-                  8.ph,
-                  Text(
-                    textList[index],
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
         36.ph,
         Expanded(
@@ -140,18 +176,18 @@ class _HomePageState extends State<HomePage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "جدول المحاضرات",
+                            lang.lectureSchedule,
                             style: MainTextStyle.boldTextStyle(fontSize: 14),
                           ),
                           Text(
-                            "عرض الكل",
+                            lang.viewAll,
                             style: MainTextStyle.boldTextStyle(fontSize: 12),
                           ),
                         ],
                       ),
                     ),
                     12.ph,
-                    _buildSessionsList(state, cubit),
+                    _buildSessionsList(state, cubit, lang),
                   ],
                 ),
               );
@@ -162,14 +198,18 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _buildSessionsList(HomePageState state, HomePageCubit cubit) {
+  Widget _buildSessionsList(
+    HomePageState state,
+    HomePageCubit cubit,
+    dynamic lang,
+  ) {
     if (state is GetSessionsLoadingState) {
       return const LectureTimeTableShimmer();
     }
 
     if (state is GetSessionsSuccessState || state is GetSessionsLoadMoreState) {
-      final sessionsData = state is GetSessionsSuccessState 
-          ? state.getMySessionsEntities 
+      final sessionsData = state is GetSessionsSuccessState
+          ? state.getMySessionsEntities
           : cubit.model;
 
       if (sessionsData?.data?.isEmpty ?? true) {
@@ -185,17 +225,15 @@ class _HomePageState extends State<HomePage> {
                 Navigator.pushNamed(
                   context,
                   RoutePaths.lectureView,
-                  arguments: sessionsData.data?[index].id ?? -1,
+                  arguments: sessionsData?.data?[index].id ?? -1,
                 );
               },
-              itemCount: index,
-              model: sessionsData!,
+              model: sessionsData?.data![index],
             ),
             separatorBuilder: (context, index) => 10.ph,
             itemCount: sessionsData?.data?.length ?? 0,
           ),
-          
-          // Loading more indicator
+
           if (state is GetSessionsLoadMoreState)
             Padding(
               padding: const EdgeInsets.all(16.0),
@@ -205,27 +243,24 @@ class _HomePageState extends State<HomePage> {
                   SizedBox(
                     width: 20.w,
                     height: 20.h,
-                    child: const CircularProgressIndicator(
-                      strokeWidth: 2,
-                    ),
+                    child: const CircularProgressIndicator(strokeWidth: 2),
                   ),
                   8.pw,
                   Text(
-                    "جاري تحميل المزيد...",
+                    lang.loadingMore,
                     style: MainTextStyle.regularTextStyle(fontSize: 12),
                   ),
                 ],
               ),
             ),
-          
-          // Load more button (optional - if you prefer manual loading)
+
           if (cubit.hasMoreData && state is! GetSessionsLoadMoreState)
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: TextButton(
                 onPressed: () => cubit.loadMoreSessions(),
                 child: Text(
-                  "تحميل المزيد",
+                  lang.loadMore,
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
                     color: Theme.of(context).primaryColor,
@@ -233,13 +268,12 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
             ),
-          
+
           10.ph,
         ],
       );
     }
 
-    // Handle error state
     if (state is GetSessionsErrorState) {
       return Center(
         child: Column(
@@ -254,7 +288,7 @@ class _HomePageState extends State<HomePage> {
             ElevatedButton(
               onPressed: () => cubit.refreshSessions(),
               child: Text(
-                "إعادة المحاولة",
+                lang.tryAgain,
                 style: MainTextStyle.boldTextStyle(fontSize: 12),
               ),
             ),
@@ -263,7 +297,113 @@ class _HomePageState extends State<HomePage> {
       );
     }
 
-    // Initial state or fallback
     return const SizedBox();
   }
 }
+
+/*
+تغيير اللغة
+  BlocBuilder<AppLanguageCubit, ApplanuageState>(
+          bui
+          |';p der: (context, state) {
+
+          .++          -99*
+            return GestureDetector(
+              child: Text(lang.language), // استخدام النص من الترجمة
+              onTap: () {
+                showDialog(
+                  context: context,
+                  builder: (context) =>
+                      BlocBuilder<AppLanguageCubit, ApplanuageState>(
+                        builder: (context, state) {
+                          var appLangCubit = context.read<AppLanguageCubit>();
+                          if (state is! AppLanguageCurrentState) {
+                            return const SizedBox();
+                          }
+                          return AlertDialog(
+                            content: Container(
+                              clipBehavior: Clip.antiAliasWithSaveLayer,
+                              height: 130.h,
+                              width: 150.w,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(25),
+                              ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        appLangCubit.storeLanguage(
+                                            languageCode: 'ar');
+                                        Navigator.pop(context);
+                                      },
+                                      child: IgnorePointer(
+                                        child: Row(
+                                          children: [
+                                            Checkbox(
+                                              autofocus: true,
+                                              splashRadius: 20,
+                                              tristate: true,
+                                              shape: const CircleBorder(
+                                                  side: BorderSide(width: 2)),
+                                              value: context.isArabicLanguage,
+                                              activeColor: MainColors.primary,
+                                              onChanged: (value) {},
+                                            ),
+                                            Text(
+                                              lang.arabic, // استخدام النص من الترجمة
+                                              style:
+                                              MainTextStyle.boldTextStyle(
+                                                  fontSize: 20,
+                                                  color:
+                                                  MainColors.primary),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  // const HorizontalDivider(),
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        appLangCubit.storeLanguage(
+                                            languageCode: 'en');
+                                        Navigator.pop(context);
+                                      },
+                                      child: IgnorePointer(
+                                        child: Row(
+                                          children: [
+                                            Checkbox(
+                                              tristate: true,
+                                              shape: const CircleBorder(
+                                                  eccentricity: 0),
+                                              value: !context.isArabicLanguage,
+                                              onChanged: (value) {},
+                                            ),
+                                            Text(
+                                              lang.english, // استخدام النص من الترجمة
+                                              style:
+                                              MainTextStyle.boldTextStyle(
+                                                  fontSize: 20,
+                                                  color:
+                                                  MainColors.primary),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                );
+              },
+            );
+          },
+        ),
+*/

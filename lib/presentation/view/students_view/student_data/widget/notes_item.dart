@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/avatar_image.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -31,6 +32,7 @@ class NotesItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var lang = context.loc!; // إضافة متغير lang
     var cubit = StudentsCubit.get(context);
 
     return Slidable(
@@ -47,9 +49,9 @@ class NotesItem extends StatelessWidget {
             onPressed: (context) {
               cubit.openSlidable();
             },
-            backgroundColor: MainColors.white,
-            foregroundColor: MainColors.blueTextColor,
-            label: 'مقروءة',
+            backgroundColor: MainColors.background,
+            foregroundColor: MainColors.primary,
+            label: lang.read, // استخدام المتغير lang
           ),
         ],
       ),
@@ -58,7 +60,7 @@ class NotesItem extends StatelessWidget {
         child: Container(
           height: 80.h,
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
-          color: !isRead! ? MainColors.lightRed : Colors.white,
+          color: !isRead! ? MainColors.error : Colors.white,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -79,7 +81,7 @@ class NotesItem extends StatelessWidget {
                         instructor,
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 12,
-                          color: MainColors.grayTextColors,
+                          color: MainColors.onSurfaceSecondary,
                         ),
                       )
                     ],
@@ -88,7 +90,7 @@ class NotesItem extends StatelessWidget {
                     date,
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
-                      color: MainColors.grayTextColors,
+                      color: MainColors.onSurfaceSecondary,
                     ),
                   ),
                 ],

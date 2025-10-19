@@ -17,7 +17,7 @@ class ShowDetailsPartWidget extends StatelessWidget {
         width: double.infinity,
         height: 75.h,
         decoration: BoxDecoration(
-          color: MainColors.veryLightGrayFormField,
+          color: MainColors.inputFill,
           borderRadius: BorderRadius.circular(12.r),
         ),
         child: Row(
@@ -40,7 +40,7 @@ class ShowDetailsPartWidget extends StatelessWidget {
                 child: Text(
                   'عرض التفاصيل',
                   style: MainTextStyle.boldTextStyle(
-                    color: MainColors.blueTextColor,
+                    color: MainColors.primary,
                     fontSize: 11,
                   ),
                 ),

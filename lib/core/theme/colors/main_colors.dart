@@ -1,131 +1,166 @@
 import 'package:flutter/material.dart';
 
-class UserTheme {
-  final Color primary;
-  final Color secondary;
-  final Color success;
-  final Color info;
-  final Color warning;
-  final Color danger;
-  final Color background;
-  final Color text;
-  final Color white;
-
-  UserTheme({
-    required this.primary,
-    required this.secondary,
-    required this.success,
-    required this.info,
-    required this.warning,
-    required this.danger,
-    required this.background,
-    required this.text,
-    required this.white,
-  });
-}
-
-final userTheme = UserTheme(
-  primary: const Color(0xFF84A63D),
-  secondary: const Color(0xFF305157),
-  success: const Color(0xff17B889),
-  info: const Color(0xFF6792F1),
-  warning: const Color(0xFFE08420),
-  danger: const Color(0xffDC2626),
-  background: const Color(0xffFFFFFF),
-  text: const Color(0xff272727),
-  white: const Color(0xFFFFFFFF),
-);
-
-class AppColors {
-  final UserTheme theme;
-
-  AppColors(this.theme);
-
-  // Direct access
-  Color get primary => theme.primary;
-  Color get secondary => theme.secondary;
-  Color get success => theme.success;
-  Color get info => theme.info;
-  Color get warning => theme.warning;
-  Color get danger => theme.danger;
-  Color get background => theme.background;
-  Color get text => theme.text;
-  Color get white => theme.white;
-
-  // Derived colors using existing _lighten and _darken methods with precise values
-  Color get primaryLight => const Color(0xFFEAF0FD); // lightblue - calculated from primary
-  Color get primaryDark => secondary; // blueMoreTextColor
-  Color get borderGray => const Color(0xFF3D5066); // checkBoxBorderGray - specific gray
-  Color get cardBackground => background;
-  Color get errorBackground => const Color(0xffFFF0F0); // lightRed - light version of danger
-  Color get formFill => _lighten(text, 0.85); // formFieldgrayfillColor
-  Color get subtitleText => _lighten(text, 0.45); // grayTextColors
-
-  // Gray colors derived from text using existing _lighten method
-  Color get lightGray => _lighten(text, 0.75);
-  Color get veryLightGrayFormField => _lighten(text, 0.9);
-  Color get grayBorderColor => _lighten(text, 0.8);
-  Color get formFieldgrayTextColor => _lighten(text, 0.5);
-  Color get formFieldgrayfillColor => _lighten(text, 0.85);
-  Color get formFieldgraySecondBorderColor => _lighten(text, 0.7);
-  Color get grayTextColors => _lighten(text, 0.45);
-
-  // Success/Green variants - light versions of success color
-  Color get lightgreenColor => const Color(0xFFEDFAF5); // specific light green
-  Color get lightgreenTeal => _lighten(success, 0.4);
-
-  // Warning/Yellow variants using existing method
-  Color get lightYellow => _lighten(warning, 0.4);
-
-  // Other specific colors - some calculated, some fixed
-  Color get redWaveColor => const Color(0xFFC75266); // specific red wave color
-  Color get starColor => const Color(0xFFFFCF3D); // specific yellow for stars
-  Color get offersColor => lightgreenColor;
-  Color get timeLineColor => borderGray;
-  Color get gradientTealColor => const Color(0xff00E096); // specific gradient color
-  // Utility light/dark functions (existing methods)
-Color _lighten(Color color, double amount) {
-  final hsl = HSLColor.fromColor(color);
-  final lightened =
-      hsl.withLightness((hsl.lightness + amount).clamp(0.0, 1.0));
-  return lightened.toColor();
-}
-
-}
-
-final colors = AppColors(userTheme);
-
 class MainColors {
-  static final blueTextColor = colors.primary;
-  static final lightgreenColor = colors.lightgreenColor;
-  static final redWaveColor = colors.redWaveColor;
-  static final blueMoreTextColor = colors.secondary;
-  static final checkBoxBorderGray = colors.borderGray;
-  static final blackText = colors.text;
-  static final white = colors.white;
-  static final scaffoldWhite = colors.background;
-  static final yellow = colors.warning;
-  static final whiteCyan = colors.info;
-  static final lightblue = colors.primaryLight;
-  static final greenTeal = colors.success;
-  static final lightgreenTeal = colors.lightgreenTeal;
-  static final red = colors.danger;
-  static final lightRed = colors.errorBackground;
-  static final lightYellow = colors.lightYellow;
-  
-  // Gray colors - now exactly matching the old values
-  static final transparentColor = Colors.transparent;
-  static final lightGray = colors.lightGray;
-  static final veryLightGrayFormField = colors.veryLightGrayFormField;
-  static final grayBorderColor = colors.grayBorderColor;
-  static final formFieldgrayTextColor = colors.formFieldgrayTextColor;
-  static final formFieldgrayfillColor = colors.formFieldgrayfillColor;
-  static final formFieldgraySecondBorderColor = colors.formFieldgraySecondBorderColor;
-  static final grayTextColors = colors.grayTextColors;
-  
-  static final offersColor = colors.offersColor;
-  static final starColor = colors.starColor;
-  static final timeLineColor = colors.timeLineColor;
-  static final black = colors.text;
-  static final gradientTealColor = colors.gradientTealColor;
+  // User Customizable Colors (5 colors maximum)
+  static Color _userPrimary = const Color(0xFF84A63D);
+  static Color _userSecondary = const Color(0xFF305157);
+  static Color _userAccent = const Color(0xFFA4C94F);
+  static Color _userBackground = const Color(0xFFFAFCF8);
+  static Color _userSurface = const Color(0xFFFFFFFF);
+
+  // Method to update user colors
+  static void updateUserColors({
+    Color? primary,
+    Color? secondary,
+    Color? accent,
+    Color? background,
+    Color? surface,
+  }) {
+    if (primary != null) _userPrimary = primary;
+    if (secondary != null) _userSecondary = secondary;
+    if (accent != null) _userAccent = accent;
+    if (background != null) _userBackground = background;
+    if (surface != null) _userSurface = surface;
+  }
+
+  // Primary Brand Colors (matching exact values)
+  static Color get primary => _userPrimary;
+  static Color get primaryLight => _userPrimary == const Color(0xFF84A63D)
+      ? const Color(0xFFEDFAF5)
+      : _lighten(_userPrimary, 0.4);
+
+  static Color get secondary => _userSecondary;
+  static Color get secondaryDark => _userSecondary == const Color(0xFF305157)
+      ? const Color(0xFF192A2B)
+      : _darken(_userSecondary, 0.2);
+
+  // Border and Input Colors (matching exact values)
+  static Color get borderPrimary => _userPrimary == const Color(0xFF84A63D)
+      ? const Color(0xFFE8F1E4)
+      : _lighten(_userPrimary, 0.35);
+
+  static Color get accent => _userAccent;
+
+  // System Colors (Fixed - Not customizable)
+  static const warning = Color(0xFFFFD130);
+  static const error = Color(0xFFB91C1C);
+  static const success = Color(0xFF17B889);
+  static const onError = Color(0xFFFFF0F0);
+  static const onSuccess = Color(0xFFE8F8F3);
+
+  // Utility Colors (matching exact values)
+  static const transparent = Colors.transparent;
+
+  static Color get surface => _userBackground;
+
+  static Color get onSurface => _userSecondary == const Color(0xFF305157)
+      ? const Color(0xFF192A2B)
+      : _darken(_userSecondary, 0.1);
+
+  static Color get surfaceVariant => _userBackground == const Color(0xFFFAFCF8)
+      ? const Color(0xFFF7F9F6)
+      : _lighten(_userBackground, 0.02);
+
+  static Color get inputFill => _userBackground == const Color(0xFFFAFCF8)
+      ? const Color(0xFFF4F7F2)
+      : _lighten(_userBackground, 0.05);
+
+  static Color get outline => _userPrimary == const Color(0xFF84A63D)
+      ? const Color(0xFFE8F1E4)
+      : _lighten(_userPrimary, 0.35);
+
+  static Color get onSurfaceVariant => (_userSecondary == const Color(0xFF305157) && _userPrimary == const Color(0xFF84A63D))
+      ? const Color(0xFF5A6B5C)
+      : _adjustSaturation(_darken(_userSecondary, 0.05), -0.1);
+
+  static Color get surfaceContainerHighest => _userBackground == const Color(0xFFFAFCF8)
+      ? const Color(0xFFF7F9F6)
+      : _lighten(_userBackground, 0.02);
+
+  static Color get outlineVariant => _userPrimary == const Color(0xFF84A63D)
+      ? const Color(0xFFE8F1E4)
+      : _lighten(_userPrimary, 0.35);
+
+  // Text and contrast colors (matching exact values)
+  static Color get muted => (_userSecondary == const Color(0xFF305157) && _userPrimary == const Color(0xFF84A63D))
+      ? const Color(0xFF5A6B5C)
+      : _adjustSaturation(_darken(_userSecondary, 0.05), -0.1);
+
+  static Color get onSurfaceSecondary => (_userSecondary == const Color(0xFF305157) && _userPrimary == const Color(0xFF84A63D))
+      ? const Color(0xFF5A6B5C)
+      : _adjustSaturation(_darken(_userSecondary, 0.05), -0.1);
+
+  static Color get onPrimary => _userPrimary == const Color(0xFF84A63D)
+      ? const Color(0xFF000000)
+      : _getContrastColor(_userPrimary);
+
+  static Color get onSecondary => _userSecondary == const Color(0xFF305157)
+      ? const Color(0xFF192A2B)
+      : _getContrastColor(_userSecondary);
+
+  static Color get background => _userBackground;
+  static Color get surface2 => _userSurface;
+
+  // Tertiary color (matching exact values)
+  static Color get tertiary => (_userAccent == const Color(0xFFA4C94F) && _userPrimary == const Color(0xFF84A63D))
+      ? const Color(0xFFE08420)
+      : _adjustSaturation(_userAccent, 0.2);
+
+  static Color get onTertiary => tertiary == const Color(0xFFE08420)
+      ? const Color(0xFFFFFCF0)
+      : _getContrastColor(tertiary);
+
+  static Color get gradient => _userPrimary;
+
+  // Helper methods to generate colors from user colors
+  static Color _lighten(Color color, double amount) {
+    final hsl = HSLColor.fromColor(color);
+    return hsl.withLightness((hsl.lightness + amount).clamp(0.0, 1.0)).toColor();
+  }
+
+  static Color _darken(Color color, double amount) {
+    final hsl = HSLColor.fromColor(color);
+    return hsl.withLightness((hsl.lightness - amount).clamp(0.0, 1.0)).toColor();
+  }
+
+  static Color _adjustSaturation(Color color, double amount) {
+    final hsl = HSLColor.fromColor(color);
+    return hsl.withSaturation((hsl.saturation + amount).clamp(0.0, 1.0)).toColor();
+  }
+
+  // Helper to determine if white or black text should be used
+  static Color _getContrastColor(Color color) {
+    // Calculate relative luminance
+    double luminance = color.computeLuminance();
+    return luminance < 0.5 ? const Color(0xFF000000) : const Color(0xFFFFFFFF);
+  }
+
+  // Method to reset to default colors
+  static void resetToDefaults() {
+    _userPrimary = const Color(0xFF84A63D);
+    _userSecondary = const Color(0xFF305157);
+    _userAccent = const Color(0xFFA4C94F);
+    _userBackground = const Color(0xFFFAFCF8);
+    _userSurface = const Color(0xFFFFFFFF);
+  }
+
+  // Method to get current user colors (for saving/loading)
+  static Map<String, Color> getUserColors() {
+    return {
+      'primary': _userPrimary,
+      'secondary': _userSecondary,
+      'accent': _userAccent,
+      'background': _userBackground,
+      'surface': _userSurface,
+    };
+  }
+
+  // Method to set all user colors at once
+  static void setUserColors(Map<String, Color> colors) {
+    _userPrimary = colors['primary'] ?? _userPrimary;
+    _userSecondary = colors['secondary'] ?? _userSecondary;
+    _userAccent = colors['accent'] ?? _userAccent;
+    _userBackground = colors['background'] ?? _userBackground;
+    _userSurface = colors['surface'] ?? _userSurface;
+  }
 }

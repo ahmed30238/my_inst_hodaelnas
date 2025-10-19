@@ -158,9 +158,9 @@ class EditProfile extends StatelessWidget {
               onPressed: cubit.updateProfileLoader
                   ? () {}
                   : () {
-                      cubit.updateProfile();
+                      cubit.updateProfile(context: context);
                     },
-              color: MainColors.blueTextColor,
+              color: MainColors.primary,
               radius: 16.r,
               height: 48.h,
               width: 343.w,

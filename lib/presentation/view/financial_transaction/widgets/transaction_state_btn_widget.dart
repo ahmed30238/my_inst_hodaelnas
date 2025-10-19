@@ -26,9 +26,9 @@ class TransactionWidget extends StatelessWidget {
           text: "نجح",
           radius: 55.r,
           width: 60.w,
-          containerColor: MainColors.lightgreenTeal,
+          containerColor: MainColors.onSuccess,
           height: 26.h,
-          textColor: MainColors.greenTeal,
+          textColor: MainColors.success,
           fontSize: 12,
         );
       case "failed":
@@ -37,16 +37,16 @@ class TransactionWidget extends StatelessWidget {
           radius: 55.r,
           width: 60.w,
           fontSize: 12,
-          containerColor: MainColors.lightRed,
+          containerColor: MainColors.error,
           height: 26.h,
-          textColor: MainColors.red,
+          textColor: MainColors.onError,
         );
       default:
         return Text(
           "Error",
           style: MainTextStyle.boldTextStyle(
             fontSize: 11,
-            color: MainColors.red,
+            color: MainColors.onError,
           ),
         );
     }

@@ -29,11 +29,11 @@ class EndTimeWidget extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border.all(
               color: isValid && !hasOverlap
-                  ? MainColors.transparentColor
-                  : MainColors.red),
+                  ? MainColors.transparent
+                  : MainColors.onError),
           color: isValid && !hasOverlap
-              ? MainColors.grayBorderColor
-              : MainColors.white,
+              ? MainColors.outline
+              : MainColors.background,
           borderRadius: BorderRadius.circular(
             8.r,
           ),
@@ -42,7 +42,7 @@ class EndTimeWidget extends StatelessWidget {
           endTime,
           style: MainTextStyle.boldTextStyle(
             fontSize: 14,
-            color: MainColors.blackText,
+            color: MainColors.onSecondary,
           ),
         ).center(),
       ),

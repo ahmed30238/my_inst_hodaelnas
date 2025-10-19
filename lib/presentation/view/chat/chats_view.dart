@@ -1,27 +1,23 @@
-import 'dart:developer';
-
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
-import 'package:eazifly/core/component/custom_tapbar.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/suffix_menu_form_field.dart';
+import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
-import 'package:eazifly/core/routes/paths.dart';
-import 'package:eazifly/core/theme/colors/main_colors.dart';
-import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
-import 'package:eazifly/presentation/controller/chats/chats_state.dart';
-import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
-import 'package:eazifly/presentation/controller/home_page/home_page_state.dart';
-import 'package:eazifly/presentation/view/chat/widgets/chat_item.dart';
-import 'package:eazifly/presentation/view/chat/widgets/chat_item_shimmer.dart';
+import 'package:eazifly/presentation/view/chat/widgets/optimized_tab_bar.dart';
+import 'package:eazifly/presentation/view/chat/widgets/tab_bar_view.dart';
 import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.dart';
-import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../core/enums/search_by_enum.dart';
+import '../../controller/students/students_cubit.dart';
+import '../../controller/students/students_state.dart';
+import '../students_view/widgets/students_view_helper_methods.dart';
 
 class ChatsView extends StatefulWidget {
   const ChatsView({super.key});
@@ -31,19 +27,87 @@ class ChatsView extends StatefulWidget {
 }
 
 class _ChatsViewState extends State<ChatsView>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   late final ChatsCubit cubit;
+  late final StudentsCubit studentCubit;
+
+  Widget? _cachedSearchField;
+  List<Widget>? _cachedAppBarActions;
+
+  @override
+  bool get wantKeepAlive => true;
+
   @override
   void initState() {
-    cubit = ChatsCubit.get(context);
-    cubit.initializeRecordVars();
-    cubit.getMyStudents();
-    cubit.initController(this);
     super.initState();
+    cubit = ChatsCubit.get(context);
+    studentCubit = context.read<StudentsCubit>();
+    cubit.initializeRecordVars();
+    studentCubit.getMyStudents(context: context);
+    cubit.initController(this);
+    cubit.studentScrollController.addListener(_scrollListener);
+
+    _buildCachedWidgets();
+  }
+
+  void _scrollListener() {
+    if (cubit.studentScrollController.position.pixels >=
+        cubit.studentScrollController.position.maxScrollExtent * 0.8) {
+      studentCubit.loadMoreStudents(context: context);
+    }
+  }
+
+  void _buildCachedWidgets() {
+    _cachedSearchField = BlocBuilder<StudentsCubit, StudentsState>(
+      builder: (context, state) {
+        var lang = context.loc!;
+        return Padding(
+          padding: EdgeInsets.only(top: 15.h),
+          child: CustomTextFormField(
+            controller: studentCubit.searchController,
+            hintText:
+                studentCubit.studentSearchType == SearchByEnum.name.requestValue
+                ? lang.searchHint
+                : 'ابحث برقم التليفون',
+            prefixIconWidget: const PrefixSearchFormField(),
+            suffixIconWidget: SuffixMenuFormField(
+              onTap: () => showSearchTypeMenu(context, studentCubit),
+            ),
+            onChanged: (value) {
+              if (studentCubit.studentsEntities == null) return;
+              if (value.length >= 3) {
+                if (studentCubit.studentSearchType ==
+                    SearchByEnum.name.requestValue) {
+                  studentCubit.getMyStudents(context: context, name: value);
+                } else {
+                  studentCubit.getMyStudents(context: context, phone: value);
+                }
+              } else if (value.isEmpty) {
+                studentCubit.getMyStudents(context: context);
+              }
+            },
+          ),
+        );
+      },
+    );
+
+    _cachedAppBarActions = [
+      Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: IconsContainer(
+          iconWidget: SvgPicture.asset(
+            fit: BoxFit.scaleDown,
+            MyImages.addingSquare,
+          ),
+        ),
+      ),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
+
     return Scaffold(
       appBar: CustomAppBar(
         mainTitle: "الرسائل",
@@ -51,140 +115,27 @@ class _ChatsViewState extends State<ChatsView>
         leadingIcon: Icons.arrow_back_ios,
         onLeadinTap: () => Navigator.pop(context),
         isCenterTitle: true,
-        customAction: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: IconsContainer(
-              iconWidget: SvgPicture.asset(
-                fit: BoxFit.scaleDown,
-                MyImages.addingSquare,
-              ),
-            ),
-          ),
-        ],
+        customAction: _cachedAppBarActions!,
         leadingCustomWidth: 100.w,
       ),
-      body: ListView(
-        children: [
-          16.ph,
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: const CustomTextFormField(
-              hintText: "أكتب للبحث",
-              prefixIconWidget: PrefixSearchFormField(),
-              suffixIconWidget: SuffixMenuFormField(),
-            ),
-          ),
-          16.ph,
-          BlocBuilder<ChatsCubit, ChatsState>(
-            builder: (BuildContext context, ChatsState state) {
-              return CustomTabBar(
-                controller: cubit.controller!,
-                tabs: List.generate(
-                  cubit.tabs.length,
-                  (index) {
-                    bool isSelected = index == cubit.controller?.index;
-                    return Text(
-                      cubit.tabs[index],
-                      style: MainTextStyle.boldTextStyle(
-                        fontSize: 12,
-                        color: isSelected
-                            ? MainColors.blueTextColor
-                            : MainColors.grayTextColors,
-                      ),
-                    );
-                  },
-                ),
-              );
-            },
-          ),
-          4.ph,
-          BlocBuilder(
-            bloc: cubit,
-            builder: (context, state) => SizedBox(
-              height: 600.h,
-              child: TabBarView(
-                controller: cubit.controller,
-                children: [
-                  BlocBuilder(
-                    builder: (context, state) {
-                      log("${cubit.studentsEntities?.data?.length ?? 0}");
-                      return cubit.studentsEntities != null
-                          ? ListView.separated(
-                              physics: const BouncingScrollPhysics(),
-                              itemCount:
-                                  cubit.studentsEntities?.data?.length ?? 0,
-                              separatorBuilder: (context, index) =>
-                                  SeparatedWidget(
-                                dividerColor: MainColors.lightGray,
-                                verticalPadding: 8.h,
-                              ),
-                              itemBuilder: (context, index) {
-                                var user = cubit
-                                    .studentsEntities?.data?[index].student;
-
-                                return BlocSelector<HomePageCubit,
-                                    HomePageState, bool>(
-                                  selector: (state) => context
-                                      .read<HomePageCubit>()
-                                      .checkChatLoader,
-                                  builder: (context, checkChatLoader) {
-                                    return ChatItem(
-                                      isFirstChat: true,
-                                      lastMessageContent: "",
-                                      profileAvatar: user?.image ?? "",
-                                      name:
-                                          "${user?.firstName} ${user?.lastName}",
-                                      time: "",
-                                      onTap: checkChatLoader
-                                          ? () {}
-                                          : () async {
-                                              var homeCubit =
-                                                  context.read<HomePageCubit>();
-                                              await homeCubit.checkChat(
-                                                receiverId:
-                                                    user?.id.toString() ?? "",
-                                              );
-
-                                              cubit.fillCurrentStudent(index);
-                                              log("current user is ${cubit.currentStudent?.name}");
-                                              Future.delayed(
-                                                const Duration(
-                                                  milliseconds: 50,
-                                                ),
-                                                () {
-                                                  Navigator.pushNamed(
-                                                    arguments: {
-                                                      "chatId": homeCubit
-                                                              .checkChatEntity
-                                                              ?.data
-                                                              ?.id
-                                                              .toString() ??
-                                                          "",
-                                                    },
-                                                    context,
-                                                    RoutePaths.dmViewPath,
-                                                  );
-                                                },
-                                              );
-                                            },
-                                    );
-                                  },
-                                );
-                              },
-                            )
-                          : const ChatItemShimmerList();
-                    },
-                    bloc: cubit,
-                  ),
-                  const Text("data"),
-                  const Text("data"),
-                ],
-              ),
-            ),
-          ),
+      body: CustomScrollView(
+        cacheExtent: 500.0,
+        slivers: [
+          SliverToBoxAdapter(child: 16.ph),
+          SliverToBoxAdapter(child: _cachedSearchField!),
+          SliverToBoxAdapter(child: 16.ph),
+          SliverToBoxAdapter(child: buildOptimizedTabBar(cubit)),
+          SliverToBoxAdapter(child: 4.ph),
+          buildTabBarView(cubit, studentCubit),
         ],
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    _cachedSearchField = null;
+    _cachedAppBarActions = null;
+    super.dispose();
   }
 }

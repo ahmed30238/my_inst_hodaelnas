@@ -7,7 +7,7 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_questions_entities.dart';
 
 class GetQuestionUsecase
-    extends BaseUsecase<GetQuestionsEntities, GetQuestionsParameters> {
+    extends BaseUseCase<GetQuestionsEntities, GetQuestionsParameters> {
   BaseRepository baseRepository;
   GetQuestionUsecase({
     required this.baseRepository,
