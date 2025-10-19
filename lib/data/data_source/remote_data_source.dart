@@ -89,6 +89,7 @@ import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/use
 import 'package:eazifly/data/models/user/get_student_assignment_model.dart';
 import 'package:eazifly/data/models/user/user_quizzes_model.dart';
 import '../../core/no_return_data_model/no_return_data_model.dart';
+import '../models/home/change_session_status/change_session_status_to_started.dart';
 import '../models/hosts/add_instructor_new_host_model.dart';
 import '../models/instructor_max_gender_age/get_instructor_max_gender_age_model.dart';
 import '../models/show_report_questions_model.dart';
@@ -229,7 +230,7 @@ abstract class BaseRemoteDataSource {
   //   required ChangeSessionStatusToJson data,
   // });
 
-  Future<ChangeSessionStatusModel> changeSessionStatusToStarted({
+  Future<ChangeSessionStatusToStartedModel> changeSessionStatusToStarted({
     required ChangeSessionStatusToJson data,
   });
 
@@ -1876,7 +1877,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<ChangeSessionStatusModel> changeSessionStatusToStarted({
+  Future<ChangeSessionStatusToStartedModel> changeSessionStatusToStarted({
     required ChangeSessionStatusToJson data,
   }) async {
     var response = await NetworkCall().post(
@@ -1885,7 +1886,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
 
     if (response?.statusCode == 200) {
-      return ChangeSessionStatusModel.fromJson(response?.data);
+      return ChangeSessionStatusToStartedModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(

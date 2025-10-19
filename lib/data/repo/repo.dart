@@ -85,7 +85,9 @@ import 'package:eazifly/domain/entities/regenerate_quiz_entities.dart';
 import 'package:eazifly/domain/entities/send_messages_entities.dart';
 import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
+
 import '../models/games/get_games_model.dart';
+import '../models/home/change_session_status/change_session_status_to_started.dart';
 import '../models/hosts/add_instructor_new_host_model.dart';
 import '../models/hosts/show_all_hosts_model.dart';
 import '../models/sessions/add_meeting_session_content_to_json.dart';
@@ -1118,7 +1120,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, ChangeSessionStatusModel>>
+  Future<Either<Failure, ChangeSessionStatusToStartedModel>>
   changeSessionStatusToStarted({
     required ChangeSessionStatusToJson data,
   }) async {
