@@ -2,18 +2,18 @@ import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
+import 'package:eazifly/domain/entities/change_session_status_entity.dart';
 
-import '../entities/change_session_states_to_started_entity.dart';
 import 'change_session_status_usecase.dart';
 
-class ChangeSessionStatusToStartedUseCase extends BaseUseCase<ChangeSessionStatusToStartedEntity,
+class ChangeSessionStatusToStartedUsecase extends BaseUseCase<ChangeSessionStatusEntity,
     ChangeSessionStatusParameters> {
   final BaseRepository baseRepository;
 
-  ChangeSessionStatusToStartedUseCase({required this.baseRepository});
+  ChangeSessionStatusToStartedUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, ChangeSessionStatusToStartedEntity>> call(
+  Future<Either<Failure, ChangeSessionStatusEntity>> call(
       {required ChangeSessionStatusParameters parameter}) async {
     return await baseRepository.changeSessionStatusToStarted(data: parameter.data);
   }
