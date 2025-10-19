@@ -22,6 +22,8 @@ import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../domain/entities/change_session_states_to_started_entity.dart';
+
 class HomePageCubit extends Cubit<HomePageState> {
   HomePageCubit({
     required this.getMySessionsUsecase,
@@ -280,8 +282,8 @@ class HomePageCubit extends Cubit<HomePageState> {
   }
 
   bool changeSessionStatusToStartedLoader = false;
-  ChangeSessionStatusEntity? changeSessionStatusToStartedEntity;
-  ChangeSessionStatusToStartedUsecase changeSessionStatusToStartedUseCase;
+  ChangeSessionStatusToStartedEntity? changeSessionStatusToStartedEntity;
+  ChangeSessionStatusToStartedUseCase changeSessionStatusToStartedUseCase;
 
   Future<void> changeSessionStatusToStarted({required int sessionId}) async {
     changeSessionStatusToStartedLoader = true;
