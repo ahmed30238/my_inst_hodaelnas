@@ -12,7 +12,6 @@ import 'package:eazifly/presentation/view/lecture/widgets/cancel_session_bottom_
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../../data/models/details/get_session_details_model.dart';
 import '../../../controller/cancelation_requests/cancelation_requests_state.dart';
 
