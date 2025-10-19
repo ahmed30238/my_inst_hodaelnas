@@ -32,15 +32,15 @@ class LayoutCubit extends Cubit<LayoutState> {
     emit(IncrementTapCounterState());
   }
 
-  List<Widget> screens = [
+  List<Widget> screens({int? programId}) => [
     const HomePage(),
     BlocProvider.value(
       value: sl<TestsAndDeliveryCubit>(),
-      child: const TestAndDelivery(),
+      child: TestAndDelivery(programId: programId ?? -1),
     ),
     const OurCommunity(),
     BlocProvider(
-      create: (context) => AppointmentsCubit(getMySessionsUsecase: sl()),
+      create: (context) => AppointmentsCubit(getMySessionsUseCase: sl()),
       child: const AppointmentView(),
     ),
   ];

@@ -1,30 +1,18 @@
+import 'package:eazifly/domain/entities/base_entity/paginated_response_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-import '../../data/models/details/get_user_reports_model.dart';
 import '../../data/models/games/get_games_model.dart';
 
-class GetGamesEntity {
+class GetGamesEntity extends PaginatedResponseEntity {
   @JsonKey(name: "data")
   List<GamesDatumModel>? data;
 
-  @JsonKey(name: "status")
-  int? status;
-
-  @JsonKey(name: "message")
-  String? message;
-
-  @JsonKey(name: "meta")
-  MetaModel? meta;
-
-  @JsonKey(name: "links")
-  LinksModel? links;
-
   GetGamesEntity({
     this.data,
-    this.status,
-    this.message,
-    this.meta,
-    this.links,
+    super.status,
+    super.message,
+    super.meta,
+    super.links,
   });
 }
 
@@ -41,12 +29,7 @@ class GameDatumEntity {
   @JsonKey(name: "iframe_url")
   String? iframeUrl;
 
-  GameDatumEntity({
-    this.id,
-    this.category,
-    this.title,
-    this.iframeUrl,
-  });
+  GameDatumEntity({this.id, this.category, this.title, this.iframeUrl});
 }
 
 class GamesEntity {
@@ -59,9 +42,5 @@ class GamesEntity {
   @JsonKey(name: "created_at")
   DateTime? createdAt;
 
-  GamesEntity({
-    this.id,
-    this.title,
-    this.createdAt,
-  });
+  GamesEntity({this.id, this.title, this.createdAt});
 }

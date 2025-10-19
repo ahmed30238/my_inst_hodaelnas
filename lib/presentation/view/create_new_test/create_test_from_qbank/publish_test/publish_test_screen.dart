@@ -14,6 +14,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PublishTest extends StatefulWidget {
+
   const PublishTest({super.key});
 
   @override
@@ -22,6 +23,7 @@ class PublishTest extends StatefulWidget {
 
 class _PublishTestState extends State<PublishTest> {
   late CreateNewTestCubit cubit;
+
   @override
   void initState() {
     cubit = CreateNewTestCubit.get(context);
@@ -54,16 +56,17 @@ class _PublishTestState extends State<PublishTest> {
               16.ph,
               BlocBuilder(
                 bloc: cubit,
-                builder: (context, state) => ChooseAllCheckBox(
-                  onChanged: (p0) {
-                    cubit.changeAllCheckedValue();
-                    cubit.checked = List.generate(
-                      cubit.checked.length,
-                      (index) => cubit.isAllChecked,
-                    );
-                  },
-                  value: cubit.isAllChecked,
-                ),
+                builder: (context, state) =>
+                    ChooseAllCheckBox(
+                      onChanged: (p0) {
+                        cubit.changeAllCheckedValue();
+                        cubit.checked = List.generate(
+                          cubit.checked.length,
+                              (index) => cubit.isAllChecked,
+                        );
+                      },
+                      value: cubit.isAllChecked,
+                    ),
               ),
               8.ph,
               BlocBuilder<CreateNewTestCubit, CreateNewTestState>(
@@ -79,8 +82,10 @@ class _PublishTestState extends State<PublishTest> {
                   }
 
                   if (cubit.checked.length != studentList.length) {
-                    cubit.checked =
-                        List.generate(studentList.length, (_) => false);
+                    cubit.checked = List.generate(
+                      studentList.length,
+                          (_) => false,
+                    );
                   }
 
                   return ListView.builder(
@@ -109,7 +114,7 @@ class _PublishTestState extends State<PublishTest> {
                     },
                   );
                 },
-              )
+              ),
             ],
           ),
         ),
@@ -121,17 +126,22 @@ class _PublishTestState extends State<PublishTest> {
             text: "نشر",
             onPressed: () {
               if (cubit.selectedUsersIds.isNotEmpty) {
-                cubit.assignUsersToQuiz(context);
+                cubit.assignUsersToQuiz(
+                  context: context,
+                  quizId: cubit.postQuizEntities?.id ?? -1,
+                );
               } else {
                 delightfulToast(
-                    message: "يرجي اختيار احد الطلاب", context: context);
+                  message: "يرجي اختيار احد الطلاب",
+                  context: context,
+                );
               }
             },
             radius: 16.r,
             color: MainColors.primary,
           ),
         ),
-        32.ph
+        32.ph,
       ],
     );
   }

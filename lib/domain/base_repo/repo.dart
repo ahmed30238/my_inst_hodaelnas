@@ -6,6 +6,7 @@ import 'package:eazifly/data/models/auth/update_profile_tojson.dart';
 import 'package:eazifly/data/models/balance/post_withdraw_request_to_json.dart';
 import 'package:eazifly/data/models/chat_model/check_chat_tojson.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
+import 'package:eazifly/data/models/general_models/taps_models/quiz_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_tojson.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
 import 'package:eazifly/data/models/payment_methods/assign_payment_method_tojson.dart';
@@ -29,6 +30,9 @@ import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/delete_assigned_payment_method_entity.dart';
 import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
 import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart';
+import 'package:eazifly/domain/entities/general_entities/taps_entities/assignments_entity.dart';
+import 'package:eazifly/domain/entities/general_entities/taps_entities/report_entities.dart';
+import 'package:eazifly/domain/entities/general_entities/taps_entities/session_list_entities.dart';
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/get_assigned_payment_methods_entity.dart';
@@ -41,7 +45,6 @@ import 'package:eazifly/domain/entities/get_instructor_max_gender_age_entities.d
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
-import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
 import 'package:eazifly/domain/entities/get_program_details_entities.dart';
@@ -56,11 +59,8 @@ import 'package:eazifly/domain/entities/get_request_to_cancel_session_entities.d
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_session_content_using_session_id_entity.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
-import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
-import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
-import 'package:eazifly/domain/entities/get_user_reports_entities.dart';
 import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/login_entities.dart';
 import 'package:eazifly/domain/entities/make_feedback_read_entities.dart';
@@ -87,7 +87,6 @@ import '../../data/models/auth/login_tojson.dart';
 import '../../data/models/hosts/add_instructor_new_host_tojson.dart';
 import '../../data/models/instructor_max_gender_age/update_instructor_max_gender_age_to_json.dart';
 import '../../data/models/sessions/add_meeting_session_content_to_json.dart';
-import '../entities/change_session_states_to_started_entity.dart';
 import '../entities/show_report_questions_entity.dart';
 
 abstract class BaseRepository {
@@ -95,13 +94,13 @@ abstract class BaseRepository {
   //   required ChangeSessionStatusToJson data,
   // });
 
-  Future<Either<Failure, GetReportsTapsEntity>> getUserReports({
+  Future<Either<Failure, GeneralReportsEntity>> getUserReports({
     required int userId,
   });
 
   Future<Either<Failure, LoginEntities>> login({required LoginToJson data});
 
-  Future<Either<Failure, GetMySessionsEntity>> getMySession({
+  Future<Either<Failure, GeneralSessionsListEntity>> getMySession({
     String? date,
     required int perPage,
     required int currentPage,
@@ -128,7 +127,7 @@ abstract class BaseRepository {
     required int programId,
   });
 
-  Future<Either<Failure, GetUserFeedbackEntities>> getUserFeedback({
+  Future<Either<Failure, GeneralFeedbacksListEntities>> getUserFeedback({
     required int userId,
   });
 
@@ -204,22 +203,22 @@ abstract class BaseRepository {
     required int sessionId,
   });
 
-  Future<Either<Failure, GetMySessionsEntity>> getSessionsUsingProgramId({
+  Future<Either<Failure, GeneralSessionsListEntity>> getSessionsUsingProgramId({
     required int programId,
     required int currentPage,
     required int perPage,
   });
 
-  Future<Either<Failure, GetQuizzesTapsEntity>> getQuizzesUsingProgramId({
+  Future<Either<Failure, GeneralQuizzesListModel>> getQuizzesUsingProgramId({
     required int programId,
   });
 
-  Future<Either<Failure, GetQuizzesTapsEntity>> getUserQuizzes({
+  Future<Either<Failure, GeneralQuizzesListModel>> getUserQuizzes({
     required int programId,
     required int userId,
   });
 
-  Future<Either<Failure, GetAssignmentsTapsEntity>> getStudentAssignment({
+  Future<Either<Failure, GeneralAssignmentsListEntity>> getStudentAssignment({
     required int programId,
     required int userId,
   });
@@ -230,7 +229,7 @@ abstract class BaseRepository {
     required PostCancelSessionToJson data,
   });
 
-  Future<Either<Failure, GetMySessionsEntity>> getUserSessions({
+  Future<Either<Failure, GeneralSessionsListEntity>> getUserSessions({
     required int userId,
     required int programId,
     required int currentPage,
@@ -296,6 +295,10 @@ abstract class BaseRepository {
 
   Future<Either<Failure, GetProgramUsersEntities>> getProgramUsers({
     required int programId,
+    required int perPage,
+    required int currentPage,
+    String? name,
+    String? phone,
   });
 
   Future<Either<Failure, AssignUsersToQuizEntities>> assignUsersToQuiz({
@@ -313,7 +316,7 @@ abstract class BaseRepository {
   Future<Either<Failure, GetRequestToCancelSessionEntities>>
   getRequestToCancelSession();
 
-  Future<Either<Failure, GetAssignmentsTapsEntity>> getSessionAssignments({
+  Future<Either<Failure, GeneralAssignmentsListEntity>> getSessionAssignments({
     required int sessionId,
   });
 
@@ -326,7 +329,7 @@ abstract class BaseRepository {
     required ReportDataToJson data,
   });
 
-  Future<Either<Failure, GetReportsTapsEntity>> getSessionReports({
+  Future<Either<Failure, GeneralReportsEntity>> getSessionReports({
     required int sessionId,
   });
 
@@ -384,7 +387,7 @@ abstract class BaseRepository {
     required int meetingSessionId,
   });
 
-  Future<Either<Failure, ChangeSessionStatusToStartedEntity>>
+  Future<Either<Failure, ChangeSessionStatusEntity>>
   changeSessionStatusToStarted({required ChangeSessionStatusToJson data});
 
   Future<Either<Failure, ChangeSessionStatusEntity>>

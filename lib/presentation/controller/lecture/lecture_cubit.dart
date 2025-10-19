@@ -7,9 +7,9 @@ import 'package:eazifly/core/no_return_data_model/no_return_data_entity.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/sessions/add_meeting_session_content_to_json.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
+import 'package:eazifly/domain/entities/general_entities/taps_entities/report_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_games_entity.dart';
-import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_session_content_using_session_id_entity.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
@@ -31,9 +31,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../data/models/games/get_games_model.dart';
-import '../../../domain/entities/get_student_assignment_entities.dart';
-import '../../../domain/entities/get_user_quizzes_entities.dart';
-import '../../../domain/entities/get_user_reports_entities.dart';
+import '../../../domain/entities/general_entities/taps_entities/assignments_entity.dart';
+import '../../../domain/entities/general_entities/taps_entities/quiz_entities.dart';
+import '../../../domain/entities/general_entities/taps_entities/session_list_entities.dart';
 
 class LectureCubit extends Cubit<LectureState> {
   LectureCubit({
@@ -403,7 +403,7 @@ class LectureCubit extends Cubit<LectureState> {
   // ============================================
   // Tab 2: Sessions (Timetable)
   // ============================================
-  GetMySessionsEntity? getSessionsUsingProgramIdEntities;
+  GeneralSessionsListEntity? getSessionsUsingProgramIdEntities;
   GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUseCase;
   bool getSessionsUsingProgramIdLoader = false;
   bool isLoadingMoreSessions = false;
@@ -475,7 +475,6 @@ class LectureCubit extends Cubit<LectureState> {
         } else {
           getSessionsUsingProgramIdEntities = r;
         }
-
         if (r.meta != null) {
           hasMoreSessions = currentSessionsPage < (r.meta!.lastPage ?? 1);
         } else {
@@ -498,7 +497,7 @@ class LectureCubit extends Cubit<LectureState> {
   // ============================================
   // Tab 3: Quizzes
   // ============================================
-  GetQuizzesTapsEntity? getProgramQuizzesUsingProgramIdEntities;
+  GeneralQuizzesListEntity? getProgramQuizzesUsingProgramIdEntities;
   GetProgramQuizzesUsingProgramIdUsecase getProgramQuizzesUsingProgramIdUsecase;
   bool getProgramQuizzesUsingProgramIdLoader = false;
   bool isLoadingMoreQuizzes = false;
@@ -591,8 +590,8 @@ class LectureCubit extends Cubit<LectureState> {
   // ============================================
   // Tab 4: Assignments
   // ============================================
-  GetAssignmentsTapsEntity? getSessionAssignmentsEntities;
-  GetSessionAssignmetsUsecase getSessionAssignmentUsecase;
+  GeneralAssignmentsListEntity? getSessionAssignmentsEntities;
+  GetSessionAssignmentsUseCase getSessionAssignmentUsecase;
   bool getSessionAssignmentsLoader = false;
   bool isLoadingMoreAssignments = false;
   bool hasMoreAssignments = false;
@@ -681,7 +680,7 @@ class LectureCubit extends Cubit<LectureState> {
   // ============================================
   // Tab 5: Reports
   // ============================================
-  GetReportsTapsEntity? getSessionReportsEntity;
+  GeneralReportsEntity? getSessionReportsEntity;
   GetSessionReportsUseCase getSessionReportsUsecase;
   bool getSessionReportsLoader = false;
   bool isLoadingMoreReports = false;
@@ -768,7 +767,7 @@ class LectureCubit extends Cubit<LectureState> {
   // ============================================
   // Tab 6: User Feedback
   // ============================================
-  GetUserFeedbackEntities? getUserFeedbackEntities;
+  GeneralFeedbacksListEntities? getUserFeedbackEntities;
   final GetUserFeedbackUsecase getUserFeedbackUseCase;
   bool getFeedbackLoader = false;
   bool isLoadingMoreFeedback = false;

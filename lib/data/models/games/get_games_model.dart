@@ -1,6 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 import '../../../domain/entities/get_games_entity.dart';
-import '../details/get_user_reports_model.dart';
+import '../general_models/pagination_model.dart';
 
 part 'get_games_model.g.dart';
 

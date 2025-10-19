@@ -8,28 +8,28 @@ part of 'get_home_quizzes.dart';
 
 GetHomeQuizzesModel _$GetHomeQuizzesModelFromJson(Map<String, dynamic> json) =>
     GetHomeQuizzesModel()
-      ..data = (json['data'] as List<dynamic>?)
-          ?.map(
-            (e) => GetHomeQuizzesDatumModel.fromJson(e as Map<String, dynamic>),
-          )
-          .toList()
       ..status = (json['status'] as num?)?.toInt()
       ..message = json['message'] as String?
       ..meta = json['meta'] == null
           ? null
-          : MetaModel.fromJson(json['meta'] as Map<String, dynamic>)
+          : GeneralMetaModel.fromJson(json['meta'] as Map<String, dynamic>)
       ..links = json['links'] == null
           ? null
-          : LinksModel.fromJson(json['links'] as Map<String, dynamic>);
+          : GeneralLinksModel.fromJson(json['links'] as Map<String, dynamic>)
+      ..data = (json['data'] as List<dynamic>?)
+          ?.map(
+            (e) => GetHomeQuizzesDatumModel.fromJson(e as Map<String, dynamic>),
+          )
+          .toList();
 
 Map<String, dynamic> _$GetHomeQuizzesModelToJson(
   GetHomeQuizzesModel instance,
 ) => <String, dynamic>{
-  'data': instance.data?.map((e) => e.toJson()).toList(),
   'status': instance.status,
   'message': instance.message,
   'meta': instance.meta?.toJson(),
   'links': instance.links?.toJson(),
+  'data': instance.data?.map((e) => e.toJson()).toList(),
 };
 
 GetHomeQuizzesDatumModel _$GetHomeQuizzesDatumModelFromJson(
@@ -69,7 +69,7 @@ HomeGetQuizzesStudentModel _$HomeGetQuizzesStudentModelFromJson(
   ..whatsApp = json['whats_app'] as String?
   ..image = json['image'] as String?
   ..gender = json['gender'] as String?
-  ..parentName = json['parent_name']
+  ..parentName = json['parent_name'] as String?
   ..userCoupon = json['user_coupon'] as String?
   ..bonus = json['bonus'] as String?
   ..age = json['age'] as String?

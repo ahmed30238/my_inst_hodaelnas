@@ -45,21 +45,32 @@ class StudentDataScreen extends StatefulWidget {
 }
 
 class _StudentDataScreenState extends State<StudentDataScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late StudentsCubit cubit;
+  bool _isInitialized = false;
 
   @override
-  void initState() {
-    super.initState();
-    cubit = StudentsCubit.get(context);
-    // context.read<ChatsCubit>().getOldChats();
-    cubit.initController(
-      vsync: this,
-      programId: widget.programId,
-      userId: widget.userId,
-    );
+  void didChangeDependencies() {
+    super.didChangeDependencies();
 
-    cubit.getUserProfile(userId: widget.userId, programId: widget.programId);
+    if (!_isInitialized) {
+      cubit = StudentsCubit.get(context);
+
+      cubit.initController(
+        vsync: this,
+        programId: widget.programId,
+        userId: widget.userId,
+      );
+      cubit.initslidablecontroller(this);
+      cubit.getUserProfile(userId: widget.userId, programId: widget.programId);
+      _isInitialized = true;
+    }
+  }
+
+  @override
+  void dispose() {
+    cubit.studentSessionScrollController.removeListener(() {});
+    super.dispose();
   }
 
   @override
@@ -109,7 +120,6 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                             height: 100.h,
                             imageUrl: user?.image ?? "",
                             shape: BoxShape.circle,
-                            // fit: BoxFit.,
                           );
                   },
                 ),
@@ -133,33 +143,16 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                   },
                 ),
                 20.ph,
-                // BlocBuilder<StudentsCubit, StudentsState>(
-                //   builder: (context, state) {
-                //     if (cubit.userProfileEntities != null) {
-                //       return InkWell(
-                //         onTap: cubit.changeNextLect,
-                //         child: LectureDetailsContainer(
-                //           model: cubit.userProfileEntities!,
-                //           index: 0,
-                //           isNextLect: cubit.isNextLect,
-                //         ),
-                //       );
-                //     } else {
-                //       return const CircularProgressIndicator.adaptive();
-                //     }
-                //   },
-                // ),
                 16.ph,
                 BlocBuilder(
                   bloc: cubit,
                   builder: (context, state) => _StudentTabs(),
                 ),
                 8.ph,
-                BlocBuilder(
-                  bloc: cubit,
+                BlocBuilder<StudentsCubit, StudentsState>(
                   builder: (context, state) => SizedBox(
                     height: cubit.controller?.index == 0 ? 600.h : 400.h,
-                    child: _StudentTabViews(widget.userId),
+                    child: _StudentTabViews(widget.userId, state),
                   ),
                 ),
               ],
@@ -169,9 +162,9 @@ class _StudentDataScreenState extends State<StudentDataScreen>
             bloc: cubit,
             builder: (context, state) {
               final user = cubit.userProfileEntities?.data;
-              if (cubit.studentsEntities == null) {
-                return const CircularProgressIndicator.adaptive();
-              }
+              // if (cubit.studentsEntities == null) {
+              //   return const CircularProgressIndicator.adaptive();
+              // }
               return UnderListContainer(
                 userId: widget.userId,
                 studentId: user?.user?.id.toString() ?? "-1",
@@ -188,8 +181,9 @@ class _StudentDataScreenState extends State<StudentDataScreen>
 
 class _StudentTabViews extends StatelessWidget {
   final int userId;
+  final StudentsState state;
 
-  const _StudentTabViews(this.userId);
+  const _StudentTabViews(this.userId, this.state);
 
   @override
   Widget build(BuildContext context) {
@@ -208,7 +202,8 @@ class _StudentTabViews extends StatelessWidget {
             : TimeTable(
                 model: cubit.getUserSessionsEntities!,
                 separatorPadding: 8.h,
-                scrollController: cubit.studentSessionScrollController, // TODO
+                scrollController: cubit.studentSessionScrollController,
+                isLoadingMore: cubit.isLoadingMore,
               );
       case 2:
         return cubit.getQuizzesLoader
@@ -217,7 +212,6 @@ class _StudentTabViews extends StatelessWidget {
                 child: ExamBodyWidget(
                   data: cubit.getUserQuizzesEntities,
                   scrollController: ScrollController(),
-                  // model: cubit.getUserQuizzesEntities!
                 ),
               );
       case 3:
@@ -243,7 +237,6 @@ class _StudentTabViews extends StatelessWidget {
                 cubit: cubit,
                 getUserFeedbackEntities: cubit.getUserFeedbackEntities,
                 scrollController: ScrollController(),
-                // onTap: (index) => cubit.makeFeedbackRead(index),
               );
       default:
         return Text(
@@ -258,8 +251,6 @@ class _StudentTabViews extends StatelessWidget {
 }
 
 class _StudentTabs extends StatelessWidget {
-  // const StudentTabs({super.key});
-
   @override
   Widget build(BuildContext context) {
     final cubit = StudentsCubit.get(context);

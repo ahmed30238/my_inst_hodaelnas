@@ -15,7 +15,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class Layout extends StatefulWidget {
-  const Layout({super.key});
+  final int programId;
+
+  const Layout({super.key, required this.programId});
 
   @override
   State<Layout> createState() => _LayoutState();
@@ -42,82 +44,85 @@ class _LayoutState extends State<Layout> {
                   preferredSize: Size.fromHeight(kTextTabBarHeight.h),
                   child:
                       BlocBuilder<HomeNotificationCubit, HomeNotificationState>(
-                    builder: (context, state) {
-                      bool allNotificationsRead =
-                          HomeNotificationCubit.get(context)
-                              .isRead
-                              .every((element) => element);
-                      return MainAppBar(
-                        rightNoification: true,
-                        showBadge: !allNotificationsRead,
-                        onNotificationTap: () => Navigator.pushNamed(
-                          context,
-                          RoutePaths.homeNotificationView,
-                        ),
-                      );
-                    },
-                  ),
+                        builder: (context, state) {
+                          bool allNotificationsRead = HomeNotificationCubit.get(
+                            context,
+                          ).isRead.every((element) => element);
+                          return MainAppBar(
+                            rightNoification: true,
+                            showBadge: !allNotificationsRead,
+                            onNotificationTap: () => Navigator.pushNamed(
+                              context,
+                              RoutePaths.homeNotificationView,
+                            ),
+                          );
+                        },
+                      ),
                 )
               : PreferredSize(
                   preferredSize: Size.fromHeight(kToolbarHeight.h),
                   child:
                       BlocBuilder<HomeNotificationCubit, HomeNotificationState>(
-                    builder: (context, state) {
-                      var homeNotificationCubit =
-                          HomeNotificationCubit.get(context);
-                      bool allNotificationsRead = homeNotificationCubit.isRead
-                          .every((element) => element);
-                      return MainAppBar(
-                        leadingCustomWidth: 300.w,
-                        rightNoification: false,
-                        isCentered: false,
-                        // showBadge: ,
-                        leadingTitle: appBarModel(context)[cubit.index].mainTitle,
-                        customactions: [
-                          9.pw,
-                          InkWell(
-                            onTap: () {
-                              homeNotificationCubit.hasMore = true;
-                              Future.delayed(
-                                const Duration(milliseconds: 100),
-                                () {
-                                  if (cubit.index == 2) {
-                                    if (!context.mounted) {
-                                      return;
-                                    }
-                                    Navigator.pushNamed(
-                                      context,
-                                      RoutePaths.chatsViewPath,
-                                    );
-                                  }
-                                },
-                              );
-                              // if (cubit.index == 1) {}
-                            },
-                            child: cubit.index == 1
-                                ? CustomNotificationIcon(
-                                    showBadge: !allNotificationsRead,
-                                    onTap: () {
-                                      Navigator.pushNamed(
-                                        context,
-                                        RoutePaths.homeNotificationView,
-                                      );
+                        builder: (context, state) {
+                          var homeNotificationCubit = HomeNotificationCubit.get(
+                            context,
+                          );
+                          bool allNotificationsRead = homeNotificationCubit
+                              .isRead
+                              .every((element) => element);
+                          return MainAppBar(
+                            leadingCustomWidth: 300.w,
+                            rightNoification: false,
+                            isCentered: false,
+                            // showBadge: ,
+                            leadingTitle: appBarModel(
+                              context,
+                            )[cubit.index].mainTitle,
+                            customactions: [
+                              9.pw,
+                              InkWell(
+                                onTap: () {
+                                  homeNotificationCubit.hasMore = true;
+                                  Future.delayed(
+                                    const Duration(milliseconds: 100),
+                                    () {
+                                      if (cubit.index == 2) {
+                                        if (!context.mounted) {
+                                          return;
+                                        }
+                                        Navigator.pushNamed(
+                                          context,
+                                          RoutePaths.chatsViewPath,
+                                        );
+                                      }
                                     },
-                                  )
-                                : AppbarIconWidget(
-                                    iconWidget: SvgPicture.asset(
-                                      layoutAppbarActionIcons[cubit.index],
-                                      fit: BoxFit.scaleDown,
-                                    ),
-                                  ),
-                          ),
-                          16.pw,
-                        ],
-                      );
-                    },
-                  ),
+                                  );
+                                  // if (cubit.index == 1) {}
+                                },
+                                child: cubit.index == 1
+                                    ? CustomNotificationIcon(
+                                        showBadge: !allNotificationsRead,
+                                        onTap: () {
+                                          Navigator.pushNamed(
+                                            context,
+                                            RoutePaths.homeNotificationView,
+                                          );
+                                        },
+                                      )
+                                    : AppbarIconWidget(
+                                        iconWidget: SvgPicture.asset(
+                                          layoutAppbarActionIcons[cubit.index],
+                                          fit: BoxFit.scaleDown,
+                                        ),
+                                      ),
+                              ),
+                              16.pw,
+                            ],
+                          );
+                        },
+                      ),
                 ),
-          body: cubit.screens[cubit.index],
+          body: cubit.screens(programId: widget.programId)[cubit.index],
         );
       },
     );

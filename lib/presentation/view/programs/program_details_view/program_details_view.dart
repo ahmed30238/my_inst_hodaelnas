@@ -11,6 +11,7 @@ import 'package:eazifly/presentation/view/layout/test_delivery/widget/student_st
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProgramDetailsView extends StatefulWidget {
   final int programId;
@@ -38,20 +39,21 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
     cubit.initController(this, widget.programId);
     cubit.getProgramDetails(programId: widget.programId, context: context);
     fetch();
-    cubit.programDetailsScrollController.addListener(_scrollListener);
+    cubit.programSessionsScrollController.addListener(_scrollListener);
 
     super.initState();
   }
 
   void _scrollListener() {
-    if (cubit.programDetailsScrollController.position.pixels >=
-        cubit.programDetailsScrollController.position.maxScrollExtent * 0.8) {
+    if (cubit.programSessionsScrollController.position.pixels >=
+        cubit.programSessionsScrollController.position.maxScrollExtent * 0.8) {
       cubit.loadMoreSessions(context: context, programId: widget.programId);
     }
   }
+
   @override
   void dispose() {
-    cubit.programDetailsScrollController.removeListener(_scrollListener);
+    cubit.programSessionsScrollController.removeListener(_scrollListener);
     super.dispose();
   }
 
@@ -73,7 +75,6 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
         ),
       ),
       body: ListView(
-        controller: cubit.programDetailsScrollController,
         physics: const BouncingScrollPhysics(),
         children: [
           16.ph,
@@ -111,7 +112,10 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
                   cubit.getProgramQuizzesUsingProgramIdLoader) {
                 return const LectureTimeTableShimmer();
               }
-              return cubit.screens(context)[cubit.controller.index];
+              return SizedBox(
+                height: 400.h,
+                child: cubit.screens(context)[cubit.controller.index],
+              );
             },
           ),
         ],

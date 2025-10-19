@@ -1,5 +1,5 @@
 import 'package:eazifly/core/extensions/context.dart';
-import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_model.dart';
+import 'package:eazifly/data/models/general_models/student_model.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
@@ -92,7 +92,7 @@ Widget buildClientsTab(
             return Column(
               children: [
                 OptimizedChatItem(
-                  user: StudentModel.fromJson({
+                  user: GeneralStudentModel.fromJson({
                     "first_name": "ادارة",
                     "last_name": "التطبيق",
                   }),

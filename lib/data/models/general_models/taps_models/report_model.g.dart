@@ -1,40 +1,40 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'get_user_reports_model.dart';
+part of 'report_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-GetReportsTapsModel _$GetReportsTapsModelFromJson(Map<String, dynamic> json) =>
-    GetReportsTapsModel()
-      ..data = (json['data'] as List<dynamic>?)
-          ?.map(
-            (e) => GetReportsTapsDatumModel.fromJson(e as Map<String, dynamic>),
-          )
-          .toList()
+GeneralReportsModel _$GeneralReportsModelFromJson(Map<String, dynamic> json) =>
+    GeneralReportsModel()
       ..status = (json['status'] as num?)?.toInt()
       ..message = json['message'] as String?
       ..meta = json['meta'] == null
           ? null
-          : MetaModel.fromJson(json['meta'] as Map<String, dynamic>)
+          : GeneralMetaModel.fromJson(json['meta'] as Map<String, dynamic>)
       ..links = json['links'] == null
           ? null
-          : LinksModel.fromJson(json['links'] as Map<String, dynamic>);
+          : GeneralLinksModel.fromJson(json['links'] as Map<String, dynamic>)
+      ..data = (json['data'] as List<dynamic>?)
+          ?.map(
+            (e) => GeneralReportItemModel.fromJson(e as Map<String, dynamic>),
+          )
+          .toList();
 
-Map<String, dynamic> _$GetReportsTapsModelToJson(
-  GetReportsTapsModel instance,
+Map<String, dynamic> _$GeneralReportsModelToJson(
+  GeneralReportsModel instance,
 ) => <String, dynamic>{
-  'data': instance.data?.map((e) => e.toJson()).toList(),
   'status': instance.status,
   'message': instance.message,
   'meta': instance.meta?.toJson(),
   'links': instance.links?.toJson(),
+  'data': instance.data?.map((e) => e.toJson()).toList(),
 };
 
-GetReportsTapsDatumModel _$GetReportsTapsDatumModelFromJson(
+GeneralReportItemModel _$GeneralReportItemModelFromJson(
   Map<String, dynamic> json,
-) => GetReportsTapsDatumModel()
+) => GeneralReportItemModel()
   ..reportMakerType = json['report_maker_type'] as String?
   ..reportMakerId = json['report_maker_id'] as String?
   ..reportMakerName = json['report_maker_name'] as String?
@@ -49,8 +49,8 @@ GetReportsTapsDatumModel _$GetReportsTapsDatumModelFromJson(
       ? null
       : DateTime.parse(json['created_at'] as String);
 
-Map<String, dynamic> _$GetReportsTapsDatumModelToJson(
-  GetReportsTapsDatumModel instance,
+Map<String, dynamic> _$GeneralReportItemModelToJson(
+  GeneralReportItemModel instance,
 ) => <String, dynamic>{
   'report_maker_type': instance.reportMakerType,
   'report_maker_id': instance.reportMakerId,
@@ -64,21 +64,3 @@ Map<String, dynamic> _$GetReportsTapsDatumModelToJson(
   'meeting_session_id': instance.meetingSessionId,
   'created_at': instance.createdAt?.toIso8601String(),
 };
-
-MetaModel _$MetaModelFromJson(Map<String, dynamic> json) => MetaModel()
-  ..currentPage = (json['current_page'] as num?)?.toInt()
-  ..lastPage = (json['last_page'] as num?)?.toInt()
-  ..perPage = (json['per_page'] as num?)?.toInt()
-  ..total = (json['total'] as num?)?.toInt();
-
-Map<String, dynamic> _$MetaModelToJson(MetaModel instance) => <String, dynamic>{
-  'current_page': instance.currentPage,
-  'last_page': instance.lastPage,
-  'per_page': instance.perPage,
-  'total': instance.total,
-};
-
-LinksModel _$LinksModelFromJson(Map<String, dynamic> json) => LinksModel();
-
-Map<String, dynamic> _$LinksModelToJson(LinksModel instance) =>
-    <String, dynamic>{};

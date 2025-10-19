@@ -29,19 +29,20 @@ import 'package:eazifly/data/models/details/get_cancelation_requests_model.dart'
 import 'package:eazifly/data/models/details/get_program_users_model.dart';
 import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
-import 'package:eazifly/data/models/details/get_user_reports_model.dart';
 import 'package:eazifly/data/models/games/get_games_model.dart';
+import 'package:eazifly/data/models/general_models/taps_models/assignments_model.dart';
+import 'package:eazifly/data/models/general_models/taps_models/feedbacks_model.dart';
+import 'package:eazifly/data/models/general_models/taps_models/quiz_model.dart';
+import 'package:eazifly/data/models/general_models/taps_models/report_model.dart';
+import 'package:eazifly/data/models/general_models/taps_models/sessions_list_model.dart';
 import 'package:eazifly/data/models/get_availability_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_tojson.dart';
-import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_quiz_model.dart';
-import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
 import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_model.dart';
 import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.dart';
-import 'package:eazifly/data/models/home/get_user_session/get_user_session.dart';
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/hosts/add_instructor_new_host_tojson.dart';
 import 'package:eazifly/data/models/hosts/show_all_hosts_model.dart';
@@ -85,11 +86,8 @@ import 'package:eazifly/data/models/sessions/request_to_cancel_session.dart';
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/user/feedback_models/make_feedback_read/make_feedback_read.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
-import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/user_feedback_model.dart';
-import 'package:eazifly/data/models/user/get_student_assignment_model.dart';
-import 'package:eazifly/data/models/user/user_quizzes_model.dart';
+
 import '../../core/no_return_data_model/no_return_data_model.dart';
-import '../models/home/change_session_status/change_session_status_to_started.dart';
 import '../models/hosts/add_instructor_new_host_model.dart';
 import '../models/instructor_max_gender_age/get_instructor_max_gender_age_model.dart';
 import '../models/show_report_questions_model.dart';
@@ -97,7 +95,7 @@ import '../models/show_report_questions_model.dart';
 abstract class BaseRemoteDataSource {
   Future<LoginModel> login({required LoginToJson data});
 
-  Future<GetMySessionsModel> getMySessions({
+  Future<GeneralSessionsListModel> getMySessions({
     String? date,
     required int perPage,
     required int currentPage,
@@ -137,7 +135,7 @@ abstract class BaseRemoteDataSource {
     required int questionId,
   });
 
-  Future<GetUserFeedbackModel> getUserFeedback({required int userId});
+  Future<GeneralFeedbacksListModel> getUserFeedback({required int userId});
 
   Future<PostFeedbackModel> postFeedback({
     required int userId,
@@ -176,7 +174,7 @@ abstract class BaseRemoteDataSource {
     required PostCancelSessionToJson data,
   });
 
-  Future<GetUserSessionModel> getUserSessions({
+  Future<GeneralSessionsListModel> getUserSessions({
     required int programId,
     required int userId,
     required int perPage,
@@ -188,24 +186,24 @@ abstract class BaseRemoteDataSource {
     required int perPage,
   });
 
-  Future<GetSessionUsingProgramIdModel> getSessionsUsingProgramId({
+  Future<GeneralSessionsListModel> getSessionsUsingProgramId({
     required int programId,
     required int perPage,
     required int currentPage,
   });
 
-  Future<GetQuizzesTapsModel> getQuizzesUsingProgramId({
+  Future<GeneralQuizzesListModel> getQuizzesUsingProgramId({
     required int programId,
   });
 
   Future<GetQuizModel> getQuiz({required int quizId});
 
-  Future<GetQuizzesTapsModel> getUserQuizzes({
+  Future<GeneralQuizzesListModel> getUserQuizzes({
     required int programId,
     required int userId,
   });
 
-  Future<GetAssignmentsTapsModel> getStudentAssignment({
+  Future<GeneralAssignmentsListModel> getStudentAssignment({
     required int programId,
     required int userId,
   });
@@ -230,7 +228,7 @@ abstract class BaseRemoteDataSource {
   //   required ChangeSessionStatusToJson data,
   // });
 
-  Future<ChangeSessionStatusToStartedModel> changeSessionStatusToStarted({
+  Future<ChangeSessionStatusModel> changeSessionStatusToStarted({
     required ChangeSessionStatusToJson data,
   });
 
@@ -274,7 +272,13 @@ abstract class BaseRemoteDataSource {
     required int offset,
   });
 
-  Future<GetProgramUsersModel> getProgramUsers({required int programId});
+  Future<GetProgramUsersModel> getProgramUsers({
+    required int programId,
+    required int perPage,
+    required int currentPage,
+    String? name,
+    String? phone,
+  });
 
   Future<AssignUserToQuizModel> assignUsersToQuiz({
     required AssignUsersToQuizToJson data,
@@ -297,7 +301,7 @@ abstract class BaseRemoteDataSource {
 
   Future<GetRequestToCancelSessionsModel> getRequestToCancelSession();
 
-  Future<GetAssignmentsTapsModel> getSessionAssignments({
+  Future<GeneralAssignmentsListModel> getSessionAssignments({
     required int sessionId,
   });
 
@@ -310,9 +314,9 @@ abstract class BaseRemoteDataSource {
     required ReportDataToJson data,
   });
 
-  Future<GetReportsTapsModel> getSessionReports({required int sessionId});
+  Future<GeneralReportsModel> getSessionReports({required int sessionId});
 
-  Future<GetReportsTapsModel> getUserReports({required int userId});
+  Future<GeneralReportsModel> getUserReports({required int userId});
 
   Future<CheckChatModel> checkChat({required CheckChatTojson data});
 
@@ -404,7 +408,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   // }
 
   @override
-  Future<GetMySessionsModel> getMySessions({
+  Future<GeneralSessionsListModel> getMySessions({
     String? date,
     required int perPage,
     required int currentPage,
@@ -418,7 +422,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
-      return GetMySessionsModel.fromJson(response?.data);
+      return GeneralSessionsListModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromJson(response?.data),
@@ -507,13 +511,15 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetUserFeedbackModel> getUserFeedback({required int userId}) async {
+  Future<GeneralFeedbacksListModel> getUserFeedback({
+    required int userId,
+  }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getUserFeedback(id: userId),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
-      return GetUserFeedbackModel.fromJson(response?.data);
+      return GeneralFeedbacksListModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromJson(response?.data),
@@ -813,7 +819,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetUserSessionModel> getUserSessions({
+  Future<GeneralSessionsListModel> getUserSessions({
     required int programId,
     required int userId,
     required int perPage,
@@ -829,7 +835,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
-      return GetUserSessionModel.fromJson(response?.data);
+      return GeneralSessionsListModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromJson(response?.data),
@@ -882,7 +888,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetSessionUsingProgramIdModel> getSessionsUsingProgramId({
+  Future<GeneralSessionsListModel> getSessionsUsingProgramId({
     required int programId,
     required int perPage,
     required int currentPage,
@@ -896,7 +902,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
-      return GetSessionUsingProgramIdModel.fromJson(response?.data);
+      return GeneralSessionsListModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(
@@ -913,7 +919,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetQuizzesTapsModel> getQuizzesUsingProgramId({
+  Future<GeneralQuizzesListModel> getQuizzesUsingProgramId({
     required int programId,
   }) async {
     var response = await NetworkCall().get(
@@ -921,7 +927,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
-      return GetQuizzesTapsModel.fromJson(response?.data);
+      return GeneralQuizzesListModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromJson(response?.data),
@@ -930,7 +936,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetQuizzesTapsModel> getUserQuizzes({
+  Future<GeneralQuizzesListModel> getUserQuizzes({
     required int programId,
     required int userId,
   }) async {
@@ -939,7 +945,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
-      return GetQuizzesTapsModel.fromJson(response?.data);
+      return GeneralQuizzesListModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromJson(response?.data),
@@ -948,7 +954,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetAssignmentsTapsModel> getStudentAssignment({
+  Future<GeneralAssignmentsListModel> getStudentAssignment({
     required int programId,
     required int userId,
   }) async {
@@ -960,7 +966,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
-      return GetAssignmentsTapsModel.fromJson(response?.data);
+      return GeneralAssignmentsListModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromJson(response?.data),
@@ -1342,9 +1348,21 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetProgramUsersModel> getProgramUsers({required int programId}) async {
+  Future<GetProgramUsersModel> getProgramUsers({
+    required int programId,
+    required int perPage,
+    required int currentPage,
+    String? name,
+    String? phone,
+  }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getProgramUsers(programId: programId),
+      path: EndPoints.getProgramUsers(
+        programId: programId,
+        perPage: perPage,
+        currentPage: currentPage,
+        name: name,
+        phone: phone,
+      ),
     );
     if (response?.statusCode == 200) {
       log("${response?.data}");
@@ -1476,7 +1494,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetAssignmentsTapsModel> getSessionAssignments({
+  Future<GeneralAssignmentsListModel> getSessionAssignments({
     required int sessionId,
   }) async {
     var response = await NetworkCall().get(
@@ -1484,7 +1502,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
 
     if (response?.statusCode == 200) {
-      return GetAssignmentsTapsModel.fromJson(response?.data);
+      return GeneralAssignmentsListModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromJson(response?.data),
@@ -1532,7 +1550,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetReportsTapsModel> getSessionReports({
+  Future<GeneralReportsModel> getSessionReports({
     required int sessionId,
   }) async {
     var response = await NetworkCall().get(
@@ -1540,7 +1558,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
 
     if (response?.statusCode == 200) {
-      return GetReportsTapsModel.fromJson(response?.data);
+      return GeneralReportsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromJson(response?.data),
@@ -1565,13 +1583,13 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetReportsTapsModel> getUserReports({required int userId}) async {
+  Future<GeneralReportsModel> getUserReports({required int userId}) async {
     var response = await NetworkCall().get(
       path: EndPoints.getUserReports(userId: userId),
     );
 
     if (response?.statusCode == 200) {
-      return GetReportsTapsModel.fromJson(response?.data);
+      return GeneralReportsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromJson(response?.data),
@@ -1877,7 +1895,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<ChangeSessionStatusToStartedModel> changeSessionStatusToStarted({
+  Future<ChangeSessionStatusModel> changeSessionStatusToStarted({
     required ChangeSessionStatusToJson data,
   }) async {
     var response = await NetworkCall().post(
@@ -1886,7 +1904,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     );
 
     if (response?.statusCode == 200) {
-      return ChangeSessionStatusToStartedModel.fromJson(response?.data);
+      return ChangeSessionStatusModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(

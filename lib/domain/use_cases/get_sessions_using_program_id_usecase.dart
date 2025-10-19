@@ -2,17 +2,18 @@ import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
-import 'package:eazifly/domain/entities/get_my_sessions.dart';
+
+import '../entities/general_entities/taps_entities/session_list_entities.dart';
 
 class GetSessionsUsingProgramIdUsecase
     extends
-        BaseUseCase<GetMySessionsEntity, GetSessionsUsingProgramIdParameters> {
+        BaseUseCase<GeneralSessionsListEntity, GetSessionsUsingProgramIdParameters> {
   final BaseRepository baseRepository;
 
   GetSessionsUsingProgramIdUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetMySessionsEntity>> call({
+  Future<Either<Failure, GeneralSessionsListEntity>> call({
     required GetSessionsUsingProgramIdParameters parameter,
   }) async {
     return baseRepository.getSessionsUsingProgramId(

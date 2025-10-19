@@ -2,7 +2,7 @@
 import 'package:eazifly/domain/entities/get_report_questions_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-import '../../details/get_user_reports_model.dart';
+import '../../general_models/pagination_model.dart';
 
 part 'get_report_questions_model.g.dart';
 

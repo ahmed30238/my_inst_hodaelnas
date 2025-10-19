@@ -1,3 +1,4 @@
+import 'package:eazifly/data/models/general_models/student_model.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_state.dart';
@@ -6,10 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../data/models/home/get_my_students_model/get_my_students_model.dart';
-
 class OptimizedChatItem extends StatelessWidget {
-  final StudentModel user;
+  final GeneralStudentModel user;
   final int index;
   final ChatsCubit cubit;
   final Function() onTap;

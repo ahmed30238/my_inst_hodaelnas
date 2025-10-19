@@ -5,6 +5,7 @@ import 'package:eazifly/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/core/search_system/searchable_interface.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/view/chat/widgets/optimized_tab_bar.dart';
 import 'package:eazifly/presentation/view/chat/widgets/tab_bar_view.dart';
@@ -13,11 +14,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
 import '../../../core/enums/search_by_enum.dart';
 import '../../controller/students/students_cubit.dart';
 import '../../controller/students/students_state.dart';
-import '../students_view/widgets/students_view_helper_methods.dart';
 
 class ChatsView extends StatefulWidget {
   const ChatsView({super.key});
@@ -71,7 +70,9 @@ class _ChatsViewState extends State<ChatsView>
                 : 'ابحث برقم التليفون',
             prefixIconWidget: const PrefixSearchFormField(),
             suffixIconWidget: SuffixMenuFormField(
-              onTap: () => showSearchTypeMenu(context, studentCubit),
+              onTap: () {
+                context.showSearchMenu<StudentsCubit>();
+              },
             ),
             onChanged: (value) {
               if (studentCubit.studentsEntities == null) return;

@@ -7,10 +7,13 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CreateNewTest extends StatelessWidget {
-  const CreateNewTest({super.key});
+  final int programId;
+
+  const CreateNewTest({super.key, required this.programId});
 
   @override
   Widget build(BuildContext context) {
@@ -25,25 +28,27 @@ class CreateNewTest extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          ...List.generate(
-            2,
-            (index) {
-              return Center(
-                child: TextedImageContainer(
-                  text: index == 0 ? "إنشاء من بنك أسئلة" : " إنشاء من البداية",
-                  image: index == 0 ? MyImages.manyPapers : MyImages.onePaper,
-                  onTap: () => Navigator.pushNamed(
-                    arguments: CreateNewTestCubit.get(context),
-                    context,
-                    index == 0
-                        ? RoutePaths.createTestFromQuestionsBank
-                        : RoutePaths.createTestFromBegininng,
-                  ),
+          ...List.generate(2, (index) {
+            return Center(
+              child: TextedImageContainer(
+                text: index == 0 ? "إنشاء من بنك أسئلة" : " إنشاء من البداية",
+                image: index == 0 ? MyImages.manyPapers : MyImages.onePaper,
+                onTap: () => Navigator.pushNamed(
+                  arguments: index == 0
+                      ? {
+                          "cubit": context.read<CreateNewTestCubit>(),
+                          "programId": programId,
+                        }
+                      : null,
+                  context,
+                  index == 0
+                      ? RoutePaths.createTestFromQuestionsBank
+                      : RoutePaths.createTestFromBegininng,
                 ),
-              );
-              // index == 0 ? 32.ph : 0.ph,
-            },
-          )
+              ),
+            );
+            // index == 0 ? 32.ph : 0.ph,
+          }),
         ],
       ),
     );
@@ -54,6 +59,7 @@ class TextedImageContainer extends StatelessWidget {
   final String image;
   final String text;
   final VoidCallback onTap;
+
   const TextedImageContainer({
     super.key,
     required this.image,
@@ -76,15 +82,8 @@ class TextedImageContainer extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            AvatarImage(
-              imageUrl: image,
-              width: 80.w,
-              height: 80.h,
-            ),
-            Text(
-              text,
-              style: MainTextStyle.boldTextStyle(fontSize: 14),
-            ),
+            AvatarImage(imageUrl: image, width: 80.w, height: 80.h),
+            Text(text, style: MainTextStyle.boldTextStyle(fontSize: 14)),
           ],
         ),
       ),

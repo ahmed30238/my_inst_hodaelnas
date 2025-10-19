@@ -18,6 +18,14 @@ class GetProgramUsersErrorState extends CreateNewTestState {
 
 class GetProgramUsersLoadingState extends CreateNewTestState {}
 
+class GetProgramUsersLoadingMoreState extends CreateNewTestState {}
+
+class GetProgramUsersLoadingMoreErrorState extends CreateNewTestState {
+  final String errorMessage;
+
+  GetProgramUsersLoadingMoreErrorState({required this.errorMessage});
+}
+
 class ChangeHardAverageInexState extends CreateNewTestState {}
 
 class QuestionsbankInitial extends CreateNewTestState {}
@@ -47,6 +55,12 @@ class PostQuizErrorState extends CreateNewTestState {
 class RegenerateQuizLoadingState extends CreateNewTestState {}
 
 class RegenerateQuizSuccessState extends CreateNewTestState {}
+
+class SearchTypeChanged extends CreateNewTestState {
+  final String type;
+
+  SearchTypeChanged({required this.type});
+}
 
 class RegenerateQuizErrorState extends CreateNewTestState {
   final String errorMessage;

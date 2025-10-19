@@ -3,12 +3,9 @@ import 'dart:developer';
 import 'package:eazifly/core/component/stats_area.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
-import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_program_details_entities.dart';
-import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/use_cases/get_program_details_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart';
-import 'package:eazifly/domain/use_cases/get_program_users_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart';
 import 'package:eazifly/presentation/controller/program_details_controller/program_details_state.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
@@ -18,13 +15,13 @@ import 'package:eazifly/presentation/view/students_view/student_data/widget/dumm
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../domain/entities/get_user_quizzes_entities.dart';
+import '../../../domain/entities/general_entities/taps_entities/quiz_entities.dart';
+import '../../../domain/entities/general_entities/taps_entities/session_list_entities.dart';
 
 class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
   ProgramDetailsCubit({
     required this.getProgramDetailsUsecase,
-    required this.getSessionsUsingProgramIdUsecase,
-    required this.getProgramUsersUsecase,
+    required this.getSessionsUsingProgramIdUseCase,
     required this.getProgramQuizzesUsingProgramIdUsecase,
   }) : super(CoureseInitial());
 
@@ -45,7 +42,7 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
 
   void disposeController() {
     controller.dispose();
-    _programDetailsScrollController.dispose();
+    _programSessionsScrollController.dispose();
   }
 
   List<String> tabs(BuildContext context) {
@@ -57,8 +54,8 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
   final int perPage = 10;
   bool hasMoreData = true;
   bool isLoadingMore = false;
-  GetMySessionsEntity? getSessionsUsingProgramIdEntities;
-  GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUsecase;
+  GeneralSessionsListEntity? getSessionsUsingProgramIdEntities;
+  GetSessionsUsingProgramIdUsecase getSessionsUsingProgramIdUseCase;
   bool getSessionsUsingProgramIdLoader = false;
 
   Future<void> getSessionsUsingProgramId({
@@ -78,7 +75,7 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
       emit(GetSessionsLoadMoreState());
     }
 
-    var res = await getSessionsUsingProgramIdUsecase.call(
+    var res = await getSessionsUsingProgramIdUseCase.call(
       parameter: GetSessionsUsingProgramIdParameters(
         programId: programId,
         currentPage: currentPage,
@@ -104,12 +101,10 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
           if (r.data != null) {
             getSessionsUsingProgramIdEntities!.data!.addAll(r.data!);
           }
-          // تحديث الـ meta
           if (r.meta != null) {
             getSessionsUsingProgramIdEntities!.meta = r.meta;
           }
         } else {
-          // First Load: استبدال البيانات كلها
           getSessionsUsingProgramIdEntities = r;
         }
 
@@ -142,22 +137,25 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
     }
   }
 
-  final ScrollController _programDetailsScrollController = ScrollController();
+  final ScrollController _programSessionsScrollController = ScrollController();
 
-  ScrollController get programDetailsScrollController =>
-      _programDetailsScrollController;
+  ScrollController get programSessionsScrollController =>
+      _programSessionsScrollController;
 
   List<Widget> screens(BuildContext context) {
     List<Widget> screens = [
-      TimeTable(model: getSessionsUsingProgramIdEntities!,scrollController: ScrollController(),), // todo
+      TimeTable(
+        model: getSessionsUsingProgramIdEntities,
+        scrollController: programSessionsScrollController,
+        isLoadingMore: isLoadingMore,
+      ),
       StudentTest(model: getProgramQuizzesUsingProgramIdEntities),
       StatsArea(chartData: chartData, gradientColors: gradientColors),
     ];
     return screens;
   }
 
-  GetQuizzesTapsEntity?
-  getProgramQuizzesUsingProgramIdEntities;
+  GeneralQuizzesListEntity? getProgramQuizzesUsingProgramIdEntities;
   GetProgramQuizzesUsingProgramIdUsecase getProgramQuizzesUsingProgramIdUsecase;
   bool getProgramQuizzesUsingProgramIdLoader = false;
 
@@ -168,7 +166,7 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
       parameter: GetProgramQuizzesUsingProgramIdParameters(
         programId: programId,
         perPage: 10,
-        currentPage: 1
+        currentPage: 1,
       ),
     );
     res.fold(
@@ -214,28 +212,32 @@ class ProgramDetailsCubit extends Cubit<ProgramDetailsState> {
     );
   }
 
-  GetProgramUsersEntities? getProgramUsersEntities;
-  GetProgramUsersUsecase getProgramUsersUsecase;
-  bool getProgramUsersLoader = false;
-
-  void getProgramUsers({required int programId}) async {
-    getProgramUsersLoader = true;
-    emit(GetProgramUsersLoadingState());
-    final res = await getProgramUsersUsecase.call(
-      parameter: GetProgramUsersParameters(programId: programId),
-    );
-    res.fold(
-      (l) {
-        getProgramUsersLoader = false;
-        emit(GetProgramUsersErrorState(errorMessage: l.message));
-      },
-      (r) {
-        getProgramUsersLoader = false;
-        getProgramUsersEntities = r;
-        emit(GetProgramUsersSuccessState());
-      },
-    );
-  }
+  // GetProgramUsersEntities? getProgramUsersEntities;
+  // GetProgramUsersUseCase getProgramUsersUseCase;
+  // bool getProgramUsersLoader = false;
+  //
+  // void getProgramUsers({required int programId}) async {
+  //   getProgramUsersLoader = true;
+  //   emit(GetProgramUsersLoadingState());
+  //   final res = await getProgramUsersUseCase.call(
+  //     parameter: GetProgramUsersParameters(
+  //       programId: programId,
+  //       currentPage: 1,
+  //       perPage: 10,
+  //     ),
+  //   );
+  //   res.fold(
+  //     (l) {
+  //       getProgramUsersLoader = false;
+  //       emit(GetProgramUsersErrorState(errorMessage: l.message));
+  //     },
+  //     (r) {
+  //       getProgramUsersLoader = false;
+  //       getProgramUsersEntities = r;
+  //       emit(GetProgramUsersSuccessState());
+  //     },
+  //   );
+  // }
 
   @override
   Future<void> close() {

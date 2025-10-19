@@ -15,7 +15,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class TestAndDelivery extends StatefulWidget {
-  const TestAndDelivery({super.key});
+  final int programId;
+
+  const TestAndDelivery({super.key, required this.programId});
 
   @override
   State<TestAndDelivery> createState() => _TestAndDeliveryState();
@@ -78,6 +80,7 @@ class _TestAndDeliveryState extends State<TestAndDelivery>
                         Navigator.pushNamed(
                           context,
                           RoutePaths.createNewTestPath,
+                          arguments: widget.programId,
                         );
                       }
                     : () {

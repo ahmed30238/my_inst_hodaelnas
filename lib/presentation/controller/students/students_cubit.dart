@@ -1,11 +1,12 @@
 import 'dart:developer';
+
+import 'package:eazifly/core/enums/search_by_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
-import 'package:eazifly/domain/entities/get_my_sessions.dart';
+import 'package:eazifly/core/search_system/searchable_interface.dart';
+import 'package:eazifly/domain/entities/general_entities/taps_entities/assignments_entity.dart';
+import 'package:eazifly/domain/entities/general_entities/taps_entities/report_entities.dart';
 import 'package:eazifly/domain/entities/get_my_students.dart';
-import 'package:eazifly/domain/entities/get_student_assignment_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
-import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
-import 'package:eazifly/domain/entities/get_user_reports_entities.dart';
 import 'package:eazifly/domain/entities/make_feedback_read_entities.dart';
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:eazifly/domain/use_cases/get_my_students.dart';
@@ -21,10 +22,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:quick_log/quick_log.dart';
+
+import '../../../domain/entities/general_entities/taps_entities/quiz_entities.dart';
+import '../../../domain/entities/general_entities/taps_entities/session_list_entities.dart';
 import '../../../domain/entities/show_report_questions_entity.dart';
 import '../../../domain/use_cases/show_report_question_usecase.dart';
 
-class StudentsCubit extends Cubit<StudentsState> {
+class StudentsCubit extends Cubit<StudentsState> implements Searchable {
   StudentsCubit({
     required this.getMyStudentsUsecase,
     required this.showUserProfileUsecase,
@@ -33,7 +37,7 @@ class StudentsCubit extends Cubit<StudentsState> {
     required this.getStudentAssignmentUsecase,
     required this.getUserQuizzesUsecase,
     required this.makeFeedbackReadUsecase,
-    required this.getUserReportsUsecase,
+    required this.getUserReportsUseCase,
     required this.getReportQuestionsUseCase,
   }) : super(StudentsInitial());
 
@@ -42,9 +46,9 @@ class StudentsCubit extends Cubit<StudentsState> {
   final GetMyStudentsUseCase getMyStudentsUsecase;
   final ShowUserProfileUsecase showUserProfileUsecase;
   final GetUserFeedbackUsecase getUserFeedbackUsecase;
-  final GetUserSessionsUsecase getUserSessionUsecase;
-  final GetStudentAssignmentUsecase getStudentAssignmentUsecase;
-  final GetUserQuizzesUsecase getUserQuizzesUsecase;
+  final GetUserSessionsUseCase getUserSessionUsecase;
+  final GetStudentAssignmentUseCase getStudentAssignmentUsecase;
+  final GetUserQuizzesUseCase getUserQuizzesUsecase;
   final MakeFeedbackReadUsecase makeFeedbackReadUsecase;
 
   // Controllers
@@ -54,12 +58,6 @@ class StudentsCubit extends Cubit<StudentsState> {
   // States
   List<bool> isReadNote = [];
   bool isNextLect = false;
-  String studentSearchType = 'name';
-
-  void changeStudentSearchType(String type) {
-    studentSearchType = type;
-    emit(ChangeStudentSearchType());
-  }
 
   // Loaders
   bool getSessionsLoader = false;
@@ -81,10 +79,10 @@ class StudentsCubit extends Cubit<StudentsState> {
   ];
   GetMyStudentsEntity? studentsEntities;
   ShowUserProfileEntities? userProfileEntities;
-  GetUserFeedbackEntities? getUserFeedbackEntities;
-  GetMySessionsEntity? getUserSessionsEntities;
-  GetQuizzesTapsEntity? getUserQuizzesEntities;
-  GetAssignmentsTapsEntity? getStudentAssignmentEntities;
+  GeneralFeedbacksListEntities? getUserFeedbackEntities;
+  GeneralSessionsListEntity? getUserSessionsEntities;
+  GeneralQuizzesListEntity? getUserQuizzesEntities;
+  GeneralAssignmentsListEntity? getStudentAssignmentEntities;
   MakeFeedbackReadEntities? makeFeedbackReadEntities;
 
   Logger logger = const Logger("StudentsCubit");
@@ -100,7 +98,10 @@ class StudentsCubit extends Cubit<StudentsState> {
         switch (controller?.index) {
           case 1:
             getUserSessions(programId: programId, userId: userId);
-            initStudentSessionsScrollController(programId: programId, userId: userId);
+            initStudentSessionsScrollController(
+              programId: programId,
+              userId: userId,
+            );
             break;
           case 2:
             getUserQuizzes(programId: programId, userId: userId);
@@ -119,14 +120,14 @@ class StudentsCubit extends Cubit<StudentsState> {
       });
   }
 
-  GetReportsTapsEntity? getUserReportsEntity;
-  GetUserReportsUsecase getUserReportsUsecase;
+  GeneralReportsEntity? getUserReportsEntity;
+  GetUserReportsUseCase getUserReportsUseCase;
   bool getUserReportsLoader = false;
 
   Future<void> getUserReports({required int userId}) async {
     getUserReportsLoader = true;
     emit(GetSessionReportsLoadingState());
-    var res = await getUserReportsUsecase.call(
+    var res = await getUserReportsUseCase.call(
       parameter: GetUserReportsParameters(userId: userId),
     );
     res.fold(
@@ -161,8 +162,6 @@ class StudentsCubit extends Cubit<StudentsState> {
     final list = getUserFeedbackEntities?.data ?? [];
     isReadNote = list.map((e) => e.isRead ?? false).toList();
   }
-
-  final TextEditingController searchController = TextEditingController();
 
   int currentStudentPage = 1;
   final int perStudentPage = 10;
@@ -508,5 +507,29 @@ class StudentsCubit extends Cubit<StudentsState> {
     controller?.dispose();
     slidablecontroller?.dispose();
     return super.close();
+  }
+
+  @override
+  bool canSearch() {
+    return searchController.text.length >= 3;
+  }
+
+  @override
+  String currentSearchType = SearchByEnum.name.requestValue;
+
+  @override
+  final searchController = TextEditingController();
+
+  String get studentSearchType => currentSearchType;
+
+  @override
+  void changeSearchType(String type) {
+    currentSearchType = type;
+    emit(ChangeStudentSearchType(type: type));
+  }
+
+  @override
+  void executeSearch(BuildContext context) {
+    getMyStudents(context: context);
   }
 }

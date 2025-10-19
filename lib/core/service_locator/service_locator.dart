@@ -93,7 +93,7 @@ class ServiceLocator {
     // sl.registerLazySingleton(
     //   () => ChangeSessionStatusUsecase(baseRepository: sl()),
     // );
-    sl.registerLazySingleton(() => GetMySessionsUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => GetMySessionsUseCase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetMyStudentsUseCase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetProgramsUseCase(baseRepository: sl()));
     sl.registerLazySingleton(
@@ -132,7 +132,7 @@ class ServiceLocator {
       () => UpdateSessionAssignmentUsecase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
-      () => GetUserSessionsUsecase(baseRepository: sl()),
+      () => GetUserSessionsUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(() => GetHomeQuizzesUsecase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetQuizUsecase(baseRepository: sl()));
@@ -142,9 +142,9 @@ class ServiceLocator {
     sl.registerLazySingleton(
       () => GetProgramQuizzesUsingProgramIdUsecase(baseRepository: sl()),
     );
-    sl.registerLazySingleton(() => GetUserQuizzesUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => GetUserQuizzesUseCase(baseRepository: sl()));
     sl.registerLazySingleton(
-      () => GetStudentAssignmentUsecase(baseRepository: sl()),
+      () => GetStudentAssignmentUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
       () => DestroyAvailabilityTimeUsecase(baseRepository: sl()),
@@ -182,7 +182,7 @@ class ServiceLocator {
       () => ReadNotificationUsecase(baseRepository: sl()),
     );
     sl.registerLazySingleton(() => GetOldChatsUsecase(baseRepository: sl()));
-    sl.registerLazySingleton(() => GetUserReportsUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => GetUserReportsUseCase(baseRepository: sl()));
     sl.registerLazySingleton(
       () => GetAvailablePaymentMethodUsecase(baseRepository: sl()),
     );
@@ -193,7 +193,7 @@ class ServiceLocator {
       () => GetSessionDetailsUsecase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
-      () => GetProgramUsersUsecase(baseRepository: sl()),
+      () => GetProgramUsersUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
       () => AssignUsersToQuizUsecase(baseRepository: sl()),
@@ -220,7 +220,7 @@ class ServiceLocator {
       () => AddMeetingSessionContentAfterSessionUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
-      () => GetSessionAssignmetsUsecase(baseRepository: sl()),
+      () => GetSessionAssignmentsUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
       () => GetReportQuestionsUseCase(baseRepository: sl()),
@@ -254,7 +254,7 @@ class ServiceLocator {
       () => ChangeSessionStatusToEndedUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
-      () => ChangeSessionStatusToStartedUseCase(baseRepository: sl()),
+      () => ChangeSessionStatusToStartedUsecase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
       () => GetGamesUseCase(baseRepository: sl()),

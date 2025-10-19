@@ -1,4 +1,5 @@
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/domain/entities/general_entities/taps_entities/report_entities.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/report_item.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
@@ -10,10 +11,9 @@ import '../../../../../core/component/custom_animation.dart';
 import '../../../../../core/helper_methods/helper_methods.dart';
 import '../../../../../core/theme/colors/main_colors.dart';
 import '../../../../../core/theme/text_styles.dart/styles.dart';
-import '../../../../../domain/entities/get_user_reports_entities.dart';
 
 class ReportBody extends StatelessWidget {
-  final GetReportsTapsEntity? getSessionReportsEntity;
+  final GeneralReportsEntity? getSessionReportsEntity;
   final ScrollController scrollController;
 
   final StudentsCubit cubit;

@@ -1,4 +1,5 @@
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
+import 'package:eazifly/data/models/general_models/status_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class GetSessionDetailsEntities {
@@ -36,7 +37,7 @@ class SessionsDetailsDatumEntities {
   @JsonKey(name: "program_id")
   String? programId;
   @JsonKey(name: "status")
-  GetSessionDetailsStatusModel? status;
+  GeneralStatusModel? status;
 
   SessionsDetailsDatumEntities({
     this.id,
