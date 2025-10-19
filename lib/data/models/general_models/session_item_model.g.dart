@@ -1,47 +1,22 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'get_user_session.dart';
+part of 'session_item_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-GetUserSessionModel _$GetUserSessionModelFromJson(Map<String, dynamic> json) =>
-    GetUserSessionModel()
-      ..data = (json['data'] as List<dynamic>?)
-          ?.map(
-            (e) => GetMySessionsSessionsDatumModel.fromJson(
-              e as Map<String, dynamic>,
-            ),
-          )
-          .toList()
-      ..status = (json['status'] as num?)?.toInt()
-      ..message = json['message'] as String?
-      ..meta = json['meta'] == null
-          ? null
-          : MetaModel.fromJson(json['meta'] as Map<String, dynamic>)
-      ..links = json['links'] == null
-          ? null
-          : LinksModel.fromJson(json['links'] as Map<String, dynamic>);
-
-Map<String, dynamic> _$GetUserSessionModelToJson(
-  GetUserSessionModel instance,
-) => <String, dynamic>{
-  'data': instance.data?.map((e) => e.toJson()).toList(),
-  'status': instance.status,
-  'message': instance.message,
-  'meta': instance.meta?.toJson(),
-  'links': instance.links?.toJson(),
-};
-
-GetUserSessionDatumModel _$GetUserSessionDatumModelFromJson(
+GeneralSessionItemModel _$GeneralSessionItemModelFromJson(
   Map<String, dynamic> json,
-) => GetUserSessionDatumModel()
+) => GeneralSessionItemModel()
   ..id = (json['id'] as num?)?.toInt()
   ..instructor = json['instructor'] as String?
   ..instructorId = json['instructor_id'] as String?
   ..users = (json['users'] as List<dynamic>?)
-      ?.map((e) => GetMySessionsUsersModel.fromJson(e as Map<String, dynamic>))
+      ?.map(
+        (e) =>
+            GeneralSessionsListUsersModel.fromJson(e as Map<String, dynamic>),
+      )
       .toList()
   ..meetingUrl = json['meeting_url'] as String?
   ..day = json['day'] as String?
@@ -64,12 +39,10 @@ GetUserSessionDatumModel _$GetUserSessionDatumModelFromJson(
   ..programId = json['program_id'] as String?
   ..status = json['status'] == null
       ? null
-      : GetMySessionsStatusModel.fromJson(
-          json['status'] as Map<String, dynamic>,
-        );
+      : GeneralStatusModel.fromJson(json['status'] as Map<String, dynamic>);
 
-Map<String, dynamic> _$GetUserSessionDatumModelToJson(
-  GetUserSessionDatumModel instance,
+Map<String, dynamic> _$GeneralSessionItemModelToJson(
+  GeneralSessionItemModel instance,
 ) => <String, dynamic>{
   'id': instance.id,
   'instructor': instance.instructor,
@@ -87,19 +60,4 @@ Map<String, dynamic> _$GetUserSessionDatumModelToJson(
   'program_title': instance.programTitle,
   'program_id': instance.programId,
   'status': instance.status?.toJson(),
-};
-
-GetUserSessionUserModel _$GetUserSessionUserModelFromJson(
-  Map<String, dynamic> json,
-) => GetUserSessionUserModel()
-  ..id = (json['id'] as num?)?.toInt()
-  ..userName = json['user_name'] as String?
-  ..userImage = json['user_image'] as String?;
-
-Map<String, dynamic> _$GetUserSessionUserModelToJson(
-  GetUserSessionUserModel instance,
-) => <String, dynamic>{
-  'id': instance.id,
-  'user_name': instance.userName,
-  'user_image': instance.userImage,
 };

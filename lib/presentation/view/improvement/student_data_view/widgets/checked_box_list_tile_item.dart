@@ -15,12 +15,14 @@ class CheckedBoxListTileItem extends StatelessWidget {
   final double? imageheight;
   final double? subTitleFontSize;
   final double? mainTitleFontSize;
+  final VoidCallback? onTap;
 
   final dynamic Function(bool?)? onChanged;
   final String name;
   final String age;
   final String? image;
   final bool value;
+
   const CheckedBoxListTileItem({
     super.key,
     required this.onChanged,
@@ -38,6 +40,7 @@ class CheckedBoxListTileItem extends StatelessWidget {
     required this.value,
     this.mainTitleFontSize,
     this.subTitleFontSize,
+    this.onTap,
   });
 
   @override
@@ -46,23 +49,24 @@ class CheckedBoxListTileItem extends StatelessWidget {
       height: areaHeight ?? 72.h,
       child: Row(
         children: [
-          AdaptiveCheckBox(
-            value: value,
-            onChanged: onChanged,
-          ),
+          AdaptiveCheckBox(value: value, onChanged: onChanged),
           hPadding ?? 2.pw,
           Expanded(
-            child: PersonaListTile(
-              imageContainerWidth: imageWidth ?? 59.w,
-              titleFontSize: mainTitleFontSize ?? 14,
-              subTitle: subTitle ?? 0.ph,
-              verticalPadding: vPadding,
-              radius: radius,
-              title: name,
-              image: image,
-              subTitleText: age,
-              subTitleFontSize: subTitleFontSize,
-              imageContainerHeight: imageheight,
+            child: GestureDetector(
+              onTap: onTap,
+              child: PersonaListTile(
+
+                imageContainerWidth: imageWidth ?? 59.w,
+                titleFontSize: mainTitleFontSize ?? 14,
+                subTitle: subTitle ?? 0.ph,
+                verticalPadding: vPadding,
+                radius: radius,
+                title: name,
+                image: image,
+                subTitleText: age,
+                subTitleFontSize: subTitleFontSize,
+                imageContainerHeight: imageheight,
+              ),
             ),
           ),
         ],

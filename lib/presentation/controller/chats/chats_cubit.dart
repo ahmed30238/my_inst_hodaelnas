@@ -431,6 +431,15 @@ class ChatsCubit extends Cubit<ChatsState> {
     String? id,
     String? type,
   }) async {
+    // عشان انا معتمد علي ال
+    // old chats
+    // في اني بملا بيانات الطالب والطالب اساسا بيتضاف لل
+    // old chats
+    // بعد ما بعمل
+    // check chats
+    // بالتالي لازم ارجع استدعي
+    // old chats
+    // عشان البيانات تتحدث
     await getOldChats();
     if (getOldChatsEntities == null) {}
     final chat = getOldChatsEntities?.data?.firstWhere(

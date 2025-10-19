@@ -9,14 +9,15 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/core/search_system/searchable_interface.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/domain/entities/general_entities/student_entities.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
 import 'package:eazifly/presentation/controller/students/students_state.dart';
 import 'package:eazifly/presentation/view/layout/widgets/drawer.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
 import 'package:eazifly/presentation/view/students_view/widgets/details_row_widget.dart';
 import 'package:eazifly/presentation/view/students_view/widgets/details_row_widget_loader.dart';
-import 'package:eazifly/presentation/view/students_view/widgets/students_view_helper_methods.dart';
 import 'package:eazifly/presentation/view/students_view/widgets/title_row_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -32,8 +33,7 @@ class StudentsView extends StatefulWidget {
   State<StudentsView> createState() => _StudentsViewState();
 }
 
-class _StudentsViewState extends State<StudentsView>
-    with TickerProviderStateMixin {
+class _StudentsViewState extends State<StudentsView> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   late final StudentsCubit cubit;
@@ -43,7 +43,6 @@ class _StudentsViewState extends State<StudentsView>
     cubit = StudentsCubit.get(context);
 
     super.initState();
-    cubit.initslidablecontroller(this);
     cubit.getMyStudents(context: context);
     cubit.studentsScrollController.addListener(_scrollListener);
   }
@@ -53,6 +52,12 @@ class _StudentsViewState extends State<StudentsView>
         cubit.studentsScrollController.position.maxScrollExtent * 0.8) {
       cubit.loadMoreStudents(context: context);
     }
+  }
+
+  @override
+  void dispose() {
+    cubit.studentsScrollController.dispose();
+    super.dispose();
   }
 
   @override
@@ -95,7 +100,16 @@ class _StudentsViewState extends State<StudentsView>
                       : 'ابحث برقم التليفون',
                   prefixIconWidget: const PrefixSearchFormField(),
                   suffixIconWidget: SuffixMenuFormField(
-                    onTap: () => showSearchTypeMenu(context, cubit),
+                    onTap: () {
+                      context.showSearchMenu<StudentsCubit>(
+                        config: SearchConfig(
+                          availableTypes: [
+                            SearchByEnum.name,
+                            SearchByEnum.phone,
+                          ],
+                        ),
+                      );
+                    },
                   ),
                   onChanged: (value) {
                     if (cubit.studentsEntities == null) return;
@@ -221,7 +235,7 @@ class _StudentsViewState extends State<StudentsView>
     BuildContext context,
   ) {
     var lang = context.loc!;
-    StudentModel? student = studentData?.student;
+    GeneralStudentEntity? student = studentData?.student;
     final program = studentData?.program;
 
     final studentImage = student?.image ?? "";
@@ -238,15 +252,11 @@ class _StudentsViewState extends State<StudentsView>
       age: studentAge,
       nextAppointment: nextAppointmentDate,
       program: programTitle,
-      onTap: () => _navigateToStudentData(
-        programId: programId,
-        userId: userId,
-        cubit: cubit,
-      ),
+      onTap: () => _navigateToStudentData(programId: programId, userId: userId),
     );
   }
 
-  String _buildStudentName(StudentModel? student) {
+  String _buildStudentName(GeneralStudentEntity? student) {
     if (student == null) return '';
 
     final firstName = student.firstName?.trim() ?? '';
@@ -274,15 +284,11 @@ class _StudentsViewState extends State<StudentsView>
     }
   }
 
-  void _navigateToStudentData({
-    required int programId,
-    required int userId,
-    required StudentsCubit cubit,
-  }) {
+  void _navigateToStudentData({required int programId, required int userId}) {
     Navigator.pushNamed(
       context,
       RoutePaths.studentDataScreenPath,
-      arguments: {"cubit": cubit, "programId": programId, "userId": userId},
+      arguments: {"programId": programId, "userId": userId},
     );
   }
 }

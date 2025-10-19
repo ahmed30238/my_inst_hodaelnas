@@ -9,17 +9,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class CreateTestFromBegininng extends StatefulWidget {
-  const CreateTestFromBegininng({
+class CreateTestFromBeginning extends StatefulWidget {
+  const CreateTestFromBeginning({
     super.key,
   });
 
   @override
-  State<CreateTestFromBegininng> createState() =>
-      _CreateTestFromBegininngState();
+  State<CreateTestFromBeginning> createState() =>
+      _CreateTestFromBeginningState();
 }
 
-class _CreateTestFromBegininngState extends State<CreateTestFromBegininng> {
+class _CreateTestFromBeginningState extends State<CreateTestFromBeginning> {
   @override
   void initState() {
     ProgramsCubit.get(context).getPrograms(

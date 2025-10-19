@@ -11,7 +11,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CreateTestFromQuestionsBank extends StatefulWidget {
-  const CreateTestFromQuestionsBank({super.key});
+  final int programId;
+
+  const CreateTestFromQuestionsBank({super.key, required this.programId});
 
   @override
   State<CreateTestFromQuestionsBank> createState() =>

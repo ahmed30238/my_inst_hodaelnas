@@ -13,7 +13,7 @@ import '../../../../../core/helper_methods/helper_methods.dart';
 import '../../../../../domain/entities/get_user_feedback_entities.dart';
 
 class NotesBodyWidget extends StatelessWidget {
-  final GetUserFeedbackEntities? getUserFeedbackEntities;
+  final GeneralFeedbacksListEntities? getUserFeedbackEntities;
   final StudentsCubit cubit;
   final ScrollController scrollController;
 

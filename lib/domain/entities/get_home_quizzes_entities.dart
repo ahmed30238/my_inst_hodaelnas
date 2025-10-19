@@ -1,23 +1,17 @@
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
+import 'package:eazifly/domain/entities/base_entity/paginated_response_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-import '../../data/models/details/get_user_reports_model.dart';
 
-class GetHomeQuizzesEntities {
+class GetHomeQuizzesEntities  extends PaginatedResponseEntity {
   @JsonKey(name: "data")
   List<GetHomeQuizzesDatumModel>? data;
-  @JsonKey(name: "status")
-  int? status;
-  @JsonKey(name: "message")
-  String? message;
-  @JsonKey(name: "meta")
-  MetaModel? meta;
-  @JsonKey(name: "links")
-  LinksModel? links;
   GetHomeQuizzesEntities({
     this.data,
-    this.status,
-    this.message,
+    super.status,
+    super.message,
+    super.meta,
+    super.links,
   });
 }
 
@@ -64,7 +58,7 @@ class HomeGetQuizzesStudentEntities {
   @JsonKey(name: "gender")
   String? gender;
   @JsonKey(name: "parent_name")
-  dynamic parentName;
+  String? parentName;
   @JsonKey(name: "user_coupon")
   String? userCoupon;
   @JsonKey(name: "bonus")
@@ -93,25 +87,4 @@ class HomeGetQuizzesStudentEntities {
     this.createdAt,
     this.quizStatus,
   });
-}
-
-class MetaEntity {
-  @JsonKey(name: "current_page")
-  int? currentPage;
-  @JsonKey(name: "last_page")
-  int? lastPage;
-  @JsonKey(name: "per_page")
-  int? perPage;
-  @JsonKey(name: "total")
-  int? total;
-  MetaEntity({
-    this.currentPage,
-    this.lastPage,
-    this.perPage,
-    this.total,
-  });
-}
-
-class LinksEntity {
-  LinksEntity();
 }

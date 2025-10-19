@@ -54,9 +54,7 @@ ChangeSessionStatusDataModel _$ChangeSessionStatusDataModelFromJson(
   ..programId = json['program_id'] as String?
   ..status = json['status'] == null
       ? null
-      : ChangeSessionStatusStatusModel.fromJson(
-          json['status'] as Map<String, dynamic>,
-        );
+      : GeneralStatusModel.fromJson(json['status'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$ChangeSessionStatusDataModelToJson(
   ChangeSessionStatusDataModel instance,
@@ -89,19 +87,4 @@ Map<String, dynamic> _$ChangeSessionStatusUserModelToJson(
   'id': instance.id,
   'user_name': instance.userName,
   'user_image': instance.userImage,
-};
-
-ChangeSessionStatusStatusModel _$ChangeSessionStatusStatusModelFromJson(
-  Map<String, dynamic> json,
-) => ChangeSessionStatusStatusModel()
-  ..label = json['label'] as String?
-  ..color = json['color'] as String?
-  ..key = json['key'] as String?;
-
-Map<String, dynamic> _$ChangeSessionStatusStatusModelToJson(
-  ChangeSessionStatusStatusModel instance,
-) => <String, dynamic>{
-  'label': instance.label,
-  'color': instance.color,
-  'key': instance.key,
 };

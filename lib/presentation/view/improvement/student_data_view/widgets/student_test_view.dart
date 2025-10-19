@@ -5,10 +5,10 @@ import 'package:eazifly/presentation/view/layout/test_delivery/widget/test_conta
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/test_deliver_container_decoration.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../../domain/entities/get_user_quizzes_entities.dart';
+import '../../../../../domain/entities/general_entities/taps_entities/quiz_entities.dart';
 
 class StudentTest extends StatelessWidget {
-  final GetQuizzesTapsEntity? model;
+  final GeneralQuizzesListEntity? model;
   const StudentTest({
     super.key,
     required this.model,
@@ -25,7 +25,9 @@ class StudentTest extends StatelessWidget {
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemBuilder: (context, index) => TestAndDeliveryScreenContainer(
+      itemBuilder: (context, index) {
+        final quiz = list?[index];
+        return TestAndDeliveryScreenContainer(
         onTap: () => Navigator.pushNamed(
           context,
           RoutePaths.examViewPath,
@@ -34,14 +36,15 @@ class StudentTest extends StatelessWidget {
           },
         ),
         containerChild: TestContainerContentWidget(
-          finishedStudentCount: "0",
+          finishedStudentCount: "",
           finishedStudentImages: const [],
           studentImages: const [],
-          titleText: list?[index].title ?? "no quiz title yet",
-          status: "${list?[index].programId ?? ""}",
+          titleText: quiz?.title ?? "no quiz title yet",
+          status: "${quiz?.programId ?? ""}",
           studentCount: "0", //"${list[index].students?.length ?? 0}",
         ),
-      ),
+      );
+      },
       itemCount: list?.length ?? 0,
       separatorBuilder: (context, index) => 16.ph,
     );

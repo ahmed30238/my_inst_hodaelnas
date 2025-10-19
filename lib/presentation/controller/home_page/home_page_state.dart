@@ -1,4 +1,4 @@
-import 'package:eazifly/domain/entities/get_my_sessions.dart';
+import '../../../domain/entities/general_entities/taps_entities/session_list_entities.dart';
 
 abstract class HomePageState {}
 
@@ -11,7 +11,7 @@ class GetSessionsErrorState extends HomePageState {
 }
 
 class GetSessionsSuccessState extends HomePageState {
-  final GetMySessionsEntity? getMySessionsEntities;
+  final GeneralSessionsListEntity? getMySessionsEntities;
 
   GetSessionsSuccessState({required this.getMySessionsEntities});
 }

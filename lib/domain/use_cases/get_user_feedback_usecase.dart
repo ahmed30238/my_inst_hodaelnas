@@ -7,13 +7,13 @@ import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 
 class GetUserFeedbackUsecase
-    extends BaseUseCase<GetUserFeedbackEntities, GetUserFeedbackParameters> {
+    extends BaseUseCase<GeneralFeedbacksListEntities, GetUserFeedbackParameters> {
   BaseRepository baseRepository;
 
   GetUserFeedbackUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetUserFeedbackEntities>> call({
+  Future<Either<Failure, GeneralFeedbacksListEntities>> call({
     required GetUserFeedbackParameters parameter,
   }) async {
     return await baseRepository.getUserFeedback(userId: parameter.userId);

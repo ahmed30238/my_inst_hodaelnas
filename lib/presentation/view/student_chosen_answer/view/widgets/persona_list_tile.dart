@@ -20,6 +20,7 @@ class PersonaListTile extends StatelessWidget {
   final double? imageContainerHeight;
   final double? imageContainerWidth;
   final IconData? trailingIcon;
+  final VoidCallback? onTap;
   const PersonaListTile({
     super.key,
     required this.title,
@@ -37,11 +38,13 @@ class PersonaListTile extends StatelessWidget {
     this.subTitle,
     this.subTitleTextStyle,
     this.titleFontSize,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      onTap: onTap,
       trailing: trailingWidget ??
           Icon(
             trailingIcon,

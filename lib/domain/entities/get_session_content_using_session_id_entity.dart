@@ -1,28 +1,18 @@
+import 'package:eazifly/domain/entities/base_entity/paginated_response_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-import '../../data/models/details/get_user_reports_model.dart';
 import '../../data/models/sessions/get_session_content_using_session_id_model.dart';
 
-class GetSessionContentUsingSessionIdEntity {
+class GetSessionContentUsingSessionIdEntity extends PaginatedResponseEntity {
   @JsonKey(name: "data")
   List<SessionContentDatumModel>? data;
 
-  @JsonKey(name: "status")
-  int? status;
-
-  @JsonKey(name: "message")
-  String? message;
-  @JsonKey(name: "meta")
-  MetaModel? meta;
-  @JsonKey(name: "links")
-  LinksModel? links;
-
   GetSessionContentUsingSessionIdEntity({
     this.data,
-    this.status,
-    this.message,
-    this.meta,
-    this.links,
+    super.status,
+    super.message,
+    super.meta,
+    super.links,
   });
 }
 

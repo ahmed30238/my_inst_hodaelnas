@@ -2,18 +2,21 @@ import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
+import 'package:eazifly/domain/entities/general_entities/taps_entities/assignments_entity.dart';
+import 'package:eazifly/domain/use_cases/get_games_usecase.dart';
 
-import '../entities/get_student_assignment_entities.dart';
-
-class GetSessionAssignmetsUsecase
+class GetSessionAssignmentsUseCase
     extends
-        BaseUseCase<GetAssignmentsTapsEntity, GetSessionAssignmentsParameters> {
+        BaseUseCase<
+          GeneralAssignmentsListEntity,
+          GetSessionAssignmentsParameters
+        > {
   final BaseRepository baseRepository;
 
-  GetSessionAssignmetsUsecase({required this.baseRepository});
+  GetSessionAssignmentsUseCase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetAssignmentsTapsEntity>> call({
+  Future<Either<Failure, GeneralAssignmentsListEntity>> call({
     required GetSessionAssignmentsParameters parameter,
   }) async {
     return await baseRepository.getSessionAssignments(
@@ -22,14 +25,12 @@ class GetSessionAssignmetsUsecase
   }
 }
 
-class GetSessionAssignmentsParameters {
+class GetSessionAssignmentsParameters extends PaginationParameters {
   final int sessionId;
-  final int currentPage;
-  final int perPage;
 
   GetSessionAssignmentsParameters({
     required this.sessionId,
-    required this.perPage,
-    required this.currentPage,
+    required super.perPage,
+    required super.currentPage,
   });
 }

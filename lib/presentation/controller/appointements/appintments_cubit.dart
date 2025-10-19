@@ -1,14 +1,15 @@
 import 'dart:developer';
 
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
-import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/use_cases/get_my_sessions_usecase.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_state.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../domain/entities/general_entities/taps_entities/session_list_entities.dart';
+
 class AppointmentsCubit extends Cubit<AppointmentsState> {
-  AppointmentsCubit({required this.getMySessionsUsecase})
+  AppointmentsCubit({required this.getMySessionsUseCase})
     : super(AppointmentsInitial());
 
   static AppointmentsCubit get(context) => BlocProvider.of(context);
@@ -44,8 +45,8 @@ class AppointmentsCubit extends Cubit<AppointmentsState> {
   ScrollController get sessionByDateScrollController =>
       _sessionByDateScrollController;
 
-  GetMySessionsUsecase getMySessionsUsecase;
-  GetMySessionsEntity? getMySessionsEntities;
+  GetMySessionsUseCase getMySessionsUseCase;
+  GeneralSessionsListEntity? getMySessionsEntities;
   bool getMySessionsLoader = false;
   int currentPage = 1;
   final int perPage = 10;
@@ -68,7 +69,7 @@ class AppointmentsCubit extends Cubit<AppointmentsState> {
       emit(GetSessionsLoadMoreState());
     }
 
-    var res = await getMySessionsUsecase.call(
+    var res = await getMySessionsUseCase.call(
       parameter: GetMySessionsParameters(
         date: date,
         currentPage: currentPage,

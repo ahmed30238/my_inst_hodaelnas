@@ -4,6 +4,7 @@ import 'package:eazifly/core/component/custom_dialog.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/enums/question_difficulity_enum.dart';
 import 'package:eazifly/core/routes/paths.dart';
+import 'package:eazifly/core/search_system/searchable_interface.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/data/models/quiz/assign_user_to_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_model.dart';
@@ -23,12 +24,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class CreateNewTestCubit extends Cubit<CreateNewTestState> {
+import '../../../core/enums/search_by_enum.dart';
+
+class CreateNewTestCubit extends Cubit<CreateNewTestState>
+    implements Searchable {
   CreateNewTestCubit({
-    required this.postQuizUsecase,
-    required this.getProgramUsersUsecase,
-    required this.assignUsersToQuizUsecase,
-    required this.regenerateQuizUsecase,
+    required this.postQuizUseCase,
+    required this.getProgramUsersUseCase,
+    required this.assignUsersToQuizUseCase,
+    required this.regenerateQuizUseCase,
   }) : super(CreateNewTestInitial());
 
   static CreateNewTestCubit get(context) => BlocProvider.of(context);
@@ -43,7 +47,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   TextEditingController numberOfQuestionController = TextEditingController();
   TextEditingController quizFinalDegreeController = TextEditingController();
   TextEditingController deadLineController = TextEditingController();
-  TextEditingController programTitleConrtoller = TextEditingController();
+  TextEditingController programTitleController = TextEditingController();
   TextEditingController quizTitleController = TextEditingController();
 
   int hardAverageIndex = 0;
@@ -63,6 +67,15 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
     emit(DecrementStepperInexState());
   }
 
+  // final TextEditingController searchController = TextEditingController();
+  //
+  // String studentSearchType = 'name';
+  //
+  // void changeStudentSearchType(String type) {
+  //   studentSearchType = type;
+  //   emit(ChangeStudentSearchType());
+  // }
+
   // int solIndex = 0;
 
   // void changeIndex(int index) {
@@ -79,9 +92,9 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
 
   List<Widget> screens = [
     const SizedBox(),
-    const CreateTestFromQuestionBankBody(),
+    CreateTestFromQuestionBankBody(),
     const FirstScreen(),
-    const PublishTest(),
+    PublishTest(),
   ];
   List<String> trueFalseQ = ["صح", "خطأ"];
 
@@ -100,35 +113,112 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
 
   //! ###################### API #######################
 
-  int? programId;
+  int programId = 0;
+
+  void updateProgramId(int value) {
+    programId = value;
+    log("$programId");
+  }
+
   String? programTitle;
 
   String updateProgramTitle(String title) {
-    programTitleConrtoller.text = title;
+    programTitleController.text = title;
     return programTitle = title;
   }
 
   GetProgramUsersEntities? getProgramUsersEntities;
-  GetProgramUsersUsecase getProgramUsersUsecase;
+  GetProgramUsersUseCase getProgramUsersUseCase;
   bool getProgramUsersLoader = false;
+  static const perStudentsProgramPage = 10;
+  int currentProgramStudentsPage = 1;
+  bool hasMoreProgramStudents = false;
+  bool isLoadingMoreProgramStudents = false;
 
-  void getProgramUsers() async {
-    getProgramUsersLoader = true;
-    emit(GetProgramUsersLoadingState());
-    final res = await getProgramUsersUsecase.call(
-      parameter: GetProgramUsersParameters(programId: programId ?? -1),
+  Future<void> getProgramUsers({
+    bool isLoadMore = false,
+    String? name,
+    String? phone,
+  }) async {
+    if (!isLoadMore) {
+      currentProgramStudentsPage = 1;
+      getProgramUsersLoader = true;
+      hasMoreProgramStudents = true;
+      getProgramUsersEntities = null;
+      emit(GetProgramUsersLoadingState());
+    } else {
+      if (isLoadingMoreProgramStudents || !hasMoreProgramStudents) return;
+      isLoadingMoreProgramStudents = true;
+      emit(GetProgramUsersLoadingMoreState());
+    }
+    final res = await getProgramUsersUseCase.call(
+      parameter: GetProgramUsersParameters(
+        programId: programId,
+        currentPage: currentProgramStudentsPage,
+        perPage: perStudentsProgramPage,
+        phone: phone,
+        name: name,
+      ),
     );
     res.fold(
       (l) {
-        getProgramUsersLoader = false;
-        emit(GetProgramUsersErrorState(errorMessage: l.message));
+        isLoadingMoreProgramStudents = false;
+        if (isLoadMore) {
+          emit(GetProgramUsersLoadingMoreErrorState(errorMessage: l.message));
+        } else {
+          getProgramUsersLoader = false;
+          emit(GetProgramUsersErrorState(errorMessage: l.message));
+        }
       },
       (r) {
+        isLoadingMoreProgramStudents = false;
+        if (isLoadMore && getProgramUsersEntities != null) {
+          if (r.data != null) {
+            getProgramUsersEntities?.data?.addAll(r.data!);
+          }
+          if (r.meta != null) {
+            getProgramUsersEntities!.meta = r.meta;
+          }
+        } else {
+          getProgramUsersEntities = r;
+        }
+        if (r.meta != null) {
+          hasMoreProgramStudents =
+              currentProgramStudentsPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreProgramStudents =
+              (r.data?.length ?? 0) >= perStudentsProgramPage;
+        }
+
+        currentProgramStudentsPage++;
+
+        log("students Length: ${getProgramUsersEntities?.data?.length}");
+
         getProgramUsersLoader = false;
-        getProgramUsersEntities = r;
         emit(GetProgramUsersSuccessState());
       },
     );
+  }
+
+  void initStudentsScrollController() {
+    log("listener");
+    _studentScrollController.addListener(() {
+      if (_studentScrollController.position.pixels >=
+          _studentScrollController.position.maxScrollExtent) {
+        loadMoreUsers();
+      }
+    });
+  }
+
+  final ScrollController _studentScrollController = ScrollController();
+
+  ScrollController get studentScrollController => _studentScrollController;
+
+  void loadMoreUsers() {
+    log("loading");
+    if (hasMoreProgramStudents && !isLoadingMoreProgramStudents) {
+      getProgramUsers(isLoadMore: true);
+    }
   }
 
   List<int> selectedUsersIds = [];
@@ -146,17 +236,20 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
   }
 
   AssignUsersToQuizEntities? assignUsersToQuizEntities;
-  AssignUsersToQuizUsecase assignUsersToQuizUsecase;
+  AssignUsersToQuizUsecase assignUsersToQuizUseCase;
   bool assignUsersToQuizLoader = false;
 
-  void assignUsersToQuiz(BuildContext context) async {
+  Future<void> assignUsersToQuiz({
+    required BuildContext context,
+    required int quizId,
+  }) async {
     assignUsersToQuizLoader = true;
     emit(GetProgramUsersLoadingState());
-    final res = await assignUsersToQuizUsecase.call(
+    final res = await assignUsersToQuizUseCase.call(
       parameter: AssignUsersToQuizParameters(
         data: AssignUsersToQuizToJson(
-          programId: programId ?? -1,
-          quizId: postQuizEntities?.id ?? -1,
+          programId: programId,
+          quizId: quizId,
           userIds: selectedUsersIds,
         ),
       ),
@@ -181,6 +274,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
         Future.delayed(const Duration(milliseconds: 500), () {
           if (context.mounted) {
             Navigator.pushNamedAndRemoveUntil(
+              arguments: programId,
               context,
               RoutePaths.layoutPath,
               (route) => false,
@@ -195,10 +289,13 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
 
   //! ################# postQuiz ################
   PostQuizDataEntities? postQuizEntities;
-  PostQuizUsecase postQuizUsecase;
+  PostQuizUsecase postQuizUseCase;
   bool postQuizLoader = false;
 
-  Future<void> postQuiz(BuildContext context) async {
+  Future<void> postQuiz({
+    required BuildContext context,
+    required int programId,
+  }) async {
     if (questionsSpecificationsForm.currentState!.validate()) {
       postQuizLoader = true;
       emit(PostQuizLoadingState());
@@ -207,10 +304,9 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
         level: QuestionDifficulityEnum.values[hardAverageIndex].requestValue,
         title: quizTitleController.text,
         numberOfQuestions: int.parse(numberOfQuestionController.text),
-        programId: programId ?? -1,
-        // questions: [1, 2],
+        programId: programId,
       );
-      var res = await postQuizUsecase.call(
+      var res = await postQuizUseCase.call(
         parameter: PostQuizParameters(data: data),
       );
       res.fold(
@@ -257,13 +353,13 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
 
   //! ##################### regenerate Quiz #########################
   RegenerateQuizEntities? regenerateQuizEntities;
-  RegenerateQuizUsecase regenerateQuizUsecase;
+  RegenerateQuizUsecase regenerateQuizUseCase;
   bool regenerateQuizLoader = false;
 
   Future<void> regenerateQuiz() async {
     regenerateQuizLoader = true;
     emit(RegenerateQuizLoadingState());
-    var res = await regenerateQuizUsecase.call(
+    var res = await regenerateQuizUseCase.call(
       parameter: RegenerateQuizParamter(quizId: postQuizEntities?.id ?? -1),
     );
     res.fold(
@@ -281,7 +377,7 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
 
   void clearControllers() {
     numberOfQuestionController.clear();
-    programTitleConrtoller.clear();
+    programTitleController.clear();
     quizFinalDegreeController.clear();
     deadLineController.clear();
   }
@@ -290,10 +386,35 @@ class CreateNewTestCubit extends Cubit<CreateNewTestState> {
 
   @override
   Future<void> close() {
+    _studentScrollController.dispose();
     numberOfQuestionController.dispose();
-    programTitleConrtoller.dispose();
+    programTitleController.dispose();
     quizFinalDegreeController.dispose();
     deadLineController.dispose();
     return super.close();
+  }
+
+  @override
+  String currentSearchType = SearchByEnum.name.requestValue;
+
+  @override
+  final searchController = TextEditingController();
+
+  String get studentSearchType => currentSearchType;
+
+  @override
+  void changeSearchType(String type) {
+    currentSearchType = type;
+    emit(SearchTypeChanged(type: type));
+  }
+
+  @override
+  void executeSearch(BuildContext context) {
+    getProgramUsers();
+  }
+
+  @override
+  bool canSearch() {
+    return searchController.text.length >= 3;
   }
 }

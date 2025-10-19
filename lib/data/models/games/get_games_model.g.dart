@@ -8,25 +8,25 @@ part of 'get_games_model.dart';
 
 GetGamesModel _$GetGamesModelFromJson(Map<String, dynamic> json) =>
     GetGamesModel()
-      ..data = (json['data'] as List<dynamic>?)
-          ?.map((e) => GamesDatumModel.fromJson(e as Map<String, dynamic>))
-          .toList()
       ..status = (json['status'] as num?)?.toInt()
       ..message = json['message'] as String?
       ..meta = json['meta'] == null
           ? null
-          : MetaModel.fromJson(json['meta'] as Map<String, dynamic>)
+          : GeneralMetaModel.fromJson(json['meta'] as Map<String, dynamic>)
       ..links = json['links'] == null
           ? null
-          : LinksModel.fromJson(json['links'] as Map<String, dynamic>);
+          : GeneralLinksModel.fromJson(json['links'] as Map<String, dynamic>)
+      ..data = (json['data'] as List<dynamic>?)
+          ?.map((e) => GamesDatumModel.fromJson(e as Map<String, dynamic>))
+          .toList();
 
 Map<String, dynamic> _$GetGamesModelToJson(GetGamesModel instance) =>
     <String, dynamic>{
-      'data': instance.data?.map((e) => e.toJson()).toList(),
       'status': instance.status,
       'message': instance.message,
       'meta': instance.meta?.toJson(),
       'links': instance.links?.toJson(),
+      'data': instance.data?.map((e) => e.toJson()).toList(),
     };
 
 GamesDatumModel _$GamesDatumModelFromJson(Map<String, dynamic> json) =>

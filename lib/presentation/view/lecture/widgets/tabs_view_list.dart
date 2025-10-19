@@ -1,13 +1,14 @@
+import "package:eazifly/domain/entities/general_entities/taps_entities/assignments_entity.dart";
+import "package:eazifly/domain/entities/general_entities/taps_entities/report_entities.dart";
 import "package:eazifly/domain/entities/get_games_entity.dart";
 import "package:eazifly/presentation/view/lecture/games_view/games_body.dart";
 import "package:flutter/material.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
-import "../../../../domain/entities/get_my_sessions.dart";
+
+import "../../../../domain/entities/general_entities/taps_entities/quiz_entities.dart";
+import "../../../../domain/entities/general_entities/taps_entities/session_list_entities.dart";
 import "../../../../domain/entities/get_session_content_using_session_id_entity.dart";
-import "../../../../domain/entities/get_student_assignment_entities.dart";
 import "../../../../domain/entities/get_user_feedback_entities.dart";
-import "../../../../domain/entities/get_user_quizzes_entities.dart";
-import "../../../../domain/entities/get_user_reports_entities.dart";
 import "../../../controller/lecture/lecture_cubit.dart";
 import "../../../controller/students/students_cubit.dart";
 import "../../improvement/student_data_view/widgets/student_appointment_view.dart";
@@ -23,12 +24,12 @@ List<Widget> tabsView({
   required StudentsCubit studentCubit,
   required String sessionId,
   required int userId,
-  GetReportsTapsEntity? getSessionReportsEntity,
+  GeneralReportsEntity? getSessionReportsEntity,
   GetSessionContentUsingSessionIdEntity? getSessionContentUsingSessionIdEntity,
-  GetMySessionsEntity? getSessionsUsingProgramIdEntities,
-  GetQuizzesTapsEntity? getProgramQuizzesUsingProgramIdEntities,
-  GetAssignmentsTapsEntity? getSessionAssignmentsEntities,
-  GetUserFeedbackEntities? getUserFeedbackEntities,
+  GeneralSessionsListEntity? getSessionsUsingProgramIdEntities,
+  GeneralQuizzesListEntity? getProgramQuizzesUsingProgramIdEntities,
+  GeneralAssignmentsListEntity? getSessionAssignmentsEntities,
+  GeneralFeedbacksListEntities? getUserFeedbackEntities,
   GetGamesEntity? getGamesEntity,
   required List<bool> isReadNote,
 }) {
@@ -52,6 +53,7 @@ List<Widget> tabsView({
       model: getSessionsUsingProgramIdEntities,
       separatorPadding: 8.h,
       scrollController: cubit.sessionsScrollController,
+      isLoadingMore: cubit.isLoadingMoreSessions,
     ),
     ExamBodyWidget(
       data: getProgramQuizzesUsingProgramIdEntities,

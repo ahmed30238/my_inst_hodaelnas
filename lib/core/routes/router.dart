@@ -79,7 +79,8 @@ class AppRouter {
   static Route<dynamic>? onGenerateRoutes(RouteSettings settings) {
     switch (settings.name) {
       case RoutePaths.layoutPath:
-        return createRoute(const Layout(), settings);
+        int? programId = settings.arguments as int? ?? -1;
+        return createRoute(Layout(programId: programId), settings);
       case RoutePaths.insertPhoneNumPath:
         return createRoute(InsertPhoneNumber(), settings);
       case RoutePaths.loginPath:
@@ -109,10 +110,21 @@ class AppRouter {
         var cubit = arguments["cubit"] as ProgramDetailsCubit;
         int programId = arguments["programId"] as int;
         return createRoute(
-          BlocProvider.value(
-            value: cubit,
+          MultiBlocProvider(
+            providers: [
+              BlocProvider.value(value: cubit),
+              BlocProvider(
+                create: (context) => CreateNewTestCubit(
+                  assignUsersToQuizUseCase: sl(),
+                  getProgramUsersUseCase: sl(),
+                  postQuizUseCase: sl(),
+                  regenerateQuizUseCase: sl(),
+                ),
+              ),
+            ],
             child: ViewAllStudents(programId: programId),
           ),
+
           settings,
         );
       case RoutePaths.editProfile:
@@ -165,7 +177,7 @@ class AppRouter {
       case RoutePaths.appointmentsPath:
         return createRoute(
           BlocProvider(
-            create: (context) => AppointmentsCubit(getMySessionsUsecase: sl()),
+            create: (context) => AppointmentsCubit(getMySessionsUseCase: sl()),
             child: const AppointmentView(),
           ),
           settings,
@@ -199,7 +211,7 @@ class AppRouter {
               getUserFeedbackUsecase: sl(),
               getUserQuizzesUsecase: sl(),
               makeFeedbackReadUsecase: sl(),
-              getUserReportsUsecase: sl(),
+              getUserReportsUseCase: sl(),
               getReportQuestionsUseCase: sl(),
             ),
             child: const StudentsView(),
@@ -207,13 +219,22 @@ class AppRouter {
           settings,
         );
       case RoutePaths.studentDataScreenPath:
-        var arguemtns = settings.arguments as Map<String, dynamic>;
-        var cubit = arguemtns["cubit"] as StudentsCubit;
-        int programId = arguemtns["programId"] as int;
-        int userId = arguemtns["userId"] as int;
+        var arguments = settings.arguments as Map<String, dynamic>;
+        int programId = arguments["programId"] as int;
+        int userId = arguments["userId"] as int;
         return createRoute(
-          BlocProvider.value(
-            value: cubit,
+          BlocProvider(
+            create: (context) => StudentsCubit(
+              getMyStudentsUsecase: sl(),
+              showUserProfileUsecase: sl(),
+              getUserFeedbackUsecase: sl(),
+              getUserSessionUsecase: sl(),
+              getStudentAssignmentUsecase: sl(),
+              getUserQuizzesUsecase: sl(),
+              makeFeedbackReadUsecase: sl(),
+              getUserReportsUseCase: sl(),
+              getReportQuestionsUseCase: sl(),
+            ),
             child: StudentDataScreen(programId: programId, userId: userId),
           ),
           settings,
@@ -234,8 +255,7 @@ class AppRouter {
           BlocProvider(
             create: (context) => ProgramDetailsCubit(
               getProgramDetailsUsecase: sl(),
-              getProgramUsersUsecase: sl(),
-              getSessionsUsingProgramIdUsecase: sl(),
+              getSessionsUsingProgramIdUseCase: sl(),
               getProgramQuizzesUsingProgramIdUsecase: sl(),
             ),
             child: ProgramDetailsView(programId: programId),
@@ -253,7 +273,7 @@ class AppRouter {
               getStudentAssignmentUsecase: sl(),
               getUserQuizzesUsecase: sl(),
               makeFeedbackReadUsecase: sl(),
-              getUserReportsUsecase: sl(),
+              getUserReportsUseCase: sl(),
               getReportQuestionsUseCase: sl(),
             ),
             child: ChatsView(),
@@ -286,38 +306,51 @@ class AppRouter {
       //     const QuestionBank(),
       //   );
       case RoutePaths.createNewTestPath:
+        int programId = settings.arguments as int? ?? -1;
         return createRoute(
           BlocProvider(
             create: (context) => CreateNewTestCubit(
-              assignUsersToQuizUsecase: sl(),
-              getProgramUsersUsecase: sl(),
-              postQuizUsecase: sl(),
-              regenerateQuizUsecase: sl(),
+              assignUsersToQuizUseCase: sl(),
+              getProgramUsersUseCase: sl(),
+              postQuizUseCase: sl(),
+              regenerateQuizUseCase: sl(),
             ),
-            child: const CreateNewTest(),
+            child: CreateNewTest(programId: programId),
           ),
           settings,
         );
       case RoutePaths.createTestFromBegininng:
         return createRoute(
-          BlocProvider(
-            create: (context) => CreateTestFromBeginningCubit(
-              postQuizWithNewQuestionUsecase: sl(),
-              postQuestionUsecase: sl(),
-              updateQuestionUsecase: sl(),
-              assignUsersToQuizUsecase: sl(),
-              getProgramUsersUsecase: sl(),
-            ),
-            child: const CreateTestFromBegininng(),
+          MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => CreateTestFromBeginningCubit(
+                  postQuizWithNewQuestionUsecase: sl(),
+                  postQuestionUseCase: sl(),
+                  updateQuestionUseCase: sl(),
+                ),
+              ),
+              BlocProvider(
+                create: (context) => CreateNewTestCubit(
+                  assignUsersToQuizUseCase: sl(),
+                  getProgramUsersUseCase: sl(),
+                  postQuizUseCase: sl(),
+                  regenerateQuizUseCase: sl(),
+                ),
+              ),
+            ],
+            child: const CreateTestFromBeginning(),
           ),
           settings,
         );
       case RoutePaths.createTestFromQuestionsBank:
-        var cubit = settings.arguments as CreateNewTestCubit;
+        var arguments = settings.arguments as Map<String, dynamic>;
+        var cubit = arguments["cubit"] as CreateNewTestCubit;
+        int? programId = arguments["programId"] as int? ?? -1;
         return createRoute(
           BlocProvider.value(
             value: cubit,
-            child: const CreateTestFromQuestionsBank(),
+            child: CreateTestFromQuestionsBank(programId: programId),
           ),
           settings,
         );
@@ -342,7 +375,7 @@ class AppRouter {
         return createRoute(const WorkingSchedule(), settings);
       case RoutePaths.examViewPath:
         var arguemtns = settings.arguments as Map<String, dynamic>;
-        // var cubit = arguemtns['cubit'] as TestsAndDeliveryCubit;
+        // var cubit = arguments['cubit'] as TestsAndDeliveryCubit;
         int quizId = arguemtns['quizId'] as int;
         return createRoute(
           BlocProvider.value(
@@ -377,7 +410,7 @@ class AppRouter {
             providers: [
               BlocProvider(
                 create: (BuildContext context) => StudentsCubit(
-                  getUserReportsUsecase: sl(),
+                  getUserReportsUseCase: sl(),
                   getMyStudentsUsecase: sl(),
                   getStudentAssignmentUsecase: sl(),
                   getUserFeedbackUsecase: sl(),
@@ -483,7 +516,7 @@ class AppRouter {
         );
 
       default:
-        return createRoute(const Layout(), settings);
+        return createRoute(const Layout(programId: -1), settings);
     }
   }
 }
