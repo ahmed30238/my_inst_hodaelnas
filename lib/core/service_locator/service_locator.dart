@@ -254,7 +254,7 @@ class ServiceLocator {
       () => ChangeSessionStatusToEndedUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
-      () => ChangeSessionStatusToStartedUseCase(baseRepository: sl()),
+      () => ChangeSessionStatusToStartedUsecase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
       () => GetGamesUseCase(baseRepository: sl()),

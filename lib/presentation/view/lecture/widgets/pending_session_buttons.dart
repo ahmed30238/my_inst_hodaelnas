@@ -7,11 +7,13 @@ import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/cancelation_requests/cancelation_requests_cubit.dart';
+import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/cancel_session_bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../data/models/details/get_session_details_model.dart';
 import '../../../controller/cancelation_requests/cancelation_requests_state.dart';
 
@@ -110,7 +112,9 @@ class PendingSessionButtons extends StatelessWidget {
                 // openUrl(model?.meetingUrl ?? '');
                 handleJoinSession(
                   context: context,
+                  cubit: context.read<HomePageCubit>(),
                   sessionId: model?.id ?? 0,
+                  meetingUrl: model?.meetingUrl ?? '',
                   sessionStartTime: model?.sessionDatetime,
                   duration: int.tryParse(model?.duration ?? "") ?? 0,
                   lectureState: model?.status?.key ?? "",

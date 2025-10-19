@@ -87,7 +87,6 @@ import '../../data/models/auth/login_tojson.dart';
 import '../../data/models/hosts/add_instructor_new_host_tojson.dart';
 import '../../data/models/instructor_max_gender_age/update_instructor_max_gender_age_to_json.dart';
 import '../../data/models/sessions/add_meeting_session_content_to_json.dart';
-import '../entities/change_session_states_to_started_entity.dart';
 import '../entities/show_report_questions_entity.dart';
 
 abstract class BaseRepository {
@@ -384,7 +383,7 @@ abstract class BaseRepository {
     required int meetingSessionId,
   });
 
-  Future<Either<Failure, ChangeSessionStatusToStartedEntity>>
+  Future<Either<Failure, ChangeSessionStatusEntity>>
   changeSessionStatusToStarted({required ChangeSessionStatusToJson data});
 
   Future<Either<Failure, ChangeSessionStatusEntity>>
