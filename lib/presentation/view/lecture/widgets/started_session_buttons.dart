@@ -67,7 +67,9 @@ class StartedSessionButtons extends StatelessWidget {
           onPressed: () async {
             handleJoinSession(
               context: context,
+              cubit: context.read<HomePageCubit>(),
               sessionId: model?.id ?? 0,
+              meetingUrl: model?.meetingUrl ?? '',
               sessionStartTime: model?.sessionDatetime,
               duration: int.tryParse(model?.duration ?? "") ?? 0,
               lectureState: model?.status?.key ?? "",
