@@ -10,16 +10,6 @@ class DecrementMultipleChoiceCountState extends CreatetestfrombeginningState {}
 
 class IncrementMultipleChoiceCountState extends CreatetestfrombeginningState {}
 
-class GetProgramUsersSuccessState extends CreatetestfrombeginningState {}
-
-class GetProgramUsersErrorState extends CreatetestfrombeginningState {
-  final String errorMessage;
-
-  GetProgramUsersErrorState({required this.errorMessage});
-}
-
-class GetProgramUsersLoadingState extends CreatetestfrombeginningState {}
-
 class GetQuestionsErrorState extends CreatetestfrombeginningState {
   final String errorMessage;
 
@@ -103,3 +93,13 @@ class PostQuizWithNewQuestionLoadingState
     extends CreatetestfrombeginningState {}
 
 class ChangeQuestionIndex extends CreatetestfrombeginningState {}
+
+class GetProgramUsersSuccessState extends CreatetestfrombeginningState {}
+
+class GetProgramUsersErrorState extends CreatetestfrombeginningState {
+  final String errorMessage;
+
+  GetProgramUsersErrorState({required this.errorMessage});
+}
+
+class GetProgramUsersLoadingState extends CreatetestfrombeginningState {}

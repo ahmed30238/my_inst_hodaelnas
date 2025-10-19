@@ -15,16 +15,17 @@ import 'package:eazifly/data/models/chat_model/check_chat_tojson.dart';
 import 'package:eazifly/data/models/chat_model/send_messages_tojson.dart';
 import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
-import 'package:eazifly/data/models/details/get_user_reports_model.dart';
+import 'package:eazifly/data/models/general_models/taps_models/assignments_model.dart';
+import 'package:eazifly/data/models/general_models/taps_models/feedbacks_model.dart';
+import 'package:eazifly/data/models/general_models/taps_models/quiz_model.dart';
+import 'package:eazifly/data/models/general_models/taps_models/report_model.dart';
+import 'package:eazifly/data/models/general_models/taps_models/sessions_list_model.dart';
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_tojson.dart';
-import 'package:eazifly/data/models/home/edit/program_tabs/get_sessions_using_program_id_model.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
-import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
 import 'package:eazifly/data/models/home/get_my_students_model/get_my_students_model.dart';
 import 'package:eazifly/data/models/home/get_programs_model/get_programs_model.dart';
-import 'package:eazifly/data/models/home/get_user_session/get_user_session.dart';
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:eazifly/data/models/hosts/add_instructor_new_host_tojson.dart';
 import 'package:eazifly/data/models/instructor_availability_model.dart';
@@ -46,7 +47,6 @@ import 'package:eazifly/data/models/sessions/reports/post_report_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
-import 'package:eazifly/data/models/user/feedback_models/user_feedback_model/user_feedback_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
 import 'package:eazifly/domain/entities/check_chat_entity.dart';
@@ -71,7 +71,6 @@ import 'package:eazifly/domain/entities/get_quiz_users_answers_entities.dart';
 import 'package:eazifly/domain/entities/get_session_assignment.dart';
 import 'package:eazifly/domain/entities/get_session_content_using_session_id_entity.dart';
 import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
-import 'package:eazifly/domain/entities/get_user_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/instructor_availability_time_entities.dart';
 import 'package:eazifly/domain/entities/make_feedback_read_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
@@ -90,7 +89,6 @@ import '../models/hosts/add_instructor_new_host_model.dart';
 import '../models/hosts/show_all_hosts_model.dart';
 import '../models/sessions/add_meeting_session_content_to_json.dart';
 import '../models/show_report_questions_model.dart';
-import '../models/user/get_student_assignment_model.dart';
 
 class Repository extends BaseRepository {
   BaseRemoteDataSource baseRemoteDataSource;
@@ -108,7 +106,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetMySessionsModel>> getMySession({
+  Future<Either<Failure, GeneralSessionsListModel>> getMySession({
     String? date,
     required int perPage,
     required int currentPage,
@@ -190,7 +188,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetUserFeedbackModel>> getUserFeedback({
+  Future<Either<Failure, GeneralFeedbacksListModel>> getUserFeedback({
     required int userId,
   }) async {
     final result = await baseRemoteDataSource.getUserFeedback(userId: userId);
@@ -423,7 +421,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetUserSessionModel>> getUserSessions({
+  Future<Either<Failure, GeneralSessionsListModel>> getUserSessions({
     required int userId,
     required int programId,
     required int currentPage,
@@ -471,7 +469,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetSessionUsingProgramIdModel>>
+  Future<Either<Failure, GeneralSessionsListModel>>
   getSessionsUsingProgramId({
     required int programId,
     required int currentPage,
@@ -490,7 +488,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetQuizzesTapsEntity>> getQuizzesUsingProgramId({
+  Future<Either<Failure, GeneralQuizzesListModel>> getQuizzesUsingProgramId({
     required int programId,
   }) async {
     final result = await baseRemoteDataSource.getQuizzesUsingProgramId(
@@ -504,7 +502,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetQuizzesTapsEntity>> getUserQuizzes({
+  Future<Either<Failure, GeneralQuizzesListModel>> getUserQuizzes({
     required int programId,
     required int userId,
   }) async {
@@ -520,7 +518,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetAssignmentsTapsModel>> getStudentAssignment({
+  Future<Either<Failure, GeneralAssignmentsListModel>> getStudentAssignment({
     required int programId,
     required int userId,
   }) async {
@@ -774,9 +772,17 @@ class Repository extends BaseRepository {
   @override
   Future<Either<Failure, GetProgramUsersEntities>> getProgramUsers({
     required int programId,
+    required int perPage,
+    required int currentPage,
+    String? name,
+    String? phone,
   }) async {
     final result = await baseRemoteDataSource.getProgramUsers(
       programId: programId,
+      currentPage: currentPage,
+      perPage: perPage,
+      name: name,
+      phone: phone,
     );
     try {
       return Right(result);
@@ -833,7 +839,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetAssignmentsTapsModel>> getSessionAssignments({
+  Future<Either<Failure, GeneralAssignmentsListModel>> getSessionAssignments({
     required int sessionId,
   }) async {
     try {
@@ -875,7 +881,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetReportsTapsModel>> getSessionReports({
+  Future<Either<Failure, GeneralReportsModel>> getSessionReports({
     required int sessionId,
   }) async {
     try {
@@ -901,7 +907,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetReportsTapsModel>> getUserReports({
+  Future<Either<Failure, GeneralReportsModel>> getUserReports({
     required int userId,
   }) async {
     final result = await baseRemoteDataSource.getUserReports(userId: userId);

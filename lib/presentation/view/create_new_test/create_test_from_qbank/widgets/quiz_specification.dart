@@ -18,9 +18,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class CreateTestFromQuestionBankBody extends StatelessWidget {
-  const CreateTestFromQuestionBankBody({
-    super.key,
-  });
+  const CreateTestFromQuestionBankBody({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -49,23 +47,24 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
                                 context,
                                 widget: BlocProvider.value(
                                   value: cubit,
-                                  child: ProgramBottomSheetItem(
-                                    cubit: cubit,
-                                  ),
+                                  child: ProgramBottomSheetItem(cubit: cubit),
                                 ),
                               );
                             },
-                            child: TitledFormFieldItem(
-                              validator: customValidation,
-                              enabled: false,
-                              controller: cubit.programTitleConrtoller,
-                              suffIcon: Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                                child: SvgPicture.asset(MyImages.arrowDown),
+                            child: AbsorbPointer(
+                              child: TitledFormFieldItem(
+                                validator: customValidation,
+                                controller: cubit.programTitleController,
+                                suffIcon: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 16.w,
+                                  ),
+                                  child: SvgPicture.asset(MyImages.arrowDown),
+                                ),
+                                formfieldHintText: "أختر البرنامج",
+                                titleText: "أختر البرنامج التابع لهذا الإختبار",
+                                iconWidget: 0.ph,
                               ),
-                              formfieldHintText: "أختر البرنامج",
-                              titleText: "أختر البرنامج التابع لهذا الإختبار",
-                              iconWidget: 0.ph,
                             ),
                           );
                   },
@@ -107,7 +106,8 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
                 BlocBuilder<CreateNewTestCubit, CreateNewTestState>(
                   builder: (context, state) {
                     return DifficultyLevelWidget(
-                        cubit: CreateNewTestCubit.get(context));
+                      cubit: CreateNewTestCubit.get(context),
+                    );
                   },
                 ),
                 40.ph,
@@ -122,27 +122,28 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
                       firstDate: DateTime.now(),
                       lastDate: DateTime(2030),
                       onDateChanged: (value) {
-                        var formattedDate = formatDateToYearMonthDay(value).substring(0, 11);
+                        var formattedDate = formatDateToYearMonthDay(
+                          value,
+                        ).substring(0, 11);
                         cubit.deadLineController.text = formattedDate;
                       },
                     ),
                   ),
-                  child: TitledFormFieldItem(
-                    validator: (value) {
-                      if (value!.isEmpty) {
-                        return "required";
-                      }
-                      return null;
-                    },
-                    controller: cubit.deadLineController,
-                    enabled: false,
-                    iconWidget: 0.ph,
-                    titleText: "الموعد النهائي للتسليم",
-                    formfieldHintText: "مثال : ",
-                    suffIcon: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 12.w),
-                      child: SvgPicture.asset(
-                        MyImages.calender,
+                  child: AbsorbPointer(
+                    child: TitledFormFieldItem(
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return "required";
+                        }
+                        return null;
+                      },
+                      controller: cubit.deadLineController,
+                      iconWidget: 0.ph,
+                      titleText: "الموعد النهائي للتسليم",
+                      formfieldHintText: "مثال : ",
+                      suffIcon: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 12.w),
+                        child: SvgPicture.asset(MyImages.calender),
                       ),
                     ),
                   ),
@@ -152,7 +153,7 @@ class CreateTestFromQuestionBankBody extends StatelessWidget {
           ),
         ),
         8.ph,
-        SubmitQuizSpecificatiobBtn(cubit: cubit),
+        SubmitQuizSpecificationBtn(cubit: cubit),
         32.ph,
       ],
     );

@@ -2,6 +2,7 @@ import 'package:eazifly/core/component/titled_form_field.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
+import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
 import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
 import 'package:eazifly/presentation/controller/programs/programs_state.dart';
@@ -21,6 +22,7 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
     return BlocBuilder<ProgramsCubit, ProgramsState>(
       builder: (context, state) {
         var programCubit = context.read<ProgramsCubit>();
+        var createNewTestCubit = context.read<CreateNewTestCubit>();
         return Column(
           children: [
             Expanded(
@@ -42,22 +44,24 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
                                 widget: BlocProvider.value(
                                   value: cubit,
                                   child: ProgramBottomSheetItem(
-                                    cubit: cubit,
+                                    cubit: createNewTestCubit,
                                   ),
                                 ),
                               );
                             },
-                            child: TitledFormFieldItem(
-                              validator: customValidation,
-                              enabled: false,
-                              controller: cubit.programTitleController,
-                              suffIcon: Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                                child: SvgPicture.asset(MyImages.arrowDown),
+                            child: AbsorbPointer(
+                              child: TitledFormFieldItem(
+                                validator: customValidation,
+                                enabled: true,
+                                controller: createNewTestCubit.programTitleController,
+                                suffIcon: Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                  child: SvgPicture.asset(MyImages.arrowDown),
+                                ),
+                                formfieldHintText: "أختر البرنامج",
+                                titleText: "أختر البرنامج التابع لهذا الإختبار",
+                                iconWidget: 0.ph,
                               ),
-                              formfieldHintText: "أختر البرنامج",
-                              titleText: "أختر البرنامج التابع لهذا الإختبار",
-                              iconWidget: 0.ph,
                             ),
                           ),
                     12.ph,
@@ -99,22 +103,23 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
                           },
                         ),
                       ),
-                      child: TitledFormFieldItem(
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return "required";
-                          }
-                          return null;
-                        },
-                        controller: cubit.deadlineController,
-                        enabled: false,
-                        iconWidget: 0.ph,
-                        titleText: "الموعد النهائي للتسليم",
-                        formfieldHintText: "مثال : ",
-                        suffIcon: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 12.w),
-                          child: SvgPicture.asset(
-                            MyImages.calender,
+                      child: AbsorbPointer(
+                        child: TitledFormFieldItem(
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return "required";
+                            }
+                            return null;
+                          },
+                          controller: cubit.deadlineController,
+                          iconWidget: 0.ph,
+                          titleText: "الموعد النهائي للتسليم",
+                          formfieldHintText: "مثال : ",
+                          suffIcon: Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 12.w),
+                            child: SvgPicture.asset(
+                              MyImages.calender,
+                            ),
                           ),
                         ),
                       ),

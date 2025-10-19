@@ -19,7 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockGetSessionAssignmetsUsecase extends Mock
-    implements GetSessionAssignmetsUsecase {}
+    implements GetSessionAssignmentsUseCase {}
 
 class MockGetCancelSessionReasonUsecase extends Mock
     implements GetCancelSessionReasonUsecase {}

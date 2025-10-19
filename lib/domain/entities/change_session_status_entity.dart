@@ -1,3 +1,4 @@
+import 'package:eazifly/data/models/general_models/status_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -56,7 +57,7 @@ class ChangeSessionStatusDataEntity {
   String? programId;
 
   @JsonKey(name: "status")
-  ChangeSessionStatusStatusModel? status;
+  GeneralStatusModel? status;
 
   ChangeSessionStatusDataEntity({
     this.id,

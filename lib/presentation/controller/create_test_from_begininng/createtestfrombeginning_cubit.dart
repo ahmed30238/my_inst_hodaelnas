@@ -1,23 +1,17 @@
 import 'dart:developer';
 
 import 'package:eazifly/core/component/custom_appbar.dart';
-import 'package:eazifly/core/component/custom_dialog.dart';
 import 'package:eazifly/core/enums/question_difficulity_enum.dart';
 import 'package:eazifly/core/enums/question_type_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
-import 'package:eazifly/core/routes/paths.dart';
-import 'package:eazifly/data/models/quiz/assign_user_to_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/post_quiz_with_new_question_tojson.dart';
 import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
-import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
-import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/entities/post_question_entities.dart';
 import 'package:eazifly/domain/entities/post_quiz_with_new_question_entities.dart';
-import 'package:eazifly/domain/use_cases/assign_users_to_quiz_usecase.dart';
-import 'package:eazifly/domain/use_cases/get_program_users_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_question_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_quiz_with_new_question_usecase.dart';
 import 'package:eazifly/domain/use_cases/update_question_usecase.dart';
+import 'package:eazifly/presentation/controller/create_new_test/create_new_test_cubit.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_state.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/widgets/choose_studens_body.dart';
 import 'package:eazifly/presentation/view/create_new_test/create_test_from_begininng/widgets/general_question_specification_screen.dart';
@@ -28,8 +22,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   // Dependencies
-  final PostQuestionUsecase postQuestionUsecase;
-  final UpdateQuestionUsecase? updateQuestionUsecase;
+  final PostQuestionUsecase postQuestionUseCase;
+  final UpdateQuestionUsecase? updateQuestionUseCase;
 
   // Controllers
   final GlobalKey<FormState> generalQuestionSpecificationFormKey =
@@ -46,28 +40,6 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   final List<TextEditingController> essayQuestionController = [];
   final List<List<TextEditingController>> multipleChoicesControllers = [];
   final List<List<TextEditingController>> trueFalseOptionsControllers = [];
-  GetProgramUsersEntities? getProgramUsersEntities;
-  GetProgramUsersUsecase getProgramUsersUsecase;
-  bool getProgramUsersLoader = false;
-
-  void getProgramUsers() async {
-    getProgramUsersLoader = true;
-    emit(GetProgramUsersLoadingState());
-    final res = await getProgramUsersUsecase.call(
-      parameter: GetProgramUsersParameters(programId: programId ?? -1),
-    );
-    res.fold(
-      (l) {
-        getProgramUsersLoader = false;
-        emit(GetProgramUsersErrorState(errorMessage: l.message));
-      },
-      (r) {
-        getProgramUsersLoader = false;
-        getProgramUsersEntities = r;
-        emit(GetProgramUsersSuccessState());
-      },
-    );
-  }
 
   // State Variables
   int pageIndex = 0;
@@ -76,7 +48,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   QuestionType questionType = QuestionType.text;
   QuestionDifficulityEnum questionDifficulityEnum =
       QuestionDifficulityEnum.easy;
-  int? programId;
+
   String? programTitle;
   bool postQuestionLoader = false;
   PostQuestionEntities? postQuestionEntities;
@@ -85,17 +57,15 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   List<Question> questions = [];
   final List<bool> isInitialized = [];
   List<int> trueFalseOptionsIndex = [];
-  List<int> changeMultibleChoiceQuestionIndex = [];
+  List<int> changeMultipleChoiceQuestionIndex = [];
   List<QuestionType> chosenType = [];
   final List<QuestionDifficulityEnum> difficultyLevel = [];
   final List<QuestionData> questionsData = [];
 
   CreateTestFromBeginningCubit({
-    required this.postQuestionUsecase,
+    required this.postQuestionUseCase,
     required this.postQuizWithNewQuestionUsecase,
-    this.updateQuestionUsecase,
-    required this.assignUsersToQuizUsecase,
-    required this.getProgramUsersUsecase,
+    this.updateQuestionUseCase,
   }) : super(CreatetestfrombeginningInitial());
 
   static CreateTestFromBeginningCubit get(context) => BlocProvider.of(context);
@@ -105,7 +75,6 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     emit(DecrementStepperInexState());
   }
 
-  // App Bar Management
   List<CustomAppBar> appBars(BuildContext context) {
     return [
       CustomAppBar(
@@ -130,7 +99,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     const SizedBox(),
     const GeneralQuestionSpecificationScreen(),
     const QuestionsScreen(),
-    const ChooseStudensBody(),
+    const ChooseStudentsBody(),
   ];
   List<bool> checked = [];
   bool isAllChecked = false;
@@ -145,7 +114,6 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     emit(CheckBoxValState());
   }
 
-  // Navigation Methods
   void pageChanged(int index) {
     pageIndex = index;
     emit(ChangePageIndexState());
@@ -158,68 +126,6 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
       curve: Curves.bounceInOut,
     );
     pageChanged(index);
-  }
-
-  List<int> selectedUsersIds = [];
-
-  void selectUser(int userId) {
-    if (selectedUsersIds.contains(userId)) {
-      log("removed user id => $userId");
-      selectedUsersIds.remove(userId);
-    } else {
-      log("added user id => $userId");
-      selectedUsersIds.add(userId);
-    }
-    log("$selectedUsersIds");
-    emit(SelectedUsersIdsState());
-  }
-
-  AssignUsersToQuizEntities? assignUsersToQuizEntities;
-  AssignUsersToQuizUsecase assignUsersToQuizUsecase;
-  bool assignUsersToQuizLoader = false;
-
-  Future<void> assignUsersToQuiz(BuildContext context) async {
-    assignUsersToQuizLoader = true;
-    emit(GetProgramUsersLoadingState());
-    final res = await assignUsersToQuizUsecase.call(
-      parameter: AssignUsersToQuizParameters(
-        data: AssignUsersToQuizToJson(
-          programId: programId ?? -1,
-          quizId: postQuizWithNewQuestionEntities?.data?.id ?? -1,
-          userIds: selectedUsersIds,
-        ),
-      ),
-    );
-    res.fold(
-      (l) {
-        assignUsersToQuizLoader = false;
-        emit(GetProgramUsersErrorState(errorMessage: l.message));
-      },
-      (r) {
-        assignUsersToQuizLoader = false;
-        showAdaptiveDialog(
-          context: context,
-          builder: (context) => const CustomDialog(
-            title: "جاري مراجعة الأسئلة قبل النشر",
-            subTitle:
-                "يُرجى الانتظار حتى يتم التحقق من صحة جميع الأسئلة قبل نشر الاختبار.",
-            loader: true,
-          ),
-          barrierDismissible: true,
-        );
-        Future.delayed(const Duration(seconds: 2), () {
-          if (context.mounted) {
-            Navigator.pushNamedAndRemoveUntil(
-              context,
-              RoutePaths.layoutPath,
-              (route) => false,
-            );
-          }
-        });
-        assignUsersToQuizEntities = r;
-        emit(GetProgramUsersSuccessState());
-      },
-    );
   }
 
   deleteQuestion(int index) {
@@ -243,12 +149,6 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
 
   changeTrueFalseQuestionIndex(int index, {required int qIndex}) {
     trueFalseOptionsIndex[qIndex] = index;
-
-    // if (questionIndex >= trueFalseOptionsIndex.length) {
-    //   trueFalseOptionsIndex.add(index);
-    // } else {
-    //   trueFalseOptionsIndex[questionIndex] = index;
-    // }
     emit(ChangeTrueFalseSolIndexIndexState());
   }
 
@@ -259,31 +159,20 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     emit(ChangeMultiOptionsIndexState());
   }
 
-  // Question Data Management
-  int programIdMethod(int id) {
-    programId = id;
-    return programId ?? 0;
-  }
-
-  String updateProgramTitle(String title) {
-    programTitleController.text = title;
-    return programTitle = title;
-  }
-
-  // Question Creation
   void fillQuestionList({
     required int questionIndex,
     required String questionText,
     required String level,
     required String type,
+    required int programId,
   }) {
-    log("Program ID is ${programId ?? 'not set'}");
+    log("Program ID is $programId");
     questions.add(
       Question(
         type: type,
         level: level,
         mark: 10,
-        programId: programId ?? 0,
+        programId: programId,
         ar: QuestionContent(title: questionText),
         en: QuestionContent(title: questionText),
         options: _getQuestionOptions(type: type, qIndex: questionIndex),
@@ -296,8 +185,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     required int qIndex,
   }) {
     return switch (type) {
-      "true_false" => // True/False
-      List.generate(
+      "true_false" => List.generate(
         2,
         (i) => QuestionOption(
           optionStatus: i == trueFalseOptionsIndex[qIndex]
@@ -311,11 +199,10 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
           ),
         ),
       ),
-      "text" => // Text
-      List.generate(
+      "text" => List.generate(
         2,
         (i) => QuestionOption(
-          optionStatus: "incorrect",
+          optionStatus: "correct",
           ar: QuestionContent(title: essayQuestionController[qIndex].text),
           en: QuestionContent(title: essayQuestionController[qIndex].text),
         ),
@@ -349,13 +236,75 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     emit(IncrementStepperInexState());
   }
 
-  void submitQuestions() {
+  Future<void> handleStepperAction(BuildContext context) async {
+    switch (stepperIndex) {
+      case 1:
+        _handleGeneralSpecStep(context);
+        break;
+
+      case 2:
+        await _handleQuestionsStep(context);
+        break;
+
+      default:
+        await _handleAssignUsersStep(context);
+    }
+  }
+
+  void _handleGeneralSpecStep(BuildContext context) {
+    if (generalQuestionSpecificationFormKey.currentState?.validate() ?? false) {
+      incrementStepperIndex();
+    } else {
+      delightfulToast(
+        message: "يرجى استكمال البيانات المطلوبة",
+        context: context,
+      );
+    }
+  }
+
+  Future<void> _handleQuestionsStep(BuildContext context) async {
+    if (!(questionListFormKey.currentState?.validate() ?? false)) return;
+
+    final current = chosenType.length;
+    final target = int.tryParse(numberOfQuestion.text) ?? 0;
+
+    if (current != target) {
+      delightfulToast(
+        message: "يجب أن يتساوى عدد الأسئلة المختارة مع العدد المحدد",
+        context: context,
+      );
+      return;
+    }
+
+    incrementStepperIndex();
+  }
+
+  Future<void> _handleAssignUsersStep(BuildContext context) async {
+    final createNewTestCubit = context.read<CreateNewTestCubit>();
+    if (createNewTestCubit.selectedUsersIds.isEmpty) {
+      delightfulToast(message: "يرجى اختيار أحد الطلاب", context: context);
+      return;
+    }
+    await initPostQuizCycle(
+      context: context,
+      programId: createNewTestCubit.programId,
+    ).then((value) {
+      if (!context.mounted) return;
+      createNewTestCubit.assignUsersToQuiz(
+        context: context,
+        quizId: postQuizWithNewQuestionEntities?.data?.id ?? 0,
+      );
+    });
+  }
+
+  void submitQuestions(int programId) {
     for (int i = 0; i < questionController.length; i++) {
       final currentText = questionController[i].text;
       final currentLevel = difficultyLevel.elementAt(i);
       final currentType = chosenType.elementAt(i);
       if (currentText.isNotEmpty) {
         fillQuestionList(
+          programId: programId,
           questionIndex: i,
           questionText: currentText,
           level: currentLevel.requestValue,
@@ -368,28 +317,17 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
   PostQuizWithNewQuestionEntities? postQuizWithNewQuestionEntities;
   PostQuizWithNewQuestionUsecase postQuizWithNewQuestionUsecase;
 
-  //! في حالة ان عدد الاختيارات كان متغير مش ثابت 4 اختيارات
-  // List<int> multipleChoicesCount = [];
-  // void incrementMultipleChoice(int counter) {
-  //   multipleChoicesCount[counter]++;
-  //   emit(IncrementMultipleChoiceCountState());
-  // }
-
-  // void decrementMultipleChoice(int qIndex) {
-  //   if (multipleChoicesCount[qIndex] > 2) {
-  //     multipleChoicesCount[qIndex]--;
-  //   }
-  //   emit(DecrementMultipleChoiceCountState());
-  // }
-
-  postQuizWithNewQuestion(BuildContext context) async {
+  postQuizWithNewQuestion({
+    required BuildContext context,
+    required int programId,
+  }) async {
     postQuestionLoader = true;
     emit(PostQuizWithNewQuestionLoadingState());
     final quizData = PostQuizWithNewQuestionTojson(
       deadline: deadlineController.text,
       numberOfQuestions: int.parse(numberOfQuestion.text),
       title: titleController.text,
-      programId: programId ?? -1,
+      programId: programId,
       questions: questions,
     );
     final result = await postQuizWithNewQuestionUsecase.call(
@@ -405,7 +343,7 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
         postQuestionLoader = false;
         postQuizWithNewQuestionEntities = success;
         delightfulToast(message: success.message ?? "", context: context);
-        incrementStepperIndex();
+        // incrementStepperIndex();
         emit(PostQuizWithNewQuestionSuccessState());
       },
     );
@@ -415,39 +353,13 @@ class CreateTestFromBeginningCubit extends Cubit<CreatetestfrombeginningState> {
     clearQuestionControllers();
   }
 
-  Future<void> initPostQuizCycle(BuildContext context) async {
-    submitQuestions();
-    await postQuizWithNewQuestion(context);
+  Future<void> initPostQuizCycle({
+    required BuildContext context,
+    required int programId,
+  }) async {
+    submitQuestions(programId);
+    await postQuizWithNewQuestion(context: context, programId: programId);
   }
-
-  // API Operations
-  //! not used
-  // Future<void> postQuestion() async {
-  //   // log("$questions");
-  //   // return;
-  //   postQuestionLoader = true;
-  //   emit(PostQuestionsLoadingState());
-  //   final questionData = QuestionDataToJson(questions: questions);
-  //   final result = await postQuestionUsecase.call(
-  //     parameter: PostQuestionParameters(data: questionData),
-  //   );
-
-  //   result.fold(
-  //     (failure) {
-  //       postQuestionLoader = false;
-  //       emit(PostQuestionsErrorState(errorMessage: failure.message));
-  //     },
-  //     (success) {
-  //       postQuestionLoader = false;
-  //       postQuestionEntities = success;
-  //       emit(PostQuestionsSuccessState());
-  //     },
-  //   );
-  //   questions = [];
-  //   chosenType = [];
-  //   log("Quiz Posted");
-  //   clearQuestionControllers();
-  // }
 
   void clearQuestionControllers() {
     for (var controller in questionController) {

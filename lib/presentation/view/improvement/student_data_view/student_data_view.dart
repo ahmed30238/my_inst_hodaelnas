@@ -24,7 +24,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../domain/entities/get_user_quizzes_entities.dart';
+import '../../../../domain/entities/general_entities/taps_entities/quiz_entities.dart';
 
 class StudentDataView extends StatefulWidget {
   final int programId;
@@ -46,7 +46,7 @@ class _StudentDataViewState extends State<StudentDataView>
   Widget build(BuildContext context) {
     List<Widget> screens = [
       TimeTable(
-        model: HomePageCubit.get(context).model!,
+        model: HomePageCubit.get(context).model,
         scrollController: ScrollController(),
       ),
       StatsArea(
@@ -54,7 +54,7 @@ class _StudentDataViewState extends State<StudentDataView>
         gradientColors: gradientColors,
       ),
       StudentTest(
-        model: GetQuizzesTapsEntity(),
+        model: GeneralQuizzesListEntity(),
       ),
       const StudentDeliveries(),
       const Text("Reports"),

@@ -1,19 +1,20 @@
 import 'dart:developer';
+
 import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/data/models/general_models/session_item_model.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/dummy_data.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/nested_avatar_item.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/upper_lecture_timetable_part.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
 
 class LectureTimeTableContainer extends StatelessWidget {
-  final GetMySessionsSessionsDatumModel? model;
+  final GeneralSessionItemModel? model;
   final VoidCallback? onTap;
 
   const LectureTimeTableContainer({

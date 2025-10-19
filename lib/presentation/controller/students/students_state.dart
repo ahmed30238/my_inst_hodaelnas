@@ -106,7 +106,11 @@ class GetUserSessionsLoadMoreState extends StudentsState {}
 
 class GetMyStudentsLoadingMoreState extends StudentsState {}
 
-class ChangeStudentSearchType extends StudentsState {}
+class ChangeStudentSearchType extends StudentsState {
+  final String type;
+
+  ChangeStudentSearchType({required this.type});
+}
 
 class GetMyStudentsLoadingMoreErrorState extends StudentsState {
   final String errorMessage;

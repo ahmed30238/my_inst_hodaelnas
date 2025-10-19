@@ -2,11 +2,10 @@ import 'dart:developer';
 
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/chat_model/check_chat_tojson.dart';
+import 'package:eazifly/data/models/general_models/session_item_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_tojson.dart';
-import 'package:eazifly/data/models/home/get_my_sessions_model/get_my_sessions_model.dart';
 import 'package:eazifly/domain/entities/change_session_status_entity.dart';
 import 'package:eazifly/domain/entities/check_chat_entity.dart';
-import 'package:eazifly/domain/entities/get_my_sessions.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
 import 'package:eazifly/domain/use_cases/change_session_status_to_ended.dart';
@@ -22,6 +21,8 @@ import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../domain/entities/general_entities/taps_entities/session_list_entities.dart';
+
 class HomePageCubit extends Cubit<HomePageState> {
   HomePageCubit({
     required this.getMySessionsUsecase,
@@ -35,12 +36,12 @@ class HomePageCubit extends Cubit<HomePageState> {
 
   static HomePageCubit get(context) => BlocProvider.of(context);
 
-  GetMySessionsUsecase getMySessionsUsecase;
-  GetMySessionsEntity? model;
+  GetMySessionsUseCase getMySessionsUsecase;
+  GeneralSessionsListEntity? model;
 
   int currentPage = 1;
   final int perPage = 10;
-  List<GetMySessionsSessionsDatumModel> allSessions = [];
+  List<GeneralSessionItemModel> allSessions = [];
   bool hasMoreData = true;
   bool isLoadingMore = false;
 
@@ -94,7 +95,7 @@ class HomePageCubit extends Cubit<HomePageState> {
 
         currentPage++;
 
-        final updatedEntity = GetMySessionsEntity(
+        final updatedEntity = GeneralSessionsListEntity(
           data: allSessions,
           meta: r.meta,
         );

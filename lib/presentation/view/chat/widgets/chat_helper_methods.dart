@@ -1,16 +1,16 @@
 import 'dart:developer';
 
+import 'package:eazifly/data/models/general_models/student_model.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/routes/paths.dart';
 import '../../../../core/theme/colors/main_colors.dart';
-import '../../../../data/models/home/get_my_students_model/get_my_students_model.dart';
 import '../../../controller/home_page/home_page_cubit.dart';
 
 Future<void> handleChatTap(
-  StudentModel? user,
+  GeneralStudentModel? user,
   BuildContext context,
   ChatsCubit cubit,
 ) async {
@@ -21,21 +21,8 @@ Future<void> handleChatTap(
     await homeCubit.checkChat(receiverId: user?.id.toString() ?? "");
     if (homeCubit.checkChatEntity?.data?.id != null) {
       final chatId = homeCubit.checkChatEntity?.data?.id ?? 0;
-      await cubit.getOldChats();
-      // عشان انا معتمد علي ال
-      // old chats
-      // في اني بملا بيانات الطالب والطالب اساسا بيتضاف لل
-      // old chats
-      // بعد ما بعمل
-      // check chats
-      // بالتالي لازم ارجع استدعي
-      // old chats
-      // عشان البيانات تتحدث
       cubit.fillCurrentStudent(chatId);
       log("current user is ${cubit.currentStudent?.name}");
-
-      // await Future.delayed(const Duration(milliseconds: 50));
-
       if (context.mounted) {
         Navigator.pushNamed(
           context,

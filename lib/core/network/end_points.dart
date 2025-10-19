@@ -46,8 +46,28 @@ class EndPoints {
   static String getSessionDetails({required int sessionId}) =>
       "get/session/details/$sessionId";
 
-  static String getProgramUsers({required int programId}) =>
-      "get/program/users/$programId";
+  static String getProgramUsers({
+    required int programId,
+    required int perPage,
+    required int currentPage,
+    String? name,
+    String? phone,
+  }) {
+    String url = "get/program/users/$programId?";
+
+    url += "page=$currentPage&per_page=$perPage";
+
+    if (name != null && name.isNotEmpty) {
+      url += "&name=$name";
+    }
+
+    if (phone != null && phone.isNotEmpty) {
+      url += "&phone=$phone";
+    }
+
+    return url;
+  }
+
   static const postQuizWithNewQuestions = "quiz/store";
 
   static String getOldChats({required String type, required String chatType}) =>

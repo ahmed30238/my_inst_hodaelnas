@@ -1,7 +1,9 @@
 import 'package:eazifly/domain/entities/get_my_students.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-import '../../details/get_user_reports_model.dart';
+import '../../general_models/pagination_model.dart';
+import '../../general_models/program_model.dart';
+import '../../general_models/student_model.dart';
 
 part 'get_my_students_model.g.dart';
 
@@ -26,15 +28,6 @@ class DatumModel extends DatumEntity {
 }
 
 @JsonSerializable(explicitToJson: true)
-class DatumProgramModel extends DatumProgramEntity {
-  DatumProgramModel();
-
-  factory DatumProgramModel.fromJson(Map<String, dynamic> json) => _$DatumProgramModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$DatumProgramModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
 class InstructurModel extends InstructurEntity {
   InstructurModel();
 
@@ -44,28 +37,10 @@ class InstructurModel extends InstructurEntity {
 }
 
 @JsonSerializable(explicitToJson: true)
-class StudentModel extends StudentEntity {
-  StudentModel();
-
-  factory StudentModel.fromJson(Map<String, dynamic> json) => _$StudentModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$StudentModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
 class ProgramElementModel extends ProgramElementEntity {
   ProgramElementModel();
 
   factory ProgramElementModel.fromJson(Map<String, dynamic> json) => _$ProgramElementModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ProgramElementModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class StatusLabelModel extends StatusLabelEntity {
-  StatusLabelModel();
-
-  factory StatusLabelModel.fromJson(Map<String, dynamic> json) => _$StatusLabelModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$StatusLabelModelToJson(this);
 }

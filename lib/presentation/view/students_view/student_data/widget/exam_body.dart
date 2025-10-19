@@ -10,10 +10,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
 
 import '../../../../../core/routes/paths.dart';
-import '../../../../../domain/entities/get_user_quizzes_entities.dart';
+import '../../../../../domain/entities/general_entities/taps_entities/quiz_entities.dart';
 
 class ExamBodyWidget extends StatelessWidget {
-  final GetQuizzesTapsEntity? data;
+  final GeneralQuizzesListEntity? data;
   final double? separatorPadding;
   final ScrollController scrollController;
 

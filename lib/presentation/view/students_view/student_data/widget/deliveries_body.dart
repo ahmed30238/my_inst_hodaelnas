@@ -1,9 +1,11 @@
+import 'package:collection/collection.dart';
 import 'package:eazifly/core/component/custom_animation.dart';
 import 'package:eazifly/core/enums/task_deliver_status.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/domain/entities/general_entities/taps_entities/assignments_entity.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/deliveries_body_widget_trailing.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/custom_list_tile.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/separated_widget.dart';
@@ -12,20 +14,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
 import '../../../../../core/routes/paths.dart';
-import '../../../../../data/models/user/get_student_assignment_model.dart';
-import '../../../../../domain/entities/get_student_assignment_entities.dart';
-import 'package:collection/collection.dart';
-
 import '../../../../controller/test_delivery/tests_and_delivery_cubit.dart';
 
 class DeliveriesBodyWidget extends StatelessWidget {
-  final GetAssignmentsTapsEntity? data;
+  final GeneralAssignmentsListEntity? data;
 
   final double? separatorPadding;
   final int? userId;
   final ScrollController scrollController;
-
-
 
   const DeliveriesBodyWidget({
     super.key,
@@ -69,11 +65,11 @@ class DeliveriesBodyWidget extends StatelessWidget {
         return Column(
           children: [
             CustomListTile(
-              onTap: () =>         Navigator.pushNamed(
+              onTap: () => Navigator.pushNamed(
                 context,
                 RoutePaths.homeworkEvaluationPath,
                 arguments: {
-                  "cubit":  context.read<TestsAndDeliveryCubit>(),
+                  "cubit": context.read<TestsAndDeliveryCubit>(),
                   "assignmentId": data?.data?[index].id ?? 0,
                 },
               ),
@@ -105,9 +101,9 @@ class DeliveriesBodyWidget extends StatelessWidget {
   }
 }
 
-GetAssignmentsTapsStudenAssignment? getStudent(
+GeneralAssignmentStudentAssignmentEntity? getStudent(
   int index,
-  GetAssignmentsTapsEntity? data,
+  GeneralAssignmentsListEntity? data,
   int userId,
 ) {
   return data?.data?[index].studenAssignment?.firstWhereOrNull(
