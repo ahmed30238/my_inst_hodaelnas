@@ -57,7 +57,7 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
             bloc: cubit,
             builder: (context, state) {
               var data = cubit.quizUsersAnswerEntity?.data;
-              if (data == null || data.isEmpty) {
+              if (data?.isEmpty==true) {
                 return Expanded(
                   child: Center(
                     child: Text(
@@ -74,17 +74,17 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
               return Expanded(
                 child: PageView.builder(
                   controller: cubit.pageController,
-                  itemCount: data.length,
+                  itemCount: data?.length,
                   onPageChanged: cubit.changeCurrentStudentIndex,
                   itemBuilder: (context, index) {
-                    var datum = data[index];
+                    var datum = data?[index];
                     return Column(
                       children: [
                         24.ph,
                         StudentDataInQuizAnswerWidget(
-                          stdName: datum.user?.name ?? "",
+                          stdName: datum?.user?.name ?? "",
                           quizTitle: widget.quizTitle,
-                          stdImage: datum.user?.image ?? "",
+                          stdImage: datum?.user?.image ?? "",
                         ),
                         32.ph,
                         Padding(
@@ -109,7 +109,7 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
 
                             final questions =
                                 cubit.getQuizEntities?.data?.questions;
-                            final studentAnswers = datum.answers;
+                            final studentAnswers = datum?.answers;
 
                             if (studentAnswers == null ||
                                 studentAnswers.isEmpty) {

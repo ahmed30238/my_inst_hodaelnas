@@ -9,6 +9,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 class AvatarImage extends StatelessWidget {
   final String? imageUrl;
   final File? imageFile;
+  final String? name; // اسم المستخدم
   final double? width;
   final double? height;
   final double? radius;
@@ -18,11 +19,14 @@ class AvatarImage extends StatelessWidget {
   final Widget? child;
   final String fallbackAssetPath;
   final BoxFit fit;
+  final Color initialBackgroundColor; // لون خلفية الحرف
+  final Color initialTextColor; // لون الحرف
 
   const AvatarImage({
     super.key,
     this.imageUrl,
     this.imageFile,
+    this.name,
     this.width,
     this.height,
     this.radius,
@@ -31,7 +35,9 @@ class AvatarImage extends StatelessWidget {
     this.borderColor = Colors.transparent,
     this.child,
     this.fit = BoxFit.cover,
-    this.fallbackAssetPath = MyImages.persona, // تأكد من وجودها
+    this.fallbackAssetPath = MyImages.persona,
+    this.initialBackgroundColor = const Color(0xFFCCCCCC),
+    this.initialTextColor = Colors.white,
   });
 
   bool _isSvgImage(String path) {
@@ -43,6 +49,30 @@ class AvatarImage extends StatelessWidget {
         path.contains('\\') ||
         path.startsWith('file://') ||
         (Platform.isWindows && path.contains(':'));
+  }
+
+  String _getInitial() {
+    if (name == null || name!.trim().isEmpty) return '';
+    return name!.trim()[0].toUpperCase();
+  }
+
+  Widget _buildInitialWidget() {
+    final initial = _getInitial();
+    if (initial.isEmpty) return _buildFallbackImage();
+
+    return Container(
+      color: initialBackgroundColor,
+      child: Center(
+        child: Text(
+          initial,
+          style: TextStyle(
+            color: initialTextColor,
+            fontSize: (width ?? 48.w) * 0.4, // حجم الخط 40% من عرض الصورة
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildImage() {
@@ -57,13 +87,17 @@ class AvatarImage extends StatelessWidget {
         return Image.file(
           imageFile!,
           fit: fit,
-          errorBuilder: (context, error, stackTrace) => _buildFallbackImage(),
+          errorBuilder: (context, error, stackTrace) => _buildInitialWidget(),
         );
       }
     }
 
-    final url = imageUrl ??
-        "https://ui-avatars.com/api/?name=User&background=cccccc&color=ffffff&size=200";
+    // لو مفيش صورة ولا ملف، اعرض الحرف الأول
+    if (imageUrl == null || imageUrl!.isEmpty) {
+      return _buildInitialWidget();
+    }
+
+    final url = imageUrl!;
 
     // Check if it's an asset path
     if (url.startsWith('assets/') || url.startsWith('asset/')) {
@@ -76,6 +110,7 @@ class AvatarImage extends StatelessWidget {
         return Image.asset(
           url,
           fit: fit,
+          errorBuilder: (context, error, stackTrace) => _buildInitialWidget(),
         );
       }
     }
@@ -92,7 +127,7 @@ class AvatarImage extends StatelessWidget {
         return Image.file(
           file,
           fit: fit,
-          errorBuilder: (context, error, stackTrace) => _buildFallbackImage(),
+          errorBuilder: (context, error, stackTrace) => _buildInitialWidget(),
         );
       }
     }
@@ -103,15 +138,15 @@ class AvatarImage extends StatelessWidget {
         url,
         fit: fit,
         placeholderBuilder: (context) =>
-            const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        const Center(child: CircularProgressIndicator(strokeWidth: 2)),
       );
     } else {
       return CachedNetworkImage(
         imageUrl: url,
         fit: fit,
         placeholder: (context, url) =>
-            const Center(child: CircularProgressIndicator(strokeWidth: 2)),
-        errorWidget: (context, url, error) => _buildFallbackImage(),
+        const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        errorWidget: (context, url, error) => _buildInitialWidget(),
       );
     }
   }

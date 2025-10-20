@@ -13,7 +13,7 @@ class CustomMaterialButton extends StatelessWidget {
   final Color? textColor;
   final double? elevation;
 
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final double? textSize;
 
   const CustomMaterialButton({
@@ -21,7 +21,7 @@ class CustomMaterialButton extends StatelessWidget {
     required this.text,
     this.radius,
     this.borderColor,
-    required this.onPressed,
+    this.onPressed,
     this.elevation,
     this.textSize,
     this.color,

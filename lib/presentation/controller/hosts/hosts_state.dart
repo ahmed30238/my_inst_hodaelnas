@@ -34,3 +34,20 @@ class AddInstructorNewHostsErrorState extends HostsState {
   final String errorMessage;
   AddInstructorNewHostsErrorState({required this.errorMessage});
 }
+class GetPendingLinksSuccessState extends HostsState {}
+
+class GetPendingLinksLoadingState extends HostsState {}
+
+class GetPendingLinksLoadingMoreState extends HostsState {}
+
+class GetPendingLinksLoadingMoreErrorState extends HostsState {
+  final String errorMessage;
+
+  GetPendingLinksLoadingMoreErrorState({required this.errorMessage});
+}
+
+class GetPendingLinksErrorState extends HostsState {
+  final String errorMessage;
+
+  GetPendingLinksErrorState(this.errorMessage);
+}

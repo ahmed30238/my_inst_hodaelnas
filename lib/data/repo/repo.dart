@@ -61,9 +61,11 @@ import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart'
 import 'package:eazifly/domain/entities/get_cancelation_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_instructor_max_gender_age_entities.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
+import 'package:eazifly/domain/entities/get_meeting_url_entity.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
+import 'package:eazifly/domain/entities/get_pending_links_entity.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
@@ -85,6 +87,7 @@ import 'package:eazifly/domain/entities/send_messages_entities.dart';
 import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
 import '../models/games/get_games_model.dart';
+import '../models/home/change_session_status/change_session_status_to_started_model.dart';
 import '../models/hosts/add_instructor_new_host_model.dart';
 import '../models/hosts/show_all_hosts_model.dart';
 import '../models/sessions/add_meeting_session_content_to_json.dart';
@@ -469,8 +472,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GeneralSessionsListModel>>
-  getSessionsUsingProgramId({
+  Future<Either<Failure, GeneralSessionsListModel>> getSessionsUsingProgramId({
     required int programId,
     required int currentPage,
     required int perPage,
@@ -1124,7 +1126,7 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, ChangeSessionStatusModel>>
+  Future<Either<Failure, ChangeSessionStatusToStartedModel>>
   changeSessionStatusToStarted({
     required ChangeSessionStatusToJson data,
   }) async {
@@ -1149,6 +1151,38 @@ class Repository extends BaseRepository {
         programId: programId,
         currentPage: currentPage,
         perPage: perPage,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetMeetingUrlEntity>> getMeetingUrl({
+    required int sessionId,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.getMeetingUrl(
+        sessionId: sessionId,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetPendingLinksEntity>> getPendingLinks({
+    String? status,
+    required int currentPage,
+    required int perPage,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.getPendingLinks(
+        status: status,
+        perPage: perPage,
+        currentPage: currentPage,
       );
       return Right(result);
     } on ServerException catch (e) {

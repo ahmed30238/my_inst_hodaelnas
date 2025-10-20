@@ -97,3 +97,15 @@ class ChangeSessionStatusToEndedErrorState extends HomePageState {
 
   ChangeSessionStatusToEndedErrorState(this.errorMessage);
 }
+
+class GetMeetingUrlSuccessState extends HomePageState {}
+
+class GetMeetingUrlLoadingState extends HomePageState {}
+
+class GetMeetingUrlErrorState extends HomePageState {
+  final String errorMessage;
+
+  GetMeetingUrlErrorState(this.errorMessage);
+}
+
+

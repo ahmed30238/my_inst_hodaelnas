@@ -66,11 +66,10 @@ class SettingsView extends StatelessWidget {
           ),
           24.ph,
           ...List.generate(settingsItemsList(context).length, (index) {
-            
             return InkWell(
               onTap: index == 5
                   ? () {}
-                  : () {
+                  : () async {
                       Navigator.pushNamed(context, settingsScreensPaths[index]);
                     },
               child: Padding(

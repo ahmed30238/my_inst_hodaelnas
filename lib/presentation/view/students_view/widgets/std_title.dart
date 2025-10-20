@@ -27,6 +27,7 @@ class StudentTitle extends StatelessWidget {
             height: 40.h,
             width: 40.w,
             imageUrl: image,
+            name: name,
             radius: 16.r,
           ),
           8.pw,

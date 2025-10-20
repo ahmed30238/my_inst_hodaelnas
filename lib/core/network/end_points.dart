@@ -225,12 +225,28 @@ class EndPoints {
 
   static const showAllHosts = "all/hosts";
 
+  static String getMeetingUrl({required int sessionId}) =>
+      "get/meeting/url/$sessionId";
+
   static const addInstructorNewHosts = "meeting/host/links";
   static const addMeetingSessionContentAfterSession = "session/assign/content";
   static const updateInstructorMaxGenderAge = "update/max/gender/age";
 
   static String getInstructorMaxGenderAge({required int instructorId}) =>
       "get/max/gender/age/$instructorId";
+
+  static String getPendingLinks({
+    String? status,
+    required int perPage,
+    required int currentPage,
+  }) {
+    String url = "pending/links?";
+    url += "page=$currentPage&per_page=$perPage";
+    if (status != null) {
+      url += "&status=$status";
+    }
+    return url;
+  }
 
   static String getGames({
     required int programId,

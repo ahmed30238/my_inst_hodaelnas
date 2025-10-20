@@ -28,7 +28,7 @@ class GetSessionAssignmentsUseCase
 class GetSessionAssignmentsParameters extends PaginationParameters {
   final int sessionId;
 
-  GetSessionAssignmentsParameters({
+  const GetSessionAssignmentsParameters({
     required this.sessionId,
     required super.perPage,
     required super.currentPage,

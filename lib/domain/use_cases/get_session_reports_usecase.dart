@@ -24,7 +24,7 @@ class GetSessionReportsUseCase
 class GetSessionReportsParameters extends PaginationParameters {
   final int sessionId;
 
-  GetSessionReportsParameters({
+  const GetSessionReportsParameters({
     required this.sessionId,
     required super.currentPage,
     required super.perPage,
