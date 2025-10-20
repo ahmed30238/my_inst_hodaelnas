@@ -89,6 +89,7 @@ import 'package:eazifly/data/models/user/feedback_models/make_feedback_read/make
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
 
 import '../../core/no_return_data_model/no_return_data_model.dart';
+import '../models/get_pending_links_model/get_pending_links_model.dart';
 import '../models/home/change_session_status/change_session_status_to_started_model.dart';
 import '../models/hosts/add_instructor_new_host_model.dart';
 import '../models/instructor_max_gender_age/get_instructor_max_gender_age_model.dart';
@@ -96,6 +97,12 @@ import '../models/show_report_questions_model.dart';
 
 abstract class BaseRemoteDataSource {
   Future<LoginModel> login({required LoginToJson data});
+
+  Future<GetPendingLinksModel> getPendingLinks({
+    String? status,
+    required int perPage,
+    required int currentPage,
+  });
 
   Future<GeneralSessionsListModel> getMySessions({
     String? date,
@@ -1965,6 +1972,38 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetMeetingUrlModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetPendingLinksModel> getPendingLinks({
+    String? status,
+    required int currentPage,
+    required int perPage,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getPendingLinks(
+        status: status,
+        perPage: perPage,
+        currentPage: currentPage,
+      ),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetPendingLinksModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(

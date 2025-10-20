@@ -25,6 +25,7 @@ import "package:eazifly/domain/use_cases/get_my_requests_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_sessions_usecase.dart";
 import "package:eazifly/domain/use_cases/get_my_students.dart";
 import "package:eazifly/domain/use_cases/get_old_chats_usecase.dart";
+import "package:eazifly/domain/use_cases/get_pending_links_use_case.dart";
 import "package:eazifly/domain/use_cases/get_program_details_usecase.dart";
 import "package:eazifly/domain/use_cases/get_program_question_usecase.dart";
 import "package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart";
@@ -254,6 +255,9 @@ class ServiceLocator {
     sl.registerLazySingleton(() => GetMeetingUrlUseCase(baseRepository: sl()));
     sl.registerLazySingleton(
       () => ChangeSessionStatusToEndedUseCase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
+      () => GetPendingLinksUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
       () => ChangeSessionStatusToStartedUseCase(baseRepository: sl()),

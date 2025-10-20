@@ -17,8 +17,12 @@ class ExamBodyWidget extends StatelessWidget {
   final double? separatorPadding;
   final ScrollController scrollController;
 
-
-  const ExamBodyWidget({super.key, this.separatorPadding, required this.data, required this.scrollController});
+  const ExamBodyWidget({
+    super.key,
+    this.separatorPadding,
+    required this.data,
+    required this.scrollController,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -48,27 +52,41 @@ class ExamBodyWidget extends StatelessWidget {
       shrinkWrap: true,
       itemCount: data?.data?.length ?? 0,
       itemBuilder: (context, index) {
-        return Column(
-          children: [
-            CustomListTile(
-              onTap: () {
-                Navigator.pushNamed(
-                  context,
-                  RoutePaths.examViewPath,
-                  arguments: {"quizId": data?.data?[index].id},
-                );
-              },
-              iconContainerColor: MainColors.background,
-              title: data?.data?[index].title,
-              subTitle: data?.data?[index].level,
-              trailing: ExamBodyCustomTrailing(
-                statusString: data?.data?[index].level ?? "",
-                isNewStudent: index == 0,
+        final quizItem = data?.data?[index];
+        final int fullMark =
+            quizItem?.questions?.fold<int>(
+              0,
+              (sum, element) => sum + int.parse(element.mark ?? ""),
+            ) ??
+            0;
+        final int studentMark =
+            int.tryParse(quizItem?.userAnswer?.totalMark ?? "") ?? 0;
+        return InkWell(
+          onTap: () {
+            Navigator.pushNamed(
+              context,
+              RoutePaths.examViewPath,
+              arguments: {"quizId": quizItem?.id},
+            );
+          },
+          child: Column(
+            children: [
+              CustomListTile(
+                iconContainerColor: MainColors.background,
+                title: quizItem?.title,
+                subTitle: quizItem?.level,
+                trailing: ExamBodyCustomTrailing(
+                  statusString: quizItem?.level ?? "",
+                  isNewQuiz: quizItem?.userAnswer != null,
+                  fullMark: fullMark.toString(),
+                  studentMark: studentMark.toString(),
+                ),
+                icon: MyImages.drawerSett,
               ),
-              icon: MyImages.drawerSett,
-            ),
-            if (index == (data?.data?.length ?? 0) - 1) SizedBox(height: 16.h),
-          ],
+              if (index == (data?.data?.length ?? 0) - 1)
+                SizedBox(height: 16.h),
+            ],
+          ),
         );
       },
       separatorBuilder: (context, index) =>

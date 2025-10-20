@@ -24,6 +24,8 @@ class CustomAppBar extends AppBar {
   final double? customTitleWidth;
   final bool? isDmView;
 
+  // final PreferredSizeWidget? bottomAppBar;
+
   CustomAppBar({
     required this.mainTitle,
     required this.leadingText,
@@ -40,79 +42,80 @@ class CustomAppBar extends AppBar {
     this.leadingIcon,
     this.customTitleWidth,
     this.isCenterTitle,
+    // super.bottom,
+    super.bottom,
     super.key,
   }) : super(
-          elevation: customElevation,
-          toolbarHeight: 40.h,
-          leadingWidth: leadingCustomWidth ?? 100.w,
-          backgroundColor: MainColors.background,
-          centerTitle: isCenterTitle,
-          title: onTitleTapped != null
-              ? Row(
-                  // mainAxisAlignment: MainAxisAlignment.center,
-                  children: !isDmView!
-                      ? [
-                          GestureDetector(
-                            onTap: onTitleTapped,
-                            child: Text(
-                              mainTitle,
-                              style: MainTextStyle.boldTextStyle(
-                                fontSize: mainTitleFontSize ?? 15,
-                              ),
-                            ),
-                          ),
-                          SvgPicture.asset(
-                            MyImages.arrowDown,
-                            fit: BoxFit.scaleDown,
-                          ),
-                        ]
-                      : [
-                          AvatarImage(
-                            height: 28.h,
-                            width: 28.w,
-                            shape: BoxShape.circle,
-                            imageUrl: dmImageUrl,
-                          ),
-                          8.pw,
-                          Text(
-                            dmTitle ?? "",
-                            style: MainTextStyle.boldTextStyle(
-                              fontSize: mainTitleFontSize ?? 15,
-                            ),
-                          ),
-                        ],
-                )
-              : SizedBox(
-                  width: customTitleWidth,
-                  child: Text(
-                    mainTitle,
-                    overflow: TextOverflow.ellipsis,
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: mainTitleFontSize ?? 15,
-                    ),
-                  ),
-                ),
-          actions: customAction,
-          leading: InkWell(
-            onTap: onLeadinTap,
-            child: customLeading ??
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Icon(
-                        leadingIcon ?? Icons.arrow_back_ios,
-                        size: 15.r,
-                      ),
-                      2.pw,
-                      Text(
-                        leadingText,
-                        style: MainTextStyle.boldTextStyle(fontSize: 12),
-                      ),
-                    ],
-                  ),
-                ),
-          ),
-        );
+         // bottom: bottom,
+         elevation: customElevation,
+         toolbarHeight: 40.h,
+         leadingWidth: leadingCustomWidth ?? 100.w,
+         backgroundColor: MainColors.background,
+         centerTitle: isCenterTitle,
+         title: onTitleTapped != null
+             ? Row(
+                 // mainAxisAlignment: MainAxisAlignment.center,
+                 children: !isDmView!
+                     ? [
+                         GestureDetector(
+                           onTap: onTitleTapped,
+                           child: Text(
+                             mainTitle,
+                             style: MainTextStyle.boldTextStyle(
+                               fontSize: mainTitleFontSize ?? 15,
+                             ),
+                           ),
+                         ),
+                         SvgPicture.asset(
+                           MyImages.arrowDown,
+                           fit: BoxFit.scaleDown,
+                         ),
+                       ]
+                     : [
+                         AvatarImage(
+                           height: 28.h,
+                           width: 28.w,
+                           shape: BoxShape.circle,
+                           imageUrl: dmImageUrl,
+                         ),
+                         8.pw,
+                         Text(
+                           dmTitle ?? "",
+                           style: MainTextStyle.boldTextStyle(
+                             fontSize: mainTitleFontSize ?? 15,
+                           ),
+                         ),
+                       ],
+               )
+             : SizedBox(
+                 width: customTitleWidth,
+                 child: Text(
+                   mainTitle,
+                   overflow: TextOverflow.ellipsis,
+                   style: MainTextStyle.boldTextStyle(
+                     fontSize: mainTitleFontSize ?? 15,
+                   ),
+                 ),
+               ),
+         actions: customAction,
+         leading: InkWell(
+           onTap: onLeadinTap,
+           child:
+               customLeading ??
+               Padding(
+                 padding: EdgeInsets.symmetric(horizontal: 16.w),
+                 child: Row(
+                   crossAxisAlignment: CrossAxisAlignment.center,
+                   children: [
+                     Icon(leadingIcon ?? Icons.arrow_back_ios, size: 15.r),
+                     2.pw,
+                     Text(
+                       leadingText,
+                       style: MainTextStyle.boldTextStyle(fontSize: 12),
+                     ),
+                   ],
+                 ),
+               ),
+         ),
+       );
 }

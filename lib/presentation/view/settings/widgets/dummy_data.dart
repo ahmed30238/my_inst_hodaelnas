@@ -6,7 +6,7 @@ import 'package:flutter/cupertino.dart';
 List<String> settingsScreensPaths = [
   RoutePaths.accountDataPath,
   RoutePaths.workingSchedule,
-  RoutePaths.addNewHosts,
+  RoutePaths.hostsLinkScreen,
   RoutePaths.cancelationRequests,
   RoutePaths.financialTransactionPath,
   RoutePaths.notificationPath,

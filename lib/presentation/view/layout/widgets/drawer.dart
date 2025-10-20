@@ -39,6 +39,7 @@ class CustomDrawer extends StatelessWidget {
                   imageUrl: loginData?.image,
                   fit: BoxFit.cover,
                   width: 32.w,
+                  name: loginData?.name ?? "",
                   height: 32.h,
                   shape: BoxShape.circle,
                 ),
@@ -168,7 +169,7 @@ class CustomDrawer extends StatelessWidget {
             return InkWell(
               onTap: isCurrentRoute
                   ? () {
-                     back(context);
+                      back(context);
                     }
                   : () {
                       Navigator.pushNamed(context, targetRoute);

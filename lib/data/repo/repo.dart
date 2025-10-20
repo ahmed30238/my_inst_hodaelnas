@@ -65,6 +65,7 @@ import 'package:eazifly/domain/entities/get_meeting_url_entity.dart';
 import 'package:eazifly/domain/entities/get_messages_entities.dart';
 import 'package:eazifly/domain/entities/get_my_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
+import 'package:eazifly/domain/entities/get_pending_links_entity.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 import 'package:eazifly/domain/entities/get_program_users_entities.dart';
 import 'package:eazifly/domain/entities/get_quiz_entities.dart';
@@ -1164,6 +1165,24 @@ class Repository extends BaseRepository {
     try {
       final result = await baseRemoteDataSource.getMeetingUrl(
         sessionId: sessionId,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetPendingLinksEntity>> getPendingLinks({
+    String? status,
+    required int currentPage,
+    required int perPage,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.getPendingLinks(
+        status: status,
+        perPage: perPage,
+        currentPage: currentPage,
       );
       return Right(result);
     } on ServerException catch (e) {

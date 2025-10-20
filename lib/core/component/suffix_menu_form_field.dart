@@ -10,10 +10,10 @@ class SuffixMenuFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 17.w),
+        padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: SvgPicture.asset(fit: BoxFit.scaleDown, MyImages.formFieldMenu),
       ),
     );

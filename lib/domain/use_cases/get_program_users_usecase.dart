@@ -30,7 +30,7 @@ class GetProgramUsersParameters extends PaginationParameters {
   final String? phone;
   final String? name;
 
-  GetProgramUsersParameters({
+  const GetProgramUsersParameters({
     required this.programId,
     required super.currentPage,
     required super.perPage,
