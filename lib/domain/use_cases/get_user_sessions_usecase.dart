@@ -29,7 +29,7 @@ class GetUserSessionParameters extends PaginationParameters {
   final int userId;
   final int programId;
 
-  GetUserSessionParameters({
+  const GetUserSessionParameters({
     required this.userId,
     required this.programId,
     required super.perPage,

@@ -1,44 +1,17 @@
-enum StudentStatus {
-  successful,
-  acceptable,
-  failed,
-  newStudent;
+enum StudentStatus { successful, acceptable, failed, newQuiz }
 
-  static StudentStatus fromString(String value) {
-    switch (value.toLowerCase()) {
-      case 'successful':
-      case 'ناجح':
-        return StudentStatus.successful;
-      case 'acceptable':
-      case 'مقبول':
-        return StudentStatus.acceptable;
-      case 'failed':
-      case 'راسب':
-        return StudentStatus.failed;
-      default:
-        return StudentStatus.newStudent;
-    }
-  }
-}
+extension StudentStatusExtension on StudentStatus {
+  String get title => switch (this) {
+    StudentStatus.successful => "ناجح",
+    StudentStatus.acceptable => "مقبول",
+    StudentStatus.failed => "راسب",
+    StudentStatus.newQuiz => "جديد",
+  };
 
-// في ملف extensions/string_extensions.dart أو أي ملف extensions عندك
-extension StudentStatusExtension on String {
-  StudentStatus toStudentStatus() {
-    switch (toLowerCase()) {
-      case 'successful':
-      case 'ناجح':
-        return StudentStatus.successful;
-      case 'acceptable':
-      case 'مقبول':
-        return StudentStatus.acceptable;
-      case 'failed':
-      case 'راسب':
-        return StudentStatus.failed;
-      default:
-        return StudentStatus.newStudent;
-    }
-  }
+  String get requestValue => name;
+
+  String get requestValueSnake => name.replaceAllMapped(
+    RegExp(r'[A-Z]'),
+    (match) => '_${match.group(0)!.toLowerCase()}',
+  );
 }
-// String statusFromBackend = "successful";
-// StudentStatus status = StudentStatus.fromString(statusFromBackend);
-// BtnColors colors = studentStatus(status);

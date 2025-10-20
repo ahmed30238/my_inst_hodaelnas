@@ -7,16 +7,21 @@ import 'package:flutter/material.dart';
 
 class ExamBodyCustomTrailing extends StatelessWidget {
   final String statusString;
-  final bool? isNewStudent;
+  final bool? isNewQuiz;
+  final String studentMark;
+  final String fullMark;
+
   const ExamBodyCustomTrailing({
     super.key,
-    this.isNewStudent = false,
+    this.isNewQuiz = false,
     required this.statusString,
+    required this.studentMark,
+    required this.fullMark,
   });
 
   @override
   Widget build(BuildContext context) {
-    final StudentStatus status = statusString.toStudentStatus();
+    final StudentStatus status = StudentStatus.newQuiz;
 
     return Column(
       children: [
@@ -24,11 +29,10 @@ class ExamBodyCustomTrailing extends StatelessWidget {
           color: studentStatus(status).containerColor,
           textColor: studentStatus(status).textColor,
           text: studentStatus(status).text,
-          onPressed: () {},
         ),
-        !isNewStudent!
+        !isNewQuiz!
             ? Text(
-                "100 / 55",
+                "$fullMark / $studentMark",
                 style: MainTextStyle.boldTextStyle(fontSize: 12),
               )
             : 0.ph,

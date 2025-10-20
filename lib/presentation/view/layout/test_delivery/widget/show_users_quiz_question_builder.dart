@@ -5,20 +5,27 @@ import 'package:eazifly/presentation/view/layout/test_delivery/widget/show_users
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/show_users_true_false_question_widget.dart';
 import 'package:flutter/material.dart';
 
-class QuestionBuilder {
-  static Widget buildQuestionWidget(
-    GetQuizQuestionModel? quizItem, 
-    int index,
-    GetQuizUsersAnswersAnswerModel? studentAnswer,
-  ) {
+class QuestionBuilder extends StatelessWidget {
+  final GetQuizQuestionModel? quizItem;
+  final int index;
+  final GetQuizUsersAnswersAnswerModel? studentAnswer;
+
+  const QuestionBuilder({
+    super.key,
+    this.quizItem,
+    required this.index,
+    this.studentAnswer,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     if (quizItem == null) {
       return const SizedBox.shrink();
     }
-
     final questionNumber = index + 1;
-    final questionType = quizItem.type ?? "";
-    final questionLevel = quizItem.level ?? "";
-    final questionTitle = quizItem.title ?? "";
+    final questionType = quizItem?.type ?? "";
+    final questionLevel = quizItem?.level ?? "";
+    final questionTitle = quizItem?.title ?? "";
 
     switch (questionType) {
       case "text":
@@ -36,7 +43,7 @@ class QuestionBuilder {
           type: questionType,
           level: questionLevel,
           title: questionTitle,
-          options: quizItem.options ?? [],
+          options: quizItem?.options ?? [],
           studentAnswer: studentAnswer,
         );
 
@@ -46,7 +53,7 @@ class QuestionBuilder {
           level: questionLevel,
           type: questionType,
           title: questionTitle,
-          options: quizItem.options ?? [],
+          options: quizItem?.options ?? [],
           studentAnswer: studentAnswer,
         );
     }

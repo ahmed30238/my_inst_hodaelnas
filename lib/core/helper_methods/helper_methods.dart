@@ -162,19 +162,19 @@ BtnColors studentStatus(StudentStatus state) {
       return BtnColors(
         containerColor: MainColors.onSuccess,
         textColor: MainColors.success,
-        text: "ناجح",
+        text: StudentStatus.successful.title,
       );
     case StudentStatus.acceptable:
       return BtnColors(
         textColor: MainColors.primary,
         containerColor: MainColors.surface,
-        text: "مقبول",
+        text: StudentStatus.acceptable.title,
       );
     case StudentStatus.failed:
       return BtnColors(
-        textColor: MainColors.onError,
-        containerColor: MainColors.error,
-        text: "راسب",
+        textColor: MainColors.error,
+        containerColor: MainColors.onError,
+        text: StudentStatus.failed.title,
       );
 
     default:

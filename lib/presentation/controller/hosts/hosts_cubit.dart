@@ -13,22 +13,22 @@ import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../domain/entities/get_pending_links_entity.dart';
 import '../../../domain/entities/show_instructor_profile_entities.dart';
+import '../../../domain/use_cases/get_pending_links_use_case.dart';
 
 class HostsCubit extends Cubit<HostsState> {
   HostsCubit({
     required this.showAllHostsUseCase,
     required this.showInstructorProfileUseCase,
     required this.addInstructorNewHostUseCase,
+    required this.getPendingLinksUseCase,
   }) : super(HostsInitial());
 
-  //! UI Controllers
   final TextEditingController linkController = TextEditingController();
 
-  // تغيير من قائمة إلى متغير واحد للرابط
   String? selectedLink;
 
-  // تغيير من قائمة إلى متغير واحد للـ host ID
   int? selectedHostId;
 
   void addLink() {
@@ -50,15 +50,12 @@ class HostsCubit extends Cubit<HostsState> {
     emit(ClearLinksState());
   }
 
-  // إدارة اختيار الـ host (عنصر واحد فقط)
   void selectHost(int hostId) {
-    // التحقق من صحة الـ host ID
     if (hostId <= 0) {
       emit(AddInstructorNewHostsErrorState(errorMessage: "معرف Host غير صحيح"));
       return;
     }
 
-    // إذا تم اختيار نفس الـ host، قم بإلغاء الاختيار
     if (selectedHostId == hostId) {
       selectedHostId = null;
     } else {
@@ -76,7 +73,6 @@ class HostsCubit extends Cubit<HostsState> {
     return selectedHostId == hostId;
   }
 
-  //! Show All Hosts
   ShowAllHostsEntities? showAllHostsEntities;
   ShowAllHostsUseCase showAllHostsUseCase;
   bool showAllHostsLoader = false;
@@ -100,13 +96,11 @@ class HostsCubit extends Cubit<HostsState> {
     );
   }
 
-  //! Show Instructor Profile
   ShowInstructorProfileEntities? showInstructorProfileEntities;
   ShowInstructorProfileUseCase showInstructorProfileUseCase;
   bool showInstructorProfileLoader = false;
 
   void showInstructorProfile() async {
-    // التحقق من صحة instructor ID
     int? instructorId = _getValidInstructorId();
     if (instructorId == null) {
       emit(
@@ -137,7 +131,6 @@ class HostsCubit extends Cubit<HostsState> {
     );
   }
 
-  //! Add Instructor New Host
   AddInstructorNewHostEntities? addInstructorNewHostEntities;
   AddInstructorNewHostUseCase addInstructorNewHostUseCase;
   bool addInstructorNewHostsLoader = false;
@@ -175,7 +168,6 @@ class HostsCubit extends Cubit<HostsState> {
         addInstructorNewHostsLoader = false;
         addInstructorNewHostEntities = r;
 
-        // تنظيف البيانات بعد النجاح
         _clearAllData();
 
         emit(AddInstructorNewHostsSuccessState());
@@ -183,9 +175,7 @@ class HostsCubit extends Cubit<HostsState> {
     );
   }
 
-  //! Helper Methods للتحقق من صحة البيانات
 
-  /// الحصول على instructor ID صحيح
   int? _getValidInstructorId() {
     if (loginData?.id != null && loginData!.id! > 0) {
       return loginData!.id!;
@@ -193,9 +183,7 @@ class HostsCubit extends Cubit<HostsState> {
     return null;
   }
 
-  /// التحقق من صحة جميع البيانات قبل الإرسال
   String? _validateSubmissionData() {
-    // التحقق من تسجيل الدخول
     if (_getValidInstructorId() == null) {
       return "يرجى تسجيل الدخول أولاً";
     }
@@ -314,6 +302,76 @@ class HostsCubit extends Cubit<HostsState> {
     };
   }
 
+  bool getPendingLinksLoader = false;
+  bool isLoadingMoreLinks = false;
+  bool hasMoreLinks = false;
+  GetPendingLinksUseCase getPendingLinksUseCase;
+  GetPendingLinksEntity? getPendingLinksEntity;
+  int currentLinksPage = 1;
+  static const int perLinksPage = 10;
+
+  Future<void> getPendingList({String? status, bool isLoadMore = false}) async {
+    if (!isLoadMore) {
+      currentLinksPage = 1;
+      getPendingLinksEntity = null;
+      getPendingLinksLoader = true;
+      hasMoreLinks = true;
+      emit(GetPendingLinksLoadingState());
+    } else {
+      if (isLoadingMoreLinks || !hasMoreLinks) return;
+      isLoadingMoreLinks = true;
+      emit(GetPendingLinksLoadingMoreState());
+    }
+
+    final result = await getPendingLinksUseCase.call(
+      parameter: GetPendingLinksParameters(
+        currentPage: currentLinksPage,
+        perPage: perLinksPage,
+        status: status,
+      ),
+    );
+
+    result.fold(
+          (l) {
+        isLoadingMoreLinks = false;
+        if (isLoadMore) {
+          emit(GetPendingLinksLoadingMoreErrorState(errorMessage: l.message));
+        } else {
+          getPendingLinksLoader = false;
+          emit(GetPendingLinksErrorState(l.message));
+        }
+        isLoadingMoreLinks = false;
+        if (isLoadMore) {
+          emit(GetPendingLinksLoadingMoreErrorState(errorMessage: l.message));
+        } else {}
+      },
+          (r) {
+        isLoadingMoreLinks = false;
+
+        if (isLoadMore && getPendingLinksEntity != null) {
+          if (r.data != null) {
+            getPendingLinksEntity!.data!.addAll(r.data!);
+          }
+          if (r.meta != null) {
+            getPendingLinksEntity!.meta = r.meta;
+          }
+        } else {
+          getPendingLinksEntity = r;
+        }
+
+        if (r.meta != null) {
+          hasMoreLinks = currentLinksPage < (r.meta!.lastPage ?? 1);
+        } else {
+          hasMoreLinks = (r.data?.length ?? 0) >= perLinksPage;
+        }
+
+        currentLinksPage++;
+
+        log("students Length: ${getPendingLinksEntity?.data?.length}");
+        emit(GetPendingLinksSuccessState());
+      },
+    );
+  }
   @override
   Future<void> close() {
     linkController.dispose();

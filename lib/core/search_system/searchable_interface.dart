@@ -108,6 +108,6 @@ class _SearchMenuContent<T extends Searchable> extends StatelessWidget {
     searchable.changeSearchType(type);
     searchable.searchController.clear();
     back(context);
-    searchable.executeSearch(context);
+    // searchable.executeSearch(context);
   }
 }

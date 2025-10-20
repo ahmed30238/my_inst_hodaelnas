@@ -3,6 +3,7 @@ import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_games_entity.dart';
+import 'package:equatable/equatable.dart';
 
 class GetGamesUseCase extends BaseUseCase<GetGamesEntity, GetGamesParameters> {
   final BaseRepository baseRepository;
@@ -24,16 +25,22 @@ class GetGamesUseCase extends BaseUseCase<GetGamesEntity, GetGamesParameters> {
 class GetGamesParameters extends PaginationParameters {
   final int programId;
 
-  GetGamesParameters({
+  const GetGamesParameters({
     required this.programId,
     required super.currentPage,
     required super.perPage,
   });
 }
 
-class PaginationParameters {
+class PaginationParameters extends Equatable {
   final int currentPage;
   final int perPage;
 
-  PaginationParameters({required this.currentPage, required this.perPage});
+  const PaginationParameters({
+    required this.currentPage,
+    required this.perPage,
+  });
+
+  @override
+  List<Object?> get props => [currentPage, perPage];
 }

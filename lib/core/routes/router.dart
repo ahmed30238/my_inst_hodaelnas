@@ -24,6 +24,7 @@ import 'package:eazifly/presentation/view/about_app/about_app.dart';
 import 'package:eazifly/presentation/view/account_data/account_data_view.dart';
 import 'package:eazifly/presentation/view/account_data/edit_profile_view/edit_profile_view.dart';
 import 'package:eazifly/presentation/view/add_new_hosts_view/add_new_host.dart';
+import 'package:eazifly/presentation/view/add_new_hosts_view/host_links_screen/host_links_screen.dart';
 import 'package:eazifly/presentation/view/auth/insert_phone_number/insert_phone_number.dart';
 import 'package:eazifly/presentation/view/auth/login/login.dart';
 import 'package:eazifly/presentation/view/cancelation_requests/cancelation_requests.dart';
@@ -94,14 +95,21 @@ class AppRouter {
       case RoutePaths.settingsPath:
         return createRoute(SettingsView(), settings);
       case RoutePaths.addNewHosts:
+        final cubit = settings.arguments as HostsCubit;
+        return createRoute(
+          BlocProvider.value(value: cubit, child: AddNewHost()),
+          settings,
+        );
+      case RoutePaths.hostsLinkScreen:
         return createRoute(
           BlocProvider(
             create: (context) => HostsCubit(
               showAllHostsUseCase: sl(),
               showInstructorProfileUseCase: sl(),
               addInstructorNewHostUseCase: sl(),
+              getPendingLinksUseCase: sl(),
             ),
-            child: AddNewHost(),
+            child: HostsLinksScreen(),
           ),
           settings,
         );

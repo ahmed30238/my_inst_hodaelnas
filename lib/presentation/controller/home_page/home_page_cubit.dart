@@ -197,37 +197,6 @@ class HomePageCubit extends Cubit<HomePageState> {
     getSessions(isLoadMore: false);
   }
 
-  // bool changeSessionStatusLoader = false;
-  // ChangeSessionStatusEntity? changeSessionStatusEntity;
-  // ChangeSessionStatusUsecase changeSessionStatusUsecase;
-
-  // Future<void> changeSessionStatus({
-  //   required int sessionId,
-  //   required String status,
-  // }) async {
-  //   changeSessionStatusLoader = true;
-  //   emit(ChangeSessionStatusLoadingState());
-  //
-  //   final result = await changeSessionStatusUsecase.call(
-  //     parameter: ChangeSessionStatusParameters(
-  //       data: ChangeSessionStatusToJson(sessionId: sessionId, status: status),
-  //     ),
-  //   );
-  //
-  //   result.fold(
-  //     (failure) {
-  //       changeSessionStatusLoader = false;
-  //       emit(ChangeSessionStatusErrorState(failure.message));
-  //     },
-  //     (data) {
-  //       changeSessionStatusLoader = false;
-  //       changeSessionStatusEntity = data;
-  //
-  //       emit(ChangeSessionStatusSuccessState());
-  //     },
-  //   );
-  // }
-
   bool changeSessionStatusToEndedLoader = false;
   ChangeSessionStatusEntity? changeSessionStatusToEndedEntity;
   ChangeSessionStatusToEndedUseCase changeSessionStatusToEndedUseCase;

@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:eazifly/data/models/home/edit/quizzes/get_quiz_model.dart';
 import 'package:eazifly/data/models/quiz/get_quiz_users_answers_model.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/show_users_quiz_question_builder.dart';
@@ -22,16 +23,17 @@ class QuizQuestionsList extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       itemBuilder: (context, questionIndex) {
         final quizItem = questions[questionIndex];
-        // البحث عن إجابة الطالب لهذا السؤال
-        final studentAnswer = studentAnswers?.firstWhere(
-          (answer) => answer.questionId == quizItem.id.toString(),
-          orElse: () => GetQuizUsersAnswersAnswerModel(),
+        final studentAnswer = studentAnswers?.firstWhereOrNull(
+          (answer) {
+            return answer.questionId == quizItem.id.toString();
+          },
         );
-        
-        return QuestionBuilder.buildQuestionWidget(
-          quizItem, 
-          questionIndex, 
-          studentAnswer,
+
+
+        return QuestionBuilder(
+          quizItem: quizItem,
+          index: questionIndex,
+          studentAnswer: studentAnswer,
         );
       },
     );
