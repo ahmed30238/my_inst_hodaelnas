@@ -225,6 +225,9 @@ class EndPoints {
 
   static const showAllHosts = "all/hosts";
 
+  static String getMeetingUrl({required int sessionId}) =>
+      "get/meeting/url/$sessionId";
+
   static const addInstructorNewHosts = "meeting/host/links";
   static const addMeetingSessionContentAfterSession = "session/assign/content";
   static const updateInstructorMaxGenderAge = "update/max/gender/age";

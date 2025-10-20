@@ -13,6 +13,7 @@ import 'package:eazifly/presentation/controller/home_page/home_page_cubit.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/time_table_model.dart';
 import 'package:eazifly/presentation/view/students_view/student_data/widget/dummy_data.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -111,9 +112,7 @@ String formatDateToYearMonthDay(DateTime value) {
 }
 
 String formatDateTimeToYearMonthDayPlusHours(DateTime dateTime) {
-  final dateFormat = DateFormat(
-    'yyyy/MM/dd hh:mm a',
-  );
+  final dateFormat = DateFormat('yyyy/MM/dd hh:mm a');
   return dateFormat.format(dateTime);
 }
 
@@ -253,9 +252,7 @@ Future<void> openUrl(String url, BuildContext context) async {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Could not open the link. Please try again.')),
       );
-      throw Exception(
-        'Failed to launch URL: $e',
-      );
+      throw Exception('Failed to launch URL: $e');
     }
   } else {
     log('Could not launch $url as no application can handle it.');
@@ -269,18 +266,16 @@ Future<void> openUrl(String url, BuildContext context) async {
 
 Future<void> handleJoinSession({
   required BuildContext context,
-  required HomePageCubit cubit,
   required int sessionId,
-  required String? meetingUrl,
   required DateTime? sessionStartTime,
   required int duration,
   required String lectureState,
 }) async {
+  final cubit = context.read<HomePageCubit>();
   if (sessionStartTime == null) {
     delightfulToast(message: "وقت الجلسة غير متوفر", context: context);
     return;
   }
-
   final sessionEndTime = sessionStartTime.add(Duration(minutes: duration));
   final now = DateTime.now();
 
@@ -294,24 +289,27 @@ Future<void> handleJoinSession({
       now.isBefore(sessionEndTime);
 
   if (canJoinSession) {
-    if (meetingUrl != null && meetingUrl.isNotEmpty) {
+    await cubit.getMeetingUrl(sessionId: sessionId, context: context);
+    final String meetingUrl = cubit.getMeetingUrlEntity?.data ?? "";
+    log("Url: $meetingUrl");
+    if (meetingUrl.isNotEmpty) {
       if (lectureState != LectureStatesEnum.started.requestValue) {
         await cubit.changeSessionStatusToStarted(sessionId: sessionId);
-        Future.delayed(const Duration(milliseconds: 150), () {
-          if (!context.mounted) return;
-          openUrl(meetingUrl, context);
-        });
+        if (!context.mounted) return;
+        openUrl(meetingUrl, context);
       } else {
+        if (!context.mounted) return;
         openUrl(meetingUrl, context);
       }
     } else {
+      if (!context.mounted) return;
       delightfulToast(message: "رابط الاجتماع غير متوفر", context: context);
     }
   } else if (now.isBefore(sessionStartTime)) {
+    if (!context.mounted) return;
     delightfulToast(message: "الجلسة لم تبدأ بعد", context: context);
-    log("الجلسة لم تبدأ بعد");
   } else {
+    if (!context.mounted) return;
     delightfulToast(message: "الجلسة انتهت", context: context);
-    log("الجلسة انتهت");
   }
 }
