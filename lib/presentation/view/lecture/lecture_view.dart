@@ -80,7 +80,7 @@ class _LectureViewState extends State<LectureView>
         child: BlocBuilder(
           bloc: cubit,
           builder: (context, state) => cubit.getSessionDetailsLoading
-              ? SizedBox(height: kToolbarHeight.h, child: ShimmerWidget())
+              ? CustomAppBar(mainTitle: '', leadingText: '',)
               : CustomAppBar(
                   mainTitle:
                       cubit.getSessionDetailsEntities?.data?.programTitle ?? "",

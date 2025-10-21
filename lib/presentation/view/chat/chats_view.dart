@@ -5,7 +5,6 @@ import 'package:eazifly/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
-import 'package:eazifly/core/search_system/searchable_interface.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/view/chat/widgets/optimized_tab_bar.dart';
 import 'package:eazifly/presentation/view/chat/widgets/tab_bar_view.dart';

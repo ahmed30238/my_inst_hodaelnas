@@ -29,6 +29,7 @@ import 'package:eazifly/data/models/details/get_cancelation_requests_model.dart'
 import 'package:eazifly/data/models/details/get_program_users_model.dart';
 import 'package:eazifly/data/models/details/get_request_to_cancel_session_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
+import 'package:eazifly/data/models/games/get_games_categories_model.dart';
 import 'package:eazifly/data/models/games/get_games_model.dart';
 import 'package:eazifly/data/models/general_models/taps_models/assignments_model.dart';
 import 'package:eazifly/data/models/general_models/taps_models/feedbacks_model.dart';
@@ -381,6 +382,11 @@ abstract class BaseRemoteDataSource {
     required int perPage,
     required int currentPage,
     required int programId,
+  });
+
+  Future<GetGamesCategoriesModel> getGamesCategories({
+    required int perPage,
+    required int currentPage,
   });
 }
 
@@ -2004,6 +2010,36 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetPendingLinksModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetGamesCategoriesModel> getGamesCategories({
+    required int perPage,
+    required int currentPage,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getGamesCategories(
+        perPage: perPage,
+        currentPage: currentPage,
+      ),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetGamesCategoriesModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(

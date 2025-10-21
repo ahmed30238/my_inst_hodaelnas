@@ -41,13 +41,18 @@ List<Widget> tabsView({
           getSessionContentUsingSessionIdEntity,
     ),
     GamesBody(
+      getGamesEntity: cubit.getGamesEntity,
       scrollController: cubit.gamesScrollController,
-      getGamesEntity: getGamesEntity,
-      availableTitles: cubit.availableTitles,
-      selectedTitle: cubit.selectedTitle,
+      availableCategories: cubit.availableCategories,
+      selectedCategory: cubit.selectedCategory,
+      onCategorySelected: (category) {
+        cubit.selectCategory(category);
+      },
+      onClearFilter: () {
+        cubit.clearFilter();
+      },
       filteredGames: cubit.filteredGames,
-      onTitleSelected: (title) => cubit.selectTitle(title),
-      onClearFilter: () => cubit.clearFilter(),
+      isLoadingMore: cubit.isLoadingMoreGames,
     ),
     TimeTable(
       model: getSessionsUsingProgramIdEntities,

@@ -11,32 +11,31 @@ import '../../../../data/models/games/get_games_model.dart';
 class GamesBody extends StatelessWidget {
   final GetGamesEntity? getGamesEntity;
   final ScrollController scrollController;
-  final List<String> availableTitles;
-  final String? selectedTitle;
-  final Function(String?) onTitleSelected;
+  final List<GamesModel> availableCategories; // ✅ Changed from List<String>
+  final GamesModel? selectedCategory; // ✅ Changed from String?
+  final Function(GamesModel?) onCategorySelected; // ✅ Changed parameter type
   final Function() onClearFilter;
   final List<GamesDatumModel> filteredGames;
+  final bool isLoadingMore; // ✅ Added for loading more indicator
 
   const GamesBody({
     super.key,
     this.getGamesEntity,
     required this.scrollController,
-    required this.availableTitles,
-    this.selectedTitle,
-    required this.onTitleSelected,
+    required this.availableCategories,
+    this.selectedCategory,
+    required this.onCategorySelected,
     required this.onClearFilter,
     required this.filteredGames,
+    this.isLoadingMore = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // ✅ الفلتر ثابت أعلى الصفحة
         _buildFilterSection(),
         10.ph,
-
-        // ✅ باقي الصفحة تسكرول فقط
         Expanded(
           child: filteredGames.isEmpty
               ? _buildEmptyState()
@@ -44,28 +43,19 @@ class GamesBody extends StatelessWidget {
             controller: scrollController,
             physics: const BouncingScrollPhysics(),
             padding: EdgeInsets.symmetric(horizontal: 16.w),
-            itemCount: filteredGames.length,
+            itemCount: filteredGames.length + (isLoadingMore ? 1 : 0),
             itemBuilder: (context, index) {
+              // Loading indicator at the end
+              if (index == filteredGames.length) {
+                return _buildLoadingMoreIndicator();
+              }
+
               final item = filteredGames[index];
               return Padding(
                 padding: EdgeInsets.only(
                   bottom: index == filteredGames.length - 1 ? 0 : 20.h,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      item.title ?? "",
-                      style: MainTextStyle.boldTextStyle(
-                        fontSize: 16,
-                        color: MainColors.onSecondary,
-                      ),
-                    ),
-                    10.ph,
-                    if (item.iframeUrl != null)
-                      HtmlIframeWidget(iframeUrl: item.iframeUrl!),
-                  ],
-                ),
+                child: _buildGameCard(item),
               );
             },
           ),
@@ -81,19 +71,34 @@ class GamesBody extends StatelessWidget {
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
+          // "الكل" Chip
           _buildFilterChip(
             label: 'الكل',
-            isSelected: selectedTitle == null,
+            count: getGamesEntity?.data?.length ?? 0,
+            isSelected: selectedCategory == null,
             onTap: onClearFilter,
           ),
           10.pw,
-          ...availableTitles.map((title) {
+
+          // Categories Chips
+          ...availableCategories.map((category) {
+            // Calculate games count for this category
+            int gamesCount = _getCategoryGamesCount(category);
+
             return Padding(
               padding: EdgeInsets.only(left: 10.w),
               child: _buildFilterChip(
-                label: title,
-                isSelected: selectedTitle == title,
-                onTap: () => onTitleSelected(title),
+                label: category.title ?? 'بدون عنوان',
+                count: gamesCount,
+                isSelected: selectedCategory?.id == category.id,
+                onTap: () {
+                  // Toggle: if already selected, clear filter
+                  if (selectedCategory?.id == category.id) {
+                    onClearFilter();
+                  } else {
+                    onCategorySelected(category);
+                  }
+                },
               ),
             );
           }),
@@ -104,6 +109,7 @@ class GamesBody extends StatelessWidget {
 
   Widget _buildFilterChip({
     required String label,
+    required int count,
     required bool isSelected,
     required VoidCallback onTap,
   }) {
@@ -130,13 +136,82 @@ class GamesBody extends StatelessWidget {
               : null,
         ),
         child: Center(
-          child: Text(
-            label,
-            style: MainTextStyle.mediumTextStyle(
-              fontSize: 14,
-              color: isSelected ? Colors.white : MainColors.onSecondary,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                label,
+                style: MainTextStyle.mediumTextStyle(
+                  fontSize: 14,
+                  color: isSelected ? Colors.white : MainColors.onSecondary,
+                ),
+              ),
+              4.pw,
+              Text(
+                '($count)',
+                style: MainTextStyle.regularTextStyle(
+                  fontSize: 12,
+                  color: isSelected
+                      ? Colors.white.withValues(alpha: 0.8)
+                      : MainColors.onSecondary.withValues(alpha: 0.6),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGameCard(GamesDatumModel game) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Game Title
+        Text(
+          game.title ?? "",
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 16,
+            color: MainColors.onSecondary,
+          ),
+        ),
+
+        // Category Badge (optional)
+        if (game.category != null && selectedCategory == null) ...[
+          6.ph,
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+            decoration: BoxDecoration(
+              color: MainColors.primary.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12.r),
+              border: Border.all(
+                color: MainColors.primary.withValues(alpha: 0.3),
+                width: 1.w,
+              ),
+            ),
+            child: Text(
+              game.category!.title ?? 'بدون تصنيف',
+              style: MainTextStyle.regularTextStyle(
+                fontSize: 12,
+                color: MainColors.primary,
+              ),
             ),
           ),
+        ],
+
+        10.ph,
+        if (game.iframeUrl != null)
+          HtmlIframeWidget(iframeUrl: game.iframeUrl!),
+      ],
+    );
+  }
+
+  Widget _buildLoadingMoreIndicator() {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 20.h),
+        child: CircularProgressIndicator(
+          valueColor: AlwaysStoppedAnimation<Color>(MainColors.primary),
         ),
       ),
     );
@@ -154,7 +229,9 @@ class GamesBody extends StatelessWidget {
           ),
           20.ph,
           Text(
-            'لا توجد ألعاب متاحة',
+            selectedCategory == null
+                ? 'لا توجد ألعاب متاحة'
+                : 'لا توجد ألعاب في هذا التصنيف',
             style: MainTextStyle.mediumTextStyle(
               fontSize: 18,
               color: MainColors.onSecondary.withValues(alpha: 0.6),
@@ -162,14 +239,43 @@ class GamesBody extends StatelessWidget {
           ),
           10.ph,
           Text(
-            'جرب اختيار فلتر آخر',
+            selectedCategory == null
+                ? 'لم يتم إضافة أي ألعاب بعد'
+                : 'جرب اختيار تصنيف آخر',
             style: MainTextStyle.regularTextStyle(
               fontSize: 14,
               color: MainColors.onSecondary.withValues(alpha: 0.4),
             ),
           ),
+          if (selectedCategory != null) ...[
+            20.ph,
+            ElevatedButton.icon(
+              onPressed: onClearFilter,
+              icon: Icon(Icons.clear_all, size: 18.r),
+              label: Text('عرض كل الألعاب'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: MainColors.primary,
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.symmetric(
+                  horizontal: 24.w,
+                  vertical: 12.h,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(25.r),
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );
+  }
+
+  int _getCategoryGamesCount(GamesModel category) {
+    if (getGamesEntity?.data == null) return 0;
+
+    return getGamesEntity!.data!.where((game) {
+      return game.category?.id == category.id;
+    }).length;
   }
 }
