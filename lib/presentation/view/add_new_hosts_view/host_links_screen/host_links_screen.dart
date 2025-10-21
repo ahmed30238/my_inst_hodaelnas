@@ -128,6 +128,7 @@ class _HostsLinksScreenState extends State<HostsLinksScreen>
             ),
             child: TabBar(
               isScrollable: false,
+              physics: NeverScrollableScrollPhysics(),
               controller: _tabController,
               indicatorColor: MainColors.primary,
               indicatorWeight: 3.h,
@@ -152,7 +153,7 @@ class _HostsLinksScreenState extends State<HostsLinksScreen>
         leadingText: lang.back,
       ),
       body: TabBarView(
-        physics: BouncingScrollPhysics(),
+        physics: NeverScrollableScrollPhysics(),
         controller: _tabController,
         children: [
           _buildLinksList('pending', _pendingScrollController),

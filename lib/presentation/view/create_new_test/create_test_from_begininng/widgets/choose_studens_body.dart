@@ -2,15 +2,16 @@ import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/search_system/searchable_interface.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/create_test_from_begininng/createtestfrombeginning_cubit.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/checked_box_list_tile_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../../core/component/suffix_menu_form_field.dart';
 import '../../../../../core/enums/search_by_enum.dart';
+import '../../../../../core/search_system/search_config.dart';
 import '../../../../controller/create_new_test/create_new_test_cubit.dart';
 import '../../../../controller/create_new_test/create_new_test_state.dart';
 import '../../../improvement/widget/choose_teacher_program_bottom_sheet.dart';

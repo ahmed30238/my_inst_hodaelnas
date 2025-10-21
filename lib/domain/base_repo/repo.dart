@@ -38,6 +38,7 @@ import 'package:eazifly/domain/entities/get_availability_entities.dart';
 import 'package:eazifly/domain/entities/get_assigned_payment_methods_entity.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_cancelation_requests_entities.dart';
+import 'package:eazifly/domain/entities/get_games_categories.dart';
 import 'package:eazifly/domain/entities/get_games_entity.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
 import 'package:eazifly/domain/entities/get_available_payment_method_entities.dart';
@@ -401,6 +402,11 @@ abstract class BaseRepository {
 
   Future<Either<Failure, GetGamesEntity>> getGames({
     required int programId,
+    required int perPage,
+    required int currentPage,
+  });
+
+  Future<Either<Failure, GetGamesCategoriesEntity>> getGamesCategories({
     required int perPage,
     required int currentPage,
   });
