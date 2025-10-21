@@ -9,6 +9,7 @@ import 'package:eazifly/data/models/sessions/add_meeting_session_content_to_json
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/general_entities/taps_entities/report_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
+import 'package:eazifly/domain/entities/get_games_categories.dart';
 import 'package:eazifly/domain/entities/get_games_entity.dart';
 import 'package:eazifly/domain/entities/get_session_content_using_session_id_entity.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
@@ -16,6 +17,7 @@ import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/use_cases/add_meeting_session_content_after_session.dart';
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
+import 'package:eazifly/domain/use_cases/get_games_categories_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_games_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_assignmets_usecase.dart';
@@ -48,6 +50,7 @@ class LectureCubit extends Cubit<LectureState> {
     required this.getSessionContentUsingSessionIdUseCase,
     required this.addMeetingSessionContentAfterSessionUseCase,
     required this.getGamesUseCase,
+    required this.getGamesCategoriesUseCase,
   }) : super(LectureInitial());
 
   static LectureCubit get(context) => BlocProvider.of(context);
@@ -74,7 +77,6 @@ class LectureCubit extends Cubit<LectureState> {
     "ملاحظات",
   ];
 
-  // Initialize TabController
   void initController({required TickerProvider vsync, required int sessionId}) {
     controller = TabController(length: tabs.length, vsync: vsync)
       ..addListener(() {
@@ -91,6 +93,7 @@ class LectureCubit extends Cubit<LectureState> {
             initSessionContentScrollController(sessionId: sessionId);
             break;
           case 1:
+            getGamesCategories();
             getGames(programId: programId);
             initGamesScrollController();
             break;
@@ -122,6 +125,7 @@ class LectureCubit extends Cubit<LectureState> {
   @override
   Future<void> close() {
     controller?.dispose();
+    _gamesCategoriesScrollController.dispose();
     _gamesScrollController.dispose();
     _sessionContentScrollController.dispose();
     _sessionsScrollController.dispose();
@@ -306,9 +310,9 @@ class LectureCubit extends Cubit<LectureState> {
       },
       (r) {
         log(
-          "📦 API Response - Current: ${r.meta?.currentPage}, Last: ${r.meta?.lastPage}",
+          "📦 Games API Response - Current: ${r.meta?.currentPage}, Last: ${r.meta?.lastPage}",
         );
-        log("📦 Data count: ${r.data?.length}");
+        log("📦 Games count: ${r.data?.length}");
 
         isLoadingMoreGames = false;
 
@@ -336,7 +340,6 @@ class LectureCubit extends Cubit<LectureState> {
         }
 
         getGamesLoader = false;
-        filterGames();
         emit(GetGamesSuccessState());
       },
     );
@@ -349,55 +352,263 @@ class LectureCubit extends Cubit<LectureState> {
   }
 
   // ============================================
-  // Filtering Games Logic:
+  //  Games Categories (API مستقل)
+  // ============================================
+  GetGamesCategoriesEntity? getGamesCategoriesEntity;
+  GetGamesCategoriesUseCase getGamesCategoriesUseCase;
+  bool getGamesCategoriesLoader = false;
+  bool isLoadingMoreGamesCategories = false;
+  bool hasMoreGamesCategories = false;
+  int currentGamesCategoriesPage = 1;
+  static const perGamesCategoriesPage = 10;
+
+  final ScrollController _gamesCategoriesScrollController = ScrollController();
+
+  ScrollController get gamesCategoriesScrollController =>
+      _gamesCategoriesScrollController;
+  bool isGamesCategoriesScrollControllerInitiated = false;
+
+  void initGamesCategoriesScrollController() {
+    if (isGamesCategoriesScrollControllerInitiated) return;
+
+    _gamesCategoriesScrollController.addListener(() {
+      if (_gamesCategoriesScrollController.position.pixels >=
+          _gamesCategoriesScrollController.position.maxScrollExtent * .9) {
+        loadMoreGamesCategories();
+      }
+    });
+
+    isGamesCategoriesScrollControllerInitiated = true;
+  }
+
+  Future<void> getGamesCategories({bool isLoadMore = false}) async {
+    if (!isLoadMore) {
+      currentGamesCategoriesPage = 1;
+      getGamesCategoriesLoader = true;
+      hasMoreGamesCategories = true;
+      getGamesCategoriesEntity = null;
+      emit(GetGamesCategoriesLoadingState());
+    } else {
+      if (isLoadingMoreGamesCategories || !hasMoreGamesCategories) return;
+      isLoadingMoreGamesCategories = true;
+      emit(GetGamesCategoriesLoadingMoreState());
+    }
+
+    final res = await getGamesCategoriesUseCase.call(
+      parameter: PaginationParameters(
+        currentPage: currentGamesCategoriesPage,
+        perPage: perGamesCategoriesPage,
+      ),
+    );
+
+    res.fold(
+      (l) {
+        isLoadingMoreGamesCategories = false;
+        if (isLoadMore) {
+          emit(
+            GetGamesCategoriesLoadingMoreErrorState(errorMessage: l.message),
+          );
+        } else {
+          getGamesCategoriesLoader = false;
+          emit(GetGamesCategoriesErrorState(errorMessage: l.message));
+        }
+      },
+      (r) {
+        log(
+          "📦 Categories API Response - Current: ${r.meta?.currentPage}, Last: ${r.meta?.lastPage}",
+        );
+        log("📦 Categories count: ${r.data?.length}");
+
+        isLoadingMoreGamesCategories = false;
+
+        if (isLoadMore && getGamesCategoriesEntity != null) {
+          if (r.data != null) {
+            getGamesCategoriesEntity!.data!.addAll(r.data!);
+          }
+          if (r.meta != null) {
+            getGamesCategoriesEntity!.meta = r.meta;
+          }
+        } else {
+          getGamesCategoriesEntity = r;
+        }
+
+        if (r.meta != null) {
+          int apiCurrentPage =
+              r.meta!.currentPage ?? currentGamesCategoriesPage;
+          int apiLastPage = r.meta!.lastPage ?? 1;
+
+          currentGamesCategoriesPage = apiCurrentPage + 1;
+
+          hasMoreGamesCategories = apiCurrentPage < apiLastPage;
+        } else {
+          hasMoreGamesCategories =
+              (r.data?.length ?? 0) >= perGamesCategoriesPage;
+          currentGamesCategoriesPage++;
+        }
+
+        getGamesCategoriesLoader = false;
+
+        // بناء قائمة الـ categories بعد جلبها
+        buildCategoriesList();
+
+        emit(GetGamesCategoriesSuccessState());
+      },
+    );
+  }
+
+  void loadMoreGamesCategories() {
+    if (hasMoreGamesCategories && !isLoadingMoreGamesCategories) {
+      getGamesCategories(isLoadMore: true);
+    }
+  }
+
+  // ============================================
+  // Filtering Games Logic
   // ============================================
 
-  Map<String, List<GamesDatumModel>> gamesMap = {};
-  List<String> availableTitles = [];
-  String? selectedTitle; // null يعني "الكل"
+  // قائمة الـ categories المتاحة (من الـ API المستقل)
+  List<GamesModel> availableCategories = [];
 
-  void filterGames() {
-    if (getGamesEntity?.data == null) return;
+  // الـ category المختار حالياً
+  GamesModel? selectedCategory;
 
-    gamesMap.clear();
-    availableTitles.clear();
-
-    for (var game in getGamesEntity!.data!) {
-      String title = game.category?.title ?? "بدون عنوان";
-
-      if (gamesMap.containsKey(title)) {
-        gamesMap[title]!.add(game);
-      } else {
-        gamesMap[title] = [game];
-        availableTitles.add(title);
-      }
+  /// بناء قائمة الـ categories من الـ API
+  void buildCategoriesList() {
+    if (getGamesCategoriesEntity?.data == null) {
+      availableCategories = [];
+      return;
     }
 
-    availableTitles.sort();
+    // نسخ الـ categories من الـ entity
+    availableCategories = List.from(getGamesCategoriesEntity!.data!);
 
-    emit(GamesFilteredState());
+    // ترتيب الـ categories حسب العنوان
+    availableCategories.sort((a, b) {
+      String titleA = a.title ?? "";
+      String titleB = b.title ?? "";
+      return titleA.compareTo(titleB);
+    });
+
+    log("📋 Available categories: ${availableCategories.length}");
+    for (var cat in availableCategories) {
+      log("   - ${cat.title} (ID: ${cat.id})");
+    }
   }
 
+  /// الألعاب المفلترة حسب الـ category المختار
   List<GamesDatumModel> get filteredGames {
-    if (selectedTitle == null) {
-      return getGamesEntity?.data ?? [];
-    } else {
-      return gamesMap[selectedTitle] ?? [];
+    if (getGamesEntity?.data == null) return [];
+
+    // لو مفيش category مختار، ارجع كل الألعاب
+    if (selectedCategory == null) {
+      return getGamesEntity!.data!;
     }
+
+    // فلتر الألعاب اللي تنتمي للـ category المختار
+    // كل لعبة عندها category object جواها
+    return getGamesEntity!.data!.where((game) {
+      if (game.category == null) return false;
+      return game.category!.id == selectedCategory!.id;
+    }).toList();
   }
 
-  // دالة لتغيير الـ title المختار
-  void selectTitle(String? title) {
-    selectedTitle = title;
+  /// عدد الألعاب المفلترة
+  int get filteredGamesCount => filteredGames.length;
+
+  /// اختيار category معين
+  void selectCategory(GamesModel? category) {
+    selectedCategory = category;
+
+    log(
+      "🎯 Selected category: ${category?.title ?? 'All'} (ID: ${category?.id})",
+    );
+    log("🎮 Filtered games count: $filteredGamesCount");
+
+    // الرجوع لأول الليستة
     if (_gamesScrollController.hasClients) {
       _gamesScrollController.jumpTo(0);
     }
-    emit(TitleSelectedState());
+
+    emit(CategorySelectedState());
   }
 
+  /// مسح الفلتر وعرض كل الألعاب
   void clearFilter() {
-    selectedTitle = null;
-    emit(TitleSelectedState());
+    selectedCategory = null;
+
+    log("🎯 Filter cleared - showing all games");
+
+    if (_gamesScrollController.hasClients) {
+      _gamesScrollController.jumpTo(0);
+    }
+
+    emit(CategorySelectedState());
+  }
+
+  /// التحقق من وجود ألعاب في category معين
+  bool hasCategoryGames(GamesModel category) {
+    if (getGamesEntity?.data == null) return false;
+
+    return getGamesEntity!.data!.any((game) {
+      return game.category?.id == category.id;
+    });
+  }
+
+  /// الحصول على عدد الألعاب في category معين
+  int getCategoryGamesCount(GamesModel category) {
+    if (getGamesEntity?.data == null) return 0;
+
+    return getGamesEntity!.data!.where((game) {
+      return game.category?.id == category.id;
+    }).length;
+  }
+
+  // ============================================
+  // Helper Methods
+  // ============================================
+
+  /// جلب كل البيانات مرة واحدة (للاستخدام عند فتح الصفحة)
+  Future<void> initializeGamesScreen({required int programId}) async {
+    log("🚀 Initializing games screen...");
+
+    // 1. جلب الـ categories أولاً
+    await getGamesCategories();
+
+    // 2. ثم جلب الألعاب
+    await getGames(programId: programId);
+
+    log("✅ Games screen initialized");
+  }
+
+  /// إعادة تحميل كل البيانات
+  Future<void> refreshAllData({required int programId}) async {
+    log("🔄 Refreshing all data...");
+
+    selectedCategory = null;
+
+    await Future.wait([getGamesCategories(), getGames(programId: programId)]);
+
+    log("✅ Data refreshed");
+  }
+
+  /// البحث عن category بالـ ID
+  GamesModel? getCategoryById(int categoryId) {
+    try {
+      return availableCategories.firstWhere((cat) => cat.id == categoryId);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /// البحث عن category بالعنوان
+  GamesModel? getCategoryByTitle(String title) {
+    try {
+      return availableCategories.firstWhere(
+        (cat) => cat.title?.toLowerCase() == title.toLowerCase(),
+      );
+    } catch (e) {
+      return null;
+    }
   }
 
   // ============================================

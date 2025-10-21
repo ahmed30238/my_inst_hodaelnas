@@ -177,3 +177,23 @@ class GetSessionReportsErrorState extends LectureState {
 
   GetSessionReportsErrorState({required this.errorMessage});
 }
+
+class GetGamesCategoriesLoadingMoreState extends LectureState {}
+
+class GetGamesCategoriesLoadingState extends LectureState {}
+
+class GetGamesCategoriesSuccessState extends LectureState {}
+
+class GetGamesCategoriesErrorState extends LectureState {
+  final String errorMessage;
+
+  GetGamesCategoriesErrorState({required this.errorMessage});
+}
+
+class GetGamesCategoriesLoadingMoreErrorState extends LectureState {
+  final String errorMessage;
+
+  GetGamesCategoriesLoadingMoreErrorState({required this.errorMessage});
+}
+
+class CategorySelectedState extends LectureState {}

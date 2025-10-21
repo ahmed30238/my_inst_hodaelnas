@@ -75,6 +75,7 @@ import "package:get_it/get_it.dart";
 import "../../domain/use_cases/add_meeting_session_content_after_session.dart";
 import "../../domain/use_cases/change_session_status_to_ended.dart";
 import "../../domain/use_cases/change_session_status_to_missed.dart";
+import "../../domain/use_cases/get_games_categories_usecase.dart";
 import "../../domain/use_cases/get_games_usecase.dart";
 import "../../domain/use_cases/get_instructor_max_age_usecase.dart";
 import "../../domain/use_cases/get_meeting_url_usecase.dart";
@@ -250,6 +251,9 @@ class ServiceLocator {
       () => GetQuizUsersAnswerUsecase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
+      () => GetGamesCategoriesUseCase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
       () => ChangeSessionStatusToMissedUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(() => GetMeetingUrlUseCase(baseRepository: sl()));
@@ -293,6 +297,7 @@ class ServiceLocator {
         addMeetingSessionContentAfterSessionUseCase: sl(),
         getSessionContentUsingSessionIdUseCase: sl(),
         getGamesUseCase: sl(),
+        getGamesCategoriesUseCase: sl(),
       ),
     );
     sl.registerLazySingleton(

@@ -9,7 +9,6 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/routes/paths.dart';
-import 'package:eazifly/core/search_system/searchable_interface.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/domain/entities/general_entities/student_entities.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
@@ -24,6 +23,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../core/search_system/search_config.dart';
 import '../../../data/models/home/get_my_students_model/get_my_students_model.dart';
 
 class StudentsView extends StatefulWidget {

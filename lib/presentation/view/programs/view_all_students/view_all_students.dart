@@ -16,7 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/enums/search_by_enum.dart';
-import '../../../../core/search_system/searchable_interface.dart';
+import '../../../../core/search_system/search_config.dart';
 import '../../../controller/create_new_test/create_new_test_cubit.dart';
 
 class ViewAllStudents extends StatefulWidget {
