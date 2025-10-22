@@ -50,7 +50,7 @@ class SearchMenuContent<T extends Searchable> extends StatelessWidget {
     return ListTile(
       leading: Icon(searchType.icon, color: isSelected ? primaryColor : null),
       title: Text(
-        searchType.title,
+        searchType.localizedTitle(context),
         style: config.optionStyle ?? MainTextStyle.boldTextStyle(fontSize: 14),
       ),
       trailing: isSelected ? Icon(Icons.check, color: primaryColor) : null,
