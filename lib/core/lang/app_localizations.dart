@@ -1153,6 +1153,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Student Preferences'**
   String get studentPreferences;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phone;
 }
 
 class _AppLocalizationsDelegate

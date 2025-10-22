@@ -28,5 +28,3 @@ extension LocalizationExtensions on BuildContext {
     );
   }
 }
-
-
