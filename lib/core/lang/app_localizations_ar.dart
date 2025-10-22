@@ -538,4 +538,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studentPreferences => 'تفضيلات الطلاب';
+
+  @override
+  String get name => 'الاسم';
+
+  @override
+  String get phone => 'رقم الهاتف';
 }

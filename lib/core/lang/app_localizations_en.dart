@@ -540,4 +540,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studentPreferences => 'Student Preferences';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get phone => 'Phone';
 }
