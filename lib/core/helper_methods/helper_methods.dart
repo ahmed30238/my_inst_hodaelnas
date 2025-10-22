@@ -285,7 +285,7 @@ Future<void> handleJoinSession({
   log("Duration: $duration minutes");
 
   bool canJoinSession =
-      now.isAfter(sessionStartTime.add(Duration(minutes: -3))) &&
+      now.isAfter(sessionStartTime.subtract(Duration(minutes: 3))) &&
       now.isBefore(sessionEndTime);
 
   if (canJoinSession) {

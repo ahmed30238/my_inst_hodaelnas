@@ -231,6 +231,7 @@ class EndPoints {
   static const addInstructorNewHosts = "meeting/host/links";
   static const addMeetingSessionContentAfterSession = "session/assign/content";
   static const updateInstructorMaxGenderAge = "update/max/gender/age";
+  static const rateMeetingSession = "rate/meeting/session";
 
   static String getInstructorMaxGenderAge({required int instructorId}) =>
       "get/max/gender/age/$instructorId";

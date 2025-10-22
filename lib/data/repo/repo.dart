@@ -42,6 +42,7 @@ import 'package:eazifly/data/models/quiz/qustion/post_qusetion.dart';
 import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_folder/correct_user_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/assignment/update_assignment.dart';
+import 'package:eazifly/data/models/sessions/rate_meeting_session/rate_meting_session_to_json.dart';
 import 'package:eazifly/data/models/sessions/reports/get_report_questions_model.dart';
 import 'package:eazifly/data/models/sessions/reports/post_report_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
@@ -87,6 +88,7 @@ import 'package:eazifly/domain/entities/send_messages_entities.dart';
 import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
 import 'package:eazifly/domain/entities/update_question_entities.dart';
 
+import '../../core/no_return_data_model/no_return_data_model.dart';
 import '../models/games/get_games_categories_model.dart';
 import '../models/games/get_games_model.dart';
 import '../models/home/change_session_status/change_session_status_to_started_model.dart';
@@ -1202,6 +1204,18 @@ class Repository extends BaseRepository {
         perPage: perPage,
         currentPage: currentPage,
       );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, NoReturnDataModel>> rateMeetingSession({
+    required RateMeetingSessionToJson data,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.rateMeetingSession(data: data);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
