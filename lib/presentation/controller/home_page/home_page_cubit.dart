@@ -49,7 +49,7 @@ class HomePageCubit extends Cubit<HomePageState> {
   bool hasMoreData = true;
   bool isLoadingMore = false;
 
-  void getSessions({bool isLoadMore = false}) async {
+  Future<void> getSessions({bool isLoadMore = false}) async {
     if (!isLoadMore) {
       emit(GetSessionsLoadingState());
       currentPage = 1;

@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
-
+import 'dart:io' show Platform;
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/router.dart';
@@ -12,6 +12,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:timezone/data/latest.dart' as tz_data;
+import 'package:timezone/timezone.dart' as tz;
+import 'package:permission_handler/permission_handler.dart';
 
 class NotificationConstants {
   static const String highImportanceChannelId = 'high_importance_channel';
@@ -37,6 +40,36 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await NotificationService.instance.showNotification(message);
 }
 
+Future<bool> requestExactAlarmPermission() async {
+  if (Platform.isAndroid) {
+    // Android 12 (API 31) وأعلى
+    final status = await Permission.scheduleExactAlarm.status;
+
+    if (status.isDenied) {
+      log('⚠️ Exact alarm permission denied, requesting...');
+      final result = await Permission.scheduleExactAlarm.request();
+
+      if (result.isGranted) {
+        log('✅ Exact alarm permission granted');
+        return true;
+      } else if (result.isPermanentlyDenied) {
+        log('❌ Exact alarm permission permanently denied');
+        // وجه اليوزر للإعدادات
+        await openAppSettings();
+        return false;
+      } else {
+        log('❌ Exact alarm permission denied');
+        return false;
+      }
+    } else if (status.isGranted) {
+      log('✅ Exact alarm permission already granted');
+      return true;
+    }
+  }
+
+  return true; // iOS مش محتاج exact alarm permission
+}
+
 class NotificationService {
   NotificationService._();
 
@@ -54,6 +87,7 @@ class NotificationService {
   }
 
   ChatsCubit? _chatsCubit;
+
   Future<void> initializeFirebase() async {
     if (Firebase.apps.isEmpty) {
       await Firebase.initializeApp(
@@ -74,16 +108,19 @@ class NotificationService {
     return token;
   }
 
-  /// Main initialization method
   Future<void> initialize() async {
+    // Initialize timezone data
+    tz_data.initializeTimeZones();
+    tz.setLocalLocation(tz.getLocation('Africa/Cairo'));
+
     await initializeFirebase();
 
-    // ✅ الحل: تسجيل الـ handler مرة واحدة بس
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
     final permissionSettings = await _requestNotificationPermission();
 
     if (_areNotificationsEnabled(permissionSettings)) {
+      await requestExactAlarmPermission();
       await _setupMessageHandlers();
       await getFcmToken();
     } else {
@@ -168,25 +205,36 @@ class NotificationService {
     }
   }
 
-  // Private helper methods
-
   Future<void> _saveFcmTokenToStorage(String? token) async {
     await GetStorage().write(StorageEnum.fcmToken.name, token);
   }
 
   Future<void> _createAndroidNotificationChannel() async {
-    const channel = AndroidNotificationChannel(
+    // الـ channel الأصلي للـ Firebase
+    const mainChannel = AndroidNotificationChannel(
       NotificationConstants.highImportanceChannelId,
       NotificationConstants.highImportanceChannelName,
       description: NotificationConstants.highImportanceChannelDescription,
       importance: Importance.high,
     );
 
-    await _localNotifications
+    // channel جديد للـ sessions
+    const sessionsChannel = AndroidNotificationChannel(
+      'sessions_channel',
+      'Session Notifications',
+      description: 'تنبيهات مواعيد السيشنز',
+      importance: Importance.max,
+      playSound: true,
+      enableVibration: true,
+    );
+
+    final plugin = _localNotifications
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
-        >()
-        ?.createNotificationChannel(channel);
+        >();
+
+    await plugin?.createNotificationChannel(mainChannel);
+    await plugin?.createNotificationChannel(sessionsChannel);
   }
 
   Future<void> _initializeLocalNotifications() async {
@@ -228,15 +276,22 @@ class NotificationService {
   }
 
   NotificationDetails _buildNotificationDetails() {
-    return const NotificationDetails(
+    return NotificationDetails(
+      // امسح const من هنا
       android: AndroidNotificationDetails(
         NotificationConstants.highImportanceChannelId,
         NotificationConstants.highImportanceChannelName,
         channelDescription:
             NotificationConstants.highImportanceChannelDescription,
-        importance: Importance.high,
+        importance: Importance.max,
+        // غير من high لـ max
         priority: Priority.high,
         icon: NotificationConstants.androidIcon,
+        playSound: true,
+        // ضيف صوت
+        enableVibration: true,
+        // ضيف اهتزاز
+        channelShowBadge: true,
       ),
       iOS: DarwinNotificationDetails(
         presentAlert: true,
@@ -322,7 +377,6 @@ class NotificationService {
     }
   }
 
-
   Future<void> _handleInitialMessage() async {
     final initialMessage = await _messaging.getInitialMessage();
     if (initialMessage != null) {
@@ -385,12 +439,14 @@ class NotificationService {
       });
     }
   }
+
   void _onNotificationTapped(NotificationResponse details) {
     log("Notification tapped with payload: ${details.payload}");
     if (details.payload != null) {
       try {
         final Map<String, dynamic> data = jsonDecode(details.payload!);
-        if (data[NotificationConstants.typeKey] == NotificationConstants.chatNotificationType) {
+        if (data[NotificationConstants.typeKey] ==
+            NotificationConstants.chatNotificationType) {
           final String chatId = data[NotificationConstants.chatIdKey];
           log("Chat notification tapped with chatId: $chatId");
           if (navKey.currentState != null && _chatsCubit != null) {
@@ -401,7 +457,9 @@ class NotificationService {
               arguments: {"chatId": chatId},
             );
           } else {
-            log("Cannot navigate: navKey or ChatsCubit not ready, storing notification");
+            log(
+              "Cannot navigate: navKey or ChatsCubit not ready, storing notification",
+            );
             _pendingNotification = RemoteMessage(data: data);
             checkPendingNotifications();
           }
@@ -410,5 +468,103 @@ class NotificationService {
         log("Error processing notification payload: $e");
       }
     }
+  }
+
+  /// Schedule a notification for a session 30 minutes before it starts
+  Future<void> scheduleSessionNotification({
+    required int sessionId,
+    required DateTime sessionTime,
+    required String sessionTitle,
+    String? sessionDescription,
+  }) async {
+    final notificationTime = sessionTime.subtract(Duration(minutes: 53));
+    final now = DateTime.now();
+
+    log('🔔 Attempting to schedule notification:');
+    log('   Session: $sessionTitle');
+    log('   Session time: $sessionTime');
+    log('   Notification time: $notificationTime');
+    log('   Current time: $now');
+
+    if (notificationTime.isBefore(now)) {
+      log('⏭️ Notification time has passed, skipping');
+      return;
+    }
+
+    if (!_isFlutterLocalNotificationsInitialized) {
+      await setupFlutterNotifications();
+    }
+
+    try {
+      // استخدم notification details خاصة للـ scheduled notifications
+      final notificationDetails = NotificationDetails(
+        android: AndroidNotificationDetails(
+          'sessions_channel', // استخدم channel ID مختلف للسيشنز
+          'Session Notifications',
+          channelDescription: 'تنبيهات مواعيد السيشنز',
+          importance: Importance.max,
+          priority: Priority.high,
+          icon: NotificationConstants.androidIcon,
+          playSound: true,
+          enableVibration: true,
+          channelShowBadge: true,
+        ),
+        iOS: DarwinNotificationDetails(
+          presentAlert: true,
+          presentBadge: true,
+          presentSound: true,
+        ),
+      );
+
+      await _localNotifications.zonedSchedule(
+        sessionId,
+        '🎓 عندك سيشن قريب!',
+        'سيشن "$sessionTitle" هيبدأ بعد نص ساعة',
+        tz.TZDateTime.from(notificationTime, tz.local),
+        notificationDetails,
+
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      );
+
+      log('✅ Notification scheduled successfully for: $notificationTime');
+    } catch (e) {
+      log('❌ Error scheduling notification: $e');
+      rethrow;
+    }
+  }
+
+  Future<void> scheduleMultipleSessionNotifications(
+    List<Map<String, dynamic>> sessions,
+  ) async {
+    for (var session in sessions) {
+      await scheduleSessionNotification(
+        sessionId: session['id'] as int,
+        sessionTime: session['start_time'] as DateTime,
+        sessionTitle: session['title'] as String,
+        sessionDescription: session['description'] as String?,
+      );
+    }
+  }
+
+  Future<void> cancelSessionNotification(int sessionId) async {
+    try {
+      await _localNotifications.cancel(sessionId);
+      log('Cancelled notification for session ID: $sessionId');
+    } catch (e) {
+      log('Error cancelling session notification: $e');
+    }
+  }
+
+  Future<void> cancelAllSessionNotifications() async {
+    try {
+      await _localNotifications.cancelAll();
+      log('Cancelled all scheduled notifications');
+    } catch (e) {
+      log('Error cancelling all notifications: $e');
+    }
+  }
+
+  Future<List<PendingNotificationRequest>> getPendingNotifications() async {
+    return await _localNotifications.pendingNotificationRequests();
   }
 }

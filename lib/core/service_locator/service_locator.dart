@@ -80,6 +80,7 @@ import "../../domain/use_cases/get_games_usecase.dart";
 import "../../domain/use_cases/get_instructor_max_age_usecase.dart";
 import "../../domain/use_cases/get_meeting_url_usecase.dart";
 import "../../domain/use_cases/get_session_content_using_session_id_usecase.dart";
+import "../../domain/use_cases/rate_meeting_session_use_case.dart";
 import "../../domain/use_cases/show_report_question_usecase.dart";
 import "../../domain/use_cases/update_instructor_max_gender_usecase.dart";
 import "../../presentation/controller/lecture/lecture_cubit.dart";
@@ -245,6 +246,9 @@ class ServiceLocator {
       () => UpdateInstructorMaxGenderAgeUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
+      () => RateMeetingSessionUseCase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
       () => GetCancelationRequestsUsecase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
@@ -298,6 +302,7 @@ class ServiceLocator {
         getSessionContentUsingSessionIdUseCase: sl(),
         getGamesUseCase: sl(),
         getGamesCategoriesUseCase: sl(),
+        rateMeetingSessionUseCase: sl(),
       ),
     );
     sl.registerLazySingleton(
