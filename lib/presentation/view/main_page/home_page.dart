@@ -18,6 +18,7 @@ import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.d
 import 'package:eazifly/presentation/view/main_page/widgets/dummy_data.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -41,10 +42,11 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> handleScheduleNotification() async {
     try {
+      var cubit = HomePageCubit.get(context);
       await NotificationService.instance.cancelAllSessionNotifications();
       log('🗑️ Cleared old notifications');
 
-      final sessionsToSchedule = HomePageCubit.get(context).allSessions
+      final sessionsToSchedule = cubit.allSessions
           .where(
             (s) =>
                 s.sessionDatetime != null &&
@@ -99,22 +101,19 @@ class _HomePageState extends State<HomePage> {
     loginData = LoginDataModel.fromJson(
       jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
     );
-
     HomePageCubit.get(context).getSessions().then((value) async {
-      log("valu is $isInitializedPendingNotification");
       if (!isInitializedPendingNotification) {
         await handleScheduleNotification();
         isInitializedPendingNotification = true;
       }
 
-      final pending =
-      await NotificationService.instance.getPendingNotifications();
+      final pending = await NotificationService.instance
+          .getPendingNotifications();
       log('📋 Total pending notifications: ${pending.length}');
     });
 
     _scrollController.addListener(_onScroll);
   }
-
 
   @override
   void dispose() {

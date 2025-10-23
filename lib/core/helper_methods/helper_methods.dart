@@ -289,21 +289,18 @@ Future<void> handleJoinSession({
       now.isBefore(sessionEndTime);
 
   if (canJoinSession) {
-    await cubit.getMeetingUrl(sessionId: sessionId, context: context);
-    final String meetingUrl = cubit.getMeetingUrlEntity?.data ?? "";
-    log("Url: $meetingUrl");
-    if (meetingUrl.isNotEmpty) {
-      if (lectureState != LectureStatesEnum.started.requestValue) {
-        await cubit.changeSessionStatusToStarted(sessionId: sessionId);
-        if (!context.mounted) return;
-        openUrl(meetingUrl, context);
-      } else {
-        if (!context.mounted) return;
-        openUrl(meetingUrl, context);
-      }
-    } else {
+    if (lectureState != LectureStatesEnum.started.requestValue) {
+      await cubit.changeSessionStatusToStarted(sessionId: sessionId);
       if (!context.mounted) return;
-      delightfulToast(message: "رابط الاجتماع غير متوفر", context: context);
+      await cubit.getMeetingUrl(sessionId: sessionId, context: context);
+      final String meetingUrl = cubit.getMeetingUrlEntity?.data ?? "";
+      if (!context.mounted) return;
+      openUrl(meetingUrl, context);
+    } else {
+      await cubit.getMeetingUrl(sessionId: sessionId, context: context);
+      final String meetingUrl = cubit.getMeetingUrlEntity?.data ?? "";
+      if (!context.mounted) return;
+      openUrl(meetingUrl, context);
     }
   } else if (now.isBefore(sessionStartTime)) {
     if (!context.mounted) return;

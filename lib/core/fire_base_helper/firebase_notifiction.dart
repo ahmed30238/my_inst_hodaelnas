@@ -205,25 +205,36 @@ class NotificationService {
     }
   }
 
-  // Private helper methods
-
   Future<void> _saveFcmTokenToStorage(String? token) async {
     await GetStorage().write(StorageEnum.fcmToken.name, token);
   }
 
   Future<void> _createAndroidNotificationChannel() async {
-    const channel = AndroidNotificationChannel(
+    // الـ channel الأصلي للـ Firebase
+    const mainChannel = AndroidNotificationChannel(
       NotificationConstants.highImportanceChannelId,
       NotificationConstants.highImportanceChannelName,
       description: NotificationConstants.highImportanceChannelDescription,
       importance: Importance.high,
     );
 
-    await _localNotifications
+    // channel جديد للـ sessions
+    const sessionsChannel = AndroidNotificationChannel(
+      'sessions_channel',
+      'Session Notifications',
+      description: 'تنبيهات مواعيد السيشنز',
+      importance: Importance.max,
+      playSound: true,
+      enableVibration: true,
+    );
+
+    final plugin = _localNotifications
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
-        >()
-        ?.createNotificationChannel(channel);
+        >();
+
+    await plugin?.createNotificationChannel(mainChannel);
+    await plugin?.createNotificationChannel(sessionsChannel);
   }
 
   Future<void> _initializeLocalNotifications() async {
@@ -265,15 +276,22 @@ class NotificationService {
   }
 
   NotificationDetails _buildNotificationDetails() {
-    return const NotificationDetails(
+    return NotificationDetails(
+      // امسح const من هنا
       android: AndroidNotificationDetails(
         NotificationConstants.highImportanceChannelId,
         NotificationConstants.highImportanceChannelName,
         channelDescription:
             NotificationConstants.highImportanceChannelDescription,
-        importance: Importance.high,
+        importance: Importance.max,
+        // غير من high لـ max
         priority: Priority.high,
         icon: NotificationConstants.androidIcon,
+        playSound: true,
+        // ضيف صوت
+        enableVibration: true,
+        // ضيف اهتزاز
+        channelShowBadge: true,
       ),
       iOS: DarwinNotificationDetails(
         presentAlert: true,
@@ -459,10 +477,17 @@ class NotificationService {
     required String sessionTitle,
     String? sessionDescription,
   }) async {
-    final notificationTime = sessionTime.subtract(Duration(minutes: 30));
+    final notificationTime = sessionTime.subtract(Duration(minutes: 53));
+    final now = DateTime.now();
 
-    if (notificationTime.isBefore(DateTime.now())) {
-      log('Session notification time has passed for session: $sessionTitle');
+    log('🔔 Attempting to schedule notification:');
+    log('   Session: $sessionTitle');
+    log('   Session time: $sessionTime');
+    log('   Notification time: $notificationTime');
+    log('   Current time: $now');
+
+    if (notificationTime.isBefore(now)) {
+      log('⏭️ Notification time has passed, skipping');
       return;
     }
 
@@ -471,20 +496,40 @@ class NotificationService {
     }
 
     try {
+      // استخدم notification details خاصة للـ scheduled notifications
+      final notificationDetails = NotificationDetails(
+        android: AndroidNotificationDetails(
+          'sessions_channel', // استخدم channel ID مختلف للسيشنز
+          'Session Notifications',
+          channelDescription: 'تنبيهات مواعيد السيشنز',
+          importance: Importance.max,
+          priority: Priority.high,
+          icon: NotificationConstants.androidIcon,
+          playSound: true,
+          enableVibration: true,
+          channelShowBadge: true,
+        ),
+        iOS: DarwinNotificationDetails(
+          presentAlert: true,
+          presentBadge: true,
+          presentSound: true,
+        ),
+      );
+
       await _localNotifications.zonedSchedule(
         sessionId,
         '🎓 عندك سيشن قريب!',
         'سيشن "$sessionTitle" هيبدأ بعد نص ساعة',
         tz.TZDateTime.from(notificationTime, tz.local),
-        _buildNotificationDetails(),
+        notificationDetails,
+
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       );
 
-      log(
-        'Scheduled notification for session: $sessionTitle at $notificationTime',
-      );
+      log('✅ Notification scheduled successfully for: $notificationTime');
     } catch (e) {
-      log('Error scheduling session notification: $e');
+      log('❌ Error scheduling notification: $e');
+      rethrow;
     }
   }
 
