@@ -90,6 +90,7 @@ import '../../data/models/auth/login_tojson.dart';
 import '../../data/models/hosts/add_instructor_new_host_tojson.dart';
 import '../../data/models/instructor_max_gender_age/update_instructor_max_gender_age_to_json.dart';
 import '../../data/models/sessions/add_meeting_session_content_to_json.dart';
+import '../../data/models/sessions/rate_meeting_session/rate_meting_session_to_json.dart';
 import '../entities/change_session_status_to_started_entity.dart';
 import '../entities/show_report_questions_entity.dart';
 
@@ -419,5 +420,9 @@ abstract class BaseRepository {
     String? status,
     required int currentPage,
     required int perPage,
+  });
+
+  Future<Either<Failure, NoReturnDataEntity>> rateMeetingSession({
+    required RateMeetingSessionToJson data,
   });
 }

@@ -18,12 +18,15 @@ import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.d
 import 'package:eazifly/presentation/view/main_page/widgets/dummy_data.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:lottie/lottie.dart';
+
+import '../../../core/fire_base_helper/firebase_notifiction.dart';
 
 LoginDataModel? loginData;
 
@@ -37,15 +40,79 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final ScrollController _scrollController = ScrollController();
 
+  Future<void> handleScheduleNotification() async {
+    try {
+      var cubit = HomePageCubit.get(context);
+      await NotificationService.instance.cancelAllSessionNotifications();
+      log('🗑️ Cleared old notifications');
+
+      final sessionsToSchedule = cubit.allSessions
+          .where(
+            (s) =>
+                s.sessionDatetime != null &&
+                s.sessionDatetime!.isAfter(DateTime.now()),
+          )
+          .map((s) {
+            String description = '';
+            if (s.instructor != null) {
+              description += 'المدرس: ${s.instructor}\n';
+            }
+            if (s.day != null) {
+              description += 'اليوم: ${s.day}\n';
+            }
+            if (s.sessionTime != null && s.sessionTimeTo != null) {
+              description += 'الوقت: ${s.sessionTime} - ${s.sessionTimeTo}';
+            }
+
+            return {
+              'id': s.id ?? 0,
+              'start_time': s.sessionDatetime!,
+              'title': s.programTitle ?? 'Session',
+              'description': description.trim(),
+            };
+          })
+          .toList();
+
+      if (sessionsToSchedule.isEmpty) {
+        log('⚠️ No upcoming sessions to schedule');
+        return;
+      }
+
+      await NotificationService.instance.scheduleMultipleSessionNotifications(
+        sessionsToSchedule,
+      );
+
+      log('✅ Scheduled ${sessionsToSchedule.length} session notifications');
+
+      if (sessionsToSchedule.isNotEmpty) {
+        final first = sessionsToSchedule.first;
+        log('First scheduled: ${first['title']} at ${first['start_time']}');
+      }
+    } catch (e) {
+      log('❌ Error scheduling notifications: $e');
+    }
+  }
+
+  bool isInitializedPendingNotification = false;
+
   @override
   void initState() {
+    super.initState();
     loginData = LoginDataModel.fromJson(
       jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
     );
-    HomePageCubit.get(context).getSessions();
+    HomePageCubit.get(context).getSessions().then((value) async {
+      if (!isInitializedPendingNotification) {
+        await handleScheduleNotification();
+        isInitializedPendingNotification = true;
+      }
+
+      final pending = await NotificationService.instance
+          .getPendingNotifications();
+      log('📋 Total pending notifications: ${pending.length}');
+    });
 
     _scrollController.addListener(_onScroll);
-    super.initState();
   }
 
   @override
@@ -101,7 +168,10 @@ class _HomePageState extends State<HomePage> {
                 (index) => InkWell(
                   onTap: () {
                     if (index == 0 && sessionId == null) {
-                      delightfulToast(message: "ليس لديك محاضرات اليوم", context: context);
+                      delightfulToast(
+                        message: "ليس لديك محاضرات اليوم",
+                        context: context,
+                      );
                     }
                     Navigator.pushNamed(
                       arguments: index == 0 ? sessionId : null,
