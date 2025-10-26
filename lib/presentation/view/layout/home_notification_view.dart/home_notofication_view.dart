@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -8,7 +10,6 @@ import 'package:eazifly/presentation/view/layout/home_notification_view.dart/wid
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
 
 class HomeNotificationView extends StatefulWidget {
   const HomeNotificationView({super.key});
@@ -18,17 +19,22 @@ class HomeNotificationView extends StatefulWidget {
 }
 
 class _HomeNotificationViewState extends State<HomeNotificationView> {
+  late final HomeNotificationCubit cubit;
+
   @override
   void initState() {
+    cubit = HomeNotificationCubit.get(context);
+
     super.initState();
-    HomeNotificationCubit.get(context).fetchNotifications(isInitial: true);
-    HomeNotificationCubit.get(context).scrollControllerMethod();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      cubit.fetchNotifications(isInitial: true);
+      cubit.scrollControllerMethod();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     var lang = context.loc!;
-    var cubit = HomeNotificationCubit.get(context);
     return Scaffold(
       appBar: CustomAppBar(
         isCenterTitle: true,
@@ -39,23 +45,15 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
       body: BlocBuilder(
         bloc: cubit,
         builder: (context, state) {
+          log("${cubit.getNotificationsLoader}");
           if (cubit.getNotificationsLoader) {
-            // Show full screen loader for initial load
             return const NotificationShimmerList();
           }
 
           if (state is NotificationError && cubit.notifications.isEmpty) {
-            // Show error UI when there's an error and no notifications
-            return ErrorWidget(
-              // ignore: unnecessary_type_check
-              lang.unknownError,
-              // onRetry: () => cubit.fetchNotifications(
-              //   isInitial: true,
-              // ),
-            );
+            return Center(child: Text(lang.unknownError));
           }
 
-          // Handle empty state
           if (cubit.notifications.isEmpty) {
             return _buildEmptyState();
           }
@@ -66,20 +64,21 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
             physics: const BouncingScrollPhysics(),
             itemBuilder: (context, index) {
               if (index >= cubit.notifications.length) {
-                // Show loader at the bottom when loading more
                 if (state is NotificationLoadingMore) {
                   return Padding(
                     padding: EdgeInsets.symmetric(vertical: 16.h),
                     child: const Center(child: CircularProgressIndicator()),
                   );
                 } else {
-                  return const SizedBox.shrink(); // Hide when not loading
+                  return const SizedBox.shrink();
                 }
               }
 
               final notificationItem = cubit.notifications[index];
               final createdAt = notificationItem.createdAt ?? DateTime.now();
-              final formatted = formatDateTime(createdAt);
+              final formatted = formatDateTimeToYearMonthDayPlusHours(
+                createdAt,
+              );
               return HomeNotificationItem(
                 index: index,
                 isRead: cubit.isRead[index],
@@ -122,30 +121,8 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
             style: TextStyle(fontSize: 14.sp, color: Colors.grey[500]),
             textAlign: TextAlign.center,
           ),
-          SizedBox(height: 30.h),
-          ElevatedButton(
-            onPressed: () {
-              HomeNotificationCubit.get(
-                context,
-              ).fetchNotifications(isInitial: true);
-            },
-            style: ElevatedButton.styleFrom(
-              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-            ),
-            child: Text(lang.refresh, style: TextStyle(fontSize: 16.sp)),
-          ),
         ],
       ),
     );
   }
-}
-
-String formatDateTime(DateTime dateTime) {
-  final dateFormat = DateFormat(
-    'yyyy/MM/dd hh:mm a',
-  ); // مثال: 2025/05/25 03:45 PM
-  return dateFormat.format(dateTime);
 }

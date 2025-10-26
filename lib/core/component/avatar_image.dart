@@ -6,10 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../presentation/view/main_page/home_page.dart';
+
 class AvatarImage extends StatelessWidget {
   final String? imageUrl;
   final File? imageFile;
-  final String? name; // اسم المستخدم
+  final String? name;
   final double? width;
   final double? height;
   final double? radius;
@@ -19,8 +21,8 @@ class AvatarImage extends StatelessWidget {
   final Widget? child;
   final String fallbackAssetPath;
   final BoxFit fit;
-  final Color initialBackgroundColor; // لون خلفية الحرف
-  final Color initialTextColor; // لون الحرف
+  final Color initialBackgroundColor;
+  final Color initialTextColor;
 
   const AvatarImage({
     super.key,
@@ -52,7 +54,9 @@ class AvatarImage extends StatelessWidget {
   }
 
   String _getInitial() {
-    if (name == null || name!.trim().isEmpty) return '';
+    if (name == null || name!.trim().isEmpty) {
+      return loginData?.name?.trim()[0].toUpperCase() ?? "";
+    }
     return name!.trim()[0].toUpperCase();
   }
 
@@ -67,7 +71,7 @@ class AvatarImage extends StatelessWidget {
           initial,
           style: TextStyle(
             color: initialTextColor,
-            fontSize: (width ?? 48.w) * 0.4, // حجم الخط 40% من عرض الصورة
+            fontSize: (width ?? 48.w) * 0.4,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -76,13 +80,9 @@ class AvatarImage extends StatelessWidget {
   }
 
   Widget _buildImage() {
-    // إعطاء الأولوية للملف المحلي إذا كان متاحاً
     if (imageFile != null) {
       if (_isSvgImage(imageFile!.path)) {
-        return SvgPicture.file(
-          imageFile!,
-          fit: fit,
-        );
+        return SvgPicture.file(imageFile!, fit: fit);
       } else {
         return Image.file(
           imageFile!,
@@ -102,10 +102,7 @@ class AvatarImage extends StatelessWidget {
     // Check if it's an asset path
     if (url.startsWith('assets/') || url.startsWith('asset/')) {
       if (_isSvgImage(url)) {
-        return SvgPicture.asset(
-          url,
-          fit: fit,
-        );
+        return SvgPicture.asset(url, fit: fit);
       } else {
         return Image.asset(
           url,
@@ -119,10 +116,7 @@ class AvatarImage extends StatelessWidget {
     if (_isFilePath(url)) {
       final file = File(url);
       if (_isSvgImage(url)) {
-        return SvgPicture.file(
-          file,
-          fit: fit,
-        );
+        return SvgPicture.file(file, fit: fit);
       } else {
         return Image.file(
           file,
@@ -138,14 +132,14 @@ class AvatarImage extends StatelessWidget {
         url,
         fit: fit,
         placeholderBuilder: (context) =>
-        const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+            const Center(child: CircularProgressIndicator(strokeWidth: 2)),
       );
     } else {
       return CachedNetworkImage(
         imageUrl: url,
         fit: fit,
         placeholder: (context, url) =>
-        const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+            const Center(child: CircularProgressIndicator(strokeWidth: 2)),
         errorWidget: (context, url, error) => _buildInitialWidget(),
       );
     }
@@ -153,15 +147,9 @@ class AvatarImage extends StatelessWidget {
 
   Widget _buildFallbackImage() {
     if (_isSvgImage(fallbackAssetPath)) {
-      return SvgPicture.asset(
-        fallbackAssetPath,
-        fit: fit,
-      );
+      return SvgPicture.asset(fallbackAssetPath, fit: fit);
     } else {
-      return Image.asset(
-        fallbackAssetPath,
-        fit: fit,
-      );
+      return Image.asset(fallbackAssetPath, fit: fit);
     }
   }
 
@@ -174,18 +162,12 @@ class AvatarImage extends StatelessWidget {
       height: height ?? 48.w,
       decoration: BoxDecoration(
         shape: shape,
-        border: Border.all(
-          width: borderWidth,
-          color: borderColor,
-        ),
+        border: Border.all(width: borderWidth, color: borderColor),
         borderRadius: shape == BoxShape.rectangle ? 8.cr : null,
       ),
       child: Stack(
         fit: StackFit.expand,
-        children: [
-          _buildImage(),
-          if (child != null) child!,
-        ],
+        children: [_buildImage(), if (child != null) child!],
       ),
     );
   }

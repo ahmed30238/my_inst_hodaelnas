@@ -9,8 +9,8 @@ class UpdateProfileTojson {
   final String reason;
   final String nameEn;
   final String nameAr;
-  final String? image; // للمسار
-  final MultipartFile? imageFile; // للـ MultipartFile المباشر
+  final String? image;
+  final MultipartFile? imageFile;
 
   UpdateProfileTojson({
     required this.age,
@@ -38,15 +38,3 @@ class UpdateProfileTojson {
     };
   }
 }
-/*
-age,
-whats_app,
-address,
-email,
-phone,
-reason,
-image,
-image,
-name_en,
-name_ar
- */

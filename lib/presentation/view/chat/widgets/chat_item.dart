@@ -46,6 +46,7 @@ class ChatItem extends StatelessWidget {
                     width: 48.w,
                     borderWidth: 1.w,
                     shape: BoxShape.circle,
+                    name: name,
                     imageUrl: profileAvatar,
                   ),
                   12.pw,

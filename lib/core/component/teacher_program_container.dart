@@ -15,6 +15,7 @@ class TeacherProgramContainer extends StatelessWidget {
   final VoidCallback onTap;
   final double? elevation;
   final int index;
+
   const TeacherProgramContainer({
     super.key,
     this.width,
@@ -57,10 +58,7 @@ class TeacherProgramContainer extends StatelessWidget {
           width: width ?? 311.w,
           decoration: BoxDecoration(
             borderRadius: 16.cr,
-            border: Border.all(
-              width: 1.w,
-              color: MainColors.outline,
-            ),
+            border: Border.all(width: 1.w, color: MainColors.outline),
           ),
           child: Column(
             children: [
@@ -70,9 +68,9 @@ class TeacherProgramContainer extends StatelessWidget {
                   height: 60.h,
                   child: Row(
                     children: [
-                      // 12.ph,
                       AvatarImage(
                         imageUrl: program?.image,
+                        name: model?.data?[index].title ?? "",
                         height: 32.h,
                         width: 48.w,
                       ),
@@ -88,10 +86,7 @@ class TeacherProgramContainer extends StatelessWidget {
                   ),
                 ),
               ),
-              Divider(
-                thickness: 1,
-                color: MainColors.surfaceVariant,
-              ),
+              Divider(thickness: 1, color: MainColors.surfaceVariant),
               SizedBox(
                 height: 60.h,
                 child: Row(

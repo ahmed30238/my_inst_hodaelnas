@@ -87,6 +87,8 @@ dependencies:
   collection: any
   webview_flutter: ^4.13.0
   timezone: ^0.10.1
+  package_info_plus: ^9.0.0
+
 
 
 dev_dependencies:
