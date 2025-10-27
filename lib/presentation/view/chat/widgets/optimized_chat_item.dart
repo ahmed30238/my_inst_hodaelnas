@@ -23,11 +23,13 @@ class OptimizedChatItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocSelector<HomePageCubit, HomePageState, bool>(
+    return BlocSelector<HomePageCubit, HomePageState, int?>(
       selector: (state) {
-        return context.read<HomePageCubit>().checkChatLoader;
+        return context.read<HomePageCubit>().loadingChatUserId;
       },
-      builder: (context, isCheckingChat) {
+      builder: (context, loadingUserId) {
+        final isThisUserLoading = loadingUserId == user.id;
+
         return Stack(
           children: [
             ChatItem(
@@ -36,9 +38,9 @@ class OptimizedChatItem extends StatelessWidget {
               profileAvatar: user.image ?? "",
               name: "${user.firstName ?? ''} ${user.lastName ?? ''}",
               time: "",
-              onTap: isCheckingChat == true ? () {} : onTap,
+              onTap: loadingUserId != null ? null : onTap,
             ),
-            if (isCheckingChat)
+            if (isThisUserLoading)
               Positioned.fill(
                 child: Container(
                   color: Colors.black.withValues(alpha: 0.1),

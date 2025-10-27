@@ -16,8 +16,9 @@ Future<void> handleChatTap(
 ) async {
   if (user?.id == null) return;
 
+  final homeCubit = context.read<HomePageCubit>();
+  homeCubit.startLoadingChat(user?.id);
   try {
-    final homeCubit = context.read<HomePageCubit>();
     await homeCubit.checkChat(receiverId: user?.id.toString() ?? "");
     if (homeCubit.checkChatEntity?.data?.id != null) {
       final chatId = homeCubit.checkChatEntity?.data?.id ?? 0;
@@ -27,7 +28,11 @@ Future<void> handleChatTap(
         Navigator.pushNamed(
           context,
           RoutePaths.dmViewPath,
-          arguments: {"chatId": chatId.toString()},
+          arguments: {
+            "chatId": chatId.toString(),
+            "name": "${user?.firstName} ${user?.lastName}",
+            "image": user?.image,
+          },
         );
       }
     } else {
@@ -42,6 +47,8 @@ Future<void> handleChatTap(
     }
     log("Error in chat tap: $e");
     showErrorSnackBar("حدث خطأ أثناء فتح المحادثة", context);
+  } finally {
+    homeCubit.stopLoadingChat();
   }
 }
 

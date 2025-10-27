@@ -1,4 +1,4 @@
-import '../../../domain/entities/general_entities/taps_entities/session_list_entities.dart';
+
 
 abstract class HomePageState {}
 
@@ -10,11 +10,7 @@ class GetSessionsErrorState extends HomePageState {
   GetSessionsErrorState({required this.errorMessage});
 }
 
-class GetSessionsSuccessState extends HomePageState {
-  final GeneralSessionsListEntity? getMySessionsEntities;
-
-  GetSessionsSuccessState({required this.getMySessionsEntities});
-}
+class GetSessionsSuccessState extends HomePageState {}
 
 class GetSessionsLoadingState extends HomePageState {}
 
@@ -107,5 +103,3 @@ class GetMeetingUrlErrorState extends HomePageState {
 
   GetMeetingUrlErrorState(this.errorMessage);
 }
-
-

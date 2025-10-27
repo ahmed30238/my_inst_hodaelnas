@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io' show Platform;
+import 'package:eazifly/core/enums/chat_types.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/router.dart';
@@ -67,7 +68,7 @@ Future<bool> requestExactAlarmPermission() async {
     }
   }
 
-  return true; // iOS مش محتاج exact alarm permission
+  return true;
 }
 
 class NotificationService {
@@ -396,11 +397,15 @@ class NotificationService {
     }
 
     log("navigating to chat screen");
-    await _chatsCubit?.getOldChats();
+    await _chatsCubit?.getOldChats(specificChatType: ChatTypes.private);
     _chatsCubit?.fillCurrentStudent(int.tryParse(chatId) ?? 0);
     navKey.currentState?.pushNamed(
       RoutePaths.dmViewPath,
-      arguments: {"chatId": chatId},
+      arguments: {
+        "chatId": chatId,
+        "name": "${_chatsCubit?.currentStudent?.name}",
+        "image": _chatsCubit?.currentStudent?.image,
+      },
     );
   }
 
@@ -453,7 +458,11 @@ class NotificationService {
             _chatsCubit!.fillCurrentStudent(int.tryParse(chatId) ?? 0);
             navKey.currentState!.pushNamed(
               RoutePaths.dmViewPath,
-              arguments: {"chatId": chatId},
+              arguments: {
+                "chatId": chatId,
+                "name": "${_chatsCubit?.currentStudent?.name}",
+                "image": _chatsCubit?.currentStudent?.image,
+              },
             );
           } else {
             log(

@@ -333,7 +333,11 @@ abstract class BaseRemoteDataSource {
 
   Future<GeneralReportsModel> getSessionReports({required int sessionId});
 
-  Future<GeneralReportsModel> getUserReports({required int userId});
+  Future<GeneralReportsModel> getUserReports({
+    required int userId,
+    required int perPage,
+    required int currentPage,
+  });
 
   Future<CheckChatModel> checkChat({required CheckChatTojson data});
 
@@ -1605,12 +1609,21 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GeneralReportsModel> getUserReports({required int userId}) async {
+  Future<GeneralReportsModel> getUserReports({
+    required int userId,
+    required int perPage,
+    required int currentPage,
+  }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getUserReports(userId: userId),
+      path: EndPoints.getUserReports(
+        userId: userId,
+        perPage: perPage,
+        currentPage: currentPage,
+      ),
     );
 
     if (response?.statusCode == 200) {
+      log("${response?.data}");
       return GeneralReportsModel.fromJson(response?.data);
     } else {
       throw ServerException(
@@ -2064,7 +2077,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
   Future<NoReturnDataModel> rateMeetingSession({
     required RateMeetingSessionToJson data,
   }) async {
-    var response = await NetworkCall().post(path: EndPoints.rateMeetingSession,data: data.toJson());
+    var response = await NetworkCall().post(
+      path: EndPoints.rateMeetingSession,
+      data: data.toJson(),
+    );
 
     if (response?.statusCode == 200) {
       log("${response?.data}");

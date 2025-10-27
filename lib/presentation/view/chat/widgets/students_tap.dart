@@ -50,9 +50,9 @@ Widget buildStudentsTab(ChatsCubit cubit, StudentsCubit studentCubit) {
           physics: const BouncingScrollPhysics(),
           cacheExtent: 500.0,
           itemCount:
-              students.length + (studentCubit.isLoadingMoreStudents ? 1 : 0),
+              students.length + (studentCubit.studentsPagination.isLoadingMore ? 1 : 0),
           separatorBuilder: (context, index) {
-            if (studentCubit.isLoadingMoreStudents &&
+            if (studentCubit.studentsPagination.isLoadingMore &&
                 index == students.length - 1) {
               return const SizedBox.shrink();
             }
@@ -64,7 +64,6 @@ Widget buildStudentsTab(ChatsCubit cubit, StudentsCubit studentCubit) {
             }
             final user = students[index].student;
             return OptimizedChatItem(
-              // loader: cubit.checkChatLoader,
               user: user!,
               index: index,
               cubit: cubit,

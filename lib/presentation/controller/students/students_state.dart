@@ -10,6 +10,14 @@ class ChangeNextLectState extends StudentsState {}
 
 class GetSessionReportsLoadingState extends StudentsState {}
 
+class GetSessionReportsLoadingMoreState extends StudentsState {}
+
+class GetSessionReportsLoadingMoreErrorState extends StudentsState {
+  final String errorMessage;
+
+  GetSessionReportsLoadingMoreErrorState({required this.errorMessage});
+}
+
 class GetSessionReportsSuccessState extends StudentsState {}
 
 class GetSessionReportsErrorState extends StudentsState {

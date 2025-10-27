@@ -150,21 +150,26 @@ class ChatsCubit extends Cubit<ChatsState> {
   GetOldChatsUsecase getOldChatsUsecase;
   bool getOldChatsLoader = false;
 
-  Future<void> getOldChats() async {
+  Future<void> getOldChats({ChatTypes? specificChatType}) async {
     String chatType;
-    switch (controller?.index) {
-      case 0:
-        chatType = ChatTypes.private.type;
-        break;
-      case 1:
-        chatType = "";
-        break;
-      case 2:
-        chatType = ChatTypes.group.type;
-        break;
-      default:
-        chatType = ChatTypes.private.type;
-        break;
+
+    if (specificChatType != null) {
+      chatType = specificChatType.type;
+    } else {
+      switch (controller?.index) {
+        case 0:
+          chatType = ChatTypes.private.type;
+          break;
+        case 1:
+          chatType = "";
+          break;
+        case 2:
+          chatType = ChatTypes.group.type;
+          break;
+        default:
+          chatType = ChatTypes.private.type;
+          break;
+      }
     }
     getOldChatsLoader = true;
     log("started");
@@ -440,7 +445,7 @@ class ChatsCubit extends Cubit<ChatsState> {
     // بالتالي لازم ارجع استدعي
     // old chats
     // عشان البيانات تتحدث
-    await getOldChats();
+    await getOldChats(specificChatType: ChatTypes.private);
     if (getOldChatsEntities == null) {}
     final chat = getOldChatsEntities?.data?.firstWhere(
       (element) => element.id == chatId && element.type == "private",
@@ -511,8 +516,13 @@ class ChatsCubit extends Cubit<ChatsState> {
     log("this is instructor list filled");
   }
 
+  int stdIndex = 0;
+
+  void changeStudentIndex() {}
+
   @override
   Future<void> close() {
+    controller?.index = 0;
     audioPlayer.dispose();
     audioRecord.dispose();
     controller?.dispose();

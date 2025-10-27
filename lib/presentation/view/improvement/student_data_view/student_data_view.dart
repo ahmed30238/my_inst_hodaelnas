@@ -12,7 +12,6 @@ import 'package:eazifly/presentation/controller/student_data_controller/student_
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/participating_student_container.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_appointment_view.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_bottom_sheet.dart';
-import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_chat.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_data_modal_sheet.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/student_test_view.dart';
 import 'package:eazifly/presentation/view/improvement/student_data_view/widgets/sudent_delivey_view.dart';
@@ -46,7 +45,7 @@ class _StudentDataViewState extends State<StudentDataView>
   Widget build(BuildContext context) {
     List<Widget> screens = [
       TimeTable(
-        model: HomePageCubit.get(context).model,
+        model: HomePageCubit.get(context).getMySessionsEntities,
         scrollController: ScrollController(),
       ),
       StatsArea(
@@ -58,7 +57,7 @@ class _StudentDataViewState extends State<StudentDataView>
       ),
       const StudentDeliveries(),
       const Text("Reports"),
-      const Chat(),
+      // const Chat(),
     ];
     var cubit = StudentDataCubit.get(context);
     return Scaffold(

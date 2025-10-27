@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
+
+import 'package:collection/collection.dart';
 import 'package:eazifly/core/component/custom_animation.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
@@ -93,14 +95,16 @@ class _HomePageState extends State<HomePage> {
   // }
 
   bool isInitializedPendingNotification = false;
+  late final HomePageCubit cubit;
 
   @override
   void initState() {
     super.initState();
+    cubit = HomePageCubit.get(context);
     loginData = LoginDataModel.fromJson(
       jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
     );
-    HomePageCubit.get(context).getSessions().then((value) async {
+    cubit.getSessions().then((value) async {
       if (!isInitializedPendingNotification) {
         // await handleScheduleNotification();
         isInitializedPendingNotification = true;
@@ -146,19 +150,19 @@ class _HomePageState extends State<HomePage> {
         16.ph,
         BlocBuilder<HomePageCubit, HomePageState>(
           builder: (context, state) {
-            final nextSession = cubit.allSessions
-                .where(
-                  (element) =>
-                      element.status?.key ==
-                          LectureStatesEnum.started.requestValue ||
-                      element.status?.key ==
-                          LectureStatesEnum.pending.requestValue,
-                )
-                .toList();
+            final sessionId =
+                cubit.getMySessionsEntities?.data
+                    ?.firstWhereOrNull(
+                      (element) =>
+                          element.status?.key ==
+                              LectureStatesEnum.started.requestValue ||
+                          element.status?.key ==
+                              LectureStatesEnum.pending.requestValue,
+                    )
+                    ?.id ??
+                -1;
 
-            int? sessionId = nextSession.isNotEmpty
-                ? nextSession.first.id
-                : null;
+            log("next session id is $sessionId");
             log("next session id is $sessionId");
             return Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -166,7 +170,7 @@ class _HomePageState extends State<HomePage> {
                 4,
                 (index) => InkWell(
                   onTap: () {
-                    if (index == 0 && sessionId == null) {
+                    if (index == 0) {
                       delightfulToast(
                         message: "ليس لديك محاضرات اليوم",
                         context: context,
@@ -203,7 +207,6 @@ class _HomePageState extends State<HomePage> {
                       8.ph,
                       Text(
                         textList(context)[index],
-                        // يجب ترجمة هذه النصوص في dummy_data.dart
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 12,
                           color: MainColors.onPrimary,
@@ -277,9 +280,7 @@ class _HomePageState extends State<HomePage> {
     }
 
     if (state is GetSessionsSuccessState || state is GetSessionsLoadMoreState) {
-      final sessionsData = state is GetSessionsSuccessState
-          ? state.getMySessionsEntities
-          : cubit.model;
+      final sessionsData = cubit.getMySessionsEntities;
 
       if (sessionsData?.data?.isEmpty ?? true) {
         return Lottie.asset(CustomAnimation.noData);

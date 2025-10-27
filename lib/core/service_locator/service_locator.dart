@@ -278,7 +278,7 @@ class ServiceLocator {
     sl.registerFactory(() => CrashtestCubit(sl()));
     sl.registerLazySingleton(
       () => HomePageCubit(
-        getMySessionsUsecase: sl(),
+        getMySessionsUseCase: sl(),
         getProgramQuestionUsecase: sl(),
         updateFcmTokenUsecase: sl(),
         checkChatUsecase: sl(),

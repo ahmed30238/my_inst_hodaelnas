@@ -367,8 +367,14 @@ class AppRouter {
 
       case RoutePaths.dmViewPath:
         var arguemtns = settings.arguments as Map<String, dynamic>;
+        String? name = arguemtns["name"] as String? ?? "";
+        String? image = arguemtns["image"] as String? ?? "";
         return createRoute(
-          DmView(chatId: arguemtns['chatId'] as String),
+          DmView(
+            chatId: arguemtns['chatId'] as String,
+            name: name,
+            image: image,
+          ),
           settings,
         );
       case RoutePaths.studentDataViewPath:
