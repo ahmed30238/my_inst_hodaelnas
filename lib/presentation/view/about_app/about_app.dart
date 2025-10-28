@@ -17,7 +17,7 @@ class AboutApp extends StatefulWidget {
 
 class _AboutAppState extends State<AboutApp> {
   PackageInfo? packageInfo;
-  bool isDeveloper = false; // 👈 هنعرف لاحقًا إذا كان اليوزر Developer
+  bool isDeveloper = false;
 
   @override
   void initState() {
@@ -36,7 +36,7 @@ class _AboutAppState extends State<AboutApp> {
   Future<void> _checkIfDeveloper() async {
     final email = loginData?.email ?? "";
 
-    if (email == 'xalaa25@gmail.com') {
+    if (email == 'Nadeembarakat7@gmail.com') {
       log(email);
       setState(() {
         isDeveloper = true;
