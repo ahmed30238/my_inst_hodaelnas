@@ -170,11 +170,12 @@ class _HomePageState extends State<HomePage> {
                 4,
                 (index) => InkWell(
                   onTap: () {
-                    if (index == 0) {
+                    if (index == 0 && sessionId == -1) {
                       delightfulToast(
                         message: "ليس لديك محاضرات اليوم",
                         context: context,
                       );
+                      return;
                     }
                     Navigator.pushNamed(
                       arguments: index == 0 ? sessionId : null,
@@ -223,7 +224,6 @@ class _HomePageState extends State<HomePage> {
         Expanded(
           child: BlocConsumer<HomePageCubit, HomePageState>(
             listener: (context, state) {
-              // Handle load more error
               if (state is GetSessionsLoadMoreErrorState) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(

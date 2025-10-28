@@ -98,1069 +98,1069 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
-  /// No description provided for @helloWorld.
+  /// Welcoming message displayed on the main screen or upon login
   ///
   /// In en, this message translates to:
   /// **'Hello World!'**
   String get helloWorld;
 
-  /// No description provided for @searchHint.
+  /// Placeholder text shown in search input field before user types
   ///
   /// In en, this message translates to:
   /// **'Write to search'**
   String get searchHint;
 
-  /// No description provided for @lectureSchedule.
+  /// Title for the lecture schedule page or section
   ///
   /// In en, this message translates to:
   /// **'Lecture Schedule'**
   String get lectureSchedule;
 
-  /// No description provided for @viewAll.
+  /// Button or link text to view all items in a list
   ///
   /// In en, this message translates to:
   /// **'View All'**
   String get viewAll;
 
-  /// No description provided for @loadingMore.
+  /// Loading message displayed while fetching additional content
   ///
   /// In en, this message translates to:
   /// **'Loading more...'**
   String get loadingMore;
 
-  /// No description provided for @loadMore.
+  /// Button text to load more items from a list
   ///
   /// In en, this message translates to:
   /// **'Load more'**
   String get loadMore;
 
-  /// No description provided for @tryAgain.
+  /// Button text shown on error screens to retry the action
   ///
   /// In en, this message translates to:
   /// **'Try again'**
   String get tryAgain;
 
-  /// No description provided for @weeklyWorkingHours.
+  /// Title for the section displaying weekly working hours
   ///
   /// In en, this message translates to:
   /// **'Weekly Working Hours'**
   String get weeklyWorkingHours;
 
-  /// No description provided for @settings.
+  /// Title for the app settings page
   ///
   /// In en, this message translates to:
   /// **'Settings'**
   String get settings;
 
-  /// No description provided for @noChangesMade.
+  /// Message displayed when no appointments have been modified
   ///
   /// In en, this message translates to:
   /// **'No changes were made'**
   String get noChangesMade;
 
-  /// No description provided for @language.
+  /// Label for language selection option in settings
   ///
   /// In en, this message translates to:
   /// **'Language'**
   String get language;
 
-  /// No description provided for @arabic.
+  /// Arabic language option
   ///
   /// In en, this message translates to:
   /// **'Arabic'**
   String get arabic;
 
-  /// No description provided for @english.
+  /// English language option
   ///
   /// In en, this message translates to:
   /// **'English'**
   String get english;
 
-  /// No description provided for @timeOverlap.
+  /// Error message shown when appointment times overlap
   ///
   /// In en, this message translates to:
   /// **'There is an overlap between these times and other times'**
   String get timeOverlap;
 
-  /// No description provided for @endTimeAfterStart.
+  /// Validation error message for end time must be after start time
   ///
   /// In en, this message translates to:
   /// **'The end time must be after the start time'**
   String get endTimeAfterStart;
 
-  /// No description provided for @noDates.
+  /// Message displayed when there are no scheduled appointments
   ///
   /// In en, this message translates to:
   /// **'No available dates'**
   String get noDates;
 
-  /// No description provided for @editWorkHours.
+  /// Title for edit work hours page or button
   ///
   /// In en, this message translates to:
   /// **'Edit Working Hours'**
   String get editWorkHours;
 
-  /// No description provided for @chooseSuitableHours.
+  /// Instructional text for selecting suitable working hours
   ///
   /// In en, this message translates to:
   /// **'Choose suitable working hours'**
   String get chooseSuitableHours;
 
-  /// No description provided for @overlapError.
+  /// Error message when trying to save overlapping appointments
   ///
   /// In en, this message translates to:
   /// **'Cannot edit appointments due to overlap'**
   String get overlapError;
 
-  /// No description provided for @savedSuccessfully.
+  /// Success message displayed after saving data
   ///
   /// In en, this message translates to:
   /// **'Saved successfully'**
   String get savedSuccessfully;
 
-  /// No description provided for @students.
+  /// Title for students section or page
   ///
   /// In en, this message translates to:
   /// **'Students'**
   String get students;
 
-  /// No description provided for @noDeliveries.
+  /// Message displayed when there are no assignment submissions
   ///
   /// In en, this message translates to:
   /// **'No deliveries'**
   String get noDeliveries;
 
-  /// No description provided for @noExams.
+  /// Message displayed when there are no exams available
   ///
   /// In en, this message translates to:
   /// **'No exams'**
   String get noExams;
 
-  /// No description provided for @noNotes.
+  /// Message displayed when there are no notes available
   ///
   /// In en, this message translates to:
   /// **'No notes'**
   String get noNotes;
 
-  /// No description provided for @favorite.
+  /// Label or icon text for favorite/starred items
   ///
   /// In en, this message translates to:
   /// **'Favorite'**
   String get favorite;
 
-  /// No description provided for @minutesAgo.
+  /// Text showing elapsed time (minutes ago)
   ///
   /// In en, this message translates to:
   /// **'minutes ago'**
   String get minutesAgo;
 
-  /// No description provided for @reEnter.
+  /// Button text to re-enter a lecture or session
   ///
   /// In en, this message translates to:
   /// **'Re-enter'**
   String get reEnter;
 
-  /// No description provided for @days.
+  /// Time unit label for days (plural)
   ///
   /// In en, this message translates to:
   /// **'days'**
   String get days;
 
-  /// No description provided for @hours.
+  /// Time unit label for hours (plural)
   ///
   /// In en, this message translates to:
   /// **'hours'**
   String get hours;
 
-  /// No description provided for @lectureName.
+  /// Label for lecture name input field or display
   ///
   /// In en, this message translates to:
   /// **'Lecture name'**
   String get lectureName;
 
-  /// No description provided for @nextLectureName.
+  /// Label showing the name of the next lecture
   ///
   /// In en, this message translates to:
   /// **'Next lecture name'**
   String get nextLectureName;
 
-  /// No description provided for @studentName.
+  /// Label for student name field
   ///
   /// In en, this message translates to:
   /// **'Student name'**
   String get studentName;
 
-  /// No description provided for @age.
+  /// Label for age field
   ///
   /// In en, this message translates to:
   /// **'Age'**
   String get age;
 
-  /// No description provided for @renewalDate.
+  /// Label for subscription renewal date
   ///
   /// In en, this message translates to:
   /// **'Renewal date'**
   String get renewalDate;
 
-  /// No description provided for @attendancePercentage.
+  /// Label for student attendance percentage
   ///
   /// In en, this message translates to:
   /// **'Attendance percentage'**
   String get attendancePercentage;
 
-  /// No description provided for @withoutTitle.
+  /// Default text for items without a title
   ///
   /// In en, this message translates to:
   /// **'Without title'**
   String get withoutTitle;
 
-  /// No description provided for @withoutDescription.
+  /// Default text for items without a description
   ///
   /// In en, this message translates to:
   /// **'Without description'**
   String get withoutDescription;
 
-  /// No description provided for @read.
+  /// Status label for read notifications or messages
   ///
   /// In en, this message translates to:
   /// **'Read'**
   String get read;
 
-  /// No description provided for @reportForStudent.
+  /// Title for student report section
   ///
   /// In en, this message translates to:
   /// **'Report for student'**
   String get reportForStudent;
 
-  /// No description provided for @fromTeacher.
+  /// Label indicating content is from the teacher
   ///
   /// In en, this message translates to:
   /// **'From teacher'**
   String get fromTeacher;
 
-  /// No description provided for @errorOccurred.
+  /// Generic error message displayed when an error occurs
   ///
   /// In en, this message translates to:
   /// **'An error occurred'**
   String get errorOccurred;
 
-  /// No description provided for @program.
+  /// Label for program or course name
   ///
   /// In en, this message translates to:
   /// **'Program'**
   String get program;
 
-  /// No description provided for @nextAppointment.
+  /// Label for the next scheduled appointment
   ///
   /// In en, this message translates to:
   /// **'Next appointment'**
   String get nextAppointment;
 
-  /// No description provided for @noRegisteredStudents.
+  /// Message displayed when teacher has no registered students
   ///
   /// In en, this message translates to:
   /// **'You have no registered students'**
   String get noRegisteredStudents;
 
-  /// No description provided for @dataLoadError.
+  /// Error message when data fails to load
   ///
   /// In en, this message translates to:
   /// **'Error loading data'**
   String get dataLoadError;
 
-  /// No description provided for @retry.
+  /// Button text to retry a failed action
   ///
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
 
-  /// No description provided for @year.
+  /// Time unit label for year
   ///
   /// In en, this message translates to:
   /// **'Year'**
   String get year;
 
-  /// No description provided for @search.
+  /// Search button or title text
   ///
   /// In en, this message translates to:
   /// **'Search'**
   String get search;
 
-  /// No description provided for @email.
+  /// Label for email address field
   ///
   /// In en, this message translates to:
   /// **'Email'**
   String get email;
 
-  /// No description provided for @accountInformation.
+  /// Title for account information page
   ///
   /// In en, this message translates to:
   /// **'Account Information'**
   String get accountInformation;
 
-  /// No description provided for @schedule.
+  /// Title for schedule or appointments section
   ///
   /// In en, this message translates to:
   /// **'Schedule'**
   String get schedule;
 
-  /// No description provided for @addLinks.
+  /// Button text to add links
   ///
   /// In en, this message translates to:
   /// **'Add Links'**
   String get addLinks;
 
-  /// No description provided for @lectureCancellationRequests.
+  /// Title for lecture cancellation requests section
   ///
   /// In en, this message translates to:
   /// **'Lecture Cancellation Requests'**
   String get lectureCancellationRequests;
 
-  /// No description provided for @financialTransactions.
+  /// Title for financial transactions page
   ///
   /// In en, this message translates to:
   /// **'Financial Transactions'**
   String get financialTransactions;
 
-  /// No description provided for @aboutApp.
+  /// Title for about app page
   ///
   /// In en, this message translates to:
   /// **'About App'**
   String get aboutApp;
 
-  /// No description provided for @changePassword.
+  /// Button or page title for changing password
   ///
   /// In en, this message translates to:
   /// **'Change Password'**
   String get changePassword;
 
-  /// No description provided for @question.
+  /// Label for question field in exam or FAQ
   ///
   /// In en, this message translates to:
   /// **'Question'**
   String get question;
 
-  /// No description provided for @answer.
+  /// Label for answer field in exam or FAQ
   ///
   /// In en, this message translates to:
   /// **'Answer'**
   String get answer;
 
-  /// No description provided for @programs.
+  /// Title for programs or courses page
   ///
   /// In en, this message translates to:
   /// **'Programs'**
   String get programs;
 
-  /// No description provided for @exams.
+  /// Title for exams section or page
   ///
   /// In en, this message translates to:
   /// **'Exams'**
   String get exams;
 
-  /// No description provided for @statistics.
+  /// Title for statistics page
   ///
   /// In en, this message translates to:
   /// **'Statistics'**
   String get statistics;
 
-  /// No description provided for @back.
+  /// Back button text
   ///
   /// In en, this message translates to:
   /// **'Back'**
   String get back;
 
-  /// No description provided for @noStudentsCurrently.
+  /// Message displayed when there are currently no students
   ///
   /// In en, this message translates to:
   /// **'No students currently'**
   String get noStudentsCurrently;
 
-  /// No description provided for @nextLecture.
+  /// Label for the next scheduled lecture
   ///
   /// In en, this message translates to:
   /// **'Next lecture'**
   String get nextLecture;
 
-  /// No description provided for @notifications.
+  /// Title for notifications page
   ///
   /// In en, this message translates to:
   /// **'Notifications'**
   String get notifications;
 
-  /// No description provided for @data.
+  /// Label for data section or field
   ///
   /// In en, this message translates to:
   /// **'Data'**
   String get data;
 
-  /// No description provided for @messagingType.
+  /// Label for messaging type selection
   ///
   /// In en, this message translates to:
   /// **'Messaging Type'**
   String get messagingType;
 
-  /// No description provided for @chooseSuitableMethod.
+  /// Instructional text for choosing appropriate method
   ///
   /// In en, this message translates to:
   /// **'Choose suitable method'**
   String get chooseSuitableMethod;
 
-  /// No description provided for @currentLecture.
+  /// Label for the current ongoing lecture
   ///
   /// In en, this message translates to:
   /// **'Current Lecture'**
   String get currentLecture;
 
-  /// No description provided for @lectureTime.
+  /// Label for lecture scheduled time
   ///
   /// In en, this message translates to:
   /// **'Lecture Time'**
   String get lectureTime;
 
-  /// No description provided for @lectureDuration.
+  /// Label for lecture duration
   ///
   /// In en, this message translates to:
   /// **'Lecture Duration'**
   String get lectureDuration;
 
-  /// No description provided for @mathLectureGradeSix.
+  /// Example lecture name: Math lecture for grade six
   ///
   /// In en, this message translates to:
   /// **'Math Lecture for Grade Six'**
   String get mathLectureGradeSix;
 
-  /// No description provided for @studentData.
+  /// Title for student data section
   ///
   /// In en, this message translates to:
   /// **'Student Data'**
   String get studentData;
 
-  /// No description provided for @programName.
+  /// Label for program name field
   ///
   /// In en, this message translates to:
   /// **'Program Name'**
   String get programName;
 
-  /// No description provided for @ahmadAymen.
+  /// Example student name
   ///
   /// In en, this message translates to:
   /// **'Ahmad Aymen'**
   String get ahmadAymen;
 
-  /// No description provided for @mathHomeworkGradeSixPrimary.
+  /// Example homework title: Math homework for sixth grade primary
   ///
   /// In en, this message translates to:
   /// **'Math Homework for Sixth Grade Primary'**
   String get mathHomeworkGradeSixPrimary;
 
-  /// No description provided for @report1.
+  /// Example report title
   ///
   /// In en, this message translates to:
   /// **'Report 1'**
   String get report1;
 
-  /// No description provided for @reportExample.
+  /// Example report text placeholder
   ///
   /// In en, this message translates to:
   /// **'Example: This text is part of the process of improving the user experience through text. Example: This text is part of the process of improving the user experience through text.'**
   String get reportExample;
 
-  /// No description provided for @userName.
+  /// Label for user name field
   ///
   /// In en, this message translates to:
   /// **'Name'**
   String get userName;
 
-  /// No description provided for @live.
+  /// Label indicating live status (ongoing lecture)
   ///
   /// In en, this message translates to:
   /// **'Live'**
   String get live;
 
-  /// No description provided for @endLecture.
+  /// Button text to end the lecture
   ///
   /// In en, this message translates to:
   /// **'End Lecture'**
   String get endLecture;
 
-  /// No description provided for @doYouWantToEndLecture.
+  /// Confirmation dialog message asking if user wants to end the lecture
   ///
   /// In en, this message translates to:
   /// **'Do you want to end the lecture?'**
   String get doYouWantToEndLecture;
 
-  /// No description provided for @lectureData.
+  /// Title for lecture data section
   ///
   /// In en, this message translates to:
   /// **'Lecture Data'**
   String get lectureData;
 
-  /// No description provided for @viaZoomApp.
+  /// Label indicating lecture is via Zoom app
   ///
   /// In en, this message translates to:
   /// **'Via Zoom App'**
   String get viaZoomApp;
 
-  /// No description provided for @reEnterLecture.
+  /// Button text to re-enter the lecture
   ///
   /// In en, this message translates to:
   /// **'Re-enter Lecture'**
   String get reEnterLecture;
 
-  /// No description provided for @endLectureButton.
+  /// Button text to end lecture
   ///
   /// In en, this message translates to:
   /// **'End Lecture'**
   String get endLectureButton;
 
-  /// No description provided for @teacherLectureReport.
+  /// Title for teacher's report about the lecture
   ///
   /// In en, this message translates to:
   /// **'Teacher\'s lecture report'**
   String get teacherLectureReport;
 
-  /// No description provided for @createAssignment.
+  /// Button text to create a new assignment
   ///
   /// In en, this message translates to:
   /// **'Create Assignment'**
   String get createAssignment;
 
-  /// No description provided for @studentEvaluation.
+  /// Title for student evaluation section
   ///
   /// In en, this message translates to:
   /// **'Student Evaluation'**
   String get studentEvaluation;
 
-  /// No description provided for @subscriptedStudents.
+  /// Label for subscribed/enrolled students
   ///
   /// In en, this message translates to:
   /// **'Subscribed Students'**
   String get subscriptedStudents;
 
-  /// No description provided for @minutes.
+  /// Time unit label for minutes (plural)
   ///
   /// In en, this message translates to:
   /// **'Minutes'**
   String get minutes;
 
-  /// No description provided for @since3Minutes.
+  /// Text showing elapsed time (3 minutes ago)
   ///
   /// In en, this message translates to:
   /// **'Since 3 minutes'**
   String get since3Minutes;
 
-  /// No description provided for @lectureReport.
+  /// Title for lecture report
   ///
   /// In en, this message translates to:
   /// **'Lecture Report'**
   String get lectureReport;
 
-  /// No description provided for @finished.
+  /// Status label indicating something has finished
   ///
   /// In en, this message translates to:
   /// **'Finished'**
   String get finished;
 
-  /// No description provided for @underReviewForCancellation.
+  /// Status label for items under review for cancellation
   ///
   /// In en, this message translates to:
   /// **'Under review for cancellation'**
   String get underReviewForCancellation;
 
-  /// No description provided for @sessionFinished.
+  /// Message indicating the session has ended
   ///
   /// In en, this message translates to:
   /// **'Session finished'**
   String get sessionFinished;
 
-  /// No description provided for @sessionInProgress.
+  /// Message indicating the session is currently in progress
   ///
   /// In en, this message translates to:
   /// **'Session in progress'**
   String get sessionInProgress;
 
-  /// No description provided for @after.
+  /// Preposition used in time expressions (after)
   ///
   /// In en, this message translates to:
   /// **'After'**
   String get after;
 
-  /// No description provided for @day.
+  /// Time unit label for single day
   ///
   /// In en, this message translates to:
   /// **'Day'**
   String get day;
 
-  /// No description provided for @twoDay.
+  /// Time unit label for two days
   ///
   /// In en, this message translates to:
   /// **'Two days'**
   String get twoDay;
 
-  /// No description provided for @hour.
+  /// Time unit label for single hour
   ///
   /// In en, this message translates to:
   /// **'Hour'**
   String get hour;
 
-  /// No description provided for @minute.
+  /// Time unit label for single minute
   ///
   /// In en, this message translates to:
   /// **'Minute'**
   String get minute;
 
-  /// No description provided for @now.
+  /// Label indicating current time (now)
   ///
   /// In en, this message translates to:
   /// **'Now'**
   String get now;
 
-  /// No description provided for @cancelLecture.
+  /// Button text to cancel a lecture
   ///
   /// In en, this message translates to:
   /// **'Cancel Lecture'**
   String get cancelLecture;
 
-  /// No description provided for @goToLecture.
+  /// Button text to navigate to/join the lecture
   ///
   /// In en, this message translates to:
   /// **'Go to Lecture'**
   String get goToLecture;
 
-  /// No description provided for @lectureTimeNotYet.
+  /// Message indicating the lecture time hasn't arrived yet
   ///
   /// In en, this message translates to:
   /// **'Lecture time has not yet arrived'**
   String get lectureTimeNotYet;
 
-  /// No description provided for @writeReport.
+  /// Button or title text for writing a report
   ///
   /// In en, this message translates to:
   /// **'Write Report'**
   String get writeReport;
 
-  /// No description provided for @whatCancelReason.
+  /// Question asking for the reason of cancellation
   ///
   /// In en, this message translates to:
   /// **'What is the reason for cancellation?'**
   String get whatCancelReason;
 
-  /// No description provided for @submitRequest.
+  /// Button text to submit a request
   ///
   /// In en, this message translates to:
   /// **'Submit Request'**
   String get submitRequest;
 
-  /// No description provided for @link.
+  /// Label for link/URL field
   ///
   /// In en, this message translates to:
   /// **'Link'**
   String get link;
 
-  /// No description provided for @lectureNotStarted.
+  /// Message indicating the lecture hasn't started yet
   ///
   /// In en, this message translates to:
   /// **'Lecture has not started yet'**
   String get lectureNotStarted;
 
-  /// No description provided for @assignmentTitle.
+  /// Label for assignment title field
   ///
   /// In en, this message translates to:
   /// **'Assignment Title'**
   String get assignmentTitle;
 
-  /// No description provided for @example.
+  /// Label prefix for examples
   ///
   /// In en, this message translates to:
   /// **'Example:'**
   String get example;
 
-  /// No description provided for @assignmentText.
+  /// Label for assignment text/content field
   ///
   /// In en, this message translates to:
   /// **'Assignment Text'**
   String get assignmentText;
 
-  /// No description provided for @assignmentDeadline.
+  /// Label for assignment submission deadline
   ///
   /// In en, this message translates to:
   /// **'Assignment Deadline'**
   String get assignmentDeadline;
 
-  /// No description provided for @next.
+  /// Button text to go to next step or page
   ///
   /// In en, this message translates to:
   /// **'Next'**
   String get next;
 
-  /// No description provided for @choice1.
+  /// Label for first choice/option in multiple choice
   ///
   /// In en, this message translates to:
   /// **'Choice 1'**
   String get choice1;
 
-  /// No description provided for @and.
+  /// Conjunction word (and)
   ///
   /// In en, this message translates to:
   /// **'and'**
   String get and;
 
-  /// No description provided for @improvement.
+  /// Label for improvement section or feature
   ///
   /// In en, this message translates to:
   /// **'Improvement'**
   String get improvement;
 
-  /// No description provided for @examsAssignments.
+  /// Title for exams and assignments section
   ///
   /// In en, this message translates to:
   /// **'Exams & Assignments'**
   String get examsAssignments;
 
-  /// No description provided for @community.
+  /// Title for community section
   ///
   /// In en, this message translates to:
   /// **'Our Community'**
   String get community;
 
-  /// No description provided for @managements.
+  /// Title for managements/departments section
   ///
   /// In en, this message translates to:
   /// **'Managements'**
   String get managements;
 
-  /// No description provided for @controlPanel.
+  /// Title for control panel/dashboard
   ///
   /// In en, this message translates to:
   /// **'Control Panel'**
   String get controlPanel;
 
-  /// No description provided for @personalData.
+  /// Title for personal data section
   ///
   /// In en, this message translates to:
   /// **'Personal Data'**
   String get personalData;
 
-  /// No description provided for @main.
+  /// Label for main/home page
   ///
   /// In en, this message translates to:
   /// **'Home'**
   String get main;
 
-  /// No description provided for @createNewTest.
+  /// Button text to create a new test/exam
   ///
   /// In en, this message translates to:
   /// **'Create New Test'**
   String get createNewTest;
 
-  /// No description provided for @createNewDelivery.
+  /// Button text to create a new assignment
   ///
   /// In en, this message translates to:
   /// **'Create New Assignment'**
   String get createNewDelivery;
 
-  /// No description provided for @deliveryText.
+  /// Label for assignment submission text field
   ///
   /// In en, this message translates to:
   /// **'Assignment Text'**
   String get deliveryText;
 
-  /// No description provided for @studentAnswer.
+  /// Label for student's answer section
   ///
   /// In en, this message translates to:
   /// **'Student Answer'**
   String get studentAnswer;
 
-  /// No description provided for @studentAttachments.
+  /// Label for student's file attachments
   ///
   /// In en, this message translates to:
   /// **'Student Attachments'**
   String get studentAttachments;
 
-  /// No description provided for @answerEvaluation.
+  /// Title for answer evaluation section
   ///
   /// In en, this message translates to:
   /// **'Answer Evaluation'**
   String get answerEvaluation;
 
-  /// No description provided for @noAttachments.
+  /// Message displayed when there are no file attachments
   ///
   /// In en, this message translates to:
   /// **'No attachments'**
   String get noAttachments;
 
-  /// No description provided for @pdfFile.
+  /// Label for PDF file type
   ///
   /// In en, this message translates to:
   /// **'PDF File'**
   String get pdfFile;
 
-  /// No description provided for @file.
+  /// Generic label for file
   ///
   /// In en, this message translates to:
   /// **'File'**
   String get file;
 
-  /// No description provided for @reviewed.
+  /// Status label indicating item has been reviewed
   ///
   /// In en, this message translates to:
   /// **'Reviewed'**
   String get reviewed;
 
-  /// No description provided for @newWord.
+  /// Status label indicating something is new
   ///
   /// In en, this message translates to:
   /// **'New'**
   String get newWord;
 
-  /// No description provided for @updated.
+  /// Status label indicating something has been updated
   ///
   /// In en, this message translates to:
   /// **'Update'**
   String get updated;
 
-  /// No description provided for @assignmentError.
+  /// Error message when assignments fail to load
   ///
   /// In en, this message translates to:
   /// **'An error occurred while loading assignments'**
   String get assignmentError;
 
-  /// No description provided for @renewalPercent.
+  /// Label for renewal percentage
   ///
   /// In en, this message translates to:
   /// **'Renewal percent'**
   String get renewalPercent;
 
-  /// No description provided for @studentsCount.
+  /// Label for students count
   ///
   /// In en, this message translates to:
   /// **'Student count'**
   String get studentsCount;
 
-  /// No description provided for @studentLevel.
+  /// Label for student level/grade
   ///
   /// In en, this message translates to:
   /// **'Student level'**
   String get studentLevel;
 
-  /// No description provided for @errorLoadingSubmissions.
+  /// Error message when submissions fail to load
   ///
   /// In en, this message translates to:
   /// **'An error occurred while loading submissions'**
   String get errorLoadingSubmissions;
 
-  /// No description provided for @noAnswersToDisplay.
+  /// Message displayed when there are no answers to show
   ///
   /// In en, this message translates to:
   /// **'No answers to display'**
   String get noAnswersToDisplay;
 
-  /// No description provided for @noAssignments.
+  /// Message displayed when there are no assignments
   ///
   /// In en, this message translates to:
   /// **'No assignments available'**
   String get noAssignments;
 
-  /// No description provided for @loading.
+  /// Loading indicator message
   ///
   /// In en, this message translates to:
   /// **'Loading...'**
   String get loading;
 
-  /// No description provided for @noStudentSubmissions.
+  /// Message displayed when no students have submitted yet
   ///
   /// In en, this message translates to:
   /// **'No student has submitted yet'**
   String get noStudentSubmissions;
 
-  /// No description provided for @questionsAndAnswers.
+  /// Title for Q&A section
   ///
   /// In en, this message translates to:
   /// **'Questions and Answers'**
   String get questionsAndAnswers;
 
-  /// No description provided for @rightAnswer.
+  /// Label for correct answer
   ///
   /// In en, this message translates to:
   /// **'Right Answer'**
   String get rightAnswer;
 
-  /// No description provided for @wrongAnswer.
+  /// Label for wrong answer
   ///
   /// In en, this message translates to:
   /// **'Wrong Answer'**
   String get wrongAnswer;
 
-  /// No description provided for @mark.
+  /// Label for grade/mark
   ///
   /// In en, this message translates to:
   /// **'Mark'**
   String get mark;
 
-  /// No description provided for @noStudentsAvailable.
+  /// Message displayed when no students are available for this exam
   ///
   /// In en, this message translates to:
   /// **'No students available for this quiz'**
   String get noStudentsAvailable;
 
-  /// No description provided for @studentDidNotTakeExam.
+  /// Message indicating student hasn't taken the exam yet
   ///
   /// In en, this message translates to:
   /// **'The student has not taken the exam yet'**
   String get studentDidNotTakeExam;
 
-  /// No description provided for @examTitle.
+  /// Label for exam title/name
   ///
   /// In en, this message translates to:
   /// **'Exam title'**
   String get examTitle;
 
-  /// No description provided for @assignments.
+  /// Title for assignments section
   ///
   /// In en, this message translates to:
   /// **'Assignments'**
   String get assignments;
 
-  /// No description provided for @registeredStudent.
+  /// Label for registered students
   ///
   /// In en, this message translates to:
   /// **'Registered student'**
   String get registeredStudent;
 
-  /// No description provided for @completedStudent.
+  /// Label for students who have completed
   ///
   /// In en, this message translates to:
   /// **'Completed student'**
   String get completedStudent;
 
-  /// No description provided for @show.
+  /// Button text to show/display content
   ///
   /// In en, this message translates to:
   /// **'Show'**
   String get show;
 
-  /// No description provided for @noChatsAvailable.
+  /// Message displayed when there are no chat conversations
   ///
   /// In en, this message translates to:
   /// **'No chats available'**
   String get noChatsAvailable;
 
-  /// No description provided for @noNotifications.
+  /// Message displayed when there are no notifications
   ///
   /// In en, this message translates to:
   /// **'No notifications'**
   String get noNotifications;
 
-  /// No description provided for @noNotificationsFound.
+  /// Message displayed when no notifications have been found yet
   ///
   /// In en, this message translates to:
   /// **'No notifications found yet'**
   String get noNotificationsFound;
 
-  /// No description provided for @refresh.
+  /// Button text to refresh content
   ///
   /// In en, this message translates to:
   /// **'Refresh'**
   String get refresh;
 
-  /// No description provided for @unknownError.
+  /// Generic unknown error message
   ///
   /// In en, this message translates to:
   /// **'Unknown error'**
   String get unknownError;
 
-  /// No description provided for @showToday.
+  /// Button text to show today's content
   ///
   /// In en, this message translates to:
   /// **'Show Today'**
   String get showToday;
 
-  /// No description provided for @noData.
+  /// Message displayed when there is no data available
   ///
   /// In en, this message translates to:
   /// **'No Data Available'**
   String get noData;
 
-  /// No description provided for @accountInfo.
+  /// Title for account information section
   ///
   /// In en, this message translates to:
   /// **'Account Information'**
   String get accountInfo;
 
-  /// No description provided for @edit.
+  /// Button text to edit content
   ///
   /// In en, this message translates to:
   /// **'Edit'**
   String get edit;
 
-  /// No description provided for @usernameAr.
+  /// Label for username in Arabic
   ///
   /// In en, this message translates to:
   /// **'Username in Arabic'**
   String get usernameAr;
 
-  /// No description provided for @usernameArHint.
+  /// Hint/placeholder text for Arabic username field
   ///
   /// In en, this message translates to:
   /// **'Mohamed Essam El-Meligy'**
   String get usernameArHint;
 
-  /// No description provided for @usernameEn.
+  /// Label for username in English
   ///
   /// In en, this message translates to:
   /// **'Username in English'**
   String get usernameEn;
 
-  /// No description provided for @logout.
+  /// Button text to logout
   ///
   /// In en, this message translates to:
   /// **'Logout'**
   String get logout;
 
-  /// No description provided for @logoutConfirmation.
+  /// Confirmation dialog message asking if user wants to logout
   ///
   /// In en, this message translates to:
   /// **'Are you sure you want to logout?'**
   String get logoutConfirmation;
 
-  /// No description provided for @yes.
+  /// Affirmative response (Yes)
   ///
   /// In en, this message translates to:
   /// **'Yes'**
   String get yes;
 
-  /// No description provided for @no.
+  /// Negative response (No)
   ///
   /// In en, this message translates to:
   /// **'No'**
   String get no;
 
-  /// No description provided for @noMessagesWithClients.
+  /// Message displayed when there are no messages with clients
   ///
   /// In en, this message translates to:
   /// **'No messages with clients'**
   String get noMessagesWithClients;
 
-  /// No description provided for @startConversationWithClients.
+  /// Instructional text encouraging user to start conversations with clients
   ///
   /// In en, this message translates to:
   /// **'Start a conversation with clients to follow up on their inquiries'**
   String get startConversationWithClients;
 
-  /// No description provided for @studentPreferences.
+  /// Title for student preferences section
   ///
   /// In en, this message translates to:
   /// **'Student Preferences'**
   String get studentPreferences;
 
-  /// No description provided for @name.
+  /// Label for name field
   ///
   /// In en, this message translates to:
   /// **'Name'**
   String get name;
 
-  /// No description provided for @phone.
+  /// Label for phone number field
   ///
   /// In en, this message translates to:
   /// **'Phone'**

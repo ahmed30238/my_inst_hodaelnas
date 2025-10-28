@@ -1,180 +1,891 @@
 {
     "helloWorld": "Hello World!",
+    "@helloWorld": {
+        "description": "Welcoming message displayed on the main screen or upon login"
+    },
+
     "searchHint": "Write to search",
+    "@searchHint": {
+        "description": "Placeholder text shown in search input field before user types"
+    },
+
     "lectureSchedule": "Lecture Schedule",
+    "@lectureSchedule": {
+        "description": "Title for the lecture schedule page or section"
+    },
+
     "viewAll": "View All",
+    "@viewAll": {
+        "description": "Button or link text to view all items in a list"
+    },
+
     "loadingMore": "Loading more...",
+    "@loadingMore": {
+        "description": "Loading message displayed while fetching additional content"
+    },
+
     "loadMore": "Load more",
+    "@loadMore": {
+        "description": "Button text to load more items from a list"
+    },
+
     "tryAgain": "Try again",
+    "@tryAgain": {
+        "description": "Button text shown on error screens to retry the action"
+    },
+
     "weeklyWorkingHours": "Weekly Working Hours",
+    "@weeklyWorkingHours": {
+        "description": "Title for the section displaying weekly working hours"
+    },
+
     "settings": "Settings",
+    "@settings": {
+        "description": "Title for the app settings page"
+    },
+
     "noChangesMade": "No changes were made",
+    "@noChangesMade": {
+        "description": "Message displayed when no appointments have been modified"
+    },
+
     "language": "Language",
+    "@language": {
+        "description": "Label for language selection option in settings"
+    },
+
     "arabic": "Arabic",
+    "@arabic": {
+        "description": "Arabic language option"
+    },
+
     "english": "English",
+    "@english": {
+        "description": "English language option"
+    },
+
     "timeOverlap": "There is an overlap between these times and other times",
+    "@timeOverlap": {
+        "description": "Error message shown when appointment times overlap"
+    },
+
     "endTimeAfterStart": "The end time must be after the start time",
+    "@endTimeAfterStart": {
+        "description": "Validation error message for end time must be after start time"
+    },
+
     "noDates": "No available dates",
+    "@noDates": {
+        "description": "Message displayed when there are no scheduled appointments"
+    },
+
     "editWorkHours": "Edit Working Hours",
+    "@editWorkHours": {
+        "description": "Title for edit work hours page or button"
+    },
+
     "chooseSuitableHours": "Choose suitable working hours",
+    "@chooseSuitableHours": {
+        "description": "Instructional text for selecting suitable working hours"
+    },
+
     "overlapError": "Cannot edit appointments due to overlap",
+    "@overlapError": {
+        "description": "Error message when trying to save overlapping appointments"
+    },
+
     "savedSuccessfully": "Saved successfully",
+    "@savedSuccessfully": {
+        "description": "Success message displayed after saving data"
+    },
+
     "students": "Students",
+    "@students": {
+        "description": "Title for students section or page"
+    },
+
     "noDeliveries": "No deliveries",
+    "@noDeliveries": {
+        "description": "Message displayed when there are no assignment submissions"
+    },
+
     "noExams": "No exams",
+    "@noExams": {
+        "description": "Message displayed when there are no exams available"
+    },
+
     "noNotes": "No notes",
+    "@noNotes": {
+        "description": "Message displayed when there are no notes available"
+    },
+
     "favorite": "Favorite",
+    "@favorite": {
+        "description": "Label or icon text for favorite/starred items"
+    },
+
     "minutesAgo": "minutes ago",
+    "@minutesAgo": {
+        "description": "Text showing elapsed time (minutes ago)"
+    },
+
     "reEnter": "Re-enter",
+    "@reEnter": {
+        "description": "Button text to re-enter a lecture or session"
+    },
+
     "days": "days",
+    "@days": {
+        "description": "Time unit label for days (plural)"
+    },
+
     "hours": "hours",
+    "@hours": {
+        "description": "Time unit label for hours (plural)"
+    },
+
     "lectureName": "Lecture name",
+    "@lectureName": {
+        "description": "Label for lecture name input field or display"
+    },
+
     "nextLectureName": "Next lecture name",
+    "@nextLectureName": {
+        "description": "Label showing the name of the next lecture"
+    },
+
     "studentName": "Student name",
+    "@studentName": {
+        "description": "Label for student name field"
+    },
+
     "age": "Age",
+    "@age": {
+        "description": "Label for age field"
+    },
+
     "renewalDate": "Renewal date",
+    "@renewalDate": {
+        "description": "Label for subscription renewal date"
+    },
+
     "attendancePercentage": "Attendance percentage",
+    "@attendancePercentage": {
+        "description": "Label for student attendance percentage"
+    },
+
     "withoutTitle": "Without title",
+    "@withoutTitle": {
+        "description": "Default text for items without a title"
+    },
+
     "withoutDescription": "Without description",
+    "@withoutDescription": {
+        "description": "Default text for items without a description"
+    },
+
     "read": "Read",
+    "@read": {
+        "description": "Status label for read notifications or messages"
+    },
+
     "reportForStudent": "Report for student",
+    "@reportForStudent": {
+        "description": "Title for student report section"
+    },
+
     "fromTeacher": "From teacher",
+    "@fromTeacher": {
+        "description": "Label indicating content is from the teacher"
+    },
+
     "errorOccurred": "An error occurred",
+    "@errorOccurred": {
+        "description": "Generic error message displayed when an error occurs"
+    },
+
     "program": "Program",
+    "@program": {
+        "description": "Label for program or course name"
+    },
+
     "nextAppointment": "Next appointment",
+    "@nextAppointment": {
+        "description": "Label for the next scheduled appointment"
+    },
+
     "noRegisteredStudents": "You have no registered students",
+    "@noRegisteredStudents": {
+        "description": "Message displayed when teacher has no registered students"
+    },
+
     "dataLoadError": "Error loading data",
+    "@dataLoadError": {
+        "description": "Error message when data fails to load"
+    },
+
     "retry": "Retry",
+    "@retry": {
+        "description": "Button text to retry a failed action"
+    },
+
     "year": "Year",
+    "@year": {
+        "description": "Time unit label for year"
+    },
+
     "search": "Search",
+    "@search": {
+        "description": "Search button or title text"
+    },
+
     "email": "Email",
+    "@email": {
+        "description": "Label for email address field"
+    },
+
     "accountInformation": "Account Information",
+    "@accountInformation": {
+        "description": "Title for account information page"
+    },
+
     "schedule": "Schedule",
+    "@schedule": {
+        "description": "Title for schedule or appointments section"
+    },
+
     "addLinks": "Add Links",
+    "@addLinks": {
+        "description": "Button text to add links"
+    },
+
     "lectureCancellationRequests": "Lecture Cancellation Requests",
+    "@lectureCancellationRequests": {
+        "description": "Title for lecture cancellation requests section"
+    },
+
     "financialTransactions": "Financial Transactions",
+    "@financialTransactions": {
+        "description": "Title for financial transactions page"
+    },
+
     "aboutApp": "About App",
+    "@aboutApp": {
+        "description": "Title for about app page"
+    },
+
     "changePassword": "Change Password",
+    "@changePassword": {
+        "description": "Button or page title for changing password"
+    },
+
     "question": "Question",
+    "@question": {
+        "description": "Label for question field in exam or FAQ"
+    },
+
     "answer": "Answer",
+    "@answer": {
+        "description": "Label for answer field in exam or FAQ"
+    },
+
     "programs": "Programs",
+    "@programs": {
+        "description": "Title for programs or courses page"
+    },
+
     "exams": "Exams",
+    "@exams": {
+        "description": "Title for exams section or page"
+    },
+
     "statistics": "Statistics",
+    "@statistics": {
+        "description": "Title for statistics page"
+    },
+
     "back": "Back",
+    "@back": {
+        "description": "Back button text"
+    },
+
     "noStudentsCurrently": "No students currently",
+    "@noStudentsCurrently": {
+        "description": "Message displayed when there are currently no students"
+    },
+
     "nextLecture": "Next lecture",
+    "@nextLecture": {
+        "description": "Label for the next scheduled lecture"
+    },
+
     "notifications": "Notifications",
+    "@notifications": {
+        "description": "Title for notifications page"
+    },
+
     "data": "Data",
+    "@data": {
+        "description": "Label for data section or field"
+    },
+
     "messagingType": "Messaging Type",
+    "@messagingType": {
+        "description": "Label for messaging type selection"
+    },
+
     "chooseSuitableMethod": "Choose suitable method",
+    "@chooseSuitableMethod": {
+        "description": "Instructional text for choosing appropriate method"
+    },
+
     "currentLecture": "Current Lecture",
+    "@currentLecture": {
+        "description": "Label for the current ongoing lecture"
+    },
+
     "lectureTime": "Lecture Time",
+    "@lectureTime": {
+        "description": "Label for lecture scheduled time"
+    },
+
     "lectureDuration": "Lecture Duration",
+    "@lectureDuration": {
+        "description": "Label for lecture duration"
+    },
+
     "mathLectureGradeSix": "Math Lecture for Grade Six",
+    "@mathLectureGradeSix": {
+        "description": "Example lecture name: Math lecture for grade six"
+    },
+
     "studentData": "Student Data",
+    "@studentData": {
+        "description": "Title for student data section"
+    },
+
     "programName": "Program Name",
+    "@programName": {
+        "description": "Label for program name field"
+    },
+
     "ahmadAymen": "Ahmad Aymen",
+    "@ahmadAymen": {
+        "description": "Example student name"
+    },
+
     "mathHomeworkGradeSixPrimary": "Math Homework for Sixth Grade Primary",
+    "@mathHomeworkGradeSixPrimary": {
+        "description": "Example homework title: Math homework for sixth grade primary"
+    },
+
     "report1": "Report 1",
+    "@report1": {
+        "description": "Example report title"
+    },
+
     "reportExample": "Example: This text is part of the process of improving the user experience through text. Example: This text is part of the process of improving the user experience through text.",
+    "@reportExample": {
+        "description": "Example report text placeholder"
+    },
+
     "userName": "Name",
+    "@userName": {
+        "description": "Label for user name field"
+    },
+
     "live": "Live",
+    "@live": {
+        "description": "Label indicating live status (ongoing lecture)"
+    },
+
     "endLecture": "End Lecture",
+    "@endLecture": {
+        "description": "Button text to end the lecture"
+    },
+
     "doYouWantToEndLecture": "Do you want to end the lecture?",
+    "@doYouWantToEndLecture": {
+        "description": "Confirmation dialog message asking if user wants to end the lecture"
+    },
+
     "lectureData": "Lecture Data",
+    "@lectureData": {
+        "description": "Title for lecture data section"
+    },
+
     "viaZoomApp": "Via Zoom App",
+    "@viaZoomApp": {
+        "description": "Label indicating lecture is via Zoom app"
+    },
+
     "reEnterLecture": "Re-enter Lecture",
+    "@reEnterLecture": {
+        "description": "Button text to re-enter the lecture"
+    },
+
     "endLectureButton": "End Lecture",
+    "@endLectureButton": {
+        "description": "Button text to end lecture"
+    },
+
     "teacherLectureReport": "Teacher's lecture report",
+    "@teacherLectureReport": {
+        "description": "Title for teacher's report about the lecture"
+    },
+
     "createAssignment": "Create Assignment",
+    "@createAssignment": {
+        "description": "Button text to create a new assignment"
+    },
+
     "studentEvaluation": "Student Evaluation",
+    "@studentEvaluation": {
+        "description": "Title for student evaluation section"
+    },
+
     "subscriptedStudents": "Subscribed Students",
+    "@subscriptedStudents": {
+        "description": "Label for subscribed/enrolled students"
+    },
+
     "minutes": "Minutes",
+    "@minutes": {
+        "description": "Time unit label for minutes (plural)"
+    },
+
     "since3Minutes": "Since 3 minutes",
+    "@since3Minutes": {
+        "description": "Text showing elapsed time (3 minutes ago)"
+    },
+
     "lectureReport": "Lecture Report",
+    "@lectureReport": {
+        "description": "Title for lecture report"
+    },
+
     "finished": "Finished",
+    "@finished": {
+        "description": "Status label indicating something has finished"
+    },
+
     "underReviewForCancellation": "Under review for cancellation",
+    "@underReviewForCancellation": {
+        "description": "Status label for items under review for cancellation"
+    },
+
     "sessionFinished": "Session finished",
+    "@sessionFinished": {
+        "description": "Message indicating the session has ended"
+    },
+
     "sessionInProgress": "Session in progress",
+    "@sessionInProgress": {
+        "description": "Message indicating the session is currently in progress"
+    },
+
     "after": "After",
+    "@after": {
+        "description": "Preposition used in time expressions (after)"
+    },
+
     "day": "Day",
+    "@day": {
+        "description": "Time unit label for single day"
+    },
+
     "twoDay": "Two days",
+    "@twoDay": {
+        "description": "Time unit label for two days"
+    },
+
     "hour": "Hour",
+    "@hour": {
+        "description": "Time unit label for single hour"
+    },
+
     "minute": "Minute",
+    "@minute": {
+        "description": "Time unit label for single minute"
+    },
+
     "now": "Now",
+    "@now": {
+        "description": "Label indicating current time (now)"
+    },
+
     "cancelLecture": "Cancel Lecture",
+    "@cancelLecture": {
+        "description": "Button text to cancel a lecture"
+    },
+
     "goToLecture": "Go to Lecture",
+    "@goToLecture": {
+        "description": "Button text to navigate to/join the lecture"
+    },
+
     "lectureTimeNotYet": "Lecture time has not yet arrived",
+    "@lectureTimeNotYet": {
+        "description": "Message indicating the lecture time hasn't arrived yet"
+    },
+
     "writeReport": "Write Report",
+    "@writeReport": {
+        "description": "Button or title text for writing a report"
+    },
+
     "whatCancelReason": "What is the reason for cancellation?",
+    "@whatCancelReason": {
+        "description": "Question asking for the reason of cancellation"
+    },
+
     "submitRequest": "Submit Request",
+    "@submitRequest": {
+        "description": "Button text to submit a request"
+    },
+
     "link": "Link",
+    "@link": {
+        "description": "Label for link/URL field"
+    },
+
     "lectureNotStarted": "Lecture has not started yet",
+    "@lectureNotStarted": {
+        "description": "Message indicating the lecture hasn't started yet"
+    },
+
     "assignmentTitle": "Assignment Title",
+    "@assignmentTitle": {
+        "description": "Label for assignment title field"
+    },
+
     "example": "Example:",
+    "@example": {
+        "description": "Label prefix for examples"
+    },
+
     "assignmentText": "Assignment Text",
+    "@assignmentText": {
+        "description": "Label for assignment text/content field"
+    },
+
     "assignmentDeadline": "Assignment Deadline",
+    "@assignmentDeadline": {
+        "description": "Label for assignment submission deadline"
+    },
+
     "next": "Next",
+    "@next": {
+        "description": "Button text to go to next step or page"
+    },
+
     "choice1": "Choice 1",
+    "@choice1": {
+        "description": "Label for first choice/option in multiple choice"
+    },
+
     "and": "and",
+    "@and": {
+        "description": "Conjunction word (and)"
+    },
+
     "improvement": "Improvement",
+    "@improvement": {
+        "description": "Label for improvement section or feature"
+    },
+
     "examsAssignments": "Exams & Assignments",
+    "@examsAssignments": {
+        "description": "Title for exams and assignments section"
+    },
+
     "community": "Our Community",
+    "@community": {
+        "description": "Title for community section"
+    },
+
     "managements": "Managements",
+    "@managements": {
+        "description": "Title for managements/departments section"
+    },
+
     "controlPanel": "Control Panel",
+    "@controlPanel": {
+        "description": "Title for control panel/dashboard"
+    },
+
     "personalData": "Personal Data",
+    "@personalData": {
+        "description": "Title for personal data section"
+    },
+
     "main": "Home",
+    "@main": {
+        "description": "Label for main/home page"
+    },
+
     "createNewTest": "Create New Test",
+    "@createNewTest": {
+        "description": "Button text to create a new test/exam"
+    },
+
     "createNewDelivery": "Create New Assignment",
+    "@createNewDelivery": {
+        "description": "Button text to create a new assignment"
+    },
+
     "deliveryText": "Assignment Text",
+    "@deliveryText": {
+        "description": "Label for assignment submission text field"
+    },
+
     "studentAnswer": "Student Answer",
+    "@studentAnswer": {
+        "description": "Label for student's answer section"
+    },
+
     "studentAttachments": "Student Attachments",
+    "@studentAttachments": {
+        "description": "Label for student's file attachments"
+    },
+
     "answerEvaluation": "Answer Evaluation",
+    "@answerEvaluation": {
+        "description": "Title for answer evaluation section"
+    },
+
     "noAttachments": "No attachments",
+    "@noAttachments": {
+        "description": "Message displayed when there are no file attachments"
+    },
+
     "pdfFile": "PDF File",
+    "@pdfFile": {
+        "description": "Label for PDF file type"
+    },
+
     "file": "File",
-    "reviewed":"Reviewed",
+    "@file": {
+        "description": "Generic label for file"
+    },
+
+    "reviewed": "Reviewed",
+    "@reviewed": {
+        "description": "Status label indicating item has been reviewed"
+    },
+
     "newWord": "New",
+    "@newWord": {
+        "description": "Status label indicating something is new"
+    },
+
     "updated": "Update",
+    "@updated": {
+        "description": "Status label indicating something has been updated"
+    },
+
     "assignmentError": "An error occurred while loading assignments",
+    "@assignmentError": {
+        "description": "Error message when assignments fail to load"
+    },
+
     "renewalPercent": "Renewal percent",
+    "@renewalPercent": {
+        "description": "Label for renewal percentage"
+    },
+
     "studentsCount": "Student count",
+    "@studentsCount": {
+        "description": "Label for students count"
+    },
+
     "studentLevel": "Student level",
+    "@studentLevel": {
+        "description": "Label for student level/grade"
+    },
+
     "errorLoadingSubmissions": "An error occurred while loading submissions",
+    "@errorLoadingSubmissions": {
+        "description": "Error message when submissions fail to load"
+    },
+
     "noAnswersToDisplay": "No answers to display",
+    "@noAnswersToDisplay": {
+        "description": "Message displayed when there are no answers to show"
+    },
+
     "noAssignments": "No assignments available",
+    "@noAssignments": {
+        "description": "Message displayed when there are no assignments"
+    },
+
     "loading": "Loading...",
+    "@loading": {
+        "description": "Loading indicator message"
+    },
+
     "noStudentSubmissions": "No student has submitted yet",
+    "@noStudentSubmissions": {
+        "description": "Message displayed when no students have submitted yet"
+    },
+
     "questionsAndAnswers": "Questions and Answers",
+    "@questionsAndAnswers": {
+        "description": "Title for Q&A section"
+    },
+
     "rightAnswer": "Right Answer",
+    "@rightAnswer": {
+        "description": "Label for correct answer"
+    },
+
     "wrongAnswer": "Wrong Answer",
+    "@wrongAnswer": {
+        "description": "Label for wrong answer"
+    },
+
     "mark": "Mark",
+    "@mark": {
+        "description": "Label for grade/mark"
+    },
+
     "noStudentsAvailable": "No students available for this quiz",
+    "@noStudentsAvailable": {
+        "description": "Message displayed when no students are available for this exam"
+    },
+
     "studentDidNotTakeExam": "The student has not taken the exam yet",
-    "examTitle":"Exam title",
+    "@studentDidNotTakeExam": {
+        "description": "Message indicating student hasn't taken the exam yet"
+    },
+
+    "examTitle": "Exam title",
+    "@examTitle": {
+        "description": "Label for exam title/name"
+    },
+
     "assignments": "Assignments",
+    "@assignments": {
+        "description": "Title for assignments section"
+    },
+
     "registeredStudent": "Registered student",
+    "@registeredStudent": {
+        "description": "Label for registered students"
+    },
+
     "completedStudent": "Completed student",
+    "@completedStudent": {
+        "description": "Label for students who have completed"
+    },
+
     "show": "Show",
+    "@show": {
+        "description": "Button text to show/display content"
+    },
+
     "noChatsAvailable": "No chats available",
+    "@noChatsAvailable": {
+        "description": "Message displayed when there are no chat conversations"
+    },
+
     "noNotifications": "No notifications",
+    "@noNotifications": {
+        "description": "Message displayed when there are no notifications"
+    },
+
     "noNotificationsFound": "No notifications found yet",
+    "@noNotificationsFound": {
+        "description": "Message displayed when no notifications have been found yet"
+    },
+
     "refresh": "Refresh",
+    "@refresh": {
+        "description": "Button text to refresh content"
+    },
+
     "unknownError": "Unknown error",
+    "@unknownError": {
+        "description": "Generic unknown error message"
+    },
+
     "showToday": "Show Today",
+    "@showToday": {
+        "description": "Button text to show today's content"
+    },
+
     "noData": "No Data Available",
+    "@noData": {
+        "description": "Message displayed when there is no data available"
+    },
+
     "accountInfo": "Account Information",
+    "@accountInfo": {
+        "description": "Title for account information section"
+    },
+
     "edit": "Edit",
+    "@edit": {
+        "description": "Button text to edit content"
+    },
+
     "usernameAr": "Username in Arabic",
+    "@usernameAr": {
+        "description": "Label for username in Arabic"
+    },
+
     "usernameArHint": "Mohamed Essam El-Meligy",
+    "@usernameArHint": {
+        "description": "Hint/placeholder text for Arabic username field"
+    },
+
     "usernameEn": "Username in English",
+    "@usernameEn": {
+        "description": "Label for username in English"
+    },
+
     "logout": "Logout",
+    "@logout": {
+        "description": "Button text to logout"
+    },
+
     "logoutConfirmation": "Are you sure you want to logout?",
+    "@logoutConfirmation": {
+        "description": "Confirmation dialog message asking if user wants to logout"
+    },
+
     "yes": "Yes",
+    "@yes": {
+        "description": "Affirmative response (Yes)"
+    },
+
     "no": "No",
+    "@no": {
+        "description": "Negative response (No)"
+    },
+
     "noMessagesWithClients": "No messages with clients",
+    "@noMessagesWithClients": {
+        "description": "Message displayed when there are no messages with clients"
+    },
+
     "startConversationWithClients": "Start a conversation with clients to follow up on their inquiries",
-    "studentPreferences" : "Student Preferences",
+    "@startConversationWithClients": {
+        "description": "Instructional text encouraging user to start conversations with clients"
+    },
+
+    "studentPreferences": "Student Preferences",
+    "@studentPreferences": {
+        "description": "Title for student preferences section"
+    },
+
     "name": "Name",
-    "phone": "Phone"
+    "@name": {
+        "description": "Label for name field"
+    },
+
+    "phone": "Phone",
+    "@phone": {
+        "description": "Label for phone number field"
+    }
 }
