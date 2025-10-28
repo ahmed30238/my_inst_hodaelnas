@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io' show Platform;
+import 'package:eazifly/core/enums/chat_types.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/router.dart';
@@ -67,7 +68,7 @@ Future<bool> requestExactAlarmPermission() async {
     }
   }
 
-  return true; // iOS مش محتاج exact alarm permission
+  return true;
 }
 
 class NotificationService {
@@ -188,7 +189,6 @@ class NotificationService {
     await _handleInitialMessage();
   }
 
-  /// Handle messages when app is in foreground
   void _handleForegroundMessage(RemoteMessage message) {
     _logNotificationData(message);
     showNotification(message);
@@ -196,7 +196,6 @@ class NotificationService {
     _processGeneralNotification(message);
   }
 
-  /// Handle messages when app is opened from background
   void _handleBackgroundMessage(RemoteMessage message) {
     if (_isChatNotification(message)) {
       _navigateToChatScreen(message);
@@ -303,6 +302,7 @@ class NotificationService {
 
   void _logNotificationData(RemoteMessage message) {
     log("this is notification${message.data.toString()}");
+    log("this is data ${message.data}");
     log("${message.data[NotificationConstants.typeKey]}");
     log("${message.data[NotificationConstants.chatIdKey]}");
     log("${message.data[NotificationConstants.chatIdKey] is String}");
@@ -324,7 +324,7 @@ class NotificationService {
 
   void _processGeneralNotification(RemoteMessage message) {
     final notification = GetLatestNotificationDatumEntities(
-      id: DateTime.now().millisecondsSinceEpoch,
+      id: int.tryParse(message.data["notification_id"] ?? 0),
       title: message.notification?.title ?? '',
       message: message.notification?.body ?? '',
       read: false,
@@ -397,11 +397,15 @@ class NotificationService {
     }
 
     log("navigating to chat screen");
-    await _chatsCubit?.getOldChats();
+    await _chatsCubit?.getOldChats(specificChatType: ChatTypes.private);
     _chatsCubit?.fillCurrentStudent(int.tryParse(chatId) ?? 0);
     navKey.currentState?.pushNamed(
       RoutePaths.dmViewPath,
-      arguments: {"chatId": chatId},
+      arguments: {
+        "chatId": chatId,
+        "name": "${_chatsCubit?.currentStudent?.name}",
+        "image": _chatsCubit?.currentStudent?.image,
+      },
     );
   }
 
@@ -454,7 +458,11 @@ class NotificationService {
             _chatsCubit!.fillCurrentStudent(int.tryParse(chatId) ?? 0);
             navKey.currentState!.pushNamed(
               RoutePaths.dmViewPath,
-              arguments: {"chatId": chatId},
+              arguments: {
+                "chatId": chatId,
+                "name": "${_chatsCubit?.currentStudent?.name}",
+                "image": _chatsCubit?.currentStudent?.image,
+              },
             );
           } else {
             log(

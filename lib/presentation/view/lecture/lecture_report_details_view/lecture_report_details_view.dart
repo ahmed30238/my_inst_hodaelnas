@@ -95,7 +95,7 @@ class _LectureReportDetailsViewState extends State<LectureReportDetailsView> {
                         "حدث خطأ في تحميل البيانات",
                         style: MainTextStyle.mediumTextStyle(
                           fontSize: 14,
-                          color: MainColors.onError,
+                          color: MainColors.error,
                         ),
                       ),
                     ),

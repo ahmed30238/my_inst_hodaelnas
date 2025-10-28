@@ -105,7 +105,6 @@ class AppRouter {
           BlocProvider(
             create: (context) => HostsCubit(
               showAllHostsUseCase: sl(),
-              showInstructorProfileUseCase: sl(),
               addInstructorNewHostUseCase: sl(),
               getPendingLinksUseCase: sl(),
             ),
@@ -136,7 +135,7 @@ class AppRouter {
           settings,
         );
       case RoutePaths.editProfile:
-        var cubit = settings.arguments as AccountdataCubit;
+        var cubit = settings.arguments as AccountDataCubit;
         return createRoute(
           BlocProvider.value(value: cubit, child: const EditProfile()),
           settings,
@@ -166,7 +165,10 @@ class AppRouter {
       case RoutePaths.accountDataPath:
         return createRoute(
           BlocProvider(
-            create: (context) => AccountdataCubit(updateProfileUsecase: sl()),
+            create: (context) => AccountDataCubit(
+              updateProfileUsecase: sl(),
+              showInstructorProfileUseCase: sl(),
+            ),
             child: const AccountData(),
           ),
           settings,
@@ -365,8 +367,14 @@ class AppRouter {
 
       case RoutePaths.dmViewPath:
         var arguemtns = settings.arguments as Map<String, dynamic>;
+        String? name = arguemtns["name"] as String? ?? "";
+        String? image = arguemtns["image"] as String? ?? "";
         return createRoute(
-          DmView(chatId: arguemtns['chatId'] as String),
+          DmView(
+            chatId: arguemtns['chatId'] as String,
+            name: name,
+            image: image,
+          ),
           settings,
         );
       case RoutePaths.studentDataViewPath:

@@ -11,13 +11,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeNotificationCubit extends Cubit<HomeNotificationState> {
   HomeNotificationCubit({
-    required this.getLatestNotificationsUsecase,
+    required this.getLatestNotificationsUseCase,
     required this.readNotificationUsecase,
   }) : super(HomeNotificationInitial());
 
   static HomeNotificationCubit get(context) => BlocProvider.of(context);
 
   final ScrollController _scrollController = ScrollController();
+
   ScrollController get scrollController => _scrollController;
 
   scrollControllerMethod() {
@@ -29,13 +30,15 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
     });
   }
 
-  final GetLatestNotificationUsecase getLatestNotificationsUsecase;
+  final GetLatestNotificationUsecase getLatestNotificationsUseCase;
   GetLatestNotificationsEntities? latestNotificationEntities;
 
   final List<GetLatestNotificationDatumEntities> _notifications = [];
+
   List<GetLatestNotificationDatumEntities> get notifications => _notifications;
 
   final List<bool> _isRead = [];
+
   List<bool> get isRead => _isRead;
 
   int _offset = 0;
@@ -44,9 +47,9 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
   bool hasMore = true;
   bool getNotificationsLoader = false;
 
-  // ✅ إضافة إشعار في الوقت الحقيقي وتحديث isRead
   void addRealTimeNotification(
-      GetLatestNotificationDatumEntities notification) {
+    GetLatestNotificationDatumEntities notification,
+  ) {
     _notifications.insert(0, notification);
     _isRead.insert(0, notification.read ?? false);
     emit(NotificationSuccess());
@@ -57,7 +60,9 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
     String type = 'instructor',
   }) async {
     log("is fetching $_isFetching has more $hasMore");
-    if (_isFetching || !hasMore) return;
+    log("is returning? ${(_isFetching || !hasMore)}");
+    if (_isFetching || (!hasMore && !isInitial)) return;
+
 
     _isFetching = true;
 
@@ -73,11 +78,8 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
     }
 
     try {
-      final result = await getLatestNotificationsUsecase.call(
-        parameter: GetLatestNotificationParameters(
-          offset: _offset,
-          type: type,
-        ),
+      final result = await getLatestNotificationsUseCase.call(
+        parameter: GetLatestNotificationParameters(offset: _offset, type: type),
       );
 
       result.fold(
@@ -125,30 +127,13 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
     result.fold(
       (l) {
         _isRead[index] = false;
-        delightfulToast(
-          message: "حدث خطأ",
-          context: context,
-        );
+        delightfulToast(message: "حدث خطأ", context: context);
         emit(ReadNotificationErrorState(errorMessage: l.message));
       },
       (r) {
         readNotificationEntities = r;
         emit(ReadNotificationSuccessState());
-        emit(NotificationSuccess()); // ✅ إعادة بناء الواجهة لتحديث Badge
       },
     );
-  }
-
-  // ✅ تحديث واجهة العرض بعد الرجوع من صفحة الإشعارات
-  void refreshReadStatus() {
-    emit(NotificationSuccess());
-  }
-
-  void reset() {
-    _notifications.clear();
-    _isRead.clear();
-    _offset = 0;
-    hasMore = true;
-    emit(NotificationInitial());
   }
 }

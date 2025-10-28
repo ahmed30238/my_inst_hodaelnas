@@ -3,6 +3,7 @@ import 'package:eazifly/core/component/home_appbar.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
 import 'package:eazifly/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly/core/component/teacher_program_container.dart';
+import 'package:eazifly/core/enums/chat_types.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
@@ -30,7 +31,7 @@ class _ProgramsViewState extends State<ProgramsView> {
   @override
   void initState() {
     ProgramsCubit.get(context).getPrograms(isFilter: false, context: context);
-    ChatsCubit.get(context).getOldChats();
+    ChatsCubit.get(context).getOldChats(specificChatType: ChatTypes.private);
     super.initState();
   }
 

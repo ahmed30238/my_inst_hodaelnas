@@ -10,11 +10,11 @@ class ChatItem extends StatelessWidget {
   final String name;
   final String lastMessageContent;
   final String time;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final bool isFirstChat;
   const ChatItem({
     super.key,
-    required this.onTap,
+    this.onTap,
     required this.profileAvatar,
     required this.name,
     required this.lastMessageContent,
@@ -46,6 +46,7 @@ class ChatItem extends StatelessWidget {
                     width: 48.w,
                     borderWidth: 1.w,
                     shape: BoxShape.circle,
+                    name: name,
                     imageUrl: profileAvatar,
                   ),
                   12.pw,

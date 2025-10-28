@@ -29,7 +29,7 @@ Map<String, dynamic> _$GetLatestNotificationModelToJson(
 GetLatestNotificationDatumModel _$GetLatestNotificationDatumModelFromJson(
   Map<String, dynamic> json,
 ) => GetLatestNotificationDatumModel()
-  ..id = (json['id'] as num?)?.toInt()
+  ..id = customInt(json['id'])
   ..type = json['type'] as String?
   ..read = json['read'] as bool?
   ..title = json['title'] as String?

@@ -19,14 +19,6 @@ class ShowAllHostsErrorState extends HostsState {
   ShowAllHostsErrorState({required this.errorMessage});
 }
 
-//! Show Instructor Profile States
-class ShowInstructorProfileLoadingState extends HostsState {}
-class ShowInstructorProfileSuccessState extends HostsState {}
-class ShowInstructorProfileErrorState extends HostsState {
-  final String errorMessage;
-  ShowInstructorProfileErrorState({required this.errorMessage});
-}
-
 //! Add Instructor New Hosts States
 class AddInstructorNewHostsLoadingState extends HostsState {}
 class AddInstructorNewHostsSuccessState extends HostsState {}

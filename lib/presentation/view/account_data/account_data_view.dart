@@ -1,3 +1,4 @@
+import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/home_appbar.dart';
@@ -10,7 +11,6 @@ import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/settings/accountdata_cubit.dart';
-import 'package:eazifly/presentation/view/account_data/widgets/profile_image_widget.dart';
 import 'package:eazifly/presentation/view/account_data/widgets/user_name_text.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +23,7 @@ class AccountData extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var lang = context.loc!;
-    AccountdataCubit cubit = AccountdataCubit.get(context);
+    AccountDataCubit cubit = AccountDataCubit.get(context);
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
@@ -85,10 +85,12 @@ class AccountData extends StatelessWidget {
                           ),
                         );
                       }
-                      return ProfileImageWidget(
-                        isEditable: false,
-                        image: loginData?.image ?? "",
-                        onEditTap: () {},
+                      return AvatarImage(
+                        width: 90.w,
+                        height: 90.h,
+                        shape: BoxShape.circle,
+                        imageUrl: loginData?.image ?? "",
+                        // name: loginData?.name ?? "",
                       );
                     },
                   ),
@@ -97,15 +99,15 @@ class AccountData extends StatelessWidget {
                 UserNameText(name: loginData?.nameEn ?? ""),
                 32.ph,
                 TitledFormFieldItem(
-                  enabled: false,
+                  absorbing: true,
                   iconWidget: 0.ph,
                   controller: TextEditingController(text: loginData?.nameAr),
-                  formfieldHintText: "محمد عصام المليجي",
+                  formfieldHintText: "",
                   titleText: lang.usernameAr,
                 ),
                 16.ph,
                 TitledFormFieldItem(
-                  enabled: false,
+                  absorbing: true,
                   iconWidget: 0.ph,
                   titleText: lang.usernameEn,
                   formfieldHintText: "",
@@ -113,25 +115,15 @@ class AccountData extends StatelessWidget {
                 ),
                 16.ph,
                 TitledFormFieldItem(
-                  enabled: false,
+                  absorbing: true,
                   titleText: lang.email,
                   formfieldHintText: "",
-                  formfieldEnText: "${loginData?.phone}",
+                  formfieldEnText: "${loginData?.email}",
                   iconWidget: Icon(
                     Icons.done_all_outlined,
                     color: MainColors.secondaryDark,
                   ),
                 ),
-                // 16.ph,
-                // const TitledFormFieldItem(
-                //   enabled: false,
-                //   titleText: "كلمة المرور",
-                //   iconWidget: Icon(
-                //     Icons.done_all_outlined,
-                //     color: MainColors.blueMoreTextColor,
-                //   ),
-                //   formfieldHintText: "Ahmed@gmail.com",
-                // ),
               ],
             ),
           ),

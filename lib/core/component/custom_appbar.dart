@@ -77,6 +77,7 @@ class CustomAppBar extends AppBar {
                            width: 28.w,
                            shape: BoxShape.circle,
                            imageUrl: dmImageUrl,
+                           name: dmTitle,
                          ),
                          8.pw,
                          Text(

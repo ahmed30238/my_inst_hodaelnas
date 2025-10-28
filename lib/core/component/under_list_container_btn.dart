@@ -18,6 +18,7 @@ class UnderListContainer extends StatelessWidget {
   final String? studentName;
   final String? studentImage;
   final String? studentId;
+
   const UnderListContainer({
     super.key,
     required this.userId,
@@ -31,7 +32,7 @@ class UnderListContainer extends StatelessWidget {
     return BlocBuilder<ChatsCubit, ChatsState>(
       builder: (context, state) {
         var cubit = context.read<ChatsCubit>();
-        final StudentsCubit studentsCubit= context.read<StudentsCubit>();
+        final StudentsCubit studentsCubit = context.read<StudentsCubit>();
         var homeCubit = context.read<HomePageCubit>();
 
         return Container(
@@ -53,28 +54,28 @@ class UnderListContainer extends StatelessWidget {
                   onPressed: totalLoader
                       ? () {}
                       : () async {
-                          var chatId = studentsCubit.studentsEntities?.data
+                          var student = studentsCubit.studentsEntities?.data
                               ?.firstWhere(
                                 (element) => element.student?.id == userId,
                               )
-                              .student
-                              ?.chatId;
+                              .student;
+                          int? chatId = student?.chatId;
                           log("chat id is $chatId");
                           if (chatId != null) {
                             cubit.fillCurrentStudent(chatId);
                             log("${cubit.currentStudent?.name}");
-                            Future.delayed(
-                              const Duration(milliseconds: 100),
-                              () {
-                                if (context.mounted) {
-                                  Navigator.pushNamed(
-                                    context,
-                                    RoutePaths.dmViewPath,
-                                    arguments: {"chatId": chatId.toString()},
-                                  );
-                                }
-                              },
-                            );
+                            if (context.mounted) {
+                              Navigator.pushNamed(
+                                context,
+                                RoutePaths.dmViewPath,
+                                arguments: {
+                                  "chatId": chatId.toString(),
+                                  "name":
+                                      "${student?.firstName} ${student?.lastName}",
+                                  "image": student?.image,
+                                },
+                              );
+                            }
                             log("returned");
                             return;
                           } else {
@@ -101,18 +102,18 @@ class UnderListContainer extends StatelessWidget {
                                   log(
                                     "name is: ${cubit.currentStudent?.name} type is: ${cubit.currentStudent?.type}",
                                   );
-                                  Future.delayed(
-                                    const Duration(milliseconds: 200),
-                                    () {
-                                      if (context.mounted) {
-                                        Navigator.pushNamed(
-                                          context,
-                                          RoutePaths.dmViewPath,
-                                          arguments: {"chatId": chatId},
-                                        );
-                                      }
-                                    },
-                                  );
+                                  if (context.mounted) {
+                                    Navigator.pushNamed(
+                                      context,
+                                      RoutePaths.dmViewPath,
+                                      arguments: {
+                                        "chatId": chatId.toString(),
+                                        "name":
+                                            "${student?.firstName} ${student?.lastName}",
+                                        "image": student?.image,
+                                      },
+                                    );
+                                  }
                                 });
                           }
                         },

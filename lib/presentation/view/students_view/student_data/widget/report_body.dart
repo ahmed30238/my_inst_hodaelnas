@@ -47,8 +47,9 @@ class ReportBody extends StatelessWidget {
       );
     }
     return ListView.separated(
-      physics: const NeverScrollableScrollPhysics(),
-      shrinkWrap: true,
+      physics: const BouncingScrollPhysics(),
+      controller: scrollController,
+      // shrinkWrap: true,
       itemBuilder: (context, index) {
         final report = getSessionReportsEntity?.data?[index];
         return ReportItem(

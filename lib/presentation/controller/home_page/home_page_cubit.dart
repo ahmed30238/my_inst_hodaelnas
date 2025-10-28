@@ -1,8 +1,5 @@
-import 'dart:developer';
-
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/chat_model/check_chat_tojson.dart';
-import 'package:eazifly/data/models/general_models/session_item_model.dart';
 import 'package:eazifly/data/models/home/change_session_status/change_session_status_tojson.dart';
 import 'package:eazifly/domain/entities/change_session_status_entity.dart';
 import 'package:eazifly/domain/entities/check_chat_entity.dart';
@@ -12,23 +9,34 @@ import 'package:eazifly/domain/entities/update_fcm_token_entity.dart';
 import 'package:eazifly/domain/use_cases/change_session_status_to_ended.dart';
 import 'package:eazifly/domain/use_cases/change_session_status_to_missed.dart';
 import 'package:eazifly/domain/use_cases/change_session_status_to_started.dart';
-import 'package:eazifly/domain/use_cases/change_session_status_usecase.dart';
 import 'package:eazifly/domain/use_cases/check_chat_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_meeting_url_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_my_sessions_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_question_usecase.dart';
 import 'package:eazifly/domain/use_cases/update_fcm_token_usecase.dart';
 import 'package:eazifly/presentation/controller/home_page/home_page_state.dart';
-import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../domain/entities/change_session_status_to_started_entity.dart';
-import '../../../domain/entities/general_entities/taps_entities/session_list_entities.dart';
+import '../../../domain/use_cases/change_session_status_usecase.dart';
+import '../../view/main_page/home_page.dart';
+import '../common/get_session_mixin.dart';
 
-class HomePageCubit extends Cubit<HomePageState> {
+class HomePageCubit extends Cubit<HomePageState>
+    with GetSessionsMixin<HomePageState> {
+  @override
+  final GetMySessionsUseCase getMySessionsUseCase;
+  final GetProgramQuestionUsecase getProgramQuestionUsecase;
+  final UpdateFcmTokenUsecase updateFcmTokenUsecase;
+  final CheckChatUsecase checkChatUsecase;
+  final ChangeSessionStatusToMissedUseCase changeSessionStatusToMissedUseCase;
+  final ChangeSessionStatusToStartedUseCase changeSessionStatusToStartedUseCase;
+  final ChangeSessionStatusToEndedUseCase changeSessionStatusToEndedUseCase;
+  final GetMeetingUrlUseCase getMeetingUrlUseCase;
+
   HomePageCubit({
-    required this.getMySessionsUsecase,
+    required this.getMySessionsUseCase,
     required this.getProgramQuestionUsecase,
     required this.updateFcmTokenUsecase,
     required this.checkChatUsecase,
@@ -40,82 +48,35 @@ class HomePageCubit extends Cubit<HomePageState> {
 
   static HomePageCubit get(context) => BlocProvider.of(context);
 
-  GetMySessionsUseCase getMySessionsUsecase;
-  GeneralSessionsListEntity? model;
+  @override
+  void emitLoadingState() => emit(GetSessionsLoadingState());
 
-  int currentPage = 1;
-  final int perPage = 10;
-  List<GeneralSessionItemModel> allSessions = [];
-  bool hasMoreData = true;
-  bool isLoadingMore = false;
+  @override
+  void emitLoadMoreState() => emit(GetSessionsLoadMoreState());
 
-  Future<void> getSessions({bool isLoadMore = false}) async {
-    if (!isLoadMore) {
-      emit(GetSessionsLoadingState());
-      currentPage = 1;
-      allSessions.clear();
-      hasMoreData = true;
-    } else {
-      if (isLoadingMore || !hasMoreData) return;
-      isLoadingMore = true;
-      emit(GetSessionsLoadMoreState());
-    }
-    var date = DateTime.now();
-    formatDateToYearMonthDay(date);
-    var res = await getMySessionsUsecase.call(
-      parameter: GetMySessionsParameters(
-        currentPage: currentPage,
-        perPage: perPage,
-        date: date.toString().substring(0, 11),
-      ),
-    );
+  @override
+  void emitErrorState(String errorMessage) =>
+      emit(GetSessionsErrorState(errorMessage: errorMessage));
 
-    res.fold(
-      (l) {
-        isLoadingMore = false;
-        if (isLoadMore) {
-          emit(GetSessionsLoadMoreErrorState(errorMessage: l.message));
-        } else {
-          emit(GetSessionsErrorState(errorMessage: l.message));
-        }
-      },
-      (r) {
-        model = r;
-        isLoadingMore = false;
+  @override
+  void emitLoadMoreErrorState(String errorMessage) =>
+      emit(GetSessionsLoadMoreErrorState(errorMessage: errorMessage));
 
-        if (r.data != null) {
-          if (isLoadMore) {
-            allSessions.addAll(r.data!);
-          } else {
-            allSessions = List.from(r.data!);
-          }
-        }
+  @override
+  void emitSuccessState() => emit(GetSessionsSuccessState());
 
-        if (r.meta != null) {
-          hasMoreData = currentPage < (r.meta!.lastPage ?? 1);
-        } else {
-          hasMoreData = (r.data?.length ?? 0) >= perPage;
-        }
-
-        currentPage++;
-
-        final updatedEntity = GeneralSessionsListEntity(
-          data: allSessions,
-          meta: r.meta,
-        );
-        log("length is ${allSessions.length}");
-        emit(GetSessionsSuccessState(getMySessionsEntities: updatedEntity));
-      },
+  Future<void> getSessions({
+    bool isLoadMore = false,
+    String? specifiedDate,
+  }) async {
+    await fetchSessions(
+      date: specifiedDate ?? getDefaultDate(),
+      isLoadMore: isLoadMore,
     );
   }
 
-  void loadMoreSessions() {
-    if (hasMoreData && !isLoadingMore) {
-      getSessions(isLoadMore: true);
-    }
-  }
+  void refreshSessions() => getSessions(isLoadMore: false);
 
-  CheckChatUsecase checkChatUsecase;
   CheckChatEntity? checkChatEntity;
   bool checkChatLoader = false;
 
@@ -147,7 +108,6 @@ class HomePageCubit extends Cubit<HomePageState> {
     );
   }
 
-  GetProgramQuestionUsecase getProgramQuestionUsecase;
   GetProgramQuestionEntities? getProgramQuestionEntities;
 
   void getProgramQuestion() async {
@@ -158,9 +118,7 @@ class HomePageCubit extends Cubit<HomePageState> {
     );
 
     res.fold(
-      (l) {
-        emit(GetProgramQuestionsErrorState(errorMessage: l.message));
-      },
+      (l) => emit(GetProgramQuestionsErrorState(errorMessage: l.message)),
       (r) {
         getProgramQuestionEntities = r;
         emit(GetProgramQuestionsSuccessState());
@@ -169,7 +127,6 @@ class HomePageCubit extends Cubit<HomePageState> {
   }
 
   UpdateFcmTokenEntity? updateFcmTokenEntity;
-  UpdateFcmTokenUsecase updateFcmTokenUsecase;
 
   Future<void> updateFcmToken({
     required String fcmToken,
@@ -193,13 +150,8 @@ class HomePageCubit extends Cubit<HomePageState> {
     );
   }
 
-  void refreshSessions() {
-    getSessions(isLoadMore: false);
-  }
-
   bool changeSessionStatusToEndedLoader = false;
   ChangeSessionStatusEntity? changeSessionStatusToEndedEntity;
-  ChangeSessionStatusToEndedUseCase changeSessionStatusToEndedUseCase;
 
   Future<void> changeSessionStatusToEnded({required int sessionId}) async {
     changeSessionStatusToEndedLoader = true;
@@ -219,7 +171,6 @@ class HomePageCubit extends Cubit<HomePageState> {
       (data) {
         changeSessionStatusToEndedLoader = false;
         changeSessionStatusToEndedEntity = data;
-
         emit(ChangeSessionStatusToEndedSuccessState());
       },
     );
@@ -227,7 +178,6 @@ class HomePageCubit extends Cubit<HomePageState> {
 
   bool changeSessionStatusToMissedLoader = false;
   ChangeSessionStatusEntity? changeSessionStatusToMissedEntity;
-  ChangeSessionStatusToMissedUseCase changeSessionStatusToMissedUseCase;
 
   Future<void> changeSessionStatusToMissed({required int sessionId}) async {
     changeSessionStatusToMissedLoader = true;
@@ -247,7 +197,6 @@ class HomePageCubit extends Cubit<HomePageState> {
       (data) {
         changeSessionStatusToMissedLoader = false;
         changeSessionStatusToMissedEntity = data;
-
         emit(ChangeSessionStatusToMissedSuccessState());
       },
     );
@@ -255,7 +204,6 @@ class HomePageCubit extends Cubit<HomePageState> {
 
   bool changeSessionStatusToStartedLoader = false;
   ChangeSessionStatusToStartedEntity? changeSessionStatusToStartedEntity;
-  ChangeSessionStatusToStartedUseCase changeSessionStatusToStartedUseCase;
 
   Future<void> changeSessionStatusToStarted({required int sessionId}) async {
     changeSessionStatusToStartedLoader = true;
@@ -282,7 +230,6 @@ class HomePageCubit extends Cubit<HomePageState> {
 
   bool getMeetingUrlLoader = false;
   GetMeetingUrlEntity? getMeetingUrlEntity;
-  GetMeetingUrlUseCase getMeetingUrlUseCase;
 
   Future<void> getMeetingUrl({
     required int sessionId,
@@ -307,5 +254,17 @@ class HomePageCubit extends Cubit<HomePageState> {
         emit(GetMeetingUrlSuccessState());
       },
     );
+  }
+
+  int? loadingChatUserId;
+
+  void startLoadingChat(int? userId) {
+    loadingChatUserId = userId;
+    emit(CheckChatLoadingState());
+  }
+
+  void stopLoadingChat() {
+    loadingChatUserId = null;
+    emit(CheckChatSuccessState());
   }
 }
