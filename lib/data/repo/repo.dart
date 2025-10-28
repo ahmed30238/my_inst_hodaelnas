@@ -669,11 +669,11 @@ class Repository extends BaseRepository {
   @override
   Future<Either<Failure, GetLatestNotificationsEntities>>
   getLatestNotification({required String type, required int offset}) async {
-    final result = await baseRemoteDataSource.getLatestNotification(
-      type: type,
-      offset: offset,
-    );
     try {
+      final result = await baseRemoteDataSource.getLatestNotification(
+        type: type,
+        offset: offset,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
@@ -915,9 +915,15 @@ class Repository extends BaseRepository {
   @override
   Future<Either<Failure, GeneralReportsModel>> getUserReports({
     required int userId,
+    required int perPage,
+    required int currentPage,
   }) async {
-    final result = await baseRemoteDataSource.getUserReports(userId: userId);
     try {
+      final result = await baseRemoteDataSource.getUserReports(
+        userId: userId,
+        currentPage: currentPage,
+        perPage: perPage,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

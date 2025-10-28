@@ -7,11 +7,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class NestedAvatarWithText extends StatelessWidget {
   final List<String?>? studentImage;
+  final List<String?>? studentName;
   final int studentCount;
 
   const NestedAvatarWithText({
     super.key,
     required this.studentImage,
+    required this.studentName,
     required this.studentCount,
   });
 
@@ -35,6 +37,7 @@ class NestedAvatarWithText extends StatelessWidget {
                   borderWidth: 1.w,
                   imageUrl: studentImage?[index],
                   width: 44.w,
+                  name: studentName?[index],
                   radius: 12.r,
                 ),
               ),

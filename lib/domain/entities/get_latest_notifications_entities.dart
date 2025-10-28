@@ -1,6 +1,8 @@
 import 'package:eazifly/data/models/notification/get_latest_notification_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import 'get_session_content_using_session_id_entity.dart';
+
 class GetLatestNotificationsEntities {
   @JsonKey(name: "data")
   List<GetLatestNotificationDatumModel>? data;
@@ -16,7 +18,7 @@ class GetLatestNotificationsEntities {
 }
 
 class GetLatestNotificationDatumEntities {
-  @JsonKey(name: "id")
+  @JsonKey(name: "id",fromJson: customInt)
   int? id;
   @JsonKey(name: "type")
   String? type;

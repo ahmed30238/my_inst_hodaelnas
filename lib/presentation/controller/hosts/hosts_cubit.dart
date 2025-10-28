@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/data/models/hosts/add_instructor_new_host_tojson.dart';
@@ -7,20 +6,16 @@ import 'package:eazifly/domain/entities/add_instructor_new_host_entities.dart';
 import 'package:eazifly/domain/entities/show_all_hosts_entities.dart';
 import 'package:eazifly/domain/use_cases/add_instructor_new_host_usecase.dart';
 import 'package:eazifly/domain/use_cases/show_all_hosts_usecase.dart';
-import 'package:eazifly/domain/use_cases/show_instructor_profile_usecase.dart';
 import 'package:eazifly/presentation/controller/hosts/hosts_state.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../domain/entities/get_pending_links_entity.dart';
-import '../../../domain/entities/show_instructor_profile_entities.dart';
 import '../../../domain/use_cases/get_pending_links_use_case.dart';
 
 class HostsCubit extends Cubit<HostsState> {
   HostsCubit({
     required this.showAllHostsUseCase,
-    required this.showInstructorProfileUseCase,
     required this.addInstructorNewHostUseCase,
     required this.getPendingLinksUseCase,
   }) : super(HostsInitial());
@@ -92,41 +87,6 @@ class HostsCubit extends Cubit<HostsState> {
         showAllHostsLoader = false;
         showAllHostsEntities = r;
         emit(ShowAllHostsSuccessState());
-      },
-    );
-  }
-
-  ShowInstructorProfileEntities? showInstructorProfileEntities;
-  ShowInstructorProfileUseCase showInstructorProfileUseCase;
-  bool showInstructorProfileLoader = false;
-
-  void showInstructorProfile() async {
-    int? instructorId = _getValidInstructorId();
-    if (instructorId == null) {
-      emit(
-        ShowInstructorProfileErrorState(
-          errorMessage: "يرجى تسجيل الدخول أولاً",
-        ),
-      );
-      return;
-    }
-
-    showInstructorProfileLoader = true;
-    emit(ShowInstructorProfileLoadingState());
-
-    var res = await showInstructorProfileUseCase.call(
-      parameter: ShowInstructorProfileParameters(instructorId: instructorId),
-    );
-
-    res.fold(
-      (l) {
-        showInstructorProfileLoader = false;
-        emit(ShowInstructorProfileErrorState(errorMessage: l.message));
-      },
-      (r) {
-        showInstructorProfileLoader = false;
-        showInstructorProfileEntities = r;
-        emit(ShowInstructorProfileSuccessState());
       },
     );
   }

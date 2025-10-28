@@ -36,8 +36,11 @@ class EndPoints {
   static String getQuizUsersAnswer({required int quizId}) =>
       "get/quiz/with/student/answer/$quizId";
 
-  static String getUserReports({required int userId}) =>
-      "get/user/reports/$userId";
+  static String getUserReports({
+    required int userId,
+    required int perPage,
+    required int currentPage,
+  }) => "get/user/reports/$userId?page=$currentPage&per_page=$perPage";
   static const getRequestToCancelSession = "get/requests/cancel/session";
 
   static String getSessionAssignments({required int sessionId}) =>

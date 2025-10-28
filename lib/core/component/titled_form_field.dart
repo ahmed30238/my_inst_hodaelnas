@@ -23,6 +23,7 @@ class TitledFormFieldItem extends StatelessWidget {
   final double? formFieldheight;
   final List<TextInputFormatter>? inputFormatters;
   final bool? isSecured;
+  final bool absorbing;
 
   final Widget? suffIcon;
   const TitledFormFieldItem({
@@ -44,6 +45,7 @@ class TitledFormFieldItem extends StatelessWidget {
     this.formFieldheight,
     this.iconWidget,
     this.maxLines,
+    this.absorbing = false,
   });
 
   @override
@@ -83,29 +85,32 @@ class TitledFormFieldItem extends StatelessWidget {
           ],
         ),
         8.ph,
-        CustomTextFormField(
-          isSecured: isSecured,
-          keyboardType: keyboardType,
-          inputFormatters: inputFormatters,
-          enabledBorder: enabledBorder,
-          focusedBorder: focusedBorder,
-          border: border,
-          enabled: enabled,
-          controller: controller,
-          validator: validator,
-          maxLines: maxLines,
-          hintText: formfieldHintText,
-          suffixIconWidget: suffIcon ??
-              Padding(
-                padding: EdgeInsets.only(left: 12.w),
-                child: Text(
-                  formfieldEnText ?? '',
-                  style: MainTextStyle.boldTextStyle(
-                    fontSize: 12,
-                    color: enTextColor ?? MainColors.onSurfaceVariant,
+        AbsorbPointer(
+          absorbing: absorbing,
+          child: CustomTextFormField(
+            isSecured: isSecured,
+            keyboardType: keyboardType,
+            inputFormatters: inputFormatters,
+            enabledBorder: enabledBorder,
+            focusedBorder: focusedBorder,
+            border: border,
+            enabled: enabled,
+            controller: controller,
+            validator: validator,
+            maxLines: maxLines,
+            hintText: formfieldHintText,
+            suffixIconWidget: suffIcon ??
+                Padding(
+                  padding: EdgeInsets.only(left: 12.w),
+                  child: Text(
+                    formfieldEnText ?? '',
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 12,
+                      color: enTextColor ?? MainColors.onSurfaceVariant,
+                    ),
                   ),
                 ),
-              ),
+          ),
         ),
       ],
     );

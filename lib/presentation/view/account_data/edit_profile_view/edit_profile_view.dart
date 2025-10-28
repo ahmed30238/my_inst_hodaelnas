@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/component/titled_form_field.dart';
@@ -12,12 +14,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class EditProfile extends StatelessWidget {
+import '../../../controller/settings/accountdata_state.dart';
+
+class EditProfile extends StatefulWidget {
   const EditProfile({super.key});
 
   @override
+  State<EditProfile> createState() => _EditProfileState();
+}
+
+class _EditProfileState extends State<EditProfile> {
+  @override
+  void initState() {
+    super.initState();
+    log(
+      "${AccountDataCubit.get(context).showInstructorProfileEntities?.data?.email}",
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    var cubit = AccountdataCubit.get(context);
+    var cubit = AccountDataCubit.get(context);
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
@@ -93,7 +110,7 @@ class EditProfile extends StatelessWidget {
                     validator: customValidation,
                     formfieldHintText: "",
                     controller: cubit.nameEnController,
-                    // formfieldEnText: loginData.nameEn,
+                    // formfieldEnText: data.nameEn,
                   ),
                   16.ph,
                   TitledFormFieldItem(
@@ -101,7 +118,7 @@ class EditProfile extends StatelessWidget {
                     controller: cubit.phoneController,
                     validator: customValidation,
                     formfieldHintText: "",
-                    // formfieldEnText: "${loginData.phone}",
+                    // formfieldEnText: "${data.phone}",
                     iconWidget: 0.ph,
                   ),
                   16.ph,
@@ -110,7 +127,7 @@ class EditProfile extends StatelessWidget {
                     controller: cubit.whatsAppController,
                     validator: customValidation,
                     formfieldHintText: "",
-                    // formfieldEnText: "${loginData.phone}",
+                    // formfieldEnText: "${data.phone}",
                     iconWidget: 0.ph,
                   ),
                   16.ph,
@@ -119,7 +136,7 @@ class EditProfile extends StatelessWidget {
                     formfieldHintText: "",
                     controller: cubit.ageController,
                     validator: customValidation,
-                    // formfieldEnText: "${loginData.phone}",
+                    // formfieldEnText: "${data.phone}",
                     iconWidget: 0.ph,
                   ),
                   16.ph,
@@ -151,8 +168,16 @@ class EditProfile extends StatelessWidget {
             ),
           ),
           40.ph,
-          BlocBuilder(
+          BlocConsumer(
             bloc: cubit,
+            listener: (context, state) {
+              if (state is UpdateProfileSuccessState) {
+                delightfulToast(
+                  context: context,
+                  message: "تم تحديث البيانات بنجاح",
+                );
+              }
+            },
             builder: (context, state) => CustomElevatedButton(
               text: "تعديل",
               onPressed: cubit.updateProfileLoader

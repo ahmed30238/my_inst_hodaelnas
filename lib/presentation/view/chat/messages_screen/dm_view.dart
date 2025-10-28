@@ -23,15 +23,21 @@ import '../../../../core/enums/message_status.dart';
 
 class DmView extends StatefulWidget {
   final String chatId;
+  final String name;
+  final String image;
 
-  const DmView({super.key, required this.chatId});
+  const DmView({
+    super.key,
+    required this.chatId,
+    required this.name,
+    required this.image,
+  });
 
   @override
   State<DmView> createState() => _DmViewState();
 }
 
 class _DmViewState extends State<DmView> {
-  // StreamSubscription? _messageSubscription;
   late ChatsCubit cubit;
 
   @override
@@ -56,10 +62,8 @@ class _DmViewState extends State<DmView> {
               isCenterTitle: true,
               mainTitle: "",
               leadingText: "الرسائل",
-              dmTitle: cubit.currentStudent != null
-                  ? "${cubit.currentStudent?.name}"
-                  : "ادارة التطبيق",
-              dmImageUrl: cubit.currentStudent?.image,
+              dmTitle: widget.name,
+              dmImageUrl: widget.image,
               leadingIcon: Icons.arrow_back_ios,
               onLeadinTap: () => Navigator.pop(context),
               customAction: [

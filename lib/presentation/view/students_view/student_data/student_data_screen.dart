@@ -119,6 +119,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
                             width: 100.w,
                             height: 100.h,
                             imageUrl: user?.image ?? "",
+                            name: user?.firstName,
                             shape: BoxShape.circle,
                           );
                   },
@@ -200,10 +201,10 @@ class _StudentTabViews extends StatelessWidget {
         return cubit.getSessionsLoader
             ? const LectureTimeTableShimmer()
             : TimeTable(
-                model: cubit.getUserSessionsEntities!,
+                model: cubit.getUserSessionsEntities,
                 separatorPadding: 8.h,
                 scrollController: cubit.studentSessionScrollController,
-                isLoadingMore: cubit.isLoadingMore,
+                isLoadingMore: cubit.userSessionsPagination.isLoadingMore,
               );
       case 2:
         return cubit.getQuizzesLoader
@@ -223,12 +224,12 @@ class _StudentTabViews extends StatelessWidget {
                 scrollController: ScrollController(),
               );
       case 4:
-        return cubit.getUserReportsLoader
+        return cubit.reportsPagination.isLoading
             ? const AssignmentsShimmerList()
             : ReportBody(
                 cubit: cubit,
                 getSessionReportsEntity: cubit.getUserReportsEntity,
-                scrollController: ScrollController(),
+                scrollController: cubit.reportsScrollController,
               );
       case 5:
         return cubit.getFeedbackLoader

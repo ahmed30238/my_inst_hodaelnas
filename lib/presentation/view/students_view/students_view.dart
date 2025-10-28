@@ -207,11 +207,12 @@ class _StudentsViewState extends State<StudentsView> {
           child: ListView.separated(
             controller: cubit.studentsScrollController,
             itemCount:
-                (students?.length ?? 0) + (cubit.isLoadingMoreStudents ? 1 : 0),
+                (students?.length ?? 0) +
+                (cubit.studentsPagination.isLoadingMore ? 1 : 0),
             cacheExtent: 200,
             physics: const BouncingScrollPhysics(),
             separatorBuilder: (context, index) {
-              if (cubit.isLoadingMoreStudents &&
+              if (cubit.studentsPagination.isLoadingMore &&
                   index == students!.length - 1) {
                 return const SizedBox.shrink();
               }

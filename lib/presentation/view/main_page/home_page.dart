@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
+
+import 'package:collection/collection.dart';
 import 'package:eazifly/core/component/custom_animation.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
@@ -18,7 +20,6 @@ import 'package:eazifly/presentation/view/layout/widgets/container_parent_item.d
 import 'package:eazifly/presentation/view/main_page/widgets/dummy_data.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_time_table_container.dart';
 import 'package:eazifly/presentation/view/main_page/widgets/lecture_timetable_loader_container.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -40,70 +41,72 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final ScrollController _scrollController = ScrollController();
 
-  Future<void> handleScheduleNotification() async {
-    try {
-      var cubit = HomePageCubit.get(context);
-      await NotificationService.instance.cancelAllSessionNotifications();
-      log('🗑️ Cleared old notifications');
-
-      final sessionsToSchedule = cubit.allSessions
-          .where(
-            (s) =>
-                s.sessionDatetime != null &&
-                s.sessionDatetime!.isAfter(DateTime.now()),
-          )
-          .map((s) {
-            String description = '';
-            if (s.instructor != null) {
-              description += 'المدرس: ${s.instructor}\n';
-            }
-            if (s.day != null) {
-              description += 'اليوم: ${s.day}\n';
-            }
-            if (s.sessionTime != null && s.sessionTimeTo != null) {
-              description += 'الوقت: ${s.sessionTime} - ${s.sessionTimeTo}';
-            }
-
-            return {
-              'id': s.id ?? 0,
-              'start_time': s.sessionDatetime!,
-              'title': s.programTitle ?? 'Session',
-              'description': description.trim(),
-            };
-          })
-          .toList();
-
-      if (sessionsToSchedule.isEmpty) {
-        log('⚠️ No upcoming sessions to schedule');
-        return;
-      }
-
-      await NotificationService.instance.scheduleMultipleSessionNotifications(
-        sessionsToSchedule,
-      );
-
-      log('✅ Scheduled ${sessionsToSchedule.length} session notifications');
-
-      if (sessionsToSchedule.isNotEmpty) {
-        final first = sessionsToSchedule.first;
-        log('First scheduled: ${first['title']} at ${first['start_time']}');
-      }
-    } catch (e) {
-      log('❌ Error scheduling notifications: $e');
-    }
-  }
+  // Future<void> handleScheduleNotification() async {
+  //   try {
+  //     var cubit = HomePageCubit.get(context);
+  //     await NotificationService.instance.cancelAllSessionNotifications();
+  //     log('🗑️ Cleared old notifications');
+  //
+  //     final sessionsToSchedule = cubit.allSessions
+  //         .where(
+  //           (s) =>
+  //               s.sessionDatetime != null &&
+  //               s.sessionDatetime!.isAfter(DateTime.now()),
+  //         )
+  //         .map((s) {
+  //           String description = '';
+  //           if (s.instructor != null) {
+  //             description += 'المدرس: ${s.instructor}\n';
+  //           }
+  //           if (s.day != null) {
+  //             description += 'اليوم: ${s.day}\n';
+  //           }
+  //           if (s.sessionTime != null && s.sessionTimeTo != null) {
+  //             description += 'الوقت: ${s.sessionTime} - ${s.sessionTimeTo}';
+  //           }
+  //
+  //           return {
+  //             'id': s.id ?? 0,
+  //             'start_time': s.sessionDatetime!,
+  //             'title': s.programTitle ?? 'Session',
+  //             'description': description.trim(),
+  //           };
+  //         })
+  //         .toList();
+  //
+  //     if (sessionsToSchedule.isEmpty) {
+  //       log('⚠️ No upcoming sessions to schedule');
+  //       return;
+  //     }
+  //
+  //     await NotificationService.instance.scheduleMultipleSessionNotifications(
+  //       sessionsToSchedule,
+  //     );
+  //
+  //     log('✅ Scheduled ${sessionsToSchedule.length} session notifications');
+  //
+  //     if (sessionsToSchedule.isNotEmpty) {
+  //       final first = sessionsToSchedule.first;
+  //       log('First scheduled: ${first['title']} at ${first['start_time']}');
+  //     }
+  //   } catch (e) {
+  //     log('❌ Error scheduling notifications: $e');
+  //   }
+  // }
 
   bool isInitializedPendingNotification = false;
+  late final HomePageCubit cubit;
 
   @override
   void initState() {
     super.initState();
+    cubit = HomePageCubit.get(context);
     loginData = LoginDataModel.fromJson(
       jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
     );
-    HomePageCubit.get(context).getSessions().then((value) async {
+    cubit.getSessions().then((value) async {
       if (!isInitializedPendingNotification) {
-        await handleScheduleNotification();
+        // await handleScheduleNotification();
         isInitializedPendingNotification = true;
       }
 
@@ -147,19 +150,19 @@ class _HomePageState extends State<HomePage> {
         16.ph,
         BlocBuilder<HomePageCubit, HomePageState>(
           builder: (context, state) {
-            final nextSession = cubit.allSessions
-                .where(
-                  (element) =>
-                      element.status?.key ==
-                          LectureStatesEnum.started.requestValue ||
-                      element.status?.key ==
-                          LectureStatesEnum.pending.requestValue,
-                )
-                .toList();
+            final sessionId =
+                cubit.getMySessionsEntities?.data
+                    ?.firstWhereOrNull(
+                      (element) =>
+                          element.status?.key ==
+                              LectureStatesEnum.started.requestValue ||
+                          element.status?.key ==
+                              LectureStatesEnum.pending.requestValue,
+                    )
+                    ?.id ??
+                -1;
 
-            int? sessionId = nextSession.isNotEmpty
-                ? nextSession.first.id
-                : null;
+            log("next session id is $sessionId");
             log("next session id is $sessionId");
             return Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -167,7 +170,7 @@ class _HomePageState extends State<HomePage> {
                 4,
                 (index) => InkWell(
                   onTap: () {
-                    if (index == 0 && sessionId == null) {
+                    if (index == 0) {
                       delightfulToast(
                         message: "ليس لديك محاضرات اليوم",
                         context: context,
@@ -204,7 +207,6 @@ class _HomePageState extends State<HomePage> {
                       8.ph,
                       Text(
                         textList(context)[index],
-                        // يجب ترجمة هذه النصوص في dummy_data.dart
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 12,
                           color: MainColors.onPrimary,
@@ -278,9 +280,7 @@ class _HomePageState extends State<HomePage> {
     }
 
     if (state is GetSessionsSuccessState || state is GetSessionsLoadMoreState) {
-      final sessionsData = state is GetSessionsSuccessState
-          ? state.getMySessionsEntities
-          : cubit.model;
+      final sessionsData = cubit.getMySessionsEntities;
 
       if (sessionsData?.data?.isEmpty ?? true) {
         return Lottie.asset(CustomAnimation.noData);

@@ -40,9 +40,9 @@ class PeerSupport extends StatelessWidget {
               // shrinkWrap: true,
               // physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) => LectureTimeTableContainer(
-                model: HomePageCubit.get(context).model!.data?[index],
+                model: HomePageCubit.get(context).getMySessionsEntities!.data?[index],
               ),
-              itemCount: HomePageCubit.get(context).model?.data?.length ?? 0,
+              itemCount: HomePageCubit.get(context).getMySessionsEntities?.data?.length ?? 0,
             ),
           ),
         ],

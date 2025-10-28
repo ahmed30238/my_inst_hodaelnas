@@ -77,6 +77,7 @@ class ParticpatingStudentContainer extends StatelessWidget {
                             height: 25.h,
                             width: 25.w,
                             shape: BoxShape.circle,
+                            name: users.first.name,
                           ),
                           Text(
                             users.first.name ?? "طالب غير معروف",
@@ -87,6 +88,7 @@ class ParticpatingStudentContainer extends StatelessWidget {
                     }
                     return NestedAvatarWithText(
                       studentCount: studentCount,
+                      studentName: users.map((e) => e.name).toList(),
                       studentImage: users.map((e) => e.image).toList(),
                     );
                   }(),

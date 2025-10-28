@@ -95,12 +95,11 @@ import '../entities/change_session_status_to_started_entity.dart';
 import '../entities/show_report_questions_entity.dart';
 
 abstract class BaseRepository {
-  // Future<Either<Failure, ChangeSessionStatusEntity>> changeSessionStatus({
-  //   required ChangeSessionStatusToJson data,
-  // });
 
   Future<Either<Failure, GeneralReportsEntity>> getUserReports({
     required int userId,
+    required int perPage,
+    required int currentPage,
   });
 
   Future<Either<Failure, LoginEntities>> login({required LoginToJson data});

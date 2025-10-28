@@ -1,5 +1,6 @@
 // ignore_for_file: unnecessary_string_interpolations
 
+import 'package:eazifly/core/enums/chat_types.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/routes/paths.dart';
@@ -28,13 +29,15 @@ class _OurCommunityState extends State<OurCommunity> {
   void initState() {
     super.initState();
     cubit = ChatsCubit.get(context);
-    cubit.getOldChats();
+    cubit.getOldChats(
+      specificChatType: ChatTypes.private
+    );
     cubit.initializeRecordVars();
   }
 
   @override
   Widget build(BuildContext context) {
-    var lang  = context.loc!;
+    var lang = context.loc!;
     return Scaffold(
       body: Column(
         children: [
@@ -60,8 +63,10 @@ class _OurCommunityState extends State<OurCommunity> {
                         ),
                         10.ph,
                         ElevatedButton(
-                          onPressed: () => cubit.getOldChats(),
-                          child:  Text(lang.tryAgain),
+                          onPressed: () => cubit.getOldChats(
+                            specificChatType: ChatTypes.private
+                          ),
+                          child: Text(lang.tryAgain),
                         ),
                       ],
                     ),
@@ -72,9 +77,7 @@ class _OurCommunityState extends State<OurCommunity> {
                 final chats = cubit.userList;
 
                 if (chats.isEmpty) {
-                  return Center(
-                    child: Text(lang.noChatsAvailable),
-                  );
+                  return Center(child: Text(lang.noChatsAvailable));
                 }
 
                 return ListView.separated(
@@ -96,9 +99,11 @@ class _OurCommunityState extends State<OurCommunity> {
                       lastMessageContent: oldChat.latestMessage?.message ?? "",
                       profileAvatar: user.image ?? "",
                       name: "${user.name ?? ''}",
-                      time: oldChat.createdAt
-                              ?.toIso8601String()
-                              .substring(0, 10) ??
+                      time:
+                          oldChat.createdAt?.toIso8601String().substring(
+                            0,
+                            10,
+                          ) ??
                           "",
                       onTap: () {
                         int chatId = chats[index].id ?? -1;
@@ -106,7 +111,11 @@ class _OurCommunityState extends State<OurCommunity> {
                         Navigator.pushNamed(
                           context,
                           RoutePaths.dmViewPath,
-                          arguments: {"chatId": chatId.toString()},
+                          arguments: {
+                            "chatId": chatId.toString(),
+                            "name": user.name,
+                            "image": user.image,
+                          },
                         );
                       },
                     );

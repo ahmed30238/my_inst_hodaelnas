@@ -1,5 +1,5 @@
+import 'package:eazifly/core/enums/chat_types.dart';
 import 'package:eazifly/core/extensions/context.dart';
-import 'package:eazifly/data/models/general_models/student_model.dart';
 import 'package:eazifly/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly/presentation/controller/chats/chats_state.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
@@ -12,8 +12,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/routes/paths.dart';
 import '../../../../core/theme/colors/main_colors.dart';
 import '../../../../core/theme/text_styles.dart/styles.dart';
+import 'chat_item.dart';
 import 'error_widget.dart';
-import 'optimized_chat_item.dart';
 
 Widget buildClientsTab(
   ChatsCubit cubit,
@@ -61,7 +61,7 @@ Widget buildClientsTab(
                 onTap: () {
                   cubit.messageController.text = "اود التواصل مع الادارة";
                   cubit.sendMessages(context: context).then((value) {
-                    cubit.getOldChats();
+                    cubit.getOldChats(specificChatType: ChatTypes.group);
                   });
                 },
                 child: Text(
@@ -91,27 +91,29 @@ Widget buildClientsTab(
             final client = clients[index];
             return Column(
               children: [
-                OptimizedChatItem(
-                  user: GeneralStudentModel.fromJson({
-                    "first_name": "ادارة",
-                    "last_name": "التطبيق",
-                  }),
-                  index: index,
-                  cubit: cubit,
+                ChatItem(
+                  isFirstChat: true,
+                  lastMessageContent: "",
+                  profileAvatar: "",
+                  name: "ادارة التطبيق",
+                  time: "",
                   onTap: () {
                     final int chatId = client.id ?? 0;
-                    cubit.clearCurrentStudent();
+                    // cubit.clearCurrentStudent();
                     cubit.fillCurrentGroupChatId(chatId.toString());
                     // cubit.fillCurrentClient(index);
                     cubit.hasMore = true;
                     Navigator.pushNamed(
                       context,
                       RoutePaths.dmViewPath,
-                      arguments: {"chatId": chatId.toString()},
+                      arguments: {
+                        "chatId": chatId.toString(),
+                        "name": "إدارة التطبيق",
+                        "image": "",
+                      },
                     );
                     // return handleChatTap(user, chatId, context, cubit);
                   },
-                  // isCurrentStudentAtIndex: _isCurrentStudentAtIndex,
                 ),
               ],
             );
