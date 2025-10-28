@@ -47,3 +47,30 @@ class PostSessionReportErrorState extends LecturereportState {
 class PostSessionReportSucessState extends LecturereportState {}
 
 class UpdateDropdownAnswerState extends LecturereportState {}
+
+class RateMeetingSessionLoadingState extends LecturereportState {}
+
+class RateMeetingSessionSuccessState extends LecturereportState {}
+
+class RateMeetingSessionErrorState extends LecturereportState {
+  final String errorMessage;
+
+  RateMeetingSessionErrorState({required this.errorMessage});
+}
+
+class GetRateOptionsLoadingState extends LecturereportState {}
+
+class UpdateOptionsValueState extends LecturereportState {}
+
+class AllSessionDataSubmittedSuccessState extends LecturereportState {}
+class GetRateOptionsSuccessState extends LecturereportState {}
+
+class GetRateOptionsErrorState extends LecturereportState {
+  final String errorMessage;
+
+  GetRateOptionsErrorState({required this.errorMessage});
+}class SessionDataSubmissionErrorState extends LecturereportState {
+  final String errorMessage;
+
+  SessionDataSubmissionErrorState({required this.errorMessage});
+}

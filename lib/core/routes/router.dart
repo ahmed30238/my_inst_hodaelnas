@@ -462,6 +462,8 @@ class AppRouter {
               postSessionAssignmentUsecase: sl(),
               getReportQuestionsUseCase: sl(),
               postSessionReportUsecase: sl(),
+              getRateOptionsUseCase: sl(),
+              rateMeetingSessionUseCase: sl(),
             ),
             child: LectureReportView(
               programId: programId,

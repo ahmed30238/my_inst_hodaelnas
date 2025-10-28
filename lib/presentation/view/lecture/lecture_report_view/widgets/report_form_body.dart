@@ -38,12 +38,9 @@ class _ReportFormBodyState extends State<ReportFormBody> {
     super.initState();
     cubit = LectureReportCubit.get(context);
 
-    // أفضل نهيّء الـ controller للـ scroll حتى لو البيانات لسه جاية
     cubit.initController();
 
-    // جلب الأسئلة ثم تعبئة الـ controllers بعد نجاح الجلب
     cubit.getReportQuestion().then((_) {
-      // تأكد من أن البيانات موجودة قبل الملء
       if ((cubit.getReportQuestionsEntity?.data?.isNotEmpty ?? false)) {
         cubit.fillAnswerController();
         cubit.fillNoteController();
@@ -188,11 +185,6 @@ class _ReportFormBodyState extends State<ReportFormBody> {
                           ),
                           8.ph,
                         ],
-                        // CustomTextFormField(
-                        //   hintText: "ملاحظات (اختياري)",
-                        //   controller: getNoteControllerSafely(index),
-                        //   validator: null,
-                        // ),
                       ],
                     );
                   },

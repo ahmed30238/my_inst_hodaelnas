@@ -7,8 +7,5 @@ abstract class BaseResponseEntity {
   @JsonKey(name: "message")
   String? message;
 
-  BaseResponseEntity({
-    this.status,
-    this.message,
-  });
+  BaseResponseEntity({this.status, this.message});
 }
