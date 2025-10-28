@@ -191,15 +191,7 @@ class GetGamesCategoriesErrorState extends LectureState {
   GetGamesCategoriesErrorState({required this.errorMessage});
 }
 
-class RateMeetingSessionLoadingState extends LectureState {}
 
-class RateMeetingSessionSuccessState extends LectureState {}
-
-class RateMeetingSessionErrorState extends LectureState {
-  final String errorMessage;
-
-  RateMeetingSessionErrorState({required this.errorMessage});
-}
 
 class GetGamesCategoriesLoadingMoreErrorState extends LectureState {
   final String errorMessage;

@@ -7,6 +7,5 @@ class NoReturnDataEntity extends Equatable {
   const NoReturnDataEntity({this.message, this.status});
 
   @override
-  // TODO: implement props
   List<Object?> get props => [message, status];
 }

@@ -1,6 +1,6 @@
 class RateMeetingSessionToJson {
   final int sessionId;
-  final int instructorRate;
+  final double instructorRate;
   final List<int> rateOptionIds;
   final String instructorNote;
 

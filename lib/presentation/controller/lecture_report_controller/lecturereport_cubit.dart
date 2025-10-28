@@ -15,11 +15,20 @@ import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/base_usecase/base_usecase.dart';
+import '../../../core/no_return_data_model/no_return_data_entity.dart';
+import '../../../data/models/sessions/rate_meeting_session/rate_meting_session_to_json.dart';
+import '../../../domain/entities/get_rate_options_entity.dart';
+import '../../../domain/use_cases/get_rate_options_use_case.dart';
+import '../../../domain/use_cases/rate_meeting_session_use_case.dart';
+
 class LectureReportCubit extends Cubit<LecturereportState> {
   LectureReportCubit({
     required this.postSessionAssignmentUsecase,
     required this.getReportQuestionsUseCase,
     required this.postSessionReportUsecase,
+    required this.rateMeetingSessionUseCase,
+    required this.getRateOptionsUseCase,
   }) : super(LecturereportInitial());
 
   static LectureReportCubit get(context) => BlocProvider.of(context);
@@ -60,6 +69,7 @@ class LectureReportCubit extends Cubit<LecturereportState> {
 
   onUpdateRate(double value) {
     rate = value;
+    log("$rate");
     emit(UpdateRateState());
   }
 
@@ -260,6 +270,9 @@ class LectureReportCubit extends Cubit<LecturereportState> {
     for (var controller in numberController) {
       controller.dispose();
     }
+    for (var controller in noteController) {
+      controller.dispose();
+    }
     answerController.clear();
     numberController.clear();
     dropdownAnswers.clear();
@@ -288,7 +301,6 @@ class LectureReportCubit extends Cubit<LecturereportState> {
   bool hasMore = false;
 
   Future<void> getReportQuestion({bool isLoadMore = false}) async {
-
     if (!isLoadMore) {
       currentPage = 1;
       getReportQuestionsLoader = true;
@@ -368,9 +380,120 @@ class LectureReportCubit extends Cubit<LecturereportState> {
     assignmentTextController.clear();
   }
 
+  // rate session
+  List<int> rateOptionId = [];
+  List<String> rateOptionTitle = [];
+
+  final TextEditingController instructorNoteController =
+      TextEditingController();
+  RateMeetingSessionUseCase rateMeetingSessionUseCase;
+  NoReturnDataEntity? rateMeetingSessionEntity;
+  bool rateMeetingSessionLoader = false;
+
+  Future<void> rateMeetingSession({required int sessionId}) async {
+    rateMeetingSessionLoader = true;
+    emit(RateMeetingSessionLoadingState());
+    if (rateOptionId.isEmpty) return;
+    var res = await rateMeetingSessionUseCase.call(
+      parameter: RateMeetingSessionToJson(
+        sessionId: sessionId,
+        instructorRate: rate,
+        rateOptionIds: rateOptionId,
+        instructorNote: instructorNoteController.text,
+      ),
+    );
+    res.fold(
+      (l) {
+        rateMeetingSessionLoader = false;
+        emit(RateMeetingSessionErrorState(errorMessage: l.message));
+      },
+      (r) {
+        rateMeetingSessionEntity = r;
+        rateMeetingSessionLoader = false;
+        emit(RateMeetingSessionSuccessState());
+      },
+    );
+  }
+
+  GetRateOptionsEntity? getRateOptionsEntity;
+  GetRateOptionsUseCase getRateOptionsUseCase;
+  bool getRateOptionsLoader = false;
+
+  Future<void> getRateOptions() async {
+    getRateOptionsLoader = true;
+    rateOptionTitle = [];
+    rateOptionId = [];
+    emit(GetRateOptionsLoadingState());
+    var res = await getRateOptionsUseCase.call(parameter: NoParameter());
+    res.fold(
+      (l) {
+        getRateOptionsLoader = false;
+        emit(GetRateOptionsErrorState(errorMessage: l.message));
+      },
+      (r) {
+        getRateOptionsEntity = r;
+        getRateOptionsLoader = false;
+        fillOptionsValue();
+        emit(GetRateOptionsSuccessState());
+      },
+    );
+  }
+
+  List<bool> optionsValue = [];
+
+  void fillOptionsValue() {
+    optionsValue = List.filled(getRateOptionsEntity?.data?.length ?? 0, false);
+  }
+
+  void onUpdateOptionsValue(int index, bool value) {
+    optionsValue[index] = value;
+    if (optionsValue[index]) {
+      rateOptionId.add(getRateOptionsEntity?.data?[index].id ?? 0);
+      rateOptionTitle.add(getRateOptionsEntity?.data?[index].title ?? "");
+    } else {
+      if (rateOptionId.contains(getRateOptionsEntity?.data?[index].id)) {
+        rateOptionId.remove(getRateOptionsEntity?.data?[index].id);
+        rateOptionTitle.remove(getRateOptionsEntity?.data?[index].title);
+      }
+    }
+    log("$optionsValue");
+    log("rate options ids $rateOptionId");
+    emit(UpdateOptionsValueState());
+  }
+
+  // في الـ Cubit
+  Future<void> submitSessionData({
+    required int sessionId,
+    required int programId,
+    required int userId,
+    required bool hasAssignment,
+  }) async {
+    try {
+      // 1. Post Report
+      await postSessionReport(
+        sessionId: sessionId,
+        programId: programId,
+        userId: userId,
+      );
+
+      // 2. Rate Session
+      await rateMeetingSession(sessionId: sessionId);
+
+      // 3. Post Assignment if needed
+      if (!noAssignment) {
+        await postSessionAssignment(sessionId: sessionId);
+      }
+
+      emit(AllSessionDataSubmittedSuccessState());
+    } catch (e) {
+      emit(SessionDataSubmissionErrorState(errorMessage: e.toString()));
+    }
+  }
+
   @override
   Future<void> close() {
     clearReportData();
+    instructorNoteController.dispose();
     assignmentAddressController.dispose();
     assignmentDeadlineController.dispose();
     assignmentTextController.dispose();

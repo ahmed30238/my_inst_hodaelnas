@@ -92,15 +92,17 @@ import '../../data/models/instructor_max_gender_age/update_instructor_max_gender
 import '../../data/models/sessions/add_meeting_session_content_to_json.dart';
 import '../../data/models/sessions/rate_meeting_session/rate_meting_session_to_json.dart';
 import '../entities/change_session_status_to_started_entity.dart';
+import '../entities/get_rate_options_entity.dart';
 import '../entities/show_report_questions_entity.dart';
 
 abstract class BaseRepository {
-
   Future<Either<Failure, GeneralReportsEntity>> getUserReports({
     required int userId,
     required int perPage,
     required int currentPage,
   });
+
+  Future<Either<Failure, GetRateOptionsEntity>> getRateOptions();
 
   Future<Either<Failure, LoginEntities>> login({required LoginToJson data});
 

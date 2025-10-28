@@ -6,7 +6,6 @@ import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/no_return_data_model/no_return_data_entity.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/sessions/add_meeting_session_content_to_json.dart';
-import 'package:eazifly/data/models/sessions/rate_meeting_session/rate_meting_session_to_json.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/general_entities/taps_entities/report_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
@@ -28,11 +27,11 @@ import 'package:eazifly/domain/use_cases/get_session_reports_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_feedback_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_cancel_session_entities.dart';
-import 'package:eazifly/domain/use_cases/rate_meeting_session_use_case.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../data/models/games/get_games_model.dart';
 import '../../../domain/entities/general_entities/taps_entities/assignments_entity.dart';
 import '../../../domain/entities/general_entities/taps_entities/quiz_entities.dart';
@@ -52,7 +51,6 @@ class LectureCubit extends Cubit<LectureState> {
     required this.addMeetingSessionContentAfterSessionUseCase,
     required this.getGamesUseCase,
     required this.getGamesCategoriesUseCase,
-    required this.rateMeetingSessionUseCase,
   }) : super(LectureInitial());
 
   static LectureCubit get(context) => BlocProvider.of(context);
@@ -1180,52 +1178,6 @@ class LectureCubit extends Cubit<LectureState> {
           delightfulToast(message: "تم ارسال الطلب بنجاح", context: context);
         }
         emit(GetProgramQuestionsSuccessState());
-      },
-    );
-  }
-
-  int instructorRate = 3;
-
-  void changeInstructorRate(int value) {
-    instructorRate = value;
-    emit(ChangeInstructorRateState());
-  }
-
-  List<int> rateOptionId = [];
-
-  void addToRateOptionId() {
-    rateOptionId.add(2);
-  }
-
-  final TextEditingController instructorNoteController =
-      TextEditingController();
-  RateMeetingSessionUseCase rateMeetingSessionUseCase;
-  NoReturnDataEntity? rateMeetingSessionEntity;
-  bool rateMeetingSessionLoader = false;
-
-  Future<void> rateMeetingSession({
-    required int sessionId,
-    required int index,
-  }) async {
-    rateMeetingSessionLoader = true;
-    emit(RateMeetingSessionLoadingState());
-    var res = await rateMeetingSessionUseCase.call(
-      parameter: RateMeetingSessionToJson(
-        sessionId: sessionId,
-        instructorRate: instructorRate,
-        rateOptionIds: rateOptionId,
-        instructorNote: instructorNoteController.text,
-      ),
-    );
-    res.fold(
-      (l) {
-        rateMeetingSessionLoader = false;
-        emit(RateMeetingSessionErrorState(errorMessage: l.message));
-      },
-      (r) {
-        rateMeetingSessionEntity = r;
-        rateMeetingSessionLoader = false;
-        emit(RateMeetingSessionSuccessState());
       },
     );
   }
