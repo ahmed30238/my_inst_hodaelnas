@@ -223,7 +223,6 @@ class _HomePageState extends State<HomePage> {
         Expanded(
           child: BlocConsumer<HomePageCubit, HomePageState>(
             listener: (context, state) {
-              // Handle load more error
               if (state is GetSessionsLoadMoreErrorState) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
