@@ -9,11 +9,7 @@ class GetAvailabilityEntities {
   @JsonKey(name: "message")
   String? message;
 
-  GetAvailabilityEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetAvailabilityEntities({this.data, this.status, this.message});
 }
 
 class GetAvailabilityDataEntities {
@@ -48,8 +44,5 @@ class GetAvailabilityDayEntities {
   String? startTime;
   @JsonKey(name: "end_time")
   String? endTime;
-  GetAvailabilityDayEntities({
-    this.startTime,
-    this.endTime,
-  });
+  GetAvailabilityDayEntities({this.startTime, this.endTime});
 }

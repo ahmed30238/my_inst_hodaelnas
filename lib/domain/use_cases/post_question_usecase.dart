@@ -10,12 +10,11 @@ import 'package:eazifly/domain/entities/post_question_entities.dart';
 class PostQuestionUsecase
     extends BaseUseCase<PostQuestionEntities, PostQuestionParameters> {
   BaseRepository baseRepository;
-  PostQuestionUsecase({
-    required this.baseRepository,
-  });
+  PostQuestionUsecase({required this.baseRepository});
   @override
-  Future<Either<Failure, PostQuestionEntities>> call(
-      {required PostQuestionParameters parameter}) async {
+  Future<Either<Failure, PostQuestionEntities>> call({
+    required PostQuestionParameters parameter,
+  }) async {
     return await baseRepository.postQuestions(data: parameter.data);
   }
 }

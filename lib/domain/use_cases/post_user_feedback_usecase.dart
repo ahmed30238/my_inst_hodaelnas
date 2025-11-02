@@ -10,10 +10,13 @@ class PostUserFeedbackUsecase
   PostUserFeedbackUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, PostFeedbackEntities>> call(
-      {required PostUserFeedbackParameters parameter}) async {
+  Future<Either<Failure, PostFeedbackEntities>> call({
+    required PostUserFeedbackParameters parameter,
+  }) async {
     return await baseRepository.postFeedback(
-        userId: parameter.userId, feedback: parameter.feedback);
+      userId: parameter.userId,
+      feedback: parameter.feedback,
+    );
   }
 }
 

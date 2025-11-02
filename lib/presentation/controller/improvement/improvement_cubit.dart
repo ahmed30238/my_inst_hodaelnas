@@ -11,13 +11,11 @@ class ImprovementCubit extends Cubit<ImprovementState> {
   late TabController controller;
   void initController(TickerProvider vsync) {
     controller = TabController(length: 2, vsync: vsync)
-      ..addListener(
-        () {
-          if (controller.indexIsChanging) {
-            emit(TabIndexState());
-          }
-        },
-      );
+      ..addListener(() {
+        if (controller.indexIsChanging) {
+          emit(TabIndexState());
+        }
+      });
   }
 
   int searchCategoryIndex = 0;
@@ -35,23 +33,14 @@ class ImprovementCubit extends Cubit<ImprovementState> {
   }
 
   var checkedBoxList = const [
-    CheckedBoxTeacherProgramContainer(
-      index: 0,
-    ),
-    CheckedBoxTeacherProgramContainer(
-      index: 1,
-    ),
-    CheckedBoxTeacherProgramContainer(
-      index: 2,
-    ),
+    CheckedBoxTeacherProgramContainer(index: 0),
+    CheckedBoxTeacherProgramContainer(index: 1),
+    CheckedBoxTeacherProgramContainer(index: 2),
   ];
   changeCheckBoxVal(int btnNum) {
     checked[btnNum] = !checked[btnNum];
     emit(CheckBoxValState());
   }
 
-  var improvmentBodies = [
-  const SupervisionReportsView(),
-  const PeerSupport(),
-];
+  var improvmentBodies = [const SupervisionReportsView(), const PeerSupport()];
 }

@@ -12,8 +12,9 @@ class PosSessionReportUsecase
   PosSessionReportUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, PostSessionReportEntity>> call(
-      {required PostSessionReportParameters parameter}) async {
+  Future<Either<Failure, PostSessionReportEntity>> call({
+    required PostSessionReportParameters parameter,
+  }) async {
     return await baseRepository.postSessionReport(data: parameter.data);
   }
 }

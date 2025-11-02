@@ -8,9 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomLectureAppbarTitle extends StatelessWidget {
-  const CustomLectureAppbarTitle({
-    super.key,
-  });
+  const CustomLectureAppbarTitle({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -19,9 +17,7 @@ class CustomLectureAppbarTitle extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        SvgPicture.asset(
-          MyImages.recordOn,
-        ),
+        SvgPicture.asset(MyImages.recordOn),
         4.pw,
         TextedContainer(
           text: lang.live,

@@ -48,13 +48,8 @@ class _StudentDataViewState extends State<StudentDataView>
         model: HomePageCubit.get(context).getMySessionsEntities,
         scrollController: ScrollController(),
       ),
-      StatsArea(
-        chartData: chartData,
-        gradientColors: gradientColors,
-      ),
-      StudentTest(
-        model: GeneralQuizzesListEntity(),
-      ),
+      StatsArea(chartData: chartData, gradientColors: gradientColors),
+      StudentTest(model: GeneralQuizzesListEntity()),
       const StudentDeliveries(),
       const Text("Reports"),
       // const Chat(),
@@ -108,21 +103,18 @@ class _StudentDataViewState extends State<StudentDataView>
                   builder: (context, state) {
                     var cubit = StudentDataCubit.get(context);
                     return CustomTabBar(
-                      tabs: List.generate(
-                        cubit.tabs.length,
-                        (index) {
-                          bool isSelected = cubit.controller.index == index;
-                          return Text(
-                            cubit.tabs[index],
-                            style: MainTextStyle.boldTextStyle(
-                              fontSize: 12,
-                              color: isSelected
-                                  ? MainColors.primary
-                                  : MainColors.onSurfaceSecondary,
-                            ),
-                          );
-                        },
-                      ),
+                      tabs: List.generate(cubit.tabs.length, (index) {
+                        bool isSelected = cubit.controller.index == index;
+                        return Text(
+                          cubit.tabs[index],
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 12,
+                            color: isSelected
+                                ? MainColors.primary
+                                : MainColors.onSurfaceSecondary,
+                          ),
+                        );
+                      }),
                       controller: cubit.controller,
                     );
                   },
@@ -131,7 +123,7 @@ class _StudentDataViewState extends State<StudentDataView>
                 BlocBuilder(
                   bloc: cubit,
                   builder: (context, state) => screens[cubit.controller.index],
-                )
+                ),
               ],
             ),
           ),
@@ -147,8 +139,10 @@ class _StudentDataViewState extends State<StudentDataView>
                   isScrollControlled: true,
                   isDismissible: true,
                   useSafeArea: true,
-                  constraints:
-                      BoxConstraints(minHeight: 552.h, maxHeight: 552.h),
+                  constraints: BoxConstraints(
+                    minHeight: 552.h,
+                    maxHeight: 552.h,
+                  ),
                   context: context,
                   builder: (context) => const TeacherReportBottomSheetDesign(),
                 );

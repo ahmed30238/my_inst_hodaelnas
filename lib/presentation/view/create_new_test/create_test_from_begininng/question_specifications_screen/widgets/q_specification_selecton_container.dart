@@ -61,12 +61,14 @@ class QuestionSpecificationSelectionContainer extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    ...label.map((widget) => Column(
-                      children: [
-                        widget,
-                        if (label.indexOf(widget) != label.length - 1) 8.ph,
-                      ],
-                    )),
+                    ...label.map(
+                      (widget) => Column(
+                        children: [
+                          widget,
+                          if (label.indexOf(widget) != label.length - 1) 8.ph,
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               );

@@ -9,11 +9,7 @@ class HostsList extends StatelessWidget {
   final HostsCubit cubit;
   final HostsState state;
 
-  const HostsList({
-    super.key,
-    required this.cubit,
-    required this.state,
-  });
+  const HostsList({super.key, required this.cubit, required this.state});
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +50,10 @@ class HostsList extends StatelessWidget {
             ),
           ),
           child: ListTile(
-            contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 16.w,
+              vertical: 4.h,
+            ),
             leading: Container(
               width: 24.w,
               height: 24.h,

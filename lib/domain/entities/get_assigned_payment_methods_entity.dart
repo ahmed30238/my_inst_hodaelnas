@@ -9,11 +9,7 @@ class GetAssignedPaymentMethodsEntity {
   @JsonKey(name: "message")
   String? message;
 
-  GetAssignedPaymentMethodsEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetAssignedPaymentMethodsEntity({this.data, this.status, this.message});
 }
 
 class GetAssignedPaymentMethodsDatumEntity {
@@ -57,18 +53,12 @@ class AccountInformationEntity {
   @JsonKey(name: "card_number")
   String? cardNumber;
 
-  AccountInformationEntity({
-    this.name,
-    this.password,
-    this.cardNumber,
-  });
+  AccountInformationEntity({this.name, this.password, this.cardNumber});
 }
 
 class PaymentMethodsInformationEntity {
   @JsonKey(name: "columns")
   List<String>? columns;
 
-  PaymentMethodsInformationEntity({
-    this.columns,
-  });
+  PaymentMethodsInformationEntity({this.columns});
 }

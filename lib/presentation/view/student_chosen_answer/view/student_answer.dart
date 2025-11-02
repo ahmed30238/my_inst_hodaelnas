@@ -28,7 +28,7 @@ class StudentChosenAnswer extends StatelessWidget {
         20.ph,
         ...List.generate(
           model.length,
-              (index) => PersonaListTile(
+          (index) => PersonaListTile(
             title: model[index].name,
             image: model[index].img,
             subTitleText: model[index].age,

@@ -63,7 +63,6 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
     log("is returning? ${(_isFetching || !hasMore)}");
     if (_isFetching || (!hasMore && !isInitial)) return;
 
-
     _isFetching = true;
 
     if (isInitial) {

@@ -11,8 +11,9 @@ class GetCancelationRequestsUsecase
   GetCancelationRequestsUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetCancelationRequestsEntity>> call(
-      {required NoParameter parameter}) async {
+  Future<Either<Failure, GetCancelationRequestsEntity>> call({
+    required NoParameter parameter,
+  }) async {
     return await baseRepository.getCancelationRequests();
   }
 }

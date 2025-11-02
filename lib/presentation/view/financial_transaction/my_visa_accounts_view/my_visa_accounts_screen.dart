@@ -61,7 +61,7 @@ class _MyVisaAccountsScreenState extends State<MyVisaAccountsScreen> {
                   children: [
                     const NoDataAnimatedImageWidget(
                       message: "ليس لديك حساب استلام",
-                    ).center()
+                    ).center(),
                   ],
                 );
               }
@@ -77,7 +77,8 @@ class _MyVisaAccountsScreenState extends State<MyVisaAccountsScreen> {
                       child: CustomListTile(
                         iconContainerColor: MainColors.inputFill,
                         isFavourite: accountItem?.isFavourite ?? false,
-                        title: accountItem?.accountInformation?.cardNumber ??
+                        title:
+                            accountItem?.accountInformation?.cardNumber ??
                             "no title",
                         icon: MyImages.bankLogo,
                         secondTitle: accountItem?.paymentMethodData?.title,
@@ -99,9 +100,7 @@ class _MyVisaAccountsScreenState extends State<MyVisaAccountsScreen> {
             },
           ),
           const Spacer(),
-          AddAnotherAccountButton(
-            cubit: cubit,
-          ),
+          AddAnotherAccountButton(cubit: cubit),
         ],
       ),
     );
@@ -135,9 +134,7 @@ class TrailingWidgetForPaymentAccounts extends StatelessWidget {
           paymentMethodIdFav: paymentMethodIdFav,
         ),
       ),
-      child: const Icon(
-        Icons.more_horiz_rounded,
-      ),
+      child: const Icon(Icons.more_horiz_rounded),
     );
   }
 }

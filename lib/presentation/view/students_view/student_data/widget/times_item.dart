@@ -30,18 +30,10 @@ class TimesItem extends StatelessWidget {
             icon,
             height: 16.h,
             width: 16.w,
-            colorFilter: ColorFilter.mode(
-              MainColors.primary,
-              BlendMode.srcIn,
-            ),
+            colorFilter: ColorFilter.mode(MainColors.primary, BlendMode.srcIn),
           ),
           4.pw,
-          Text(
-            text,
-            style: MainTextStyle.boldTextStyle(
-              fontSize: 12,
-            ),
-          )
+          Text(text, style: MainTextStyle.boldTextStyle(fontSize: 12)),
         ],
       ),
     );

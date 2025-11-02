@@ -5,10 +5,10 @@ import 'package:flutter/material.dart';
 List<String> textList(BuildContext context) {
   final lang = context.loc!;
   return [
-    lang.currentLecture,   // المحاضرة الحالية
-    lang.students,         // الطلاب
-    lang.programs,         // البرامج
-    lang.statistics,       // الإحصائيات
+    lang.currentLecture, // المحاضرة الحالية
+    lang.students, // الطلاب
+    lang.programs, // البرامج
+    lang.statistics, // الإحصائيات
   ];
 }
 
@@ -22,8 +22,8 @@ List<String> iconsList = [
 List<String> lectureTextList(BuildContext context) {
   final lang = context.loc!;
   return [
-    lang.lectureTime,     // موعد المحاضرة
+    lang.lectureTime, // موعد المحاضرة
     lang.lectureDuration, // مدة المحاضرة
-    lang.students,        // الطلاب
+    lang.students, // الطلاب
   ];
 }

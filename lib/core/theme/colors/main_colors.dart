@@ -69,11 +69,14 @@ class MainColors {
       ? const Color(0xFFE8F1E4)
       : _lighten(_userPrimary, 0.35);
 
-  static Color get onSurfaceVariant => (_userSecondary == const Color(0xFF305157) && _userPrimary == const Color(0xFF84A63D))
+  static Color get onSurfaceVariant =>
+      (_userSecondary == const Color(0xFF305157) &&
+          _userPrimary == const Color(0xFF84A63D))
       ? const Color(0xFF5A6B5C)
       : _adjustSaturation(_darken(_userSecondary, 0.05), -0.1);
 
-  static Color get surfaceContainerHighest => _userBackground == const Color(0xFFFAFCF8)
+  static Color get surfaceContainerHighest =>
+      _userBackground == const Color(0xFFFAFCF8)
       ? const Color(0xFFF7F9F6)
       : _lighten(_userBackground, 0.02);
 
@@ -82,11 +85,15 @@ class MainColors {
       : _lighten(_userPrimary, 0.35);
 
   // Text and contrast colors (matching exact values)
-  static Color get muted => (_userSecondary == const Color(0xFF305157) && _userPrimary == const Color(0xFF84A63D))
+  static Color get muted =>
+      (_userSecondary == const Color(0xFF305157) &&
+          _userPrimary == const Color(0xFF84A63D))
       ? const Color(0xFF5A6B5C)
       : _adjustSaturation(_darken(_userSecondary, 0.05), -0.1);
 
-  static Color get onSurfaceSecondary => (_userSecondary == const Color(0xFF305157) && _userPrimary == const Color(0xFF84A63D))
+  static Color get onSurfaceSecondary =>
+      (_userSecondary == const Color(0xFF305157) &&
+          _userPrimary == const Color(0xFF84A63D))
       ? const Color(0xFF5A6B5C)
       : _adjustSaturation(_darken(_userSecondary, 0.05), -0.1);
 
@@ -102,7 +109,9 @@ class MainColors {
   static Color get surface2 => _userSurface;
 
   // Tertiary color (matching exact values)
-  static Color get tertiary => (_userAccent == const Color(0xFFA4C94F) && _userPrimary == const Color(0xFF84A63D))
+  static Color get tertiary =>
+      (_userAccent == const Color(0xFFA4C94F) &&
+          _userPrimary == const Color(0xFF84A63D))
       ? const Color(0xFFE08420)
       : _adjustSaturation(_userAccent, 0.2);
 
@@ -115,17 +124,23 @@ class MainColors {
   // Helper methods to generate colors from user colors
   static Color _lighten(Color color, double amount) {
     final hsl = HSLColor.fromColor(color);
-    return hsl.withLightness((hsl.lightness + amount).clamp(0.0, 1.0)).toColor();
+    return hsl
+        .withLightness((hsl.lightness + amount).clamp(0.0, 1.0))
+        .toColor();
   }
 
   static Color _darken(Color color, double amount) {
     final hsl = HSLColor.fromColor(color);
-    return hsl.withLightness((hsl.lightness - amount).clamp(0.0, 1.0)).toColor();
+    return hsl
+        .withLightness((hsl.lightness - amount).clamp(0.0, 1.0))
+        .toColor();
   }
 
   static Color _adjustSaturation(Color color, double amount) {
     final hsl = HSLColor.fromColor(color);
-    return hsl.withSaturation((hsl.saturation + amount).clamp(0.0, 1.0)).toColor();
+    return hsl
+        .withSaturation((hsl.saturation + amount).clamp(0.0, 1.0))
+        .toColor();
   }
 
   // Helper to determine if white or black text should be used

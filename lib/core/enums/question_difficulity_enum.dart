@@ -1,10 +1,4 @@
-enum QuestionDifficulityEnum {
-  veryEasy,
-  easy,
-  medium,
-  hard,
-  veryHard,
-}
+enum QuestionDifficulityEnum { veryEasy, easy, medium, hard, veryHard }
 
 extension QuestionDifficulityEnumExtension on QuestionDifficulityEnum {
   String get requestValue {
@@ -13,7 +7,7 @@ extension QuestionDifficulityEnumExtension on QuestionDifficulityEnum {
       QuestionDifficulityEnum.easy => "easy",
       QuestionDifficulityEnum.medium => "medium",
       QuestionDifficulityEnum.hard => "hard",
-      QuestionDifficulityEnum.veryHard => "very_hard"
+      QuestionDifficulityEnum.veryHard => "very_hard",
     };
   }
 

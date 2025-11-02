@@ -44,20 +44,18 @@ class _CancelationRequestsState extends State<CancelationRequests>
             builder: (context, state) {
               return CustomTabBar(
                 controller: cubit.tabController!,
-                tabs: List.generate(
-                  cubit.tabs.length,
-                  (index) {
-                    bool isSelected = cubit.tabController?.index == index;
-                    return Text(
-                      cubit.tabs[index],
-                      style: MainTextStyle.boldTextStyle(
-                          fontSize: 12,
-                          color: isSelected
-                              ? MainColors.primary
-                              : MainColors.onPrimary),
-                    );
-                  },
-                ),
+                tabs: List.generate(cubit.tabs.length, (index) {
+                  bool isSelected = cubit.tabController?.index == index;
+                  return Text(
+                    cubit.tabs[index],
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 12,
+                      color: isSelected
+                          ? MainColors.primary
+                          : MainColors.onPrimary,
+                    ),
+                  );
+                }),
               );
             },
           ),
@@ -69,9 +67,9 @@ class _CancelationRequestsState extends State<CancelationRequests>
                   return const CircularProgressIndicator.adaptive().center();
                 }
                 return TabBarView(
-                controller: cubit.tabController,
-                children: cubit.bodies,
-              );
+                  controller: cubit.tabController,
+                  children: cubit.bodies,
+                );
               },
             ),
           ),

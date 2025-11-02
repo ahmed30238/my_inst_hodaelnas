@@ -8,19 +8,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CategoryType extends StatelessWidget {
   final bool isSelected;
-  const CategoryType({
-    super.key,
-    required this.isSelected,
-  });
+  const CategoryType({super.key, required this.isSelected});
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ImprovementCubit, ImprovementState>(
       builder: (context, state) {
         return Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: 16.w,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Container(
             decoration: BoxDecoration(
               color: isSelected ? MainColors.surface : MainColors.background,
@@ -30,9 +25,7 @@ class CategoryType extends StatelessWidget {
             child: Align(
               alignment: Alignment.centerRight,
               child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 12.w,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
                 child: Text(
                   'تصنيف حسب',
                   textAlign: TextAlign.right,

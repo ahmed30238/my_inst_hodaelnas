@@ -10,11 +10,8 @@ import 'package:eazifly/presentation/view/statistics/widgets/upper_double_contai
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-LinearGradient gradientColors =  LinearGradient(
-  colors: [
-    MainColors.gradient,
-    MainColors.background,
-  ],
+LinearGradient gradientColors = LinearGradient(
+  colors: [MainColors.gradient, MainColors.background],
   // stops: stops,
   begin: Alignment.topCenter,
   end: Alignment.bottomCenter,
@@ -61,21 +58,18 @@ class _StatisticsScreenState extends State<StatisticsScreen>
             bloc: cubit,
             builder: (context, state) => CustomTabBar(
               controller: cubit.controller,
-              tabs: List.generate(
-                cubit.tabs.length,
-                (index) {
-                  bool isSelected = cubit.controller.index == index;
-                  return Text(
-                    cubit.tabs[index],
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: 12,
-                      color: isSelected
-                          ? MainColors.primary
-                          : MainColors.onSurfaceSecondary,
-                    ),
-                  );
-                },
-              ),
+              tabs: List.generate(cubit.tabs.length, (index) {
+                bool isSelected = cubit.controller.index == index;
+                return Text(
+                  cubit.tabs[index],
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 12,
+                    color: isSelected
+                        ? MainColors.primary
+                        : MainColors.onSurfaceSecondary,
+                  ),
+                );
+              }),
             ),
           ),
           10.ph,

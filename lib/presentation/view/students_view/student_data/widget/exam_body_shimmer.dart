@@ -32,27 +32,15 @@ class ExamShimmerItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 120.w,
-                    height: 12.h,
-                    color: Colors.white,
-                  ),
+                  Container(width: 120.w, height: 12.h, color: Colors.white),
                   SizedBox(height: 8.h),
-                  Container(
-                    width: 80.w,
-                    height: 12.h,
-                    color: Colors.white,
-                  ),
+                  Container(width: 80.w, height: 12.h, color: Colors.white),
                 ],
               ),
             ),
             SizedBox(width: 12.w),
             // التريلينج
-            Container(
-              width: 50.w,
-              height: 20.h,
-              color: Colors.white,
-            ),
+            Container(width: 50.w, height: 20.h, color: Colors.white),
           ],
         ),
       ),
@@ -68,9 +56,10 @@ class ExamBodyShimmerList extends StatelessWidget {
     return SizedBox(
       height: 300.h,
       child: ListView.separated(
-          itemBuilder: (context, index) => ExamShimmerItem(),
-          separatorBuilder: (context, index) => 10.ph,
-          itemCount: 4),
+        itemBuilder: (context, index) => ExamShimmerItem(),
+        separatorBuilder: (context, index) => 10.ph,
+        itemCount: 4,
+      ),
     );
   }
 }

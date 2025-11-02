@@ -10,10 +10,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class UpperSideCardWidget extends StatelessWidget {
-  const UpperSideCardWidget({
-    super.key,
-    required this.white,
-  });
+  const UpperSideCardWidget({super.key, required this.white});
 
   final Color white;
 
@@ -23,9 +20,7 @@ class UpperSideCardWidget extends StatelessWidget {
       height: 43.h,
       child: Row(
         children: [
-          SvgPicture.asset(
-            MyImages.bankLogo,
-          ),
+          SvgPicture.asset(MyImages.bankLogo),
           const Spacer(),
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
@@ -63,13 +58,11 @@ class UpperSideCardWidget extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SvgPicture.asset(
-                    MyImages.eye,
-                  ),
+                  SvgPicture.asset(MyImages.eye),
                 ],
-              )
+              ),
             ],
-          )
+          ),
         ],
       ),
     );

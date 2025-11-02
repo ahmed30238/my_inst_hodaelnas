@@ -31,17 +31,16 @@ class CustomDialog extends StatelessWidget {
         height: height ?? 220.h,
         width: width ?? 298.w,
         decoration: BoxDecoration(
-            color: MainColors.background, borderRadius: BorderRadius.circular(20.r)),
+          color: MainColors.background,
+          borderRadius: BorderRadius.circular(20.r),
+        ),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Text(
-                title,
-                style: MainTextStyle.boldTextStyle(fontSize: 16),
-              ),
+              Text(title, style: MainTextStyle.boldTextStyle(fontSize: 16)),
               Text(
                 subTitle,
                 textAlign: TextAlign.center,
@@ -51,7 +50,7 @@ class CustomDialog extends StatelessWidget {
                 ),
               ),
               // loader! ? const AnimatedLoader() : SvgPicture.asset(image ?? ""),
-              if (button != null) ...{button!}
+              if (button != null) ...{button!},
             ],
           ),
         ),

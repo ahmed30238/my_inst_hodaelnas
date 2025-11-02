@@ -50,7 +50,5 @@ class GetSessionsLoadMoreState extends ProgramDetailsState {}
 class GetProgramSessionsLoadMoreErrorState extends ProgramDetailsState {
   final String errorMessage;
 
-  GetProgramSessionsLoadMoreErrorState({
-    required this.errorMessage
-  });
+  GetProgramSessionsLoadMoreErrorState({required this.errorMessage});
 }

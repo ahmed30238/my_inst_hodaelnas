@@ -25,13 +25,25 @@ class SettingItemModel {
 List<SettingItemModel> settingsItemsList(BuildContext context) {
   final lang = context.loc!;
   return [
-    SettingItemModel(icon: MyImages.drawerProfile, label: lang.accountInformation),
+    SettingItemModel(
+      icon: MyImages.drawerProfile,
+      label: lang.accountInformation,
+    ),
     SettingItemModel(icon: MyImages.walletMinus, label: lang.schedule),
     SettingItemModel(icon: MyImages.addingSquare, label: lang.addLinks),
-    SettingItemModel(icon: MyImages.walletMinus, label: lang.lectureCancellationRequests),
-    SettingItemModel(icon: MyImages.walletMinus, label: lang.financialTransactions),
+    SettingItemModel(
+      icon: MyImages.walletMinus,
+      label: lang.lectureCancellationRequests,
+    ),
+    SettingItemModel(
+      icon: MyImages.walletMinus,
+      label: lang.financialTransactions,
+    ),
     SettingItemModel(icon: MyImages.walletMinus, label: lang.notifications),
-    SettingItemModel(icon: MyImages.walletMinus, label: lang.studentPreferences),
+    SettingItemModel(
+      icon: MyImages.walletMinus,
+      label: lang.studentPreferences,
+    ),
     SettingItemModel(icon: MyImages.walletMinus, label: lang.aboutApp),
     SettingItemModel(icon: MyImages.walletMinus, label: lang.changePassword),
   ];

@@ -8,9 +8,5 @@ class CorrectUserAssignmentEntities {
   @JsonKey(name: "message")
   String? message;
 
-  CorrectUserAssignmentEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  CorrectUserAssignmentEntities({this.data, this.status, this.message});
 }

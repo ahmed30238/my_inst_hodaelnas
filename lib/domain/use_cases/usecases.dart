@@ -12,13 +12,11 @@ class LoginUseCase extends BaseUseCase<LoginEntities, LoginParameter> {
 
   LoginUseCase({required this.baseRepository});
 
-
   @override
-  Future<Either<Failure, LoginEntities>> call(
-      {required LoginParameter parameter}) async {
-    return await baseRepository.login(
-      data: parameter.data,
-    );
+  Future<Either<Failure, LoginEntities>> call({
+    required LoginParameter parameter,
+  }) async {
+    return await baseRepository.login(data: parameter.data);
   }
 }
 

@@ -43,9 +43,7 @@ class StudentsChangeItem extends StatelessWidget {
           children: [
             GestureDetector(
               onTap: onNextTap,
-              child: SvgPicture.asset(
-                MyImages.filledArrowRight,
-              ),
+              child: SvgPicture.asset(MyImages.filledArrowRight),
             ),
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -62,9 +60,7 @@ class StudentsChangeItem extends StatelessWidget {
             ),
             GestureDetector(
               onTap: onPreviousTap,
-              child: SvgPicture.asset(
-                MyImages.filledArrowLeft,
-              ),
+              child: SvgPicture.asset(MyImages.filledArrowLeft),
             ),
           ],
         ),

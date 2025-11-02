@@ -16,7 +16,7 @@ class GeneralStudentEntity {
   String? userName;
   @JsonKey(name: "email")
   String? email;
-  @JsonKey(name: "parent_id",fromJson: customInt)
+  @JsonKey(name: "parent_id", fromJson: customInt)
   int? parentId;
   @JsonKey(name: "phone")
   String? phone;
@@ -30,11 +30,11 @@ class GeneralStudentEntity {
   String? parentName;
   @JsonKey(name: "user_coupon")
   String? userCoupon;
-  @JsonKey(name: "bonus",fromJson: customInt)
+  @JsonKey(name: "bonus", fromJson: customInt)
   int? bonus;
   @JsonKey(name: "childrens")
   List<GeneralStudentModel>? childrens;
-  @JsonKey(name: "age",fromJson: customInt)
+  @JsonKey(name: "age", fromJson: customInt)
   int? age;
   @JsonKey(name: "token")
   String? token;

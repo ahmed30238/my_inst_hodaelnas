@@ -1,7 +1,6 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:flutter/material.dart';
 
-
 class SessionContentPage extends StatefulWidget {
   const SessionContentPage({super.key});
 
@@ -29,7 +28,9 @@ class _SessionContentPageState extends State<SessionContentPage> {
         textDirection: TextDirection.rtl,
         child: AlertDialog(
           title: const Text('تأكيد'),
-          content: const Text('هل أنت متأكد أنك أنهيت هذا الجزء؟ لا يمكن التراجع بعد التأكيد.'),
+          content: const Text(
+            'هل أنت متأكد أنك أنهيت هذا الجزء؟ لا يمكن التراجع بعد التأكيد.',
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
@@ -78,7 +79,10 @@ class _SessionContentPageState extends State<SessionContentPage> {
                     const SizedBox(height: 10),
                     Text(
                       'تم إنجاز $doneCount من ${items.length} أجزاء',
-                      style: const TextStyle(fontSize: 16, color: Color(0xFF555555)),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        color: Color(0xFF555555),
+                      ),
                     ),
                     const SizedBox(height: 10),
 
@@ -120,7 +124,9 @@ class _SessionContentPageState extends State<SessionContentPage> {
                                   borderRadius: 10.cr,
                                   boxShadow: [
                                     BoxShadow(
-                                      color: Colors.black.withValues(alpha: 0.08),
+                                      color: Colors.black.withValues(
+                                        alpha: 0.08,
+                                      ),
                                       blurRadius: 6,
                                       offset: const Offset(0, 2),
                                     ),
@@ -132,7 +138,8 @@ class _SessionContentPageState extends State<SessionContentPage> {
                                       child: Opacity(
                                         opacity: item.isDone ? 0.6 : 1.0,
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               item.title,
@@ -162,13 +169,19 @@ class _SessionContentPageState extends State<SessionContentPage> {
                                                   ),
                                                 ),
                                                 Text(
-                                                  item.isMandatory ? 'إجباري' : 'اختياري',
+                                                  item.isMandatory
+                                                      ? 'إجباري'
+                                                      : 'اختياري',
                                                   style: TextStyle(
                                                     fontSize: 15,
                                                     fontWeight: FontWeight.bold,
                                                     color: item.isMandatory
-                                                        ? const Color(0xFFE63946)
-                                                        : const Color(0xFF2A9D8F),
+                                                        ? const Color(
+                                                            0xFFE63946,
+                                                          )
+                                                        : const Color(
+                                                            0xFF2A9D8F,
+                                                          ),
                                                   ),
                                                 ),
                                               ],
@@ -193,7 +206,9 @@ class _SessionContentPageState extends State<SessionContentPage> {
                                         ),
                                         child: Icon(
                                           Icons.check,
-                                          color: item.isDone ? Colors.white : Colors.black54,
+                                          color: item.isDone
+                                              ? Colors.white
+                                              : Colors.black54,
                                           size: 20,
                                         ),
                                       ),

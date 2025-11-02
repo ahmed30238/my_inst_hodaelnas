@@ -10,7 +10,9 @@ class GetQuizUsecase extends BaseUseCase<GetQuizEntities, GetQuizParameters> {
   GetQuizUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetQuizEntities>> call({required GetQuizParameters parameter}) async{
+  Future<Either<Failure, GetQuizEntities>> call({
+    required GetQuizParameters parameter,
+  }) async {
     return await baseRepository.getQuiz(quizId: parameter.quizId);
   }
 }

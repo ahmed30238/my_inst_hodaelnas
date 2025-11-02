@@ -10,9 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class LeaveLectureAlertBottomSheetDesign extends StatelessWidget {
-  const LeaveLectureAlertBottomSheetDesign({
-    super.key,
-  });
+  const LeaveLectureAlertBottomSheetDesign({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +22,7 @@ class LeaveLectureAlertBottomSheetDesign extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(16.r),
-          topRight: Radius.circular(
-            16.r,
-          ),
+          topRight: Radius.circular(16.r),
         ),
       ),
       child: Padding(
@@ -37,9 +33,7 @@ class LeaveLectureAlertBottomSheetDesign extends StatelessWidget {
             23.ph,
             Row(
               children: [
-                SvgPicture.asset(
-                  MyImages.arrowDown,
-                ),
+                SvgPicture.asset(MyImages.arrowDown),
                 Text(
                   lang.endLecture,
                   style: MainTextStyle.boldTextStyle(
@@ -50,18 +44,14 @@ class LeaveLectureAlertBottomSheetDesign extends StatelessWidget {
                 const Spacer(),
                 GestureDetector(
                   onTap: () => Navigator.pop(context),
-                  child: const Icon(
-                    Icons.close,
-                  ),
+                  child: const Icon(Icons.close),
                 ),
               ],
             ),
             8.ph,
             Text(
               lang.doYouWantToEndLecture,
-              style: MainTextStyle.mediumTextStyle(
-                fontSize: 14,
-              ),
+              style: MainTextStyle.mediumTextStyle(fontSize: 14),
             ),
             23.ph,
             CustomElevatedButton(

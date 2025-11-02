@@ -34,13 +34,16 @@ class GetQuizUsersAnswersAnswerModel extends GetQuizUsersAnswersAnswerEntity {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetQuizUsersAnswersQuestionModel extends GetQuizUsersAnswersQuestionEntity {
+class GetQuizUsersAnswersQuestionModel
+    extends GetQuizUsersAnswersQuestionEntity {
   GetQuizUsersAnswersQuestionModel();
 
-  factory GetQuizUsersAnswersQuestionModel.fromJson(Map<String, dynamic> json) =>
-      _$GetQuizUsersAnswersQuestionModelFromJson(json);
+  factory GetQuizUsersAnswersQuestionModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$GetQuizUsersAnswersQuestionModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetQuizUsersAnswersQuestionModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetQuizUsersAnswersQuestionModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)

@@ -4,6 +4,7 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 class IconTextRow extends StatelessWidget {
   final String icon;
   final String text;
@@ -36,7 +37,8 @@ class IconTextRow extends StatelessWidget {
         2.pw,
         Text(
           text,
-          style: textStyle ??
+          style:
+              textStyle ??
               MainTextStyle.mediumTextStyle(
                 fontSize: 12,
                 color: MainColors.borderPrimary,

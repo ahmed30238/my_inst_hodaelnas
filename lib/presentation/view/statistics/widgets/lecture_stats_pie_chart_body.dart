@@ -5,9 +5,7 @@ import 'package:eazifly/presentation/view/statistics/widgets/dummy_data.dart';
 import 'package:flutter/material.dart';
 
 class LectureStatsBody extends StatelessWidget {
-  const LectureStatsBody({
-    super.key,
-  });
+  const LectureStatsBody({super.key});
 
   @override
   @override
@@ -16,25 +14,25 @@ class LectureStatsBody extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         DoughnutWidget(chartData: doughnutChartDataList),
-         DoughnutExplanationItem(
+        DoughnutExplanationItem(
           dotColor: MainColors.primary,
           lecState: "انتهت",
           numberText: "80 محاضرة",
           percent: "60%",
         ),
-         DoughnutExplanationItem(
+        DoughnutExplanationItem(
           dotColor: MainColors.success,
           lecState: "قادمة",
           numberText: "47 محاضرة",
           percent: "29%",
         ),
-         DoughnutExplanationItem(
+        DoughnutExplanationItem(
           dotColor: MainColors.tertiary,
           lecState: "فائتة",
           numberText: "28 محاضرة",
           percent: "16%",
         ),
-         DoughnutExplanationItem(
+        DoughnutExplanationItem(
           dotColor: MainColors.onError,
           lecState: "ملغية",
           numberText: "9 محاضرة",

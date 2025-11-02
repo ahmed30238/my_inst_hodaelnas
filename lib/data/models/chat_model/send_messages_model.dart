@@ -2,7 +2,6 @@ import 'package:eazifly/domain/entities/send_messages_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
 part 'send_messages_model.g.dart';
 
-
 @JsonSerializable(explicitToJson: true)
 class SendMessagesModel extends SendMessagesEntities {
   SendMessagesModel();

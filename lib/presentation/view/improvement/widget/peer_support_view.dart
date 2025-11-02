@@ -8,9 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PeerSupport extends StatelessWidget {
-  const PeerSupport({
-    super.key,
-  });
+  const PeerSupport({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +22,7 @@ class PeerSupport extends StatelessWidget {
             children: [
               Align(
                 alignment: Alignment.topCenter,
-                child: StudentStats(
-                  horizontalPadding: 0.w,
-                ),
+                child: StudentStats(horizontalPadding: 0.w),
               ),
             ],
           ),
@@ -40,9 +36,15 @@ class PeerSupport extends StatelessWidget {
               // shrinkWrap: true,
               // physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) => LectureTimeTableContainer(
-                model: HomePageCubit.get(context).getMySessionsEntities!.data?[index],
+                model: HomePageCubit.get(
+                  context,
+                ).getMySessionsEntities!.data?[index],
               ),
-              itemCount: HomePageCubit.get(context).getMySessionsEntities?.data?.length ?? 0,
+              itemCount:
+                  HomePageCubit.get(
+                    context,
+                  ).getMySessionsEntities?.data?.length ??
+                  0,
             ),
           ),
         ],

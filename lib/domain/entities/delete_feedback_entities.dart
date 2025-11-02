@@ -9,11 +9,7 @@ class DeleteFeedbackEntities extends Equatable {
   final int? status;
   @JsonKey(name: "message")
   final String? message;
-  const DeleteFeedbackEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  const DeleteFeedbackEntities({this.data, this.status, this.message});
 
   @override
   List<Object> get props => [data];

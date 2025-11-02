@@ -19,10 +19,7 @@ class TeacherProgramContainerShimmer extends StatelessWidget {
         width: 343.w,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
-            width: 1.w,
-            color: MainColors.outline,
-          ),
+          border: Border.all(width: 1.w, color: MainColors.outline),
         ),
         child: Column(
           children: [
@@ -59,10 +56,7 @@ class TeacherProgramContainerShimmer extends StatelessWidget {
                 ),
               ),
             ),
-            Divider(
-              thickness: 1,
-              color: MainColors.surfaceVariant,
-            ),
+            Divider(thickness: 1, color: MainColors.surfaceVariant),
             SizedBox(
               height: 60.h,
               child: Row(
@@ -89,9 +83,17 @@ class TeacherProgramContainerShimmer extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  SizedBox(height: 25.h,width: 25.w,child: const ShimmerWidget(),),
+                                  SizedBox(
+                                    height: 25.h,
+                                    width: 25.w,
+                                    child: const ShimmerWidget(),
+                                  ),
                                   4.pw,
-                                  SizedBox(width: 80.w,height: 21.h,child: const ShimmerWidget(),),
+                                  SizedBox(
+                                    width: 80.w,
+                                    height: 21.h,
+                                    child: const ShimmerWidget(),
+                                  ),
                                 ],
                               ),
                       ],

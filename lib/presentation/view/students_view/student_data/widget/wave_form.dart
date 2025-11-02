@@ -15,14 +15,14 @@ class WaveformWidget extends StatelessWidget {
       primaryYAxis: const NumericAxis(isVisible: false),
       indicators: const [],
       margin: EdgeInsets.symmetric(vertical: 20.h),
+
       // isTransposed: true,
-      
       series: <CartesianSeries<double, double>>[
         LineSeries<double, double>(
           dataSource: audioData,
+
           // isVisibleInLegend: false,
           // initialIsVisible: false,
-
           xValueMapper: (double data, int index) => index.toDouble(),
           yValueMapper: (double data, _) => data,
           color: MainColors.secondary,
@@ -31,4 +31,3 @@ class WaveformWidget extends StatelessWidget {
     );
   }
 }
-

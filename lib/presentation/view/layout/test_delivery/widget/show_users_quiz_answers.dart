@@ -37,7 +37,7 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
     cubit.changeCurrentStudentIndex(0);
     super.initState();
     cubit.getQuizUsersAnswer(quizId: widget.quizId);
-    cubit.getQuiz(quizId: widget.quizId,context: context);
+    cubit.getQuiz(quizId: widget.quizId, context: context);
   }
 
   @override
@@ -57,7 +57,7 @@ class _ShowUsersQuizAnswersState extends State<ShowUsersQuizAnswers> {
             bloc: cubit,
             builder: (context, state) {
               var data = cubit.quizUsersAnswerEntity?.data;
-              if (data?.isEmpty==true) {
+              if (data?.isEmpty == true) {
                 return Expanded(
                   child: Center(
                     child: Text(

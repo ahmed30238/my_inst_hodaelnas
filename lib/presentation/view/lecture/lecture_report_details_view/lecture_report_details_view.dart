@@ -17,7 +17,8 @@ class LectureReportDetailsView extends StatefulWidget {
   const LectureReportDetailsView({super.key, required this.index});
 
   @override
-  State<LectureReportDetailsView> createState() => _LectureReportDetailsViewState();
+  State<LectureReportDetailsView> createState() =>
+      _LectureReportDetailsViewState();
 }
 
 class _LectureReportDetailsViewState extends State<LectureReportDetailsView> {
@@ -29,16 +30,17 @@ class _LectureReportDetailsViewState extends State<LectureReportDetailsView> {
     super.initState();
     cubit.getReportQuestions(index: widget.index);
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
         mainTitle:
-        cubit.reportQuestionsEntity?.data?[widget.index].program ?? "",
+            cubit.reportQuestionsEntity?.data?[widget.index].program ?? "",
         leadingText: "بيانات الطالب",
         leadingCustomWidth: 120.w,
         isCenterTitle: true,
-        onLeadinTap: ()=> back(context),
+        onLeadinTap: () => back(context),
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -61,16 +63,12 @@ class _LectureReportDetailsViewState extends State<LectureReportDetailsView> {
               builder: (context, state) {
                 if (cubit.getReportQuestionsLoader) {
                   return Center(
-                    child: CircularProgressIndicator(
-                      color: MainColors.primary,
-                    ),
+                    child: CircularProgressIndicator(color: MainColors.primary),
                   );
                 }
                 return Text(
                   cubit.reportQuestionsEntity?.data?.first.program ?? "",
-                  style: MainTextStyle.boldTextStyle(
-                    fontSize: 12,
-                  ),
+                  style: MainTextStyle.boldTextStyle(fontSize: 12),
                 );
               },
             ),
@@ -121,9 +119,7 @@ class _LectureReportDetailsViewState extends State<LectureReportDetailsView> {
                   child: ListView.separated(
                     itemBuilder: (context, index) {
                       var question = questions[index];
-                      return EssayReportQuestion(
-                        question: question,
-                      );
+                      return EssayReportQuestion(question: question);
                     },
                     separatorBuilder: (context, index) => 10.ph,
                     itemCount: questions.length,
@@ -140,10 +136,7 @@ class _LectureReportDetailsViewState extends State<LectureReportDetailsView> {
 }
 
 class EssayReportQuestion extends StatelessWidget {
-  const EssayReportQuestion({
-    super.key,
-    required this.question,
-  });
+  const EssayReportQuestion({super.key, required this.question});
 
   final ShowReportQuestionsDatumModel? question;
 
@@ -153,13 +146,10 @@ class EssayReportQuestion extends StatelessWidget {
     var rightMultiSelectTitle = question?.reportQuestion?.options
         ?.firstWhere(
           (element) =>
-      element.id! ==
-          int.tryParse(
-            question?.reportQuestionAnswerId ?? "",
-          ),
-      orElse: () =>
-          ShowReportQuestionsOptionModel(),
-    )
+              element.id! ==
+              int.tryParse(question?.reportQuestionAnswerId ?? ""),
+          orElse: () => ShowReportQuestionsOptionModel(),
+        )
         .title;
     return Container(
       padding: EdgeInsets.all(16.r),
@@ -185,9 +175,7 @@ class EssayReportQuestion extends StatelessWidget {
             style: MainTextStyle.mediumTextStyle(
               fontSize: 12,
               color: MainColors.onSurfaceSecondary,
-            ).copyWith(
-              height: 1.5,
-            ),
+            ).copyWith(height: 1.5),
           ),
           if (question?.note?.isNotEmpty ?? false) ...[
             8.ph,

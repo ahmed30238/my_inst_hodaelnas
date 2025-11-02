@@ -5,7 +5,6 @@ import '../pagination_model.dart';
 
 part 'report_model.g.dart';
 
-
 @JsonSerializable(explicitToJson: true)
 class GeneralReportsModel extends GeneralReportsEntity {
   GeneralReportsModel();

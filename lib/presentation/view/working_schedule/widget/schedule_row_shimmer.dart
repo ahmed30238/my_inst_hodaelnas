@@ -5,9 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ScheduleRowShimmer extends StatelessWidget {
-  const ScheduleRowShimmer({
-    super.key,
-  });
+  const ScheduleRowShimmer({super.key});
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -20,18 +18,14 @@ class ScheduleRowShimmer extends StatelessWidget {
               Container(
                 width: 71.w,
                 height: 42.h,
-                decoration: BoxDecoration(
-                  borderRadius: 8.cr,
-                ),
+                decoration: BoxDecoration(borderRadius: 8.cr),
                 child: const ShimmerWidget().center(),
               ),
               12.pw,
               Container(
                 width: 71.w,
                 height: 42.h,
-                decoration: BoxDecoration(
-                  borderRadius: 8.cr,
-                ),
+                decoration: BoxDecoration(borderRadius: 8.cr),
                 child: const ShimmerWidget().center(),
               ),
               10.pw,

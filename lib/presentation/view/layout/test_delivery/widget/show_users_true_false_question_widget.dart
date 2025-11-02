@@ -37,7 +37,7 @@ class TrueFalseQuestionWidget extends StatelessWidget {
           type: type,
           controller: TextEditingController(text: title),
           choices: ChoiceWidgetsBuilder.buildChoiceWidgets(
-            trueFalseOptions, 
+            trueFalseOptions,
             isTrueFalse: true,
             studentAnswer: studentAnswer,
           ),

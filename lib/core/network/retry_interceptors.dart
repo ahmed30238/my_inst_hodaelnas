@@ -19,31 +19,39 @@ class RetryInterceptor extends Interceptor {
 
   @override
   Future<void> onError(
-      DioException err,
-      ErrorInterceptorHandler handler,
-      ) async {
+    DioException err,
+    ErrorInterceptorHandler handler,
+  ) async {
     if (!_shouldRetry(err)) {
-      logger.warning('❌ Request failed and will NOT be retried: ${err.message}');
+      logger.warning(
+        '❌ Request failed and will NOT be retried: ${err.message}',
+      );
       return handler.next(err);
     }
 
     final attempt = err.requestOptions.extra['retry_attempt'] ?? 0;
 
     if (attempt >= maxRetries) {
-      logger.error('🚫 Max retries ($maxRetries) reached for ${err.requestOptions.path}');
+      logger.error(
+        '🚫 Max retries ($maxRetries) reached for ${err.requestOptions.path}',
+      );
       return handler.next(err);
     }
 
     final delay = _calculateDelay(attempt);
 
-    logger.info('🔄 Retry attempt ${attempt + 1}/$maxRetries after ${delay.inSeconds}s for ${err.requestOptions.path}');
+    logger.info(
+      '🔄 Retry attempt ${attempt + 1}/$maxRetries after ${delay.inSeconds}s for ${err.requestOptions.path}',
+    );
 
     await Future.delayed(delay);
 
     err.requestOptions.extra['retry_attempt'] = attempt + 1;
 
     try {
-      logger.fine('📤 Retrying request: ${err.requestOptions.method} ${err.requestOptions.path}');
+      logger.fine(
+        '📤 Retrying request: ${err.requestOptions.method} ${err.requestOptions.path}',
+      );
       final response = await dio.fetch(err.requestOptions);
       logger.info('✅ Retry successful on attempt ${attempt + 1}');
       return handler.resolve(response);
@@ -52,6 +60,7 @@ class RetryInterceptor extends Interceptor {
       return super.onError(e, handler);
     }
   }
+
   bool _shouldRetry(DioException err) {
     if (err.type == DioExceptionType.cancel) {
       return false;

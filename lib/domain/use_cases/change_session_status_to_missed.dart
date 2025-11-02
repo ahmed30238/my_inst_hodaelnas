@@ -6,17 +6,19 @@ import 'package:eazifly/domain/entities/change_session_status_entity.dart';
 
 import 'change_session_status_usecase.dart';
 
-class ChangeSessionStatusToMissedUseCase extends BaseUseCase<ChangeSessionStatusEntity,
-    ChangeSessionStatusParameters> {
+class ChangeSessionStatusToMissedUseCase
+    extends
+        BaseUseCase<ChangeSessionStatusEntity, ChangeSessionStatusParameters> {
   final BaseRepository baseRepository;
 
   ChangeSessionStatusToMissedUseCase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, ChangeSessionStatusEntity>> call(
-      {required ChangeSessionStatusParameters parameter}) async {
-    return await baseRepository.changeSessionStatusToMissed(data: parameter.data);
+  Future<Either<Failure, ChangeSessionStatusEntity>> call({
+    required ChangeSessionStatusParameters parameter,
+  }) async {
+    return await baseRepository.changeSessionStatusToMissed(
+      data: parameter.data,
+    );
   }
 }
-
-

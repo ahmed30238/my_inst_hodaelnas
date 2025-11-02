@@ -51,7 +51,5 @@ class AssignPaymentMethodPaymentMethodDataEntities {
 class AssignPaymentMethodPaymentMethodsInformationEntities {
   @JsonKey(name: "columns")
   List<String>? columns;
-  AssignPaymentMethodPaymentMethodsInformationEntities({
-    this.columns,
-  });
+  AssignPaymentMethodPaymentMethodsInformationEntities({this.columns});
 }

@@ -8,9 +8,5 @@ class DeleteAssignedPaymentMethodEntity {
   @JsonKey(name: "message")
   String? message;
 
-  DeleteAssignedPaymentMethodEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  DeleteAssignedPaymentMethodEntity({this.data, this.status, this.message});
 }

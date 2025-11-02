@@ -10,15 +10,11 @@ class GetLatestNotificationsEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  GetLatestNotificationsEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetLatestNotificationsEntities({this.data, this.status, this.message});
 }
 
 class GetLatestNotificationDatumEntities {
-  @JsonKey(name: "id",fromJson: customInt)
+  @JsonKey(name: "id", fromJson: customInt)
   int? id;
   @JsonKey(name: "type")
   String? type;

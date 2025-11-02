@@ -80,7 +80,7 @@ class _LectureViewState extends State<LectureView>
         child: BlocBuilder(
           bloc: cubit,
           builder: (context, state) => cubit.getSessionDetailsLoading
-              ? CustomAppBar(mainTitle: '', leadingText: '',)
+              ? CustomAppBar(mainTitle: '', leadingText: '')
               : CustomAppBar(
                   mainTitle:
                       cubit.getSessionDetailsEntities?.data?.programTitle ?? "",

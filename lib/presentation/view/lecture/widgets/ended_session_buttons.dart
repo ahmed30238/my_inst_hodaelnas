@@ -67,7 +67,7 @@ class EndedSessionButtons extends StatelessWidget {
               context,
               RoutePaths.lectureReportView,
               arguments: {
-                "programId": model?.programId??0,
+                "programId": model?.programId ?? 0,
                 "sessionId": model?.id ?? 0,
                 "userId": cubit.userId,
               },

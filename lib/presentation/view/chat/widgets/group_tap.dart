@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 class ComingSoonTab extends StatelessWidget {
   const ComingSoonTab({super.key});
 

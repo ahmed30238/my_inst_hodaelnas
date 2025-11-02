@@ -9,11 +9,7 @@ class ShowAllHostsEntities {
   @JsonKey(name: "message")
   String? message;
 
-  ShowAllHostsEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  ShowAllHostsEntities({this.data, this.status, this.message});
 }
 
 class ShowAllHostsDatumEntities {

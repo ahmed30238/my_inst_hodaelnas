@@ -69,9 +69,9 @@ class _WithdrawalRequestScreenState extends State<WithdrawalRequestScreen> {
                     onTap: () {
                       log("tapping");
                       onChoosePaymentMethodTapped(
-                      cubit: cubit,
-                      context: context,
-                    );
+                        cubit: cubit,
+                        context: context,
+                      );
                       log("message");
                     },
                     child: AbsorbPointer(

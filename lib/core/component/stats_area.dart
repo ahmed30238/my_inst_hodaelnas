@@ -29,12 +29,10 @@ class StatsArea extends StatelessWidget {
           padding: EdgeInsets.only(top: 24.h, right: 16.w, bottom: 8.h),
           child: Text(
             "مؤشر مستوي التقدم",
-            style: MainTextStyle.mediumTextStyle(
-              fontSize: 12,
-            ),
+            style: MainTextStyle.mediumTextStyle(fontSize: 12),
           ),
         ),
-       SplineAreaChart(splineAreaChartData: splineAreaChartData),
+        SplineAreaChart(splineAreaChartData: splineAreaChartData),
         36.ph,
         const CustomListTile(
           icon: MyImages.graduationHatFilled,

@@ -5,10 +5,7 @@ import 'package:flutter/material.dart';
 
 class CustomDrawerWidget extends StatelessWidget {
   final DrawerListTileModel model;
-  const CustomDrawerWidget({
-    required this.model,
-    super.key,
-  });
+  const CustomDrawerWidget({required this.model, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,9 +17,7 @@ class CustomDrawerWidget extends StatelessWidget {
           model.lables,
           style: MainTextStyle.boldTextStyle(
             fontSize: 14,
-            color: const Color(
-              0xff07070D,
-            ),
+            color: const Color(0xff07070D),
           ),
         ),
       ],

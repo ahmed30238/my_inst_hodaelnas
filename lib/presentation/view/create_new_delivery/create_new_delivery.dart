@@ -53,29 +53,29 @@ class CreateNewDelivery extends StatelessWidget {
               CustomElevatedButton(
                 width: 343.w,
                 text: cubit.stepperIndex != 2 ? "التالي" : "نشر",
-                onPressed: 
-                // (){}
-                // cubit.postSessionAssignmentLoader
-                //     ? () {}
-                //     : cubit.stepperIndex == 1
-                //         ? () async {
-                //             await cubit.postSessionAssignment();
-                //             cubit.incrementStepperIndex();
-                //             cubit.clearControllers();
-                //           }
-                        // : 
-                        () {
-                            cubit.stepperIndex != 2
-                                ? cubit.incrementStepperIndex()
-                                : showDialog(
-                                    context: context,
-                                    builder: (context) => const CustomDialog(
-                                      title: "title",
-                                      image: MyImages.community,
-                                      subTitle: "subTitle",
-                                    ),
-                                  );
-                          },
+                onPressed:
+                    // (){}
+                    // cubit.postSessionAssignmentLoader
+                    //     ? () {}
+                    //     : cubit.stepperIndex == 1
+                    //         ? () async {
+                    //             await cubit.postSessionAssignment();
+                    //             cubit.incrementStepperIndex();
+                    //             cubit.clearControllers();
+                    //           }
+                    // :
+                    () {
+                      cubit.stepperIndex != 2
+                          ? cubit.incrementStepperIndex()
+                          : showDialog(
+                              context: context,
+                              builder: (context) => const CustomDialog(
+                                title: "title",
+                                image: MyImages.community,
+                                subTitle: "subTitle",
+                              ),
+                            );
+                    },
                 color: MainColors.primary,
                 radius: 16.r,
                 // child: cubit.postSessionAssignmentLoader

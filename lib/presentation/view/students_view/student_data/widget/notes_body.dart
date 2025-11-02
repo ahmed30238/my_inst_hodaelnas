@@ -17,11 +17,11 @@ class NotesBodyWidget extends StatelessWidget {
   final StudentsCubit cubit;
   final ScrollController scrollController;
 
-
   const NotesBodyWidget({
     super.key,
     this.getUserFeedbackEntities,
-    required this.cubit, required this.scrollController,
+    required this.cubit,
+    required this.scrollController,
   });
 
   @override

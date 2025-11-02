@@ -23,12 +23,8 @@ class TestAndDeliveryContentTitleLine extends StatelessWidget {
             style: MainTextStyle.boldTextStyle(fontSize: 14),
           ),
         ),
-        AssignmentStatus(
-          status: status,
-        )
+        AssignmentStatus(status: status),
       ],
     );
   }
 }
-
-

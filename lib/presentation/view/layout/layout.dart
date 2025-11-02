@@ -26,9 +26,7 @@ class Layout extends StatefulWidget {
 class _LayoutState extends State<Layout> {
   @override
   void initState() {
-    HomeNotificationCubit.get(context).fetchNotifications(
-      isInitial: true
-    );
+    HomeNotificationCubit.get(context).fetchNotifications(isInitial: true);
     super.initState();
   }
 

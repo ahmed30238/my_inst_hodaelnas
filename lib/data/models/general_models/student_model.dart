@@ -9,7 +9,8 @@ part 'student_model.g.dart';
 class GeneralStudentModel extends GeneralStudentEntity {
   GeneralStudentModel();
 
-  factory GeneralStudentModel.fromJson(Map<String, dynamic> json) => _$GeneralStudentModelFromJson(json);
+  factory GeneralStudentModel.fromJson(Map<String, dynamic> json) =>
+      _$GeneralStudentModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GeneralStudentModelToJson(this);
 }

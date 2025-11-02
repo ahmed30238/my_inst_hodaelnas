@@ -13,7 +13,7 @@ class GetSessionAssignmentModel extends GetSessionAssignmentEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetSessionAssignmentDataModel extends GetSessionAssignmentDataEntities{
+class GetSessionAssignmentDataModel extends GetSessionAssignmentDataEntities {
   GetSessionAssignmentDataModel();
 
   factory GetSessionAssignmentDataModel.fromJson(Map<String, dynamic> json) =>

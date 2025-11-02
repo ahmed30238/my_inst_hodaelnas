@@ -2,6 +2,7 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
+
 class ErrorWidget extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;

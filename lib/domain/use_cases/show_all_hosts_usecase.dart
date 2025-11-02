@@ -11,8 +11,9 @@ class ShowAllHostsUseCase
   ShowAllHostsUseCase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, ShowAllHostsEntities>> call(
-      {required NoParameter parameter}) async {
+  Future<Either<Failure, ShowAllHostsEntities>> call({
+    required NoParameter parameter,
+  }) async {
     return await baseRepository.showAllHosts();
   }
 }

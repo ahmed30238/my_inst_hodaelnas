@@ -7,9 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ChangePasswordCubit extends Cubit<ChangePasswordState> {
-  ChangePasswordCubit({
-    required this.changePasswordUsecase,
-  }) : super(ChangePasswordInitial());
+  ChangePasswordCubit({required this.changePasswordUsecase})
+    : super(ChangePasswordInitial());
   static ChangePasswordCubit get(context) => BlocProvider.of(context);
   TextEditingController currentPassword = TextEditingController();
   TextEditingController newPassword = TextEditingController();
@@ -22,10 +21,12 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
     currentPasswordVisibility = !currentPasswordVisibility;
     emit(ChangeCurrentVisibilityState());
   }
+
   void changeConfirmVisibility() {
     confirmPasswordVisibility = !confirmPasswordVisibility;
     emit(ChangeCurrentVisibilityState());
   }
+
   void changeNewVisibility() {
     newPasswordVisibility = !newPasswordVisibility;
     emit(ChangeCurrentVisibilityState());
@@ -98,9 +99,10 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
     final result = await changePasswordUsecase.call(
       parameter: ChangePasswordParameters(
         data: ChangePasswordTojson(
-            currentPassword: currentPassword.text,
-            newPassword: newPassword.text,
-            confirmNewPassword: confirmPassword.text),
+          currentPassword: currentPassword.text,
+          newPassword: newPassword.text,
+          confirmNewPassword: confirmPassword.text,
+        ),
       ),
     );
 
@@ -117,7 +119,9 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
           delightfulToast(message: r.message ?? "خطأ", context: context);
         } else {
           delightfulToast(
-              message: r.message ?? "تم التغيير بنجاح", context: context);
+            message: r.message ?? "تم التغيير بنجاح",
+            context: context,
+          );
         }
         emit(ChangePasswordSuccessState());
       },

@@ -56,9 +56,7 @@ class StudentDataInQuizAnswerWidget extends StatelessWidget {
                     Expanded(
                       child: Text(
                         stdName,
-                        style: MainTextStyle.boldTextStyle(
-                          fontSize: 12,
-                        ),
+                        style: MainTextStyle.boldTextStyle(fontSize: 12),
                       ),
                     ),
                   ],
@@ -74,7 +72,7 @@ class StudentDataInQuizAnswerWidget extends StatelessWidget {
                 width: 80.w,
                 margin: EdgeInsets.symmetric(horizontal: 12.w),
                 child: Text(
-                 lang.examTitle,
+                  lang.examTitle,
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 12,
                     color: MainColors.onSurfaceSecondary,
@@ -89,7 +87,7 @@ class StudentDataInQuizAnswerWidget extends StatelessWidget {
                 ),
               ),
             ],
-          )
+          ),
         ],
       ).center(),
     );

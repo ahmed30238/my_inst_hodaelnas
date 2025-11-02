@@ -32,8 +32,9 @@ class TextMessageItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection:
-          messageModel.isSender ? TextDirection.rtl : TextDirection.ltr,
+      textDirection: messageModel.isSender
+          ? TextDirection.rtl
+          : TextDirection.ltr,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,8 +53,10 @@ class TextMessageItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 8.h,
+                  ),
                   constraints: BoxConstraints(
                     minHeight: 40.h,
                     maxWidth: MediaQuery.of(context).size.width * 0.7,
@@ -61,14 +64,16 @@ class TextMessageItem extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: messageModel.isSender
                         ? messageModel.type == MessageTypeEnum.voiceMessage
-                            ? MainColors.outline
-                            : MainColors.success
+                              ? MainColors.outline
+                              : MainColors.success
                         : MainColors.outline,
                     borderRadius: BorderRadius.only(
-                      topLeft:
-                          Radius.circular(messageModel.isSender ? 16.r : 0),
-                      topRight:
-                          Radius.circular(messageModel.isSender ? 0.r : 16.r),
+                      topLeft: Radius.circular(
+                        messageModel.isSender ? 16.r : 0,
+                      ),
+                      topRight: Radius.circular(
+                        messageModel.isSender ? 0.r : 16.r,
+                      ),
                       bottomLeft: Radius.circular(16.r),
                       bottomRight: Radius.circular(16.r),
                     ),
@@ -81,9 +86,7 @@ class TextMessageItem extends StatelessWidget {
                   ),
                 ),
                 8.ph,
-                if (isThereImages == true) ...{
-                  const ImagesArea(),
-                },
+                if (isThereImages == true) ...{const ImagesArea()},
                 8.ph,
                 if (isLastMessage) ...{
                   Text(
@@ -93,8 +96,8 @@ class TextMessageItem extends StatelessWidget {
                       color: MainColors.onSurfaceSecondary,
                       fontSize: 11,
                     ),
-                  )
-                }
+                  ),
+                },
               ],
             ),
           ),
@@ -115,7 +118,9 @@ Widget _buildMessageStatusIcon(MessageStatus? status) {
         height: 12.h,
         child: CircularProgressIndicator(
           strokeWidth: 1.5,
-          valueColor: AlwaysStoppedAnimation<Color>(MainColors.onSurfaceSecondary),
+          valueColor: AlwaysStoppedAnimation<Color>(
+            MainColors.onSurfaceSecondary,
+          ),
         ),
       );
     case MessageStatus.sent:
@@ -131,17 +136,9 @@ Widget _buildMessageStatusIcon(MessageStatus? status) {
         color: MainColors.onSurfaceSecondary,
       );
     case MessageStatus.read:
-      return Icon(
-        Icons.done_all,
-        size: 14.sp,
-        color: MainColors.success,
-      );
+      return Icon(Icons.done_all, size: 14.sp, color: MainColors.success);
     case MessageStatus.failed:
-      return Icon(
-        Icons.error_outline,
-        size: 14.sp,
-        color: Colors.red,
-      );
+      return Icon(Icons.error_outline, size: 14.sp, color: Colors.red);
   }
 }
 
@@ -159,9 +156,7 @@ Widget _buildMessageContent(
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Flexible(
-              child: _buildTextWithLinks(message,context),
-            ),
+            Flexible(child: _buildTextWithLinks(message, context)),
             8.pw,
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -187,17 +182,13 @@ Widget _buildMessageContent(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildTextWithLinks(message,context),
+          _buildTextWithLinks(message, context),
           8.ph,
           GestureDetector(
             onTap: () {
               showFullScreenImage(context, file);
             },
-            child: AvatarImage(
-              imageUrl: file,
-              width: 200.w,
-              height: 200.h,
-            ),
+            child: AvatarImage(imageUrl: file, width: 200.w, height: 200.h),
           ),
           // إضافة حالة الرسالة للصور أيضاً
           if (message.isSender && messageStatus != null) ...[
@@ -231,7 +222,7 @@ Widget _buildMessageContent(
   }
 }
 
-Widget _buildTextWithLinks(Message message,BuildContext context) {
+Widget _buildTextWithLinks(Message message, BuildContext context) {
   final urlRegex = RegExp(
     r'https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)',
     caseSensitive: false,
@@ -243,49 +234,57 @@ Widget _buildTextWithLinks(Message message,BuildContext context) {
 
   for (Match match in urlRegex.allMatches(text)) {
     if (match.start > lastIndex) {
-      spans.add(TextSpan(
-        text: text.substring(lastIndex, match.start),
-        style: MainTextStyle.boldTextStyle(
-          color:
-              message.isSender ? MainColors.background : MainColors.onSurfaceSecondary,
-          fontSize: 12,
+      spans.add(
+        TextSpan(
+          text: text.substring(lastIndex, match.start),
+          style: MainTextStyle.boldTextStyle(
+            color: message.isSender
+                ? MainColors.background
+                : MainColors.onSurfaceSecondary,
+            fontSize: 12,
+          ),
         ),
-      ));
+      );
     }
 
     final url = match.group(0)!;
-    spans.add(TextSpan(
-      text: url,
-      style: MainTextStyle.boldTextStyle(
-        color: message.isSender
-            ? MainColors.background
-                .withValues(alpha: 0.8)
-            : Colors.blue,
-        fontSize: 12,
-      ).copyWith(
-        decoration: TextDecoration.underline,
+    spans.add(
+      TextSpan(
+        text: url,
+        style: MainTextStyle.boldTextStyle(
+          color: message.isSender
+              ? MainColors.background.withValues(alpha: 0.8)
+              : Colors.blue,
+          fontSize: 12,
+        ).copyWith(decoration: TextDecoration.underline),
+        recognizer: TapGestureRecognizer()..onTap = () => openUrl(url, context),
       ),
-      recognizer: TapGestureRecognizer()..onTap = () => openUrl(url,context),
-    ));
+    );
 
     lastIndex = match.end;
   }
 
   if (lastIndex < text.length) {
-    spans.add(TextSpan(
-      text: text.substring(lastIndex),
-      style: MainTextStyle.boldTextStyle(
-        color: message.isSender ? MainColors.background : MainColors.onSurfaceSecondary,
-        fontSize: 12,
+    spans.add(
+      TextSpan(
+        text: text.substring(lastIndex),
+        style: MainTextStyle.boldTextStyle(
+          color: message.isSender
+              ? MainColors.background
+              : MainColors.onSurfaceSecondary,
+          fontSize: 12,
+        ),
       ),
-    ));
+    );
   }
 
   if (spans.isEmpty) {
     return Text(
       message.content,
       style: MainTextStyle.boldTextStyle(
-        color: message.isSender ? MainColors.background : MainColors.onSurfaceSecondary,
+        color: message.isSender
+            ? MainColors.background
+            : MainColors.onSurfaceSecondary,
         fontSize: 12,
       ),
       softWrap: true,

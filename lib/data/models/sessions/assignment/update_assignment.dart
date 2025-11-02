@@ -18,8 +18,8 @@ class UpdateSessionAssignmentDataModel
   UpdateSessionAssignmentDataModel();
 
   factory UpdateSessionAssignmentDataModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$UpdateSessionAssignmentDataModelFromJson(json);
+    Map<String, dynamic> json,
+  ) => _$UpdateSessionAssignmentDataModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$UpdateSessionAssignmentDataModelToJson(this);

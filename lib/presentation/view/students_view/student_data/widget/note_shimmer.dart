@@ -39,11 +39,7 @@ class NotesShimmerItem extends StatelessWidget {
                     color: Colors.white,
                   ),
                   SizedBox(height: 8.h),
-                  Container(
-                    width: 200.w,
-                    height: 12.h,
-                    color: Colors.white,
-                  ),
+                  Container(width: 200.w, height: 12.h, color: Colors.white),
                 ],
               ),
             ),

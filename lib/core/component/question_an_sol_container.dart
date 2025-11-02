@@ -41,9 +41,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       height: 435.h,
       width: double.infinity,
-      decoration: BoxDecoration(
-        color: MainColors.inputFill,
-      ),
+      decoration: BoxDecoration(color: MainColors.inputFill),
       child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: Column(
@@ -91,10 +89,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
               ),
             ),
             8.ph,
-            Text(
-              answer,
-              style: MainTextStyle.boldTextStyle(fontSize: 14),
-            ),
+            Text(answer, style: MainTextStyle.boldTextStyle(fontSize: 14)),
             8.ph,
             Text(
               lang.studentAttachments,
@@ -107,7 +102,8 @@ class QuestionAndSolutionContainer extends StatelessWidget {
             buildAttachments(
               attachements,
               cubit: cubit,
-              title: question, context: context,
+              title: question,
+              context: context,
             ),
             16.ph,
             if (studentVoiceNote != null)
@@ -169,9 +165,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
             if (instructorNote != null)
               Text(
                 instructorNote!,
-                style: MainTextStyle.mediumTextStyle(
-                  fontSize: 12,
-                ),
+                style: MainTextStyle.mediumTextStyle(fontSize: 12),
               ),
             9.ph,
           ],

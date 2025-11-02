@@ -23,23 +23,29 @@ class CancelationRequestDatumModel extends CancelationRequestDatumEntity {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetCancelationRequestsSessionModel extends GetCancelationRequestsSessionEntity {
+class GetCancelationRequestsSessionModel
+    extends GetCancelationRequestsSessionEntity {
   GetCancelationRequestsSessionModel();
 
-  factory GetCancelationRequestsSessionModel.fromJson(Map<String, dynamic> json) =>
-      _$GetCancelationRequestsSessionModelFromJson(json);
+  factory GetCancelationRequestsSessionModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$GetCancelationRequestsSessionModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetCancelationRequestsSessionModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetCancelationRequestsSessionModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetCancelationRequestsStatusModel extends GetCancelationRequestsStatusEntity {
+class GetCancelationRequestsStatusModel
+    extends GetCancelationRequestsStatusEntity {
   GetCancelationRequestsStatusModel();
 
-  factory GetCancelationRequestsStatusModel.fromJson(Map<String, dynamic> json) =>
-      _$GetCancelationRequestsStatusModelFromJson(json);
+  factory GetCancelationRequestsStatusModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$GetCancelationRequestsStatusModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetCancelationRequestsStatusModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetCancelationRequestsStatusModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
@@ -49,5 +55,6 @@ class GetCancelationRequestsUserModel extends GetCancelationRequestsUserEntity {
   factory GetCancelationRequestsUserModel.fromJson(Map<String, dynamic> json) =>
       _$GetCancelationRequestsUserModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetCancelationRequestsUserModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetCancelationRequestsUserModelToJson(this);
 }

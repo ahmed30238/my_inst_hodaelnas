@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 class TimeTableModel {
   final String buttonText;
   final Color lineColor;
@@ -12,4 +13,3 @@ class TimeTableModel {
     required this.containerColor,
   });
 }
-

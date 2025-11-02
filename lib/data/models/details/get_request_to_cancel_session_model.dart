@@ -20,8 +20,8 @@ class GetRequestToCancelSessionsDatumModel
   GetRequestToCancelSessionsDatumModel();
 
   factory GetRequestToCancelSessionsDatumModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$GetRequestToCancelSessionsDatumModelFromJson(json);
+    Map<String, dynamic> json,
+  ) => _$GetRequestToCancelSessionsDatumModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$GetRequestToCancelSessionsDatumModelToJson(this);

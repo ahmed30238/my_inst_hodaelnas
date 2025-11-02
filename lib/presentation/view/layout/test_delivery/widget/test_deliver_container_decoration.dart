@@ -16,9 +16,7 @@ class TestAndDeliveryScreenContainer extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        constraints: BoxConstraints(
-          minHeight: 60.h,
-        ),
+        constraints: BoxConstraints(minHeight: 60.h),
         // height: 130.h,
         width: double.infinity,
         decoration: BoxDecoration(

@@ -5,10 +5,9 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/statistics/widgets/icon_text_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class UpperDoubleContainerRow extends StatelessWidget {
-  const UpperDoubleContainerRow({
-    super.key,
-  });
+  const UpperDoubleContainerRow({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +23,7 @@ class UpperDoubleContainerRow extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: 8.cr,
                 color: MainColors.inputFill,
-                border: Border.all(
-                  color: MainColors.outline,
-                ),
+                border: Border.all(color: MainColors.outline),
               ),
               child: Column(
                 children: [
@@ -39,10 +36,8 @@ class UpperDoubleContainerRow extends StatelessWidget {
                     icon: MyImages.fallingArrow,
                     text: "244",
                     iconColor: MainColors.onError,
-                    textStyle: MainTextStyle.boldTextStyle(
-                      fontSize: 18,
-                    ),
-                  )
+                    textStyle: MainTextStyle.boldTextStyle(fontSize: 18),
+                  ),
                 ],
               ),
             ),
@@ -55,9 +50,7 @@ class UpperDoubleContainerRow extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: 8.cr,
                 color: MainColors.inputFill,
-                border: Border.all(
-                  color: MainColors.outline,
-                ),
+                border: Border.all(color: MainColors.outline),
               ),
               child: Column(
                 children: [
@@ -71,9 +64,7 @@ class UpperDoubleContainerRow extends StatelessWidget {
                     icon: MyImages.risingArrow,
                     text: "244",
                     iconColor: MainColors.success,
-                    textStyle: MainTextStyle.boldTextStyle(
-                      fontSize: 18,
-                    ),
+                    textStyle: MainTextStyle.boldTextStyle(fontSize: 18),
                   ),
                 ],
               ),

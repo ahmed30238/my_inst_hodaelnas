@@ -6,10 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProgramsCubit extends Cubit<ProgramsState> {
-  ProgramsCubit({
-    required this.getProgramsUseCase,
-
-  }) : super(ProgramsInitial());
+  ProgramsCubit({required this.getProgramsUseCase}) : super(ProgramsInitial());
 
   static ProgramsCubit get(context) => BlocProvider.of(context);
   final TextEditingController searchController = TextEditingController();
@@ -24,10 +21,8 @@ class ProgramsCubit extends Cubit<ProgramsState> {
     getProgramsLoader = true;
     emit(GetProgramsLoadingState());
     var res = await getProgramsUseCase.call(
-        parameter: GetProgramsParameters(
-      isFilter: isFilter,
-      title: title,
-    ));
+      parameter: GetProgramsParameters(isFilter: isFilter, title: title),
+    );
     res.fold(
       (l) {
         getProgramsLoader = false;
@@ -41,6 +36,4 @@ class ProgramsCubit extends Cubit<ProgramsState> {
       },
     );
   }
-
-
 }

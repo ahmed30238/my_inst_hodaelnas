@@ -46,62 +46,66 @@ class MainAppBar extends AppBar {
     this.customactions,
     this.onTap,
   }) : super(
-          automaticallyImplyLeading: false,
-          backgroundColor: const Color(0xffFFFFFF),
-          leadingWidth: leadingCustomWidth ?? 250.w,
-          centerTitle: isCentered ?? false,
-          title: titleWidget ?? Text(customTitle ?? ""),
-          leading: InkWell(
-            onTap: onTap,
-            child: customLeading ??
-                Row(
-                  children: [
-                    16.pw,
-                    IconsContainer(
-                      iconWidget: Builder(
-                        builder: (context) {
-                          return IconButton(
-                            onPressed: onDrawerTap ??
-                                () {
-                                  Scaffold.of(context).openDrawer();
-                                },
-                            icon: SvgPicture.asset(MyImages.menu),
-                          );
-                        },
-                      ),
-                    ),
-                    16.pw,
-                    rightNoification
-                        ? CustomNotificationIcon(
-                            showBadge: showBadge,
-                            onTap: onNotificationTap,
-                          )
-                        : Text(
-                            leadingTitle ?? "",
-                            style: MainTextStyle.boldTextStyle(fontSize: 18),
-                          ),
-                  ],
-                ),
-          ),
-          actions: customactions ??
-              [
-                Text(
-                  "هدى للناس",
-                  style: GoogleFonts.plusJakartaSans().copyWith(
-                      fontWeight: FontWeight.w700,
-                      fontSize: appTitlesize ?? 25.69.sp,
-                      color: const Color(0xff07070D)),
-                ),
-                9.pw,
-                Image.asset(
-                  MyImages.appLogo,
-                  fit: BoxFit.scaleDown,
-                  width: appIconWidth ?? 30.w,
-                  height: appIconHeight ?? 30.h,
-                ),
-                16.pw,
-              ],
-        );
+         automaticallyImplyLeading: false,
+         backgroundColor: const Color(0xffFFFFFF),
+         leadingWidth: leadingCustomWidth ?? 250.w,
+         centerTitle: isCentered ?? false,
+         title: titleWidget ?? Text(customTitle ?? ""),
+         leading: InkWell(
+           onTap: onTap,
+           child:
+               customLeading ??
+               Row(
+                 children: [
+                   16.pw,
+                   IconsContainer(
+                     iconWidget: Builder(
+                       builder: (context) {
+                         return IconButton(
+                           onPressed:
+                               onDrawerTap ??
+                               () {
+                                 Scaffold.of(context).openDrawer();
+                               },
+                           icon: SvgPicture.asset(MyImages.menu),
+                         );
+                       },
+                     ),
+                   ),
+                   16.pw,
+                   rightNoification
+                       ? CustomNotificationIcon(
+                           showBadge: showBadge,
+                           onTap: onNotificationTap,
+                         )
+                       : Text(
+                           leadingTitle ?? "",
+                           style: MainTextStyle.boldTextStyle(fontSize: 18),
+                         ),
+                 ],
+               ),
+         ),
+         actions:
+             customactions ??
+             [
+               Text(
+                 "هدى للناس",
+                 style: GoogleFonts.plusJakartaSans().copyWith(
+                   fontWeight: FontWeight.w700,
+                   fontSize: appTitlesize ?? 25.69.sp,
+                   color: const Color(0xff07070D),
+                 ),
+               ),
+               9.pw,
+               Image.asset(
+                 MyImages.appLogo,
+                 fit: BoxFit.scaleDown,
+                 width: appIconWidth ?? 30.w,
+                 height: appIconHeight ?? 30.h,
+               ),
+               16.pw,
+             ],
+       );
 }
 
 class AppbarIconWidget extends StatelessWidget {

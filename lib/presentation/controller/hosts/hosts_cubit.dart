@@ -135,7 +135,6 @@ class HostsCubit extends Cubit<HostsState> {
     );
   }
 
-
   int? _getValidInstructorId() {
     if (loginData?.id != null && loginData!.id! > 0) {
       return loginData!.id!;
@@ -292,7 +291,7 @@ class HostsCubit extends Cubit<HostsState> {
     );
 
     result.fold(
-          (l) {
+      (l) {
         isLoadingMoreLinks = false;
         if (isLoadMore) {
           emit(GetPendingLinksLoadingMoreErrorState(errorMessage: l.message));
@@ -305,7 +304,7 @@ class HostsCubit extends Cubit<HostsState> {
           emit(GetPendingLinksLoadingMoreErrorState(errorMessage: l.message));
         } else {}
       },
-          (r) {
+      (r) {
         isLoadingMoreLinks = false;
 
         if (isLoadMore && getPendingLinksEntity != null) {
@@ -332,6 +331,7 @@ class HostsCubit extends Cubit<HostsState> {
       },
     );
   }
+
   @override
   Future<void> close() {
     linkController.dispose();

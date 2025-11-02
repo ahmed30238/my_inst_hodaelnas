@@ -10,8 +10,9 @@ class PostQuizUsecase
   BaseRepository baseRepository;
   PostQuizUsecase({required this.baseRepository});
   @override
-  Future<Either<Failure, PostQuizDataEntities>> call(
-      {required PostQuizParameters parameter}) async {
+  Future<Either<Failure, PostQuizDataEntities>> call({
+    required PostQuizParameters parameter,
+  }) async {
     return await baseRepository.postQuiz(data: parameter.data);
   }
 }

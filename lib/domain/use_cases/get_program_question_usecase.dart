@@ -6,17 +6,18 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_program_question_entities.dart';
 
-class GetProgramQuestionUsecase extends BaseUseCase<GetProgramQuestionEntities,
-    GetProgramQuestionParameters> {
+class GetProgramQuestionUsecase
+    extends
+        BaseUseCase<GetProgramQuestionEntities, GetProgramQuestionParameters> {
   BaseRepository baseRepository;
-  GetProgramQuestionUsecase({
-    required this.baseRepository,
-  });
+  GetProgramQuestionUsecase({required this.baseRepository});
   @override
-  Future<Either<Failure, GetProgramQuestionEntities>> call(
-      {required GetProgramQuestionParameters parameter}) async {
+  Future<Either<Failure, GetProgramQuestionEntities>> call({
+    required GetProgramQuestionParameters parameter,
+  }) async {
     return await baseRepository.getProgramQuestions(
-        programId: parameter.programId);
+      programId: parameter.programId,
+    );
   }
 }
 

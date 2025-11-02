@@ -57,8 +57,9 @@ class PendingRequestsBody extends StatelessWidget {
                             Text(
                               "${pendingItem.reason}",
                               style: MainTextStyle.boldTextStyle(
-                                  fontSize: 12,
-                                  color: MainColors.onSurfaceSecondary),
+                                fontSize: 12,
+                                color: MainColors.onSurfaceSecondary,
+                              ),
                             ),
                           ],
                         ),
@@ -72,8 +73,9 @@ class PendingRequestsBody extends StatelessWidget {
                             Text(
                               "${pendingItem.session?.sessionDate.toString().substring(0, 10)}",
                               style: MainTextStyle.boldTextStyle(
-                                  fontSize: 12,
-                                  color: MainColors.onSurfaceSecondary),
+                                fontSize: 12,
+                                color: MainColors.onSurfaceSecondary,
+                              ),
                             ),
                           ],
                         ),
@@ -87,8 +89,9 @@ class PendingRequestsBody extends StatelessWidget {
                             Text(
                               "${pendingItem.session?.sessionTime?.substring(0, 5)} الي ${pendingItem.session?.sessionTimeTo?.substring(0, 5)}",
                               style: MainTextStyle.boldTextStyle(
-                                  fontSize: 12,
-                                  color: MainColors.onSurfaceSecondary),
+                                fontSize: 12,
+                                color: MainColors.onSurfaceSecondary,
+                              ),
                             ),
                           ],
                         ),
@@ -102,8 +105,9 @@ class PendingRequestsBody extends StatelessWidget {
                             Text(
                               "${pendingItem.status}",
                               style: MainTextStyle.boldTextStyle(
-                                  fontSize: 12,
-                                  color: MainColors.onSurfaceSecondary),
+                                fontSize: 12,
+                                color: MainColors.onSurfaceSecondary,
+                              ),
                             ),
                           ],
                         ),

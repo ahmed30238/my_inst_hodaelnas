@@ -7,10 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DifficultyLevelWidget extends StatelessWidget {
-  const DifficultyLevelWidget({
-    super.key,
-    required this.cubit,
-  });
+  const DifficultyLevelWidget({super.key, required this.cubit});
 
   final CreateNewTestCubit cubit;
 
@@ -33,10 +30,7 @@ class DifficultyLevelWidget extends StatelessWidget {
                   ? MainColors.transparent
                   : MainColors.outline,
               textColor: isSelected ? null : MainColors.onSecondary,
-              constraints: BoxConstraints(
-                minWidth: 70.w,
-                maxHeight: 45.h,
-              ),
+              constraints: BoxConstraints(minWidth: 70.w, maxHeight: 45.h),
               text: QuestionDifficulityEnum.values[index].title,
             ),
           );

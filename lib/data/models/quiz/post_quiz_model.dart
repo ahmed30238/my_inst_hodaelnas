@@ -59,10 +59,10 @@ class PostQuizDataToJson {
     required this.title,
   });
 
-   Map<String, dynamic> toJson() {
+  Map<String, dynamic> toJson() {
     return {
       "deadline": deadline,
-      "title" : title,
+      "title": title,
       'program_id': programId,
       'level': level,
       'number_of_questions': numberOfQuestions,

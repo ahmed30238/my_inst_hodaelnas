@@ -13,7 +13,10 @@ List<StudentStatsData> dataList(BuildContext context) {
 
   return [
     StudentStatsData(evaluationTitle: lang.studentLevel, percentage: "80%"),
-    StudentStatsData(evaluationTitle: lang.studentsCount, percentage: "18 طالب"),
+    StudentStatsData(
+      evaluationTitle: lang.studentsCount,
+      percentage: "18 طالب",
+    ),
     StudentStatsData(evaluationTitle: lang.renewalPercent, percentage: "78 %"),
   ];
 }

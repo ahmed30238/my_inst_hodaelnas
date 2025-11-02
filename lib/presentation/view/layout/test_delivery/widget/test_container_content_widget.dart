@@ -35,10 +35,7 @@ class TestContainerContentWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           16.ph,
-          TestAndDeliveryContentTitleLine(
-            titleText: titleText,
-            status: status,
-          ),
+          TestAndDeliveryContentTitleLine(titleText: titleText, status: status),
           16.ph,
           if (int.tryParse(studentCount)! > 0)
             Row(
@@ -65,7 +62,7 @@ class TestContainerContentWidget extends StatelessWidget {
                         areaHeigt: 35.h,
                         areaWidth: 60.w,
                       ),
-                    )
+                    ),
                   ],
                 ),
                 Column(
@@ -89,7 +86,7 @@ class TestContainerContentWidget extends StatelessWidget {
                         areaHeigt: 35.h,
                         areaWidth: 60.w,
                       ),
-                    )
+                    ),
                   ],
                 ),
               ],

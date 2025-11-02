@@ -3,9 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 part 'request_to_cancel_session.g.dart';
 
 @JsonSerializable(explicitToJson: true)
-class PostCancelSessionModel extends PostCancelSessionEntities{
-
-
+class PostCancelSessionModel extends PostCancelSessionEntities {
   PostCancelSessionModel();
 
   factory PostCancelSessionModel.fromJson(Map<String, dynamic> json) =>

@@ -8,11 +8,7 @@ class PostQuizEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  PostQuizEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  PostQuizEntities({this.data, this.status, this.message});
 }
 
 class PostQuizDataEntities {
@@ -79,9 +75,5 @@ class PostQuizOptionEntities {
   @JsonKey(name: "option_status")
   String? optionStatus;
 
-  PostQuizOptionEntities({
-    this.id,
-    this.title,
-    this.optionStatus,
-  });
+  PostQuizOptionEntities({this.id, this.title, this.optionStatus});
 }

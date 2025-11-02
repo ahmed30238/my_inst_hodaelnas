@@ -13,7 +13,7 @@ class StudentTitle extends StatelessWidget {
     super.key,
     required this.name,
     required this.age,
-    required this.image
+    required this.image,
   });
 
   @override
@@ -53,7 +53,7 @@ class StudentTitle extends StatelessWidget {
                 ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );

@@ -11,4 +11,3 @@ abstract class Searchable {
 
   bool canSearch() => searchController.text.isNotEmpty;
 }
-

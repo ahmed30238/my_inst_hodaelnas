@@ -18,8 +18,8 @@ class CreateQuizWithNewQuestionDataModel
   CreateQuizWithNewQuestionDataModel();
 
   factory CreateQuizWithNewQuestionDataModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$CreateQuizWithNewQuestionDataModelFromJson(json);
+    Map<String, dynamic> json,
+  ) => _$CreateQuizWithNewQuestionDataModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$CreateQuizWithNewQuestionDataModelToJson(this);
@@ -31,8 +31,8 @@ class PostQuizWithNewQuestionQuestionModel
   PostQuizWithNewQuestionQuestionModel();
 
   factory PostQuizWithNewQuestionQuestionModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$PostQuizWithNewQuestionQuestionModelFromJson(json);
+    Map<String, dynamic> json,
+  ) => _$PostQuizWithNewQuestionQuestionModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$PostQuizWithNewQuestionQuestionModelToJson(this);
@@ -44,8 +44,8 @@ class PostQuizWithNewQuestionOptionModel
   PostQuizWithNewQuestionOptionModel();
 
   factory PostQuizWithNewQuestionOptionModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$PostQuizWithNewQuestionOptionModelFromJson(json);
+    Map<String, dynamic> json,
+  ) => _$PostQuizWithNewQuestionOptionModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$PostQuizWithNewQuestionOptionModelToJson(this);

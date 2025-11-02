@@ -172,6 +172,7 @@ class LoginCubit extends Cubit<LoginState> {
       }
     }
   }
+
   @override
   Future<void> close() {
     userNameController.dispose();

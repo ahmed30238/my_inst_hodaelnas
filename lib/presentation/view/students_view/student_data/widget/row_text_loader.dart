@@ -19,9 +19,7 @@ class RowTextLoader extends StatelessWidget {
               (index) => SizedBox(
                 height: 20.h,
                 width: 76.75.w,
-                child: const Center(
-                  child: ShimmerWidget(),
-                ),
+                child: const Center(child: ShimmerWidget()),
               ),
             ),
           ],

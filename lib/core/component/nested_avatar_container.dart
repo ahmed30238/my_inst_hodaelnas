@@ -29,7 +29,8 @@ class NestedAvatarContainer extends StatelessWidget {
     this.textPadding,
     this.alignment,
     required this.number,
-    super.key, required this.image,
+    super.key,
+    required this.image,
   });
 
   @override
@@ -52,11 +53,7 @@ class NestedAvatarContainer extends StatelessWidget {
             ),
           ),
         ),
-        textPadding != null
-            ? SizedBox(
-                width: textPadding,
-              )
-            : 3.pw,
+        textPadding != null ? SizedBox(width: textPadding) : 3.pw,
         Text(
           "$number+",
           style: MainTextStyle.boldTextStyle(
@@ -90,10 +87,7 @@ class NestedAvatarContainerShimmer extends StatelessWidget {
                   width: 24.w,
                   height: 24.h,
                   decoration: BoxDecoration(
-                    border: Border.all(
-                      width: 1.w,
-                      color: Colors.white,
-                    ),
+                    border: Border.all(width: 1.w, color: Colors.white),
                     shape: BoxShape.circle,
                   ),
                   child: const ShimmerWidget(),
@@ -103,11 +97,7 @@ class NestedAvatarContainerShimmer extends StatelessWidget {
           ),
         ),
         3.pw,
-        SizedBox(
-          width: 15.w,
-          height: 21.h,
-          child: const ShimmerWidget(),
-        ),
+        SizedBox(width: 15.w, height: 21.h, child: const ShimmerWidget()),
       ],
     );
   }

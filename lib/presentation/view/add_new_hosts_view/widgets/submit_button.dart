@@ -16,7 +16,7 @@ class SubmitButton extends StatelessWidget {
         final cubit = context.read<HostsCubit>();
         final isLoading =
             state is AddInstructorNewHostsLoadingState ||
-                cubit.addInstructorNewHostsLoader;
+            cubit.addInstructorNewHostsLoader;
 
         final hasSelectedHost = cubit.hasSelectedHost;
         final hasLink = cubit.linkController.text.trim().isNotEmpty;
@@ -31,8 +31,7 @@ class SubmitButton extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (!canSubmit)
-                _warningMessage(hasSelectedHost, hasLink),
+              if (!canSubmit) _warningMessage(hasSelectedHost, hasLink),
               SizedBox(
                 width: double.infinity,
                 height: 52.h,
@@ -41,13 +40,12 @@ class SubmitButton extends StatelessWidget {
                   onPressed: isLoading || !canSubmit
                       ? () {}
                       : () {
-                    if (cubit.linkController.text.trim().isNotEmpty) {
-                      cubit.addLink();
-                    }
-                    cubit.addInstructorNewHost(context);
-                  },
-                  color:
-                  canSubmit ? MainColors.primary : MainColors.muted,
+                          if (cubit.linkController.text.trim().isNotEmpty) {
+                            cubit.addLink();
+                          }
+                          cubit.addInstructorNewHost(context);
+                        },
+                  color: canSubmit ? MainColors.primary : MainColors.muted,
                   foregroundColor: canSubmit
                       ? MainColors.onPrimary
                       : MainColors.surface,
@@ -56,37 +54,36 @@ class SubmitButton extends StatelessWidget {
                   radius: 12.r,
                   child: isLoading
                       ? Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        width: 20.w,
-                        height: 20.h,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          valueColor:
-                          AlwaysStoppedAnimation<Color>(
-                            MainColors.onPrimary,
-                          ),
-                        ),
-                      ),
-                      SizedBox(width: 12.w),
-                      Text('جارِ الإرسال...'),
-                    ],
-                  )
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              width: 20.w,
+                              height: 20.h,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  MainColors.onPrimary,
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: 12.w),
+                            Text('جارِ الإرسال...'),
+                          ],
+                        )
                       : Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.send),
-                      SizedBox(width: 8.w),
-                      Text(
-                        'إرسال',
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.send),
+                            SizedBox(width: 8.w),
+                            Text(
+                              'إرسال',
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                    ],
-                  ),
                 ),
               ),
             ],
@@ -104,9 +101,7 @@ class SubmitButton extends StatelessWidget {
       decoration: BoxDecoration(
         color: MainColors.warning.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(
-          color: MainColors.warning.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: MainColors.warning.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -119,10 +114,7 @@ class SubmitButton extends StatelessWidget {
                   : !hasSelectedHost
                   ? 'يجب اختيار مضيف'
                   : 'يجب إدخال الرابط',
-              style: TextStyle(
-                color: MainColors.warning,
-                fontSize: 12.sp,
-              ),
+              style: TextStyle(color: MainColors.warning, fontSize: 12.sp),
             ),
           ),
         ],

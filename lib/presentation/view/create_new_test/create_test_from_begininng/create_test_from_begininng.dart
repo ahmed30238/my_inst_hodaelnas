@@ -10,9 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CreateTestFromBeginning extends StatefulWidget {
-  const CreateTestFromBeginning({
-    super.key,
-  });
+  const CreateTestFromBeginning({super.key});
 
   @override
   State<CreateTestFromBeginning> createState() =>
@@ -22,10 +20,7 @@ class CreateTestFromBeginning extends StatefulWidget {
 class _CreateTestFromBeginningState extends State<CreateTestFromBeginning> {
   @override
   void initState() {
-    ProgramsCubit.get(context).getPrograms(
-      isFilter: false,
-      context: context
-    );
+    ProgramsCubit.get(context).getPrograms(isFilter: false, context: context);
     super.initState();
   }
 
@@ -35,10 +30,14 @@ class _CreateTestFromBeginningState extends State<CreateTestFromBeginning> {
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight.h),
-        child: BlocBuilder<CreateTestFromBeginningCubit,
-            CreatetestfrombeginningState>(
-          builder: (context, state) => cubit.appBars(context)[cubit.pageIndex],
-        ),
+        child:
+            BlocBuilder<
+              CreateTestFromBeginningCubit,
+              CreatetestfrombeginningState
+            >(
+              builder: (context, state) =>
+                  cubit.appBars(context)[cubit.pageIndex],
+            ),
       ),
       body: BlocBuilder(
         bloc: cubit,
@@ -68,10 +67,7 @@ class _CreateTestFromBeginningState extends State<CreateTestFromBeginning> {
                 ),
               ),
 
-              if (cubit.pageIndex == 0) ...{
-                8.ph,
-                const PublishButton(),
-              },
+              if (cubit.pageIndex == 0) ...{8.ph, const PublishButton()},
               32.ph,
             ],
           );
@@ -81,9 +77,7 @@ class _CreateTestFromBeginningState extends State<CreateTestFromBeginning> {
   }
 }
 
-List<Widget> createTestPageViewScreens({
-  required BuildContext context,
-}) {
+List<Widget> createTestPageViewScreens({required BuildContext context}) {
   var cubit = CreateTestFromBeginningCubit.get(context);
   List<Widget> createTestPageViewScreens = [
     BlocBuilder<CreateTestFromBeginningCubit, CreatetestfrombeginningState>(

@@ -10,8 +10,9 @@ class GetAvalabilityUsecase
   GetAvalabilityUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetAvailabilityEntities>> call(
-      {required NoParameter parameter}) async {
+  Future<Either<Failure, GetAvailabilityEntities>> call({
+    required NoParameter parameter,
+  }) async {
     return await baseRepository.getAvailability();
   }
 }

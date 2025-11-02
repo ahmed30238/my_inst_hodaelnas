@@ -6,10 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class ColumnsChartArea extends StatelessWidget {
-  const ColumnsChartArea({
-    super.key,
-    required this.data,
-  });
+  const ColumnsChartArea({super.key, required this.data});
 
   final List<BarChartData> data;
 
@@ -43,8 +40,9 @@ class ColumnsChartArea extends StatelessWidget {
                       ColumnSeries<BarChartData, String>(
                         spacing: .3,
                         borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(5.r),
-                            topRight: Radius.circular(5.r)),
+                          topLeft: Radius.circular(5.r),
+                          topRight: Radius.circular(5.r),
+                        ),
                         dataSource: data,
                         xValueMapper: (BarChartData data, _) => data.x,
                         yValueMapper: (BarChartData data, _) => data.y,

@@ -9,7 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'group_tap.dart';
 
-Widget buildTabBarView(ChatsCubit cubit,StudentsCubit studentCubit) {
+Widget buildTabBarView(ChatsCubit cubit, StudentsCubit studentCubit) {
   return SliverToBoxAdapter(
     child: BlocBuilder<ChatsCubit, ChatsState>(
       bloc: cubit,
@@ -18,9 +18,9 @@ Widget buildTabBarView(ChatsCubit cubit,StudentsCubit studentCubit) {
         child: TabBarView(
           controller: cubit.controller,
           children: [
-            buildStudentsTab(cubit,studentCubit),
+            buildStudentsTab(cubit, studentCubit),
             const ComingSoonTab(),
-            buildClientsTab(cubit, context,studentCubit),
+            buildClientsTab(cubit, context, studentCubit),
           ],
         ),
       ),

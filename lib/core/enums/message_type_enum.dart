@@ -1,10 +1,4 @@
-
-
-enum MessageTypeEnum {
-  text,
-  image,
-  voiceMessage,
-}
+enum MessageTypeEnum { text, image, voiceMessage }
 
 class Message {
   final MessageTypeEnum type;
@@ -19,4 +13,3 @@ class Message {
     required this.createdAt,
   });
 }
-

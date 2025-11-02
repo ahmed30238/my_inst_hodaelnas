@@ -32,27 +32,15 @@ class DeliveriesShimmerItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 150.w,
-                    height: 12.h,
-                    color: Colors.white,
-                  ),
+                  Container(width: 150.w, height: 12.h, color: Colors.white),
                   SizedBox(height: 8.h),
-                  Container(
-                    width: 100.w,
-                    height: 12.h,
-                    color: Colors.white,
-                  ),
+                  Container(width: 100.w, height: 12.h, color: Colors.white),
                 ],
               ),
             ),
             SizedBox(width: 12.w),
             // Trailing
-            Container(
-              width: 60.w,
-              height: 20.h,
-              color: Colors.white,
-            ),
+            Container(width: 60.w, height: 20.h, color: Colors.white),
           ],
         ),
       ),
@@ -68,9 +56,10 @@ class AssignmentsShimmerList extends StatelessWidget {
     return SizedBox(
       height: 300.h,
       child: ListView.separated(
-          itemBuilder: (context, index) => const DeliveriesShimmerItem(),
-          separatorBuilder: (context, index) => 10.ph,
-          itemCount: 4),
+        itemBuilder: (context, index) => const DeliveriesShimmerItem(),
+        separatorBuilder: (context, index) => 10.ph,
+        itemCount: 4,
+      ),
     );
   }
 }

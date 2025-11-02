@@ -7,7 +7,10 @@ import '../entities/general_entities/taps_entities/session_list_entities.dart';
 
 class GetSessionsUsingProgramIdUsecase
     extends
-        BaseUseCase<GeneralSessionsListEntity, GetSessionsUsingProgramIdParameters> {
+        BaseUseCase<
+          GeneralSessionsListEntity,
+          GetSessionsUsingProgramIdParameters
+        > {
   final BaseRepository baseRepository;
 
   GetSessionsUsingProgramIdUsecase({required this.baseRepository});

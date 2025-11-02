@@ -9,8 +9,9 @@ class ShowUserProfileUsecase
   BaseRepository baseRepository;
   ShowUserProfileUsecase({required this.baseRepository});
   @override
-  Future<Either<Failure, ShowUserProfileEntities>> call(
-      {required UserProfileParameters parameter}) async {
+  Future<Either<Failure, ShowUserProfileEntities>> call({
+    required UserProfileParameters parameter,
+  }) async {
     return await baseRepository.showUserProfile(
       userId: parameter.userId,
       programId: parameter.programId,

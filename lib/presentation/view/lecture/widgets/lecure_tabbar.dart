@@ -8,10 +8,7 @@ import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LectureTabBar extends StatelessWidget {
-  const LectureTabBar({
-    super.key,
-    required this.cubit,
-  });
+  const LectureTabBar({super.key, required this.cubit});
 
   final LectureCubit cubit;
 
@@ -19,31 +16,17 @@ class LectureTabBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomTabBar(
       controller: cubit.controller!,
-      tabs: List.generate(
-        cubit.tabs.length,
-        (index) {
-          bool isSelected = cubit.controller?.index == index;
-          bool allNotesRead =
-              StudentsCubit.get(context).isReadNote.every((element) => element);
+      tabs: List.generate(cubit.tabs.length, (index) {
+        bool isSelected = cubit.controller?.index == index;
+        bool allNotesRead = StudentsCubit.get(
+          context,
+        ).isReadNote.every((element) => element);
 
-          return index == 5
-              ? Badge(
-                  showBadge: !allNotesRead,
-                  position: BadgePosition.topEnd(
-                    top: -10.h,
-                    end: -2.w,
-                  ),
-                  child: Text(
-                    cubit.tabs[index],
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: 12,
-                      color: isSelected
-                          ? MainColors.primary
-                          : MainColors.onSurfaceSecondary,
-                    ),
-                  ),
-                )
-              : Text(
+        return index == 5
+            ? Badge(
+                showBadge: !allNotesRead,
+                position: BadgePosition.topEnd(top: -10.h, end: -2.w),
+                child: Text(
                   cubit.tabs[index],
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
@@ -51,9 +34,18 @@ class LectureTabBar extends StatelessWidget {
                         ? MainColors.primary
                         : MainColors.onSurfaceSecondary,
                   ),
-                );
-        },
-      ),
+                ),
+              )
+            : Text(
+                cubit.tabs[index],
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 12,
+                  color: isSelected
+                      ? MainColors.primary
+                      : MainColors.onSurfaceSecondary,
+                ),
+              );
+      }),
     );
   }
 }

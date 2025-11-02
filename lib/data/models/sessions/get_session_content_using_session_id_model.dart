@@ -4,13 +4,16 @@ import '../general_models/pagination_model.dart';
 part 'get_session_content_using_session_id_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
-class GetSessionContentUsingSessionIdModel extends GetSessionContentUsingSessionIdEntity {
+class GetSessionContentUsingSessionIdModel
+    extends GetSessionContentUsingSessionIdEntity {
   GetSessionContentUsingSessionIdModel();
 
-  factory GetSessionContentUsingSessionIdModel.fromJson(Map<String, dynamic> json) =>
-      _$GetSessionContentUsingSessionIdModelFromJson(json);
+  factory GetSessionContentUsingSessionIdModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$GetSessionContentUsingSessionIdModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetSessionContentUsingSessionIdModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetSessionContentUsingSessionIdModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)

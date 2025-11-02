@@ -28,10 +28,7 @@ class ReportItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  title,
-                  style: MainTextStyle.boldTextStyle(fontSize: 14),
-                ),
+                Text(title, style: MainTextStyle.boldTextStyle(fontSize: 14)),
               ],
             ),
             4.ph,
