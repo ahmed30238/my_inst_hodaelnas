@@ -19,7 +19,7 @@ class SubmitButton extends StatelessWidget {
             cubit.addInstructorNewHostsLoader;
 
         final hasSelectedHost = cubit.hasSelectedHost;
-        final hasLink = cubit.linkController.text.trim().isNotEmpty;
+        final hasLink = cubit.isLinkNotEmpty;
         final canSubmit = hasSelectedHost && hasLink;
 
         return Container(
@@ -38,7 +38,7 @@ class SubmitButton extends StatelessWidget {
                 child: CustomElevatedButton(
                   text: "",
                   onPressed: isLoading || !canSubmit
-                      ? () {}
+                      ? null
                       : () {
                           if (cubit.linkController.text.trim().isNotEmpty) {
                             cubit.addLink();
@@ -59,12 +59,7 @@ class SubmitButton extends StatelessWidget {
                             SizedBox(
                               width: 20.w,
                               height: 20.h,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  MainColors.onPrimary,
-                                ),
-                              ),
+                              child: CircularProgressIndicator.adaptive(),
                             ),
                             SizedBox(width: 12.w),
                             Text('جارِ الإرسال...'),

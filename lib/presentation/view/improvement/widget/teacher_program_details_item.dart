@@ -106,7 +106,7 @@ class ProgramStatusWidget extends StatelessWidget {
           width: 65.w,
           height: 26.h,
           radius: 55.r,
-          text: "مشكلة",
+          text: label,
           containerColor: MainColors.primaryLight,
           textColor: MainColors.success,
           fontSize: 12,
