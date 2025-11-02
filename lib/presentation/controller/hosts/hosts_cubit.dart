@@ -19,8 +19,18 @@ class HostsCubit extends Cubit<HostsState> {
     required this.addInstructorNewHostUseCase,
     required this.getPendingLinksUseCase,
   }) : super(HostsInitial());
+  bool isLinkNotEmpty = false;
 
   final TextEditingController linkController = TextEditingController();
+  void initLinkListener() {
+    linkController.addListener(() {
+      final isNotEmpty = linkController.text.isNotEmpty;
+      if (isNotEmpty != isLinkNotEmpty) {
+        isLinkNotEmpty = isNotEmpty;
+        emit(LinkTextChanged());
+      }
+    });
+  }
 
   String? selectedLink;
 

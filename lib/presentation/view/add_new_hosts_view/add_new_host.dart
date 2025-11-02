@@ -21,7 +21,9 @@ class _AddNewHostState extends State<AddNewHost> {
   @override
   void initState() {
     super.initState();
+
     context.read<HostsCubit>().showAllHosts();
+    context.read<HostsCubit>().initLinkListener();
   }
 
   @override

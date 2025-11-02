@@ -21,16 +21,20 @@ class ShowAllHostsSuccessState extends HostsState {}
 
 class ShowAllHostsErrorState extends HostsState {
   final String errorMessage;
+
   ShowAllHostsErrorState({required this.errorMessage});
 }
 
 //! Add Instructor New Hosts States
+class LinkTextChanged extends HostsState {}
+
 class AddInstructorNewHostsLoadingState extends HostsState {}
 
 class AddInstructorNewHostsSuccessState extends HostsState {}
 
 class AddInstructorNewHostsErrorState extends HostsState {
   final String errorMessage;
+
   AddInstructorNewHostsErrorState({required this.errorMessage});
 }
 
