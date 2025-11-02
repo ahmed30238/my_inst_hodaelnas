@@ -76,7 +76,7 @@ class StartedSessionButtons extends StatelessWidget {
                         context: context,
                         sessionId: model?.id ?? 0,
                         sessionStartTime: model?.sessionDatetime,
-                        duration: int.tryParse(model?.duration ?? "") ?? 0,
+                        duration: model?.duration ?? 0,
                         lectureState: model?.status?.key ?? "",
                       );
                     },

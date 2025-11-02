@@ -241,7 +241,7 @@ class _StudentsViewState extends State<StudentsView> {
 
     final studentImage = student?.image ?? "";
     final studentName = _buildStudentName(student);
-    final studentAge = _buildStudentAge(student?.age, lang);
+    final studentAge = _buildStudentAge(student?.age.toString(), lang);
     final nextAppointmentDate = _formatNextSession(program?.nextSession);
     final programTitle = program?.title ?? "—";
     final programId = program?.id ?? 0;

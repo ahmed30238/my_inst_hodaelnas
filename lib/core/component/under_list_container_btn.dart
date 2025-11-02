@@ -100,7 +100,7 @@ class UnderListContainer extends StatelessWidget {
                                     );
                                   }
                                   log(
-                                    "name is: ${cubit.currentStudent?.name} type is: ${cubit.currentStudent?.type}",
+                                    "name is: ${student?.firstName} type is: ${cubit.currentStudent?.type}",
                                   );
                                   if (context.mounted) {
                                     Navigator.pushNamed(

@@ -57,15 +57,15 @@ UserModel _$UserModelFromJson(Map<String, dynamic> json) => UserModel()
   ..whatsApp = json['whats_app'] as String?
   ..image = json['image'] as String?
   ..gender = json['gender'] as String?
-  ..parentName = json['parent_name']
+  ..parentName = json['parent_name'] as String?
   ..userCoupon = json['user_coupon'] as String?
-  ..bonus = json['bonus'] as String?
-  ..age = json['age'] as String?
+  ..bonus = customInt(json['bonus'])
+  ..age = customInt(json['age'])
   ..feedback = (json['feedback'] as List<dynamic>?)
       ?.map((e) => FeedbackModel.fromJson(e as Map<String, dynamic>))
       .toList()
-  ..token = json['token']
-  ..fcmToken = json['fcm_token'];
+  ..token = json['token'] as String?
+  ..fcmToken = json['fcm_token'] as String?;
 
 Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
   'id': instance.id,
@@ -92,7 +92,9 @@ FeedbackModel _$FeedbackModelFromJson(Map<String, dynamic> json) =>
       ..instructor = json['instructor'] as String?
       ..user = json['user'] as String?
       ..feedback = json['feedback'] as String?
-      ..date = json['date']
+      ..date = json['date'] == null
+          ? null
+          : DateTime.parse(json['date'] as String)
       ..isRead = json['is_read'] as bool?;
 
 Map<String, dynamic> _$FeedbackModelToJson(FeedbackModel instance) =>
@@ -101,7 +103,7 @@ Map<String, dynamic> _$FeedbackModelToJson(FeedbackModel instance) =>
       'instructor': instance.instructor,
       'user': instance.user,
       'feedback': instance.feedback,
-      'date': instance.date,
+      'date': instance.date?.toIso8601String(),
       'is_read': instance.isRead,
     };
 

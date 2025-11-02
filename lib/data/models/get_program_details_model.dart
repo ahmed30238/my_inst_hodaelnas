@@ -1,6 +1,8 @@
 import 'package:eazifly/domain/entities/get_program_details_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../domain/entities/general_entities/taps_entities/session_item_entity.dart';
+
 part 'get_program_details_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)

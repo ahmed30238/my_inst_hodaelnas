@@ -10,6 +10,7 @@ class RowTexts extends StatelessWidget {
   final TextStyle? style;
   final bool staticData;
   final bool? attendancePercent;
+
   const RowTexts({
     super.key,
     this.userProfileModel,
@@ -28,68 +29,66 @@ class RowTexts extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            ...List.generate(
-              4,
-              (index) {
-                String text;
-                if (staticData) {
-                  switch (index) {
-                    case 0:
-                      text = titles.name;
-                      break;
-                    case 1:
-                      text = titles.age;
-                      break;
-                    case 2:
-                      text = titles.renewalDate;
-                      break;
-                    case 3:
-                    default:
-                      text = titles.attendancePrecent;
-                      break;
-                  }
-                } else {
-                  switch (index) {
-                    case 0:
-                      text = "${user?.firstName ?? ''} ${user?.lastName ?? ''}";
-                      break;
-                    case 1:
-                      text = user?.age ?? '';
-                      break;
-                    case 2:
-                      text = userProfileModel?.renewDate != null
-                          ? userProfileModel!.renewDate!
+            ...List.generate(4, (index) {
+              String text;
+              if (staticData) {
+                switch (index) {
+                  case 0:
+                    text = titles.name;
+                    break;
+                  case 1:
+                    text = titles.age;
+                    break;
+                  case 2:
+                    text = titles.renewalDate;
+                    break;
+                  case 3:
+                  default:
+                    text = titles.attendancePrecent;
+                    break;
+                }
+              } else {
+                switch (index) {
+                  case 0:
+                    text = "${user?.firstName ?? ''} ${user?.lastName ?? ''}";
+                    break;
+                  case 1:
+                    text = user?.age.toString() ?? "";
+                    break;
+                  case 2:
+                    text = userProfileModel?.renewDate != null
+                        ? userProfileModel!.renewDate!
                               .toIso8601String()
                               .substring(0, 10)
-                          : '';
-                      break;
-                    case 3:
-                    default:
-                      text = "78 %";
-                      break;
-                  }
+                        : '';
+                    break;
+                  case 3:
+                  default:
+                    text = "78 %";
+                    break;
                 }
+              }
 
-                return SizedBox(
-                  width: 76.75.w,
-                  child: Center(
-                    child: Text(
-                      text,
-                      overflow: TextOverflow.visible,
-                      maxLines: 1,
-                      textAlign: TextAlign.center,
-                      style: style?.copyWith(
-                            color: index == 3 ? MainColors.primary : null,
-                          ) ??
-                          MainTextStyle.mediumTextStyle(
-                            fontSize: 12,
-                            color: MainColors.onSurfaceSecondary,
-                          ),
-                    ),
+              return SizedBox(
+                width: 76.75.w,
+                child: Center(
+                  child: Text(
+                    text,
+                    overflow: TextOverflow.visible,
+                    maxLines: 1,
+                    textAlign: TextAlign.center,
+                    style:
+                        style?.copyWith(
+                          color: index == 3 ? MainColors.primary : null,
+                        ) ??
+                        MainTextStyle.mediumTextStyle(
+                          fontSize: 12,
+                          color: MainColors.onSurfaceSecondary,
+                        ),
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            }),
           ],
         ),
       ),

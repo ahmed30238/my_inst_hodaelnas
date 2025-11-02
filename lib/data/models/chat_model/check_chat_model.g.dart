@@ -77,7 +77,7 @@ CheckChatParticipantModel _$CheckChatParticipantModelFromJson(
   Map<String, dynamic> json,
 ) => CheckChatParticipantModel()
   ..type = json['type'] as String?
-  ..id = json['id'] as String?
+  ..id = customInt(json['id'])
   ..name = json['name'] as String?
   ..image = json['image'] as String?;
 
