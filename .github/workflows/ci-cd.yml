@@ -108,8 +108,13 @@ jobs:
       - name: Format code
         run: dart format .
 
-      - name: Build App Bundle
-        run: flutter build appbundle --release
+      - name: Setup Shorebird
+        uses: shorebirdtech/setup-shorebird@v1
+
+      - name: Create Shorebird Release
+        run: shorebird release android --no-confirm
+        env:
+          SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
 
       - name: Create Google Play Service Account JSON
         run: echo '${{ secrets.GOOGLE_PLAY_JSON_KEY }}' > service_account.json

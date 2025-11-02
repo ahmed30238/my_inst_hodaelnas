@@ -210,9 +210,15 @@ class _LectureViewState extends State<LectureView>
           1.ph,
           BlocBuilder<LectureCubit, LectureState>(
             builder: (context, state) {
+              bool isStarted =
+                  cubit.getSessionDetailsEntities?.data?.status?.key ==
+                  LectureStatesEnum.started.requestValue;
+              final length = isStarted
+                  ? cubit.tabs.length
+                  : cubit.notStartedTabs.length;
               return CustomTabBar(
                 controller: cubit.controller!,
-                tabs: List.generate(cubit.tabs.length, (index) {
+                tabs: List.generate(length, (index) {
                   bool isSelected = cubit.controller?.index == index;
                   bool allNotesRead = StudentsCubit.get(
                     context,
@@ -243,7 +249,7 @@ class _LectureViewState extends State<LectureView>
                   }
 
                   Widget tabWidget = Text(
-                    cubit.tabs[index],
+                    !isStarted ? cubit.notStartedTabs[index] : cubit.tabs[index],
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
                       color: isSelected

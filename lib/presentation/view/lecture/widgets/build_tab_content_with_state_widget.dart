@@ -1,6 +1,7 @@
 import 'package:eazifly/presentation/view/lecture/widgets/tabs_view_list.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/enums/lecture_states_enum.dart';
 import '../../../controller/lecture/lecture_cubit.dart';
 import '../../../controller/students/students_cubit.dart';
 import '../../students_view/student_data/widget/exam_body_shimmer.dart';
@@ -56,22 +57,44 @@ Widget buildTabContentWithState(
       }
       break;
   }
-
-  return tabsView(
-    userId: userId,
-    studentCubit: studentCubit,
-    sessionId: sessionId,
-    cubit: cubit,
-    context: context,
-    isReadNote: studentCubit.isReadNote,
-    getProgramQuizzesUsingProgramIdEntities:
-        cubit.getProgramQuizzesUsingProgramIdEntities,
-    getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
-    getSessionContentUsingSessionIdEntity:
-        cubit.getSessionContentUsingSessionIdEntity,
-    getSessionReportsEntity: cubit.getSessionReportsEntity,
-    getSessionsUsingProgramIdEntities: cubit.getSessionsUsingProgramIdEntities,
-    getUserFeedbackEntities: cubit.getUserFeedbackEntities,
-    getGamesEntity: cubit.getGamesEntity,
-  )[tabIndex];
+  bool isStarted =
+      cubit.getSessionDetailsEntities?.data?.status?.key ==
+      LectureStatesEnum.started.requestValue;
+  return isStarted
+      ? tabsView(
+          userId: userId,
+          studentCubit: studentCubit,
+          sessionId: sessionId,
+          cubit: cubit,
+          context: context,
+          isReadNote: studentCubit.isReadNote,
+          getProgramQuizzesUsingProgramIdEntities:
+              cubit.getProgramQuizzesUsingProgramIdEntities,
+          getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
+          getSessionContentUsingSessionIdEntity:
+              cubit.getSessionContentUsingSessionIdEntity,
+          getSessionReportsEntity: cubit.getSessionReportsEntity,
+          getSessionsUsingProgramIdEntities:
+              cubit.getSessionsUsingProgramIdEntities,
+          getUserFeedbackEntities: cubit.getUserFeedbackEntities,
+          getGamesEntity: cubit.getGamesEntity,
+        )[tabIndex]
+      : notStartedTabsView(
+          userId: userId,
+          studentCubit: studentCubit,
+          sessionId: sessionId,
+          cubit: cubit,
+          context: context,
+          isReadNote: studentCubit.isReadNote,
+          getProgramQuizzesUsingProgramIdEntities:
+              cubit.getProgramQuizzesUsingProgramIdEntities,
+          getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
+          getSessionContentUsingSessionIdEntity:
+              cubit.getSessionContentUsingSessionIdEntity,
+          getSessionReportsEntity: cubit.getSessionReportsEntity,
+          getSessionsUsingProgramIdEntities:
+              cubit.getSessionsUsingProgramIdEntities,
+          getUserFeedbackEntities: cubit.getUserFeedbackEntities,
+          getGamesEntity: cubit.getGamesEntity,
+        )[tabIndex];
 }
