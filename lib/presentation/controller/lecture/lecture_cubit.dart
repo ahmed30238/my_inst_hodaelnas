@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
+import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/no_return_data_model/no_return_data_entity.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
@@ -76,9 +77,23 @@ class LectureCubit extends Cubit<LectureState> {
     "التقارير",
     "ملاحظات",
   ];
+  var notStartedTabs = [
+    "الانشطة",
+    "المواعيد",
+    "الإمتحانات",
+    "التسليمات",
+    "التقارير",
+    "ملاحظات",
+  ];
 
   void initController({required TickerProvider vsync, required int sessionId}) {
-    controller = TabController(length: tabs.length, vsync: vsync)
+    bool isStarted =
+        getSessionDetailsEntities?.data?.status?.key ==
+        LectureStatesEnum.started.requestValue;
+    final length = isStarted ? tabs.length : notStartedTabs.length;
+    log("$length");
+    log("$isStarted");
+    controller = TabController(length: length, vsync: vsync)
       ..addListener(() {
         if (controller!.indexIsChanging) {
           emit(TabIndexState());
@@ -87,8 +102,10 @@ class LectureCubit extends Cubit<LectureState> {
         fillCurrentProgramId(programId);
         switch (controller?.index) {
           case 0:
-            getSessionContentUsingSessionId(sessionId: sessionId);
-            initSessionContentScrollController(sessionId: sessionId);
+            if(isStarted) {
+              getSessionContentUsingSessionId(sessionId: sessionId);
+              initSessionContentScrollController(sessionId: sessionId);
+            }
             break;
           case 1:
             getGamesCategories();

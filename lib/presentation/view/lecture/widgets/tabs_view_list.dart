@@ -81,3 +81,61 @@ List<Widget> tabsView({
     ),
   ];
 }
+
+List<Widget> notStartedTabsView({
+  required BuildContext context,
+  required LectureCubit cubit,
+  required StudentsCubit studentCubit,
+  required String sessionId,
+  required int userId,
+  GeneralReportsEntity? getSessionReportsEntity,
+  GetSessionContentUsingSessionIdEntity? getSessionContentUsingSessionIdEntity,
+  GeneralSessionsListEntity? getSessionsUsingProgramIdEntities,
+  GeneralQuizzesListEntity? getProgramQuizzesUsingProgramIdEntities,
+  GeneralAssignmentsListEntity? getSessionAssignmentsEntities,
+  GeneralFeedbacksListEntities? getUserFeedbackEntities,
+  GetGamesEntity? getGamesEntity,
+  required List<bool> isReadNote,
+}) {
+  return [
+    GamesBody(
+      getGamesEntity: cubit.getGamesEntity,
+      scrollController: cubit.gamesScrollController,
+      availableCategories: cubit.availableCategories,
+      selectedCategory: cubit.selectedCategory,
+      onCategorySelected: (category) {
+        cubit.selectCategory(category);
+      },
+      onClearFilter: () {
+        cubit.clearFilter();
+      },
+      filteredGames: cubit.filteredGames,
+      isLoadingMore: cubit.isLoadingMoreGames,
+    ),
+    TimeTable(
+      model: getSessionsUsingProgramIdEntities,
+      separatorPadding: 8.h,
+      scrollController: cubit.sessionsScrollController,
+      isLoadingMore: cubit.isLoadingMoreSessions,
+    ),
+    ExamBodyWidget(
+      data: getProgramQuizzesUsingProgramIdEntities,
+      scrollController: cubit.quizzesScrollController,
+    ),
+    DeliveriesBodyWidget(
+      data: getSessionAssignmentsEntities,
+      userId: userId,
+      scrollController: cubit.assignmentsScrollController,
+    ),
+    ReportBody(
+      getSessionReportsEntity: getSessionReportsEntity,
+      cubit: studentCubit,
+      scrollController: cubit.reportsScrollController,
+    ),
+    NotesBodyWidget(
+      cubit: studentCubit,
+      getUserFeedbackEntities: getUserFeedbackEntities,
+      scrollController: cubit.feedbackScrollController,
+    ),
+  ];
+}
