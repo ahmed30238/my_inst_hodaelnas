@@ -83,9 +83,7 @@ class LectureCubit extends Cubit<LectureState> {
         if (controller!.indexIsChanging) {
           emit(TabIndexState());
         }
-        int programId =
-            int.tryParse(getSessionDetailsEntities?.data?.programId ?? "0") ??
-            0;
+        int programId = getSessionDetailsEntities?.data?.programId ?? 0;
         fillCurrentProgramId(programId);
         switch (controller?.index) {
           case 0:

@@ -2,6 +2,8 @@ import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/general_models/status_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import 'general_entities/taps_entities/session_item_entity.dart';
+
 class GetSessionDetailsEntities {
   @JsonKey(name: "data")
   GetSessionDetailsDataModel? data;
@@ -30,12 +32,12 @@ class SessionsDetailsDatumEntities {
   String? sessionTime;
   @JsonKey(name: "session_datetime")
   DateTime? sessionDatetime;
-  @JsonKey(name: "duration")
-  String? duration;
+  @JsonKey(name: "duration",fromJson: customInt)
+  int? duration;
   @JsonKey(name: "program_title")
   String? programTitle;
-  @JsonKey(name: "program_id")
-  String? programId;
+  @JsonKey(name: "program_id",fromJson: customInt)
+  int? programId;
   @JsonKey(name: "status")
   GeneralStatusModel? status;
 

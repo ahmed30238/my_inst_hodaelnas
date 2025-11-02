@@ -45,7 +45,7 @@ GeneralProgramModel _$GeneralProgramModelFromJson(Map<String, dynamic> json) =>
           .toList()
       ..specialFor = json['special_for'] as String?
       ..numberOfStudents = (json['number_of_students'] as num?)?.toInt()
-      ..price = json['price'] as String?
+      ..price = GeneralProgramEntities.customInt(json['price'])
       ..currency = json['currency'] as String?
       ..status = json['status'] == null
           ? null

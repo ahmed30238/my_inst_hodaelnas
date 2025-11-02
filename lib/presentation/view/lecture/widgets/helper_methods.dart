@@ -11,7 +11,7 @@ String gettingSessionTimeMessage({
   required int sessionId,
 }) {
   var lang = context.loc!;
-  int duration = int.tryParse(model?.duration ?? "0") ?? 0;
+  int duration = model?.duration ?? 0;
   var timeDifference = model?.sessionDatetime?.difference(DateTime.now());
 
   String timeMessage = lang.sessionFinished;

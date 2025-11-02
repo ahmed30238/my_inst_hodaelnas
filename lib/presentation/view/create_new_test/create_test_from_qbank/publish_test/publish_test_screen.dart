@@ -95,13 +95,13 @@ class _PublishTestState extends State<PublishTest> {
                     itemBuilder: (context, index) {
                       var student = studentList[index];
                       return CheckedBoxListTileItem(
-                        age: student.age ?? "",
+                        age: "${student.age}",
                         name: "${student.firstName} ${student.lastName}",
                         image: student.image ?? "",
                         areaHeight: 59.h,
                         vPadding: 0,
                         hPadding: 8.pw,
-                        subTitle: Text(student.age ?? ""),
+                        subTitle: Text("${student.age}"),
                         imageheight: 40.h,
                         imageWidth: 40.w,
                         radius: 16.r,

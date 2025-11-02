@@ -58,8 +58,8 @@ class GeneralProgramEntities {
   String? specialFor;
   @JsonKey(name: "number_of_students")
   int? numberOfStudents;
-  @JsonKey(name: "price")
-  String? price;
+  @JsonKey(name: "price",fromJson: customInt)
+  int? price;
   @JsonKey(name: "currency")
   String? currency;
   @JsonKey(name: "status")

@@ -141,14 +141,14 @@ GetProgramDetailsInstructorModel _$GetProgramDetailsInstructorModelFromJson(
           json['status'] as Map<String, dynamic>,
         )
   ..email = json['email'] as String?
-  ..amountPerHour = json['amount_per_hour'] as String?
+  ..amountPerHour = customInt(json['amount_per_hour'])
   ..whatsApp = json['whats_app'] as String?
   ..createdAt = json['created_at'] == null
       ? null
       : DateTime.parse(json['created_at'] as String)
   ..address = json['address'] as String?
-  ..age = json['age'] as String?
-  ..experienceYears = json['experience_years'] as String?
+  ..age = customInt(json['age'])
+  ..experienceYears = customInt(json['experience_years'])
   ..gender = json['gender'] as String?
   ..canApproveQuestion = json['can_approve_question'] as String?
   ..image = json['image'] as String?
@@ -161,7 +161,7 @@ GetProgramDetailsInstructorModel _$GetProgramDetailsInstructorModelFromJson(
       .toList()
   ..instructorPaymentMethodId = (json['instructor_payment_method_id'] as num?)
       ?.toInt()
-  ..token = json['token'];
+  ..token = json['token'] as String?;
 
 Map<String, dynamic> _$GetProgramDetailsInstructorModelToJson(
   GetProgramDetailsInstructorModel instance,
@@ -220,7 +220,7 @@ _$GetProgramDetailsPaymentMethodModelFromJson(Map<String, dynamic> json) =>
       ..image = json['image'] as String?
       ..howToUse = json['how_to_use'] as String?
       ..payOn = json['pay_on'] as String?
-      ..programId = json['program_id'] as String?;
+      ..programId = customInt(json['program_id']);
 
 Map<String, dynamic> _$GetProgramDetailsPaymentMethodModelToJson(
   GetProgramDetailsPaymentMethodModel instance,
@@ -242,12 +242,12 @@ GetProgramDetailsPlanModel _$GetProgramDetailsPlanModelFromJson(
   ..program = json['program'] as String?
   ..label = json['label'] as String?
   ..description = json['description'] as String?
-  ..currency = json['currency'] as String?
-  ..price = json['price'] as String?
-  ..discountPrice = json['discount_price'] as String?
-  ..subscripeDays = json['subscripe_days'] as String?
-  ..duration = json['duration'] as String?
-  ..numberOfSessionPerWeek = json['number_of_session_per_week'] as String?
+  ..currency = customInt(json['currency'])
+  ..price = customInt(json['price'])
+  ..discountPrice = customInt(json['discount_price'])
+  ..subscripeDays = customInt(json['subscripe_days'])
+  ..duration = customInt(json['duration'])
+  ..numberOfSessionPerWeek = customInt(json['number_of_session_per_week'])
   ..isSpecialPlan = json['is_special_plan'] as bool?
   ..type = json['type'] as String?
   ..planTitle = json['plan_title'] as String?
@@ -328,7 +328,7 @@ GetProgramDetailsLessonModel _$GetProgramDetailsLessonModelFromJson(
   ..title = json['title'] as String?
   ..description = json['description'] as String?
   ..isFinished = json['is_finished'] as String?
-  ..points = json['points'] as String?
+  ..points = customInt(json['points'])
   ..isDone = json['is_done'] as bool?;
 
 Map<String, dynamic> _$GetProgramDetailsLessonModelToJson(

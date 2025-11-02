@@ -1,5 +1,7 @@
 import 'package:eazifly/domain/entities/get_old_chats_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
+
+import '../../../domain/entities/general_entities/taps_entities/session_item_entity.dart';
 part 'get_old_chats_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
