@@ -145,12 +145,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 //   }
 // }
 
-var answersSymbols = [
-  "ا",
-  "ب",
-  "ج",
-  "د",
-];
+var answersSymbols = ["ا", "ب", "ج", "د"];
 
 class MultipleChoiceWidget extends StatelessWidget {
   final bool isSelected;
@@ -178,9 +173,7 @@ class MultipleChoiceWidget extends StatelessWidget {
           width: 36.w,
           height: 36.h,
           decoration: BoxDecoration(
-            color: isSelected
-                ? MainColors.primaryLight
-                : MainColors.inputFill,
+            color: isSelected ? MainColors.primaryLight : MainColors.inputFill,
             borderRadius: 10.cr,
           ),
           child: Center(
@@ -196,20 +189,19 @@ class MultipleChoiceWidget extends StatelessWidget {
           child: Container(
             width: width ?? 290.w,
             height: 64.h,
-            color: isSelected
-                ? MainColors.primaryLight
-                : MainColors.inputFill,
+            color: isSelected ? MainColors.primaryLight : MainColors.inputFill,
             child: Align(
               alignment: Alignment.centerRight,
               child: CustomTextFormField(
-                  controller: controller,
-                  enabled: enabled,
-                  filled: true,
-                  filledColor: !isSelected
-                      ? MainColors.surfaceContainerHighest
-                      : MainColors.primaryLight,
-                  validator: validator,
-                  hintText: "اكتب الاختيار واختر الاجابة الصحيحة"),
+                controller: controller,
+                enabled: enabled,
+                filled: true,
+                filledColor: !isSelected
+                    ? MainColors.surfaceContainerHighest
+                    : MainColors.primaryLight,
+                validator: validator,
+                hintText: "اكتب الاختيار واختر الاجابة الصحيحة",
+              ),
             ),
           ),
         ),

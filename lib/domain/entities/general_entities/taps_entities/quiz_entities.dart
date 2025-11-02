@@ -1,4 +1,3 @@
-
 import 'package:json_annotation/json_annotation.dart';
 
 import '../../../../data/models/general_models/taps_models/quiz_model.dart';

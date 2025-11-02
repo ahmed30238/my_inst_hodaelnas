@@ -9,7 +9,9 @@ class ChangeChosenPaymentMethodIndexState extends FinancialTransactionsState {}
 class GetMyRequestsSuccessState extends FinancialTransactionsState {}
 
 class GetMyRequestsLoadingState extends FinancialTransactionsState {}
-class FilledSelectedPaymentMethodController extends FinancialTransactionsState {}
+
+class FilledSelectedPaymentMethodController
+    extends FinancialTransactionsState {}
 
 class GetMyRequestsErrorState extends FinancialTransactionsState {
   final String errorMessage;

@@ -11,8 +11,9 @@ class GetAvailablePaymentMethodUsecase
   GetAvailablePaymentMethodUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetAvailablePaymentMethodsEntity>> call(
-      {required NoParameter parameter}) async {
+  Future<Either<Failure, GetAvailablePaymentMethodsEntity>> call({
+    required NoParameter parameter,
+  }) async {
     return await baseRepository.getAvailablePaymentMethod();
   }
 }

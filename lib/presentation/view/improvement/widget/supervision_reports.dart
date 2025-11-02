@@ -5,9 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SupervisionReportsView extends StatelessWidget {
-  const SupervisionReportsView({
-    super.key,
-  });
+  const SupervisionReportsView({super.key});
 
   @override
   Widget build(BuildContext context) {

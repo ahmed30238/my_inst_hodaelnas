@@ -50,7 +50,8 @@ Widget buildStudentsTab(ChatsCubit cubit, StudentsCubit studentCubit) {
           physics: const BouncingScrollPhysics(),
           cacheExtent: 500.0,
           itemCount:
-              students.length + (studentCubit.studentsPagination.isLoadingMore ? 1 : 0),
+              students.length +
+              (studentCubit.studentsPagination.isLoadingMore ? 1 : 0),
           separatorBuilder: (context, index) {
             if (studentCubit.studentsPagination.isLoadingMore &&
                 index == students.length - 1) {

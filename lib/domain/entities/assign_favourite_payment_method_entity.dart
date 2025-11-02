@@ -8,9 +8,5 @@ class AssignFavouritePaymentMethodEntity {
   @JsonKey(name: "message")
   String? message;
 
-  AssignFavouritePaymentMethodEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  AssignFavouritePaymentMethodEntity({this.data, this.status, this.message});
 }

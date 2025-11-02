@@ -31,10 +31,7 @@ Future<dynamic> studentDataTitleBottomSheet(BuildContext context) {
             24.ph,
             SizedBox(
               height: 52.h,
-              child: ChooseAllCheckBox(
-                onChanged: (p0) {},
-                value: true,
-              ),
+              child: ChooseAllCheckBox(onChanged: (p0) {}, value: true),
             ),
             ...List.generate(
               3,

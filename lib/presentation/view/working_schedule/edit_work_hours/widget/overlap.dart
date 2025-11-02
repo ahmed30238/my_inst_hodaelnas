@@ -39,10 +39,20 @@ class TimeSlotValidator {
 
     final now = DateTime.now();
     return TimeSlot(
-      DateTime(now.year, now.month, now.day,
-          int.parse(startParts[0]), int.parse(startParts[1])),
-      DateTime(now.year, now.month, now.day,
-          int.parse(endParts[0]), int.parse(endParts[1])),
+      DateTime(
+        now.year,
+        now.month,
+        now.day,
+        int.parse(startParts[0]),
+        int.parse(startParts[1]),
+      ),
+      DateTime(
+        now.year,
+        now.month,
+        now.day,
+        int.parse(endParts[0]),
+        int.parse(endParts[1]),
+      ),
     );
   }
 }

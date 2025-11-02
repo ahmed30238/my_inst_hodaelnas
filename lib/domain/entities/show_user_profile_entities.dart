@@ -10,11 +10,7 @@ class ShowUserProfileEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  ShowUserProfileEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  ShowUserProfileEntities({this.data, this.status, this.message});
 }
 
 class UserProfileDataEntities {
@@ -24,11 +20,7 @@ class UserProfileDataEntities {
   List<ShowUserProfileUserReportModel>? userReports;
   @JsonKey(name: "renew_date")
   DateTime? renewDate;
-  UserProfileDataEntities({
-    this.user,
-    this.renewDate,
-    this.userReports,
-  });
+  UserProfileDataEntities({this.user, this.renewDate, this.userReports});
 }
 
 class UserEntities {
@@ -54,9 +46,9 @@ class UserEntities {
   String? parentName;
   @JsonKey(name: "user_coupon")
   String? userCoupon;
-  @JsonKey(name: "bonus",fromJson: customInt)
+  @JsonKey(name: "bonus", fromJson: customInt)
   int? bonus;
-  @JsonKey(name: "age",fromJson: customInt)
+  @JsonKey(name: "age", fromJson: customInt)
   int? age;
   @JsonKey(name: "feedback")
   List<FeedbackModel>? feedback;

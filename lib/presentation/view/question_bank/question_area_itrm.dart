@@ -25,12 +25,8 @@ class QuestionAreaItem extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(10.r),
         width: double.infinity,
-        constraints: BoxConstraints(
-          minHeight: minHeight ?? 44.h,
-        ),
-        decoration: BoxDecoration(
-          color: MainColors.inputFill,
-        ),
+        constraints: BoxConstraints(minHeight: minHeight ?? 44.h),
+        decoration: BoxDecoration(color: MainColors.inputFill),
         child: CustomTextFormField(
           controller: controller,
           validator: validator,

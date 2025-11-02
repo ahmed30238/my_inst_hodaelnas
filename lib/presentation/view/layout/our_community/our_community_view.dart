@@ -29,9 +29,7 @@ class _OurCommunityState extends State<OurCommunity> {
   void initState() {
     super.initState();
     cubit = ChatsCubit.get(context);
-    cubit.getOldChats(
-      specificChatType: ChatTypes.private
-    );
+    cubit.getOldChats(specificChatType: ChatTypes.private);
     cubit.initializeRecordVars();
   }
 
@@ -64,7 +62,7 @@ class _OurCommunityState extends State<OurCommunity> {
                         10.ph,
                         ElevatedButton(
                           onPressed: () => cubit.getOldChats(
-                            specificChatType: ChatTypes.private
+                            specificChatType: ChatTypes.private,
                           ),
                           child: Text(lang.tryAgain),
                         ),

@@ -41,7 +41,7 @@ class TestAndDeliveryScreenContainerShimmer extends StatelessWidget {
                     borderRadius: 55.cr,
                   ),
                   child: const ShimmerWidget().center(),
-                )
+                ),
               ],
             ),
             16.ph,
@@ -63,7 +63,7 @@ class TestAndDeliveryScreenContainerShimmer extends StatelessWidget {
                   ],
                 ),
               ),
-            )
+            ),
           ],
         ),
       ),

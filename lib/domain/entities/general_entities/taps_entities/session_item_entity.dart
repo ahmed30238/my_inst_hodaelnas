@@ -26,7 +26,7 @@ class GeneralSessionItemEntity {
   String? sessionTimeTo;
   @JsonKey(name: "session_datetime")
   DateTime? sessionDatetime;
-  @JsonKey(name: "duration",fromJson: customInt)
+  @JsonKey(name: "duration", fromJson: customInt)
   int? duration;
   @JsonKey(name: "student_join_time")
   DateTime? studentJoinTime;
@@ -34,7 +34,7 @@ class GeneralSessionItemEntity {
   DateTime? instructorJoinTime;
   @JsonKey(name: "program_title")
   String? programTitle;
-  @JsonKey(name: "program_id",fromJson: customInt)
+  @JsonKey(name: "program_id", fromJson: customInt)
   int? programId;
   @JsonKey(name: "status")
   GeneralStatusModel? status;

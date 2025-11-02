@@ -11,15 +11,21 @@ class DeleteAssignedPaymentMethodParameter {
 }
 
 class DeleteAssignedPaymentMethodUsecase
-    extends BaseUseCase<DeleteAssignedPaymentMethodEntity, DeleteAssignedPaymentMethodParameter> {
+    extends
+        BaseUseCase<
+          DeleteAssignedPaymentMethodEntity,
+          DeleteAssignedPaymentMethodParameter
+        > {
   final BaseRepository baseRepository;
-  
+
   DeleteAssignedPaymentMethodUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, DeleteAssignedPaymentMethodEntity>> call(
-      {required DeleteAssignedPaymentMethodParameter parameter}) async {
+  Future<Either<Failure, DeleteAssignedPaymentMethodEntity>> call({
+    required DeleteAssignedPaymentMethodParameter parameter,
+  }) async {
     return await baseRepository.deleteAssigedPaymentMethod(
-        paymentMethodId: parameter.paymentMethodId);
+      paymentMethodId: parameter.paymentMethodId,
+    );
   }
 }

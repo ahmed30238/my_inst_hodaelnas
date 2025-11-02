@@ -1,12 +1,10 @@
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class AddingIconContainer extends StatelessWidget {
   final VoidCallback onTap;
-  const AddingIconContainer({
-    super.key,
-    required this.onTap,
-  });
+  const AddingIconContainer({super.key, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -15,19 +13,14 @@ class AddingIconContainer extends StatelessWidget {
       width: 20.w,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(
-          color: MainColors.primary,
-          width: 1.5.w,
-        ),
+        border: Border.all(color: MainColors.primary, width: 1.5.w),
       ),
       child: IconButton(
         padding: EdgeInsets.zero,
         iconSize: 15.r,
         color: MainColors.primary,
         onPressed: onTap,
-        icon: const Icon(
-          Icons.add,
-        ),
+        icon: const Icon(Icons.add),
       ),
     );
   }

@@ -19,27 +19,15 @@ class FinancialTransactionHistoryRowWidgetShimmer extends StatelessWidget {
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SizedBox(
-                height: 25.h,
-                width: 25.w,
-                child: const ShimmerWidget(),
-              ),
-              SizedBox(
-                height: 20.h,
-                width: 25.w,
-                child: const ShimmerWidget(),
-              ),
+              SizedBox(height: 25.h, width: 25.w, child: const ShimmerWidget()),
+              SizedBox(height: 20.h, width: 25.w, child: const ShimmerWidget()),
             ],
           ),
           12.pw,
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SizedBox(
-                width: 80.w,
-                height: 20.h,
-                child: const ShimmerWidget(),
-              ),
+              SizedBox(width: 80.w, height: 20.h, child: const ShimmerWidget()),
               8.ph,
               SizedBox(
                 width: 120.w,
@@ -53,17 +41,9 @@ class FinancialTransactionHistoryRowWidgetShimmer extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              SizedBox(
-                width: 60.w,
-                height: 20.h,
-                child: const ShimmerWidget(),
-              ),
+              SizedBox(width: 60.w, height: 20.h, child: const ShimmerWidget()),
               12.ph,
-              SizedBox(
-                width: 80.w,
-                height: 26.h,
-                child: const ShimmerWidget(),
-              ),
+              SizedBox(width: 80.w, height: 26.h, child: const ShimmerWidget()),
             ],
           ),
         ],

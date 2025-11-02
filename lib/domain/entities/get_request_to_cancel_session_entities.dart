@@ -8,11 +8,7 @@ class GetRequestToCancelSessionEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  GetRequestToCancelSessionEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetRequestToCancelSessionEntities({this.data, this.status, this.message});
 }
 
 class GetRequestToCancelSessionsDatumEntities {

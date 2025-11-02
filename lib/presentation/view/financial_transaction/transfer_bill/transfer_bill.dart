@@ -24,10 +24,8 @@ class TransferBillScreen extends StatelessWidget {
         customAction: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: SvgPicture.asset(
-              MyImages.verticalDots,
-            ),
-          )
+            child: SvgPicture.asset(MyImages.verticalDots),
+          ),
         ],
         isCenterTitle: true,
         onLeadinTap: () => back(context),

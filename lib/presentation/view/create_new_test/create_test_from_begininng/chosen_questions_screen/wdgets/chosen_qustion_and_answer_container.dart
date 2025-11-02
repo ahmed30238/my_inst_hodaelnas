@@ -28,8 +28,8 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
     required this.trueFalseQIndex,
     required this.questionNumber,
     required this.essayQuestionController,
-    // required this.multipleChoicesControllers,
 
+    // required this.multipleChoicesControllers,
     this.validator,
     required this.onMultipleChoiceTap,
     required this.qType,
@@ -85,10 +85,7 @@ class ChosenQusetionAndAnswerContainer extends StatelessWidget {
               ),
               IconButton(
                 onPressed: onDeleteTap,
-                icon: Icon(
-                  Icons.delete,
-                  color: MainColors.error,
-                ),
+                icon: Icon(Icons.delete, color: MainColors.error),
               ),
             ],
           ),

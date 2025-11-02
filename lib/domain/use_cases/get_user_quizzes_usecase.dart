@@ -12,8 +12,9 @@ class GetUserQuizzesUseCase
   GetUserQuizzesUseCase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GeneralQuizzesListEntity>> call(
-      {required GetUserQuizzesParameters parameter}) async {
+  Future<Either<Failure, GeneralQuizzesListEntity>> call({
+    required GetUserQuizzesParameters parameter,
+  }) async {
     return await baseRepository.getUserQuizzes(
       userId: parameter.userId,
       programId: parameter.programId,

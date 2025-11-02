@@ -8,9 +8,5 @@ class PostSessionReportEntity {
   @JsonKey(name: "message")
   String? message;
 
-  PostSessionReportEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  PostSessionReportEntity({this.data, this.status, this.message});
 }

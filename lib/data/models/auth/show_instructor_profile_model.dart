@@ -16,7 +16,8 @@ class ShowInstructorProfileModel extends ShowInstructorProfileEntities {
 class ShowInstructorProfileDataModel extends ShowInstructorProfileDataEntities {
   ShowInstructorProfileDataModel();
 
-  factory ShowInstructorProfileDataModel.fromJson(Map<String, dynamic> json) => _$ShowInstructorProfileDataModelFromJson(json);
+  factory ShowInstructorProfileDataModel.fromJson(Map<String, dynamic> json) =>
+      _$ShowInstructorProfileDataModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ShowInstructorProfileDataModelToJson(this);
 }
@@ -25,26 +26,34 @@ class ShowInstructorProfileDataModel extends ShowInstructorProfileDataEntities {
 class ShowInstructorProfileLinkModel extends ShowInstructorProfileLinkEntities {
   ShowInstructorProfileLinkModel();
 
-  factory ShowInstructorProfileLinkModel.fromJson(Map<String, dynamic> json) => _$ShowInstructorProfileLinkModelFromJson(json);
+  factory ShowInstructorProfileLinkModel.fromJson(Map<String, dynamic> json) =>
+      _$ShowInstructorProfileLinkModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ShowInstructorProfileLinkModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class ShowInstructorProfileSpecializationModel extends ShowInstructorProfileSpecializationEntities {
+class ShowInstructorProfileSpecializationModel
+    extends ShowInstructorProfileSpecializationEntities {
   ShowInstructorProfileSpecializationModel();
 
-  factory ShowInstructorProfileSpecializationModel.fromJson(Map<String, dynamic> json) =>
-      _$ShowInstructorProfileSpecializationModelFromJson(json);
+  factory ShowInstructorProfileSpecializationModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$ShowInstructorProfileSpecializationModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ShowInstructorProfileSpecializationModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$ShowInstructorProfileSpecializationModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class ShowInstructorProfileStatusModel extends ShowInstructorProfileStatusEntities {
+class ShowInstructorProfileStatusModel
+    extends ShowInstructorProfileStatusEntities {
   ShowInstructorProfileStatusModel();
 
-  factory ShowInstructorProfileStatusModel.fromJson(Map<String, dynamic> json) => _$ShowInstructorProfileStatusModelFromJson(json);
+  factory ShowInstructorProfileStatusModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$ShowInstructorProfileStatusModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ShowInstructorProfileStatusModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$ShowInstructorProfileStatusModelToJson(this);
 }

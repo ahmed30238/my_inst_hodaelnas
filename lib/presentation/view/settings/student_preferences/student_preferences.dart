@@ -13,10 +13,7 @@ import '../../../../core/routes/paths.dart';
 import '../../../controller/students_preferences/student_preferences_state.dart';
 
 class StudentPreferencesView extends StatefulWidget {
-
-  const StudentPreferencesView({
-    super.key,
-  });
+  const StudentPreferencesView({super.key});
 
   @override
   State<StudentPreferencesView> createState() => _StudentPreferencesViewState();
@@ -45,9 +42,9 @@ class _StudentPreferencesViewState extends State<StudentPreferencesView> {
       body: BlocConsumer<StudentPreferencesCubit, StudentPreferencesState>(
         listener: (context, state) {
           if (state is GetInstructorMaxGenderAgeErrorState) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.error)),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(state.error)));
           }
         },
         builder: (context, state) {
@@ -82,8 +79,7 @@ class _StudentPreferencesViewState extends State<StudentPreferencesView> {
                     Navigator.pushNamed(
                       context,
                       RoutePaths.studentPreferencesEditPath,
-                      arguments: cubit
-
+                      arguments: cubit,
                     );
                   },
                   icon: const Icon(Icons.edit),
@@ -110,10 +106,7 @@ class _StudentPreferencesViewState extends State<StudentPreferencesView> {
     );
   }
 
-  Widget _buildGenderSection({
-    required String title,
-    required List items,
-  }) {
+  Widget _buildGenderSection({required String title, required List items}) {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
@@ -148,7 +141,7 @@ class _StudentPreferencesViewState extends State<StudentPreferencesView> {
           else
             ...List.generate(
               items.length,
-                  (index) => Padding(
+              (index) => Padding(
                 padding: EdgeInsets.only(bottom: 8.h),
                 child: Container(
                   padding: EdgeInsets.all(12.r),

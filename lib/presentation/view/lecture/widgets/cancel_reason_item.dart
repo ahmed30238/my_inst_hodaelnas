@@ -3,6 +3,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class CancelReasonItem extends StatelessWidget {
   final bool isSelected;
   final String reason;

@@ -21,9 +21,7 @@ class NotificationView extends StatelessWidget {
   Widget build(BuildContext context) {
     var lang = context.loc!; // إضافة متغير lang
     return Scaffold(
-      appBar: AccountDataAppbar(
-        onTap: () => Navigator.pop(context),
-      ),
+      appBar: AccountDataAppbar(onTap: () => Navigator.pop(context)),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         children: [
@@ -31,41 +29,40 @@ class NotificationView extends StatelessWidget {
           BlocBuilder<NotificationCubit, NotificationState>(
             builder: (context, state) {
               var cubit = NotificationCubit.get(context);
-              return Column(children: [
-                InkWell(
-                  onTap: () {
-                    showModalBottomSheet(
-                      context: context,
-                      builder: (context) => BlocProvider.value(
-                        value: cubit,
-                        child: NotificationBottomSheet(
-                          onSmsTap: cubit.changeSmsState,
-                          onwhatsappTap: cubit.changeWhatsAppState,
+              return Column(
+                children: [
+                  InkWell(
+                    onTap: () {
+                      showModalBottomSheet(
+                        context: context,
+                        builder: (context) => BlocProvider.value(
+                          value: cubit,
+                          child: NotificationBottomSheet(
+                            onSmsTap: cubit.changeSmsState,
+                            onwhatsappTap: cubit.changeWhatsAppState,
+                          ),
                         ),
+                      );
+                    },
+                    child: CustomNotificationListTile(
+                      onChanged: cubit.changeSwitchState,
+                      isTurned: cubit.turnedOn,
+                      iconWidget: Row(
+                        children: [
+                          CupertinoSwitch(
+                            value: cubit.turnedOn,
+                            onChanged: cubit.changeSwitchState,
+                          ),
+                          Icon(Icons.arrow_forward_ios, size: 15.r),
+                        ],
                       ),
-                    );
-                  },
-                  child: CustomNotificationListTile(
-                    onChanged: cubit.changeSwitchState,
-                    isTurned: cubit.turnedOn,
-                    iconWidget: Row(
-                      children: [
-                        CupertinoSwitch(
-                          value: cubit.turnedOn,
-                          onChanged: cubit.changeSwitchState,
-                        ),
-                        Icon(
-                          Icons.arrow_forward_ios,
-                          size: 15.r,
-                        ),
-                      ],
+                      icon: MyImages.settingNotification,
+                      title: lang.notifications, // استخدام المتغير lang
+                      subTitle: lang.data, // استخدام المتغير lang
                     ),
-                    icon: MyImages.settingNotification,
-                    title: lang.notifications, // استخدام المتغير lang
-                    subTitle: lang.data, // استخدام المتغير lang
                   ),
-                ),
-              ]);
+                ],
+              );
             },
           ),
         ],
@@ -88,43 +85,41 @@ class NotificationBottomSheet extends StatelessWidget {
     var lang = context.loc!; // إضافة متغير lang
     var cubit = NotificationCubit.get(context);
     return CustomBottomSheetDesign(
-        widget: BlocBuilder(
-          builder: (context, state) => ListView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            children: [
-              24.ph,
-              Align(
-                  alignment: Alignment.center,
-                  child: Text(
-                    lang.messagingType, // استخدام المتغير lang
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: 14,
-                    ),
-                  )),
-              20.ph,
-              Text(
-                lang.chooseSuitableMethod, // استخدام المتغير lang
-                style: MainTextStyle.mediumTextStyle(
-                  fontSize: 12,
+      widget: BlocBuilder(
+        builder: (context, state) => ListView(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          children: [
+            24.ph,
+            Align(
+              alignment: Alignment.center,
+              child: Text(
+                lang.messagingType, // استخدام المتغير lang
+                style: MainTextStyle.boldTextStyle(fontSize: 14),
+              ),
+            ),
+            20.ph,
+            Text(
+              lang.chooseSuitableMethod, // استخدام المتغير lang
+              style: MainTextStyle.mediumTextStyle(fontSize: 12),
+            ),
+            16.ph,
+            ...List.generate(
+              messageTypeList.length,
+              (index) => Padding(
+                padding: EdgeInsets.only(bottom: 8.w),
+                child: BottomSheetMessageTypeRow(
+                  messageData: lang.data, // استخدام المتغير lang
+                  messageType: messageTypeList[index],
+                  onChange: index == 0 ? onSmsTap : onwhatsappTap,
+                  switchValue: index == 0 ? cubit.isSms : cubit.isWhatsApp,
                 ),
               ),
-              16.ph,
-              ...List.generate(
-                messageTypeList.length,
-                    (index) => Padding(
-                  padding: EdgeInsets.only(bottom: 8.w),
-                  child: BottomSheetMessageTypeRow(
-                    messageData: lang.data, // استخدام المتغير lang
-                    messageType: messageTypeList[index],
-                    onChange: index == 0 ? onSmsTap : onwhatsappTap,
-                    switchValue: index == 0 ? cubit.isSms : cubit.isWhatsApp,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          bloc: cubit,
-        ));
+            ),
+          ],
+        ),
+        bloc: cubit,
+      ),
+    );
   }
 }
 

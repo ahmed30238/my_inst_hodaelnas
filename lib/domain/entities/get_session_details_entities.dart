@@ -32,11 +32,11 @@ class SessionsDetailsDatumEntities {
   String? sessionTime;
   @JsonKey(name: "session_datetime")
   DateTime? sessionDatetime;
-  @JsonKey(name: "duration",fromJson: customInt)
+  @JsonKey(name: "duration", fromJson: customInt)
   int? duration;
   @JsonKey(name: "program_title")
   String? programTitle;
-  @JsonKey(name: "program_id",fromJson: customInt)
+  @JsonKey(name: "program_id", fromJson: customInt)
   int? programId;
   @JsonKey(name: "status")
   GeneralStatusModel? status;

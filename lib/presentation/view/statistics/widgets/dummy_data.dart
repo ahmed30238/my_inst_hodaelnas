@@ -20,7 +20,7 @@ final List<DoughnutChartData> doughnutChartDataList = [
   DoughnutChartData('Finished', 80, '70%'),
   DoughnutChartData('Coming', 47, '60%'),
   DoughnutChartData('Missed', 28, '52%'),
-  DoughnutChartData('Cancelled', 9, '40%')
+  DoughnutChartData('Cancelled', 9, '40%'),
 ];
 
 class BarChartData {

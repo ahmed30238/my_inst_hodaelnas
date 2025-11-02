@@ -11,8 +11,9 @@ class GetHomeQuizzesUsecase
   GetHomeQuizzesUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetHomeQuizzesEntities>> call(
-      {required HomeQuizzesParameter parameter}) async {
+  Future<Either<Failure, GetHomeQuizzesEntities>> call({
+    required HomeQuizzesParameter parameter,
+  }) async {
     return await baseRepository.getHomeQuizzes(
       currentPage: parameter.currentPage,
       perPage: parameter.perPage,
@@ -24,8 +25,5 @@ class HomeQuizzesParameter {
   final int currentPage;
   final int perPage;
 
-  HomeQuizzesParameter({
-    required this.currentPage,
-    required this.perPage,
-  });
+  HomeQuizzesParameter({required this.currentPage, required this.perPage});
 }

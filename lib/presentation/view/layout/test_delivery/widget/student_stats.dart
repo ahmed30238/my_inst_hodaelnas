@@ -35,8 +35,8 @@ class StudentStats extends StatelessWidget {
               onTap: index == 0
                   ? onFirstItemTap
                   : index == 1
-                      ? onSecondItemTap
-                      : onThirdItemTap,
+                  ? onSecondItemTap
+                  : onThirdItemTap,
               child: Container(
                 height: 80.h,
                 width: 109.w,

@@ -4,7 +4,7 @@ import 'package:json_annotation/json_annotation.dart';
 part 'change_question_status_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
-class ChangeQuestionStatusModel extends ChangeQuestionStatusEntities{
+class ChangeQuestionStatusModel extends ChangeQuestionStatusEntities {
   ChangeQuestionStatusModel();
 
   factory ChangeQuestionStatusModel.fromJson(Map<String, dynamic> json) =>
@@ -14,7 +14,7 @@ class ChangeQuestionStatusModel extends ChangeQuestionStatusEntities{
 }
 
 @JsonSerializable(explicitToJson: true)
-class ChangeQuestionDataModel extends ChangeQuestionDataEntities{
+class ChangeQuestionDataModel extends ChangeQuestionDataEntities {
   ChangeQuestionDataModel();
 
   factory ChangeQuestionDataModel.fromJson(Map<String, dynamic> json) =>
@@ -24,10 +24,13 @@ class ChangeQuestionDataModel extends ChangeQuestionDataEntities{
 }
 
 @JsonSerializable(explicitToJson: true)
-class ChangeQuestionStatusOptionModel extends ChangeQuestionStatusOptionEntities{
+class ChangeQuestionStatusOptionModel
+    extends ChangeQuestionStatusOptionEntities {
   ChangeQuestionStatusOptionModel();
 
-  factory ChangeQuestionStatusOptionModel.fromJson(Map<String, dynamic> json) => _$ChangeQuestionStatusOptionModelFromJson(json);
+  factory ChangeQuestionStatusOptionModel.fromJson(Map<String, dynamic> json) =>
+      _$ChangeQuestionStatusOptionModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ChangeQuestionStatusOptionModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$ChangeQuestionStatusOptionModelToJson(this);
 }

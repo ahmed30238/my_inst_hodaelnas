@@ -7,9 +7,5 @@ class PostCancelSessionEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  PostCancelSessionEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  PostCancelSessionEntities({this.data, this.status, this.message});
 }

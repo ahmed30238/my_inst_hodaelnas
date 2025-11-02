@@ -29,20 +29,25 @@ class GetProgramDetailsDataModel extends GetProgramDetailsData {
 class GetProgramDetailsInstructorModel extends GetProgramDetailsInstructor {
   GetProgramDetailsInstructorModel();
 
-  factory GetProgramDetailsInstructorModel.fromJson(Map<String, dynamic> json) =>
-      _$GetProgramDetailsInstructorModelFromJson(json);
+  factory GetProgramDetailsInstructorModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$GetProgramDetailsInstructorModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetProgramDetailsInstructorModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetProgramDetailsInstructorModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetProgramDetailsSpecializationModel extends GetProgramDetailsSpecialization {
+class GetProgramDetailsSpecializationModel
+    extends GetProgramDetailsSpecialization {
   GetProgramDetailsSpecializationModel();
 
-  factory GetProgramDetailsSpecializationModel.fromJson(Map<String, dynamic> json) =>
-      _$GetProgramDetailsSpecializationModelFromJson(json);
+  factory GetProgramDetailsSpecializationModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$GetProgramDetailsSpecializationModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetProgramDetailsSpecializationModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetProgramDetailsSpecializationModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
@@ -56,13 +61,16 @@ class GetProgramDetailsStatusModel extends GetProgramDetailsStatus {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetProgramDetailsPaymentMethodModel extends GetProgramDetailsPaymentMethod {
+class GetProgramDetailsPaymentMethodModel
+    extends GetProgramDetailsPaymentMethod {
   GetProgramDetailsPaymentMethodModel();
 
-  factory GetProgramDetailsPaymentMethodModel.fromJson(Map<String, dynamic> json) =>
-      _$GetProgramDetailsPaymentMethodModelFromJson(json);
+  factory GetProgramDetailsPaymentMethodModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$GetProgramDetailsPaymentMethodModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetProgramDetailsPaymentMethodModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetProgramDetailsPaymentMethodModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
@@ -76,13 +84,16 @@ class GetProgramDetailsPlanModel extends GetProgramDetailsPlan {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetProgramDetailsProgramContentModel extends GetProgramDetailsProgramContent {
+class GetProgramDetailsProgramContentModel
+    extends GetProgramDetailsProgramContent {
   GetProgramDetailsProgramContentModel();
 
-  factory GetProgramDetailsProgramContentModel.fromJson(Map<String, dynamic> json) =>
-      _$GetProgramDetailsProgramContentModelFromJson(json);
+  factory GetProgramDetailsProgramContentModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$GetProgramDetailsProgramContentModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetProgramDetailsProgramContentModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetProgramDetailsProgramContentModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)

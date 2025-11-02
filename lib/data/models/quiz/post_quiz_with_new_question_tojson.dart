@@ -29,6 +29,3 @@ class PostQuizWithNewQuestionTojson {
 
   String toJsonString() => json.encode(toJson());
 }
-
-
-

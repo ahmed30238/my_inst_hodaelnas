@@ -59,6 +59,7 @@ class GetHomeQuizzesLoadMoreErrorState extends TestsAndDeliveryState {
 
 // Quiz Users Answer States
 class ChangeCurrentStudentIndexState extends TestsAndDeliveryState {}
+
 class GetQuizUsersAnswerLoadingState extends TestsAndDeliveryState {}
 
 class GetQuizUsersAnswerSuccessState extends TestsAndDeliveryState {}

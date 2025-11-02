@@ -15,15 +15,9 @@ class PostSessionAssignmentTojson {
     required this.titleEn,
   });
   Map<String, dynamic> tojson() => {
-        "deadline": deadline,
-        "meeting_session_id": meetingSessionId,
-        "ar": {
-          "title": titleAr,
-          "text": textAr,
-        },
-        "en": {
-          "title": titleEn,
-          "text": textEn,
-        }
-      };
+    "deadline": deadline,
+    "meeting_session_id": meetingSessionId,
+    "ar": {"title": titleAr, "text": textAr},
+    "en": {"title": titleEn, "text": textEn},
+  };
 }

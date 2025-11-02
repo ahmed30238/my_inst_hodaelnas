@@ -10,8 +10,9 @@ class UpdateFcmTokenUsecase
   UpdateFcmTokenUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, UpdateFcmTokenEntity>> call(
-      {required UpdateFcmTokenParameter parameter}) async {
+  Future<Either<Failure, UpdateFcmTokenEntity>> call({
+    required UpdateFcmTokenParameter parameter,
+  }) async {
     return await baseRepository.updateFcmToken(fcmToken: parameter.fcmToken);
   }
 }

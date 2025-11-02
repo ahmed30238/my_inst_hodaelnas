@@ -7,6 +7,7 @@ import 'package:eazifly/presentation/view/financial_transaction/widgets/transact
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 class FinancialTransactionHistoryRowWidget extends StatelessWidget {
   final String state;
   final VoidCallback? onTap;
@@ -33,9 +34,7 @@ class FinancialTransactionHistoryRowWidget extends StatelessWidget {
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                SvgPicture.asset(
-                  MyImages.arrowRightItalic,
-                ),
+                SvgPicture.asset(MyImages.arrowRightItalic),
                 Text(
                   "طلب",
                   style: MainTextStyle.mediumTextStyle(
@@ -68,10 +67,7 @@ class FinancialTransactionHistoryRowWidget extends StatelessWidget {
               ],
             ),
             const Spacer(),
-            TransactionAmountAndStateWidget(
-              state: state,
-              amount: amount,
-            ),
+            TransactionAmountAndStateWidget(state: state, amount: amount),
           ],
         ).center(),
       ),

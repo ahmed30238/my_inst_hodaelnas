@@ -78,4 +78,3 @@ List<DrawerListTileModel> personalPanelList(BuildContext context) {
     ),
   ];
 }
-

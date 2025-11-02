@@ -9,7 +9,11 @@ class CrashlyticsService {
     _crashlytics.log(message);
   }
 
-  Future<void> recordError(dynamic error, StackTrace stack, {bool fatal = false}) async {
+  Future<void> recordError(
+    dynamic error,
+    StackTrace stack, {
+    bool fatal = false,
+  }) async {
     await _crashlytics.recordError(error, stack, fatal: fatal);
   }
 
@@ -17,4 +21,3 @@ class CrashlyticsService {
     throw StateError("Test crash triggered by CrashlyticsService.");
   }
 }
-

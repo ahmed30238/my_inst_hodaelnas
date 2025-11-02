@@ -2,7 +2,6 @@ import 'package:eazifly/data/models/sessions/reports/get_report_questions_model.
 import 'package:eazifly/domain/entities/base_entity/paginated_response_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-
 class GetReportQuestionsEntity extends PaginatedResponseEntity {
   @JsonKey(name: "data")
   List<ReportQuestionModel>? data;

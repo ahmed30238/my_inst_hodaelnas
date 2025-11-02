@@ -29,8 +29,8 @@ class AssignPaymentMethodAccountInformationModel
   AssignPaymentMethodAccountInformationModel();
 
   factory AssignPaymentMethodAccountInformationModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$AssignPaymentMethodAccountInformationModelFromJson(json);
+    Map<String, dynamic> json,
+  ) => _$AssignPaymentMethodAccountInformationModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$AssignPaymentMethodAccountInformationModelToJson(this);
@@ -42,20 +42,22 @@ class AssignPaymentMethodPaymentMethodDataModel
   AssignPaymentMethodPaymentMethodDataModel();
 
   factory AssignPaymentMethodPaymentMethodDataModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$AssignPaymentMethodPaymentMethodDataModelFromJson(json);
+    Map<String, dynamic> json,
+  ) => _$AssignPaymentMethodPaymentMethodDataModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$AssignPaymentMethodPaymentMethodDataModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class AssignPaymentMethodPaymentMethodsInformationModel extends AssignPaymentMethodPaymentMethodsInformationEntities{
-
+class AssignPaymentMethodPaymentMethodsInformationModel
+    extends AssignPaymentMethodPaymentMethodsInformationEntities {
   AssignPaymentMethodPaymentMethodsInformationModel();
 
-  factory AssignPaymentMethodPaymentMethodsInformationModel.fromJson(Map<String, dynamic> json) =>
-      _$AssignPaymentMethodPaymentMethodsInformationModelFromJson(json);
+  factory AssignPaymentMethodPaymentMethodsInformationModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$AssignPaymentMethodPaymentMethodsInformationModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$AssignPaymentMethodPaymentMethodsInformationModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$AssignPaymentMethodPaymentMethodsInformationModelToJson(this);
 }

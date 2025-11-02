@@ -8,30 +8,26 @@ class GetQuizEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  GetQuizEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetQuizEntities({this.data, this.status, this.message});
 }
 
 class GetQuizDataEntities {
-    @JsonKey(name: "id")
-    int? id;
-    @JsonKey(name: "title")
-    String? title;
-    @JsonKey(name: "level")
-    String? level;
-    @JsonKey(name: "number_of_questions")
-    String? numberOfQuestions;
-    @JsonKey(name: "program_id")
-    int? programId;
-    @JsonKey(name: "instructor_id")
-    int? instructorId;
-    @JsonKey(name: "questions")
-    List<GetQuizQuestionModel>? questions;
-    @JsonKey(name: "deadline")
-    String? deadline;
+  @JsonKey(name: "id")
+  int? id;
+  @JsonKey(name: "title")
+  String? title;
+  @JsonKey(name: "level")
+  String? level;
+  @JsonKey(name: "number_of_questions")
+  String? numberOfQuestions;
+  @JsonKey(name: "program_id")
+  int? programId;
+  @JsonKey(name: "instructor_id")
+  int? instructorId;
+  @JsonKey(name: "questions")
+  List<GetQuizQuestionModel>? questions;
+  @JsonKey(name: "deadline")
+  String? deadline;
   GetQuizDataEntities({
     this.id,
     this.title,
@@ -77,9 +73,5 @@ class GetQuizOptionEntities {
   String? title;
   @JsonKey(name: "option_status")
   String? optionStatus;
-  GetQuizOptionEntities({
-    this.id,
-    this.title,
-    this.optionStatus,
-  });
+  GetQuizOptionEntities({this.id, this.title, this.optionStatus});
 }

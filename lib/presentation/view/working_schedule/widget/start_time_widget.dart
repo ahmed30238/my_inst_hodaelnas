@@ -16,7 +16,7 @@ class StartTimeWidget extends StatelessWidget {
     required this.startTime,
     this.color,
     this.isValid = true,
-    required this.hasOverlap
+    required this.hasOverlap,
   });
 
   @override
@@ -28,9 +28,13 @@ class StartTimeWidget extends StatelessWidget {
         height: 42.h,
         decoration: BoxDecoration(
           border: Border.all(
-            color: isValid && !hasOverlap ? MainColors.transparent : MainColors.onError,
+            color: isValid && !hasOverlap
+                ? MainColors.transparent
+                : MainColors.onError,
           ),
-          color: isValid && !hasOverlap ? MainColors.outline : MainColors.background,
+          color: isValid && !hasOverlap
+              ? MainColors.outline
+              : MainColors.background,
           borderRadius: BorderRadius.circular(8.r),
         ),
         child: Text(

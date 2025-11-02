@@ -28,15 +28,14 @@ class EndTimeWidget extends StatelessWidget {
         height: 42.h,
         decoration: BoxDecoration(
           border: Border.all(
-              color: isValid && !hasOverlap
-                  ? MainColors.transparent
-                  : MainColors.onError),
+            color: isValid && !hasOverlap
+                ? MainColors.transparent
+                : MainColors.onError,
+          ),
           color: isValid && !hasOverlap
               ? MainColors.outline
               : MainColors.background,
-          borderRadius: BorderRadius.circular(
-            8.r,
-          ),
+          borderRadius: BorderRadius.circular(8.r),
         ),
         child: Text(
           endTime,

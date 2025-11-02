@@ -3,6 +3,7 @@ abstract class LectureState {}
 class LectureInitial extends LectureState {}
 
 class TabIndexState extends LectureState {}
+
 class ChangeInstructorRateState extends LectureState {}
 
 class IncrementUserIndexState extends LectureState {}
@@ -190,8 +191,6 @@ class GetGamesCategoriesErrorState extends LectureState {
 
   GetGamesCategoriesErrorState({required this.errorMessage});
 }
-
-
 
 class GetGamesCategoriesLoadingMoreErrorState extends LectureState {
   final String errorMessage;

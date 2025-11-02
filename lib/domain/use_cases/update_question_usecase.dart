@@ -8,14 +8,15 @@ import 'package:eazifly/domain/entities/update_question_entities.dart';
 class UpdateQuestionUsecase
     extends BaseUseCase<UpdateQuestionEntities, UpdateQuestionParameters> {
   BaseRepository baseRepository;
-  UpdateQuestionUsecase({
-    required this.baseRepository,
-  });
+  UpdateQuestionUsecase({required this.baseRepository});
   @override
-  Future<Either<Failure, UpdateQuestionEntities>> call(
-      {required UpdateQuestionParameters parameter}) async {
+  Future<Either<Failure, UpdateQuestionEntities>> call({
+    required UpdateQuestionParameters parameter,
+  }) async {
     return await baseRepository.updateQuestions(
-        data: parameter.data, questionId: parameter.questionId ?? 0);
+      data: parameter.data,
+      questionId: parameter.questionId ?? 0,
+    );
   }
 }
 

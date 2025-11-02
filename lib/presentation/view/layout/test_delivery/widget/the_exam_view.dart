@@ -28,7 +28,9 @@ class ExamView extends StatefulWidget {
 class _ExamViewState extends State<ExamView> {
   @override
   void initState() {
-    TestsAndDeliveryCubit.get(context).getQuiz(quizId: widget.quizId,context: context);
+    TestsAndDeliveryCubit.get(
+      context,
+    ).getQuiz(quizId: widget.quizId, context: context);
     super.initState();
   }
 
@@ -49,9 +51,7 @@ class _ExamViewState extends State<ExamView> {
             customAction: [
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: SvgPicture.asset(
-                  MyImages.verticalDots,
-                ),
+                child: SvgPicture.asset(MyImages.verticalDots),
               ),
             ],
           ),
@@ -101,69 +101,70 @@ class _ExamViewState extends State<ExamView> {
                                 questionNumber: index + 1,
                                 type: quizItem?.type ?? "",
                                 controller: TextEditingController(
-                                    text: quizItem?.title),
+                                  text: quizItem?.title,
+                                ),
                               )
                             : quizItem?.type == "multiple_choice"
-                                ? MultipleChoiseAreaWidget(
-                                    isEditable: false,
-                                    questionNumber: index + 1,
-                                    enabled: false,
-                                    type: quizItem?.type ?? "",
-                                    level: quizItem?.level ?? '',
-                                    controller: TextEditingController(
-                                        text: quizItem?.title),
-                                    choices: List.generate(
-                                      quizItem?.options?.length ?? 0,
-                                      (index) {
-                                        return Padding(
-                                          padding: EdgeInsets.symmetric(
-                                              vertical: 6.h),
-                                          child: MultipleChoiceWidget(
-                                            enabled: false,
-                                            isSelected: quizItem
-                                                    ?.options?[index]
-                                                    .optionStatus ==
-                                                "correct",
-                                            controller: TextEditingController(
-                                                text: quizItem
-                                                    ?.options?[index].title),
-                                            symbol: answersSymbols[index],
-                                          ),
-                                        );
-                                      },
+                            ? MultipleChoiseAreaWidget(
+                                isEditable: false,
+                                questionNumber: index + 1,
+                                enabled: false,
+                                type: quizItem?.type ?? "",
+                                level: quizItem?.level ?? '',
+                                controller: TextEditingController(
+                                  text: quizItem?.title,
+                                ),
+                                choices: List.generate(
+                                  quizItem?.options?.length ?? 0,
+                                  (index) {
+                                    return Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 6.h,
+                                      ),
+                                      child: MultipleChoiceWidget(
+                                        enabled: false,
+                                        isSelected:
+                                            quizItem
+                                                ?.options?[index]
+                                                .optionStatus ==
+                                            "correct",
+                                        controller: TextEditingController(
+                                          text: quizItem?.options?[index].title,
+                                        ),
+                                        symbol: answersSymbols[index],
+                                      ),
+                                    );
+                                  },
+                                ),
+                              )
+                            : TrueFalseQuestionAreaWidget(
+                                isEditable: false,
+                                index: index,
+                                level: quizItem?.level ?? "",
+                                type: quizItem?.type ?? "",
+                                controller: TextEditingController(
+                                  text: quizItem?.title ?? "",
+                                ),
+                                choices: List.generate(2, (index) {
+                                  return Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 4.w,
                                     ),
-                                  )
-                                : TrueFalseQuestionAreaWidget(
-                                    isEditable: false,
-                                    index: index,
-                                    level: quizItem?.level ?? "",
-                                    type: quizItem?.type ?? "",
-                                    controller: TextEditingController(
-                                      text: quizItem?.title ?? "",
-                                    ),
-                                    choices: List.generate(
-                                      2,
-                                      (index) {
-                                        return Padding(
-                                          padding: EdgeInsets.symmetric(
-                                            vertical: 4.w,
-                                          ),
-                                          child: MultipleChoiceWidget(
-                                            controller: TextEditingController(
-                                              text: quizItem
-                                                  ?.options?[index].title,
-                                            ),
-                                            enabled: false,
-                                            symbol: answersSymbols[index],
-                                            isSelected: quizItem
-                                                    ?.options?[index]
-                                                    .optionStatus ==
-                                                "correct",
-                                          ),
-                                        );
-                                      },
+                                    child: MultipleChoiceWidget(
+                                      controller: TextEditingController(
+                                        text: quizItem?.options?[index].title,
+                                      ),
+                                      enabled: false,
+                                      symbol: answersSymbols[index],
+                                      isSelected:
+                                          quizItem
+                                              ?.options?[index]
+                                              .optionStatus ==
+                                          "correct",
                                     ),
                                   );
+                                }),
+                              );
                       },
                       itemCount:
                           cubit.getQuizEntities?.data?.questions?.length ?? 0,
@@ -185,7 +186,7 @@ class _ExamViewState extends State<ExamView> {
                 RoutePaths.showUsersQuizAnswers,
                 arguments: {
                   "quizTitle": cubit.getQuizEntities?.data?.title,
-                  "quizId" :  cubit.getQuizEntities?.data?.id,
+                  "quizId": cubit.getQuizEntities?.data?.id,
                 },
               );
             },

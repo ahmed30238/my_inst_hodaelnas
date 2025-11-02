@@ -5,15 +5,20 @@ import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_fold
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
 
-class CorrectUserAssignmentUsecase extends BaseUseCase<
-    CorrectUserAssignmentEntities, CorrectUserAssignmentParameters> {
+class CorrectUserAssignmentUsecase
+    extends
+        BaseUseCase<
+          CorrectUserAssignmentEntities,
+          CorrectUserAssignmentParameters
+        > {
   final BaseRepository baseRepository;
 
   CorrectUserAssignmentUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, CorrectUserAssignmentEntities>> call(
-      {required CorrectUserAssignmentParameters parameter}) async {
+  Future<Either<Failure, CorrectUserAssignmentEntities>> call({
+    required CorrectUserAssignmentParameters parameter,
+  }) async {
     return await baseRepository.correctUserAssignment(
       assignmentId: parameter.assignmentId,
       data: parameter.data,

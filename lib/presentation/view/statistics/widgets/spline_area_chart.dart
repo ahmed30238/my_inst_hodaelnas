@@ -7,10 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class SplineAreaChart extends StatelessWidget {
-  const SplineAreaChart({
-    super.key,
-    required this.splineAreaChartData,
-  });
+  const SplineAreaChart({super.key, required this.splineAreaChartData});
 
   final List<SplieChartData> splineAreaChartData;
 

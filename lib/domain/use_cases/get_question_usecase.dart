@@ -9,12 +9,11 @@ import 'package:eazifly/domain/entities/get_questions_entities.dart';
 class GetQuestionUsecase
     extends BaseUseCase<GetQuestionsEntities, GetQuestionsParameters> {
   BaseRepository baseRepository;
-  GetQuestionUsecase({
-    required this.baseRepository,
-  });
+  GetQuestionUsecase({required this.baseRepository});
   @override
-  Future<Either<Failure, GetQuestionsEntities>> call(
-      {required GetQuestionsParameters parameter}) async {
+  Future<Either<Failure, GetQuestionsEntities>> call({
+    required GetQuestionsParameters parameter,
+  }) async {
     return await baseRepository.getQuestions(questionId: parameter.questionId);
   }
 }

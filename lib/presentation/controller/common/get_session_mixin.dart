@@ -35,7 +35,7 @@ mixin GetSessionsMixin<T> on Cubit<T> {
     );
 
     res.fold(
-          (failure) {
+      (failure) {
         isLoadingMore = false;
         if (isLoadMore) {
           emitLoadMoreErrorState(failure.message);
@@ -44,7 +44,7 @@ mixin GetSessionsMixin<T> on Cubit<T> {
           emitErrorState(failure.message);
         }
       },
-          (data) {
+      (data) {
         isLoadingMore = false;
         if (isLoadMore && getMySessionsEntities != null) {
           if (data.data != null && data.data!.isNotEmpty) {
@@ -74,7 +74,7 @@ mixin GetSessionsMixin<T> on Cubit<T> {
   void loadMoreSessions({String? date}) {
     if (isLoadingMore || !hasMoreData) return;
     log("📥 Loading more sessions for page: $currentPage");
-    fetchSessions(date: date?? getDefaultDate(), isLoadMore: true);
+    fetchSessions(date: date ?? getDefaultDate(), isLoadMore: true);
   }
 
   String getDefaultDate() => formatDateToYearMonthDay(DateTime.now());

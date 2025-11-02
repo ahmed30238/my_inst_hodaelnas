@@ -1,7 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
 
-
-
 class GeneralMetaEntity {
   @JsonKey(name: "current_page")
   int? currentPage;

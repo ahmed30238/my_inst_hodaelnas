@@ -82,7 +82,7 @@ class SessionContentBody extends StatelessWidget {
             type: content?.type == "required"
                 ? SessionContentType.required
                 : SessionContentType.optional,
-            isSelected: context.read<LectureCubit>().checkedContent
+            isSelected: context.read<LectureCubit>().checkedContent,
           ),
           onChanged: (val) {
             context.read<LectureCubit>().addSessionContentAfterSession(

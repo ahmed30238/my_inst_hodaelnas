@@ -53,9 +53,12 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
                               child: TitledFormFieldItem(
                                 validator: customValidation,
                                 enabled: true,
-                                controller: createNewTestCubit.programTitleController,
+                                controller:
+                                    createNewTestCubit.programTitleController,
                                 suffIcon: Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 16.w,
+                                  ),
                                   child: SvgPicture.asset(MyImages.arrowDown),
                                 ),
                                 formfieldHintText: "أختر البرنامج",
@@ -75,9 +78,7 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
                     12.ph,
                     TitledFormFieldItem(
                       keyboardType: TextInputType.number,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                      ],
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       validator: customValidation,
                       controller: cubit.numberOfQuestion,
                       formfieldHintText: "اكتب عدد الأسئلة هنا",
@@ -98,8 +99,9 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
                           onDateChanged: (value) {
                             var date = formatDateToYearMonthDay(value);
 
-                            cubit.deadlineController.text =
-                                date.toString().substring(0, 11);
+                            cubit.deadlineController.text = date
+                                .toString()
+                                .substring(0, 11);
                           },
                         ),
                       ),
@@ -117,9 +119,7 @@ class GeneralQuestionSpecificationScreen extends StatelessWidget {
                           formfieldHintText: "مثال : ",
                           suffIcon: Padding(
                             padding: EdgeInsets.symmetric(horizontal: 12.w),
-                            child: SvgPicture.asset(
-                              MyImages.calender,
-                            ),
+                            child: SvgPicture.asset(MyImages.calender),
                           ),
                         ),
                       ),

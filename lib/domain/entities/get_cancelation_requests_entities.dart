@@ -9,11 +9,7 @@ class GetCancelationRequestsEntity {
   @JsonKey(name: "message")
   String? message;
 
-  GetCancelationRequestsEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetCancelationRequestsEntity({this.data, this.status, this.message});
 }
 
 class CancelationRequestDatumEntity {
@@ -35,6 +31,7 @@ class CancelationRequestDatumEntity {
     this.notes,
   });
 }
+
 class GetCancelationRequestsSessionEntity {
   @JsonKey(name: "id")
   int? id;
@@ -97,12 +94,9 @@ class GetCancelationRequestsStatusEntity {
   @JsonKey(name: "color")
   String? color;
 
-  GetCancelationRequestsStatusEntity({
-    this.label,
-    this.key,
-    this.color,
-  });
+  GetCancelationRequestsStatusEntity({this.label, this.key, this.color});
 }
+
 class GetCancelationRequestsUserEntity {
   @JsonKey(name: "id")
   int? id;
@@ -111,9 +105,5 @@ class GetCancelationRequestsUserEntity {
   @JsonKey(name: "user_image")
   String? userImage;
 
-  GetCancelationRequestsUserEntity({
-    this.id,
-    this.userName,
-    this.userImage,
-  });
+  GetCancelationRequestsUserEntity({this.id, this.userName, this.userImage});
 }

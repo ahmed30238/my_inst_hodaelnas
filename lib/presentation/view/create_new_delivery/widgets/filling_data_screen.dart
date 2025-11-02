@@ -78,9 +78,7 @@ class FillingDataBody extends StatelessWidget {
               },
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: SvgPicture.asset(
-                  MyImages.calender,
-                ),
+                child: SvgPicture.asset(MyImages.calender),
               ),
             ),
           ),
@@ -89,5 +87,3 @@ class FillingDataBody extends StatelessWidget {
     );
   }
 }
-
-

@@ -9,5 +9,3 @@ class TeacherProgramDetailsModel {
     required this.icon,
   });
 }
-
-

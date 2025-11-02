@@ -55,10 +55,7 @@ class DayAvailabilityToJson {
   final String day;
   final List<TimeSlotToJson> timeSlots;
 
-  DayAvailabilityToJson({
-    required this.day,
-    required this.timeSlots,
-  });
+  DayAvailabilityToJson({required this.day, required this.timeSlots});
 
   Map<String, dynamic> toJson() {
     return {
@@ -72,15 +69,9 @@ class TimeSlotToJson {
   final String startTime;
   final String endTime;
 
-  TimeSlotToJson({
-    required this.startTime,
-    required this.endTime,
-  });
+  TimeSlotToJson({required this.startTime, required this.endTime});
 
   Map<String, dynamic> toJson() {
-    return {
-      'start_time': startTime,
-      'end_time': endTime,
-    };
+    return {'start_time': startTime, 'end_time': endTime};
   }
 }

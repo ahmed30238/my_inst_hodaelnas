@@ -33,10 +33,7 @@ class QuestionTitleItem extends StatelessWidget {
       children: [
         SvgPicture.asset(
           MyImages.note,
-          colorFilter: ColorFilter.mode(
-            MainColors.primary,
-            BlendMode.srcIn,
-          ),
+          colorFilter: ColorFilter.mode(MainColors.primary, BlendMode.srcIn),
         ),
         8.pw,
         Text(

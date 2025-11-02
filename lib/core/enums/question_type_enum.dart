@@ -1,15 +1,11 @@
-enum QuestionType {
-  text,
-  multipleChoice,
-  trueFalse,
-}
+enum QuestionType { text, multipleChoice, trueFalse }
 
 extension QuestionTypeExtension on QuestionType {
   String get requestValue {
     return switch (this) {
       QuestionType.text => 'text',
       QuestionType.multipleChoice => 'multiple_choice',
-      QuestionType.trueFalse => 'true_false'
+      QuestionType.trueFalse => 'true_false',
     };
   }
 

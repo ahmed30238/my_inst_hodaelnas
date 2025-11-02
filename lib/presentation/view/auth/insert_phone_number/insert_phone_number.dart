@@ -82,12 +82,8 @@ class InsertPhoneNumber extends StatelessWidget {
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: MainColors.surfaceContainerHighest,
-                  border: Border.all(
-                    color: MainColors.outlineVariant,
-                  ),
-                  borderRadius: BorderRadius.circular(
-                    12.r,
-                  ),
+                  border: Border.all(color: MainColors.outlineVariant),
+                  borderRadius: BorderRadius.circular(12.r),
                 ),
                 height: 48.h,
                 child: Row(
@@ -110,10 +106,7 @@ class InsertPhoneNumber extends StatelessWidget {
               radius: 16.r,
               text: "التالي",
               onPressed: () {
-                Navigator.pushNamed(
-                  context,
-                  RoutePaths.layoutPath,
-                );
+                Navigator.pushNamed(context, RoutePaths.layoutPath);
               },
             ),
           ],

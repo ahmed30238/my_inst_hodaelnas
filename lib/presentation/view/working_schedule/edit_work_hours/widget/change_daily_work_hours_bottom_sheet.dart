@@ -43,7 +43,7 @@
 //                 itemBuilder: (context, index) {
 //                   bool isSelected = index == cubit.startTimeIndex;
 //                   return StartTimeWidget(
-                    
+
 //                     color: isSelected ? MainColors.lightblue : null,
 //                     startTime: generateTimeSlots24Hour()[index],
 //                     onTap: () {

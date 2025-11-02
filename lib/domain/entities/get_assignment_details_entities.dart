@@ -8,11 +8,7 @@ class GetAssignmentDetailsEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  GetAssignmentDetailsEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetAssignmentDetailsEntities({this.data, this.status, this.message});
 }
 
 class GetAssignmentDetailsDatumEntities {

@@ -3,9 +3,5 @@ class ChangePasswordEntity {
   final int? status;
   final String? message;
 
-  ChangePasswordEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  ChangePasswordEntity({this.data, this.status, this.message});
 }

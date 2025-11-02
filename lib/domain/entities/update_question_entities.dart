@@ -8,11 +8,7 @@ class UpdateQuestionEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  UpdateQuestionEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  UpdateQuestionEntities({this.data, this.status, this.message});
 }
 
 class UpdateQuestionDataEntities {
@@ -48,9 +44,5 @@ class UpdateQuestionOptionEntities {
   String? title;
   @JsonKey(name: "option_status")
   String? optionStatus;
-  UpdateQuestionOptionEntities({
-    this.id,
-    this.title,
-    this.optionStatus,
-  });
+  UpdateQuestionOptionEntities({this.id, this.title, this.optionStatus});
 }

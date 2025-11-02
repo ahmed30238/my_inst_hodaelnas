@@ -34,9 +34,7 @@ class FirstScreen extends StatelessWidget {
                     Lottie.asset(CustomAnimation.noData),
                     Text(
                       "Question List is Empty",
-                      style: MainTextStyle.boldTextStyle(
-                        fontSize: 18,
-                      ),
+                      style: MainTextStyle.boldTextStyle(fontSize: 18),
                     ),
                   ],
                 )
@@ -51,63 +49,67 @@ class FirstScreen extends StatelessWidget {
                               type: questionItem?.type ?? "",
                               level: questionItem?.level ?? '',
                               controller: TextEditingController(
-                                  text: questionItem?.title),
+                                text: questionItem?.title,
+                              ),
                             )
                           : questionItem?.type == "multiple_choice"
-                              ? MultipleChoiseAreaWidget(
-                                  enabled: false,
-                                  questionNumber: index + 1,
-                                  type: questionItem?.type ?? "",
-                                  level: questionItem?.level ?? '',
-                                  controller: TextEditingController(
-                                      text: questionItem?.title),
-                                  choices: List.generate(
-                                    questionItem?.options?.length ?? 0,
-                                    (index) {
-                                      return Padding(
-                                        padding:
-                                            EdgeInsets.symmetric(vertical: 6.h),
-                                        child: MultipleChoiceWidget(
-                                          enabled: false,
-                                          isSelected: questionItem
-                                                  ?.options?[index]
-                                                  .optionStatus ==
-                                              "correct",
-                                          controller: TextEditingController(
-                                              text: questionItem
-                                                  ?.options?[index].title),
-                                          symbol: answersSymbols[index],
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                )
-                              : TrueFalseQuestionAreaWidget(
-                                  index: index,
-                                  level: questionItem?.level ?? "",
-                                  type: questionItem?.type ?? "",
-                                  controller: TextEditingController(
-                                      text: questionItem?.title),
-                                  choices: List.generate(
-                                    2,
-                                    (index) {
-                                      return Padding(
-                                        padding:
-                                            EdgeInsets.symmetric(vertical: 4.w),
-                                        child: MultipleChoiceWidget(
-                                            enabled: false,
-                                            controller: TextEditingController(
-                                                text: questionItem
-                                                    ?.options?[index].title),
-                                            symbol: answersSymbols[index],
-                                            isSelected: questionItem
-                                                    ?.options?[index]
-                                                    .optionStatus ==
-                                                "correct"),
-                                      );
-                                    },
+                          ? MultipleChoiseAreaWidget(
+                              enabled: false,
+                              questionNumber: index + 1,
+                              type: questionItem?.type ?? "",
+                              level: questionItem?.level ?? '',
+                              controller: TextEditingController(
+                                text: questionItem?.title,
+                              ),
+                              choices: List.generate(
+                                questionItem?.options?.length ?? 0,
+                                (index) {
+                                  return Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 6.h,
+                                    ),
+                                    child: MultipleChoiceWidget(
+                                      enabled: false,
+                                      isSelected:
+                                          questionItem
+                                              ?.options?[index]
+                                              .optionStatus ==
+                                          "correct",
+                                      controller: TextEditingController(
+                                        text:
+                                            questionItem?.options?[index].title,
+                                      ),
+                                      symbol: answersSymbols[index],
+                                    ),
+                                  );
+                                },
+                              ),
+                            )
+                          : TrueFalseQuestionAreaWidget(
+                              index: index,
+                              level: questionItem?.level ?? "",
+                              type: questionItem?.type ?? "",
+                              controller: TextEditingController(
+                                text: questionItem?.title,
+                              ),
+                              choices: List.generate(2, (index) {
+                                return Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 4.w),
+                                  child: MultipleChoiceWidget(
+                                    enabled: false,
+                                    controller: TextEditingController(
+                                      text: questionItem?.options?[index].title,
+                                    ),
+                                    symbol: answersSymbols[index],
+                                    isSelected:
+                                        questionItem
+                                            ?.options?[index]
+                                            .optionStatus ==
+                                        "correct",
                                   ),
                                 );
+                              }),
+                            );
                     },
                     itemCount: cubit.postQuizEntities?.questions?.length ?? 0,
                     separatorBuilder: (context, index) => 32.ph,
@@ -115,9 +117,7 @@ class FirstScreen extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                   ),
                 ),
-          if (cubit.postQuizEntities!.questions!.isEmpty) ...{
-            const Spacer(),
-          },
+          if (cubit.postQuizEntities!.questions!.isEmpty) ...{const Spacer()},
           8.ph,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),

@@ -23,12 +23,9 @@ class QuizQuestionsList extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       itemBuilder: (context, questionIndex) {
         final quizItem = questions[questionIndex];
-        final studentAnswer = studentAnswers?.firstWhereOrNull(
-          (answer) {
-            return answer.questionId == quizItem.id.toString();
-          },
-        );
-
+        final studentAnswer = studentAnswers?.firstWhereOrNull((answer) {
+          return answer.questionId == quizItem.id.toString();
+        });
 
         return QuestionBuilder(
           quizItem: quizItem,

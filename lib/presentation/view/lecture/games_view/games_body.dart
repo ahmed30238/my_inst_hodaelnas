@@ -40,25 +40,25 @@ class GamesBody extends StatelessWidget {
           child: filteredGames.isEmpty
               ? _buildEmptyState()
               : ListView.builder(
-            controller: scrollController,
-            physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            itemCount: filteredGames.length + (isLoadingMore ? 1 : 0),
-            itemBuilder: (context, index) {
-              // Loading indicator at the end
-              if (index == filteredGames.length) {
-                return _buildLoadingMoreIndicator();
-              }
+                  controller: scrollController,
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  itemCount: filteredGames.length + (isLoadingMore ? 1 : 0),
+                  itemBuilder: (context, index) {
+                    // Loading indicator at the end
+                    if (index == filteredGames.length) {
+                      return _buildLoadingMoreIndicator();
+                    }
 
-              final item = filteredGames[index];
-              return Padding(
-                padding: EdgeInsets.only(
-                  bottom: index == filteredGames.length - 1 ? 0 : 20.h,
+                    final item = filteredGames[index];
+                    return Padding(
+                      padding: EdgeInsets.only(
+                        bottom: index == filteredGames.length - 1 ? 0 : 20.h,
+                      ),
+                      child: _buildGameCard(item),
+                    );
+                  },
                 ),
-                child: _buildGameCard(item),
-              );
-            },
-          ),
         ),
       ],
     );
@@ -127,12 +127,12 @@ class GamesBody extends StatelessWidget {
           ),
           boxShadow: isSelected
               ? [
-            BoxShadow(
-              color: MainColors.primary.withValues(alpha: 0.3),
-              blurRadius: 8.r,
-              offset: Offset(0, 4.h),
-            ),
-          ]
+                  BoxShadow(
+                    color: MainColors.primary.withValues(alpha: 0.3),
+                    blurRadius: 8.r,
+                    offset: Offset(0, 4.h),
+                  ),
+                ]
               : null,
         ),
         child: Center(
@@ -222,11 +222,7 @@ class GamesBody extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.games_outlined,
-            size: 80.r,
-            color: MainColors.inputFill,
-          ),
+          Icon(Icons.games_outlined, size: 80.r, color: MainColors.inputFill),
           20.ph,
           Text(
             selectedCategory == null
@@ -256,10 +252,7 @@ class GamesBody extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: MainColors.primary,
                 foregroundColor: Colors.white,
-                padding: EdgeInsets.symmetric(
-                  horizontal: 24.w,
-                  vertical: 12.h,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(25.r),
                 ),

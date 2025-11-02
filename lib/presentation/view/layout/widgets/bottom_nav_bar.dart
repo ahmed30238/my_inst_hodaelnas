@@ -6,10 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class AppBottomNavBar extends StatelessWidget {
-  const AppBottomNavBar({
-    super.key,
-    required this.cubit,
-  });
+  const AppBottomNavBar({super.key, required this.cubit});
   final LayoutCubit cubit;
   @override
   Widget build(BuildContext context) {
@@ -20,41 +17,32 @@ class AppBottomNavBar extends StatelessWidget {
       currentIndex: cubit.index,
       type: BottomNavigationBarType.fixed,
       onTap: cubit.changeIndex,
-      selectedLabelStyle: MainTextStyle.mediumTextStyle(
-        fontSize: 12,
-      ),
+      selectedLabelStyle: MainTextStyle.mediumTextStyle(fontSize: 12),
       selectedItemColor: MainColors.primary,
-      unselectedLabelStyle: MainTextStyle.mediumTextStyle(
-        fontSize: 12,
-      ),
-      items: List.generate(
-        cubit.bottomNavigationBarItem(context).length,
-        (index) {
-          bool isSelected = cubit.index == index;
-          return BottomNavigationBarItem(
-            icon: Container(
-              width: 50.h,
-              height: 28.h,
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? MainColors.surface
-                    : MainColors.transparent,
-                borderRadius: BorderRadius.circular(
-                  20.r,
-                ),
-              ),
-              child: SvgPicture.asset(
-                cubit.bottomNavigationBarItem(context)[index].icon,
-                colorFilter: ColorFilter.mode(
-                  isSelected ? MainColors.primary : Colors.black,
-                  BlendMode.srcIn,
-                ),
+      unselectedLabelStyle: MainTextStyle.mediumTextStyle(fontSize: 12),
+      items: List.generate(cubit.bottomNavigationBarItem(context).length, (
+        index,
+      ) {
+        bool isSelected = cubit.index == index;
+        return BottomNavigationBarItem(
+          icon: Container(
+            width: 50.h,
+            height: 28.h,
+            decoration: BoxDecoration(
+              color: isSelected ? MainColors.surface : MainColors.transparent,
+              borderRadius: BorderRadius.circular(20.r),
+            ),
+            child: SvgPicture.asset(
+              cubit.bottomNavigationBarItem(context)[index].icon,
+              colorFilter: ColorFilter.mode(
+                isSelected ? MainColors.primary : Colors.black,
+                BlendMode.srcIn,
               ),
             ),
-            label: cubit.bottomNavigationBarItem(context)[index].label,
-          );
-        },
-      ),
+          ),
+          label: cubit.bottomNavigationBarItem(context)[index].label,
+        );
+      }),
     );
   }
 }

@@ -8,14 +8,14 @@ import 'package:eazifly/domain/entities/delete_feedback_entities.dart';
 class DeleteFeedBackUsecase
     extends BaseUseCase<DeleteFeedbackEntities, DeleteFeedBackParameters> {
   BaseRepository baseRepository;
-  DeleteFeedBackUsecase({
-    required this.baseRepository,
-  });
+  DeleteFeedBackUsecase({required this.baseRepository});
   @override
-  Future<Either<Failure, DeleteFeedbackEntities>> call(
-      {required DeleteFeedBackParameters parameter}) async {
+  Future<Either<Failure, DeleteFeedbackEntities>> call({
+    required DeleteFeedBackParameters parameter,
+  }) async {
     return await baseRepository.deleteFeedback(
-        feedBackId: parameter.feedbackId);
+      feedBackId: parameter.feedbackId,
+    );
   }
 }
 

@@ -3,9 +3,5 @@ class UpdateProfileEntity {
   int? status;
   String? message;
 
-  UpdateProfileEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  UpdateProfileEntity({this.data, this.status, this.message});
 }

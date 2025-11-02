@@ -9,11 +9,7 @@ class ChangeQuestionStatusEntities {
   @JsonKey(name: "message")
   String? message;
 
-  ChangeQuestionStatusEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  ChangeQuestionStatusEntities({this.data, this.status, this.message});
 }
 
 class ChangeQuestionDataEntities {
@@ -49,9 +45,5 @@ class ChangeQuestionStatusOptionEntities {
   String? title;
   @JsonKey(name: "option_status")
   String? optionStatus;
-  ChangeQuestionStatusOptionEntities({
-    this.id,
-    this.title,
-    this.optionStatus,
-  });
+  ChangeQuestionStatusOptionEntities({this.id, this.title, this.optionStatus});
 }

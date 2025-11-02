@@ -6,10 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TransactionWidget extends StatelessWidget {
   final String state;
-  const TransactionWidget({
-    super.key,
-    required this.state,
-  });
+  const TransactionWidget({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {

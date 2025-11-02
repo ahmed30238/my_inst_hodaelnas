@@ -73,15 +73,12 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
 
     // إذا الليستة تحتوي بيانات، أرسلها
     cubit.sendAvailabilityData();
-    Future.delayed(
-      const Duration(milliseconds: 500),
-          () async {
-            if (!context.mounted) {
-              return;
-            }
-        await cubit.getAvailability(context);
-      },
-    );
+    Future.delayed(const Duration(milliseconds: 500), () async {
+      if (!context.mounted) {
+        return;
+      }
+      await cubit.getAvailability(context);
+    });
   }
 
   @override
@@ -95,21 +92,17 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
         isCenterTitle: true,
         customAction: [
           InkWell(
-            onTap: () => Navigator.pushNamed(
-              context,
-              RoutePaths.editWorkHours,
-            ).then(
-                  (value) {
-                if (value == 'تم_الحفظ') {
-                  if (!context.mounted) {
-                    return;
+            onTap: () => Navigator.pushNamed(context, RoutePaths.editWorkHours)
+                .then((value) {
+                  if (value == 'تم_الحفظ') {
+                    if (!context.mounted) {
+                      return;
+                    }
+                    refreshData(context);
+                  } else {
+                    log("empty");
                   }
-                  refreshData(context);
-                } else {
-                  log("empty");
-                }
-              },
-            ),
+                }),
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: AppbarIconWidget(
@@ -127,53 +120,56 @@ class _WorkingScheduleState extends State<WorkingSchedule> with RouteAware {
         bloc: cubit,
         builder: (context, state) => cubit.getAvailabilityLoading
             ? ListView.separated(
-            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
-            itemBuilder: (context, index) {
-              return const ScheduleDayItemShimmer();
-            },
-            separatorBuilder: (context, index) => 10.ph,
-            itemCount: 7)
+                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
+                itemBuilder: (context, index) {
+                  return const ScheduleDayItemShimmer();
+                },
+                separatorBuilder: (context, index) => 10.ph,
+                itemCount: 7,
+              )
             : ListView.separated(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
-          itemBuilder: (context, index) {
-            final availabilityData = cubit.getAvailablityEntities?.data;
+                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
+                itemBuilder: (context, index) {
+                  final availabilityData = cubit.getAvailablityEntities?.data;
 
-            final daysMap = {
-              "Saturday": availabilityData?.saturday,
-              "Sunday": availabilityData?.sunday,
-              "Monday": availabilityData?.monday,
-              "Tuesday": availabilityData?.tuesday,
-              "Wednesday": availabilityData?.wednesday,
-              "Thursday": availabilityData?.thursday,
-              "Friday": availabilityData?.friday,
-            };
+                  final daysMap = {
+                    "Saturday": availabilityData?.saturday,
+                    "Sunday": availabilityData?.sunday,
+                    "Monday": availabilityData?.monday,
+                    "Tuesday": availabilityData?.tuesday,
+                    "Wednesday": availabilityData?.wednesday,
+                    "Thursday": availabilityData?.thursday,
+                    "Friday": availabilityData?.friday,
+                  };
 
-            final daysList = daysMap.entries.toList();
-            final slots = daysList[index].value ?? [];
+                  final daysList = daysMap.entries.toList();
+                  final slots = daysList[index].value ?? [];
 
-            return ScheduleDayItem(
-              noDates: slots.isEmpty,
-              availableDates: List.generate(
-                slots.length,
-                    (i) => ScheduleRow(
-                  index: i,
-                  isEditable: false,
-                  startTime: slots[i].startTime?.substring(0, 5),
-                  endTime: slots[i].endTime?.substring(0, 5),
-                  dayIndex: index,
-                  isValid: true,
-                  overlapValidation: false,
-                ),
+                  return ScheduleDayItem(
+                    noDates: slots.isEmpty,
+                    availableDates: List.generate(
+                      slots.length,
+                      (i) => ScheduleRow(
+                        index: i,
+                        isEditable: false,
+                        startTime: slots[i].startTime?.substring(0, 5),
+                        endTime: slots[i].endTime?.substring(0, 5),
+                        dayIndex: index,
+                        isValid: true,
+                        overlapValidation: false,
+                      ),
+                    ),
+                    dayText: WeekDaysEnum
+                        .values[index]
+                        .title, // يجب ترجمة هذه النصوص في ملف WeekDaysEnum
+                    dayIndex: index,
+                  );
+                },
+                separatorBuilder: (context, index) =>
+                    const SeparatedWidget(verticalPadding: 0),
+                itemCount: WeekDaysEnum.values.length,
+                // cubit.getAvailablityEntities?.data?.length ?? 0
               ),
-              dayText: WeekDaysEnum.values[index].title, // يجب ترجمة هذه النصوص في ملف WeekDaysEnum
-              dayIndex: index,
-            );
-          },
-          separatorBuilder: (context, index) =>
-          const SeparatedWidget(verticalPadding: 0),
-          itemCount: WeekDaysEnum.values.length,
-          // cubit.getAvailablityEntities?.data?.length ?? 0
-        ),
       ),
     );
   }

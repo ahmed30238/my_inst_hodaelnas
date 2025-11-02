@@ -6,10 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class VisaCardWidgt extends StatelessWidget {
-  const VisaCardWidgt({
-    super.key,
-    required this.white,
-  });
+  const VisaCardWidgt({super.key, required this.white});
 
   final Color white;
 

@@ -10,8 +10,9 @@ class GetCancelSessionReasonUsecase
   GetCancelSessionReasonUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetCancelSessionReasonEntities>> call(
-      {required NoParameter parameter}) async {
+  Future<Either<Failure, GetCancelSessionReasonEntities>> call({
+    required NoParameter parameter,
+  }) async {
     return await baseRepository.getCancelSessionReason();
   }
 }

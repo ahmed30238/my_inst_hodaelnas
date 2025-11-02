@@ -14,29 +14,13 @@ class QuizShimmer extends StatelessWidget {
       children: [
         Row(
           children: [
-            SizedBox(
-              width: 20.w,
-              height: 20.h,
-              child: const ShimmerWidget(),
-            ),
+            SizedBox(width: 20.w, height: 20.h, child: const ShimmerWidget()),
             8.pw,
-            SizedBox(
-              width: 80.w,
-              height: 20.h,
-              child: const ShimmerWidget(),
-            ),
+            SizedBox(width: 80.w, height: 20.h, child: const ShimmerWidget()),
             const Spacer(),
-            SizedBox(
-              width: 75.w,
-              height: 30.h,
-              child: const ShimmerWidget(),
-            ),
+            SizedBox(width: 75.w, height: 30.h, child: const ShimmerWidget()),
             8.pw,
-            SizedBox(
-              width: 75.w,
-              height: 30.h,
-              child: const ShimmerWidget(),
-            ),
+            SizedBox(width: 75.w, height: 30.h, child: const ShimmerWidget()),
           ],
         ),
         Material(
@@ -44,12 +28,8 @@ class QuizShimmer extends StatelessWidget {
           child: Container(
             padding: EdgeInsets.all(10.r),
             width: double.infinity,
-            constraints: BoxConstraints(
-              maxHeight: 44.h,
-            ),
-            decoration:  BoxDecoration(
-              color: MainColors.inputFill,
-            ),
+            constraints: BoxConstraints(maxHeight: 44.h),
+            decoration: BoxDecoration(color: MainColors.inputFill),
             child: SizedBox(
               width: 343.w,
               height: 48.h,
@@ -58,22 +38,14 @@ class QuizShimmer extends StatelessWidget {
           ),
         ),
         16.ph,
-        SizedBox(
-          width: 35.w,
-          height: 20.h,
-          child: const ShimmerWidget(),
-        ),
+        SizedBox(width: 35.w, height: 20.h, child: const ShimmerWidget()),
         Material(
           elevation: 1.w,
           child: Container(
             padding: EdgeInsets.all(10.r),
             width: double.infinity,
-            constraints: BoxConstraints(
-              maxHeight: 44.h,
-            ),
-            decoration: BoxDecoration(
-              color: MainColors.inputFill,
-            ),
+            constraints: BoxConstraints(maxHeight: 44.h),
+            decoration: BoxDecoration(color: MainColors.inputFill),
             child: SizedBox(
               width: 343.w,
               height: 48.h,

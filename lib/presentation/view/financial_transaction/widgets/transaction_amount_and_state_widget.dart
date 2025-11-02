@@ -3,6 +3,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/financial_transaction/widgets/transaction_state_btn_widget.dart';
 import 'package:flutter/material.dart';
+
 class TransactionAmountAndStateWidget extends StatelessWidget {
   final String amount;
   final String state;
@@ -26,7 +27,7 @@ class TransactionAmountAndStateWidget extends StatelessWidget {
           ),
         ),
         12.ph,
-        TransactionWidget(state: state,),
+        TransactionWidget(state: state),
       ],
     );
   }

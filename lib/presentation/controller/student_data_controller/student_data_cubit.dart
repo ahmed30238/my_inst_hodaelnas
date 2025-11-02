@@ -9,18 +9,14 @@ class StudentDataCubit extends Cubit<StudentDataState> {
   late TabController controller;
 
   void initController(TickerProvider vsync) {
-    controller = TabController(
-      length: tabs.length,
-      vsync: vsync,
-    )..addListener(
-        () {
-          if (controller.indexIsChanging) {
-            emit(InitControllerState());
-            // changeTabsIndex(controller.index);
-            //todo do something
-          }
-        },
-      );
+    controller = TabController(length: tabs.length, vsync: vsync)
+      ..addListener(() {
+        if (controller.indexIsChanging) {
+          emit(InitControllerState());
+          // changeTabsIndex(controller.index);
+          //todo do something
+        }
+      });
   }
 
   List<bool> checked = [];
@@ -41,6 +37,7 @@ class StudentDataCubit extends Cubit<StudentDataState> {
     tabsIndex = index;
     emit(ChangeTabsIndex());
   }
+
   var tabs = [
     "المواعيد",
     "الإحصائيات",

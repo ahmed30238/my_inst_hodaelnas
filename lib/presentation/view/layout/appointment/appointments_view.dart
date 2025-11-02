@@ -44,7 +44,7 @@ class _AppointmentViewState extends State<AppointmentView> {
     cubit.sessionByDateScrollController.addListener(() {
       if (cubit.sessionByDateScrollController.position.pixels >=
           cubit.sessionByDateScrollController.position.maxScrollExtent * 0.9) {
-        cubit.loadMoreSessions(date:date.toString().substring(0, 11));
+        cubit.loadMoreSessions(date: date.toString().substring(0, 11));
       }
     });
     super.initState();

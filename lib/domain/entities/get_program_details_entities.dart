@@ -11,11 +11,7 @@ class GetProgramDetailsEntity {
   @JsonKey(name: "message")
   String? message;
 
-  GetProgramDetailsEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetProgramDetailsEntity({this.data, this.status, this.message});
 }
 
 class GetProgramDetailsData {
@@ -127,7 +123,7 @@ class GetProgramDetailsInstructor {
   GetProgramDetailsStatusModel? status;
   @JsonKey(name: "email")
   String? email;
-  @JsonKey(name: "amount_per_hour",fromJson: customInt)
+  @JsonKey(name: "amount_per_hour", fromJson: customInt)
   int? amountPerHour;
   @JsonKey(name: "whats_app")
   String? whatsApp;
@@ -135,9 +131,9 @@ class GetProgramDetailsInstructor {
   DateTime? createdAt;
   @JsonKey(name: "address")
   String? address;
-  @JsonKey(name: "age",fromJson: customInt)
+  @JsonKey(name: "age", fromJson: customInt)
   int? age;
-  @JsonKey(name: "experience_years",fromJson: customInt)
+  @JsonKey(name: "experience_years", fromJson: customInt)
   int? experienceYears;
   @JsonKey(name: "gender")
   String? gender;
@@ -180,10 +176,7 @@ class GetProgramDetailsSpecialization {
   @JsonKey(name: "title")
   String? title;
 
-  GetProgramDetailsSpecialization({
-    this.id,
-    this.title,
-  });
+  GetProgramDetailsSpecialization({this.id, this.title});
 }
 
 class GetProgramDetailsStatus {
@@ -194,11 +187,7 @@ class GetProgramDetailsStatus {
   @JsonKey(name: "color")
   String? color;
 
-  GetProgramDetailsStatus({
-    this.label,
-    this.key,
-    this.color,
-  });
+  GetProgramDetailsStatus({this.label, this.key, this.color});
 }
 
 class GetProgramDetailsPaymentMethod {
@@ -214,7 +203,7 @@ class GetProgramDetailsPaymentMethod {
   String? howToUse;
   @JsonKey(name: "pay_on")
   String? payOn;
-  @JsonKey(name: "program_id",fromJson: customInt)
+  @JsonKey(name: "program_id", fromJson: customInt)
   int? programId;
 
   GetProgramDetailsPaymentMethod({
@@ -239,17 +228,17 @@ class GetProgramDetailsPlan {
   String? label;
   @JsonKey(name: "description")
   String? description;
-  @JsonKey(name: "currency",fromJson: customInt)
+  @JsonKey(name: "currency", fromJson: customInt)
   int? currency;
-  @JsonKey(name: "price",fromJson: customInt)
+  @JsonKey(name: "price", fromJson: customInt)
   int? price;
-  @JsonKey(name: "discount_price",fromJson: customInt)
+  @JsonKey(name: "discount_price", fromJson: customInt)
   int? discountPrice;
-  @JsonKey(name: "subscripe_days",fromJson: customInt)
+  @JsonKey(name: "subscripe_days", fromJson: customInt)
   int? subscripeDays;
-  @JsonKey(name: "duration",fromJson: customInt)
+  @JsonKey(name: "duration", fromJson: customInt)
   int? duration;
-  @JsonKey(name: "number_of_session_per_week",fromJson: customInt)
+  @JsonKey(name: "number_of_session_per_week", fromJson: customInt)
   int? numberOfSessionPerWeek;
   @JsonKey(name: "is_special_plan")
   bool? isSpecialPlan;
@@ -330,7 +319,7 @@ class GetProgramDetailsLesson {
   String? description;
   @JsonKey(name: "is_finished")
   String? isFinished;
-  @JsonKey(name: "points",fromJson: customInt)
+  @JsonKey(name: "points", fromJson: customInt)
   int? points;
   @JsonKey(name: "is_done")
   bool? isDone;
@@ -355,10 +344,5 @@ class GetProgramDetailsUser {
   @JsonKey(name: "image")
   String? image;
 
-  GetProgramDetailsUser({
-    this.id,
-    this.name,
-    this.email,
-    this.image,
-  });
+  GetProgramDetailsUser({this.id, this.name, this.email, this.image});
 }

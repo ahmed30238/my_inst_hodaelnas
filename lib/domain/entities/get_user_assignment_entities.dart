@@ -8,11 +8,7 @@ class GetUserAssignmentEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  GetUserAssignmentEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetUserAssignmentEntities({this.data, this.status, this.message});
 }
 
 class GetUserAssignmentDatumEntities {

@@ -8,11 +8,7 @@ class GetSessionAssignmentEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  GetSessionAssignmentEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetSessionAssignmentEntities({this.data, this.status, this.message});
 }
 
 class GetSessionAssignmentDataEntities {

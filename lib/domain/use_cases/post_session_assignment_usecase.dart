@@ -5,15 +5,20 @@ import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/post_session_assignment_entities.dart';
 
-class PostSessionAssignmentUsecase extends BaseUseCase<
-    PostSessionAssignmentEntities, PostSessionAssignmentParameters> {
+class PostSessionAssignmentUsecase
+    extends
+        BaseUseCase<
+          PostSessionAssignmentEntities,
+          PostSessionAssignmentParameters
+        > {
   final BaseRepository baseRepository;
 
   PostSessionAssignmentUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, PostSessionAssignmentEntities>> call(
-      {required PostSessionAssignmentParameters parameter}) async {
+  Future<Either<Failure, PostSessionAssignmentEntities>> call({
+    required PostSessionAssignmentParameters parameter,
+  }) async {
     return await baseRepository.postSessionAssignment(data: parameter.data);
   }
 }

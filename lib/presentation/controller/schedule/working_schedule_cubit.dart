@@ -181,7 +181,7 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
 
   void sendAvailabilityData() {
     fillAvailability();
-    
+
     instructorAvailabilty();
   }
 
@@ -209,17 +209,16 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
 
   void destroyAvailabilityTime() {
     destroyAvailabilityTimeUsecase
-        .call(
-      parameter: DestroyAvailabilityTimeParameters(timeSlotId: 2),
-    )
+        .call(parameter: DestroyAvailabilityTimeParameters(timeSlotId: 2))
         .then((result) {
-      result.fold(
-        (failure) => emit(DestroyAvailabilityTimeErrorState(failure.message)),
-        (data) {
-          destroyAvailabilityTimeEntities = data;
-          emit(DestroyAvailabilityTimeSuccessState());
-        },
-      );
-    });
+          result.fold(
+            (failure) =>
+                emit(DestroyAvailabilityTimeErrorState(failure.message)),
+            (data) {
+              destroyAvailabilityTimeEntities = data;
+              emit(DestroyAvailabilityTimeSuccessState());
+            },
+          );
+        });
   }
 }

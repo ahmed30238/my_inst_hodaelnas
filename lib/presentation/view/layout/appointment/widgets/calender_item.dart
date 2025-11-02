@@ -29,11 +29,8 @@ class CalenderTimeTableItem extends StatelessWidget {
         height: 52.h,
         width: 49.w,
         decoration: BoxDecoration(
-          color:
-              isSelected ? MainColors.surface : MainColors.transparent,
-          borderRadius: BorderRadius.circular(
-            8.r,
-          ),
+          color: isSelected ? MainColors.surface : MainColors.transparent,
+          borderRadius: BorderRadius.circular(8.r),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -42,9 +39,7 @@ class CalenderTimeTableItem extends StatelessWidget {
               cubit.next7DayNames[index].substring(0, 3),
               style: GoogleFonts.tajawal().copyWith(
                 fontSize: 11,
-                color: isSelected
-                    ? MainColors.primary
-                    : MainColors.onSecondary,
+                color: isSelected ? MainColors.primary : MainColors.onSecondary,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -53,9 +48,7 @@ class CalenderTimeTableItem extends StatelessWidget {
               "${cubit.next7Days[index].day}",
               style: GoogleFonts.tajawal().copyWith(
                 fontSize: 14,
-                color: isSelected
-                    ? MainColors.primary
-                    : MainColors.onSecondary,
+                color: isSelected ? MainColors.primary : MainColors.onSecondary,
                 fontWeight: FontWeight.w700,
               ),
             ),

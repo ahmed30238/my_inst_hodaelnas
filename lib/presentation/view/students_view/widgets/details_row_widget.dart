@@ -4,6 +4,7 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/students_view/widgets/std_title.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class DetailsRowWidget extends StatelessWidget {
   final String name;
   final String age;
@@ -37,11 +38,7 @@ class DetailsRowWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  StudentTitle(
-                    image: image,
-                    name: name,
-                    age: age,
-                  ),
+                  StudentTitle(image: image, name: name, age: age),
                   SizedBox(
                     width: 110.w,
                     child: Text(

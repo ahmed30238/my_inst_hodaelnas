@@ -9,12 +9,13 @@ class StudentDataModel {
   final String attendancePrecent;
   final Color? textColor;
 
-  StudentDataModel(
-      {required this.name,
-      required this.age,
-      required this.renewalDate,
-      required this.attendancePrecent,
-      this.textColor});
+  StudentDataModel({
+    required this.name,
+    required this.age,
+    required this.renewalDate,
+    required this.attendancePrecent,
+    this.textColor,
+  });
 }
 
 var titles = StudentDataModel(
@@ -39,18 +40,9 @@ class IconTextModel {
 }
 
 var iconTextList = [
-  IconTextModel(
-    icon: MyImages.calender,
-    text: "منذ 12 دقيقة",
-  ),
-  IconTextModel(
-    icon: MyImages.clock,
-    text: "12:30 م",
-  ),
-  IconTextModel(
-    icon: MyImages.drawerSett,
-    text: "30 دقيقة",
-  ),
+  IconTextModel(icon: MyImages.calender, text: "منذ 12 دقيقة"),
+  IconTextModel(icon: MyImages.clock, text: "12:30 م"),
+  IconTextModel(icon: MyImages.drawerSett, text: "30 دقيقة"),
 ];
 
 class ChartData {
@@ -65,13 +57,15 @@ class SalesData {
 
   SalesData(this.month, this.sales);
 }
+
 final List<ChartData> chartData = [
   ChartData(2010, 35),
   ChartData(2011, 28),
   ChartData(2012, 34),
   ChartData(2013, 32),
-  ChartData(2014, 40)
+  ChartData(2014, 40),
 ];
+
 class BtnColors {
   final Color textColor;
   final Color containerColor;
@@ -83,6 +77,7 @@ class BtnColors {
     required this.text,
   });
 }
+
 class DeliverStatusModel {
   final String text;
   final Color color;

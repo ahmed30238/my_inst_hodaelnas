@@ -90,64 +90,44 @@ class CustomTextFormField extends StatelessWidget {
           fontSize: 12,
           color: MainColors.onSurfaceVariant,
         ),
-        suffixIconConstraints: BoxConstraints(
-          minHeight: 2.h,
-          minWidth: 2.w,
-        ),
-        prefixIconConstraints: BoxConstraints(
-          minHeight: 2.h,
-          minWidth: 2.w,
-        ),
-        disabledBorder: disabledBorder ??
+        suffixIconConstraints: BoxConstraints(minHeight: 2.h, minWidth: 2.w),
+        prefixIconConstraints: BoxConstraints(minHeight: 2.h, minWidth: 2.w),
+        disabledBorder:
+            disabledBorder ??
             OutlineInputBorder(
-              borderSide: BorderSide(
-                width: 1.5.w,
-                color: MainColors.outline,
-              ),
-              borderRadius: BorderRadius.circular(
-                12.r,
-              ),
+              borderSide: BorderSide(width: 1.5.w, color: MainColors.outline),
+              borderRadius: BorderRadius.circular(12.r),
             ),
         prefixIcon: prefixIconWidget,
-        suffixIcon: suffixIconWidget ??
+        suffixIcon:
+            suffixIconWidget ??
             (suffixIcon != null
-                ? IconButton(
-                    icon: Icon(suffixIcon),
-                    onPressed: onSuffixPressed,
-                  )
+                ? IconButton(icon: Icon(suffixIcon), onPressed: onSuffixPressed)
                 : null),
         contentPadding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 9.w),
-        enabledBorder: enabledBorder ??
+        enabledBorder:
+            enabledBorder ??
             OutlineInputBorder(
-              borderSide: BorderSide(
-                width: 1.5.w,
-                color: MainColors.outline,
-              ),
-              borderRadius: BorderRadius.circular(
-                12.r,
-              ),
+              borderSide: BorderSide(width: 1.5.w, color: MainColors.outline),
+              borderRadius: BorderRadius.circular(12.r),
             ),
         enabled: enabled ?? true,
         filled: filled ?? true,
         fillColor: filledColor ?? MainColors.inputFill,
-        border: border ??
+        border:
+            border ??
             OutlineInputBorder(
-              borderSide: BorderSide(
-                width: 1.5.w,
-              ),
-              borderRadius: BorderRadius.circular(
-                12.r,
-              ),
+              borderSide: BorderSide(width: 1.5.w),
+              borderRadius: BorderRadius.circular(12.r),
             ),
-        focusedBorder: focusedBorder ??
+        focusedBorder:
+            focusedBorder ??
             OutlineInputBorder(
               borderSide: BorderSide(
                 width: 1.5.w,
                 color: borderColor ?? MainColors.surfaceVariant,
               ),
-              borderRadius: BorderRadius.circular(
-                12.r,
-              ),
+              borderRadius: BorderRadius.circular(12.r),
             ),
       ),
     );

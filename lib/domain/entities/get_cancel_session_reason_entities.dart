@@ -9,11 +9,7 @@ class GetCancelSessionReasonEntities {
   @JsonKey(name: "message")
   String? message;
 
-  GetCancelSessionReasonEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetCancelSessionReasonEntities({this.data, this.status, this.message});
 }
 
 class GetCancelSessionReasonDatumEntities {
@@ -21,8 +17,5 @@ class GetCancelSessionReasonDatumEntities {
   int? id;
   @JsonKey(name: "title")
   String? title;
-  GetCancelSessionReasonDatumEntities({
-    this.id,
-    this.title,
-  });
+  GetCancelSessionReasonDatumEntities({this.id, this.title});
 }

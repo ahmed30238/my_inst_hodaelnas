@@ -3,7 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 part 'post_qusetion.g.dart';
 
 @JsonSerializable(explicitToJson: true)
-class PostQuestionModel extends PostQuestionEntities{
+class PostQuestionModel extends PostQuestionEntities {
   PostQuestionModel();
 
   factory PostQuestionModel.fromJson(Map<String, dynamic> json) =>
@@ -62,9 +62,7 @@ class QuestionContent {
   QuestionContent({required this.title});
 
   Map<String, dynamic> toJson() {
-    return {
-      'title': title,
-    };
+    return {'title': title};
   }
 }
 

@@ -10,8 +10,8 @@ class AddInstructorNewHostToJson {
   });
 
   Map<String, dynamic> toJson() => {
-        "instructor_id": instructorId,
-        "meeting_host_id": meetingHostId,
-        "link": link
-      };
+    "instructor_id": instructorId,
+    "meeting_host_id": meetingHostId,
+    "link": link,
+  };
 }

@@ -8,10 +8,5 @@ abstract class PaginatedResponseEntity extends BaseResponseEntity {
   @JsonKey(name: "links")
   GeneralLinksModel? links;
 
-  PaginatedResponseEntity({
-    this.meta,
-    this.links,
-    super.status,
-    super.message,
-  });
+  PaginatedResponseEntity({this.meta, this.links, super.status, super.message});
 }

@@ -75,7 +75,7 @@ class ChatItem extends StatelessWidget {
                                       color: MainColors.onSurfaceSecondary,
                                       fontSize: 12,
                                     ),
-                                  )
+                                  ),
                                 ],
                               ),
                               4.ph,
@@ -87,7 +87,7 @@ class ChatItem extends StatelessWidget {
                                     fontSize: 12,
                                   ),
                                 ),
-                              )
+                              ),
                             ],
                           ),
                         )

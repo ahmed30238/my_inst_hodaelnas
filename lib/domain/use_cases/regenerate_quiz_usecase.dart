@@ -10,8 +10,9 @@ class RegenerateQuizUsecase
   RegenerateQuizUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, RegenerateQuizEntities>> call(
-      {required RegenerateQuizParamter parameter}) async {
+  Future<Either<Failure, RegenerateQuizEntities>> call({
+    required RegenerateQuizParamter parameter,
+  }) async {
     return await baseRepository.regenerateQuiz(quizId: parameter.quizId);
   }
 }

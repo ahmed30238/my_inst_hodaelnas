@@ -11,11 +11,7 @@ class CheckChatEntity {
   @JsonKey(name: "message")
   String? message;
 
-  CheckChatEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  CheckChatEntity({this.data, this.status, this.message});
 }
 
 class CheckChatData {
@@ -63,17 +59,12 @@ class CheckChatLatestMessage {
 class CheckChatParticipant {
   @JsonKey(name: "type")
   String? type;
-  @JsonKey(name: "id",fromJson: customInt)
+  @JsonKey(name: "id", fromJson: customInt)
   int? id;
   @JsonKey(name: "name")
   String? name;
   @JsonKey(name: "image")
   String? image;
 
-  CheckChatParticipant({
-    this.type,
-    this.id,
-    this.name,
-    this.image,
-  });
+  CheckChatParticipant({this.type, this.id, this.name, this.image});
 }

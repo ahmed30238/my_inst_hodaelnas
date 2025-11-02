@@ -8,11 +8,7 @@ class PostFeedbackEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  PostFeedbackEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  PostFeedbackEntities({this.data, this.status, this.message});
 }
 
 class PostFeedbackDataEntities {

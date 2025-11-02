@@ -29,15 +29,14 @@ class PaginationState<T> {
   }
 }
 
-
 mixin GenericPaginationMixin<State> on Cubit<State> {
-
   Future<void> executePagination<DataType, ResponseType>({
     required PaginationState<DataType> paginationState,
     required Future<Either<Failure, ResponseType>> Function({
-    required int currentPage,
-    required int perPage,
-    }) apiCall,
+      required int currentPage,
+      required int perPage,
+    })
+    apiCall,
     required void Function(ResponseType response, DataType? existing) onSuccess,
     required bool Function(ResponseType response) hasMoreChecker,
     required void Function() onLoadingStart,
@@ -63,7 +62,7 @@ mixin GenericPaginationMixin<State> on Cubit<State> {
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         paginationState.isLoadingMore = false;
         if (isLoadMore) {
           onLoadMoreError(failure.message);
@@ -72,7 +71,7 @@ mixin GenericPaginationMixin<State> on Cubit<State> {
           onError(failure.message);
         }
       },
-          (response) {
+      (response) {
         paginationState.isLoadingMore = false;
 
         onSuccess(response, paginationState.data);
@@ -81,8 +80,9 @@ mixin GenericPaginationMixin<State> on Cubit<State> {
 
         paginationState.currentPage++;
 
-        log("Current Page: ${paginationState
-            .currentPage}, Has More: ${paginationState.hasMoreData}");
+        log(
+          "Current Page: ${paginationState.currentPage}, Has More: ${paginationState.hasMoreData}",
+        );
 
         paginationState.isLoading = false;
         onSuccessEmit();

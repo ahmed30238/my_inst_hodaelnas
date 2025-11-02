@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ReceivingMetodDataWidget extends StatelessWidget {
-  const ReceivingMetodDataWidget({
-    super.key,
-  });
+  const ReceivingMetodDataWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -34,20 +32,16 @@ class ReceivingMetodDataWidget extends StatelessWidget {
               Image.asset(MyImages.instaPay),
               Text(
                 "أنستا باي",
-                style: MainTextStyle.boldTextStyle(
-                  fontSize: 14,
-                ),
+                style: MainTextStyle.boldTextStyle(fontSize: 14),
               ),
               const Spacer(),
               Text(
                 "01013514948".replaceRange(3, 7, "*****"),
                 locale: const Locale("en"),
-                style: MainTextStyle.boldTextStyle(
-                  fontSize: 14,
-                ),
+                style: MainTextStyle.boldTextStyle(fontSize: 14),
               ),
             ],
-          )
+          ),
         ],
       ),
     );

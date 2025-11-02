@@ -10,8 +10,9 @@ class GetAssignedPaymentMethodUsecase
   GetAssignedPaymentMethodUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetAssignedPaymentMethodsEntity>> call(
-      {required NoParameter parameter}) async {
+  Future<Either<Failure, GetAssignedPaymentMethodsEntity>> call({
+    required NoParameter parameter,
+  }) async {
     return await baseRepository.getAssignedPaymentMethods();
   }
 }

@@ -15,7 +15,6 @@ class GetProgramUsersModel extends GetProgramUsersEntities {
   Map<String, dynamic> toJson() => _$GetProgramUsersModelToJson(this);
 }
 
-
 @JsonSerializable(explicitToJson: true)
 class GetProgramUsersProgramModel extends GetProgramUsersProgramEntities {
   GetProgramUsersProgramModel();

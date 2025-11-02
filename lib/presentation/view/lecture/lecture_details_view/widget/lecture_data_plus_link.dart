@@ -8,9 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LectureDataPlusLinkRow extends StatelessWidget {
-  const LectureDataPlusLinkRow({
-    super.key,
-  });
+  const LectureDataPlusLinkRow({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,8 +21,9 @@ class LectureDataPlusLinkRow extends StatelessWidget {
           width: 100.w,
           height: 72.h,
           decoration: BoxDecoration(
-              color: MainColors.inputFill,
-              borderRadius: BorderRadius.circular(12.r)),
+            color: MainColors.inputFill,
+            borderRadius: BorderRadius.circular(12.r),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [

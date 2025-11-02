@@ -12,8 +12,9 @@ class ShowReportQuestionsUsecase
   ShowReportQuestionsUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, ShowReportQuestionsEntity>> call(
-      {required GetQuizQuestionsParameters parameter}) async {
+  Future<Either<Failure, ShowReportQuestionsEntity>> call({
+    required GetQuizQuestionsParameters parameter,
+  }) async {
     return await baseRepository.showReportQuestions(
       meetingSessionId: parameter.meetingSessionId,
       reportForId: parameter.reportForId,

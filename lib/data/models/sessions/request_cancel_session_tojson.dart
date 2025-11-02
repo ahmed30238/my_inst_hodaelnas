@@ -10,8 +10,8 @@ class PostCancelSessionToJson {
   });
 
   Map<String, dynamic> toJson() => {
-        "reason_id": reasonId,
-        "meeting_session_id": meetingSessionId,
-        "instructor_id": instructorId,
-      };
+    "reason_id": reasonId,
+    "meeting_session_id": meetingSessionId,
+    "instructor_id": instructorId,
+  };
 }

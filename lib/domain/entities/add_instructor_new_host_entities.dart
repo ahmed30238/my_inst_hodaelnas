@@ -8,9 +8,5 @@ class AddInstructorNewHostEntities {
   @JsonKey(name: "message")
   String? message;
 
-  AddInstructorNewHostEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  AddInstructorNewHostEntities({this.data, this.status, this.message});
 }

@@ -23,23 +23,15 @@ class DetailsRowWidgetLoader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  SizedBox(
+    return SizedBox(
       height: 50.h,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const StudentTitleLoader(),
-          SizedBox(
-            width: 100.w,
-            height: 20.h,
-            child: const ShimmerWidget(),
-          ),
-          SizedBox(
-            width: 100.w,
-            height: 20.h,
-            child: const ShimmerWidget(),
-          ),
+          SizedBox(width: 100.w, height: 20.h, child: const ShimmerWidget()),
+          SizedBox(width: 100.w, height: 20.h, child: const ShimmerWidget()),
         ],
       ),
     );

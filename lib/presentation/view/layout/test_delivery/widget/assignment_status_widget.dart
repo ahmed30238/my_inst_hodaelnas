@@ -8,10 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AssignmentStatus extends StatelessWidget {
   final String status;
-  const AssignmentStatus({
-    super.key,
-    required this.status,
-  });
+  const AssignmentStatus({super.key, required this.status});
 
   @override
   Widget build(BuildContext context) {

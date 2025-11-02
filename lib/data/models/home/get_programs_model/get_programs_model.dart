@@ -15,7 +15,7 @@ class GetProgramsModel extends GetProgramsEntity {
   Map<String, dynamic> toJson() => _$GetProgramsModelToJson(this);
 }
 
-@JsonSerializable(explicitToJson :true)
+@JsonSerializable(explicitToJson: true)
 class GetProgramsHostModel extends GetProgramsHostEntity {
   GetProgramsHostModel();
 
@@ -25,7 +25,7 @@ class GetProgramsHostModel extends GetProgramsHostEntity {
   Map<String, dynamic> toJson() => _$GetProgramsHostModelToJson(this);
 }
 
-@JsonSerializable(explicitToJson :true)
+@JsonSerializable(explicitToJson: true)
 class GetProgramsInstructurModel extends GetProgramsInstructurEntity {
   GetProgramsInstructurModel();
 

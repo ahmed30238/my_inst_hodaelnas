@@ -26,8 +26,6 @@ class GetOldChatsDatumModel extends GetOldChatsDatumEntities {
 
 @JsonSerializable(explicitToJson: true)
 class GetOldChatsLatestMessageModel extends GetOldChatsLatestMessageEntities {
-
-
   GetOldChatsLatestMessageModel();
 
   factory GetOldChatsLatestMessageModel.fromJson(Map<String, dynamic> json) =>
@@ -38,8 +36,6 @@ class GetOldChatsLatestMessageModel extends GetOldChatsLatestMessageEntities {
 
 @JsonSerializable(explicitToJson: true)
 class GetOldChatsParticipantModel extends GetOldChatsParticipantEntities {
-
-
   GetOldChatsParticipantModel();
 
   factory GetOldChatsParticipantModel.fromJson(Map<String, dynamic> json) =>
@@ -54,8 +50,8 @@ class GetOldChatsParticipantElementModel
   GetOldChatsParticipantElementModel();
 
   factory GetOldChatsParticipantElementModel.fromJson(
-      Map<String, dynamic> json,
-      ) => _$GetOldChatsParticipantElementModelFromJson(json);
+    Map<String, dynamic> json,
+  ) => _$GetOldChatsParticipantElementModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$GetOldChatsParticipantElementModelToJson(this);

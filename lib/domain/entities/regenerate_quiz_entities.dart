@@ -8,11 +8,7 @@ class RegenerateQuizEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  RegenerateQuizEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  RegenerateQuizEntities({this.data, this.status, this.message});
 }
 
 class RegenerateQuizDataEntities {
@@ -71,9 +67,5 @@ class RegenerateQuizOptionEntities {
   String? title;
   @JsonKey(name: "option_status")
   String? optionStatus;
-  RegenerateQuizOptionEntities({
-    this.id,
-    this.title,
-    this.optionStatus,
-  });
+  RegenerateQuizOptionEntities({this.id, this.title, this.optionStatus});
 }

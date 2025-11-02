@@ -5,6 +5,7 @@ import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class DoughnutExplanationItem extends StatelessWidget {
   final String? lecState;
   final Color? dotColor;
@@ -31,8 +32,7 @@ class DoughnutExplanationItem extends StatelessWidget {
                 width: 60.w,
                 height: 32.h,
                 decoration: BoxDecoration(
-                  border: Border.all(
-                      color: MainColors.outline, width: 1.5.w),
+                  border: Border.all(color: MainColors.outline, width: 1.5.w),
                   borderRadius: 32.cr,
                 ),
                 child: Row(
@@ -46,7 +46,7 @@ class DoughnutExplanationItem extends StatelessWidget {
                     Text(
                       lecState ?? "",
                       style: MainTextStyle.boldTextStyle(fontSize: 12),
-                    ).center()
+                    ).center(),
                   ],
                 ),
               ),
@@ -61,7 +61,7 @@ class DoughnutExplanationItem extends StatelessWidget {
             ],
           ),
         ),
-        const CustomHorizontalDivider()
+        const CustomHorizontalDivider(),
       ],
     );
   }

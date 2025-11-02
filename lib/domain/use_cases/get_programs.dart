@@ -4,27 +4,24 @@ import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
 import 'package:eazifly/domain/entities/get_programs_entities.dart';
 
-class GetProgramsUseCase extends BaseUseCase<GetProgramsEntity, GetProgramsParameters> {
+class GetProgramsUseCase
+    extends BaseUseCase<GetProgramsEntity, GetProgramsParameters> {
   BaseRepository baseRepository;
-  GetProgramsUseCase({
-    required this.baseRepository,
-  });
+  GetProgramsUseCase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetProgramsEntity>> call(
-      {required GetProgramsParameters parameter}) async {
+  Future<Either<Failure, GetProgramsEntity>> call({
+    required GetProgramsParameters parameter,
+  }) async {
     return await baseRepository.getPrograms(
       isFilter: parameter.isFilter,
       title: parameter.title,
     );
   }
 }
+
 class GetProgramsParameters {
   final String? title;
   final bool isFilter;
-  GetProgramsParameters({
-     this.title,
-    required this.isFilter,
-  });
-  
+  GetProgramsParameters({this.title, required this.isFilter});
 }

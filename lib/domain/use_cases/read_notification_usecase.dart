@@ -11,8 +11,9 @@ class ReadNotificationUsecase
   ReadNotificationUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, ReadNotificationEntities>> call(
-      {required ReadNotificationParameters parameter}) async {
+  Future<Either<Failure, ReadNotificationEntities>> call({
+    required ReadNotificationParameters parameter,
+  }) async {
     return await baseRepository.readNotification(
       notificationId: parameter.notificationId,
     );

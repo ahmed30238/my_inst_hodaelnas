@@ -6,13 +6,13 @@ import '../../../controller/students/students_cubit.dart';
 import '../../students_view/student_data/widget/exam_body_shimmer.dart';
 
 Widget buildTabContentWithState(
-    int tabIndex,
-    LectureCubit cubit,
-    BuildContext context,
-    String sessionId,
-    StudentsCubit studentCubit,
-    int userId,
-    ) {
+  int tabIndex,
+  LectureCubit cubit,
+  BuildContext context,
+  String sessionId,
+  StudentsCubit studentCubit,
+  int userId,
+) {
   switch (tabIndex) {
     case 0:
       if (cubit.getSessionContentUsingSessionIdLoader) {
@@ -65,10 +65,10 @@ Widget buildTabContentWithState(
     context: context,
     isReadNote: studentCubit.isReadNote,
     getProgramQuizzesUsingProgramIdEntities:
-    cubit.getProgramQuizzesUsingProgramIdEntities,
+        cubit.getProgramQuizzesUsingProgramIdEntities,
     getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
     getSessionContentUsingSessionIdEntity:
-    cubit.getSessionContentUsingSessionIdEntity,
+        cubit.getSessionContentUsingSessionIdEntity,
     getSessionReportsEntity: cubit.getSessionReportsEntity,
     getSessionsUsingProgramIdEntities: cubit.getSessionsUsingProgramIdEntities,
     getUserFeedbackEntities: cubit.getUserFeedbackEntities,

@@ -39,9 +39,7 @@ class CustomNotificationListTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          SvgPicture.asset(
-            icon,
-          ),
+          SvgPicture.asset(icon),
           16.pw,
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -79,17 +77,10 @@ class CustomNotificationListTile extends StatelessWidget {
           const Spacer(),
           Row(
             children: [
-              isWhats
-                  ? const TextedContainer(
-                      text: "Whatsapp",
-                    )
-                  : 0.pw,
+              isWhats ? const TextedContainer(text: "Whatsapp") : 0.pw,
               8.pw,
               iconWidget ??
-                 Switch.adaptive(
-                    value: isTurned,
-                    onChanged: onChanged,
-                  ),
+                  Switch.adaptive(value: isTurned, onChanged: onChanged),
             ],
           ),
         ],

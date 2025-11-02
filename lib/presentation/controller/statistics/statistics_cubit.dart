@@ -13,14 +13,12 @@ class StatisticsCubit extends Cubit<StatisticsState> {
 
   void initController(TickerProvider vsync) {
     controller = TabController(length: tabs.length, vsync: vsync)
-      ..addListener(
-        () {
-          if (controller.indexIsChanging) {
-            emit(InitControllerState());
-            //todo do something
-          }
-        },
-      );
+      ..addListener(() {
+        if (controller.indexIsChanging) {
+          emit(InitControllerState());
+          //todo do something
+        }
+      });
   }
 
   List<Widget> screens = [
@@ -30,10 +28,5 @@ class StatisticsCubit extends Cubit<StatisticsState> {
     const MeetingsChartBody(),
     // const DeliveriesBodyWidget(),
   ];
-  var tabs = [
-    "المحاضرات",
-    "الطلاب",
-    "الأرباح",
-    "اللقاءات",
-  ];
+  var tabs = ["المحاضرات", "الطلاب", "الأرباح", "اللقاءات"];
 }

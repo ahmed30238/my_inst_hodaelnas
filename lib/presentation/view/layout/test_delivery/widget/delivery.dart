@@ -24,7 +24,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
     super.initState();
     // Move this after super.initState() to ensure context is properly initialized
     // WidgetsBinding.instance.addPostFrameCallback((_) {
-      TestsAndDeliveryCubit.get(context).getUserAssignemt();
+    TestsAndDeliveryCubit.get(context).getUserAssignemt();
     // });
   }
 
@@ -45,7 +45,6 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
     TestsAndDeliveryState state,
     BuildContext context,
   ) {
-
     // Handle loading state
     if (cubit.getAssignmentsLoader) {
       return _buildLoadingState();
@@ -59,7 +58,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
     // Handle empty state
     final assignments = cubit.getUserAssignmentEntities?.data;
     if (assignments == null || assignments.isEmpty) {
-      return _buildEmptyState(cubit,context);
+      return _buildEmptyState(cubit, context);
     }
 
     // Handle success state with data
@@ -175,7 +174,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
 
   Widget _buildSuccessState(
     TestsAndDeliveryCubit cubit,
-      List<GetUserAssignmentDatumModel> assignments,
+    List<GetUserAssignmentDatumModel> assignments,
     BuildContext ctx,
   ) {
     return RefreshIndicator(

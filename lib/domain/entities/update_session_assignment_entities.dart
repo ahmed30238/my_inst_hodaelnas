@@ -9,11 +9,7 @@ class UpdateSessionAssignmentEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  UpdateSessionAssignmentEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  UpdateSessionAssignmentEntities({this.data, this.status, this.message});
 }
 
 class UpdateSessionAssignmentDataEntities {
