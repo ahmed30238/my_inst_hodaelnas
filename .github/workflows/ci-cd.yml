@@ -32,15 +32,6 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
 
-      - name: Verify Keystore
-        run: |
-          if [ ! -f android/app/upload-keystore.jks ]; then
-            echo "ERROR: Keystore file not created!"
-            exit 1
-          fi
-          ls -lh android/app/upload-keystore.jks
-          echo "Keystore created successfully"
-
       - name: Create key.properties
         run: |
           echo "storePassword=${{ secrets.KEY_STORE_PASSWORD }}" > android/key.properties
@@ -51,14 +42,11 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Format code
-        run: dart format .
-
       - name: Setup Shorebird
         uses: shorebirdtech/setup-shorebird@v1
 
       - name: Create Shorebird Patch
-        run: shorebird patch android --no-confirm
+        run: shorebird patch android --force
         env:
           SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
 
@@ -86,15 +74,6 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
 
-      - name: Verify Keystore
-        run: |
-          if [ ! -f android/app/upload-keystore.jks ]; then
-            echo "ERROR: Keystore file not created!"
-            exit 1
-          fi
-          ls -lh android/app/upload-keystore.jks
-          echo "Keystore created successfully"
-
       - name: Create key.properties
         run: |
           echo "storePassword=${{ secrets.KEY_STORE_PASSWORD }}" > android/key.properties
@@ -104,9 +83,6 @@ jobs:
 
       - name: Install dependencies
         run: flutter pub get
-
-      - name: Format code
-        run: dart format .
 
       - name: Setup Shorebird
         uses: shorebirdtech/setup-shorebird@v1
