@@ -3,889 +3,732 @@
   "@helloWorld": {
     "description": "Welcoming message displayed on the main screen or upon login"
   },
-
   "searchHint": "أكتب للبحث",
   "@searchHint": {
     "description": "Placeholder text shown in search input field before user types"
   },
-
   "lectureSchedule": "جدول المحاضرات",
   "@lectureSchedule": {
     "description": "Title for the lecture schedule page or section"
   },
-
   "viewAll": "عرض الكل",
   "@viewAll": {
     "description": "Button or link text to view all items in a list"
   },
-
   "loadingMore": "جاري تحميل المزيد...",
   "@loadingMore": {
     "description": "Loading message displayed while fetching additional content"
   },
-
   "loadMore": "تحميل المزيد",
   "@loadMore": {
     "description": "Button text to load more items from a list"
   },
-
   "tryAgain": "إعادة المحاولة",
   "@tryAgain": {
     "description": "Button text shown on error screens to retry the action"
   },
-
   "weeklyWorkingHours": "ساعات العمل الأسبوعية",
   "@weeklyWorkingHours": {
     "description": "Title for the section displaying weekly working hours"
   },
-
   "settings": "الإعدادات",
   "@settings": {
     "description": "Title for the app settings page"
   },
-
   "noChangesMade": "لم يتم تعديل أي مواعيد",
   "@noChangesMade": {
     "description": "Message displayed when no appointments have been modified"
   },
-
   "language": "اللغة",
   "@language": {
     "description": "Label for language selection option in settings"
   },
-
   "arabic": "عربي",
   "@arabic": {
     "description": "Arabic language option"
   },
-
   "english": "الإنجليزية",
   "@english": {
     "description": "English language option"
   },
-
   "timeOverlap": "هناك تداخل بين هذه الأوقات وأوقات أخرى",
   "@timeOverlap": {
     "description": "Error message shown when appointment times overlap"
   },
-
   "endTimeAfterStart": "يجب أن يكون وقت الانتهاء بعد وقت البدء",
   "@endTimeAfterStart": {
     "description": "Validation error message for end time must be after start time"
   },
-
   "noDates": "لا يوجد مواعيد",
   "@noDates": {
     "description": "Message displayed when there are no scheduled appointments"
   },
-
   "editWorkHours": "تعديل ساعات العمل",
   "@editWorkHours": {
     "description": "Title for edit work hours page or button"
   },
-
   "chooseSuitableHours": "أختر ساعات العمل المناسبة",
   "@chooseSuitableHours": {
     "description": "Instructional text for selecting suitable working hours"
   },
-
   "overlapError": "لا يمكن تعديل المواعيد بسبب وجود تداخل",
   "@overlapError": {
     "description": "Error message when trying to save overlapping appointments"
   },
-
   "savedSuccessfully": "تم الحفظ",
   "@savedSuccessfully": {
     "description": "Success message displayed after saving data"
   },
-
   "students": "الطلاب",
   "@students": {
     "description": "Title for students section or page"
   },
-
   "noDeliveries": "لا يوجد تسليمات",
   "@noDeliveries": {
     "description": "Message displayed when there are no assignment submissions"
   },
-
   "noExams": "لا يوجد امتحانات",
   "@noExams": {
     "description": "Message displayed when there are no exams available"
   },
-
   "noNotes": "لا يوجد ملاحظات",
   "@noNotes": {
     "description": "Message displayed when there are no notes available"
   },
-
   "favorite": "مفضل",
   "@favorite": {
     "description": "Label or icon text for favorite/starred items"
   },
-
   "minutesAgo": "منذ دقيقة",
   "@minutesAgo": {
     "description": "Text showing elapsed time (one minute ago)"
   },
-
   "reEnter": "إعادة دخول",
   "@reEnter": {
     "description": "Button text to re-enter a lecture or session"
   },
-
   "days": "يوم",
   "@days": {
     "description": "Time unit label for days"
   },
-
   "hours": "ساعة",
   "@hours": {
     "description": "Time unit label for hours"
   },
-
   "lectureName": "إسم المحاضرة",
   "@lectureName": {
     "description": "Label for lecture name input field or display"
   },
-
   "nextLectureName": "إسم المحاضرة القادمة",
   "@nextLectureName": {
     "description": "Label showing the name of the next lecture"
   },
-
   "studentName": "اسم الطالب",
   "@studentName": {
     "description": "Label for student name field"
   },
-
   "age": "العمر",
   "@age": {
     "description": "Label for age field"
   },
-
   "renewalDate": "موعد التجديد",
   "@renewalDate": {
     "description": "Label for subscription renewal date"
   },
-
   "attendancePercentage": "نسبة الحضور",
   "@attendancePercentage": {
     "description": "Label for student attendance percentage"
   },
-
   "withoutTitle": "بدون عنوان",
   "@withoutTitle": {
     "description": "Default text for items without a title"
   },
-
   "withoutDescription": "بدون وصف",
   "@withoutDescription": {
     "description": "Default text for items without a description"
   },
-
   "read": "مقروءة",
   "@read": {
     "description": "Status label for read notifications or messages"
   },
-
   "reportForStudent": "تقرير للطالب",
   "@reportForStudent": {
     "description": "Title for student report section"
   },
-
   "fromTeacher": "من المعلم",
   "@fromTeacher": {
     "description": "Label indicating content is from the teacher"
   },
-
   "errorOccurred": "حدث خطأ",
   "@errorOccurred": {
     "description": "Generic error message displayed when an error occurs"
   },
-
   "program": "البرنامج",
   "@program": {
     "description": "Label for program or course name"
   },
-
   "nextAppointment": "الموعد القادم",
   "@nextAppointment": {
     "description": "Label for the next scheduled appointment"
   },
-
   "noRegisteredStudents": "ليس لديك طلاب مسجلين",
   "@noRegisteredStudents": {
     "description": "Message displayed when teacher has no registered students"
   },
-
   "dataLoadError": "حدث خطأ في تحميل البيانات",
   "@dataLoadError": {
     "description": "Error message when data fails to load"
   },
-
   "retry": "إعادة المحاولة",
   "@retry": {
     "description": "Button text to retry a failed action"
   },
-
   "year": "عام",
   "@year": {
     "description": "Time unit label for year"
   },
-
   "search": "بحث",
   "@search": {
     "description": "Search button or title text"
   },
-
   "email": "البريد الإلكتروني",
   "@email": {
     "description": "Label for email address field"
   },
-
   "accountInformation": "معلومات الحساب",
   "@accountInformation": {
     "description": "Title for account information page"
   },
-
   "schedule": "المواعيد",
   "@schedule": {
     "description": "Title for schedule or appointments section"
   },
-
   "addLinks": "إضافة روابط",
   "@addLinks": {
     "description": "Button text to add links"
   },
-
   "lectureCancellationRequests": "طلبات إلغاء المحاضرة",
   "@lectureCancellationRequests": {
     "description": "Title for lecture cancellation requests section"
   },
-
   "financialTransactions": "المعاملات المالية",
   "@financialTransactions": {
     "description": "Title for financial transactions page"
   },
-
   "aboutApp": "عن التطبيق",
   "@aboutApp": {
     "description": "Title for about app page"
   },
-
   "changePassword": "تغيير كلمة المرور",
   "@changePassword": {
     "description": "Button or page title for changing password"
   },
-
   "question": "السؤال",
   "@question": {
     "description": "Label for question field in exam or FAQ"
   },
-
   "answer": "الإجابة",
   "@answer": {
     "description": "Label for answer field in exam or FAQ"
   },
-
   "programs": "البرامج",
   "@programs": {
     "description": "Title for programs or courses page"
   },
-
   "exams": "الإمتحانات",
   "@exams": {
     "description": "Title for exams section or page"
   },
-
   "statistics": "الإحصائيات",
   "@statistics": {
     "description": "Title for statistics page"
   },
-
   "back": "عودة",
   "@back": {
     "description": "Back button text"
   },
-
   "noStudentsCurrently": "لا يوجد طلاب حالياً",
   "@noStudentsCurrently": {
     "description": "Message displayed when there are currently no students"
   },
-
   "nextLecture": "المحاضرة القادمة",
   "@nextLecture": {
     "description": "Label for the next scheduled lecture"
   },
-
   "notifications": "الإشعارات",
   "@notifications": {
     "description": "Title for notifications page"
   },
-
   "data": "بيانات",
   "@data": {
     "description": "Label for data section or field"
   },
-
   "messagingType": "نوع المراسلة",
   "@messagingType": {
     "description": "Label for messaging type selection"
   },
-
   "chooseSuitableMethod": "أختر الطريقة المناسبة",
   "@chooseSuitableMethod": {
     "description": "Instructional text for choosing appropriate method"
   },
-
   "currentLecture": "المحاضرة الحالية",
   "@currentLecture": {
     "description": "Label for the current ongoing lecture"
   },
-
   "lectureTime": "موعد المحاضرة",
   "@lectureTime": {
     "description": "Label for lecture scheduled time"
   },
-
   "lectureDuration": "مدة المحاضرة",
   "@lectureDuration": {
     "description": "Label for lecture duration"
   },
-
   "mathLectureGradeSix": "محاضرة رياضيات للصف السادس",
   "@mathLectureGradeSix": {
     "description": "Example lecture name: Math lecture for grade six"
   },
-
   "studentData": "بيانات الطالب",
   "@studentData": {
     "description": "Title for student data section"
   },
-
   "programName": "إسم البرنامج",
   "@programName": {
     "description": "Label for program name field"
   },
-
   "ahmadAymen": "أحمد أيمن",
   "@ahmadAymen": {
     "description": "Example student name"
   },
-
   "mathHomeworkGradeSixPrimary": "واجب الرياضيات للصف السادس الإبتدائي",
   "@mathHomeworkGradeSixPrimary": {
     "description": "Example homework title: Math homework for sixth grade primary"
   },
-
   "report1": "تقرير 1",
   "@report1": {
     "description": "Example report title"
   },
-
   "reportExample": "مثال: هذا النص هو جزء من عملية تحسين تجربة المستخدم من خلال النص. مثال: هذا النص هو جزء من عملية تحسين تجربة المستخدم من خلال النص.",
   "@reportExample": {
     "description": "Example report text placeholder"
   },
-
   "userName": "الاسم",
   "@userName": {
     "description": "Label for user name field"
   },
-
   "live": "مباشر",
   "@live": {
     "description": "Label indicating live status (ongoing lecture)"
   },
-
   "endLecture": "إنهاء المحاضرة",
   "@endLecture": {
     "description": "Button text to end the lecture"
   },
-
   "doYouWantToEndLecture": "هل تريد إنهاء المحاضرة ؟",
   "@doYouWantToEndLecture": {
     "description": "Confirmation dialog message asking if user wants to end the lecture"
   },
-
   "lectureData": "بيانات المحاضرة",
   "@lectureData": {
     "description": "Title for lecture data section"
   },
-
   "viaZoomApp": "عبر تطبيق زوم",
   "@viaZoomApp": {
     "description": "Label indicating lecture is via Zoom app"
   },
-
   "reEnterLecture": "إعادة دخول المحاضرة",
   "@reEnterLecture": {
     "description": "Button text to re-enter the lecture"
   },
-
   "endLectureButton": "إنهاء المحاضرة",
   "@endLectureButton": {
     "description": "Button text to end lecture"
   },
-
   "teacherLectureReport": "تقرير المعلم عن المحاضرة",
   "@teacherLectureReport": {
     "description": "Title for teacher's report about the lecture"
   },
-
   "createAssignment": "إنشاء تسليم",
   "@createAssignment": {
     "description": "Button text to create a new assignment"
   },
-
   "studentEvaluation": "تقييم الطالب",
   "@studentEvaluation": {
     "description": "Title for student evaluation section"
   },
-
   "subscriptedStudents": "الطلاب المشتركين",
   "@subscriptedStudents": {
     "description": "Label for subscribed/enrolled students"
   },
-
   "minutes": "دقيقة",
   "@minutes": {
     "description": "Time unit label for minutes"
   },
-
   "since3Minutes": "منذ 3 دقائق",
   "@since3Minutes": {
     "description": "Text showing elapsed time (3 minutes ago)"
   },
-
   "lectureReport": "تقرير المحاضرة",
   "@lectureReport": {
     "description": "Title for lecture report"
   },
-
-  "finished": "انتهت",
-  "@finished": {
-    "description": "Status label indicating something has finished"
-  },
-
   "underReviewForCancellation": "قيد المراجعة للإلغاء",
   "@underReviewForCancellation": {
     "description": "Status label for items under review for cancellation"
   },
-
   "sessionFinished": "انتهت الجلسة",
   "@sessionFinished": {
     "description": "Message indicating the session has ended"
   },
-
   "sessionInProgress": "الجلسة جارية الآن",
   "@sessionInProgress": {
     "description": "Message indicating the session is currently in progress"
   },
-
   "after": "بعد",
   "@after": {
     "description": "Preposition used in time expressions (after)"
   },
-
   "day": "يوم",
   "@day": {
     "description": "Time unit label for single day"
   },
-
   "twoDay": "يومين",
   "@twoDay": {
     "description": "Time unit label for two days"
   },
-
   "hour": "ساعة",
   "@hour": {
     "description": "Time unit label for single hour"
   },
-
   "minute": "دقيقة",
   "@minute": {
     "description": "Time unit label for single minute"
   },
-
   "now": "الآن",
   "@now": {
     "description": "Label indicating current time (now)"
   },
-
   "cancelLecture": "إلغاء المحاضرة",
   "@cancelLecture": {
     "description": "Button text to cancel a lecture"
   },
-
   "goToLecture": "التوجه إلى المحاضرة",
   "@goToLecture": {
     "description": "Button text to navigate to/join the lecture"
   },
-
   "lectureTimeNotYet": "لم يحن موعد المحاضرة بعد",
   "@lectureTimeNotYet": {
     "description": "Message indicating the lecture time hasn't arrived yet"
   },
-
   "writeReport": "كتابة التقرير",
   "@writeReport": {
     "description": "Button or title text for writing a report"
   },
-
   "whatCancelReason": "ما هو سبب الإلغاء؟",
   "@whatCancelReason": {
     "description": "Question asking for the reason of cancellation"
   },
-
   "submitRequest": "تقديم طلب",
   "@submitRequest": {
     "description": "Button text to submit a request"
   },
-
   "link": "الرابط",
   "@link": {
     "description": "Label for link/URL field"
   },
-
   "lectureNotStarted": "لم تبدأ المحاضرة بعد",
   "@lectureNotStarted": {
     "description": "Message indicating the lecture hasn't started yet"
   },
-
   "assignmentTitle": "عنوان التسليم",
   "@assignmentTitle": {
     "description": "Label for assignment title field"
   },
-
   "example": "مثال:",
   "@example": {
     "description": "Label prefix for examples"
   },
-
   "assignmentText": "نص التسليم",
   "@assignmentText": {
     "description": "Label for assignment text/content field"
   },
-
   "deliveryText": "نص التسليم",
   "@deliveryText": {
     "description": "Label for submission text field"
   },
-
   "assignmentDeadline": "الموعد النهائي للتسليم",
   "@assignmentDeadline": {
     "description": "Label for assignment submission deadline"
   },
-
   "next": "التالي",
   "@next": {
     "description": "Button text to go to next step or page"
   },
-
   "choice1": "اختيار 1",
   "@choice1": {
     "description": "Label for first choice/option in multiple choice"
   },
-
   "and": "و",
   "@and": {
     "description": "Conjunction word (and)"
   },
-
   "improvement": "تحسين",
   "@improvement": {
     "description": "Label for improvement section or feature"
   },
-
   "examsAssignments": "الاختبارات والتسليمات",
   "@examsAssignments": {
     "description": "Title for exams and assignments section"
   },
-
   "community": "مجتمعنا",
   "@community": {
     "description": "Title for community section"
   },
-
   "managements": "الإدارات",
   "@managements": {
     "description": "Title for managements/departments section"
   },
-
   "controlPanel": "لوحة التحكم",
   "@controlPanel": {
     "description": "Title for control panel/dashboard"
   },
-
   "personalData": "بيانات شخصية",
   "@personalData": {
     "description": "Title for personal data section"
   },
-
   "main": "الرئيسية",
   "@main": {
     "description": "Label for main/home page"
   },
-
   "createNewTest": "إنشاء اختبار جديد",
   "@createNewTest": {
     "description": "Button text to create a new test/exam"
   },
-
   "createNewDelivery": "إنشاء تسليم جديد",
   "@createNewDelivery": {
     "description": "Button text to create a new assignment submission"
   },
-
   "studentAnswer": "إجابة الطالب",
   "@studentAnswer": {
     "description": "Label for student's answer section"
   },
-
   "studentAttachments": "مرفقات الطالب",
   "@studentAttachments": {
     "description": "Label for student's file attachments"
   },
-
   "answerEvaluation": "تقييم الإجابة",
   "@answerEvaluation": {
     "description": "Title for answer evaluation section"
   },
-
   "noAttachments": "لا توجد مرفقات",
   "@noAttachments": {
     "description": "Message displayed when there are no file attachments"
   },
-
   "pdfFile": "ملف PDF",
   "@pdfFile": {
     "description": "Label for PDF file type"
   },
-
   "file": "ملف",
   "@file": {
     "description": "Generic label for file"
   },
-
   "reviewed": "تمت المراجعة",
   "@reviewed": {
     "description": "Status label indicating item has been reviewed"
   },
-
   "newWord": "جديد",
   "@newWord": {
     "description": "Status label indicating something is new"
   },
-
   "updated": "تحديث",
   "@updated": {
     "description": "Status label indicating something has been updated"
   },
-
   "assignmentError": "حدث خطأ أثناء تحميل التسليمات",
   "@assignmentError": {
     "description": "Error message when assignments fail to load"
   },
-
   "renewalPercent": "نسبة التجديد",
   "@renewalPercent": {
     "description": "Label for renewal percentage"
   },
-
   "studentsCount": "عدد الطلاب",
   "@studentsCount": {
     "description": "Label for students count"
   },
-
   "studentLevel": "مستوى الطالب",
   "@studentLevel": {
     "description": "Label for student level/grade"
   },
-
   "errorLoadingSubmissions": "حدث خطأ أثناء تحميل التسليمات",
   "@errorLoadingSubmissions": {
     "description": "Error message when submissions fail to load"
   },
-
   "noAnswersToDisplay": "لا توجد إجابات لعرضها",
   "@noAnswersToDisplay": {
     "description": "Message displayed when there are no answers to show"
   },
-
   "noAssignments": "لا توجد تسليمات",
   "@noAssignments": {
     "description": "Message displayed when there are no assignments"
   },
-
   "loading": "جاري التحميل...",
   "@loading": {
     "description": "Loading indicator message"
   },
-
   "noStudentSubmissions": "لم يقم أحد من الطلاب بالتسليم بعد",
   "@noStudentSubmissions": {
     "description": "Message displayed when no students have submitted yet"
   },
-
   "questionsAndAnswers": "الأسئلة والإجابات",
   "@questionsAndAnswers": {
     "description": "Title for Q&A section"
   },
-
   "rightAnswer": "إجابة صحيحة",
   "@rightAnswer": {
     "description": "Label for correct answer"
   },
-
   "wrongAnswer": "إجابة خاطئة",
   "@wrongAnswer": {
     "description": "Label for wrong answer"
   },
-
   "mark": "الدرجة",
   "@mark": {
     "description": "Label for grade/mark"
   },
-
   "noStudentsAvailable": "لا يوجد طلاب متاحين لهذا الاختبار",
   "@noStudentsAvailable": {
     "description": "Message displayed when no students are available for this exam"
   },
-
   "studentDidNotTakeExam": "لم يدخل الطالب الامتحان بعد",
   "@studentDidNotTakeExam": {
     "description": "Message indicating student hasn't taken the exam yet"
   },
-
   "examTitle": "اسم الاختبار",
   "@examTitle": {
     "description": "Label for exam title/name"
   },
-
   "assignments": "التسليمات",
   "@assignments": {
     "description": "Title for assignments section"
   },
-
   "registeredStudent": "الطلاب المسجلون",
   "@registeredStudent": {
     "description": "Label for registered students"
   },
-
   "completedStudent": "الطلاب الذين أكملوا",
   "@completedStudent": {
     "description": "Label for students who have completed"
   },
-
   "show": "عرض",
   "@show": {
     "description": "Button text to show/display content"
   },
-
   "noChatsAvailable": "لا توجد محادثات متاحة",
   "@noChatsAvailable": {
     "description": "Message displayed when there are no chat conversations"
   },
-
   "noNotifications": "لا توجد إشعارات",
   "@noNotifications": {
     "description": "Message displayed when there are no notifications"
   },
-
   "noNotificationsFound": "لم يتم العثور على أي إشعارات حتى الآن",
   "@noNotificationsFound": {
     "description": "Message displayed when no notifications have been found yet"
   },
-
   "refresh": "تحديث",
   "@refresh": {
     "description": "Button text to refresh content"
   },
-
   "unknownError": "خطأ غير معروف",
   "@unknownError": {
     "description": "Generic unknown error message"
   },
-
   "showToday": "عرض اليوم",
   "@showToday": {
     "description": "Button text to show today's content"
   },
-
   "noData": "لا توجد بيانات",
   "@noData": {
     "description": "Message displayed when there is no data available"
   },
-
   "accountInfo": "معلومات الحساب",
   "@accountInfo": {
     "description": "Title for account information section"
   },
-
   "edit": "تعديل",
   "@edit": {
     "description": "Button text to edit content"
   },
-
   "usernameAr": "إسم المستخدم بالعربية",
   "@usernameAr": {
     "description": "Label for username in Arabic"
   },
-
   "usernameArHint": "محمد عصام المليجي",
   "@usernameArHint": {
     "description": "Hint/placeholder text for Arabic username field"
   },
-
   "usernameEn": "إسم المستخدم بالإنجليزية",
   "@usernameEn": {
     "description": "Label for username in English"
   },
-
   "logout": "تسجيل خروج",
   "@logout": {
     "description": "Button text to logout"
   },
-
   "logoutConfirmation": "هل انت متاكد من تسجيل الخروج",
   "@logoutConfirmation": {
     "description": "Confirmation dialog message asking if user wants to logout"
   },
-
   "yes": "نعم",
   "@yes": {
     "description": "Affirmative response (Yes)"
   },
-
   "no": "لا",
   "@no": {
     "description": "Negative response (No)"
   },
-
   "noMessagesWithClients": "لا توجد رسائل مع العملاء",
   "@noMessagesWithClients": {
     "description": "Message displayed when there are no messages with clients"
   },
-
   "startConversationWithClients": "ابدأ محادثة مع العملاء لمتابعة استفساراتهم",
   "@startConversationWithClients": {
     "description": "Instructional text encouraging user to start conversations with clients"
   },
-
   "studentPreferences": "تفضيلات الطلاب",
   "@studentPreferences": {
     "description": "Title for student preferences section"
   },
-
   "name": "الاسم",
   "@name": {
     "description": "Label for name field"
   },
-
   "phone": "رقم الهاتف",
   "@phone": {
     "description": "Label for phone number field"
+  },
+  "pending": "قيد الانتظار",
+  "@pending": {
+    "description": "تُعرض عندما لا تكون المحاضرة قد بدأت بعد."
+  },
+  "started": "بدأت",
+  "@started": {
+    "description": "تُعرض عندما تكون المحاضرة جارية حاليًا."
+  },
+  "ended": "انتهت",
+  "@ended": {
+    "description": "تُعرض عندما تنتهي المحاضرة ولكن لم تُغلق بعد."
+  },
+  "finished": "مكتملة",
+  "@finished": {
+    "description": "تُعرض عندما تكون المحاضرة قد اكتملت تمامًا."
+  },
+  "missed": "فاتت",
+  "@missed": {
+    "description": "تُعرض عندما يفوت المستخدم حضور المحاضرة."
+  },
+  "canceled": "أُلغيت",
+  "@canceled": {
+    "description": "تُعرض عندما تُلغى المحاضرة."
   }
 }

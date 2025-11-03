@@ -128,7 +128,7 @@ Widget lectureStates(String state, {String? label}) {
       );
     case "finished":
       return TextedContainer(
-        text: LectureStatesEnum.finished.title,
+        text: LectureStatesEnum.finished.localizedTitle(),
         height: 28.h,
         width: 83.w,
         fontSize: 12,
@@ -138,7 +138,7 @@ Widget lectureStates(String state, {String? label}) {
       );
     case "missed":
       return TextedContainer(
-        text: LectureStatesEnum.missed.title,
+        text: LectureStatesEnum.missed.localizedTitle(),
         height: 28.h,
         width: 83.w,
         fontSize: 12,
@@ -148,7 +148,7 @@ Widget lectureStates(String state, {String? label}) {
       );
     case "canceled":
       return TextedContainer(
-        text: LectureStatesEnum.canceled.title,
+        text: LectureStatesEnum.canceled.localizedTitle(),
         height: 28.h,
         width: 122.w,
         fontSize: 12,

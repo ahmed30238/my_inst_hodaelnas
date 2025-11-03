@@ -1367,7 +1367,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       path: EndPoints.getSessionDetails(sessionId: sessionId),
     );
     if (response?.statusCode == 200) {
-      log("${response?.data}");
+      log("yyy ${response?.data}");
       return GetSessionDetailsModel.fromJson(response?.data);
     } else {
       throw ServerException(
