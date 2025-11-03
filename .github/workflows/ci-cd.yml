@@ -6,14 +6,19 @@ on:
       - main
     tags:
       - 'v*'
+    paths-ignore:
+      - '**.md'
 
 jobs:
   patch:
-    if: github.ref == 'refs/heads/main'
+    if: startsWith(github.ref, 'refs/heads/main')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Clean project
+        run: flutter clean
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -25,6 +30,12 @@ jobs:
         with:
           distribution: 'zulu'
           java-version: '17'
+
+      - name: Cache Flutter packages
+        uses: actions/cache@v3
+        with:
+          path: ~/.pub-cache
+          key: ${{ runner.os }}-pub-${{ hashFiles('pubspec.yaml') }}
 
       - name: Decode Keystore
         env:
@@ -51,11 +62,14 @@ jobs:
           SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/heads/main')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Clean project
+        run: flutter clean
 
       - name: Setup Java
         uses: actions/setup-java@v3
@@ -67,6 +81,12 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+
+      - name: Cache Flutter packages
+        uses: actions/cache@v3
+        with:
+          path: ~/.pub-cache
+          key: ${{ runner.os }}-pub-${{ hashFiles('pubspec.yaml') }}
 
       - name: Decode Keystore
         env:
@@ -83,6 +103,9 @@ jobs:
 
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Build release AAB
+        run: flutter build appbundle --release
 
       - name: Setup Shorebird
         uses: shorebirdtech/setup-shorebird@v1
