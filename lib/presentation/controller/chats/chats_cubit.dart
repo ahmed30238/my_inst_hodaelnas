@@ -319,7 +319,7 @@ class ChatsCubit extends Cubit<ChatsState> {
     } else if (currentRecordPath.isNotEmpty) {
       messageType = "voice_message";
     }
-    if (loginData?.id.toString() == currentStudent?.id) {
+    if (loginData?.id.toString() == currentStudent?.id.toString()) {
       log("same id");
       return;
     }

@@ -67,7 +67,7 @@ class ChartExplanationRow extends StatelessWidget {
               fontSize: 12,
               color: MainColors.onSurfaceSecondary,
             ),
-            
+
             text2: numberTitle,
           ),
           SizedBox(

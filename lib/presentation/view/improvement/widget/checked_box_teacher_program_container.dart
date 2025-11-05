@@ -8,10 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CheckedBoxTeacherProgramContainer extends StatelessWidget {
   final int index;
-  const CheckedBoxTeacherProgramContainer({
-    super.key,
-    required this.index,
-  });
+  const CheckedBoxTeacherProgramContainer({super.key, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -29,10 +26,7 @@ class CheckedBoxTeacherProgramContainer extends StatelessWidget {
           },
         ),
         2.pw,
-        TeacherProgramContainer(
-          index: index,
-          onTap: () {},
-        ),
+        TeacherProgramContainer(index: index, onTap: () {}),
       ],
     );
   }

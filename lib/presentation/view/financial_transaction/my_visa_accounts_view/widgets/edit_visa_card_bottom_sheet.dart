@@ -37,18 +37,18 @@ class EditVisaCardBottomSheet extends StatelessWidget {
                   onTap: cubit.deleteAssignedPaymentMethodLoader
                       ? null
                       : () {
-                    cubit
-                        .deleteAssigedPaymentMethod(
-                      paymentMethodIdDelete,
-                      context,
-                    )
-                        .then((value) {
-                      if (!context.mounted) {
-                        return;
-                      }
-                      back(context);
-                    });
-                  },
+                          cubit
+                              .deleteAssigedPaymentMethod(
+                                paymentMethodIdDelete,
+                                context,
+                              )
+                              .then((value) {
+                                if (!context.mounted) {
+                                  return;
+                                }
+                                back(context);
+                              });
+                        },
                   child: SizedBox(
                     height: 48.h,
                     child: Row(
@@ -91,18 +91,18 @@ class EditVisaCardBottomSheet extends StatelessWidget {
                   onTap: cubit.assignFavouritePaymentMethodLoader
                       ? null
                       : () {
-                    cubit
-                        .assignFavouritePaymentMethod(
-                      paymentMethodIdFav,
-                      context,
-                    )
-                        .then((value) {
-                      if (!context.mounted) {
-                        return;
-                      }
-                      back(context);
-                    });
-                  },
+                          cubit
+                              .assignFavouritePaymentMethod(
+                                paymentMethodIdFav,
+                                context,
+                              )
+                              .then((value) {
+                                if (!context.mounted) {
+                                  return;
+                                }
+                                back(context);
+                              });
+                        },
                   child: SizedBox(
                     height: 48.h,
                     child: Row(

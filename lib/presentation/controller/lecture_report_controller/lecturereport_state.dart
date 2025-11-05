@@ -63,13 +63,16 @@ class GetRateOptionsLoadingState extends LecturereportState {}
 class UpdateOptionsValueState extends LecturereportState {}
 
 class AllSessionDataSubmittedSuccessState extends LecturereportState {}
+
 class GetRateOptionsSuccessState extends LecturereportState {}
 
 class GetRateOptionsErrorState extends LecturereportState {
   final String errorMessage;
 
   GetRateOptionsErrorState({required this.errorMessage});
-}class SessionDataSubmissionErrorState extends LecturereportState {
+}
+
+class SessionDataSubmissionErrorState extends LecturereportState {
   final String errorMessage;
 
   SessionDataSubmissionErrorState({required this.errorMessage});

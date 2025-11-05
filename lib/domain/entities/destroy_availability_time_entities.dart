@@ -8,9 +8,5 @@ class DestroyAvailabilityTimeEntities {
   @JsonKey(name: "message")
   String? message;
 
-  DestroyAvailabilityTimeEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  DestroyAvailabilityTimeEntities({this.data, this.status, this.message});
 }

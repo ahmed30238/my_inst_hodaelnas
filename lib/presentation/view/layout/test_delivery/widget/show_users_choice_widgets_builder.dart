@@ -12,77 +12,72 @@ class ChoiceWidgetsBuilder {
     bool isTrueFalse = false,
     GetQuizUsersAnswersAnswerModel? studentAnswer,
   }) {
-    return List.generate(
-      options.length,
-      (index) {
-        final option = options[index];
-        final isCorrectAnswer = option.optionStatus == "correct";
-        final isStudentChoice = studentAnswer?.questionOptionId == option.id.toString();
-        final symbol = answersSymbols[index];
+    return List.generate(options.length, (index) {
+      final option = options[index];
+      final isCorrectAnswer = option.optionStatus == "correct";
+      final isStudentChoice =
+          studentAnswer?.questionOptionId == option.id.toString();
+      final symbol = answersSymbols[index];
 
-        // تحديد لون وحالة الخيار
-        Color optionColor = Colors.grey.shade400;
-        Color backgroundColor = Colors.transparent;
-        bool showBorder = false;
-        IconData? statusIcon;
-        
-        if (isStudentChoice && isCorrectAnswer) {
-          // إجابة الطالب صحيحة
-          optionColor = MainColors.success;
-          backgroundColor = MainColors.success.withValues(alpha: 0.1);
-          showBorder = true;
-          statusIcon = Icons.check_circle;
-        } else if (isStudentChoice && !isCorrectAnswer) {
-          // إجابة الطالب خاطئة
-          optionColor = MainColors.error;
-          backgroundColor = MainColors.error.withValues(alpha: 0.1);
-          showBorder = true;
-          statusIcon = Icons.cancel;
-        } else if (!isStudentChoice && isCorrectAnswer) {
-          // الإجابة الصحيحة (لم يختارها الطالب)
-          optionColor = MainColors.success;
-          backgroundColor = MainColors.success.withValues(alpha: 0.05);
-          statusIcon = Icons.check_circle_outline;
-        }
+      // تحديد لون وحالة الخيار
+      Color optionColor = Colors.grey.shade400;
+      Color backgroundColor = Colors.transparent;
+      bool showBorder = false;
+      IconData? statusIcon;
 
-        return Padding(
-          padding: EdgeInsets.symmetric(
-            vertical: isTrueFalse ? 6.h : 8.h,
+      if (isStudentChoice && isCorrectAnswer) {
+        // إجابة الطالب صحيحة
+        optionColor = MainColors.success;
+        backgroundColor = MainColors.success.withValues(alpha: 0.1);
+        showBorder = true;
+        statusIcon = Icons.check_circle;
+      } else if (isStudentChoice && !isCorrectAnswer) {
+        // إجابة الطالب خاطئة
+        optionColor = MainColors.error;
+        backgroundColor = MainColors.error.withValues(alpha: 0.1);
+        showBorder = true;
+        statusIcon = Icons.cancel;
+      } else if (!isStudentChoice && isCorrectAnswer) {
+        // الإجابة الصحيحة (لم يختارها الطالب)
+        optionColor = MainColors.success;
+        backgroundColor = MainColors.success.withValues(alpha: 0.05);
+        statusIcon = Icons.check_circle_outline;
+      }
+
+      return Padding(
+        padding: EdgeInsets.symmetric(vertical: isTrueFalse ? 6.h : 8.h),
+        child: Container(
+          decoration: BoxDecoration(
+            border: showBorder
+                ? Border.all(color: optionColor, width: 2.w)
+                : (isCorrectAnswer
+                      ? Border.all(color: optionColor, width: 1.w)
+                      : null),
+            borderRadius: BorderRadius.circular(12.r),
+            color: backgroundColor,
           ),
-          child: Container(
-            decoration: BoxDecoration(
-              border: showBorder ? Border.all(color: optionColor, width: 2.w) :
-                     (isCorrectAnswer ? Border.all(color: optionColor, width: 1.w) : null),
-              borderRadius: BorderRadius.circular(12.r),
-              color: backgroundColor,
-            ),
-            child: Padding(
-              padding: EdgeInsets.all(showBorder ? 8.w : 4.w),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: MultipleChoiceWidget(
-                      width: 250.w,
-                      enabled: false,
-                      isSelected: isCorrectAnswer || isStudentChoice,
-                      controller: TextEditingController(text: option.title ?? ""),
-                      symbol: symbol,
-                    ),
+          child: Padding(
+            padding: EdgeInsets.all(showBorder ? 8.w : 4.w),
+            child: Row(
+              children: [
+                Expanded(
+                  child: MultipleChoiceWidget(
+                    width: 250.w,
+                    enabled: false,
+                    isSelected: isCorrectAnswer || isStudentChoice,
+                    controller: TextEditingController(text: option.title ?? ""),
+                    symbol: symbol,
                   ),
-                  if (statusIcon != null) ...[
-                    8.pw,
-                    Icon(
-                      statusIcon,
-                      color: optionColor,
-                      size: 20.sp,
-                    ),
-                  ],
+                ),
+                if (statusIcon != null) ...[
+                  8.pw,
+                  Icon(statusIcon, color: optionColor, size: 20.sp),
                 ],
-              ),
+              ],
             ),
           ),
-        );
-      },
-    );
+        ),
+      );
+    });
   }
 }

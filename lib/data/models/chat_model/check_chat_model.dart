@@ -1,6 +1,8 @@
 import 'package:eazifly/domain/entities/check_chat_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../../domain/entities/general_entities/taps_entities/session_item_entity.dart';
+
 part 'check_chat_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)

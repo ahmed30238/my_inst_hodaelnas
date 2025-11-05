@@ -14,7 +14,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PublishTest extends StatefulWidget {
-
   const PublishTest({super.key});
 
   @override
@@ -56,17 +55,16 @@ class _PublishTestState extends State<PublishTest> {
               16.ph,
               BlocBuilder(
                 bloc: cubit,
-                builder: (context, state) =>
-                    ChooseAllCheckBox(
-                      onChanged: (p0) {
-                        cubit.changeAllCheckedValue();
-                        cubit.checked = List.generate(
-                          cubit.checked.length,
-                              (index) => cubit.isAllChecked,
-                        );
-                      },
-                      value: cubit.isAllChecked,
-                    ),
+                builder: (context, state) => ChooseAllCheckBox(
+                  onChanged: (p0) {
+                    cubit.changeAllCheckedValue();
+                    cubit.checked = List.generate(
+                      cubit.checked.length,
+                      (index) => cubit.isAllChecked,
+                    );
+                  },
+                  value: cubit.isAllChecked,
+                ),
               ),
               8.ph,
               BlocBuilder<CreateNewTestCubit, CreateNewTestState>(
@@ -84,7 +82,7 @@ class _PublishTestState extends State<PublishTest> {
                   if (cubit.checked.length != studentList.length) {
                     cubit.checked = List.generate(
                       studentList.length,
-                          (_) => false,
+                      (_) => false,
                     );
                   }
 
@@ -95,13 +93,13 @@ class _PublishTestState extends State<PublishTest> {
                     itemBuilder: (context, index) {
                       var student = studentList[index];
                       return CheckedBoxListTileItem(
-                        age: student.age ?? "",
+                        age: "${student.age}",
                         name: "${student.firstName} ${student.lastName}",
                         image: student.image ?? "",
                         areaHeight: 59.h,
                         vPadding: 0,
                         hPadding: 8.pw,
-                        subTitle: Text(student.age ?? ""),
+                        subTitle: Text("${student.age}"),
                         imageheight: 40.h,
                         imageWidth: 40.w,
                         radius: 16.r,

@@ -4,11 +4,9 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 class LowerSideVisaCardWidget extends StatelessWidget {
-  const LowerSideVisaCardWidget({
-    super.key,
-    required this.white,
-  });
+  const LowerSideVisaCardWidget({super.key, required this.white});
 
   final Color white;
 
@@ -18,13 +16,9 @@ class LowerSideVisaCardWidget extends StatelessWidget {
       height: 39.h,
       child: Row(
         children: [
-          SvgPicture.asset(
-            MyImages.connectionIcon,
-          ),
+          SvgPicture.asset(MyImages.connectionIcon),
           14.pw,
-          SvgPicture.asset(
-            MyImages.chip,
-          ),
+          SvgPicture.asset(MyImages.chip),
           const Spacer(),
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
@@ -36,9 +30,7 @@ class LowerSideVisaCardWidget extends StatelessWidget {
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
                     color: white,
-                  ).copyWith(
-                    fontFamily: "SF Pro Display",
-                  ),
+                  ).copyWith(fontFamily: "SF Pro Display"),
                 ),
               ),
               8.ph,
@@ -46,17 +38,18 @@ class LowerSideVisaCardWidget extends StatelessWidget {
                 height: 17.h,
                 child: Text(
                   "1234093373033839",
-                  style: MainTextStyle.regularTextStyle(
-                    fontSize: 14.3,
-                    color: white,
-                  ).copyWith(
-                    fontFamily: "SF Pro Display",
-                    locale: const Locale("en"),
-                  ),
+                  style:
+                      MainTextStyle.regularTextStyle(
+                        fontSize: 14.3,
+                        color: white,
+                      ).copyWith(
+                        fontFamily: "SF Pro Display",
+                        locale: const Locale("en"),
+                      ),
                 ),
               ),
             ],
-          )
+          ),
         ],
       ),
     );

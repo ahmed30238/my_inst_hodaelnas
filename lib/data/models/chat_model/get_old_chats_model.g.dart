@@ -8,19 +8,19 @@ part of 'get_old_chats_model.dart';
 
 GetOldChatsModel _$GetOldChatsModelFromJson(Map<String, dynamic> json) =>
     GetOldChatsModel()
+      ..status = (json['status'] as num?)?.toInt()
+      ..message = json['message'] as String?
       ..data = (json['data'] as List<dynamic>?)
           ?.map(
             (e) => GetOldChatsDatumModel.fromJson(e as Map<String, dynamic>),
           )
-          .toList()
-      ..status = (json['status'] as num?)?.toInt()
-      ..message = json['message'] as String?;
+          .toList();
 
 Map<String, dynamic> _$GetOldChatsModelToJson(GetOldChatsModel instance) =>
     <String, dynamic>{
-      'data': instance.data?.map((e) => e.toJson()).toList(),
       'status': instance.status,
       'message': instance.message,
+      'data': instance.data?.map((e) => e.toJson()).toList(),
     };
 
 GetOldChatsDatumModel _$GetOldChatsDatumModelFromJson(
@@ -99,7 +99,7 @@ GetOldChatsParticipantModel _$GetOldChatsParticipantModelFromJson(
   Map<String, dynamic> json,
 ) => GetOldChatsParticipantModel()
   ..type = json['type'] as String?
-  ..id = json['id'] as String?
+  ..id = customInt(json['id'])
   ..name = json['name'] as String?
   ..image = json['image'] as String?;
 
@@ -116,9 +116,9 @@ GetOldChatsParticipantElementModel _$GetOldChatsParticipantElementModelFromJson(
   Map<String, dynamic> json,
 ) => GetOldChatsParticipantElementModel()
   ..id = (json['id'] as num?)?.toInt()
-  ..chatId = json['chat_id'] as String?
+  ..chatId = customInt(json['chat_id'])
   ..participantType = json['participant_type'] as String?
-  ..participantId = json['participant_id'] as String?
+  ..participantId = customInt(json['participant_id'])
   ..participant = json['participant'] == null
       ? null
       : GetOldChatsSenderModel.fromJson(

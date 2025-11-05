@@ -19,7 +19,6 @@ List<AppBarModel> appBarModel(BuildContext context) {
   ];
 }
 
-
 List<String> layoutAppbarActionIcons = [
   "notUsed",
   "notUsed",

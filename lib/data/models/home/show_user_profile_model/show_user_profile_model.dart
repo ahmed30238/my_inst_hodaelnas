@@ -1,6 +1,8 @@
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../../../domain/entities/general_entities/taps_entities/session_item_entity.dart';
+
 part 'show_user_profile_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)

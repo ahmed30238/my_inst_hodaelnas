@@ -10,7 +10,7 @@ class ScheduleDayItem extends StatelessWidget {
   final bool? noDates;
   final int dayIndex;
   final List<Widget> availableDates;
-  
+
   const ScheduleDayItem({
     super.key,
     required this.dayText,

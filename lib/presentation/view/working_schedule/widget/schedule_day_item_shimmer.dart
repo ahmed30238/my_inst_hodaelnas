@@ -5,9 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ScheduleDayItemShimmer extends StatelessWidget {
-  const ScheduleDayItemShimmer({
-    super.key,
-  });
+  const ScheduleDayItemShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -27,10 +25,7 @@ class ScheduleDayItemShimmer extends StatelessWidget {
           height: 50.h,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
-            children: List.generate(
-              1,
-              (index) => const ScheduleRowShimmer(),
-            ),
+            children: List.generate(1, (index) => const ScheduleRowShimmer()),
           ),
         ),
       ],

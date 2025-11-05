@@ -5,24 +5,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AccountDataAppbar extends CustomAppBar {
   final VoidCallback? onTap;
-  AccountDataAppbar({
-    super.key,
-    this.onTap,
-  }) : super(
-          onLeadinTap: onTap,
-          mainTitle: "معلومات الحساب",
-          leadingText: "الاعدادات",
-          isCenterTitle: true,
-          customAction: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: const AppbarIconWidget(
-                iconWidget: Icon(
-                  Icons.edit,
-                ),
-              ),
-            )
-          ],
-          leadingIcon: Icons.arrow_back_ios,
-        );
+  AccountDataAppbar({super.key, this.onTap})
+    : super(
+        onLeadinTap: onTap,
+        mainTitle: "معلومات الحساب",
+        leadingText: "الاعدادات",
+        isCenterTitle: true,
+        customAction: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: const AppbarIconWidget(iconWidget: Icon(Icons.edit)),
+          ),
+        ],
+        leadingIcon: Icons.arrow_back_ios,
+      );
 }

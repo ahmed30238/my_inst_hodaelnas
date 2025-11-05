@@ -9,11 +9,7 @@ class GetQuizUsersAnswersEntity {
   @JsonKey(name: "message")
   String? message;
 
-  GetQuizUsersAnswersEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetQuizUsersAnswersEntity({this.data, this.status, this.message});
 }
 
 class GetQuizUsersAnswersDatumEntity {
@@ -105,11 +101,7 @@ class GetQuizUsersAnswersOptionEntity {
   @JsonKey(name: "option_status")
   String? optionStatus;
 
-  GetQuizUsersAnswersOptionEntity({
-    this.id,
-    this.title,
-    this.optionStatus,
-  });
+  GetQuizUsersAnswersOptionEntity({this.id, this.title, this.optionStatus});
 }
 
 class GetQuizUsersAnswersUserEntity {
@@ -120,9 +112,5 @@ class GetQuizUsersAnswersUserEntity {
   @JsonKey(name: "image")
   String? image;
 
-  GetQuizUsersAnswersUserEntity({
-    this.userId,
-    this.name,
-    this.image,
-  });
+  GetQuizUsersAnswersUserEntity({this.userId, this.name, this.image});
 }

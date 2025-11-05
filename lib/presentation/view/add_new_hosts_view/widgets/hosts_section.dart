@@ -10,11 +10,7 @@ class HostsSection extends StatelessWidget {
   final HostsCubit cubit;
   final HostsState state;
 
-  const HostsSection({
-    super.key,
-    required this.cubit,
-    required this.state,
-  });
+  const HostsSection({super.key, required this.cubit, required this.state});
 
   @override
   Widget build(BuildContext context) {

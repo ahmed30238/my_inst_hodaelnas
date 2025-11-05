@@ -219,7 +219,9 @@ class FinancialTransactionsCubit extends Cubit<FinancialTransactionsState> {
                     ?.columns
                     ?.first ??
                 "",
-            name: addNewCardFields.isNotEmpty ? addNewCardFields.first.text : "",
+            name: addNewCardFields.isNotEmpty
+                ? addNewCardFields.first.text
+                : "",
             password: addNewCardFields.length > 1
                 ? addNewCardFields[1].text
                 : "",

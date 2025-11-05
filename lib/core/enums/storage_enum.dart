@@ -1,4 +1,1 @@
-enum StorageEnum {
-  loginModel,
-  fcmToken
-}
+enum StorageEnum { loginModel, fcmToken }

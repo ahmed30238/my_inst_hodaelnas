@@ -1,6 +1,8 @@
 import 'package:eazifly/data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import 'general_entities/taps_entities/session_item_entity.dart';
+
 class ShowUserProfileEntities {
   @JsonKey(name: "data")
   UserProfileDataModel? data;
@@ -8,11 +10,7 @@ class ShowUserProfileEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  ShowUserProfileEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  ShowUserProfileEntities({this.data, this.status, this.message});
 }
 
 class UserProfileDataEntities {
@@ -22,11 +20,7 @@ class UserProfileDataEntities {
   List<ShowUserProfileUserReportModel>? userReports;
   @JsonKey(name: "renew_date")
   DateTime? renewDate;
-  UserProfileDataEntities({
-    this.user,
-    this.renewDate,
-    this.userReports,
-  });
+  UserProfileDataEntities({this.user, this.renewDate, this.userReports});
 }
 
 class UserEntities {
@@ -49,19 +43,19 @@ class UserEntities {
   @JsonKey(name: "gender")
   String? gender;
   @JsonKey(name: "parent_name")
-  dynamic parentName;
+  String? parentName;
   @JsonKey(name: "user_coupon")
   String? userCoupon;
-  @JsonKey(name: "bonus")
-  String? bonus;
-  @JsonKey(name: "age")
-  String? age;
+  @JsonKey(name: "bonus", fromJson: customInt)
+  int? bonus;
+  @JsonKey(name: "age", fromJson: customInt)
+  int? age;
   @JsonKey(name: "feedback")
   List<FeedbackModel>? feedback;
   @JsonKey(name: "token")
-  dynamic token;
+  String? token;
   @JsonKey(name: "fcm_token")
-  dynamic fcmToken;
+  String? fcmToken;
 
   UserEntities({
     this.id,
@@ -93,7 +87,7 @@ class FeedbackEntities {
   @JsonKey(name: "feedback")
   String? feedback;
   @JsonKey(name: "date")
-  dynamic date;
+  DateTime? date;
   @JsonKey(name: "is_read")
   bool? isRead;
   FeedbackEntities({

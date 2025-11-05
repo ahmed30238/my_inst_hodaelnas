@@ -23,5 +23,3 @@ class GetProgramUsersProgramEntities {
 
   GetProgramUsersProgramEntities({this.title, this.image});
 }
-
-

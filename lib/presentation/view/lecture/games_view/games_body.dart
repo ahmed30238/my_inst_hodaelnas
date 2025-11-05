@@ -11,12 +11,12 @@ import '../../../../data/models/games/get_games_model.dart';
 class GamesBody extends StatelessWidget {
   final GetGamesEntity? getGamesEntity;
   final ScrollController scrollController;
-  final List<GamesModel> availableCategories; // ✅ Changed from List<String>
-  final GamesModel? selectedCategory; // ✅ Changed from String?
-  final Function(GamesModel?) onCategorySelected; // ✅ Changed parameter type
+  final List<GamesModel> availableCategories;
+  final GamesModel? selectedCategory;
+  final Function(GamesModel?) onCategorySelected;
   final Function() onClearFilter;
   final List<GamesDatumModel> filteredGames;
-  final bool isLoadingMore; // ✅ Added for loading more indicator
+  final bool isLoadingMore;
 
   const GamesBody({
     super.key,
@@ -40,25 +40,25 @@ class GamesBody extends StatelessWidget {
           child: filteredGames.isEmpty
               ? _buildEmptyState()
               : ListView.builder(
-            controller: scrollController,
-            physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            itemCount: filteredGames.length + (isLoadingMore ? 1 : 0),
-            itemBuilder: (context, index) {
-              // Loading indicator at the end
-              if (index == filteredGames.length) {
-                return _buildLoadingMoreIndicator();
-              }
+                  controller: scrollController,
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  itemCount: filteredGames.length + (isLoadingMore ? 1 : 0),
+                  itemBuilder: (context, index) {
+                    // Loading indicator at the end
+                    if (index == filteredGames.length) {
+                      return _buildLoadingMoreIndicator();
+                    }
 
-              final item = filteredGames[index];
-              return Padding(
-                padding: EdgeInsets.only(
-                  bottom: index == filteredGames.length - 1 ? 0 : 20.h,
+                    final item = filteredGames[index];
+                    return Padding(
+                      padding: EdgeInsets.only(
+                        bottom: index == filteredGames.length - 1 ? 0 : 20.h,
+                      ),
+                      child: _buildGameCard(item),
+                    );
+                  },
                 ),
-                child: _buildGameCard(item),
-              );
-            },
-          ),
         ),
       ],
     );
@@ -80,11 +80,8 @@ class GamesBody extends StatelessWidget {
           ),
           10.pw,
 
-          // Categories Chips
           ...availableCategories.map((category) {
-            // Calculate games count for this category
             int gamesCount = _getCategoryGamesCount(category);
-
             return Padding(
               padding: EdgeInsets.only(left: 10.w),
               child: _buildFilterChip(
@@ -127,12 +124,12 @@ class GamesBody extends StatelessWidget {
           ),
           boxShadow: isSelected
               ? [
-            BoxShadow(
-              color: MainColors.primary.withValues(alpha: 0.3),
-              blurRadius: 8.r,
-              offset: Offset(0, 4.h),
-            ),
-          ]
+                  BoxShadow(
+                    color: MainColors.primary.withValues(alpha: 0.3),
+                    blurRadius: 8.r,
+                    offset: Offset(0, 4.h),
+                  ),
+                ]
               : null,
         ),
         child: Center(
@@ -222,16 +219,12 @@ class GamesBody extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.games_outlined,
-            size: 80.r,
-            color: MainColors.inputFill,
-          ),
+          Icon(Icons.games_outlined, size: 80.r, color: MainColors.inputFill),
           20.ph,
           Text(
             selectedCategory == null
-                ? 'لا توجد ألعاب متاحة'
-                : 'لا توجد ألعاب في هذا التصنيف',
+                ? 'لا توجد انشطة متاحة'
+                : 'لا توجد انشطة في هذا التصنيف',
             style: MainTextStyle.mediumTextStyle(
               fontSize: 18,
               color: MainColors.onSecondary.withValues(alpha: 0.6),
@@ -240,7 +233,7 @@ class GamesBody extends StatelessWidget {
           10.ph,
           Text(
             selectedCategory == null
-                ? 'لم يتم إضافة أي ألعاب بعد'
+                ? 'لم يتم إضافة أي انشطة بعد'
                 : 'جرب اختيار تصنيف آخر',
             style: MainTextStyle.regularTextStyle(
               fontSize: 14,
@@ -252,14 +245,11 @@ class GamesBody extends StatelessWidget {
             ElevatedButton.icon(
               onPressed: onClearFilter,
               icon: Icon(Icons.clear_all, size: 18.r),
-              label: Text('عرض كل الألعاب'),
+              label: Text('عرض كل الانشطة'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: MainColors.primary,
                 foregroundColor: Colors.white,
-                padding: EdgeInsets.symmetric(
-                  horizontal: 24.w,
-                  vertical: 12.h,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(25.r),
                 ),

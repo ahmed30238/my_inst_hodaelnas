@@ -2,8 +2,7 @@ import 'package:eazifly/data/models/home/edit/quizzes/get_home_quizzes.dart';
 import 'package:eazifly/domain/entities/base_entity/paginated_response_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-
-class GetHomeQuizzesEntities  extends PaginatedResponseEntity {
+class GetHomeQuizzesEntities extends PaginatedResponseEntity {
   @JsonKey(name: "data")
   List<GetHomeQuizzesDatumModel>? data;
   GetHomeQuizzesEntities({

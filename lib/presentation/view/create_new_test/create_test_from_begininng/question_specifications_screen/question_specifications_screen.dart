@@ -42,15 +42,18 @@ class QuestionSpecificationsScreen extends StatelessWidget {
                     QuestionSpecificationSelectionContainer(
                       areaHeight: 310.h,
                       titleWidth: 185.w,
-                      label: List.generate(QuestionDifficulityEnum.values.length,
-                              (index) {
-                            final element = QuestionDifficulityEnum.values[index];
-                            return ChooseLabelContainer(
-                              onTap: () => cubit.changeDifficultyRate(element),
-                              isSelected: element == cubit.questionDifficulityEnum,
-                              label: element.title,
-                            );
-                          }).toList(),
+                      label: List.generate(
+                        QuestionDifficulityEnum.values.length,
+                        (index) {
+                          final element = QuestionDifficulityEnum.values[index];
+                          return ChooseLabelContainer(
+                            onTap: () => cubit.changeDifficultyRate(element),
+                            isSelected:
+                                element == cubit.questionDifficulityEnum,
+                            label: element.title,
+                          );
+                        },
+                      ).toList(),
                       title: "أختر درجة صعوبة السؤال",
                     ),
                     // إضافة مساحة إضافية للتأكد من عدم تداخل المحتوى مع الزر

@@ -42,8 +42,5 @@ class InstructorAvailabilityDayEntities {
   String? startTime;
   @JsonKey(name: "end_time")
   String? endTime;
-  InstructorAvailabilityDayEntities({
-    this.startTime,
-    this.endTime,
-  });
+  InstructorAvailabilityDayEntities({this.startTime, this.endTime});
 }

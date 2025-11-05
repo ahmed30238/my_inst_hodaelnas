@@ -47,12 +47,14 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
             final isSelected =
                 index == cubit.trueFalseOptionsIndex[questionIndex];
             return InkWell(
-              onTap: () => cubit.changeTrueFalseQuestionIndex(index,
-                  qIndex: questionIndex),
+              onTap: () => cubit.changeTrueFalseQuestionIndex(
+                index,
+                qIndex: questionIndex,
+              ),
               child: MultipleChoiceWidget(
                 validator: (v) => v?.isEmpty ?? true ? "مطلوب" : null,
-                controller: cubit.trueFalseOptionsControllers[questionIndex]
-                    [index],
+                controller:
+                    cubit.trueFalseOptionsControllers[questionIndex][index],
                 symbol: answersSymbols[index],
                 isSelected: isSelected,
               ),
@@ -72,13 +74,15 @@ class QuestionAnswerDependingOnQuestionType extends StatelessWidget {
                 bool isSelcted =
                     index == cubit.multiOptionsIndex[questionIndex];
                 return GestureDetector(
-                  onTap: () => cubit.changeMultiOptionIndex(index,
-                      qIndex: questionIndex),
+                  onTap: () => cubit.changeMultiOptionIndex(
+                    index,
+                    qIndex: questionIndex,
+                  ),
                   child: MultipleChoiceWidget(
                     enabled: true,
                     validator: customValidation,
-                    controller: cubit.multipleChoicesControllers[questionIndex]
-                        [index],
+                    controller:
+                        cubit.multipleChoicesControllers[questionIndex][index],
                     symbol: answersSymbols[index],
                     isSelected: isSelcted,
                   ),

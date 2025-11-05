@@ -58,8 +58,8 @@ class SendMessagesErrorState extends ChatsState {
   SendMessagesErrorState({required this.errorMessage});
 }
 
-
 class GetOldChatsSuccessState extends ChatsState {}
+
 class ShowCheckChatLoader extends ChatsState {}
 
 class GetOldChatsLoadingState extends ChatsState {}

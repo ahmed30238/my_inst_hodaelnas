@@ -7,10 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TestAndDeliveryTabBar extends StatelessWidget {
-  const TestAndDeliveryTabBar({
-    super.key,
-    required this.cubit,
-  });
+  const TestAndDeliveryTabBar({super.key, required this.cubit});
 
   final TestsAndDeliveryCubit cubit;
 
@@ -20,10 +17,7 @@ class TestAndDeliveryTabBar extends StatelessWidget {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 16.w),
       clipBehavior: Clip.antiAliasWithSaveLayer,
-      decoration: BoxDecoration(
-        color: MainColors.surface,
-        borderRadius: 25.cr,
-      ),
+      decoration: BoxDecoration(color: MainColors.surface, borderRadius: 25.cr),
       height: 44.h,
       width: 343.w,
       child: TabBar(

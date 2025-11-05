@@ -44,7 +44,7 @@ class SplashScreenState extends State<SplashScreen>
         Navigator.pushNamedAndRemoveUntil(
           context,
           RoutePaths.loginPath,
-              (route) => false,
+          (route) => false,
         );
       } else {
         Navigator.pushReplacementNamed(context, RoutePaths.layoutPath);

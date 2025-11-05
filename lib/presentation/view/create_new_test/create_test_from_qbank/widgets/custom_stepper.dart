@@ -21,26 +21,24 @@ class CustomStepper extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: rowAlignment ?? MainAxisAlignment.spaceEvenly,
-      children: List.generate(
-        stepperBars,
-        (index) {
-          log("${(stepperBars / 2).floor()}");
-          return Container(
-            margin: EdgeInsets.symmetric(
-                horizontal: index == (stepperBars / 2).floor()
-                    ? centerItemPadding ?? 0
-                    : 0),
-            width: 80.w,
-            height: 4.h,
-            decoration: BoxDecoration(
-              color: stepperIndex >= index
-                  ? MainColors.onSecondary
-                  : MainColors.surfaceVariant,
-              borderRadius: BorderRadius.circular(4.r),
-            ),
-          );
-        },
-      ),
+      children: List.generate(stepperBars, (index) {
+        log("${(stepperBars / 2).floor()}");
+        return Container(
+          margin: EdgeInsets.symmetric(
+            horizontal: index == (stepperBars / 2).floor()
+                ? centerItemPadding ?? 0
+                : 0,
+          ),
+          width: 80.w,
+          height: 4.h,
+          decoration: BoxDecoration(
+            color: stepperIndex >= index
+                ? MainColors.onSecondary
+                : MainColors.surfaceVariant,
+            borderRadius: BorderRadius.circular(4.r),
+          ),
+        );
+      }),
     );
   }
 }

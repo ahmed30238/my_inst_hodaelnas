@@ -1,4 +1,3 @@
-
 import 'package:eazifly/domain/entities/get_report_questions_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
 

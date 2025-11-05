@@ -21,6 +21,7 @@ class GetSessionUsingProgramIdErrorState extends ProgramsState {
 }
 
 class GetSessionUsingProgramIdLoadingState extends ProgramsState {}
+
 class GetProgramQuizzesUsingProgramIdSuccessState extends ProgramsState {}
 
 class GetProgramQuizzesUsingProgramIdErrorState extends ProgramsState {
@@ -30,4 +31,5 @@ class GetProgramQuizzesUsingProgramIdErrorState extends ProgramsState {
 }
 
 class GetProgramQuizzesUsingProgramIdLoadingState extends ProgramsState {}
+
 class FetchingDataState extends ProgramsState {}

@@ -10,10 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TransactionHistoryListView extends StatelessWidget {
   final VoidCallback? onTap;
-  const TransactionHistoryListView({
-    super.key,
-    this.onTap,
-  });
+  const TransactionHistoryListView({super.key, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -29,36 +26,34 @@ class TransactionHistoryListView extends StatelessWidget {
                   itemBuilder: (context, index) {
                     return const FinancialTransactionHistoryRowWidgetShimmer();
                   },
-                  separatorBuilder: (context, index) => const SeparatedWidget(
-                    verticalPadding: 0,
-                  ),
+                  separatorBuilder: (context, index) =>
+                      const SeparatedWidget(verticalPadding: 0),
                   itemCount: 3,
                 ),
               )
             : cubit.getMyRequestsEntities!.data!.isEmpty
-                ? NoDataAnimatedImageWidget(
-                    message: "No Requests Found",
-                    height: 250.h,
-                    width: 250.w,
-                  ).center()
-                : ListView.separated(
-                    itemBuilder: (context, index) {
-                      var transactionRequest =
-                          cubit.getMyRequestsEntities?.data?[index];
-                      return FinancialTransactionHistoryRowWidget(
-                        amount: transactionRequest?.amount ?? "",
-                        onTap: onTap,
-                        state: transactionRequest?.status ?? "",
-                        day: " transactionRequest.day",
-                      );
-                    },
-                    separatorBuilder: (context, index) => const SeparatedWidget(
-                      verticalPadding: 0,
-                    ),
-                    itemCount:
-                        // 3,
-                        cubit.getMyRequestsEntities?.data?.length ?? 0,
-                  ),
+            ? NoDataAnimatedImageWidget(
+                message: "No Requests Found",
+                height: 250.h,
+                width: 250.w,
+              ).center()
+            : ListView.separated(
+                itemBuilder: (context, index) {
+                  var transactionRequest =
+                      cubit.getMyRequestsEntities?.data?[index];
+                  return FinancialTransactionHistoryRowWidget(
+                    amount: transactionRequest?.amount ?? "",
+                    onTap: onTap,
+                    state: transactionRequest?.status ?? "",
+                    day: " transactionRequest.day",
+                  );
+                },
+                separatorBuilder: (context, index) =>
+                    const SeparatedWidget(verticalPadding: 0),
+                itemCount:
+                    // 3,
+                    cubit.getMyRequestsEntities?.data?.length ?? 0,
+              ),
       ),
     );
   }

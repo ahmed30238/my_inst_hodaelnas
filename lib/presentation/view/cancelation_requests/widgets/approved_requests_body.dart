@@ -56,8 +56,9 @@ class ApprovedRequestsBody extends StatelessWidget {
                             Text(
                               "${approvedItem.reason}",
                               style: MainTextStyle.boldTextStyle(
-                                  fontSize: 12,
-                                  color: MainColors.onSurfaceSecondary),
+                                fontSize: 12,
+                                color: MainColors.onSurfaceSecondary,
+                              ),
                             ),
                           ],
                         ),
@@ -71,8 +72,9 @@ class ApprovedRequestsBody extends StatelessWidget {
                             Text(
                               "${approvedItem.session?.sessionDate.toString().substring(0, 10)} ${approvedItem.session?.sessionDate?.hour}",
                               style: MainTextStyle.boldTextStyle(
-                                  fontSize: 12,
-                                  color: MainColors.onSurfaceSecondary),
+                                fontSize: 12,
+                                color: MainColors.onSurfaceSecondary,
+                              ),
                             ),
                           ],
                         ),
@@ -86,8 +88,9 @@ class ApprovedRequestsBody extends StatelessWidget {
                             Text(
                               "${approvedItem.session?.sessionTime?.substring(0, 5)} الي ${approvedItem.session?.sessionTimeTo?.substring(0, 5)}",
                               style: MainTextStyle.boldTextStyle(
-                                  fontSize: 12,
-                                  color: MainColors.onSurfaceSecondary),
+                                fontSize: 12,
+                                color: MainColors.onSurfaceSecondary,
+                              ),
                             ),
                           ],
                         ),
@@ -101,8 +104,9 @@ class ApprovedRequestsBody extends StatelessWidget {
                             Text(
                               "${approvedItem.status}",
                               style: MainTextStyle.boldTextStyle(
-                                  fontSize: 12,
-                                  color: MainColors.onSurfaceSecondary),
+                                fontSize: 12,
+                                color: MainColors.onSurfaceSecondary,
+                              ),
                             ),
                           ],
                         ),

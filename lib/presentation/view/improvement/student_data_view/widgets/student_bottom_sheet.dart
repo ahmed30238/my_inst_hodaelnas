@@ -11,7 +11,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 Future<dynamic> studentBottomSheet(
-    BuildContext context, StudentDataCubit cubit) {
+  BuildContext context,
+  StudentDataCubit cubit,
+) {
   return showModalSheet(
     context,
     maxHeight: 524.h,
@@ -81,10 +83,7 @@ Future<dynamic> studentBottomSheet(
                 },
               ),
               Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 16.w,
-                  vertical: 24.h,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
                 child: CustomElevatedButton(
                   text: "عرض",
                   onPressed: () {},

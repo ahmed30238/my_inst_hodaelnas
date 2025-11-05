@@ -8,11 +8,7 @@ class GetProgramQuestionEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  GetProgramQuestionEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetProgramQuestionEntities({this.data, this.status, this.message});
 }
 
 class GetProgramQuestionDatumEntities {
@@ -48,9 +44,5 @@ class GetProgramQuestionOptionEntities {
   String? title;
   @JsonKey(name: "option_status")
   String? optionStatus;
-  GetProgramQuestionOptionEntities({
-    this.id,
-    this.title,
-    this.optionStatus,
-  });
+  GetProgramQuestionOptionEntities({this.id, this.title, this.optionStatus});
 }

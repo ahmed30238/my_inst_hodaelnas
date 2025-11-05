@@ -10,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
 class AddNewHost extends StatefulWidget {
   const AddNewHost({super.key});
 
@@ -22,7 +21,9 @@ class _AddNewHostState extends State<AddNewHost> {
   @override
   void initState() {
     super.initState();
+
     context.read<HostsCubit>().showAllHosts();
+    context.read<HostsCubit>().initLinkListener();
   }
 
   @override

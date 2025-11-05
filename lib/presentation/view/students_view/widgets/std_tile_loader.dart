@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StudentTitleLoader extends StatelessWidget {
-  const StudentTitleLoader({
-    super.key,
-  });
+  const StudentTitleLoader({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +31,7 @@ class StudentTitleLoader extends StatelessWidget {
                 const ShimmerWidget().sizedBox(height: 15.h, width: 30.w),
               ],
             ),
-          )
+          ),
         ],
       ),
     );

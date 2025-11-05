@@ -10,8 +10,9 @@ class GetMyRequestsUsecase
 
   GetMyRequestsUsecase({required this.baseRepository});
   @override
-  Future<Either<Failure, GetMyRequestsEntities>> call(
-      {required NoParameter parameter}) async {
+  Future<Either<Failure, GetMyRequestsEntities>> call({
+    required NoParameter parameter,
+  }) async {
     return await baseRepository.getMyRequests();
   }
 }

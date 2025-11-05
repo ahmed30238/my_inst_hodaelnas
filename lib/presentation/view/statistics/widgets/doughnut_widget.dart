@@ -4,10 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class DoughnutWidget extends StatelessWidget {
-  const DoughnutWidget({
-    super.key,
-    required this.chartData,
-  });
+  const DoughnutWidget({super.key, required this.chartData});
 
   final List<DoughnutChartData> chartData;
 
@@ -24,7 +21,6 @@ class DoughnutWidget extends StatelessWidget {
               xValueMapper: (DoughnutChartData data, _) => data.x,
               yValueMapper: (DoughnutChartData data, _) => data.y,
               pointColorMapper: (datum, index) => doughnutColors[index],
-
             ),
           ],
         ),
@@ -34,12 +30,9 @@ class DoughnutWidget extends StatelessWidget {
               "${80 + 47 + 28 + 9}",
               style: MainTextStyle.boldTextStyle(fontSize: 25),
             ),
-            Text(
-              "محاضرة",
-              style: MainTextStyle.boldTextStyle(fontSize: 14),
-            ),
+            Text("محاضرة", style: MainTextStyle.boldTextStyle(fontSize: 14)),
           ],
-        )
+        ),
       ],
     );
   }

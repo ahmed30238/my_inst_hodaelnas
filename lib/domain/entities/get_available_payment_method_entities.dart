@@ -10,16 +10,18 @@ class GetAvailablePaymentMethodsEntity {
   String? message;
   GetAvailablePaymentMethodsEntity({this.data, this.status, this.message});
 }
+
 class GetAvailablePaymentMethodDatumEntities {
-    @JsonKey(name: "id")
+  @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "title")
   String? title;
   @JsonKey(name: "payment_methods_information")
   PaymentMethodsInformationModel? paymentMethodsInformation;
 }
+
 class PaymentMethodsInformationEntities {
-    @JsonKey(name: "columns")
+  @JsonKey(name: "columns")
   List<String>? columns;
   PaymentMethodsInformationEntities({this.columns});
 }

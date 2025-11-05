@@ -3,6 +3,7 @@ import 'package:eazifly/data/models/general_models/student_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import '../../../data/models/home/get_my_students_model/get_my_students_model.dart';
+import '../get_session_content_using_session_id_entity.dart';
 
 class GeneralStudentEntity {
   @JsonKey(name: "id")
@@ -15,8 +16,8 @@ class GeneralStudentEntity {
   String? userName;
   @JsonKey(name: "email")
   String? email;
-  @JsonKey(name: "parent_id")
-  String? parentId;
+  @JsonKey(name: "parent_id", fromJson: customInt)
+  int? parentId;
   @JsonKey(name: "phone")
   String? phone;
   @JsonKey(name: "whats_app")
@@ -29,12 +30,12 @@ class GeneralStudentEntity {
   String? parentName;
   @JsonKey(name: "user_coupon")
   String? userCoupon;
-  @JsonKey(name: "bonus")
-  String? bonus;
+  @JsonKey(name: "bonus", fromJson: customInt)
+  int? bonus;
   @JsonKey(name: "childrens")
   List<GeneralStudentModel>? childrens;
-  @JsonKey(name: "age")
-  String? age;
+  @JsonKey(name: "age", fromJson: customInt)
+  int? age;
   @JsonKey(name: "token")
   String? token;
   @JsonKey(name: "is_guest")

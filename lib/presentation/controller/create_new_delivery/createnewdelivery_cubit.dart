@@ -9,9 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CreatenewdeliveryCubit extends Cubit<CreatenewdeliveryState> {
-  CreatenewdeliveryCubit({
-    required this.updateSessionAssignmentUsecase,
-  }) : super(CreatenewdeliveryInitial());
+  CreatenewdeliveryCubit({required this.updateSessionAssignmentUsecase})
+    : super(CreatenewdeliveryInitial());
   static CreatenewdeliveryCubit get(context) => BlocProvider.of(context);
   int stepperIndex = 0;
   void changeStepperIndex(int index) {
@@ -54,7 +53,6 @@ class CreatenewdeliveryCubit extends Cubit<CreatenewdeliveryState> {
   TextEditingController deliveryAddressController = TextEditingController();
 
   //! ############# API #############
-
 
   UpdateSessionAssignmentUsecase updateSessionAssignmentUsecase;
   UpdateSessionAssignmentEntities? updateSessionAssignmentEntities;

@@ -5,9 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LectureTimeTableShimmer extends StatelessWidget {
-  const LectureTimeTableShimmer({
-    super.key,
-  });
+  const LectureTimeTableShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -26,26 +24,16 @@ class LectureTimeTableShimmer extends StatelessWidget {
 }
 
 class LectureTimeTableLoaderContainer extends StatelessWidget {
-  const LectureTimeTableLoaderContainer({
-    super.key,
-  });
+  const LectureTimeTableLoaderContainer({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        SizedBox(
-          width: 45.w,
-          height: 20.h,
-          child: const ShimmerWidget(),
-        ),
+        SizedBox(width: 45.w, height: 20.h, child: const ShimmerWidget()),
         4.pw,
-        SizedBox(
-          height: 98.h,
-          width: 3.w,
-          child: const ShimmerWidget(),
-        ),
+        SizedBox(height: 98.h, width: 3.w, child: const ShimmerWidget()),
         Container(
           height: 114.h,
           width: 305.w,
@@ -65,9 +53,7 @@ class LectureTimeTableLoaderContainer extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Padding(
-                    padding: EdgeInsets.only(
-                      right: 4.w,
-                    ),
+                    padding: EdgeInsets.only(right: 4.w),
                     child: SizedBox(
                       width: 200.w,
                       height: 20.h,
@@ -75,7 +61,10 @@ class LectureTimeTableLoaderContainer extends StatelessWidget {
                     ),
                   ),
                   SizedBox(
-                      width: 80.w, height: 20.h, child: const ShimmerWidget()),
+                    width: 80.w,
+                    height: 20.h,
+                    child: const ShimmerWidget(),
+                  ),
                 ],
               ),
               8.ph,

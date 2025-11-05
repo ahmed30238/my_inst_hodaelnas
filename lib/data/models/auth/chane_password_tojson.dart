@@ -9,8 +9,8 @@ class ChangePasswordTojson {
     required this.confirmNewPassword,
   });
   Map<String, dynamic> toJson() => {
-        "password_confirmation": confirmNewPassword,
-        "password": newPassword,
-        "current_password": currentPassword,
-      };
+    "password_confirmation": confirmNewPassword,
+    "password": newPassword,
+    "current_password": currentPassword,
+  };
 }

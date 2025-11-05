@@ -24,10 +24,6 @@ class AssignUsersToQuizToJson {
     required this.programId,
   });
   Map<String, dynamic> toJson() {
-    return {
-      'program_id': programId,
-      'quiz_id': quizId,
-      'user_ids': userIds,
-    };
+    return {'program_id': programId, 'quiz_id': quizId, 'user_ids': userIds};
   }
 }

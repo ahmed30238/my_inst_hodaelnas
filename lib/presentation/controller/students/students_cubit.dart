@@ -70,7 +70,6 @@ class StudentsCubit extends Cubit<StudentsState>
   bool makeFeedbackReadLoader = false;
   bool getReportQuestionsLoader = false;
 
-
   // Data (non-paginated)
   var tabs = [
     "الإحصائيات",

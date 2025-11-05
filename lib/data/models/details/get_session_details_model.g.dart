@@ -44,9 +44,9 @@ GetSessionDetailsDataModel _$GetSessionDetailsDataModelFromJson(
   ..sessionDatetime = json['session_datetime'] == null
       ? null
       : DateTime.parse(json['session_datetime'] as String)
-  ..duration = json['duration'] as String?
+  ..duration = customInt(json['duration'])
   ..programTitle = json['program_title'] as String?
-  ..programId = json['program_id'] as String?
+  ..programId = customInt(json['program_id'])
   ..status = json['status'] == null
       ? null
       : GeneralStatusModel.fromJson(json['status'] as Map<String, dynamic>);

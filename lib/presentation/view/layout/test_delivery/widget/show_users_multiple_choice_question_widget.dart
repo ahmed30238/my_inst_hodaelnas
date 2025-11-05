@@ -36,7 +36,7 @@ class MultipleChoiceQuestionWidget extends StatelessWidget {
           level: level,
           controller: TextEditingController(text: title),
           choices: ChoiceWidgetsBuilder.buildChoiceWidgets(
-            options, 
+            options,
             studentAnswer: studentAnswer,
           ),
         ),

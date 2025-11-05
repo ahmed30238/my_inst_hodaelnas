@@ -11,7 +11,7 @@ GeneralSessionItemModel _$GeneralSessionItemModelFromJson(
 ) => GeneralSessionItemModel()
   ..id = (json['id'] as num?)?.toInt()
   ..instructor = json['instructor'] as String?
-  ..instructorId = json['instructor_id'] as String?
+  ..instructorId = customInt(json['instructor_id'])
   ..users = (json['users'] as List<dynamic>?)
       ?.map(
         (e) =>
@@ -28,7 +28,7 @@ GeneralSessionItemModel _$GeneralSessionItemModelFromJson(
   ..sessionDatetime = json['session_datetime'] == null
       ? null
       : DateTime.parse(json['session_datetime'] as String)
-  ..duration = json['duration'] as String?
+  ..duration = customInt(json['duration'])
   ..studentJoinTime = json['student_join_time'] == null
       ? null
       : DateTime.parse(json['student_join_time'] as String)
@@ -36,7 +36,7 @@ GeneralSessionItemModel _$GeneralSessionItemModelFromJson(
       ? null
       : DateTime.parse(json['instructor_join_time'] as String)
   ..programTitle = json['program_title'] as String?
-  ..programId = json['program_id'] as String?
+  ..programId = customInt(json['program_id'])
   ..status = json['status'] == null
       ? null
       : GeneralStatusModel.fromJson(json['status'] as Map<String, dynamic>);

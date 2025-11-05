@@ -1,16 +1,17 @@
-
 import 'package:eazifly/data/models/general_models/taps_models/sessions_list_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import '../../../../data/models/general_models/status_model.dart';
+
+int? customInt(val) => int.tryParse(val?.toString() ?? "");
 
 class GeneralSessionItemEntity {
   @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "instructor")
   String? instructor;
-  @JsonKey(name: "instructor_id")
-  String? instructorId;
+  @JsonKey(name: "instructor_id", fromJson: customInt)
+  int? instructorId;
   @JsonKey(name: "users")
   List<GeneralSessionsListUsersModel>? users;
   @JsonKey(name: "meeting_url")
@@ -25,16 +26,16 @@ class GeneralSessionItemEntity {
   String? sessionTimeTo;
   @JsonKey(name: "session_datetime")
   DateTime? sessionDatetime;
-  @JsonKey(name: "duration")
-  String? duration;
+  @JsonKey(name: "duration", fromJson: customInt)
+  int? duration;
   @JsonKey(name: "student_join_time")
   DateTime? studentJoinTime;
   @JsonKey(name: "instructor_join_time")
   DateTime? instructorJoinTime;
   @JsonKey(name: "program_title")
   String? programTitle;
-  @JsonKey(name: "program_id")
-  String? programId;
+  @JsonKey(name: "program_id", fromJson: customInt)
+  int? programId;
   @JsonKey(name: "status")
   GeneralStatusModel? status;
 

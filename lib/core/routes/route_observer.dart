@@ -15,7 +15,10 @@ class CustomRouteObserver extends NavigatorObserver {
     super.didPop(route, previousRoute);
     final routeName = route.settings.name ?? 'Unknown Route';
     final previousRouteName = previousRoute?.settings.name ?? 'Unknown Route';
-    log('📍 Navigation: Popped from $routeName -> Back to $previousRouteName', name: 'Navigation');
+    log(
+      '📍 Navigation: Popped from $routeName -> Back to $previousRouteName',
+      name: 'Navigation',
+    );
   }
 
   @override
@@ -23,7 +26,10 @@ class CustomRouteObserver extends NavigatorObserver {
     super.didReplace(newRoute: newRoute, oldRoute: oldRoute);
     final newRouteName = newRoute?.settings.name ?? 'Unknown Route';
     final oldRouteName = oldRoute?.settings.name ?? 'Unknown Route';
-    log('📍 Navigation: Replaced $oldRouteName -> With $newRouteName', name: 'Navigation');
+    log(
+      '📍 Navigation: Replaced $oldRouteName -> With $newRouteName',
+      name: 'Navigation',
+    );
   }
 
   @override

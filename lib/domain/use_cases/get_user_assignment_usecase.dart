@@ -8,13 +8,12 @@ import 'package:eazifly/domain/entities/get_user_assignment_entities.dart';
 class GetUserAssignmentUsecase
     extends BaseUseCase<GetUserAssignmentEntities, NoParameter> {
   BaseRepository baseRepository;
-  GetUserAssignmentUsecase({
-    required this.baseRepository,
-  });
+  GetUserAssignmentUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, GetUserAssignmentEntities>> call(
-      {required NoParameter parameter}) async {
+  Future<Either<Failure, GetUserAssignmentEntities>> call({
+    required NoParameter parameter,
+  }) async {
     return await baseRepository.getUserAssignment();
   }
 }

@@ -10,12 +10,12 @@ class GetMessagesUsecase
 
   GetMessagesUsecase({required this.baseRepository});
   @override
-  Future<Either<Failure, GetMessagesEntities>> call(
-      {required GetMessagesParameters parameter}) async {
+  Future<Either<Failure, GetMessagesEntities>> call({
+    required GetMessagesParameters parameter,
+  }) async {
     return await baseRepository.getMessages(
       chatId: parameter.chatId,
       offset: parameter.offset,
- 
     );
   }
 }
@@ -24,8 +24,5 @@ class GetMessagesParameters {
   final int offset;
   final int chatId;
 
-  GetMessagesParameters({
-    required this.offset,
-    required this.chatId,
-  });
+  GetMessagesParameters({required this.offset, required this.chatId});
 }

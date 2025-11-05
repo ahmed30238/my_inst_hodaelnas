@@ -3,8 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 part 'get_available_payment_methods_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
-class GetInstructorPaymentMethodModel
-    extends GetAvailablePaymentMethodsEntity {
+class GetInstructorPaymentMethodModel extends GetAvailablePaymentMethodsEntity {
   GetInstructorPaymentMethodModel();
 
   factory GetInstructorPaymentMethodModel.fromJson(Map<String, dynamic> json) =>
@@ -20,8 +19,8 @@ class GetInstructorPaymentMethodDatumModel
   GetInstructorPaymentMethodDatumModel();
 
   factory GetInstructorPaymentMethodDatumModel.fromJson(
-          Map<String, dynamic> json) =>
-      _$GetInstructorPaymentMethodDatumModelFromJson(json);
+    Map<String, dynamic> json,
+  ) => _$GetInstructorPaymentMethodDatumModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$GetInstructorPaymentMethodDatumModelToJson(this);

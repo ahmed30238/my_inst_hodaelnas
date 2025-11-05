@@ -5,9 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ShowDetailsPartWidget extends StatelessWidget {
-  const ShowDetailsPartWidget({
-    super.key,
-  });
+  const ShowDetailsPartWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

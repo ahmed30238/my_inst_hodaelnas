@@ -12,9 +12,9 @@ class PostWithdrawRequestToJson {
   });
 
   Map<String, dynamic> toJson() => {
-        "amount": amount,
-        "note": note,
-        "instructor_id": instructorId,
-        "instructor_payment_method_id": instructorPaymentMethodId,
-      };
+    "amount": amount,
+    "note": note,
+    "instructor_id": instructorId,
+    "instructor_payment_method_id": instructorPaymentMethodId,
+  };
 }

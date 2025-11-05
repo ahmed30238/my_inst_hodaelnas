@@ -11,15 +11,21 @@ class AssignFavouritePaymentMethodParameter {
 }
 
 class AssignFavouritePaymentMethodUsecase
-    extends BaseUseCase<AssignFavouritePaymentMethodEntity, AssignFavouritePaymentMethodParameter> {
+    extends
+        BaseUseCase<
+          AssignFavouritePaymentMethodEntity,
+          AssignFavouritePaymentMethodParameter
+        > {
   final BaseRepository baseRepository;
-  
+
   AssignFavouritePaymentMethodUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, AssignFavouritePaymentMethodEntity>> call(
-      {required AssignFavouritePaymentMethodParameter parameter}) async {
+  Future<Either<Failure, AssignFavouritePaymentMethodEntity>> call({
+    required AssignFavouritePaymentMethodParameter parameter,
+  }) async {
     return await baseRepository.assignFavouritePaymentethod(
-        paymentMethodId: parameter.paymentMethodId);
+      paymentMethodId: parameter.paymentMethodId,
+    );
   }
 }

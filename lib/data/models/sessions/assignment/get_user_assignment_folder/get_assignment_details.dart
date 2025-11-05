@@ -3,22 +3,21 @@ import 'package:json_annotation/json_annotation.dart';
 part 'get_assignment_details.g.dart';
 
 @JsonSerializable(explicitToJson: true)
-class GetAssignmentDetailsModel extends GetAssignmentDetailsEntities{
+class GetAssignmentDetailsModel extends GetAssignmentDetailsEntities {
+  GetAssignmentDetailsModel();
 
-    GetAssignmentDetailsModel();
+  factory GetAssignmentDetailsModel.fromJson(Map<String, dynamic> json) =>
+      _$GetAssignmentDetailsModelFromJson(json);
 
-    factory GetAssignmentDetailsModel.fromJson(Map<String, dynamic> json) => _$GetAssignmentDetailsModelFromJson(json);
-
-    Map<String, dynamic> toJson() => _$GetAssignmentDetailsModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetAssignmentDetailsModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetAssignmentDetailsDatumModel extends GetAssignmentDetailsDatumEntities{
+class GetAssignmentDetailsDatumModel extends GetAssignmentDetailsDatumEntities {
+  GetAssignmentDetailsDatumModel();
 
+  factory GetAssignmentDetailsDatumModel.fromJson(Map<String, dynamic> json) =>
+      _$GetAssignmentDetailsDatumModelFromJson(json);
 
-    GetAssignmentDetailsDatumModel();
-
-    factory GetAssignmentDetailsDatumModel.fromJson(Map<String, dynamic> json) => _$GetAssignmentDetailsDatumModelFromJson(json);
-
-    Map<String, dynamic> toJson() => _$GetAssignmentDetailsDatumModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetAssignmentDetailsDatumModelToJson(this);
 }

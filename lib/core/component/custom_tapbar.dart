@@ -4,11 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomTabBar extends StatelessWidget {
   final List<Widget> tabs;
-  const CustomTabBar({
-    super.key,
-    required this.controller,
-    required this.tabs,
-  });
+  const CustomTabBar({super.key, required this.controller, required this.tabs});
 
   final TabController controller;
 
@@ -29,11 +25,7 @@ class CustomTabBar extends StatelessWidget {
           tabAlignment: TabAlignment.start,
           // labelColor: Colors.red,
           isScrollable: true,
-          labelPadding: EdgeInsets.only(
-            left: 24.w,
-            top: 16.h,
-            bottom: 16.h,
-          ),
+          labelPadding: EdgeInsets.only(left: 24.w, top: 16.h, bottom: 16.h),
           // unselectedLabelColor: Colors.red,
           indicatorColor: MainColors.primary,
           tabs: tabs,

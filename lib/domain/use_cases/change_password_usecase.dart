@@ -12,8 +12,9 @@ class ChangePasswordUseCase
   ChangePasswordUseCase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, ChangePasswordEntity>> call(
-      {required ChangePasswordParameters parameter}) async {
+  Future<Either<Failure, ChangePasswordEntity>> call({
+    required ChangePasswordParameters parameter,
+  }) async {
     return await baseRepository.changePassword(data: parameter.data);
   }
 }

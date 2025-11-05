@@ -4,6 +4,7 @@ import 'package:eazifly/presentation/controller/chats/chats_state.dart';
 import 'package:eazifly/presentation/view/chat/widgets/tabs_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 Widget buildOptimizedTabBar(ChatsCubit cubit) {
   return BlocBuilder<ChatsCubit, ChatsState>(
     buildWhen: (previous, current) {

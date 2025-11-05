@@ -8,11 +8,7 @@ class PostSessionAssignmentEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  PostSessionAssignmentEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  PostSessionAssignmentEntities({this.data, this.status, this.message});
 }
 
 class PostSessionAssignmentDataEntities {

@@ -13,7 +13,8 @@ part 'get_my_students_model.g.dart';
 class GetMyStudentsModel extends GetMyStudentsEntity {
   GetMyStudentsModel();
 
-  factory GetMyStudentsModel.fromJson(Map<String, dynamic> json) => _$GetMyStudentsModelFromJson(json);
+  factory GetMyStudentsModel.fromJson(Map<String, dynamic> json) =>
+      _$GetMyStudentsModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetMyStudentsModelToJson(this);
 }
@@ -22,7 +23,8 @@ class GetMyStudentsModel extends GetMyStudentsEntity {
 class DatumModel extends DatumEntity {
   DatumModel();
 
-  factory DatumModel.fromJson(Map<String, dynamic> json) => _$DatumModelFromJson(json);
+  factory DatumModel.fromJson(Map<String, dynamic> json) =>
+      _$DatumModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$DatumModelToJson(this);
 }
@@ -31,7 +33,8 @@ class DatumModel extends DatumEntity {
 class InstructurModel extends InstructurEntity {
   InstructurModel();
 
-  factory InstructurModel.fromJson(Map<String, dynamic> json) => _$InstructurModelFromJson(json);
+  factory InstructurModel.fromJson(Map<String, dynamic> json) =>
+      _$InstructurModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$InstructurModelToJson(this);
 }
@@ -40,7 +43,8 @@ class InstructurModel extends InstructurEntity {
 class ProgramElementModel extends ProgramElementEntity {
   ProgramElementModel();
 
-  factory ProgramElementModel.fromJson(Map<String, dynamic> json) => _$ProgramElementModelFromJson(json);
+  factory ProgramElementModel.fromJson(Map<String, dynamic> json) =>
+      _$ProgramElementModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ProgramElementModelToJson(this);
 }

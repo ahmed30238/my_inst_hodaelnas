@@ -1,6 +1,8 @@
 import 'package:eazifly/data/models/get_program_details_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import 'general_entities/taps_entities/session_item_entity.dart';
+
 class GetProgramDetailsEntity {
   @JsonKey(name: "data")
   GetProgramDetailsDataModel? data;
@@ -9,11 +11,7 @@ class GetProgramDetailsEntity {
   @JsonKey(name: "message")
   String? message;
 
-  GetProgramDetailsEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetProgramDetailsEntity({this.data, this.status, this.message});
 }
 
 class GetProgramDetailsData {
@@ -125,18 +123,18 @@ class GetProgramDetailsInstructor {
   GetProgramDetailsStatusModel? status;
   @JsonKey(name: "email")
   String? email;
-  @JsonKey(name: "amount_per_hour")
-  String? amountPerHour;
+  @JsonKey(name: "amount_per_hour", fromJson: customInt)
+  int? amountPerHour;
   @JsonKey(name: "whats_app")
   String? whatsApp;
   @JsonKey(name: "created_at")
   DateTime? createdAt;
   @JsonKey(name: "address")
   String? address;
-  @JsonKey(name: "age")
-  String? age;
-  @JsonKey(name: "experience_years")
-  String? experienceYears;
+  @JsonKey(name: "age", fromJson: customInt)
+  int? age;
+  @JsonKey(name: "experience_years", fromJson: customInt)
+  int? experienceYears;
   @JsonKey(name: "gender")
   String? gender;
   @JsonKey(name: "can_approve_question")
@@ -148,7 +146,7 @@ class GetProgramDetailsInstructor {
   @JsonKey(name: "instructor_payment_method_id")
   int? instructorPaymentMethodId;
   @JsonKey(name: "token")
-  dynamic token;
+  String? token;
 
   GetProgramDetailsInstructor({
     this.id,
@@ -178,10 +176,7 @@ class GetProgramDetailsSpecialization {
   @JsonKey(name: "title")
   String? title;
 
-  GetProgramDetailsSpecialization({
-    this.id,
-    this.title,
-  });
+  GetProgramDetailsSpecialization({this.id, this.title});
 }
 
 class GetProgramDetailsStatus {
@@ -192,11 +187,7 @@ class GetProgramDetailsStatus {
   @JsonKey(name: "color")
   String? color;
 
-  GetProgramDetailsStatus({
-    this.label,
-    this.key,
-    this.color,
-  });
+  GetProgramDetailsStatus({this.label, this.key, this.color});
 }
 
 class GetProgramDetailsPaymentMethod {
@@ -212,8 +203,8 @@ class GetProgramDetailsPaymentMethod {
   String? howToUse;
   @JsonKey(name: "pay_on")
   String? payOn;
-  @JsonKey(name: "program_id")
-  String? programId;
+  @JsonKey(name: "program_id", fromJson: customInt)
+  int? programId;
 
   GetProgramDetailsPaymentMethod({
     this.id,
@@ -237,18 +228,18 @@ class GetProgramDetailsPlan {
   String? label;
   @JsonKey(name: "description")
   String? description;
-  @JsonKey(name: "currency")
-  String? currency;
-  @JsonKey(name: "price")
-  String? price;
-  @JsonKey(name: "discount_price")
-  String? discountPrice;
-  @JsonKey(name: "subscripe_days")
-  String? subscripeDays;
-  @JsonKey(name: "duration")
-  String? duration;
-  @JsonKey(name: "number_of_session_per_week")
-  String? numberOfSessionPerWeek;
+  @JsonKey(name: "currency", fromJson: customInt)
+  int? currency;
+  @JsonKey(name: "price", fromJson: customInt)
+  int? price;
+  @JsonKey(name: "discount_price", fromJson: customInt)
+  int? discountPrice;
+  @JsonKey(name: "subscripe_days", fromJson: customInt)
+  int? subscripeDays;
+  @JsonKey(name: "duration", fromJson: customInt)
+  int? duration;
+  @JsonKey(name: "number_of_session_per_week", fromJson: customInt)
+  int? numberOfSessionPerWeek;
   @JsonKey(name: "is_special_plan")
   bool? isSpecialPlan;
   @JsonKey(name: "type")
@@ -328,8 +319,8 @@ class GetProgramDetailsLesson {
   String? description;
   @JsonKey(name: "is_finished")
   String? isFinished;
-  @JsonKey(name: "points")
-  String? points;
+  @JsonKey(name: "points", fromJson: customInt)
+  int? points;
   @JsonKey(name: "is_done")
   bool? isDone;
 
@@ -353,10 +344,5 @@ class GetProgramDetailsUser {
   @JsonKey(name: "image")
   String? image;
 
-  GetProgramDetailsUser({
-    this.id,
-    this.name,
-    this.email,
-    this.image,
-  });
+  GetProgramDetailsUser({this.id, this.name, this.email, this.image});
 }

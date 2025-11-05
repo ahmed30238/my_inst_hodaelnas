@@ -4,11 +4,14 @@ import 'package:eazifly/domain/entities/delete_assigned_payment_method_entity.da
 part 'delete_assigned_payment_method_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
-class DeleteAssignedPaymentMethodModel extends DeleteAssignedPaymentMethodEntity {
+class DeleteAssignedPaymentMethodModel
+    extends DeleteAssignedPaymentMethodEntity {
   DeleteAssignedPaymentMethodModel();
 
-  factory DeleteAssignedPaymentMethodModel.fromJson(Map<String, dynamic> json) =>
-      _$DeleteAssignedPaymentMethodModelFromJson(json);
+  factory DeleteAssignedPaymentMethodModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$DeleteAssignedPaymentMethodModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$DeleteAssignedPaymentMethodModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$DeleteAssignedPaymentMethodModelToJson(this);
 }

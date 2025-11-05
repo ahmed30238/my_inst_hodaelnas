@@ -1,7 +1,1 @@
-enum MessageStatus {
-  sending,
-  sent,
-  delivered,
-  read,
-  failed
-}
+enum MessageStatus { sending, sent, delivered, read, failed }

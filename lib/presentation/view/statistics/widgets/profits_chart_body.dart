@@ -31,18 +31,19 @@ class ProfitsChartBody extends StatelessWidget {
                       // print(tapArgs.position.dx.toString());
                       // print(tapArgs.position.dy.toString());
                     },
-                    crosshairBehavior: CrosshairBehavior(lineWidth: 0,enable: false),
+                    crosshairBehavior: CrosshairBehavior(
+                      lineWidth: 0,
+                      enable: false,
+                    ),
                     enableMultiSelection: false,
                     enableSideBySideSeriesPlacement: false,
                     primaryYAxis: CategoryAxis(
                       arrangeByIndex: true,
                       axisLabelFormatter: (axisLabelRenderArgs) =>
                           ChartAxisLabel(
-                        axisLabelRenderArgs.text,
-                        MainTextStyle.boldTextStyle(
-                          fontSize: 10,
-                        ),
-                      ),
+                            axisLabelRenderArgs.text,
+                            MainTextStyle.boldTextStyle(fontSize: 10),
+                          ),
                       crossesAt: 0,
                       labelPosition: ChartDataLabelPosition.inside,
 

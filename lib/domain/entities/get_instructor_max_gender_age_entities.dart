@@ -11,11 +11,7 @@ class GetInstructorMaxGenderAgeEntity {
   @JsonKey(name: "message")
   String? message;
 
-  GetInstructorMaxGenderAgeEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetInstructorMaxGenderAgeEntity({this.data, this.status, this.message});
 }
 
 class GetInstructorMaxGenderAgeDatumEntity {

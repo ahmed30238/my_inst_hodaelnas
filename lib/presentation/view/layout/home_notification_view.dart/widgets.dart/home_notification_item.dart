@@ -52,9 +52,7 @@ class HomeNotificationItem extends StatelessWidget {
                       IconsContainer(
                         width: 40.w,
                         height: 40.h,
-                        iconWidget: SvgPicture.asset(
-                          MyImages.broadcasting,
-                        ),
+                        iconWidget: SvgPicture.asset(MyImages.broadcasting),
                       ),
                       8.pw,
                       Expanded(
@@ -95,14 +93,12 @@ class HomeNotificationItem extends StatelessWidget {
                             ),
                           ],
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),
               ),
-              const CustomHorizontalDivider(
-                thickness: 1,
-              ),
+              const CustomHorizontalDivider(thickness: 1),
             ],
           ),
         ],

@@ -101,8 +101,9 @@ class Login extends StatelessWidget {
                     maxLines: 1,
                     controller: cubit.loginController,
                     onFieldSubmitted: (value) {
-                      FocusScope.of(context)
-                          .requestFocus(cubit.passwordFocusNode);
+                      FocusScope.of(
+                        context,
+                      ).requestFocus(cubit.passwordFocusNode);
                     },
                     keyboardType: TextInputType.emailAddress,
                     validator: customValidation,
@@ -133,9 +134,7 @@ class Login extends StatelessWidget {
                           ),
                           child: InkWell(
                             onTap: () => cubit.changeVisibility(),
-                            child: SvgPicture.asset(
-                              MyImages.eyeOff,
-                            ),
+                            child: SvgPicture.asset(MyImages.eyeOff),
                           ),
                         ),
                         validator: customValidation,

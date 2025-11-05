@@ -13,9 +13,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChooseTeacherProgramBottomSheet extends StatelessWidget {
-  const ChooseTeacherProgramBottomSheet({
-    super.key,
-  });
+  const ChooseTeacherProgramBottomSheet({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -61,9 +59,7 @@ class ChooseTeacherProgramBottomSheet extends StatelessWidget {
                       for (var i = 0; i < cubit.checkedBoxList.length; i++) {
                         cubit.checked.add(false);
                       }
-                      return CheckedBoxTeacherProgramContainer(
-                        index: index,
-                      );
+                      return CheckedBoxTeacherProgramContainer(index: index);
                     },
                     itemCount: cubit.checkedBoxList.length,
                     separatorBuilder: (context, index) => 12.ph,
@@ -80,9 +76,7 @@ class ChooseTeacherProgramBottomSheet extends StatelessWidget {
                 Navigator.pushNamed(
                   context,
                   RoutePaths.studentDataViewPath,
-                  arguments: {
-                    "programId": 1,
-                  },
+                  arguments: {"programId": 1},
                 );
               },
             ),
@@ -108,10 +102,7 @@ class ChooseAllCheckBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        AdaptiveCheckBox(
-          onChanged: onChanged,
-          value: value,
-        ),
+        AdaptiveCheckBox(onChanged: onChanged, value: value),
         8.pw,
         Text(
           'إختيار الكل',

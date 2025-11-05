@@ -11,10 +11,12 @@ class MakeFeedbackReadUsecase
   MakeFeedbackReadUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, MakeFeedbackReadEntities>> call(
-      {required MakeFeedbackReadParameters parameter}) async {
+  Future<Either<Failure, MakeFeedbackReadEntities>> call({
+    required MakeFeedbackReadParameters parameter,
+  }) async {
     return await baseRepository.makeFeedBackRead(
-        feedbackId: parameter.feedbackId);
+      feedbackId: parameter.feedbackId,
+    );
   }
 }
 

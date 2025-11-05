@@ -1,4 +1,3 @@
-
 import 'package:json_annotation/json_annotation.dart';
 
 import '../../../data/models/general_models/status_model.dart';
@@ -58,8 +57,8 @@ class GeneralProgramEntities {
   String? specialFor;
   @JsonKey(name: "number_of_students")
   int? numberOfStudents;
-  @JsonKey(name: "price")
-  String? price;
+  @JsonKey(name: "price", fromJson: customInt)
+  int? price;
   @JsonKey(name: "currency")
   String? currency;
   @JsonKey(name: "status")
@@ -100,4 +99,3 @@ class GeneralProgramEntities {
     this.host,
   });
 }
-

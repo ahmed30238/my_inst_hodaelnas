@@ -58,9 +58,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                         ),
                         child: InkWell(
                           onTap: () => cubit.changeCurrentVisibility(),
-                          child: SvgPicture.asset(
-                            MyImages.eyeOff,
-                          ),
+                          child: SvgPicture.asset(MyImages.eyeOff),
                         ),
                       ),
                       controller: cubit.currentPassword,
@@ -83,9 +81,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                         ),
                         child: InkWell(
                           onTap: () => cubit.changeNewVisibility(),
-                          child: SvgPicture.asset(
-                            MyImages.eyeOff,
-                          ),
+                          child: SvgPicture.asset(MyImages.eyeOff),
                         ),
                       ),
                       controller: cubit.newPassword,
@@ -108,9 +104,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                         ),
                         child: InkWell(
                           onTap: () => cubit.changeConfirmVisibility(),
-                          child: SvgPicture.asset(
-                            MyImages.eyeOff,
-                          ),
+                          child: SvgPicture.asset(MyImages.eyeOff),
                         ),
                       ),
                       controller: cubit.confirmPassword,
@@ -148,4 +142,5 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
     );
   }
 }
+
 // password 11111111A#

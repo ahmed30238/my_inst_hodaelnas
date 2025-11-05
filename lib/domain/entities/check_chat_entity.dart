@@ -1,6 +1,8 @@
 import 'package:eazifly/data/models/chat_model/check_chat_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import 'general_entities/taps_entities/session_item_entity.dart';
+
 class CheckChatEntity {
   @JsonKey(name: "data")
   CheckChatDataModel? data;
@@ -9,11 +11,7 @@ class CheckChatEntity {
   @JsonKey(name: "message")
   String? message;
 
-  CheckChatEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  CheckChatEntity({this.data, this.status, this.message});
 }
 
 class CheckChatData {
@@ -61,17 +59,12 @@ class CheckChatLatestMessage {
 class CheckChatParticipant {
   @JsonKey(name: "type")
   String? type;
-  @JsonKey(name: "id")
-  String? id;
+  @JsonKey(name: "id", fromJson: customInt)
+  int? id;
   @JsonKey(name: "name")
   String? name;
   @JsonKey(name: "image")
   String? image;
 
-  CheckChatParticipant({
-    this.type,
-    this.id,
-    this.name,
-    this.image,
-  });
+  CheckChatParticipant({this.type, this.id, this.name, this.image});
 }

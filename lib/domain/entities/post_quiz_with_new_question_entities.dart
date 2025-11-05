@@ -8,11 +8,7 @@ class PostQuizWithNewQuestionEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  PostQuizWithNewQuestionEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  PostQuizWithNewQuestionEntities({this.data, this.status, this.message});
 }
 
 class CreateQuizWithNewQuestionDataEntities {
@@ -69,8 +65,9 @@ class PostQuizWithNewQuestionQuestionEntities {
     this.options,
   });
 }
+
 class PostQuizWithNewQuestionOptionEntities {
-    @JsonKey(name: "id")
+  @JsonKey(name: "id")
   int? id;
   @JsonKey(name: "title")
   String? title;

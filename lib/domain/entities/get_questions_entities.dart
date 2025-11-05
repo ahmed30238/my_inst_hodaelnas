@@ -8,11 +8,7 @@ class GetQuestionsEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  GetQuestionsEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetQuestionsEntities({this.data, this.status, this.message});
 }
 
 class GetQuestionsDataEntities {
@@ -49,9 +45,5 @@ class QuestionOptionEntities {
   @JsonKey(name: "option_status")
   String? optionStatus;
 
-  QuestionOptionEntities({
-    this.id,
-    this.title,
-    this.optionStatus,
-  });
+  QuestionOptionEntities({this.id, this.title, this.optionStatus});
 }

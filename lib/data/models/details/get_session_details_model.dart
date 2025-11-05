@@ -1,6 +1,7 @@
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../../domain/entities/general_entities/taps_entities/session_item_entity.dart';
 import '../general_models/status_model.dart';
 
 part 'get_session_details_model.g.dart';

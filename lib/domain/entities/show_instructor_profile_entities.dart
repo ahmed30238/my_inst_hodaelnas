@@ -9,11 +9,7 @@ class ShowInstructorProfileEntities {
   @JsonKey(name: "message")
   String? message;
 
-  ShowInstructorProfileEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  ShowInstructorProfileEntities({this.data, this.status, this.message});
 }
 
 class ShowInstructorProfileDataEntities {
@@ -129,9 +125,5 @@ class ShowInstructorProfileStatusEntities {
   @JsonKey(name: "color")
   String? color;
 
-  ShowInstructorProfileStatusEntities({
-    this.label,
-    this.key,
-    this.color,
-  });
+  ShowInstructorProfileStatusEntities({this.label, this.key, this.color});
 }

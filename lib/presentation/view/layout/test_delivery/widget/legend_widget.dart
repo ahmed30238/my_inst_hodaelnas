@@ -18,7 +18,9 @@ class LegendWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: MainColors.primaryLight,
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: MainColors.primaryLight.withValues(alpha: .3)),
+        border: Border.all(
+          color: MainColors.primaryLight.withValues(alpha: .3),
+        ),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -38,16 +40,10 @@ class LegendWidget extends StatelessWidget {
         Container(
           width: 12.w,
           height: 12.h,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-          ),
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         6.pw,
-        Text(
-          text,
-          style: MainTextStyle.regularTextStyle(fontSize: 10),
-        ),
+        Text(text, style: MainTextStyle.regularTextStyle(fontSize: 10)),
       ],
     );
   }

@@ -7,10 +7,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'bill_details.dart';
 import 'dummy_data.dart';
+
 class BillDetailsContainer extends StatelessWidget {
-  const BillDetailsContainer({
-    super.key,
-  });
+  const BillDetailsContainer({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,9 +17,7 @@ class BillDetailsContainer extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       height: 245.h,
       width: double.infinity,
-      decoration: BoxDecoration(
-        color: MainColors.inputFill,
-      ),
+      decoration: BoxDecoration(color: MainColors.inputFill),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

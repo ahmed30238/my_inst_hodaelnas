@@ -10,8 +10,8 @@ class CorrectUserAssignmentTojson {
   });
 
   Map<String, dynamic> toJson() => {
-        "mark": mark,
-        "instructor_voice_note": instructorNote,
-        "instructor_note": instructorVoiceNote,
-      };
+    "mark": mark,
+    "instructor_voice_note": instructorNote,
+    "instructor_note": instructorVoiceNote,
+  };
 }

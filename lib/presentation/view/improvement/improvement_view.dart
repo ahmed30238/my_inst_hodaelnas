@@ -111,12 +111,11 @@ class _ImprovementScreenState extends State<ImprovementScreen>
                 child: TabBarView(
                   physics: const NeverScrollableScrollPhysics(),
                   controller: cubit.controller,
-                  children: List.generate(
-                    cubit.improvmentBodies.length,
-                    (index) {
-                      return cubit.improvmentBodies[cubit.controller.index];
-                    },
-                  ),
+                  children: List.generate(cubit.improvmentBodies.length, (
+                    index,
+                  ) {
+                    return cubit.improvmentBodies[cubit.controller.index];
+                  }),
                 ),
               ),
             ],
@@ -128,10 +127,7 @@ class _ImprovementScreenState extends State<ImprovementScreen>
 }
 
 class SearchCategoryBottomSheet extends StatelessWidget {
-  const SearchCategoryBottomSheet({
-    super.key,
-    required this.cubit,
-  });
+  const SearchCategoryBottomSheet({super.key, required this.cubit});
 
   final ImprovementCubit cubit;
 
@@ -143,17 +139,13 @@ class SearchCategoryBottomSheet extends StatelessWidget {
         children: [
           24.ph,
           Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 16.w,
-            ),
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: SizedBox(
               height: 42.h,
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 8.w,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 8.w),
                   child: Text(
                     'تصنيف حسب',
                     textAlign: TextAlign.right,

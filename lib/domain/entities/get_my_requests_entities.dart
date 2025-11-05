@@ -8,11 +8,7 @@ class GetMyRequestsEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  GetMyRequestsEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  GetMyRequestsEntities({this.data, this.status, this.message});
 }
 
 class GetMyRequestsDatumEntities {

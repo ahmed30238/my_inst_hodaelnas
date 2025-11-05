@@ -4,9 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChosenProgramForExamBody extends StatelessWidget {
-  const ChosenProgramForExamBody({
-    super.key,
-  });
+  const ChosenProgramForExamBody({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -7,9 +7,5 @@ class MakeFeedbackReadEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
-  MakeFeedbackReadEntities({
-    this.data,
-    this.status,
-    this.message,
-  });
+  MakeFeedbackReadEntities({this.data, this.status, this.message});
 }

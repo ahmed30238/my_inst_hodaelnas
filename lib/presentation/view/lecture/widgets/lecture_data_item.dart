@@ -10,7 +10,11 @@ class LectureData extends StatelessWidget {
   final String remainingTimeToLecture;
   final String host;
 
-  const LectureData({super.key, required this.remainingTimeToLecture, required this.host});
+  const LectureData({
+    super.key,
+    required this.remainingTimeToLecture,
+    required this.host,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -38,10 +42,7 @@ class LectureData extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Text(
-                host,
-                style: MainTextStyle.boldTextStyle(fontSize: 12),
-              ),
+              Text(host, style: MainTextStyle.boldTextStyle(fontSize: 12)),
               TextedContainer(
                 width: 120.w,
                 text: remainingTimeToLecture,

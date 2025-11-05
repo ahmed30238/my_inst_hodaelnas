@@ -8,7 +8,6 @@ class MeetingsChartBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Column(
       children: [
         const ChartExplanationRow(
@@ -22,7 +21,3 @@ class MeetingsChartBody extends StatelessWidget {
     );
   }
 }
-
-
-
-

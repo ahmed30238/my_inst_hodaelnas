@@ -17,11 +17,7 @@ class LectureTimeTableContainer extends StatelessWidget {
   final GeneralSessionItemModel? model;
   final VoidCallback? onTap;
 
-  const LectureTimeTableContainer({
-    required this.model,
-    this.onTap,
-    super.key,
-  });
+  const LectureTimeTableContainer({required this.model, this.onTap, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -50,9 +46,7 @@ class LectureTimeTableContainer extends StatelessWidget {
             ).lineColor,
           ),
           Container(
-            height: model?.status?.key == "started"
-                ? 114.h
-                : 98.h,
+            height: model?.status?.key == "started" ? 114.h : 98.h,
             width: 305.w,
             decoration: BoxDecoration(
               color: changeLectureTypeCases(
@@ -73,19 +67,15 @@ class LectureTimeTableContainer extends StatelessWidget {
                   onButtonTap: () {
                     var state = model?.status?.key ?? "";
                     if (state == LectureStatesEnum.started.requestValue) {
-                      openUrl(model?.meetingUrl ?? "",context);
+                      openUrl(model?.meetingUrl ?? "", context);
                     } else if (state == LectureStatesEnum.ended.requestValue) {
                       Navigator.pushNamed(
                         context,
                         RoutePaths.lectureReportView,
                         arguments: {
-                          "programId": int.tryParse(
-                            model?.programId ?? "0",
-                          ),
+                          "programId": model?.programId ?? 0,
                           "sessionId": model?.id ?? 0,
-                          "userId":
-                              model?.users?.first.id ??
-                              0, // TODO
+                          "userId": model?.users?.first.id ?? 0, // TODO
                         },
                       );
                     } else {
@@ -118,8 +108,7 @@ class LectureTimeTableContainer extends StatelessWidget {
                                     height: 24.h,
                                     child: Builder(
                                       builder: (context) {
-                                        final users =
-                                            model?.users ?? [];
+                                        final users = model?.users ?? [];
                                         final userCount = users.length;
 
                                         if (userCount > 1) {

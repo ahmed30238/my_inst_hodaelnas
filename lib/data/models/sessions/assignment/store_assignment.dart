@@ -13,9 +13,7 @@ class PostSessionAssignmentModel extends PostSessionAssignmentEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class PostSessionAssignmentDataModel extends PostSessionAssignmentDataEntities{
-
-
+class PostSessionAssignmentDataModel extends PostSessionAssignmentDataEntities {
   PostSessionAssignmentDataModel();
 
   factory PostSessionAssignmentDataModel.fromJson(Map<String, dynamic> json) =>

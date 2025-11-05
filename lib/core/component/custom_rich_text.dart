@@ -22,7 +22,8 @@ class CustomRichText extends StatelessWidget {
         children: [
           TextSpan(
             text: text1 ?? "الملاحظات:",
-            style: text1Style ??
+            style:
+                text1Style ??
                 MainTextStyle.mediumTextStyle(
                   fontSize: 12,
                   color: MainColors.onSurfaceSecondary,
@@ -30,7 +31,8 @@ class CustomRichText extends StatelessWidget {
           ),
           TextSpan(
             text: text2 ?? " اجابات جيدة ولكن هناك بعض الاخطاء في السؤال 3",
-            style: text2Style ??
+            style:
+                text2Style ??
                 MainTextStyle.mediumTextStyle(
                   fontSize: 11,
                   color: MainColors.onSecondary,

@@ -28,9 +28,7 @@ class SeparatedWidget extends StatelessWidget {
                 child: const CustomRichText(),
               )
             : 0.ph,
-        CustomHorizontalDivider(
-          color: dividerColor ?? MainColors.inputFill,
-        ),
+        CustomHorizontalDivider(color: dividerColor ?? MainColors.inputFill),
       ],
     );
   }

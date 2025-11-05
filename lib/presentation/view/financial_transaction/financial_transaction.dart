@@ -33,10 +33,8 @@ class _FinancialTransactionState extends State<FinancialTransaction> {
       appBar: CustomAppBar(
         mainTitle: "المعاملات المالية",
         leadingText: "الاعدادت",
-        onLeadinTap: () => Navigator.pushNamed(
-          context,
-          RoutePaths.settingsPath,
-        ),
+        onLeadinTap: () =>
+            Navigator.pushNamed(context, RoutePaths.settingsPath),
         isCenterTitle: true,
       ),
       body: Column(
@@ -47,10 +45,7 @@ class _FinancialTransactionState extends State<FinancialTransaction> {
           16.ph,
           const FinanciaOperationRowWdget(),
           20.ph,
-         MonthlyAutomaticTransactionRowWidget(
-          value: false,
-          onChanged: (v){},
-         ),
+          MonthlyAutomaticTransactionRowWidget(value: false, onChanged: (v) {}),
           24.ph,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -63,10 +58,8 @@ class _FinancialTransactionState extends State<FinancialTransaction> {
             ),
           ),
           TransactionHistoryListView(
-            onTap: () => Navigator.pushNamed(
-              context,
-              RoutePaths.transferBillScreen,
-            ),
+            onTap: () =>
+                Navigator.pushNamed(context, RoutePaths.transferBillScreen),
           ),
         ],
       ),

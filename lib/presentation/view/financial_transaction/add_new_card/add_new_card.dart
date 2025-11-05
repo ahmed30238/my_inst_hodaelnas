@@ -42,117 +42,119 @@ class _AddNewCardScreenState extends State<AddNewCardScreen> {
       ),
       body:
           BlocListener<FinancialTransactionsCubit, FinancialTransactionsState>(
-        bloc: cubit,
-        listener: (context, state) {
-          if (state is AssignPaymentMethodSuccessState) {
-            // يمكن إضافة أي أكشن إضافي هنا عند النجاح
-            log("Payment method assigned successfully");
-          } else if (state is AssignPaymentMethodErrorState) {
-            log("Error assigning payment method: ${state.errorMessage}");
-          }
-        },
-        child: Column(
-          children: [
-            40.ph,
-            BlocBuilder<FinancialTransactionsCubit, FinancialTransactionsState>(
-              bloc: cubit,
-              builder: (context, state) {
-                return Expanded(
-                  child: Form(
-                    key: cubit.formKey,
-                    child: ListView.separated(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      itemCount: cubit.addNewCardFields.length,
-                      separatorBuilder: (context, index) => 24.ph,
-                      itemBuilder: (context, index) {
-                        String title = cubit
-                                .getAvailablePaymentMethodsEntity
-                                ?.data?[cubit.chosenPaymentMethodIndex]
-                                .paymentMethodsInformation
-                                ?.columns?[index] ??
-                            "";
-                        bool isPassword = title == "password";
-                        bool isCardNumber = title == "card_number";
-                        return TitledFormFieldItem(
-                          titleText: title,
-                          formfieldHintText: title,
-                          controller: cubit.addNewCardFields[index],
-                          iconWidget: 0.ph,
-                          validator: customValidation,
-                          isSecured: isPassword ? cubit.isPassword : null,
-                          suffIcon: isPassword
-                              ? GestureDetector(
-                                  onTap: () {
-                                    cubit.changeIsPassword();
-                                  },
-                                  child: Padding(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 16.w),
-                                    child: const Icon(Icons.visibility),
-                                  ),
-                                )
-                              : null,
-                          keyboardType: isPassword
-                              ? TextInputType.visiblePassword
-                              : isCardNumber
+            bloc: cubit,
+            listener: (context, state) {
+              if (state is AssignPaymentMethodSuccessState) {
+                // يمكن إضافة أي أكشن إضافي هنا عند النجاح
+                log("Payment method assigned successfully");
+              } else if (state is AssignPaymentMethodErrorState) {
+                log("Error assigning payment method: ${state.errorMessage}");
+              }
+            },
+            child: Column(
+              children: [
+                40.ph,
+                BlocBuilder<
+                  FinancialTransactionsCubit,
+                  FinancialTransactionsState
+                >(
+                  bloc: cubit,
+                  builder: (context, state) {
+                    return Expanded(
+                      child: Form(
+                        key: cubit.formKey,
+                        child: ListView.separated(
+                          padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          itemCount: cubit.addNewCardFields.length,
+                          separatorBuilder: (context, index) => 24.ph,
+                          itemBuilder: (context, index) {
+                            String title =
+                                cubit
+                                    .getAvailablePaymentMethodsEntity
+                                    ?.data?[cubit.chosenPaymentMethodIndex]
+                                    .paymentMethodsInformation
+                                    ?.columns?[index] ??
+                                "";
+                            bool isPassword = title == "password";
+                            bool isCardNumber = title == "card_number";
+                            return TitledFormFieldItem(
+                              titleText: title,
+                              formfieldHintText: title,
+                              controller: cubit.addNewCardFields[index],
+                              iconWidget: 0.ph,
+                              validator: customValidation,
+                              isSecured: isPassword ? cubit.isPassword : null,
+                              suffIcon: isPassword
+                                  ? GestureDetector(
+                                      onTap: () {
+                                        cubit.changeIsPassword();
+                                      },
+                                      child: Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 16.w,
+                                        ),
+                                        child: const Icon(Icons.visibility),
+                                      ),
+                                    )
+                                  : null,
+                              keyboardType: isPassword
+                                  ? TextInputType.visiblePassword
+                                  : isCardNumber
                                   ? TextInputType.number
                                   : null,
-                          maxLines: isPassword ? 1 : null,
-                          inputFormatters: isCardNumber
-                              ? [FilteringTextInputFormatter.digitsOnly]
-                              : null,
-                        );
-                      },
-                    ),
-                  ),
-                );
-              },
-            ),
-            8.ph,
-            BlocBuilder<FinancialTransactionsCubit, FinancialTransactionsState>(
-              bloc: cubit,
-              builder: (context, state) {
-                bool isLoading = cubit.assignPaymentMethodLoader;
+                              maxLines: isPassword ? 1 : null,
+                              inputFormatters: isCardNumber
+                                  ? [FilteringTextInputFormatter.digitsOnly]
+                                  : null,
+                            );
+                          },
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                8.ph,
+                BlocBuilder<
+                  FinancialTransactionsCubit,
+                  FinancialTransactionsState
+                >(
+                  bloc: cubit,
+                  builder: (context, state) {
+                    bool isLoading = cubit.assignPaymentMethodLoader;
 
-                return CustomElevatedButton(
-                  text: isLoading ? "جاري الإضافة..." : "اضافة",
-                  onPressed: isLoading
-                      ? () {}
-                      : () {
-                          cubit.assignInstructorPayment(context);
-                        },
-                  color: MainColors.primary,
-                  width: 343.w,
-                  height: 48.h,
-                  radius: 16.r,
-                  child: isLoading
-                      ? const CircularProgressIndicator.adaptive()
-                      : null,
-                );
-              },
+                    return CustomElevatedButton(
+                      text: isLoading ? "جاري الإضافة..." : "اضافة",
+                      onPressed: isLoading
+                          ? () {}
+                          : () {
+                              cubit.assignInstructorPayment(context);
+                            },
+                      color: MainColors.primary,
+                      width: 343.w,
+                      height: 48.h,
+                      radius: 16.r,
+                      child: isLoading
+                          ? const CircularProgressIndicator.adaptive()
+                          : null,
+                    );
+                  },
+                ),
+                48.ph,
+              ],
             ),
-            48.ph,
-          ],
-        ),
-      ),
+          ),
     );
   }
 }
 
 class BankChooseItem extends StatelessWidget {
   final bool isSelected;
-  const BankChooseItem({
-    super.key,
-    this.isSelected = false,
-  });
+  const BankChooseItem({super.key, this.isSelected = false});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: 16.w,
-        vertical: 12.h,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       margin: EdgeInsets.symmetric(horizontal: 16.w),
       height: 52.h,
       width: double.infinity,
@@ -164,8 +166,7 @@ class BankChooseItem extends StatelessWidget {
         "البنك الاهلي المصري",
         style: MainTextStyle.boldTextStyle(
           fontSize: 14,
-          color:
-              isSelected ? MainColors.secondaryDark : MainColors.onSecondary,
+          color: isSelected ? MainColors.secondaryDark : MainColors.onSecondary,
         ),
       ),
     );

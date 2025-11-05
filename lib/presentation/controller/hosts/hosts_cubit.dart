@@ -19,8 +19,18 @@ class HostsCubit extends Cubit<HostsState> {
     required this.addInstructorNewHostUseCase,
     required this.getPendingLinksUseCase,
   }) : super(HostsInitial());
+  bool isLinkNotEmpty = false;
 
   final TextEditingController linkController = TextEditingController();
+  void initLinkListener() {
+    linkController.addListener(() {
+      final isNotEmpty = linkController.text.isNotEmpty;
+      if (isNotEmpty != isLinkNotEmpty) {
+        isLinkNotEmpty = isNotEmpty;
+        emit(LinkTextChanged());
+      }
+    });
+  }
 
   String? selectedLink;
 
@@ -134,7 +144,6 @@ class HostsCubit extends Cubit<HostsState> {
       },
     );
   }
-
 
   int? _getValidInstructorId() {
     if (loginData?.id != null && loginData!.id! > 0) {
@@ -292,7 +301,7 @@ class HostsCubit extends Cubit<HostsState> {
     );
 
     result.fold(
-          (l) {
+      (l) {
         isLoadingMoreLinks = false;
         if (isLoadMore) {
           emit(GetPendingLinksLoadingMoreErrorState(errorMessage: l.message));
@@ -305,7 +314,7 @@ class HostsCubit extends Cubit<HostsState> {
           emit(GetPendingLinksLoadingMoreErrorState(errorMessage: l.message));
         } else {}
       },
-          (r) {
+      (r) {
         isLoadingMoreLinks = false;
 
         if (isLoadMore && getPendingLinksEntity != null) {
@@ -332,6 +341,7 @@ class HostsCubit extends Cubit<HostsState> {
       },
     );
   }
+
   @override
   Future<void> close() {
     linkController.dispose();
