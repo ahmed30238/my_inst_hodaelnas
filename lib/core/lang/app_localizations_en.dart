@@ -291,9 +291,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lectureReport => 'Lecture Report';
 
   @override
-  String get finished => 'Finished';
-
-  @override
   String get underReviewForCancellation => 'Under review for cancellation';
 
   @override
@@ -546,4 +543,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phone => 'Phone';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get started => 'Started';
+
+  @override
+  String get ended => 'Ended';
+
+  @override
+  String get finished => 'Finished';
+
+  @override
+  String get missed => 'Missed';
+
+  @override
+  String get canceled => 'Canceled';
 }

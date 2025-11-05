@@ -11,12 +11,12 @@ import '../../../../data/models/games/get_games_model.dart';
 class GamesBody extends StatelessWidget {
   final GetGamesEntity? getGamesEntity;
   final ScrollController scrollController;
-  final List<GamesModel> availableCategories; // ✅ Changed from List<String>
-  final GamesModel? selectedCategory; // ✅ Changed from String?
-  final Function(GamesModel?) onCategorySelected; // ✅ Changed parameter type
+  final List<GamesModel> availableCategories;
+  final GamesModel? selectedCategory;
+  final Function(GamesModel?) onCategorySelected;
   final Function() onClearFilter;
   final List<GamesDatumModel> filteredGames;
-  final bool isLoadingMore; // ✅ Added for loading more indicator
+  final bool isLoadingMore;
 
   const GamesBody({
     super.key,
@@ -80,11 +80,8 @@ class GamesBody extends StatelessWidget {
           ),
           10.pw,
 
-          // Categories Chips
           ...availableCategories.map((category) {
-            // Calculate games count for this category
             int gamesCount = _getCategoryGamesCount(category);
-
             return Padding(
               padding: EdgeInsets.only(left: 10.w),
               child: _buildFilterChip(
@@ -226,8 +223,8 @@ class GamesBody extends StatelessWidget {
           20.ph,
           Text(
             selectedCategory == null
-                ? 'لا توجد ألعاب متاحة'
-                : 'لا توجد ألعاب في هذا التصنيف',
+                ? 'لا توجد انشطة متاحة'
+                : 'لا توجد انشطة في هذا التصنيف',
             style: MainTextStyle.mediumTextStyle(
               fontSize: 18,
               color: MainColors.onSecondary.withValues(alpha: 0.6),
@@ -236,7 +233,7 @@ class GamesBody extends StatelessWidget {
           10.ph,
           Text(
             selectedCategory == null
-                ? 'لم يتم إضافة أي ألعاب بعد'
+                ? 'لم يتم إضافة أي انشطة بعد'
                 : 'جرب اختيار تصنيف آخر',
             style: MainTextStyle.regularTextStyle(
               fontSize: 14,
@@ -248,7 +245,7 @@ class GamesBody extends StatelessWidget {
             ElevatedButton.icon(
               onPressed: onClearFilter,
               icon: Icon(Icons.clear_all, size: 18.r),
-              label: Text('عرض كل الألعاب'),
+              label: Text('عرض كل الانشطة'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: MainColors.primary,
                 foregroundColor: Colors.white,

@@ -1,21 +1,35 @@
-enum LectureStatesEnum { pending, started, ended, finished, missed, canceled }
+import 'package:eazifly/core/extensions/context.dart';
+import 'package:eazifly/core/routes/router.dart';
 
-extension LectureStatesEXtension on LectureStatesEnum {
-  String get title => switch (this) {
-    LectureStatesEnum.ended => "انتهت",
-    LectureStatesEnum.missed => "فائتة",
-    LectureStatesEnum.finished => "انتهت",
-    LectureStatesEnum.started => "جارية",
-    LectureStatesEnum.pending => "قيد الانتظار",
-    LectureStatesEnum.canceled => "تم الإلغاء",
-  };
+enum LectureStatesEnum {
+  pending(requestValue: "pending"),
+  started(requestValue: "started"),
+  ended(requestValue: "ended"),
+  finished(requestValue: "finished"),
+  missed(requestValue: "missed"),
+  canceled(requestValue: "cancelled");
 
-  String get requestValue => switch (this) {
-    LectureStatesEnum.ended => "ended",
-    LectureStatesEnum.missed => "missed",
-    LectureStatesEnum.finished => "finished",
-    LectureStatesEnum.started => "started",
-    LectureStatesEnum.pending => "pending",
-    LectureStatesEnum.canceled => "canceled",
-  };
+  final String requestValue;
+
+  const LectureStatesEnum({required this.requestValue});
+
+  String localizedTitle() {
+    var lang = navKey.currentContext?.loc!;
+    if (lang == null) return requestValue;
+
+    switch (this) {
+      case LectureStatesEnum.pending:
+        return lang.pending;
+      case LectureStatesEnum.started:
+        return lang.started;
+      case LectureStatesEnum.ended:
+        return lang.ended;
+      case LectureStatesEnum.finished:
+        return lang.finished;
+      case LectureStatesEnum.missed:
+        return lang.missed;
+      case LectureStatesEnum.canceled:
+        return lang.canceled;
+    }
+  }
 }

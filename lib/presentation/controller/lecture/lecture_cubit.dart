@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:developer';
-
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -32,7 +31,6 @@ import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../data/models/games/get_games_model.dart';
 import '../../../domain/entities/general_entities/taps_entities/assignments_entity.dart';
 import '../../../domain/entities/general_entities/taps_entities/quiz_entities.dart';
@@ -86,55 +84,89 @@ class LectureCubit extends Cubit<LectureState> {
     "ملاحظات",
   ];
 
+  // تعديل initController
   void initController({required TickerProvider vsync, required int sessionId}) {
-    bool isStarted =
-        getSessionDetailsEntities?.data?.status?.key ==
-        LectureStatesEnum.started.requestValue;
-    final length = isStarted ? tabs.length : notStartedTabs.length;
-    log("$length");
-    log("$isStarted");
-    controller = TabController(length: length, vsync: vsync)
+    int programId = getSessionDetailsEntities?.data?.programId ?? 0;
+    fillCurrentProgramId(programId);
+    controller = TabController(length: length ?? 0, vsync: vsync)
       ..addListener(() {
         if (controller!.indexIsChanging) {
           emit(TabIndexState());
         }
+
         int programId = getSessionDetailsEntities?.data?.programId ?? 0;
         fillCurrentProgramId(programId);
-        switch (controller?.index) {
-          case 0:
-            if(isStarted) {
-              getSessionContentUsingSessionId(sessionId: sessionId);
-              initSessionContentScrollController(sessionId: sessionId);
-            }
-            break;
-          case 1:
-            getGamesCategories();
-            getGames(programId: programId);
-            initGamesScrollController();
-            break;
-          case 2:
-            getSessionsUsingProgramId(programId: programId);
-            initSessionsScrollController();
-            break;
-          case 3:
-            getQuizzesUsingProgramId(programId: programId);
-            initQuizzesScrollController();
-            break;
-          case 4:
-            getSessionAssignments(sessionId: sessionId);
-            initAssignmentsScrollController(sessionId: sessionId);
-            break;
-          case 5:
-            getSessionReports(sessionId: sessionId);
-            initReportsScrollController(sessionId: sessionId);
-            break;
-          case 6:
-            getUserFeedBack(userId);
-            initFeedbackScrollController(userId);
-            break;
-          default:
+
+        if (isSessionStarted) {
+          _handleStartedSessionTabs(sessionId, programId);
+        } else {
+          _handleNotStartedSessionTabs(sessionId, programId);
         }
       });
+  }
+
+  void _handleStartedSessionTabs(int sessionId, int programId) {
+    switch (controller?.index) {
+      case 0:
+        getSessionContentUsingSessionId(sessionId: sessionId);
+        initSessionContentScrollController(sessionId: sessionId);
+        break;
+      case 1:
+        getGamesCategories();
+        getGames(programId: programId);
+        initGamesScrollController();
+        break;
+      case 2:
+        getSessionsUsingProgramId(programId: programId);
+        initSessionsScrollController();
+        break;
+      case 3:
+        getQuizzesUsingProgramId(programId: programId);
+        initQuizzesScrollController();
+        break;
+      case 4:
+        getSessionAssignments(sessionId: sessionId);
+        initAssignmentsScrollController(sessionId: sessionId);
+        break;
+      case 5:
+        getSessionReports(sessionId: sessionId);
+        initReportsScrollController(sessionId: sessionId);
+        break;
+      case 6:
+        getUserFeedBack(userId);
+        initFeedbackScrollController(userId);
+        break;
+    }
+  }
+
+  void _handleNotStartedSessionTabs(int sessionId, int programId) {
+    switch (controller?.index) {
+      case 0:
+        getGamesCategories();
+        getGames(programId: programId);
+        initGamesScrollController();
+        break;
+      case 1:
+        getSessionsUsingProgramId(programId: programId);
+        initSessionsScrollController();
+        break;
+      case 2:
+        getQuizzesUsingProgramId(programId: programId);
+        initQuizzesScrollController();
+        break;
+      case 3:
+        getSessionAssignments(sessionId: sessionId);
+        initAssignmentsScrollController(sessionId: sessionId);
+        break;
+      case 4:
+        getSessionReports(sessionId: sessionId);
+        initReportsScrollController(sessionId: sessionId);
+        break;
+      case 5:
+        getUserFeedBack(userId);
+        initFeedbackScrollController(userId);
+        break;
+    }
   }
 
   @override
@@ -1123,12 +1155,32 @@ class LectureCubit extends Cubit<LectureState> {
     emit(IncrementUserIndexState());
   }
 
+  void resetSessionDetails() {
+    getSessionDetailsEntities = null;
+  }
+
   void onPreviousUserTapped() {
     if (userIndex > 0) {
       userIndex--;
       fillUserId(usersList[userIndex].id ?? -1);
     }
     emit(DecrementUserIndexState());
+  }
+
+  bool isSessionStarted = false;
+  int? length;
+
+  initSessionDetailsData() {
+    isSessionStarted =
+        getSessionDetailsEntities?.data?.status?.key ==
+        LectureStatesEnum.started.requestValue;
+    log("request value is ${LectureStatesEnum.started.requestValue}");
+    log(
+      "Api Status Key value is ${getSessionDetailsEntities?.data?.status?.key}",
+    );
+    length = isSessionStarted ? tabs.length : notStartedTabs.length;
+    log("taps length $length");
+    log("started session $isSessionStarted");
   }
 
   Future<void> getSessionDetails({required int sessionId}) async {
@@ -1145,6 +1197,7 @@ class LectureCubit extends Cubit<LectureState> {
       },
       (r) {
         getSessionDetailsEntities = r;
+        initSessionDetailsData();
         usersList.addAll(r.data?.users ?? []);
         getSessionDetailsLoading = false;
         emit(GetSessionDetailsSuccessState());
