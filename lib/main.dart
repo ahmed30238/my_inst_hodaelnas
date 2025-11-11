@@ -12,6 +12,9 @@ import 'package:quick_log/quick_log.dart';
 import 'package:requests_inspector/requests_inspector.dart';
 import 'package:timezone/data/latest.dart' as tz;
 
+import 'core/config/app_config.dart';
+import 'core/config/production_config.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Logger logger = const Logger("Main Logger");
@@ -36,7 +39,7 @@ void main() async {
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
     return true;
   };
-
+  AppConfig.instance = getProductionConfig();
   runApp(
     const RequestsInspector(
       enabled: kDebugMode,

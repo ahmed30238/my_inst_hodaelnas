@@ -28,7 +28,6 @@ class EndPoints {
   static const changePassword = "change/password";
   static const checkChat = "check/chat";
   static const updateProfile = "update/profile";
-  static const cancelSessionRequests = "get/requests/cancel/session";
 
   static String getSessionContentUsingSessionId({required int sessionId}) =>
       "session/content/$sessionId";
@@ -233,8 +232,8 @@ class EndPoints {
 
   static const addInstructorNewHosts = "meeting/host/links";
   static const addMeetingSessionContentAfterSession = "session/assign/content";
-  static const updateInstructorMaxGenderAge = "update/max/gender/age";
   static const rateMeetingSession = "rate/meeting/session";
+  static const updateInstructorMaxGenderAge = "update/max/gender/age";
   static const rateOptions = "rate/option";
 
   static String getInstructorMaxGenderAge({required int instructorId}) =>

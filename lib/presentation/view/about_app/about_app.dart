@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -7,6 +6,7 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import '../../../core/config/app_config.dart';
 
 class AboutApp extends StatefulWidget {
   const AboutApp({super.key});
@@ -21,6 +21,7 @@ class _AboutAppState extends State<AboutApp> {
 
   @override
   void initState() {
+    log("email ${loginData?.email}");
     super.initState();
     _loadAppInfo();
     _checkIfDeveloper();
@@ -36,7 +37,7 @@ class _AboutAppState extends State<AboutApp> {
   Future<void> _checkIfDeveloper() async {
     final email = loginData?.email ?? "";
 
-    if (email == 'Nadeembarakat7@gmail.com') {
+    if (email == 'xalaa25@gmail.com') {
       log(email);
       setState(() {
         isDeveloper = true;
@@ -65,6 +66,10 @@ class _AboutAppState extends State<AboutApp> {
                   _infoRow("🏷️ رقم الإصدار:", packageInfo!.version),
                   10.ph,
                   _infoRow("⚙️ رقم البناء:", packageInfo!.buildNumber),
+                  Text("internal test"),
+                  AppConfig.instance.isProduction
+                      ? Text("production flavor")
+                      : Text("test flavor"),
 
                   if (isDeveloper) ...[
                     const Divider(height: 30),
