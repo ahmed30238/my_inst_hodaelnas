@@ -7,28 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:960255976764:android:3ca76e8fd129a0a4152a39",
+        "mobilesdk_app_id": "1:960255976764:android:c3b3d43374e77ab5152a39",
         "android_client_info": {
-          "package_name": "com.example.HodaElnas"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyBvMoDWLtIq7fVZ4L_nDVsD_9rYhYwykZk"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:960255976764:android:fc652988c0a1e497152a39",
-        "android_client_info": {
-          "package_name": "com.example.HodaElnasInstructor"
+          "package_name": "com.hodaelnas.hodaelnas"
         }
       },
       "oauth_client": [],
@@ -48,6 +29,25 @@
         "mobilesdk_app_id": "1:960255976764:android:08372e101debbaa5152a39",
         "android_client_info": {
           "package_name": "com.hodaelnas.hodaelnasinstructor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBvMoDWLtIq7fVZ4L_nDVsD_9rYhYwykZk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:960255976764:android:2a76f88cf9239de3152a39",
+        "android_client_info": {
+          "package_name": "com.hodaelnas.hodaelnasinstructor.dev"
         }
       },
       "oauth_client": [],
