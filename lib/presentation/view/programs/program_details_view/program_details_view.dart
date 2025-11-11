@@ -113,7 +113,7 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
                 return const LectureTimeTableShimmer();
               }
               return SizedBox(
-                height: 400.h,
+                height: cubit.controller.index == 2 ? 500.h : 400.h,
                 child: cubit.screens(context)[cubit.controller.index],
               );
             },
