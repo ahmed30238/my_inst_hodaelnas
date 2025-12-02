@@ -25,7 +25,7 @@ class ReportDataToJson {
   final int programId;
   final int meetingSessionId;
   final int? instructorId; // nullable
-  final int? userId; // nullable
+  final List<int>? userId; // nullable
   final int? clientId; // nullable
   final String reportMakerType; // user, instructor, client
   final String reportForType; // user, instructor, client
@@ -47,7 +47,7 @@ class ReportDataToJson {
       'program_id': programId,
       'meeting_session_id': meetingSessionId,
       'instructor_id': instructorId,
-      'user_id': userId,
+      'user_id[]': userId,
       'client_id': clientId,
       'report_maker_type': reportMakerType,
       'report_for_type': reportForType,

@@ -19,7 +19,7 @@ import '../../../../controller/lecture_report_controller/lecturereport_state.dar
 class StudentEvaluation extends StatefulWidget {
   final int sessionId;
   final int programId;
-  final int userId;
+  final List<int> userId;
 
   const StudentEvaluation({
     super.key,

@@ -452,10 +452,10 @@ class AppRouter {
       case RoutePaths.homeNotificationView:
         return createRoute(const HomeNotificationView(), settings);
       case RoutePaths.lectureReportView:
-        var arguemtns = settings.arguments as Map<String, dynamic>;
-        int programId = arguemtns['programId'] as int? ?? 0;
-        int userId = arguemtns['userId'] as int? ?? 0;
-        int sessionId = arguemtns['sessionId'] as int? ?? 0;
+        var arguments = settings.arguments as Map<String, dynamic>;
+        int programId = arguments['programId'] as int? ?? 0;
+        List<int> userIds = arguments['userId'] as List<int>? ?? [];
+        int sessionId = arguments['sessionId'] as int? ?? 0;
         return createRoute(
           BlocProvider(
             create: (context) => LectureReportCubit(
@@ -467,7 +467,7 @@ class AppRouter {
             ),
             child: LectureReportView(
               programId: programId,
-              userId: userId,
+              userId: userIds,
               sessionId: sessionId,
             ),
           ),

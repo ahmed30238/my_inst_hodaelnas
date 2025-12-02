@@ -3,7 +3,7 @@ import 'app_config.dart';
 AppConfig getTestingConfig() {
   return AppConfig(
     apiBaseUrl:
-        "https://api.hodaelnas.online/api", // TODO: replace with test link
+    "https://hudaelnas.eazifly.com/api",
     appName: 'هدى للناس معلم(تجريبي)',
     isProduction: false,
   );

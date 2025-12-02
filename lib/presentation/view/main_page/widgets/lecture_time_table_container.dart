@@ -69,13 +69,23 @@ class LectureTimeTableContainer extends StatelessWidget {
                     if (state == LectureStatesEnum.started.requestValue) {
                       openUrl(model?.meetingUrl ?? "", context);
                     } else if (state == LectureStatesEnum.ended.requestValue) {
+                      if (model == null) {
+                        delightfulToast(message: "حدث خطأ", context: context);
+                        return;
+                      }
+                      final userIdsList = List<int>.from(
+                        model!.users!.map((e) => e.id),
+                      );
+
+                      log("User IDs: $userIdsList");
+
                       Navigator.pushNamed(
                         context,
                         RoutePaths.lectureReportView,
                         arguments: {
                           "programId": model?.programId ?? 0,
                           "sessionId": model?.id ?? 0,
-                          "userId": model?.users?.first.id ?? 0, // TODO
+                          "userId": userIdsList,
                         },
                       );
                     } else {

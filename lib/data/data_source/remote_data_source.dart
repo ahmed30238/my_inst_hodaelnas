@@ -1566,7 +1566,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }) async {
     var response = await NetworkCall().post(
       path: EndPoints.postSessionReport,
-      data: FormData.fromMap(data.toJson()),
+      data: data.toJson(),
     );
 
     if (response?.statusCode == 200) {

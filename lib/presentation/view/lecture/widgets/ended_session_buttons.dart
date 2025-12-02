@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/component/custom_elevated_btn.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
@@ -63,15 +65,23 @@ class EndedSessionButtons extends StatelessWidget {
         Expanded(
           child: CustomElevatedButton(
             text: lang.writeReport,
-            onPressed: () => Navigator.pushNamed(
-              context,
-              RoutePaths.lectureReportView,
-              arguments: {
-                "programId": model?.programId ?? 0,
-                "sessionId": model?.id ?? 0,
-                "userId": cubit.userId,
-              },
-            ),
+            onPressed: () {
+              final userIdsList = List<int>.from(
+                  cubit.usersList.map((e) => e.id)
+              );
+
+              log("User IDs: $userIdsList");
+
+              Navigator.pushNamed(
+                context,
+                RoutePaths.lectureReportView,
+                arguments: {
+                  "programId": model?.programId ?? 0,
+                  "sessionId": model?.id ?? 0,
+                  "userId": userIdsList,
+                },
+              );
+            },
             height: 42.h,
             color: MainColors.primary,
             radius: 16.r,

@@ -177,7 +177,7 @@ class LectureReportCubit extends Cubit<LecturereportState> {
   Future<void> postSessionReport({
     required int sessionId,
     required int programId,
-    required int userId,
+    required List<int> userId,
   }) async {
     postSessionReportLoader = true;
     emit(PostSessionReportLoadingState());
@@ -461,34 +461,33 @@ class LectureReportCubit extends Cubit<LecturereportState> {
     emit(UpdateOptionsValueState());
   }
 
-  // في الـ Cubit
-  Future<void> submitSessionData({
-    required int sessionId,
-    required int programId,
-    required int userId,
-    required bool hasAssignment,
-  }) async {
-    try {
-      // 1. Post Report
-      await postSessionReport(
-        sessionId: sessionId,
-        programId: programId,
-        userId: userId,
-      );
-
-      // 2. Rate Session
-      await rateMeetingSession(sessionId: sessionId);
-
-      // 3. Post Assignment if needed
-      if (!noAssignment) {
-        await postSessionAssignment(sessionId: sessionId);
-      }
-
-      emit(AllSessionDataSubmittedSuccessState());
-    } catch (e) {
-      emit(SessionDataSubmissionErrorState(errorMessage: e.toString()));
-    }
-  }
+  // Future<void> submitSessionData({
+  //   required int sessionId,
+  //   required int programId,
+  //   required int userId,
+  //   required bool hasAssignment,
+  // }) async {
+  //   try {
+  //     // 1. Post Report
+  //     await postSessionReport(
+  //       sessionId: sessionId,
+  //       programId: programId,
+  //       userId: userId,
+  //     );
+  //
+  //     // 2. Rate Session
+  //     await rateMeetingSession(sessionId: sessionId);
+  //
+  //     // 3. Post Assignment if needed
+  //     if (!noAssignment) {
+  //       await postSessionAssignment(sessionId: sessionId);
+  //     }
+  //
+  //     emit(AllSessionDataSubmittedSuccessState());
+  //   } catch (e) {
+  //     emit(SessionDataSubmissionErrorState(errorMessage: e.toString()));
+  //   }
+  // }
 
   @override
   Future<void> close() {
