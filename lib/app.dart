@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'core/config/app_config.dart';
 import 'core/lang/app_localizations.dart';
 
 class MyApp extends StatelessWidget {
@@ -68,7 +69,9 @@ class MyApp extends StatelessWidget {
                   theme: ThemeData(
                     scaffoldBackgroundColor: MainColors.surface2,
                   ),
-                  initialRoute: RoutePaths.splashScreen,
+                  initialRoute: AppConfig.instance.isProduction
+                      ? RoutePaths.splashScreen
+                      : RoutePaths.lectureView,
                   locale: Locale(state.locale),
                   supportedLocales: AppLocalizations.supportedLocales,
                   localizationsDelegates:

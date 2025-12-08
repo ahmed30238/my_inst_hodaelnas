@@ -1146,25 +1146,19 @@ class LectureCubit extends Cubit<LectureState> {
   List<GetSessionDetailsUserModel> usersList = [];
   int userIndex = 0;
 
-  void onNextUserTapped() {
-    if (userIndex < usersList.length - 1) {
-      userIndex++;
-      fillUserId(usersList[userIndex].id ?? -1);
-      getSessionDetails(sessionId: 1); //TODO
-    }
+  void updateUserIndex(int index) {
+    userIndex = index;
+  }
+
+  PageController usersPageViewController = PageController();
+
+  void increase(int index) {
+    index++;
     emit(IncrementUserIndexState());
   }
 
   void resetSessionDetails() {
     getSessionDetailsEntities = null;
-  }
-
-  void onPreviousUserTapped() {
-    if (userIndex > 0) {
-      userIndex--;
-      fillUserId(usersList[userIndex].id ?? -1);
-    }
-    emit(DecrementUserIndexState());
   }
 
   bool isSessionStarted = false;
