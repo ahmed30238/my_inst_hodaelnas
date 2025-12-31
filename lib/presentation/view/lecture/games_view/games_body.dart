@@ -2,6 +2,7 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/domain/entities/get_games_entity.dart';
+// import 'package:eazifly/presentation/view/lecture/games_view/widgets/flip_card_widget.dart';
 import 'package:eazifly/presentation/view/lecture/games_view/widgets/i_frame_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -34,32 +35,33 @@ class GamesBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _buildFilterSection(),
-        10.ph,
-        Expanded(
-          child: filteredGames.isEmpty
-              ? _buildEmptyState()
-              : ListView.builder(
-                  controller: scrollController,
-                  physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  itemCount: filteredGames.length + (isLoadingMore ? 1 : 0),
-                  itemBuilder: (context, index) {
-                    // Loading indicator at the end
-                    if (index == filteredGames.length) {
-                      return _buildLoadingMoreIndicator();
-                    }
+        Text("cdsfdsfsdcsd"),
+        // _buildFilterSection(),
+        // 10.ph,
+        // Expanded(
+        //   child: filteredGames.isEmpty
+        //       ? _buildEmptyState()
+        //       : ListView.builder(
+        //           controller: scrollController,
+        //           physics: const BouncingScrollPhysics(),
+        //           padding: EdgeInsets.symmetric(horizontal: 16.w),
+        //           itemCount: filteredGames.length + (isLoadingMore ? 1 : 0),
+        //           itemBuilder: (context, index) {
+        //             // Loading indicator at the end
+        //             if (index == filteredGames.length) {
+        //               return _buildLoadingMoreIndicator();
+        //             }
 
-                    final item = filteredGames[index];
-                    return Padding(
-                      padding: EdgeInsets.only(
-                        bottom: index == filteredGames.length - 1 ? 0 : 20.h,
-                      ),
-                      child: _buildGameCard(item),
-                    );
-                  },
-                ),
-        ),
+        //             final item = filteredGames[index];
+        //             return Padding(
+        //               padding: EdgeInsets.only(
+        //                 bottom: index == filteredGames.length - 1 ? 0 : 20.h,
+        //               ),
+        //               child: _buildGameCard(item),
+        //             );
+        //           },
+        //         ),
+        // ),
       ],
     );
   }

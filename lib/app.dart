@@ -1,4 +1,3 @@
-import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/router.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -14,11 +13,11 @@ import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
+import 'package:eazifly/presentation/view/lecture/games_view/widgets/flip_card_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'core/config/app_config.dart';
 import 'core/lang/app_localizations.dart';
 
 class MyApp extends StatelessWidget {
@@ -63,15 +62,16 @@ class MyApp extends StatelessWidget {
               if (state is AppLanguageCurrentState) {
                 // var langCubit = ApplanuageCubit().get(context);
                 return MaterialApp(
+                  home: const FirstScreen(),
                   navigatorObservers: [navigatorObservers],
                   navigatorKey: navKey,
                   onGenerateRoute: AppRouter.onGenerateRoutes,
                   theme: ThemeData(
                     scaffoldBackgroundColor: MainColors.surface2,
                   ),
-                  initialRoute: AppConfig.instance.isProduction
-                      ? RoutePaths.splashScreen
-                      : RoutePaths.lectureView,
+                  // initialRoute: AppConfig.instance.isProduction
+                  //     ? RoutePaths.splashScreen
+                  //     : RoutePaths.lectureView,
                   locale: Locale(state.locale),
                   supportedLocales: AppLocalizations.supportedLocales,
                   localizationsDelegates:
@@ -85,6 +85,17 @@ class MyApp extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+class FirstScreen extends StatelessWidget {
+  const FirstScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: FlipCardWidget(),
     );
   }
 }

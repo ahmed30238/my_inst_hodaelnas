@@ -1,12 +1,7 @@
-import 'dart:developer';
 import 'package:badges/badges.dart';
-import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/component/custom_tapbar.dart';
-import 'package:eazifly/core/component/shimmer_widget.dart';
 import 'package:eazifly/core/enums/lecture_states_enum.dart';
-import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
-import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/cancelation_requests/cancelation_requests_cubit.dart';

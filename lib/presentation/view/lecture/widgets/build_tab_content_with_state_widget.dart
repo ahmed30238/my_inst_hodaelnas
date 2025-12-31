@@ -1,6 +1,5 @@
 import 'package:eazifly/presentation/view/lecture/widgets/tabs_view_list.dart';
 import 'package:flutter/material.dart';
-
 import '../../../../core/enums/lecture_states_enum.dart';
 import '../../../controller/lecture/lecture_cubit.dart';
 import '../../../controller/students/students_cubit.dart';
