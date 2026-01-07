@@ -263,4 +263,9 @@ class EndPoints {
     required int currentPage,
   }) =>
       "word/wall/games?program_id=$programId&page=$currentPage&per_page=$perPage";
+  /////// activities
+  static String getAllActivityFolders() => "activity-folders";
+  static String getFolderById({required int folderId}) =>
+      "activity-folders/show/$folderId";
+  static String getAllActivities({required int folderId}) => "activities";
 }
