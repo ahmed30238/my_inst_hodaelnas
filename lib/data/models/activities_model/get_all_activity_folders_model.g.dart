@@ -8,35 +8,109 @@ part of 'get_all_activity_folders_model.dart';
 
 GetAllActivityFoldersModel _$GetAllActivityFoldersModelFromJson(
   Map<String, dynamic> json,
-) => GetAllActivityFoldersModel();
+) => GetAllActivityFoldersModel()
+  ..status = (json['status'] as num?)?.toInt()
+  ..message = json['message'] as String?
+  ..meta = json['meta'] == null
+      ? null
+      : GeneralMetaModel.fromJson(json['meta'] as Map<String, dynamic>)
+  ..links = json['links'] == null
+      ? null
+      : GeneralLinksModel.fromJson(json['links'] as Map<String, dynamic>)
+  ..data = (json['data'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            GetAllActivityFoldersDatumModel.fromJson(e as Map<String, dynamic>),
+      )
+      .toList();
 
 Map<String, dynamic> _$GetAllActivityFoldersModelToJson(
   GetAllActivityFoldersModel instance,
-) => <String, dynamic>{};
+) => <String, dynamic>{
+  'status': instance.status,
+  'message': instance.message,
+  'meta': instance.meta?.toJson(),
+  'links': instance.links?.toJson(),
+  'data': instance.data?.map((e) => e.toJson()).toList(),
+};
 
 GetAllActivityFoldersDatumModel _$GetAllActivityFoldersDatumModelFromJson(
   Map<String, dynamic> json,
-) => GetAllActivityFoldersDatumModel();
+) => GetAllActivityFoldersDatumModel()
+  ..id = (json['id'] as num?)?.toInt()
+  ..name = json['name'] as String?
+  ..parentId = json['parent_id'] as String?
+  ..fullPath = json['full_path'] as String?
+  ..parent = json['parent'] == null
+      ? null
+      : GetAllActivityFoldersChildModel.fromJson(
+          json['parent'] as Map<String, dynamic>,
+        )
+  ..children = (json['children'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            GetAllActivityFoldersChildModel.fromJson(e as Map<String, dynamic>),
+      )
+      .toList()
+  ..activities = (json['activities'] as List<dynamic>?)
+      ?.map(
+        (e) => GetAllActivityFoldersActivityModel.fromJson(
+          e as Map<String, dynamic>,
+        ),
+      )
+      .toList();
 
 Map<String, dynamic> _$GetAllActivityFoldersDatumModelToJson(
   GetAllActivityFoldersDatumModel instance,
-) => <String, dynamic>{};
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'parent_id': instance.parentId,
+  'full_path': instance.fullPath,
+  'parent': instance.parent?.toJson(),
+  'children': instance.children?.map((e) => e.toJson()).toList(),
+  'activities': instance.activities?.map((e) => e.toJson()).toList(),
+};
 
 GetAllActivityFoldersActivityModel _$GetAllActivityFoldersActivityModelFromJson(
   Map<String, dynamic> json,
-) => GetAllActivityFoldersActivityModel();
+) => GetAllActivityFoldersActivityModel()
+  ..id = (json['id'] as num?)?.toInt()
+  ..title = json['title'] as String?
+  ..activityType = json['activity_type'] as String?
+  ..folderId = json['folder_id'] as String?;
 
 Map<String, dynamic> _$GetAllActivityFoldersActivityModelToJson(
   GetAllActivityFoldersActivityModel instance,
-) => <String, dynamic>{};
+) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'activity_type': instance.activityType,
+  'folder_id': instance.folderId,
+};
 
 GetAllActivityFoldersChildModel _$GetAllActivityFoldersChildModelFromJson(
   Map<String, dynamic> json,
-) => GetAllActivityFoldersChildModel();
+) => GetAllActivityFoldersChildModel()
+  ..id = (json['id'] as num?)?.toInt()
+  ..name = json['name'] as String?
+  ..parentId = json['parent_id'] as String?
+  ..fullPath = json['full_path'] as String?
+  ..parent = json['parent'] == null
+      ? null
+      : GetAllActivityFoldersChildModel.fromJson(
+          json['parent'] as Map<String, dynamic>,
+        );
 
 Map<String, dynamic> _$GetAllActivityFoldersChildModelToJson(
   GetAllActivityFoldersChildModel instance,
-) => <String, dynamic>{};
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'parent_id': instance.parentId,
+  'full_path': instance.fullPath,
+  'parent': instance.parent?.toJson(),
+};
 
 GetAllActivityFoldersLinksModel _$GetAllActivityFoldersLinksModelFromJson(
   Map<String, dynamic> json,

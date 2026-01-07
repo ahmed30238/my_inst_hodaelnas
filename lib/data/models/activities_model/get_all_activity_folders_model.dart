@@ -1,3 +1,4 @@
+import 'package:eazifly/data/models/general_models/pagination_model.dart';
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
 import 'package:eazifly/domain/entities/general_entities/pagination_entities.dart';
 import 'package:json_annotation/json_annotation.dart';

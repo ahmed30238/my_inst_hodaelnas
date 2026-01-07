@@ -7,6 +7,8 @@ import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/network/end_points.dart';
 import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
+import 'package:eazifly/data/models/activities_model/get_activity_by_id_model.dart';
+import 'package:eazifly/data/models/activities_model/get_all_activities_model.dart';
 import 'package:eazifly/data/models/activities_model/get_all_activity_folders_model.dart';
 import 'package:eazifly/data/models/activities_model/get_folder_by_id_model.dart';
 import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
@@ -92,6 +94,7 @@ import 'package:eazifly/data/models/sessions/request_to_cancel_session.dart';
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/user/feedback_models/make_feedback_read/make_feedback_read.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
+import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dart';
 
 import '../../core/no_return_data_model/no_return_data_model.dart';
 import '../models/get_pending_links_model/get_pending_links_model.dart';
@@ -402,9 +405,15 @@ abstract class BaseRemoteDataSource {
     required int perPage,
     required int currentPage,
   });
-  ///// ACTIVITIES
+
+  /// ACTIVITIES
   Future<GetAllActivityFoldersModel> getAllAvtivityFolders();
   Future<GetFolderByIdModel> getFolderById({required int folderId});
+  Future<GetAllActivitiesModel> getAllActivities({
+    required int perPage,
+    required int currentPage,
+  });
+  Future<GetActivityByIdEntity> getActivityById({required int activityId});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -2155,9 +2164,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetFolderByIdModel> getFolderById({
-    required int folderId,
-  }) async {
+  Future<GetFolderByIdModel> getFolderById({required int folderId}) async {
     var response = await NetworkCall().get(
       path: EndPoints.getFolderById(folderId: folderId),
     );
@@ -2165,6 +2172,62 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetFolderByIdModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetAllActivitiesModel> getAllActivities({
+    required int perPage,
+    required int currentPage,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getAllActivities(
+        perPage: perPage,
+        currentPage: currentPage,
+      ),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetAllActivitiesModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetActivityByIdModel> getActivityById({
+    required int activityId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getActivityById(activityId: activityId),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetActivityByIdModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(

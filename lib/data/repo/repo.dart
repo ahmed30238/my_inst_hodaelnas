@@ -49,7 +49,9 @@ import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart'
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
+import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
+import 'package:eazifly/domain/entities/activities/get_allactivities_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_folder_by_id_entity.dart';
 import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
 import 'package:eazifly/domain/entities/check_chat_entity.dart';
@@ -1253,9 +1255,43 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetFolderByIdEntity>> getFolderById({required int folderId}) async {
-       try {
-      final result = await baseRemoteDataSource.getFolderById(folderId: folderId);
+  Future<Either<Failure, GetFolderByIdEntity>> getFolderById({
+    required int folderId,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.getFolderById(
+        folderId: folderId,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetAllActivitiesEntity>> getAllActivities({
+    required int currentPage,
+    required int perPage,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.getAllActivities(
+        perPage: perPage,
+        currentPage: currentPage,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetActivityByIdEntity>> getActivityById({
+    required int activityId,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.getActivityById(
+        activityId: activityId,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
