@@ -7,6 +7,8 @@ import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/network/end_points.dart';
 import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
+import 'package:eazifly/data/models/activities_model/get_all_activity_folders_model.dart';
+import 'package:eazifly/data/models/activities_model/get_folder_by_id_model.dart';
 import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
 import 'package:eazifly/data/models/auth/change_password_model.dart';
 import 'package:eazifly/data/models/auth/login_model.dart';
@@ -400,6 +402,9 @@ abstract class BaseRemoteDataSource {
     required int perPage,
     required int currentPage,
   });
+  ///// ACTIVITIES
+  Future<GetAllActivityFoldersModel> getAllAvtivityFolders();
+  Future<GetFolderByIdModel> getFolderById({required int folderId});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -2110,6 +2115,56 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetRateOptionsModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetAllActivityFoldersModel> getAllAvtivityFolders() async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getAllActivityFolders(),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetAllActivityFoldersModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetFolderByIdModel> getFolderById({
+    required int folderId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getFolderById(folderId: folderId),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetFolderByIdModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(

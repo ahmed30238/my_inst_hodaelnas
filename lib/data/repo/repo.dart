@@ -49,6 +49,8 @@ import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart'
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
+import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
+import 'package:eazifly/domain/entities/activities/get_folder_by_id_entity.dart';
 import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
 import 'package:eazifly/domain/entities/check_chat_entity.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
@@ -1233,6 +1235,27 @@ class Repository extends BaseRepository {
   Future<Either<Failure, GetRateOptionsModel>> getRateOptions() async {
     try {
       final result = await baseRemoteDataSource.getRateOptions();
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetAllActivityFoldersEntity>>
+  getAllActivityFolders() async {
+    try {
+      final result = await baseRemoteDataSource.getAllAvtivityFolders();
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetFolderByIdEntity>> getFolderById({required int folderId}) async {
+       try {
+      final result = await baseRemoteDataSource.getFolderById(folderId: folderId);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

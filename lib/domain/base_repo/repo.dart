@@ -18,6 +18,8 @@ import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_fold
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/reports/post_report_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
+import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
+import 'package:eazifly/domain/entities/activities/get_folder_by_id_entity.dart';
 import 'package:eazifly/domain/entities/add_instructor_new_host_entities.dart';
 import 'package:eazifly/domain/entities/assign_favourite_payment_method_entity.dart';
 import 'package:eazifly/domain/entities/assign_payment_method_entities.dart';
@@ -33,15 +35,15 @@ import 'package:eazifly/domain/entities/destroy_availability_time_entities.dart'
 import 'package:eazifly/domain/entities/general_entities/taps_entities/assignments_entity.dart';
 import 'package:eazifly/domain/entities/general_entities/taps_entities/report_entities.dart';
 import 'package:eazifly/domain/entities/general_entities/taps_entities/session_list_entities.dart';
+import 'package:eazifly/domain/entities/get_assigned_payment_methods_entity.dart';
 import 'package:eazifly/domain/entities/get_assignment_details_entities.dart';
 import 'package:eazifly/domain/entities/get_availability_entities.dart';
-import 'package:eazifly/domain/entities/get_assigned_payment_methods_entity.dart';
+import 'package:eazifly/domain/entities/get_available_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_cancelation_requests_entities.dart';
 import 'package:eazifly/domain/entities/get_games_categories.dart';
 import 'package:eazifly/domain/entities/get_games_entity.dart';
 import 'package:eazifly/domain/entities/get_home_quizzes_entities.dart';
-import 'package:eazifly/domain/entities/get_available_payment_method_entities.dart';
 import 'package:eazifly/domain/entities/get_instructor_max_gender_age_entities.dart';
 import 'package:eazifly/domain/entities/get_latest_notifications_entities.dart';
 import 'package:eazifly/domain/entities/get_meeting_url_entity.dart';
@@ -425,5 +427,10 @@ abstract class BaseRepository {
 
   Future<Either<Failure, NoReturnDataEntity>> rateMeetingSession({
     required RateMeetingSessionToJson data,
+  });
+  ////// ACTIVITIES
+  Future<Either<Failure, GetAllActivityFoldersEntity>> getAllActivityFolders();
+  Future<Either<Failure, GetFolderByIdEntity>> getFolderById({
+    required int folderId,
   });
 }
