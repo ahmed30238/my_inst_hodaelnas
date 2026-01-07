@@ -1,4 +1,4 @@
-import 'package:dartz/dartz.dart';
+ import 'package:dartz/dartz.dart';
 import 'package:eazifly/core/general_failure/failure.dart';
 import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
 import 'package:eazifly/domain/entities/change_password_entities.dart';
@@ -17,11 +17,9 @@ class MockBuildContext extends Mock implements BuildContext {}
 void main() {
   late ChangePasswordCubit sut;
   late MockChangePasswordUseCase mockChangePasswordUseCase;
-  late MockBuildContext mockContext;
 
   setUp(() {
     mockChangePasswordUseCase = MockChangePasswordUseCase();
-    mockContext = MockBuildContext();
     
     sut = ChangePasswordCubit(
       changePasswordUsecase: mockChangePasswordUseCase,

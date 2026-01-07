@@ -6,7 +6,6 @@ import 'package:eazifly/domain/entities/get_games_entity.dart';
 import 'package:eazifly/presentation/view/lecture/games_view/widgets/i_frame_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../../data/models/games/get_games_model.dart';
 
 class GamesBody extends StatelessWidget {

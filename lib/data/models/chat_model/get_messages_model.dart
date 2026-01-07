@@ -7,7 +7,9 @@ part 'get_messages_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class GetMessagesModel extends GetMessagesEntities {
-  GetMessagesModel();
+  GetMessagesModel(
+    
+  );
 
   factory GetMessagesModel.fromJson(Map<String, dynamic> json) =>
       _$GetMessagesModelFromJson(json);

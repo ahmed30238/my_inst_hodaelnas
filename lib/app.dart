@@ -1,3 +1,5 @@
+import 'package:eazifly/core/config/app_config.dart';
+import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/router.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
@@ -62,16 +64,16 @@ class MyApp extends StatelessWidget {
               if (state is AppLanguageCurrentState) {
                 // var langCubit = ApplanuageCubit().get(context);
                 return MaterialApp(
-                  home: const FirstScreen(),
+                 // home: const FirstScreen(),
                   navigatorObservers: [navigatorObservers],
                   navigatorKey: navKey,
                   onGenerateRoute: AppRouter.onGenerateRoutes,
                   theme: ThemeData(
                     scaffoldBackgroundColor: MainColors.surface2,
                   ),
-                  // initialRoute: AppConfig.instance.isProduction
-                  //     ? RoutePaths.splashScreen
-                  //     : RoutePaths.lectureView,
+                   initialRoute: AppConfig.instance.isProduction
+                       ? RoutePaths.splashScreen
+                       : RoutePaths.lectureView,
                   locale: Locale(state.locale),
                   supportedLocales: AppLocalizations.supportedLocales,
                   localizationsDelegates:
