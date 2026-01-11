@@ -207,3 +207,20 @@ class GetAllActivityFoldersErrorState extends LectureState {
   final String error;
   GetAllActivityFoldersErrorState(this.error);
 }
+
+class GetFolderByIdLoadingState extends LectureState {}
+
+class GetFolderByIdSuccessState extends LectureState {}
+
+class GetFolderByIdErrorState extends LectureState {
+  final String error;
+  GetFolderByIdErrorState(this.error);
+}
+class GetActivityByIdLoadingState extends LectureState {}
+
+class GetActivityByIdSuccessState extends LectureState {}
+
+class GetActivityByIdErrorState extends LectureState {
+  final String error;
+  GetActivityByIdErrorState(this.error);
+}

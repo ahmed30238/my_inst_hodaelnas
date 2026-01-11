@@ -76,7 +76,7 @@ Widget buildTabContentWithState(
           getSessionsUsingProgramIdEntities:
               cubit.getSessionsUsingProgramIdEntities,
           getUserFeedbackEntities: cubit.getUserFeedbackEntities,
-          getGamesEntity: cubit.activityFoldersEntity,
+          getAllActivityFoldersEntity: cubit.activityFoldersEntity,
         )[tabIndex]
       : notStartedTabsView(
           userId: userId,
@@ -94,6 +94,6 @@ Widget buildTabContentWithState(
           getSessionsUsingProgramIdEntities:
               cubit.getSessionsUsingProgramIdEntities,
           getUserFeedbackEntities: cubit.getUserFeedbackEntities,
-          // getGamesEntity: cubit.activityFoldersEntity,
+          getFoldersEntity: cubit.activityFoldersEntity,
         )[tabIndex];
 }

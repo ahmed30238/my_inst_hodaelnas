@@ -7,7 +7,9 @@ import 'package:eazifly/core/no_return_data_model/no_return_data_entity.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/sessions/add_meeting_session_content_to_json.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
+import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
+import 'package:eazifly/domain/entities/activities/get_folder_by_id_entity.dart';
 import 'package:eazifly/domain/entities/general_entities/taps_entities/report_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
 import 'package:eazifly/domain/entities/get_games_categories.dart';
@@ -16,7 +18,9 @@ import 'package:eazifly/domain/entities/get_session_content_using_session_id_ent
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
+import 'package:eazifly/domain/use_cases/activities/get_activity_by_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/activities/get_all_activity_folders_usecase.dart';
+import 'package:eazifly/domain/use_cases/activities/get_folder_by_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/add_meeting_session_content_after_session.dart';
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_games_categories_usecase.dart';
@@ -51,6 +55,8 @@ class LectureCubit extends Cubit<LectureState> {
     required this.getSessionContentUsingSessionIdUseCase,
     required this.addMeetingSessionContentAfterSessionUseCase,
     required this.getAllActivityFoldersUseCase,
+    required this.getFolderByIdUseCase,
+    required this.getActivityByIdUseCase,
     // required this.getGamesUseCase,
     // required this.getGamesCategoriesUseCase,
   }) : super(LectureInitial());
@@ -322,6 +328,57 @@ class LectureCubit extends Cubit<LectureState> {
         activityFoldersLoading = false;
         activityFoldersEntity = data;
         emit(GetAllActivityFoldersSuccessState());
+      },
+    );
+  }
+
+  GetFolderByIdUsecase getFolderByIdUseCase;
+  bool getFolderByIdLoader = false;
+  GetFolderByIdEntity? getFolderByIdEntity;
+
+  Future<void> getFolderById({required int folderId}) async {
+    getFolderByIdLoader = true;
+    emit(GetFolderByIdLoadingState());
+
+    final result = await getFolderByIdUseCase.call(
+      parameter: GetFolderByIdParameters(folderId: folderId),
+    );
+
+    result.fold(
+      (failure) {
+        getFolderByIdLoader = false;
+        emit(GetFolderByIdErrorState(failure.message));
+      },
+      (data) {
+        getFolderByIdLoader = false;
+        getFolderByIdEntity = data;
+        emit(GetFolderByIdSuccessState());
+      },
+    );
+  }
+
+  // Get Activity By Id
+  bool getActivityByIdLoader = false;
+  GetActivityByIdEntity? getActivityByIdEntity;
+  GetActivityByIdUseCase getActivityByIdUseCase;
+
+  Future<void> getActivityById({required int activityId}) async {
+    getActivityByIdLoader = true;
+    emit(GetActivityByIdLoadingState());
+
+    final result = await getActivityByIdUseCase.call(
+      parameter: GetActivityByIdParameters(activityId: activityId),
+    );
+
+    result.fold(
+      (failure) {
+        getActivityByIdLoader = false;
+        emit(GetActivityByIdErrorState(failure.message));
+      },
+      (data) {
+        getActivityByIdLoader = false;
+        getActivityByIdEntity = data;
+        emit(GetActivityByIdSuccessState());
       },
     );
   }

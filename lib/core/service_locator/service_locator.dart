@@ -331,6 +331,8 @@ class ServiceLocator {
         addMeetingSessionContentAfterSessionUseCase: sl(),
         getSessionContentUsingSessionIdUseCase: sl(),
         getAllActivityFoldersUseCase: sl(),
+        getFolderByIdUseCase: sl(),
+        getActivityByIdUseCase: sl(),
         // getGamesUseCase: sl(),
         // getGamesCategoriesUseCase: sl(),
       ),

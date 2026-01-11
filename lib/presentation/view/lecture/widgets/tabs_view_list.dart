@@ -31,7 +31,7 @@ List<Widget> tabsView({
   GeneralQuizzesListEntity? getProgramQuizzesUsingProgramIdEntities,
   GeneralAssignmentsListEntity? getSessionAssignmentsEntities,
   GeneralFeedbacksListEntities? getUserFeedbackEntities,
-  GetAllActivityFoldersEntity? getGamesEntity,
+  GetAllActivityFoldersEntity? getAllActivityFoldersEntity,
   required List<bool> isReadNote,
 }) {
   return [
@@ -42,6 +42,7 @@ List<Widget> tabsView({
           getSessionContentUsingSessionIdEntity,
     ),
     GamesBody(
+      getAllActivityFoldersEntity: getAllActivityFoldersEntity,
       // getGamesEntity: cubit.getGamesEntity,
       // scrollController: cubit.gamesScrollController,
       // availableCategories: cubit.availableCategories,
@@ -100,6 +101,7 @@ List<Widget> notStartedTabsView({
 }) {
   return [
     GamesBody(
+      getAllActivityFoldersEntity: getFoldersEntity,
       // getGamesEntity: cubit.getAllA,
       // scrollController: cubit.gamesScrollController,
       // availableCategories: cubit.availableCategories,

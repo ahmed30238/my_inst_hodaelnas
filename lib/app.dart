@@ -64,16 +64,17 @@ class MyApp extends StatelessWidget {
               if (state is AppLanguageCurrentState) {
                 // var langCubit = ApplanuageCubit().get(context);
                 return MaterialApp(
-                 // home: const FirstScreen(),
+                  // home: const FirstScreen(),
                   navigatorObservers: [navigatorObservers],
                   navigatorKey: navKey,
                   onGenerateRoute: AppRouter.onGenerateRoutes,
                   theme: ThemeData(
                     scaffoldBackgroundColor: MainColors.surface2,
                   ),
-                   initialRoute: AppConfig.instance.isProduction
-                       ? RoutePaths.splashScreen
-                       : RoutePaths.lectureView,
+                  initialRoute:
+                      //  AppConfig.instance.isProduction?
+                      RoutePaths.splashScreen,
+                  //  : RoutePaths.layoutPath,
                   locale: Locale(state.locale),
                   supportedLocales: AppLocalizations.supportedLocales,
                   localizationsDelegates:
@@ -90,14 +91,12 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+
 class FirstScreen extends StatelessWidget {
   const FirstScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(),
-      body: FlipCardWidget(),
-    );
+    return Scaffold(appBar: AppBar(), body: FlipCardWidget());
   }
 }
