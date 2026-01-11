@@ -4,6 +4,7 @@ import 'package:eazifly/core/component/custom_appbar.dart';
 import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
+import 'package:eazifly/presentation/controller/activities/activities_cubit.dart';
 import 'package:eazifly/presentation/controller/cancelation_requests/cancelation_requests_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
@@ -27,6 +28,7 @@ class _LectureViewState extends State<LectureView>
   late LectureCubit cubit;
   late StudentsCubit studentsCubit;
   late CancelationRequestsCubit cancelationCubit;
+  // late ActivitiesCubit activitiesCubit;
 
   @override
   void initState() {
@@ -34,6 +36,7 @@ class _LectureViewState extends State<LectureView>
     cubit = LectureCubit.get(context);
     cancelationCubit = context.read<CancelationRequestsCubit>();
     studentsCubit = context.read<StudentsCubit>();
+    // activitiesCubit = context.read<ActivitiesCubit>();
     _initializeSession();
   }
 
@@ -65,7 +68,8 @@ class _LectureViewState extends State<LectureView>
             cubit.getSessionContentUsingSessionId(sessionId: widget.sessionId);
           } else {
             cubit.getCancelSessionReason();
-            cubit.getGames(programId: cubit.currentProgramId);
+            cubit.getAllActivityFoldersInLecture();
+            // cubit.getGames(programId: cubit.currentProgramId);
           }
         }),
       ]);

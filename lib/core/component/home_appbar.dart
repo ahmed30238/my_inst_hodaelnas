@@ -7,8 +7,6 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:google_fonts/google_fonts.dart';
-
 import '../../presentation/view/layout/widgets/container_parent_item.dart';
 
 class MainAppBar extends AppBar {
@@ -90,10 +88,10 @@ class MainAppBar extends AppBar {
              [
                Text(
                  "هدى للناس",
-                 style: GoogleFonts.plusJakartaSans().copyWith(
-                   fontWeight: FontWeight.w700,
+                 style: MainTextStyle.boldTextStyle(
                    fontSize: appTitlesize ?? 25.69.sp,
                    color: const Color(0xff07070D),
+                   plusJakartaSans: true,
                  ),
                ),
                9.pw,

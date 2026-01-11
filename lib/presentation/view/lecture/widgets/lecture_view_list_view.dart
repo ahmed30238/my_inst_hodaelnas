@@ -166,11 +166,11 @@ class LectureViewListView extends StatelessWidget {
                   case 0:
                     isLoading = isStarted
                         ? cubit.getSessionContentUsingSessionIdLoader
-                        : cubit.getGamesLoader;
+                        : cubit.activityFoldersLoading;
                     break;
                   case 1:
                     isLoading = isStarted
-                        ? cubit.getGamesLoader
+                        ? cubit.activityFoldersLoading
                         : cubit.getSessionsUsingProgramIdLoader;
                     break;
                   case 2:

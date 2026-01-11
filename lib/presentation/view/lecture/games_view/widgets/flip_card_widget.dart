@@ -1,5 +1,8 @@
+import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:flutter/material.dart';
 import 'dart:math';
+
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class FlipCardWidget extends StatefulWidget {
   const FlipCardWidget({super.key});
@@ -46,9 +49,9 @@ class _FlipCardWidgetState extends State<FlipCardWidget> {
             question: cards[currentIndex]['question']!,
             answer: cards[currentIndex]['answer']!,
           ),
-          const SizedBox(height: 30),
+          30.ph,
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(30),

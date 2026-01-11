@@ -1,13 +1,19 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_allactivities_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_folder_by_id_entity.dart';
+import 'package:eazifly/domain/entities/activities/word_wall/get_all_word_wall.dart';
+import 'package:eazifly/domain/entities/activities/word_wall/get_word_wall_by_id_entiy.dart';
 import 'package:eazifly/domain/use_cases/activities/get_activity_by_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/activities/get_all_activities_usecase.dart';
 import 'package:eazifly/domain/use_cases/activities/get_all_activity_folders_usecase.dart';
 import 'package:eazifly/domain/use_cases/activities/get_folder_by_id_usecase.dart';
+import 'package:eazifly/domain/use_cases/activities/word_wall/get_all_word_wall_usecase.dart';
+import 'package:eazifly/domain/use_cases/activities/word_wall/get_word_wall_by_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_games_usecase.dart';
 import 'package:eazifly/presentation/controller/activities/activities_state.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +25,8 @@ class ActivitiesCubit extends Cubit<ActivitiesState> {
     required this.getAllActivitiesUseCase,
     required this.getFolderByIdUseCase,
     required this.getActivityByIdUseCase,
+    required this.getWordWallByIdUseCase,
+    required this.getAllWordWallUseCase,
   }) : super(ActivitiesInitial());
 
   GetAllActivityFoldersUseCase getAllActivityFoldersUseCase;
@@ -32,6 +40,7 @@ class ActivitiesCubit extends Cubit<ActivitiesState> {
   GetAllActivityFoldersEntity? getAllActivityFoldersEntity;
 
   Future<void> getAllActivityFolders({required BuildContext context}) async {
+    log("Fetching all activity folders...");
     getAllActivityFoldersLoader = true;
     emit(GetAllActivityFoldersLoadingState());
 
@@ -140,6 +149,70 @@ class ActivitiesCubit extends Cubit<ActivitiesState> {
         getActivityByIdLoader = false;
         getActivityByIdEntity = data;
         emit(GetActivityByIdSuccessState());
+      },
+    );
+  }
+
+  // Get Word Wall By Id
+  bool getWordWallByIdLoader = false;
+  GetWordWallByIdEntity? getWordWallByIdEntity;
+  GetWordWallByIdUseCase getWordWallByIdUseCase;
+
+  Future<void> getWordWallById({
+    required int wordWallId,
+    required BuildContext context,
+  }) async {
+    getWordWallByIdLoader = true;
+    emit(GetWordWallByIdLoadingState());
+
+    final result = await getWordWallByIdUseCase.call(
+      parameter: GetWordWallByIdParameters(wordWallId: wordWallId),
+    );
+
+    result.fold(
+      (failure) {
+        getWordWallByIdLoader = false;
+        delightfulToast(message: failure.message, context: context);
+        emit(GetWordWallByIdErrorState(failure.message));
+      },
+      (data) {
+        getWordWallByIdLoader = false;
+        getWordWallByIdEntity = data;
+        emit(GetWordWallByIdSuccessState());
+      },
+    );
+  }
+
+  // Get All Word Wall
+  bool getAllWordWallLoader = false;
+  GetAllWordWallEntity? getAllWordWallEntity;
+  GetAllWordWallUseCase getAllWordWallUseCase;
+
+  Future<void> getAllWordWall({
+    required int currentPage,
+    required int perPage,
+    required BuildContext context,
+  }) async {
+    getAllWordWallLoader = true;
+    emit(GetAllWordWallLoadingState());
+
+    final result = await getAllWordWallUseCase.call(
+      parameter: PaginationParameters(
+        currentPage: currentPage,
+        perPage: perPage,
+      ),
+    );
+
+    result.fold(
+      (failure) {
+        getAllWordWallLoader = false;
+        delightfulToast(message: failure.message, context: context);
+        emit(GetAllWordWallErrorState(failure.message));
+      },
+      (data) {
+        getAllWordWallLoader = false;
+        getAllWordWallEntity = data;
+        emit(GetAllWordWallSuccessState());
       },
     );
   }

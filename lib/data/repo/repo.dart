@@ -49,10 +49,14 @@ import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart'
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
+import 'package:eazifly/domain/entities/activities/flashcards/get_all_flashcards_entity.dart';
+import 'package:eazifly/domain/entities/activities/flashcards/get_flashcard_by_id.dart';
 import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_allactivities_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_folder_by_id_entity.dart';
+import 'package:eazifly/domain/entities/activities/word_wall/get_all_word_wall.dart';
+import 'package:eazifly/domain/entities/activities/word_wall/get_word_wall_by_id_entiy.dart';
 import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
 import 'package:eazifly/domain/entities/check_chat_entity.dart';
 import 'package:eazifly/domain/entities/correct_user_assignment_entities.dart';
@@ -1291,6 +1295,66 @@ class Repository extends BaseRepository {
     try {
       final result = await baseRemoteDataSource.getActivityById(
         activityId: activityId,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetAllWordWallEntity>> getAllWordWall({
+    required int currentPage,
+    required int perPage,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.getAllWordWall(
+        perPage: perPage,
+        currentPage: currentPage,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetWordWallByIdEntity>> getWordWallById({
+    required int wordWallId,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.getWordWallById(
+        wordWallId: wordWallId,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetAllFlashCardsEntity>> getAllFlashCard({
+    required int currentPage,
+    required int perPage,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.getAllFlashCard(
+        perPage: perPage,
+        currentPage: currentPage,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetFlashCardByIdEntity>> getFlashCardById({
+    required int flashCardId,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.getFlashCardById(
+        flashCardId: flashCardId,
       );
       return Right(result);
     } on ServerException catch (e) {

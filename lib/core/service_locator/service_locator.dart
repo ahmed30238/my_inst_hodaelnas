@@ -2,6 +2,14 @@ import "package:eazifly/core/general_failure/crashlytics_services.dart";
 import "package:eazifly/data/data_source/remote_data_source.dart";
 import "package:eazifly/data/repo/repo.dart";
 import "package:eazifly/domain/base_repo/repo.dart";
+import "package:eazifly/domain/use_cases/activities/flashcards/get_all_flashcads_usecase.dart";
+import "package:eazifly/domain/use_cases/activities/flashcards/get_flashcard_by_id_usecase.dart";
+import "package:eazifly/domain/use_cases/activities/get_activity_by_id_usecase.dart";
+import "package:eazifly/domain/use_cases/activities/get_all_activities_usecase.dart";
+import "package:eazifly/domain/use_cases/activities/get_all_activity_folders_usecase.dart";
+import "package:eazifly/domain/use_cases/activities/get_folder_by_id_usecase.dart";
+import "package:eazifly/domain/use_cases/activities/word_wall/get_all_word_wall_usecase.dart";
+import "package:eazifly/domain/use_cases/activities/word_wall/get_word_wall_by_id_usecase.dart";
 import "package:eazifly/domain/use_cases/add_instructor_new_host_usecase.dart";
 import "package:eazifly/domain/use_cases/assign_favourite_payment_method_usecase.dart";
 import "package:eazifly/domain/use_cases/assign_payment_method_usecase.dart";
@@ -273,6 +281,26 @@ class ServiceLocator {
       () => ChangeSessionStatusToStartedUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(() => GetGamesUseCase(baseRepository: sl()));
+    sl.registerLazySingleton(
+      () => GetAllActivityFoldersUseCase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(() => GetFolderByIdUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+      () => GetAllActivitiesUseCase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
+      () => GetActivityByIdUseCase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(() => GetAllWordWallUseCase(baseRepository: sl()));
+    sl.registerLazySingleton(
+      () => GetWordWallByIdUseCase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
+      () => GetFlashCardByIdUseCase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
+      () => GetAllFlashCardsUseCase(baseRepository: sl()),
+    );
 
     sl.registerLazySingleton(() => FirebaseCrashlytics.instance);
     sl.registerLazySingleton(() => CrashlyticsService(sl()));
@@ -302,8 +330,9 @@ class ServiceLocator {
         getUserFeedbackUseCase: sl(),
         addMeetingSessionContentAfterSessionUseCase: sl(),
         getSessionContentUsingSessionIdUseCase: sl(),
-        getGamesUseCase: sl(),
-        getGamesCategoriesUseCase: sl(),
+        getAllActivityFoldersUseCase: sl(),
+        // getGamesUseCase: sl(),
+        // getGamesCategoriesUseCase: sl(),
       ),
     );
     sl.registerLazySingleton(

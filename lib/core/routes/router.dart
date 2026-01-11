@@ -2,6 +2,7 @@ import 'package:eazifly/core/component/loading_screen.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/route_observer.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
+import 'package:eazifly/presentation/controller/activities/activities_cubit.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
 import 'package:eazifly/presentation/controller/cancelation_requests/cancelation_requests_cubit.dart';
@@ -420,7 +421,7 @@ class AppRouter {
           settings,
         );
       case RoutePaths.lectureView:
-        int sessionId = settings.arguments as int;
+        int sessionId = settings.arguments as int? ?? -1;
         return createRoute(
           MultiBlocProvider(
             providers: [
@@ -440,6 +441,16 @@ class AppRouter {
               BlocProvider(
                 create: (BuildContext context) => CancelationRequestsCubit(
                   getCancelationRequestsUsecase: sl(),
+                ),
+              ),
+              BlocProvider(
+                create: (BuildContext context) => ActivitiesCubit(
+                  getActivityByIdUseCase: sl(),
+                  getAllActivitiesUseCase: sl(),
+                  getAllActivityFoldersUseCase: sl(),
+                  getAllWordWallUseCase: sl(),
+                  getFolderByIdUseCase: sl(),
+                  getWordWallByIdUseCase: sl(),
                 ),
               ),
             ],

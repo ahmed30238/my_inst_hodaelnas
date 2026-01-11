@@ -21,7 +21,7 @@ Widget buildTabContentWithState(
       break;
 
     case 1:
-      if (cubit.getGamesLoader) {
+      if (cubit.activityFoldersLoading) {
         return const ExamBodyShimmerList();
       }
       break;
@@ -76,7 +76,7 @@ Widget buildTabContentWithState(
           getSessionsUsingProgramIdEntities:
               cubit.getSessionsUsingProgramIdEntities,
           getUserFeedbackEntities: cubit.getUserFeedbackEntities,
-          getGamesEntity: cubit.getGamesEntity,
+          getGamesEntity: cubit.activityFoldersEntity,
         )[tabIndex]
       : notStartedTabsView(
           userId: userId,
@@ -94,6 +94,6 @@ Widget buildTabContentWithState(
           getSessionsUsingProgramIdEntities:
               cubit.getSessionsUsingProgramIdEntities,
           getUserFeedbackEntities: cubit.getUserFeedbackEntities,
-          getGamesEntity: cubit.getGamesEntity,
+          // getGamesEntity: cubit.activityFoldersEntity,
         )[tabIndex];
 }

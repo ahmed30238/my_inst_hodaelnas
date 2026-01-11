@@ -41,3 +41,23 @@ class GetActivityByIdErrorState extends ActivitiesState {
   final String error;
   GetActivityByIdErrorState(this.error);
 }
+
+// Get Word Wall By Id States
+class GetWordWallByIdLoadingState extends ActivitiesState {}
+
+class GetWordWallByIdSuccessState extends ActivitiesState {}
+
+class GetWordWallByIdErrorState extends ActivitiesState {
+  final String error;
+  GetWordWallByIdErrorState(this.error);
+}
+
+// Get All Word Wall States
+class GetAllWordWallLoadingState extends ActivitiesState {}
+
+class GetAllWordWallSuccessState extends ActivitiesState {}
+
+class GetAllWordWallErrorState extends ActivitiesState {
+  final String error;
+  GetAllWordWallErrorState(this.error);
+}

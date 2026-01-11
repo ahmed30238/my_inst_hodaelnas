@@ -1,6 +1,7 @@
+import "package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart";
 import "package:eazifly/domain/entities/general_entities/taps_entities/assignments_entity.dart";
 import "package:eazifly/domain/entities/general_entities/taps_entities/report_entities.dart";
-import "package:eazifly/domain/entities/get_games_entity.dart";
+// import "package:eazifly/domain/entities/get_games_entity.dart";
 import "package:eazifly/presentation/view/lecture/games_view/games_body.dart";
 import "package:flutter/material.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
@@ -30,7 +31,7 @@ List<Widget> tabsView({
   GeneralQuizzesListEntity? getProgramQuizzesUsingProgramIdEntities,
   GeneralAssignmentsListEntity? getSessionAssignmentsEntities,
   GeneralFeedbacksListEntities? getUserFeedbackEntities,
-  GetGamesEntity? getGamesEntity,
+  GetAllActivityFoldersEntity? getGamesEntity,
   required List<bool> isReadNote,
 }) {
   return [
@@ -41,18 +42,18 @@ List<Widget> tabsView({
           getSessionContentUsingSessionIdEntity,
     ),
     GamesBody(
-      getGamesEntity: cubit.getGamesEntity,
-      scrollController: cubit.gamesScrollController,
-      availableCategories: cubit.availableCategories,
-      selectedCategory: cubit.selectedCategory,
-      onCategorySelected: (category) {
-        cubit.selectCategory(category);
-      },
-      onClearFilter: () {
-        cubit.clearFilter();
-      },
-      filteredGames: cubit.filteredGames,
-      isLoadingMore: cubit.isLoadingMoreGames,
+      // getGamesEntity: cubit.getGamesEntity,
+      // scrollController: cubit.gamesScrollController,
+      // availableCategories: cubit.availableCategories,
+      // selectedCategory: cubit.selectedCategory,
+      // onCategorySelected: (category) {
+      //   cubit.selectCategory(category);
+      // },
+      // onClearFilter: () {
+      //   cubit.clearFilter();
+      // },
+      // filteredGames: cubit.filteredGames,
+      // isLoadingMore: cubit.isLoadingMoreGames,
     ),
     TimeTable(
       model: getSessionsUsingProgramIdEntities,
@@ -94,23 +95,23 @@ List<Widget> notStartedTabsView({
   GeneralQuizzesListEntity? getProgramQuizzesUsingProgramIdEntities,
   GeneralAssignmentsListEntity? getSessionAssignmentsEntities,
   GeneralFeedbacksListEntities? getUserFeedbackEntities,
-  GetGamesEntity? getGamesEntity,
+  GetAllActivityFoldersEntity? getFoldersEntity,
   required List<bool> isReadNote,
 }) {
   return [
     GamesBody(
-      getGamesEntity: cubit.getGamesEntity,
-      scrollController: cubit.gamesScrollController,
-      availableCategories: cubit.availableCategories,
-      selectedCategory: cubit.selectedCategory,
-      onCategorySelected: (category) {
-        cubit.selectCategory(category);
-      },
-      onClearFilter: () {
-        cubit.clearFilter();
-      },
-      filteredGames: cubit.filteredGames,
-      isLoadingMore: cubit.isLoadingMoreGames,
+      // getGamesEntity: cubit.getAllA,
+      // scrollController: cubit.gamesScrollController,
+      // availableCategories: cubit.availableCategories,
+      // selectedCategory: cubit.selectedCategory,
+      // onCategorySelected: (category) {
+      //   cubit.selectCategory(category);
+      // },
+      // onClearFilter: () {
+      //   cubit.clearFilter();
+      // },
+      // filteredGames: cubit.filteredGames,
+      // isLoadingMore: cubit.isLoadingMoreGames,
     ),
     TimeTable(
       model: getSessionsUsingProgramIdEntities,

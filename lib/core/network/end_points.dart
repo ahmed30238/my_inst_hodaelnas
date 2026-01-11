@@ -266,12 +266,24 @@ class EndPoints {
 
   /// activities
   static String getAllActivityFolders() => "activity-folders";
+  static String getAllWordWall({
+    required int perPage,
+    required int currentPage,
+  }) => "activities/word/wall?page=$currentPage&per_page=$perPage";
+  static String getWordWallById({required int wordWallId}) =>
+      "activities/word/wall/show/$wordWallId";
   static String getFolderById({required int folderId}) =>
       "activity-folders/show/$folderId";
   static String getActivityById({required int activityId}) =>
       "activities/show/$activityId";
+  static String getFlashCardById({required int flashCardId}) =>
+      "activities/flash-card/show/$flashCardId";
   static String getAllActivities({
     required int perPage,
     required int currentPage,
   }) => "activities?page=$currentPage&per_page=$perPage";
+  static String getAllFlashCards({
+    required int perPage,
+    required int currentPage,
+  }) => "activities/flash-card?page=$currentPage&per_page=$perPage";
 }

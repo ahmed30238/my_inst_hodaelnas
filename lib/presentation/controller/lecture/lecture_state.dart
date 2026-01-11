@@ -199,3 +199,11 @@ class GetGamesCategoriesLoadingMoreErrorState extends LectureState {
 }
 
 class CategorySelectedState extends LectureState {}
+class GetAllActivityFoldersLoadingState extends LectureState {}
+
+class GetAllActivityFoldersSuccessState extends LectureState {}
+
+class GetAllActivityFoldersErrorState extends LectureState {
+  final String error;
+  GetAllActivityFoldersErrorState(this.error);
+}

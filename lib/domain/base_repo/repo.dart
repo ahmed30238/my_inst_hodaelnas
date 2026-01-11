@@ -18,10 +18,14 @@ import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_fold
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/reports/post_report_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
+import 'package:eazifly/domain/entities/activities/flashcards/get_all_flashcards_entity.dart';
+import 'package:eazifly/domain/entities/activities/flashcards/get_flashcard_by_id.dart';
 import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_allactivities_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_folder_by_id_entity.dart';
+import 'package:eazifly/domain/entities/activities/word_wall/get_all_word_wall.dart';
+import 'package:eazifly/domain/entities/activities/word_wall/get_word_wall_by_id_entiy.dart';
 import 'package:eazifly/domain/entities/add_instructor_new_host_entities.dart';
 import 'package:eazifly/domain/entities/assign_favourite_payment_method_entity.dart';
 import 'package:eazifly/domain/entities/assign_payment_method_entities.dart';
@@ -442,5 +446,19 @@ abstract class BaseRepository {
   });
   Future<Either<Failure, GetActivityByIdEntity>> getActivityById({
     required int activityId,
+  });
+  Future<Either<Failure, GetWordWallByIdEntity>> getWordWallById({
+    required int wordWallId,
+  });
+  Future<Either<Failure, GetAllWordWallEntity>> getAllWordWall({
+    required int currentPage,
+    required int perPage,
+  });
+  Future<Either<Failure, GetFlashCardByIdEntity>> getFlashCardById({
+    required int flashCardId,
+  });
+  Future<Either<Failure, GetAllFlashCardsEntity>> getAllFlashCard({
+    required int currentPage,
+    required int perPage,
   });
 }

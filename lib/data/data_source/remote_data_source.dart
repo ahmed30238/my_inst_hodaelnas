@@ -7,10 +7,14 @@ import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/network/end_points.dart';
 import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
+import 'package:eazifly/data/models/activities_model/flash_cards/get_all_flash_cards_model.dart';
+import 'package:eazifly/data/models/activities_model/flash_cards/get_flash_card_by_id_model.dart';
 import 'package:eazifly/data/models/activities_model/get_activity_by_id_model.dart';
 import 'package:eazifly/data/models/activities_model/get_all_activities_model.dart';
 import 'package:eazifly/data/models/activities_model/get_all_activity_folders_model.dart';
 import 'package:eazifly/data/models/activities_model/get_folder_by_id_model.dart';
+import 'package:eazifly/data/models/activities_model/word_wall/get_all_word_wall_model.dart';
+import 'package:eazifly/data/models/activities_model/word_wall/get_word_wall_by_id_model.dart';
 import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
 import 'package:eazifly/data/models/auth/change_password_model.dart';
 import 'package:eazifly/data/models/auth/login_model.dart';
@@ -414,6 +418,16 @@ abstract class BaseRemoteDataSource {
     required int currentPage,
   });
   Future<GetActivityByIdEntity> getActivityById({required int activityId});
+  Future<GetAllWordWallModel> getAllWordWall({
+    required int perPage,
+    required int currentPage,
+  });
+  Future<GetWordWallByIdModel> getWordWallById({required int wordWallId});
+  Future<GetAllFlashCardsModel> getAllFlashCard({
+    required int perPage,
+    required int currentPage,
+  });
+  Future<GetFlashCardByIdModel> getFlashCardById({required int flashCardId});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -2228,6 +2242,118 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetActivityByIdModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetAllWordWallModel> getAllWordWall({
+    required int perPage,
+    required int currentPage,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getAllWordWall(
+        currentPage: currentPage,
+        perPage: perPage,
+      ),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetAllWordWallModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetWordWallByIdModel> getWordWallById({
+    required int wordWallId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getWordWallById(wordWallId: wordWallId),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetWordWallByIdModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetAllFlashCardsModel> getAllFlashCard({
+    required int perPage,
+    required int currentPage,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getAllFlashCards(
+        currentPage: currentPage,
+        perPage: perPage,
+      ),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetAllFlashCardsModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetFlashCardByIdModel> getFlashCardById({
+    required int flashCardId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getWordWallById(wordWallId: flashCardId),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetFlashCardByIdModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(

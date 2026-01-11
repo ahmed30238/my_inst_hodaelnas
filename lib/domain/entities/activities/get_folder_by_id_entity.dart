@@ -11,8 +11,7 @@ class GetFolderByIdEntity extends BaseResponseEntity{
     super.status,
     super.message,
   });
-}
-// 
+} 
 
 class GetFolderByIdDataEntity {
   @JsonKey(name: "id")
