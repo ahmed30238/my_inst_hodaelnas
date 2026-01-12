@@ -18,6 +18,8 @@ import 'package:eazifly/data/models/sessions/assignment/get_user_assignment_fold
 import 'package:eazifly/data/models/sessions/assignment/store_assignment_tojson.dart';
 import 'package:eazifly/data/models/sessions/reports/post_report_tojson.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
+import 'package:eazifly/domain/entities/activities/files/get_all_files_entity.dart';
+import 'package:eazifly/domain/entities/activities/files/get_file_by_id_entity.dart';
 import 'package:eazifly/domain/entities/activities/flashcards/get_all_flashcards_entity.dart';
 import 'package:eazifly/domain/entities/activities/flashcards/get_flashcard_by_id.dart';
 import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dart';
@@ -458,6 +460,13 @@ abstract class BaseRepository {
     required int flashCardId,
   });
   Future<Either<Failure, GetAllFlashCardsEntity>> getAllFlashCard({
+    required int currentPage,
+    required int perPage,
+  });
+  Future<Either<Failure, GetFileByIdEntity>> getFileById({
+    required int fileId,
+  });
+  Future<Either<Failure, GetAllFilesEntity>> getAllFiles({
     required int currentPage,
     required int perPage,
   });

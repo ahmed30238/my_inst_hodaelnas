@@ -286,4 +286,10 @@ class EndPoints {
     required int perPage,
     required int currentPage,
   }) => "activities/flash-card?page=$currentPage&per_page=$perPage";
+  static String searchActivityAndFolders({required int search}) =>
+      "folders-and-activities/search?search=$search";
+  static String getAllFiles({required int perPage, required int currentPage}) =>
+      "activities/file?page=$currentPage&per_page=$perPage";
+  static String getFileById({required int fileId}) =>
+      "activities/file/show/$fileId";
 }

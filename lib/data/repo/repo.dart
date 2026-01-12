@@ -49,6 +49,8 @@ import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart'
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:eazifly/domain/base_repo/repo.dart';
+import 'package:eazifly/domain/entities/activities/files/get_all_files_entity.dart';
+import 'package:eazifly/domain/entities/activities/files/get_file_by_id_entity.dart';
 import 'package:eazifly/domain/entities/activities/flashcards/get_all_flashcards_entity.dart';
 import 'package:eazifly/domain/entities/activities/flashcards/get_flashcard_by_id.dart';
 import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dart';
@@ -1356,6 +1358,34 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getFlashCardById(
         flashCardId: flashCardId,
       );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetAllFilesEntity>> getAllFiles({
+    required int currentPage,
+    required int perPage,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.getAllFiles(
+        perPage: perPage,
+        currentPage: currentPage,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetFileByIdEntity>> getFileById({
+    required int fileId,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.getFileById(fileId: fileId);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

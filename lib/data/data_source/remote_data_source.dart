@@ -1,12 +1,13 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/network/end_points.dart';
 import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
+import 'package:eazifly/data/models/activities_model/files/get_all_files_model.dart';
+import 'package:eazifly/data/models/activities_model/files/get_file_by_id_model.dart';
 import 'package:eazifly/data/models/activities_model/flash_cards/get_all_flash_cards_model.dart';
 import 'package:eazifly/data/models/activities_model/flash_cards/get_flash_card_by_id_model.dart';
 import 'package:eazifly/data/models/activities_model/get_activity_by_id_model.dart';
@@ -99,7 +100,6 @@ import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete
 import 'package:eazifly/data/models/user/feedback_models/make_feedback_read/make_feedback_read.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dart';
-
 import '../../core/no_return_data_model/no_return_data_model.dart';
 import '../models/get_pending_links_model/get_pending_links_model.dart';
 import '../models/home/change_session_status/change_session_status_to_started_model.dart';
@@ -428,6 +428,11 @@ abstract class BaseRemoteDataSource {
     required int currentPage,
   });
   Future<GetFlashCardByIdModel> getFlashCardById({required int flashCardId});
+  Future<GetAllFilesModel> getAllFiles({
+    required int perPage,
+    required int currentPage,
+  });
+  Future<GetFileByIdModel> getFileById({required int fileId});
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -2348,12 +2353,63 @@ class RemoteDataSource extends BaseRemoteDataSource {
     required int flashCardId,
   }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getWordWallById(wordWallId: flashCardId),
+      path: EndPoints.getFlashCardById(flashCardId: flashCardId),
     );
 
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetFlashCardByIdModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetAllFilesModel> getAllFiles({
+    required int perPage,
+    required int currentPage,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getAllFiles(perPage: perPage, currentPage: currentPage),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetAllFilesModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetFileByIdModel> getFileById({required int fileId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getFileById(fileId: fileId),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetFileByIdModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(
