@@ -47,7 +47,7 @@ class ReportDataToJson {
       'program_id': programId,
       'meeting_session_id': meetingSessionId,
       'instructor_id': instructorId,
-      'user_id[]': userId,
+      'user_id': userId,
       'client_id': clientId,
       'report_maker_type': reportMakerType,
       'report_for_type': reportForType,

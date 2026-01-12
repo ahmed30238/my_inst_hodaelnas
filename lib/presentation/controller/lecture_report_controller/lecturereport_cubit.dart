@@ -237,7 +237,7 @@ class LectureReportCubit extends Cubit<LecturereportState> {
               })
               .toList(),
           clientId: null,
-          instructorId: loginData?.id ?? -1,
+          instructorId: null,
           userId: userId,
         ),
       ),
