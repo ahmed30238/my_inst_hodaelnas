@@ -1,9 +1,11 @@
-import 'package:eazifly/data/models/activities_model/get_all_activity_folders_model.dart';
-import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
-import 'package:flutter/material.dart';
-
+import 'package:eazifly/core/component/custom_form_field.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
+import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
+import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class FileItem {
   final String id;
@@ -36,159 +38,18 @@ class GoogleDriveUI extends StatefulWidget {
 }
 
 class GoogleDriveUIState extends State<GoogleDriveUI> {
-  List<FileItem> currentItems = [];
-  List<String> pathHistory = ['الأنشطة'];
-  List<String> folderIdHistory = ['root'];
+  late final LectureCubit lectureCubit;
 
   @override
   void initState() {
+    lectureCubit = LectureCubit.get(context);
     super.initState();
-    currentItems = getRootItems();
-  }
-
-  List<FileItem> getRootItems() {
-    // عرض الفولدرات الرئيسية فقط (اللي parent_id = null)
-    List<FileItem> items = [];
-
-    if (widget.getAllActivityFoldersEntity?.data != null) {
-      for (var folder in widget.getAllActivityFoldersEntity!.data!) {
-        // فقط الفولدرات الرئيسية
-        if (folder.parentId == null) {
-          items.add(_buildFolderItem(folder));
-        }
-      }
-    }
-
-    return items;
-  }
-
-  FileItem _buildFolderItem(GetAllActivityFoldersDatumEntity folder) {
-    // بناء عنصر الفولدر
-    List<FileItem> folderChildren = [];
-
-    // إضافة الفولدرات الفرعية (children)
-    if (folder.children != null && folder.children!.isNotEmpty) {
-      for (var child in folder.children!) {
-        // البحث عن الفولدر الكامل في data
-        var fullChildFolder = widget.getAllActivityFoldersEntity!.data!
-            .firstWhere(
-              (f) => f.id == child.id,
-              orElse: () => GetAllActivityFoldersDatumModel.fromJson({
-                'id': child.id,
-                'name': child.name,
-                'parentId': child.parentId,
-                'fullPath': child.fullPath,
-                'parent': child.parent,
-                'children': [],
-                'activities': [],
-              }),
-            );
-        folderChildren.add(_buildFolderItem(fullChildFolder));
-      }
-    }
-
-    // إضافة الأنشطة (activities)
-    if (folder.activities != null && folder.activities!.isNotEmpty) {
-      for (var activity in folder.activities!) {
-        folderChildren.add(
-          FileItem(
-            id: activity.id.toString(),
-            name:
-                "${activity.title ?? ''} (${_getActivityTypeLabel(activity.activityType)})",
-            isFolder: false,
-            modifiedDate: DateTime.now(),
-            fileIcon: _getActivityIcon(activity.activityType),
-            activityType: activity.activityType,
-          ),
-        );
-      }
-    }
-
-    return FileItem(
-      id: folder.id.toString(),
-      name: folder.name ?? "مجلد",
-      isFolder: true,
-      modifiedDate: DateTime.now(),
-      children: folderChildren.isEmpty ? null : folderChildren,
-    );
-  }
-
-  IconData _getActivityIcon(String? activityType) {
-    switch (activityType) {
-      case 'word_wall':
-        return Icons.grid_on;
-      case 'flash_card':
-        return Icons.style;
-      case 'file':
-        return Icons.insert_drive_file;
-      case 'media':
-        return Icons.play_circle_outline;
-      default:
-        return Icons.description;
-    }
-  }
-
-  String _getActivityTypeLabel(String? activityType) {
-    switch (activityType) {
-      case 'word_wall':
-        return 'جدار الكلمات';
-      case 'flash_card':
-        return 'بطاقات تعليمية';
-      case 'file':
-        return 'ملف';
-      case 'media':
-        return 'وسائط';
-      default:
-        return 'نشاط';
-    }
-  }
-
-  void navigateToFolder(FileItem folder) {
-    if (folder.isFolder && folder.children != null) {
-      setState(() {
-        currentItems = folder.children!;
-        pathHistory.add(folder.name);
-        folderIdHistory.add(folder.id);
-      });
-    }
-  }
-
-  void navigateBack() {
-    if (pathHistory.length > 1) {
-      setState(() {
-        pathHistory.removeLast();
-        folderIdHistory.removeLast();
-
-        if (pathHistory.length == 1) {
-          currentItems = getRootItems();
-        } else {
-          // البحث عن المجلد الصحيح في التاريخ
-          currentItems = _findFolderById(folderIdHistory.last);
-        }
-      });
-    }
-  }
-
-  List<FileItem> _findFolderById(String folderId) {
-    if (folderId == 'root') {
-      return getRootItems();
-    }
-
-    // البحث في جميع الفولدرات
-    if (widget.getAllActivityFoldersEntity?.data != null) {
-      for (var folder in widget.getAllActivityFoldersEntity!.data!) {
-        if (folder.id.toString() == folderId) {
-          return _buildFolderItem(folder).children ?? [];
-        }
-      }
-    }
-
-    return getRootItems();
+    lectureCubit.initFolderRoot();
   }
 
   void onItemTap(FileItem item) {
     if (item.isFolder) {
-      navigateToFolder(item);
+      lectureCubit.navigateToFolder(item);
     } else {
       // هنا يمكنك استدعاء API لجلب تفاصيل النشاط
       _showActivityDetails(item);
@@ -206,7 +67,9 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
           children: [
             Text('الاسم: ${activity.name}'),
             SizedBox(height: 8),
-            Text('النوع: ${_getActivityTypeLabel(activity.activityType)}'),
+            Text(
+              'النوع: ${lectureCubit.getActivityTypeLabel(activity.activityType)}',
+            ),
             SizedBox(height: 8),
             Text('ID: ${activity.id}'),
           ],
@@ -235,167 +98,183 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        // شريط التنقل (Breadcrumb)
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          color: Colors.grey[50],
-          child: Row(
-            children: [
-              if (pathHistory.length > 1)
-                IconButton(
-                  icon: Icon(Icons.arrow_back, size: 20),
-                  onPressed: navigateBack,
-                  padding: EdgeInsets.zero,
-                  constraints: BoxConstraints(),
-                ),
-              SizedBox(width: 8),
-              Expanded(
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: pathHistory.asMap().entries.map((entry) {
-                      int idx = entry.key;
-                      String path = entry.value;
-                      return Row(
-                        children: [
-                          Text(
-                            path,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: idx == pathHistory.length - 1
-                                  ? FontWeight.w600
-                                  : FontWeight.w400,
-                              color: idx == pathHistory.length - 1
-                                  ? Colors.blue[700]
-                                  : Colors.grey[600],
-                            ),
-                          ),
-                          if (idx < pathHistory.length - 1)
-                            Icon(
-                              Icons.chevron_right,
-                              size: 16,
-                              color: Colors.grey[400],
-                            ),
-                        ],
-                      );
-                    }).toList(),
+    return BlocBuilder<LectureCubit, LectureState>(
+      builder: (context, state) {
+        return Column(
+          children: [
+            CustomTextFormField(
+              hintText: "ابحث في الأنشطة",
+              onChanged: (value) {
+                if (value.length >= 3) {
+                  lectureCubit.getAllActivityFoldersInLecture(search: value);
+                } else if (value.isEmpty) {}
+              },
+              controller: lectureCubit.searchInActivitiesController,
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+              color: Colors.grey[50],
+              child: Row(
+                children: [
+                  if (lectureCubit.pathHistory.length > 1)
+                    IconButton(
+                      icon: Icon(Icons.arrow_back, size: 20),
+                      onPressed: lectureCubit.navigateBack,
+                      padding: EdgeInsets.zero,
+                      constraints: BoxConstraints(),
+                    ),
+                  SizedBox(width: 8.w),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: lectureCubit.pathHistory.asMap().entries.map((
+                          entry,
+                        ) {
+                          int idx = entry.key;
+                          String path = entry.value;
+                          return Row(
+                            children: [
+                              Text(
+                                path,
+                                style: MainTextStyle.boldTextStyle(
+                                  fontSize: 14,
+                                  color:
+                                      idx == lectureCubit.pathHistory.length - 1
+                                      ? Colors.blue[700]
+                                      : Colors.grey[600],
+                                ),
+                              ),
+                              if (idx < lectureCubit.pathHistory.length - 1)
+                                Icon(
+                                  Icons.chevron_right,
+                                  size: 16,
+                                  color: Colors.grey[400],
+                                ),
+                            ],
+                          );
+                        }).toList(),
+                      ),
+                    ),
                   ),
-                ),
+                ],
               ),
-            ],
-          ),
-        ),
+            ),
 
-        // قائمة الملفات والمجلدات
-        Expanded(
-          child: currentItems.isEmpty
-              ? Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.folder_open,
-                        size: 80,
-                        color: Colors.grey[300],
-                      ),
-                      SizedBox(height: 16),
-                      Text(
-                        'المجلد فارغ',
-                        style: TextStyle(fontSize: 18, color: Colors.grey[600]),
-                      ),
-                    ],
-                  ),
-                )
-              : ListView.builder(
-                  itemCount: currentItems.length,
-                  itemBuilder: (context, index) {
-                    final item = currentItems[index];
-                    return InkWell(
-                      onTap: () => onItemTap(item),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 12,
-                        ),
-                        decoration: BoxDecoration(
-                          border: Border(
-                            bottom: BorderSide(
-                              color: Colors.grey[200]!,
-                              width: 0.5,
+            Expanded(
+              child: lectureCubit.currentItems.isEmpty
+                  ? Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.folder_open,
+                            size: 80,
+                            color: Colors.grey[300],
+                          ),
+                          SizedBox(height: 16),
+                          Text(
+                            'المجلد فارغ',
+                            style: TextStyle(
+                              fontSize: 18,
+                              color: Colors.grey[600],
                             ),
                           ),
-                        ),
-                        child: Row(
-                          children: [
-                            // الأيقونة
-                            Container(
-                              width: 40,
-                              height: 40,
-                              decoration: BoxDecoration(
-                                color: item.isFolder
-                                    ? Colors.grey[100]
-                                    : Colors.blue[50],
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: Icon(
-                                item.isFolder
-                                    ? Icons.folder
-                                    : item.fileIcon ?? Icons.insert_drive_file,
-                                color: item.isFolder
-                                    ? Colors.grey[600]
-                                    : Colors.blue[600],
-                                size: 24,
-                              ),
-                            ),
-                            SizedBox(width: 12),
-
-                            // معلومات الملف
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    item.name,
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  SizedBox(height: 4),
-                                  Text(
-                                    '${_formatDate(item.modifiedDate)}${item.size != null ? ' • ${item.size}' : ''}',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.grey[600],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-
-                            // أيقونة الخيارات
-                            IconButton(
-                              icon: Icon(
-                                Icons.more_vert,
-                                color: Colors.grey[600],
-                                size: 20,
-                              ),
-                              onPressed: () {
-                                _showOptions(item);
-                              },
-                            ),
-                          ],
-                        ),
+                        ],
                       ),
-                    );
-                  },
-                ),
-        ),
-      ],
+                    )
+                  : ListView.builder(
+                      itemCount: lectureCubit.currentItems.length,
+                      itemBuilder: (context, index) {
+                        final item = lectureCubit.currentItems[index];
+                        return InkWell(
+                          onTap: () => onItemTap(item),
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              border: Border(
+                                bottom: BorderSide(
+                                  color: Colors.grey[200]!,
+                                  width: 0.5,
+                                ),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                // الأيقونة
+                                Container(
+                                  width: 40,
+                                  height: 40,
+                                  decoration: BoxDecoration(
+                                    color: item.isFolder
+                                        ? Colors.grey[100]
+                                        : Colors.blue[50],
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: Icon(
+                                    item.isFolder
+                                        ? Icons.folder
+                                        : item.fileIcon ??
+                                              Icons.insert_drive_file,
+                                    color: item.isFolder
+                                        ? Colors.grey[600]
+                                        : Colors.blue[600],
+                                    size: 24,
+                                  ),
+                                ),
+                                SizedBox(width: 12),
+
+                                // معلومات الملف
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        item.name,
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      SizedBox(height: 4),
+                                      Text(
+                                        '${_formatDate(item.modifiedDate)}${item.size != null ? ' • ${item.size}' : ''}',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.grey[600],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                // أيقونة الخيارات
+                                IconButton(
+                                  icon: Icon(
+                                    Icons.more_vert,
+                                    color: Colors.grey[600],
+                                    size: 20,
+                                  ),
+                                  onPressed: () {
+                                    _showOptions(item);
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        );
+      },
     );
   }
 

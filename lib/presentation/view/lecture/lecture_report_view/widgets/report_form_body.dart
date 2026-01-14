@@ -38,9 +38,9 @@ class _ReportFormBodyState extends State<ReportFormBody> {
     super.initState();
     cubit = LectureReportCubit.get(context);
 
-    cubit.initController();
+    cubit.initController(widget.programId);
 
-    cubit.getReportQuestion().then((_) {
+    cubit.getReportQuestion(programId: widget.programId).then((_) {
       if ((cubit.getReportQuestionsEntity?.data?.isNotEmpty ?? false)) {
         cubit.fillAnswerController();
         cubit.fillNoteController();

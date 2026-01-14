@@ -195,7 +195,9 @@ class EndPoints {
   static String getReportQuestions({
     required int perPage,
     required int currentPage,
-  }) => "get/report/questions?page=$currentPage&per_page=$perPage";
+    required int programId,
+  }) =>
+      "get/report/questions?page=$currentPage&per_page=$perPage&program_id=$programId";
 
   static String showReportQuestions({
     required String reportMakerType,
@@ -265,7 +267,15 @@ class EndPoints {
       "word/wall/games?program_id=$programId&page=$currentPage&per_page=$perPage";
 
   /// activities
-  static String getAllActivityFolders() => "activity-folders";
+  static String getAllActivityFolders({String? search}) {
+    String url = "activity-folders?";
+    if (search != null && search.isNotEmpty) {
+      url += "search=$search";
+    }
+
+    return url;
+  }
+
   static String getAllWordWall({
     required int perPage,
     required int currentPage,
@@ -286,10 +296,11 @@ class EndPoints {
     required int perPage,
     required int currentPage,
   }) => "activities/flash-card?page=$currentPage&per_page=$perPage";
-  static String searchActivityAndFolders({required int search}) =>
+  static String searchActivityAndFolders({required String search}) =>
       "folders-and-activities/search?search=$search";
   static String getAllFiles({required int perPage, required int currentPage}) =>
       "activities/file?page=$currentPage&per_page=$perPage";
   static String getFileById({required int fileId}) =>
       "activities/file/show/$fileId";
+  static const assignUserToActivity = "assign/users/to/activity";
 }

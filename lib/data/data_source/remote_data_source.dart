@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/network/end_points.dart';
@@ -14,6 +15,7 @@ import 'package:eazifly/data/models/activities_model/get_activity_by_id_model.da
 import 'package:eazifly/data/models/activities_model/get_all_activities_model.dart';
 import 'package:eazifly/data/models/activities_model/get_all_activity_folders_model.dart';
 import 'package:eazifly/data/models/activities_model/get_folder_by_id_model.dart';
+import 'package:eazifly/data/models/activities_model/search/search_activity_and_folders_model.dart';
 import 'package:eazifly/data/models/activities_model/word_wall/get_all_word_wall_model.dart';
 import 'package:eazifly/data/models/activities_model/word_wall/get_word_wall_by_id_model.dart';
 import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
@@ -100,6 +102,7 @@ import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete
 import 'package:eazifly/data/models/user/feedback_models/make_feedback_read/make_feedback_read.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
 import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dart';
+
 import '../../core/no_return_data_model/no_return_data_model.dart';
 import '../models/get_pending_links_model/get_pending_links_model.dart';
 import '../models/home/change_session_status/change_session_status_to_started_model.dart';
@@ -335,6 +338,7 @@ abstract class BaseRemoteDataSource {
   Future<GetReportQuestionsModel> getReportQuestions({
     required int perPage,
     required int currentPage,
+    required int programId,
   });
 
   Future<GetMeetingUrlModel> getMeetingUrl({required int sessionId});
@@ -411,7 +415,7 @@ abstract class BaseRemoteDataSource {
   });
 
   /// ACTIVITIES
-  Future<GetAllActivityFoldersModel> getAllAvtivityFolders();
+  Future<GetAllActivityFoldersModel> getAllAvtivityFolders({String? search});
   Future<GetFolderByIdModel> getFolderById({required int folderId});
   Future<GetAllActivitiesModel> getAllActivities({
     required int perPage,
@@ -433,6 +437,13 @@ abstract class BaseRemoteDataSource {
     required int currentPage,
   });
   Future<GetFileByIdModel> getFileById({required int fileId});
+  Future<SearchActivityAndFoldersModel> searchActivityAndFolders({
+    required String search,
+  });
+  Future<NoReturnDataModel> assignUserToActivity({
+    required int activityId,
+    required List<int> userIds,
+  });
 }
 
 class RemoteDataSource extends BaseRemoteDataSource {
@@ -1576,11 +1587,13 @@ class RemoteDataSource extends BaseRemoteDataSource {
   Future<GetReportQuestionsModel> getReportQuestions({
     required int perPage,
     required int currentPage,
+    required int programId,
   }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getReportQuestions(
         perPage: perPage,
         currentPage: currentPage,
+        programId: programId,
       ),
     );
 
@@ -2159,9 +2172,11 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }
 
   @override
-  Future<GetAllActivityFoldersModel> getAllAvtivityFolders() async {
+  Future<GetAllActivityFoldersModel> getAllAvtivityFolders({
+    String? search,
+  }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getAllActivityFolders(),
+      path: EndPoints.getAllActivityFolders(search: search),
     );
 
     if (response?.statusCode == 200) {
@@ -2410,6 +2425,63 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetFileByIdModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<SearchActivityAndFoldersModel> searchActivityAndFolders({
+    required String search,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.searchActivityAndFolders(search: search),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return SearchActivityAndFoldersModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<NoReturnDataModel> assignUserToActivity({
+    required int activityId,
+    required List<int> userIds,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.assignUserToActivity,
+      data: {
+        "activity_id": activityId,
+        "user_ids": userIds,
+      },
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return NoReturnDataModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(

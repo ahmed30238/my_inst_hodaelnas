@@ -1,4 +1,3 @@
-import 'package:eazifly/core/config/app_config.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/router.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';

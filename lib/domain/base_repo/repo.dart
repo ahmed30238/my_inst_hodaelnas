@@ -26,6 +26,7 @@ import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dar
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_allactivities_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_folder_by_id_entity.dart';
+import 'package:eazifly/domain/entities/activities/search/search_activity_and_folders_entity.dart';
 import 'package:eazifly/domain/entities/activities/word_wall/get_all_word_wall.dart';
 import 'package:eazifly/domain/entities/activities/word_wall/get_word_wall_by_id_entiy.dart';
 import 'package:eazifly/domain/entities/add_instructor_new_host_entities.dart';
@@ -339,6 +340,7 @@ abstract class BaseRepository {
   Future<Either<Failure, GetReportQuestionsEntity>> getReportQuestions({
     required int perPage,
     required int currentPage,
+    required int programId,
   });
 
   Future<Either<Failure, PostSessionReportEntity>> postSessionReport({
@@ -438,7 +440,9 @@ abstract class BaseRepository {
   });
 
   /// ACTIVITIES
-  Future<Either<Failure, GetAllActivityFoldersEntity>> getAllActivityFolders();
+  Future<Either<Failure, GetAllActivityFoldersEntity>> getAllActivityFolders({
+    String? search,
+  });
   Future<Either<Failure, GetFolderByIdEntity>> getFolderById({
     required int folderId,
   });
@@ -463,11 +467,15 @@ abstract class BaseRepository {
     required int currentPage,
     required int perPage,
   });
-  Future<Either<Failure, GetFileByIdEntity>> getFileById({
-    required int fileId,
-  });
+  Future<Either<Failure, GetFileByIdEntity>> getFileById({required int fileId});
   Future<Either<Failure, GetAllFilesEntity>> getAllFiles({
     required int currentPage,
     required int perPage,
+  });
+  Future<Either<Failure, SearchActivityAndFoldersEntity>>
+  searchActivityAndFolders({required String search});
+  Future<Either<Failure, NoReturnDataEntity>> assignUserToActivity({
+    required int activityId,
+    required List<int> userIds,
   });
 }

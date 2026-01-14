@@ -17,6 +17,7 @@ class GetReportQuestionsUseCase
     return await baseRepository.getReportQuestions(
       perPage: parameter.perPage,
       currentPage: parameter.currentPage,
+      programId: parameter.programId,
     );
   }
 }
@@ -24,9 +25,11 @@ class GetReportQuestionsUseCase
 class GetReportQuestionsParameter {
   final int currentPage;
   final int perPage;
+  final int programId;
 
   GetReportQuestionsParameter({
     required this.currentPage,
     required this.perPage,
+    required this.programId,
   });
 }

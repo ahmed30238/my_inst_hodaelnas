@@ -11,7 +11,6 @@ import 'package:eazifly/domain/use_cases/get_report_questions_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_session_assignment_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_session_report_usecase.dart';
 import 'package:eazifly/presentation/controller/lecture_report_controller/lecturereport_state.dart';
-import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -283,11 +282,13 @@ class LectureReportCubit extends Cubit<LecturereportState> {
   ScrollController get reportQuestionScrollController =>
       _reportQuestionScrollController;
 
-  void initController() {
+  void initController(int programId) {
     _reportQuestionScrollController.addListener(() {
       if (_reportQuestionScrollController.position.pixels >=
           _reportQuestionScrollController.position.maxScrollExtent * .9) {
-        loadMoreReportQuestions();
+        loadMoreReportQuestions(
+          programId: programId
+        );
       }
     });
   }
@@ -300,7 +301,10 @@ class LectureReportCubit extends Cubit<LecturereportState> {
   bool isLoadingMore = false;
   bool hasMore = false;
 
-  Future<void> getReportQuestion({bool isLoadMore = false}) async {
+  Future<void> getReportQuestion({
+    bool isLoadMore = false,
+    required int programId,
+  }) async {
     if (!isLoadMore) {
       currentPage = 1;
       getReportQuestionsLoader = true;
@@ -317,6 +321,7 @@ class LectureReportCubit extends Cubit<LecturereportState> {
       parameter: GetReportQuestionsParameter(
         currentPage: currentPage,
         perPage: perPage,
+        programId: programId,
       ),
     );
     res.fold(
@@ -359,10 +364,10 @@ class LectureReportCubit extends Cubit<LecturereportState> {
     );
   }
 
-  void loadMoreReportQuestions() {
+  void loadMoreReportQuestions({required int programId}) {
     if (hasMore && !isLoadingMore) {
       log("try to load more");
-      getReportQuestion(isLoadMore: true);
+      getReportQuestion(isLoadMore: true,programId: programId);
       fillAnswerController();
       fillNoteController();
     }

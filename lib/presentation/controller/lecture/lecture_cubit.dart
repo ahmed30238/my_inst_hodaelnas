@@ -4,26 +4,31 @@ import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/no_return_data_model/no_return_data_entity.dart';
+import 'package:eazifly/data/models/activities_model/get_all_activity_folders_model.dart';
 import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/sessions/add_meeting_session_content_to_json.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
+import 'package:eazifly/domain/entities/activities/flashcards/get_all_flashcards_entity.dart';
+import 'package:eazifly/domain/entities/activities/flashcards/get_flashcard_by_id.dart';
 import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_folder_by_id_entity.dart';
+import 'package:eazifly/domain/entities/activities/search/search_activity_and_folders_entity.dart';
 import 'package:eazifly/domain/entities/general_entities/taps_entities/report_entities.dart';
 import 'package:eazifly/domain/entities/get_cancel_session_reason_entities.dart';
-import 'package:eazifly/domain/entities/get_games_categories.dart';
-import 'package:eazifly/domain/entities/get_games_entity.dart';
 import 'package:eazifly/domain/entities/get_session_content_using_session_id_entity.dart';
 import 'package:eazifly/domain/entities/get_session_details_entities.dart';
 import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
+import 'package:eazifly/domain/use_cases/activities/assign_user_to_activity.dart';
+import 'package:eazifly/domain/use_cases/activities/flashcards/get_all_flashcads_usecase.dart';
+import 'package:eazifly/domain/use_cases/activities/flashcards/get_flashcard_by_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/activities/get_activity_by_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/activities/get_all_activity_folders_usecase.dart';
 import 'package:eazifly/domain/use_cases/activities/get_folder_by_id_usecase.dart';
+import 'package:eazifly/domain/use_cases/activities/search/search_activity_and_folders_usecase.dart';
 import 'package:eazifly/domain/use_cases/add_meeting_session_content_after_session.dart';
 import 'package:eazifly/domain/use_cases/get_cancel_session_reason_usecase.dart';
-import 'package:eazifly/domain/use_cases/get_games_categories_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_games_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_assignmets_usecase.dart';
@@ -34,10 +39,10 @@ import 'package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.d
 import 'package:eazifly/domain/use_cases/get_user_feedback_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_cancel_session_entities.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
+import 'package:eazifly/presentation/view/lecture/activities/folders_view.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../data/models/games/get_games_model.dart';
 import '../../../domain/entities/general_entities/taps_entities/assignments_entity.dart';
 import '../../../domain/entities/general_entities/taps_entities/quiz_entities.dart';
 import '../../../domain/entities/general_entities/taps_entities/session_list_entities.dart';
@@ -57,9 +62,154 @@ class LectureCubit extends Cubit<LectureState> {
     required this.getAllActivityFoldersUseCase,
     required this.getFolderByIdUseCase,
     required this.getActivityByIdUseCase,
-    // required this.getGamesUseCase,
-    // required this.getGamesCategoriesUseCase,
+    required this.assignUserToActivityUseCase,
+    required this.searchActivityAndFoldersUseCase,
+    required this.getFlashCardByIdUseCase,
+    required this.getAllFlashCardsUseCase,
   }) : super(LectureInitial());
+
+  // Folders Ui Logic
+  List<FileItem> currentItems = [];
+  List<String> pathHistory = ['الأنشطة'];
+  List<String> folderIdHistory = ['root'];
+
+  void navigateToFolder(FileItem folder) {
+    if (folder.isFolder && folder.children != null) {
+      currentItems = folder.children!;
+      pathHistory.add(folder.name);
+      folderIdHistory.add(folder.id);
+      emit(NavigateToFolderState());
+    }
+  }
+
+  void navigateBack() {
+    if (pathHistory.length > 1) {
+      pathHistory.removeLast();
+      folderIdHistory.removeLast();
+
+      if (pathHistory.length == 1) {
+        currentItems = getRootItems();
+      } else {
+        // البحث عن المجلد الصحيح في التاريخ
+        currentItems = _findFolderById(folderIdHistory.last);
+      }
+      emit(NavigateBackFolderState());
+    }
+  }
+
+  void initFolderRoot() {
+    currentItems = getRootItems();
+    emit(InitRootFolderState());
+  }
+
+  List<FileItem> getRootItems() {
+    List<FileItem> items = [];
+
+    if (activityFoldersEntity?.data != null) {
+      for (var folder in activityFoldersEntity!.data!) {
+        if (folder.parentId == null) {
+          items.add(_buildFolderItem(folder));
+        }
+      }
+    }
+
+    return items;
+  }
+
+  List<FileItem> _findFolderById(String folderId) {
+    if (folderId == 'root') {
+      return getRootItems();
+    }
+
+    // البحث في جميع الفولدرات
+    if (activityFoldersEntity?.data != null) {
+      for (var folder in activityFoldersEntity!.data!) {
+        if (folder.id.toString() == folderId) {
+          return _buildFolderItem(folder).children ?? [];
+        }
+      }
+    }
+
+    return getRootItems();
+  }
+
+  FileItem _buildFolderItem(GetAllActivityFoldersDatumEntity folder) {
+    List<FileItem> folderChildren = [];
+    if (folder.children != null && folder.children!.isNotEmpty) {
+      for (var child in folder.children!) {
+        var fullChildFolder = activityFoldersEntity!.data!.firstWhere(
+          (f) => f.id == child.id,
+          orElse: () => GetAllActivityFoldersDatumModel.fromJson({
+            'id': child.id,
+            'name': child.name,
+            'parentId': child.parentId,
+            'fullPath': child.fullPath,
+            'parent': child.parent,
+            'children': [],
+            'activities': [],
+          }),
+        );
+        folderChildren.add(_buildFolderItem(fullChildFolder));
+      }
+    }
+
+    // إضافة الأنشطة (activities)
+    if (folder.activities != null && folder.activities!.isNotEmpty) {
+      for (var activity in folder.activities!) {
+        folderChildren.add(
+          FileItem(
+            id: activity.id.toString(),
+            name:
+                "${activity.title ?? ''} (${getActivityTypeLabel(activity.activityType)})",
+            isFolder: false,
+            modifiedDate: DateTime.now(),
+            fileIcon: getActivityIcon(activity.activityType),
+            activityType: activity.activityType,
+          ),
+        );
+      }
+    }
+
+    return FileItem(
+      id: folder.id.toString(),
+      name: folder.name ?? "مجلد",
+      isFolder: true,
+      modifiedDate: DateTime.now(),
+      children: folderChildren.isEmpty ? null : folderChildren,
+    );
+  }
+
+  IconData getActivityIcon(String? activityType) {
+    switch (activityType) {
+      case 'word_wall':
+        return Icons.grid_on;
+      case 'flash_card':
+        return Icons.style;
+      case 'file':
+        return Icons.insert_drive_file;
+      case 'media':
+        return Icons.play_circle_outline;
+      default:
+        return Icons.description;
+    }
+  }
+
+  String getActivityTypeLabel(String? activityType) {
+    switch (activityType) {
+      case 'word_wall':
+        return 'جدار الكلمات';
+      case 'flash_card':
+        return 'بطاقات تعليمية';
+      case 'file':
+        return 'ملف';
+      case 'media':
+        return 'وسائط';
+      default:
+        return 'نشاط';
+    }
+  }
+
+  // End Of Folders Ui Logic
 
   static LectureCubit get(context) => BlocProvider.of(context);
   TabController? controller;
@@ -75,6 +225,8 @@ class LectureCubit extends Cubit<LectureState> {
     currentProgramId = id;
   }
 
+  final TextEditingController searchInActivitiesController =
+      TextEditingController();
   var tabs = [
     "محتوى المحاضرة",
     "الانشطة",
@@ -308,14 +460,12 @@ class LectureCubit extends Cubit<LectureState> {
 
   bool activityFoldersLoading = false;
 
-  Future<void> getAllActivityFoldersInLecture(
-    // required BuildContext context,
-  ) async {
+  Future<void> getAllActivityFoldersInLecture({String? search}) async {
     activityFoldersLoading = true;
     emit(GetAllActivityFoldersLoadingState());
 
     final result = await getAllActivityFoldersUseCase.call(
-      parameter: NoParameter(),
+      parameter: GetAllActivityFoldersParameters(search: search),
     );
 
     result.fold(
@@ -379,6 +529,119 @@ class LectureCubit extends Cubit<LectureState> {
         getActivityByIdLoader = false;
         getActivityByIdEntity = data;
         emit(GetActivityByIdSuccessState());
+      },
+    );
+  }
+
+  bool assignUserToActivityLoader = false;
+  AssignUserToActivityUseCase assignUserToActivityUseCase;
+  NoReturnDataEntity? assignUserToActivityEntity;
+  Future<void> assignUserToActivity({
+    required int activityId,
+    required List<int> userIds,
+  }) async {
+    assignUserToActivityLoader = true;
+    emit(AssignUserToActivityLoadingState());
+    final result = await assignUserToActivityUseCase.call(
+      parameter: AssignUserToActivityParameters(
+        activityId: activityId,
+        userIds: userIds,
+      ),
+    );
+    result.fold(
+      (l) {
+        assignUserToActivityLoader = false;
+        emit(AssignUserToActivityErrorState(l.message));
+      },
+      (r) {
+        assignUserToActivityEntity = r;
+        assignUserToActivityLoader = false;
+        emit(AssignUserToActivitySuccessState());
+      },
+    );
+  }
+
+  bool searchActivityAndFoldersLoader = false;
+  SearchActivityAndFoldersUseCase searchActivityAndFoldersUseCase;
+  SearchActivityAndFoldersEntity? searchActivityAndFoldersActivityEntity;
+  Future<void> searchActivityAndFolders({required String search}) async {
+    searchActivityAndFoldersLoader = true;
+    emit(AssignUserToActivityLoadingState());
+    final result = await searchActivityAndFoldersUseCase.call(
+      parameter: SearchActivityAndFoldersParameters(search: search),
+    );
+    result.fold(
+      (l) {
+        searchActivityAndFoldersLoader = false;
+        emit(AssignUserToActivityErrorState(l.message));
+      },
+      (r) {
+        searchActivityAndFoldersActivityEntity = r;
+        searchActivityAndFoldersLoader = false;
+        emit(AssignUserToActivitySuccessState());
+      },
+    );
+  }
+
+  // Get Flash Card By Id
+  bool getFlashCardByIdLoader = false;
+  GetFlashCardByIdEntity? getFlashCardByIdEntity;
+  GetFlashCardByIdUseCase getFlashCardByIdUseCase;
+
+  Future<void> getFlashCardById({
+    required int flashCardId,
+    required BuildContext context,
+  }) async {
+    getFlashCardByIdLoader = true;
+    emit(GetFlashCardByIdLoadingState());
+
+    final result = await getFlashCardByIdUseCase.call(
+      parameter: GetFlashCardByIdParameters(flashCardId: flashCardId),
+    );
+
+    result.fold(
+      (failure) {
+        getFlashCardByIdLoader = false;
+        delightfulToast(message: failure.message, context: context);
+        emit(GetFlashCardByIdErrorState(failure.message));
+      },
+      (data) {
+        getFlashCardByIdLoader = false;
+        getFlashCardByIdEntity = data;
+        emit(GetFlashCardByIdSuccessState());
+      },
+    );
+  }
+
+  // Get All Flash Cards
+  bool getAllFlashCardsLoader = false;
+  GetAllFlashCardsEntity? getAllFlashCardsEntity;
+  GetAllFlashCardsUseCase getAllFlashCardsUseCase;
+
+  Future<void> getAllFlashCards({
+    required int currentPage,
+    required int perPage,
+    required BuildContext context,
+  }) async {
+    getAllFlashCardsLoader = true;
+    emit(GetAllFlashCardsLoadingState());
+
+    final result = await getAllFlashCardsUseCase.call(
+      parameter: PaginationParameters(
+        currentPage: currentPage,
+        perPage: perPage,
+      ),
+    );
+
+    result.fold(
+      (failure) {
+        getAllFlashCardsLoader = false;
+        emit(GetAllFlashCardsErrorState(failure.message));
+      },
+      (data) {
+        getAllFlashCardsLoader = false;
+        getAllFlashCardsEntity = data;
+        emit(GetAllFlashCardsSuccessState());
       },
     );
   }

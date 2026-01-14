@@ -39,28 +39,28 @@ class ActivitiesCubit extends Cubit<ActivitiesState> {
   bool getAllActivityFoldersLoader = false;
   GetAllActivityFoldersEntity? getAllActivityFoldersEntity;
 
-  Future<void> getAllActivityFolders({required BuildContext context}) async {
-    log("Fetching all activity folders...");
-    getAllActivityFoldersLoader = true;
-    emit(GetAllActivityFoldersLoadingState());
+  // Future<void> getAllActivityFolders({required BuildContext context}) async {
+  //   log("Fetching all activity folders...");
+  //   getAllActivityFoldersLoader = true;
+  //   emit(GetAllActivityFoldersLoadingState());
 
-    final result = await getAllActivityFoldersUseCase.call(
-      parameter: NoParameter(),
-    );
+  //   final result = await getAllActivityFoldersUseCase.call(
+  //     parameter: NoParameter(),
+  //   );
 
-    result.fold(
-      (failure) {
-        getAllActivityFoldersLoader = false;
-        delightfulToast(message: failure.message, context: context);
-        emit(GetAllActivityFoldersErrorState(failure.message));
-      },
-      (data) {
-        getAllActivityFoldersLoader = false;
-        getAllActivityFoldersEntity = data;
-        emit(GetAllActivityFoldersSuccessState());
-      },
-    );
-  }
+  //   result.fold(
+  //     (failure) {
+  //       getAllActivityFoldersLoader = false;
+  //       delightfulToast(message: failure.message, context: context);
+  //       emit(GetAllActivityFoldersErrorState(failure.message));
+  //     },
+  //     (data) {
+  //       getAllActivityFoldersLoader = false;
+  //       getAllActivityFoldersEntity = data;
+  //       emit(GetAllActivityFoldersSuccessState());
+  //     },
+  //   );
+  // }
 
   // Get Folder By Id
   bool getFolderByIdLoader = false;

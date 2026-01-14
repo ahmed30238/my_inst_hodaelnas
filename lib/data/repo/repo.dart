@@ -57,6 +57,7 @@ import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dar
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_allactivities_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_folder_by_id_entity.dart';
+import 'package:eazifly/domain/entities/activities/search/search_activity_and_folders_entity.dart';
 import 'package:eazifly/domain/entities/activities/word_wall/get_all_word_wall.dart';
 import 'package:eazifly/domain/entities/activities/word_wall/get_word_wall_by_id_entiy.dart';
 import 'package:eazifly/domain/entities/assign_users_to_quiz_entities.dart';
@@ -873,11 +874,13 @@ class Repository extends BaseRepository {
   Future<Either<Failure, GetReportQuestionsModel>> getReportQuestions({
     required int perPage,
     required int currentPage,
+    required int programId,
   }) async {
     try {
       final result = await baseRemoteDataSource.getReportQuestions(
         currentPage: currentPage,
         perPage: perPage,
+        programId: programId,
       );
       return Right(result);
     } on ServerException catch (e) {
@@ -1250,10 +1253,13 @@ class Repository extends BaseRepository {
   }
 
   @override
-  Future<Either<Failure, GetAllActivityFoldersEntity>>
-  getAllActivityFolders() async {
+  Future<Either<Failure, GetAllActivityFoldersEntity>> getAllActivityFolders({
+    String? search,
+  }) async {
     try {
-      final result = await baseRemoteDataSource.getAllAvtivityFolders();
+      final result = await baseRemoteDataSource.getAllAvtivityFolders(
+        search: search,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
@@ -1386,6 +1392,35 @@ class Repository extends BaseRepository {
   }) async {
     try {
       final result = await baseRemoteDataSource.getFileById(fileId: fileId);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, SearchActivityAndFoldersEntity>>
+  searchActivityAndFolders({required String search}) async {
+    try {
+      final result = await baseRemoteDataSource.searchActivityAndFolders(
+        search: search,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, NoReturnDataEntity>> assignUserToActivity({
+    required int activityId,
+    required List<int> userIds,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.assignUserToActivity(
+        activityId: activityId,
+        userIds: userIds,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
