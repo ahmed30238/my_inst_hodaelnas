@@ -1,4 +1,5 @@
 import 'package:eazifly/app.dart';
+import 'package:eazifly/core/config/production_config.dart';
 import 'package:eazifly/core/config/test_config.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/fire_base_helper/firebase_notifiction.dart';
@@ -41,7 +42,7 @@ void main() async {
     return true;
   };
   AppConfig.instance =
-      getTestingConfig(); // Very important TODO: replace with production config before release
+      getProductionConfig(); // Very important TODO: replace with production config before release
   runApp(
     const RequestsInspector(
       enabled: kDebugMode,

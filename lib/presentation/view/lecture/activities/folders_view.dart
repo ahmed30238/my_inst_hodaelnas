@@ -1,4 +1,5 @@
 import 'package:eazifly/core/component/custom_form_field.dart';
+import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
@@ -51,8 +52,23 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
     if (item.isFolder) {
       lectureCubit.navigateToFolder(item);
     } else {
-      // هنا يمكنك استدعاء API لجلب تفاصيل النشاط
-      _showActivityDetails(item);
+      lectureCubit.getActivityById(activityId: int.tryParse(item.id) ?? 0);
+      switch (item.activityType) {
+        case "word_wall":
+          Navigator.pushNamed(context, RoutePaths.wordWallPath);
+          break;
+        case "media":
+          Navigator.pushNamed(context, RoutePaths.mediaPath);
+          break;
+        case "flash_card":
+          Navigator.pushNamed(context, RoutePaths.flashCardPath);
+          break;
+        case "file":
+          Navigator.pushNamed(context, RoutePaths.filePath);
+          break;
+        default:
+      }
+      // _showActivityDetails(item);
     }
   }
 
@@ -83,9 +99,7 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
             onPressed: () {
               // هنا يمكنك استدعاء API لجلب التفاصيل الكاملة
               // مثال: fetchActivityDetails(activity.id)
-              context.read<LectureCubit>().getActivityById(
-                activityId: int.tryParse(activity.id) ?? 0,
-              );
+              // context.read<LectureCubit>()
               print('Fetch activity details for ID: ${activity.id}');
               Navigator.pop(context);
             },

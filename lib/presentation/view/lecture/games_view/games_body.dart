@@ -36,9 +36,18 @@ class GamesBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GoogleDriveUI(
-      getAllActivityFoldersEntity: getAllActivityFoldersEntity,
+    return Center(
+      child: Text(
+        "Activities View Under Development",
+        style: MainTextStyle.boldTextStyle(
+          fontSize: 18,
+          color: MainColors.onSecondary,
+        ),
+      ),
     );
+    // GoogleDriveUI(
+    //   getAllActivityFoldersEntity: getAllActivityFoldersEntity,
+    // );
     // Column(
     //   children: [
     //     // FlipCardWidget()
