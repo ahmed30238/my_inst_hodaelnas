@@ -92,7 +92,7 @@ class _LectureViewState extends State<LectureView>
                       cubit.getSessionDetailsEntities?.data?.programTitle ?? "",
                   leadingText: lang.schedule,
                   isCenterTitle: true,
-                  leadingCustomWidth: 85.w,
+                  leadingCustomWidth: 90.w,
                   onLeadinTap: () {
                     cubit.resetSessionDetails();
                     back(context);

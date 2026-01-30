@@ -346,6 +346,7 @@ class ServiceLocator {
         searchActivityAndFoldersUseCase: sl(),
         getAllFlashCardsUseCase: sl(),
         getFlashCardByIdUseCase: sl(),
+        getWordWallByIdUseCase: sl(),
 
         // getGamesUseCase: sl(),
         // getGamesCategoriesUseCase: sl(),

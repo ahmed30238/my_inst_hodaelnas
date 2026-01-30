@@ -1,6 +1,5 @@
 import 'package:eazifly/app.dart';
 import 'package:eazifly/core/config/production_config.dart';
-import 'package:eazifly/core/config/test_config.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/fire_base_helper/firebase_notifiction.dart';
 import 'package:eazifly/core/network/handle_token.dart';
@@ -41,8 +40,7 @@ void main() async {
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
     return true;
   };
-  AppConfig.instance =
-      getProductionConfig(); // Very important TODO: replace with production config before release
+  AppConfig.instance = getProductionConfig();
   runApp(
     const RequestsInspector(
       enabled: kDebugMode,

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
@@ -32,6 +34,7 @@ class FileItem {
 
 class GoogleDriveUI extends StatefulWidget {
   final GetAllActivityFoldersEntity? getAllActivityFoldersEntity;
+
   const GoogleDriveUI({super.key, required this.getAllActivityFoldersEntity});
 
   @override
@@ -48,14 +51,25 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
     lectureCubit.initFolderRoot();
   }
 
-  void onItemTap(FileItem item) {
+  void onItemTap(FileItem item) async {
     if (item.isFolder) {
       lectureCubit.navigateToFolder(item);
     } else {
       lectureCubit.getActivityById(activityId: int.tryParse(item.id) ?? 0);
       switch (item.activityType) {
         case "word_wall":
-          Navigator.pushNamed(context, RoutePaths.wordWallPath);
+          await lectureCubit.getWordWallById(
+            wordWallId: int.tryParse(item.id) ?? 0,
+            context: context,
+          );
+          log(
+            "activity ${lectureCubit.getWordWallByIdEntity?.data?.iframeUrl}",
+          );
+          Navigator.pushNamed(
+            context,
+            RoutePaths.wordWallPath,
+            arguments: item.name,
+          );
           break;
         case "media":
           Navigator.pushNamed(context, RoutePaths.mediaPath);
@@ -100,8 +114,8 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
               // هنا يمكنك استدعاء API لجلب التفاصيل الكاملة
               // مثال: fetchActivityDetails(activity.id)
               // context.read<LectureCubit>()
-              print('Fetch activity details for ID: ${activity.id}');
-              Navigator.pop(context);
+              log('Fetch activity details for ID: ${activity.id}');
+              // Navigator.pop(context);
             },
             child: Text('عرض التفاصيل'),
           ),
@@ -269,16 +283,16 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
                                 ),
 
                                 // أيقونة الخيارات
-                                IconButton(
-                                  icon: Icon(
-                                    Icons.more_vert,
-                                    color: Colors.grey[600],
-                                    size: 20,
-                                  ),
-                                  onPressed: () {
-                                    _showOptions(item);
-                                  },
-                                ),
+                                // IconButton(
+                                //   icon: Icon(
+                                //     Icons.more_vert,
+                                //     color: Colors.grey[600],
+                                //     size: 20,
+                                //   ),
+                                //   onPressed: () {
+                                //     _showOptions(item);
+                                //   },
+                                // ),
                               ],
                             ),
                           ),
@@ -309,7 +323,7 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
                   _showActivityDetails(item);
                 } else {
                   // عرض تفاصيل الفولدر
-                  print('Fetch folder details for ID: ${item.id}');
+                  log('Fetch folder details for ID: ${item.id}');
                 }
               },
             ),
@@ -319,7 +333,7 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
               onTap: () {
                 Navigator.pop(context);
                 // إضافة وظيفة المشاركة
-                print(
+                log(
                   'Share ${item.isFolder ? 'folder' : 'activity'}: ${item.id}',
                 );
               },
@@ -331,7 +345,7 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
                 onTap: () {
                   Navigator.pop(context);
                   // إضافة وظيفة التحميل
-                  print('Download activity: ${item.id}');
+                  log('Download activity: ${item.id}');
                 },
               ),
           ],

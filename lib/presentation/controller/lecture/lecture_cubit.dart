@@ -43,9 +43,11 @@ import 'package:eazifly/presentation/view/lecture/activities/folders_view.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../domain/entities/activities/word_wall/get_word_wall_by_id_entiy.dart';
 import '../../../domain/entities/general_entities/taps_entities/assignments_entity.dart';
 import '../../../domain/entities/general_entities/taps_entities/quiz_entities.dart';
 import '../../../domain/entities/general_entities/taps_entities/session_list_entities.dart';
+import '../../../domain/use_cases/activities/word_wall/get_word_wall_by_id_usecase.dart';
 
 class LectureCubit extends Cubit<LectureState> {
   LectureCubit({
@@ -66,6 +68,7 @@ class LectureCubit extends Cubit<LectureState> {
     required this.searchActivityAndFoldersUseCase,
     required this.getFlashCardByIdUseCase,
     required this.getAllFlashCardsUseCase,
+    required this.getWordWallByIdUseCase,
   }) : super(LectureInitial());
 
   // Folders Ui Logic
@@ -529,6 +532,35 @@ class LectureCubit extends Cubit<LectureState> {
         getActivityByIdLoader = false;
         getActivityByIdEntity = data;
         emit(GetActivityByIdSuccessState());
+      },
+    );
+  }
+
+  bool getWordWallByIdLoader = false;
+  GetWordWallByIdEntity? getWordWallByIdEntity;
+  GetWordWallByIdUseCase getWordWallByIdUseCase;
+
+  Future<void> getWordWallById({
+    required int wordWallId,
+    required BuildContext context,
+  }) async {
+    getWordWallByIdLoader = true;
+    emit(GetWordWallByIdLoadingState());
+
+    final result = await getWordWallByIdUseCase.call(
+      parameter: GetWordWallByIdParameters(wordWallId: wordWallId),
+    );
+
+    result.fold(
+          (failure) {
+        getWordWallByIdLoader = false;
+        delightfulToast(message: failure.message, context: context);
+        emit(GetWordWallByIdErrorState(failure.message));
+      },
+          (data) {
+        getWordWallByIdLoader = false;
+        getWordWallByIdEntity = data;
+        emit(GetWordWallByIdSuccessState());
       },
     );
   }

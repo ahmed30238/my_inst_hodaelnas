@@ -1,6 +1,3 @@
-import 'dart:developer';
-
-import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
@@ -25,7 +22,7 @@ class ActivitiesCubit extends Cubit<ActivitiesState> {
     required this.getAllActivitiesUseCase,
     required this.getFolderByIdUseCase,
     required this.getActivityByIdUseCase,
-    required this.getWordWallByIdUseCase,
+    // required this.getWordWallByIdUseCase,
     required this.getAllWordWallUseCase,
   }) : super(ActivitiesInitial());
 
@@ -154,34 +151,7 @@ class ActivitiesCubit extends Cubit<ActivitiesState> {
   }
 
   // Get Word Wall By Id
-  bool getWordWallByIdLoader = false;
-  GetWordWallByIdEntity? getWordWallByIdEntity;
-  GetWordWallByIdUseCase getWordWallByIdUseCase;
 
-  Future<void> getWordWallById({
-    required int wordWallId,
-    required BuildContext context,
-  }) async {
-    getWordWallByIdLoader = true;
-    emit(GetWordWallByIdLoadingState());
-
-    final result = await getWordWallByIdUseCase.call(
-      parameter: GetWordWallByIdParameters(wordWallId: wordWallId),
-    );
-
-    result.fold(
-      (failure) {
-        getWordWallByIdLoader = false;
-        delightfulToast(message: failure.message, context: context);
-        emit(GetWordWallByIdErrorState(failure.message));
-      },
-      (data) {
-        getWordWallByIdLoader = false;
-        getWordWallByIdEntity = data;
-        emit(GetWordWallByIdSuccessState());
-      },
-    );
-  }
 
   // Get All Word Wall
   bool getAllWordWallLoader = false;

@@ -1,19 +1,13 @@
-import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
-import 'package:eazifly/domain/entities/get_games_entity.dart';
-import 'package:eazifly/presentation/view/lecture/activities/folders_view.dart';
-// import 'package:eazifly/presentation/view/lecture/games_view/widgets/flip_card_widget.dart';
-// import 'package:eazifly/presentation/view/lecture/games_view/widgets/flip_card_widget.dart';
-import 'package:eazifly/presentation/view/lecture/games_view/widgets/i_frame_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../data/models/games/get_games_model.dart';
+import '../activities/folders_view.dart';
 
 class GamesBody extends StatelessWidget {
   final GetAllActivityFoldersEntity? getAllActivityFoldersEntity;
+
   // final ScrollController scrollController;
   // final List<GamesModel> availableCategories;
   // final GamesModel? selectedCategory;
@@ -36,18 +30,18 @@ class GamesBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        "Activities View Under Development",
-        style: MainTextStyle.boldTextStyle(
-          fontSize: 18,
-          color: MainColors.onSecondary,
-        ),
-      ),
-    );
-    // GoogleDriveUI(
-    //   getAllActivityFoldersEntity: getAllActivityFoldersEntity,
+    // return Center(
+    //   child: Text(
+    //     "Activities View Under Development",
+    //     style: MainTextStyle.boldTextStyle(
+    //       fontSize: 18,
+    //       color: MainColors.onSecondary,
+    //     ),
+    //   ),
     // );
+    return GoogleDriveUI(
+      getAllActivityFoldersEntity: getAllActivityFoldersEntity,
+    );
     // Column(
     //   children: [
     //     // FlipCardWidget()

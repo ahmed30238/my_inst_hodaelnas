@@ -206,6 +206,7 @@ class GetAllActivityFoldersSuccessState extends LectureState {}
 
 class GetAllActivityFoldersErrorState extends LectureState {
   final String error;
+
   GetAllActivityFoldersErrorState(this.error);
 }
 
@@ -215,6 +216,7 @@ class GetFolderByIdSuccessState extends LectureState {}
 
 class GetFolderByIdErrorState extends LectureState {
   final String error;
+
   GetFolderByIdErrorState(this.error);
 }
 
@@ -224,6 +226,7 @@ class GetActivityByIdSuccessState extends LectureState {}
 
 class GetActivityByIdErrorState extends LectureState {
   final String error;
+
   GetActivityByIdErrorState(this.error);
 }
 
@@ -239,6 +242,7 @@ class AssignUserToActivitySuccessState extends LectureState {}
 
 class AssignUserToActivityErrorState extends LectureState {
   final String error;
+
   AssignUserToActivityErrorState(this.error);
 }
 
@@ -248,6 +252,7 @@ class GetFlashCardByIdSuccessState extends LectureState {}
 
 class GetFlashCardByIdErrorState extends LectureState {
   final String error;
+
   GetFlashCardByIdErrorState(this.error);
 }
 
@@ -257,5 +262,16 @@ class GetAllFlashCardsSuccessState extends LectureState {}
 
 class GetAllFlashCardsErrorState extends LectureState {
   final String error;
+
   GetAllFlashCardsErrorState(this.error);
+}
+
+class GetWordWallByIdLoadingState extends LectureState {}
+
+class GetWordWallByIdSuccessState extends LectureState {}
+
+class GetWordWallByIdErrorState extends LectureState {
+  final String error;
+
+  GetWordWallByIdErrorState(this.error);
 }

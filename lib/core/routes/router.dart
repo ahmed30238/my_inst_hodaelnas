@@ -72,6 +72,7 @@ import 'package:eazifly/presentation/view/working_schedule/working_schedule.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../presentation/view/lecture/activities/word_wall_view.dart';
 import '../../presentation/view/settings/student_preferences/student_preferences.dart';
 
 final navKey = GlobalKey<NavigatorState>();
@@ -450,7 +451,7 @@ class AppRouter {
                   getAllActivityFoldersUseCase: sl(),
                   getAllWordWallUseCase: sl(),
                   getFolderByIdUseCase: sl(),
-                  getWordWallByIdUseCase: sl(),
+                  // getWordWallByIdUseCase: sl(),
                 ),
               ),
             ],
@@ -543,6 +544,9 @@ class AppRouter {
           ),
           settings,
         );
+      case RoutePaths.wordWallPath:
+        String iFrame = settings.arguments as String;
+        return createRoute(WordWallView(iframeUrl: iFrame), settings);
 
       default:
         return createRoute(const Layout(programId: -1), settings);
