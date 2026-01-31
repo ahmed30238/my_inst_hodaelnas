@@ -4,13 +4,11 @@ import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entit
 import 'package:eazifly/domain/entities/activities/get_allactivities_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_folder_by_id_entity.dart';
 import 'package:eazifly/domain/entities/activities/word_wall/get_all_word_wall.dart';
-import 'package:eazifly/domain/entities/activities/word_wall/get_word_wall_by_id_entiy.dart';
 import 'package:eazifly/domain/use_cases/activities/get_activity_by_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/activities/get_all_activities_usecase.dart';
 import 'package:eazifly/domain/use_cases/activities/get_all_activity_folders_usecase.dart';
 import 'package:eazifly/domain/use_cases/activities/get_folder_by_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/activities/word_wall/get_all_word_wall_usecase.dart';
-import 'package:eazifly/domain/use_cases/activities/word_wall/get_word_wall_by_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_games_usecase.dart';
 import 'package:eazifly/presentation/controller/activities/activities_state.dart';
 import 'package:flutter/material.dart';

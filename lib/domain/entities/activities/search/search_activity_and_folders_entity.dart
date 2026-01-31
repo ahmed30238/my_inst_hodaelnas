@@ -1,19 +1,12 @@
 import 'package:eazifly/data/models/activities_model/search/search_activity_and_folders_model.dart';
+import 'package:eazifly/domain/entities/base_entity/base_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-class SearchActivityAndFoldersEntity {
+class SearchActivityAndFoldersEntity extends BaseResponseEntity {
   @JsonKey(name: "data")
   SearchActivityAndFoldersDataModel? data;
-  @JsonKey(name: "status")
-  int? status;
-  @JsonKey(name: "message")
-  String? message;
 
-  SearchActivityAndFoldersEntity({
-    this.data,
-    this.status,
-    this.message,
-  });
+  SearchActivityAndFoldersEntity({this.data, super.status, super.message});
 }
 
 class SearchActivityAndFoldersDataEntity {

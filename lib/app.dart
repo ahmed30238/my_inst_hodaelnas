@@ -14,7 +14,6 @@ import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/programs/programs_cubit.dart';
 import 'package:eazifly/presentation/controller/schedule/working_schedule_cubit.dart';
 import 'package:eazifly/presentation/controller/test_delivery/tests_and_delivery_cubit.dart';
-import 'package:eazifly/presentation/view/lecture/games_view/widgets/flip_card_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -88,14 +87,5 @@ class MyApp extends StatelessWidget {
         ),
       ),
     );
-  }
-}
-
-class FirstScreen extends StatelessWidget {
-  const FirstScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(), body: FlipCardWidget());
   }
 }

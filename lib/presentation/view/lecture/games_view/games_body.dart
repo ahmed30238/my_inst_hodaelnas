@@ -1,5 +1,3 @@
-import 'package:eazifly/core/theme/colors/main_colors.dart';
-import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
 import 'package:flutter/material.dart';
 

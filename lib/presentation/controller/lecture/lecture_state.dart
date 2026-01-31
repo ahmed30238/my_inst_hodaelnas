@@ -230,13 +230,13 @@ class GetActivityByIdErrorState extends LectureState {
   GetActivityByIdErrorState(this.error);
 }
 
-class AssignUserToActivityLoadingState extends LectureState {}
 
 class NavigateToFolderState extends LectureState {}
 
 class NavigateBackFolderState extends LectureState {}
 
 class InitRootFolderState extends LectureState {}
+class AssignUserToActivityLoadingState extends LectureState {}
 
 class AssignUserToActivitySuccessState extends LectureState {}
 
@@ -244,6 +244,14 @@ class AssignUserToActivityErrorState extends LectureState {
   final String error;
 
   AssignUserToActivityErrorState(this.error);
+}class SearchActivityAndFoldersLoadingState extends LectureState {}
+
+class SearchActivityAndFoldersSuccessState extends LectureState {}
+
+class SearchActivityAndFoldersErrorState extends LectureState {
+  final String error;
+
+  SearchActivityAndFoldersErrorState(this.error);
 }
 
 class GetFlashCardByIdLoadingState extends LectureState {}

@@ -57,4 +57,5 @@ class RoutePaths {
   static const flashCardPath = "flashCardPath";
   static const mediaPath = "mediaPath";
   static const wordWallPath = "wordWallPath";
+  static const activitySearchView = "activitySearchView";
 }

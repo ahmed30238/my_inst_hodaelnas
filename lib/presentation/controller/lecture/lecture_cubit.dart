@@ -552,12 +552,12 @@ class LectureCubit extends Cubit<LectureState> {
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         getWordWallByIdLoader = false;
         delightfulToast(message: failure.message, context: context);
         emit(GetWordWallByIdErrorState(failure.message));
       },
-          (data) {
+      (data) {
         getWordWallByIdLoader = false;
         getWordWallByIdEntity = data;
         emit(GetWordWallByIdSuccessState());
@@ -568,6 +568,7 @@ class LectureCubit extends Cubit<LectureState> {
   bool assignUserToActivityLoader = false;
   AssignUserToActivityUseCase assignUserToActivityUseCase;
   NoReturnDataEntity? assignUserToActivityEntity;
+
   Future<void> assignUserToActivity({
     required int activityId,
     required List<int> userIds,
@@ -595,22 +596,26 @@ class LectureCubit extends Cubit<LectureState> {
 
   bool searchActivityAndFoldersLoader = false;
   SearchActivityAndFoldersUseCase searchActivityAndFoldersUseCase;
-  SearchActivityAndFoldersEntity? searchActivityAndFoldersActivityEntity;
+  SearchActivityAndFoldersEntity? searchActivityAndFoldersEntity;
+
   Future<void> searchActivityAndFolders({required String search}) async {
     searchActivityAndFoldersLoader = true;
-    emit(AssignUserToActivityLoadingState());
+    emit(SearchActivityAndFoldersLoadingState());
+    log("search is $search");
     final result = await searchActivityAndFoldersUseCase.call(
       parameter: SearchActivityAndFoldersParameters(search: search),
     );
     result.fold(
       (l) {
         searchActivityAndFoldersLoader = false;
-        emit(AssignUserToActivityErrorState(l.message));
+        emit(SearchActivityAndFoldersErrorState(l.message));
       },
       (r) {
-        searchActivityAndFoldersActivityEntity = r;
+        searchActivityAndFoldersEntity = r;
+        log("var is ${searchActivityAndFoldersEntity?.data?.folders?.length}");
+        log("r is ${r.data?.folders?.length}");
         searchActivityAndFoldersLoader = false;
-        emit(AssignUserToActivitySuccessState());
+        emit(SearchActivityAndFoldersSuccessState());
       },
     );
   }

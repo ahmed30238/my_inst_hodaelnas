@@ -51,6 +51,7 @@ import 'package:eazifly/presentation/view/layout/test_delivery/widget/choose_stu
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/homework_evaluation_view.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/show_users_quiz_answers.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/the_exam_view.dart';
+import 'package:eazifly/presentation/view/lecture/activities/flashcard_view/flashcard_view.dart';
 import 'package:eazifly/presentation/view/lecture/joined_lecture_screen/joined_lecture_screen.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_details_view/lecture_details_view.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_report_details_view/lecture_report_details_view.dart';
@@ -72,6 +73,8 @@ import 'package:eazifly/presentation/view/working_schedule/working_schedule.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../presentation/controller/lecture/flash_card_cubit/flash_card_cubit.dart';
+import '../../presentation/view/lecture/activities/activity_search_view/activity_search_view.dart';
 import '../../presentation/view/lecture/activities/word_wall_view.dart';
 import '../../presentation/view/settings/student_preferences/student_preferences.dart';
 
@@ -547,6 +550,17 @@ class AppRouter {
       case RoutePaths.wordWallPath:
         String iFrame = settings.arguments as String;
         return createRoute(WordWallView(iframeUrl: iFrame), settings);
+      case RoutePaths.activitySearchView:
+        return createRoute(ActivitySearchView(), settings);
+      case RoutePaths.flashCardPath:
+        int flashCardId = settings.arguments as int;
+        return createRoute(
+          BlocProvider(
+            create: (context) => FlashcardCubit(),
+            child: FlashcardView(flashCardId: flashCardId),
+          ),
+          settings,
+        );
 
       default:
         return createRoute(const Layout(programId: -1), settings);
