@@ -17,7 +17,7 @@ class EditWorkHours extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var lang = context.loc!; // إضافة متغير lang
+    var lang = context.loc!;
     WorkingScheduleCubit cubit = WorkingScheduleCubit.get(context);
 
     return Scaffold(
