@@ -51,158 +51,204 @@ class _ReportFormBodyState extends State<ReportFormBody> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      child: Expanded(
-        child: Form(
-          key: cubit.reportFormKey,
-          child: Column(
-            children: [
-              24.ph,
-              BlocBuilder(
-                bloc: cubit,
-                builder: (context, state) {
-                  final questionList = cubit.getReportQuestionsEntity?.data;
-                  final loading = cubit.getReportQuestionsLoader;
-        
-                  if (loading || questionList == null) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
-        
-                  // Logs آمنة — نتحقق من الطول قبل القراءة
-                  log("this is the length of question list ${questionList.length}");
+      child: Form(
+        key: cubit.reportFormKey,
+        child: Column(
+          children: [
+            24.ph,
+            BlocBuilder(
+              bloc: cubit,
+              builder: (context, state) {
+                final questionList = cubit.getReportQuestionsEntity?.data;
+                final loading = cubit.getReportQuestionsLoader;
+
+                if (loading || questionList == null) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                // Logs آمنة — نتحقق من الطول قبل القراءة
+                log(
+                  "this is the length of question list ${questionList.length}",
+                );
+                log(
+                  "answer controllers count is ${cubit.answerController.length}",
+                );
+                if (cubit.answerController.isNotEmpty) {
                   log(
-                    "answer controllers count is ${cubit.answerController.length}",
+                    "answer controllers first text is ${cubit.answerController.first.text}",
                   );
-                  if (cubit.answerController.isNotEmpty) {
-                    log(
-                      "answer controllers first text is ${cubit.answerController.first.text}",
-                    );
-                  }
+                }
+                log(
+                  "number controllers count is ${cubit.numberController.length}",
+                );
+                if (cubit.numberController.isNotEmpty) {
                   log(
-                    "number controllers count is ${cubit.numberController.length}",
+                    "number controllers first text is ${cubit.numberController.first.text}",
                   );
-                  if (cubit.numberController.isNotEmpty) {
-                    log(
-                      "number controllers first text is ${cubit.numberController.first.text}",
-                    );
-                  }
-                  log("note controllers count is ${cubit.noteController.length}");
-        
-                  return Expanded(
-                    child: ListView.separated(
-                      controller: cubit.reportQuestionScrollController,
-                      physics: const BouncingScrollPhysics(),
-                      cacheExtent: 500,
-                      itemBuilder: (context, index) {
-                        // لو وصلنا لآخر عنصر وفي تحميل، نعرض المؤشر
-                        if (index == questionList.length) {
-                          if (cubit.isLoadingMore) {
-                            return const Padding(
-                              padding: EdgeInsets.symmetric(vertical: 12),
-                              child: Center(
-                                child: CircularProgressIndicator.adaptive(),
+                }
+                log("note controllers count is ${cubit.noteController.length}");
+
+                return SizedBox(
+                  height: MediaQuery.of(context).size.height * 0.7,
+                  child: ListView.separated(
+                    controller: cubit.reportQuestionScrollController,
+                    physics: const BouncingScrollPhysics(),
+                    cacheExtent: 500,
+                    itemBuilder: (context, index) {
+                      // لو وصلنا لآخر عنصر وفي تحميل، نعرض المؤشر
+                      if (index == questionList.length) {
+                        if (cubit.isLoadingMore) {
+                          return const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 12),
+                            child: Center(
+                              child: CircularProgressIndicator.adaptive(),
+                            ),
+                          );
+                        }
+                        return const SizedBox.shrink();
+                      }
+
+                      final question = questionList[index];
+
+                      int textControllerIndex = 0;
+                      int numberControllerIndex = 0;
+                      for (int i = 0; i < index; i++) {
+                        final t = questionList[i].type;
+                        if (t == "text") textControllerIndex++;
+                        if (t == "number") numberControllerIndex++;
+                      }
+
+                      TextEditingController getTextControllerSafely(int idx) {
+                        if (idx >= 0 && idx < cubit.answerController.length) {
+                          return cubit.answerController[idx];
+                        }
+                        return TextEditingController();
+                      }
+
+                      TextEditingController getNumberControllerSafely(int idx) {
+                        if (idx >= 0 && idx < cubit.numberController.length) {
+                          return cubit.numberController[idx];
+                        }
+                        return TextEditingController();
+                      }
+
+                      // TextEditingController getNoteControllerSafely(int idx) {
+                      //   if (idx >= 0 && idx < cubit.noteController.length) {
+                      //     return cubit.noteController[idx];
+                      //   }
+                      //   return TextEditingController();
+                      // }
+
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text("${question.title}"),
+                          8.ph,
+                          if (question.type == "text") ...[
+                            CustomTextFormField(
+                              hintText: "اكتب اجابة السؤال",
+                              controller: getTextControllerSafely(
+                                textControllerIndex,
                               ),
-                            );
-                          }
-                          return const SizedBox.shrink();
-                        }
-        
-                        final question = questionList[index];
-        
-                        int textControllerIndex = 0;
-                        int numberControllerIndex = 0;
-                        for (int i = 0; i < index; i++) {
-                          final t = questionList[i].type;
-                          if (t == "text") textControllerIndex++;
-                          if (t == "number") numberControllerIndex++;
-                        }
-        
-                        TextEditingController getTextControllerSafely(int idx) {
-                          if (idx >= 0 && idx < cubit.answerController.length) {
-                            return cubit.answerController[idx];
-                          }
-                          return TextEditingController();
-                        }
-        
-                        TextEditingController getNumberControllerSafely(int idx) {
-                          if (idx >= 0 && idx < cubit.numberController.length) {
-                            return cubit.numberController[idx];
-                          }
-                          return TextEditingController();
-                        }
-        
-                        // TextEditingController getNoteControllerSafely(int idx) {
-                        //   if (idx >= 0 && idx < cubit.noteController.length) {
-                        //     return cubit.noteController[idx];
-                        //   }
-                        //   return TextEditingController();
-                        // }
-        
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text("${question.title}"),
+                              validator: customValidation,
+                            ),
                             8.ph,
-                            if (question.type == "text") ...[
-                              CustomTextFormField(
-                                hintText: "اكتب اجابة السؤال",
-                                controller: getTextControllerSafely(
-                                  textControllerIndex,
-                                ),
-                                validator: customValidation,
+                          ] else if (question.type == "number") ...[
+                            CustomTextFormField(
+                              maxLines: 1,
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly,
+                              ],
+                              keyboardType: TextInputType.number,
+                              hintText: "اكتب اجابة السؤال",
+                              controller: getNumberControllerSafely(
+                                numberControllerIndex,
                               ),
-                              8.ph,
-                            ] else if (question.type == "number") ...[
-                              CustomTextFormField(
-                                maxLines: 1,
-                                inputFormatters: [
-                                  FilteringTextInputFormatter.digitsOnly,
-                                ],
-                                keyboardType: TextInputType.number,
-                                hintText: "اكتب اجابة السؤال",
-                                controller: getNumberControllerSafely(
-                                  numberControllerIndex,
-                                ),
-                                validator: customValidation,
-                              ),
-                              8.ph,
-                            ] else ...[
-                              CustomizedDropdownWidget(
-                                hintText: "اختر اجابة السؤال",
-                                validator: (val) =>
-                                    val == null ? "من فضلك اختر الاجابة" : null,
-                                items: question.options
-                                    ?.map(
-                                      (e) => DropdownMenuItem(
-                                        value: e.id,
-                                        child: Text("${e.title}"),
-                                      ),
-                                    )
-                                    .toList(),
-                                onChanged: (val) {
-                                  if (val != null && question.id != null) {
-                                    cubit.setDropdownAnswer(question.id!, val);
-                                  }
-                                  log("Question ${question.id}: Selected $val");
-                                },
-                              ),
-                              8.ph,
-                            ],
+                              validator: customValidation,
+                            ),
+                            8.ph,
+                          ] else ...[
+                            CustomizedDropdownWidget(
+                              hintText: "اختر اجابة السؤال",
+                              validator: (val) =>
+                                  val == null ? "من فضلك اختر الاجابة" : null,
+                              items: question.options
+                                  ?.map(
+                                    (e) => DropdownMenuItem(
+                                      value: e.id,
+                                      child: Text("${e.title}"),
+                                    ),
+                                  )
+                                  .toList(),
+                              onChanged: (val) {
+                                if (val != null && question.id != null) {
+                                  cubit.setDropdownAnswer(question.id!, val);
+                                }
+                                log("Question ${question.id}: Selected $val");
+                              },
+                            ),
+                            8.ph,
                           ],
-                        );
-                      },
-                      separatorBuilder: (context, index) => 32.ph,
-                      itemCount:
-                          questionList.length + (cubit.isLoadingMore ? 1 : 0),
-                    ),
-                  );
-                },
-              ),
-              32.ph,
-            ],
-          ),
+                        ],
+                      );
+                    },
+                    separatorBuilder: (context, index) => 32.ph,
+                    itemCount:
+                        questionList.length + (cubit.isLoadingMore ? 1 : 0),
+                  ),
+                );
+              },
+            ),
+            32.ph,
+            BlocBuilder(
+              bloc: cubit,
+              builder: (context, state) {
+                final bool isButtonDisabled = _isButtonDisabled();
+
+                return CustomElevatedButton(
+                  color: isButtonDisabled
+                      ? Colors.grey.shade400
+                      : MainColors.primary,
+                  width: 343.w,
+                  height: 48.h,
+                  radius: 16.r,
+                  text: "التالي",
+                  onPressed: isButtonDisabled
+                      ? null
+                      : () {
+                          if (!cubit.reportFormKey.currentState!.validate()) {
+                            return;
+                          }
+                          postAssignmentOptionModalSheet(context, cubit);
+                        },
+                );
+              },
+            ),
+          ],
         ),
       ),
     );
+  }
+
+  bool _isButtonDisabled() {
+    if (cubit.getReportQuestionsLoader) return true;
+    if (cubit.isLoadingMore) return true;
+
+    if (cubit.hasMore) return true;
+
+    final questions = cubit.getReportQuestionsEntity?.data ?? [];
+    final dropdownQuestions = questions
+        .where((q) => q.type != "text" && q.type != "number")
+        .toList();
+
+    for (final q in dropdownQuestions) {
+      if (q.id == null) continue;
+      if (!cubit.dropdownAnswers.containsKey(q.id)) {
+        return true;
+      }
+    }
+
+    return false;
   }
 }
 
