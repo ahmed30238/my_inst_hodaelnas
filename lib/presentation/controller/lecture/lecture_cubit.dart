@@ -571,14 +571,14 @@ class LectureCubit extends Cubit<LectureState> {
 
   Future<void> assignUserToActivity({
     required int activityId,
-    required List<int> userIds,
+    // required List<int> userIds,
   }) async {
     assignUserToActivityLoader = true;
     emit(AssignUserToActivityLoadingState());
     final result = await assignUserToActivityUseCase.call(
       parameter: AssignUserToActivityParameters(
         activityId: activityId,
-        userIds: userIds,
+        userIds: [userId],
       ),
     );
     result.fold(

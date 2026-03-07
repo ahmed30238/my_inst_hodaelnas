@@ -111,9 +111,6 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
       ),
       body: Column(
         children: [
-          Text(
-            "${lectureCubit.searchActivityAndFoldersEntity?.data?.folders?.length}",
-          ),
           // Search Bar
           Container(
             padding: EdgeInsets.all(16.w),
