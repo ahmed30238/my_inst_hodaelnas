@@ -4,8 +4,10 @@ import 'package:eazifly/core/extensions/context.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
+import 'package:eazifly/data/models/activities_model/search/search_activity_and_folders_model.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
+import 'package:eazifly/presentation/view/lecture/activities/folders_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,6 +22,10 @@ class ActivitySearchView extends StatefulWidget {
 class _ActivitySearchViewState extends State<ActivitySearchView> {
   late final LectureCubit lectureCubit;
   final TextEditingController searchController = TextEditingController();
+
+  // تخزين حالة الـ loading والـ assigned لكل activity بـ id منفصل
+  final Map<String, bool> _loadingActivities = {};
+  final Map<String, bool> _assignedActivities = {};
 
   @override
   void initState() {
@@ -40,10 +46,10 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
   }
 
   void _navigateToActivity(
-    String activityType,
-    int activityId,
-    String name,
-  ) async {
+      String activityType,
+      int activityId,
+      String name,
+      ) async {
     switch (activityType) {
       case "word_wall":
         await lectureCubit.getWordWallById(
@@ -69,10 +75,35 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
     }
   }
 
+  Future<void> _onAddActivityTap(String activityId) async {
+    // لو النشاط اتضاف قبل كده أو لسه بيتحمل، متعملش حاجة
+    if (_assignedActivities[activityId] == true ||
+        _loadingActivities[activityId] == true) return;
+
+    setState(() {
+      _loadingActivities[activityId] = true;
+    });
+
+    await lectureCubit.assignUserToActivity(
+      activityId: int.tryParse(activityId) ?? 0,
+    );
+
+    if (mounted) {
+      final isSuccess = lectureCubit.state is AssignUserToActivitySuccessState;
+
+      setState(() {
+        _loadingActivities[activityId] = false;
+        if (isSuccess) {
+          _assignedActivities[activityId] = true;
+        }
+      });
+    }
+  }
+
   IconData _getActivityIcon(String activityType) {
     switch (activityType) {
       case "word_wall":
-        return Icons.dashboard;
+        return Icons.grid_on;
       case "flash_card":
         return Icons.style;
       case "file":
@@ -87,9 +118,9 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
   String _getActivityTypeName(String activityType) {
     switch (activityType) {
       case "word_wall":
-        return "Word Wall";
+        return "جدار الكلمات";
       case "flash_card":
-        return "Flash Card";
+        return "بطاقات تعليمية";
       case "file":
         return "ملف";
       case "media":
@@ -122,12 +153,12 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
               prefixIconWidget: const Icon(Icons.search),
               suffixIconWidget: searchController.text.isNotEmpty
                   ? IconButton(
-                      icon: const Icon(Icons.clear),
-                      onPressed: () {
-                        searchController.clear();
-                        setState(() {});
-                      },
-                    )
+                icon: const Icon(Icons.clear),
+                onPressed: () {
+                  searchController.clear();
+                  setState(() {});
+                },
+              )
                   : null,
             ),
           ),
@@ -144,65 +175,45 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          Icons.error_outline,
-                          size: 60,
-                          color: Colors.red[300],
-                        ),
+                        Icon(Icons.error_outline, size: 60, color: Colors.red[300]),
                         const SizedBox(height: 16),
                         Text(
                           state.error,
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Colors.grey[600],
-                          ),
+                          style: TextStyle(fontSize: 16, color: Colors.grey[600]),
                         ),
                       ],
                     ),
                   );
                 }
 
-                final searchData =
-                    lectureCubit.searchActivityAndFoldersEntity?.data;
+                final searchData = lectureCubit.searchActivityAndFoldersEntity?.data;
 
                 if (state is SearchActivityAndFoldersSuccessState) {
                   final hasResults =
                       (searchData?.folders?.isNotEmpty ?? false) ||
-                      (searchData?.activities?.isNotEmpty ?? false);
+                          (searchData?.activities?.isNotEmpty ?? false);
 
                   if (!hasResults) {
-                    // No results found
                     return Center(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            Icons.search_off,
-                            size: 80,
-                            color: Colors.grey[300],
-                          ),
+                          Icon(Icons.search_off, size: 80, color: Colors.grey[300]),
                           const SizedBox(height: 16),
                           Text(
                             'لا توجد نتائج',
-                            style: TextStyle(
-                              fontSize: 18,
-                              color: Colors.grey[600],
-                            ),
+                            style: TextStyle(fontSize: 18, color: Colors.grey[600]),
                           ),
                           const SizedBox(height: 8),
                           Text(
                             'حاول البحث بكلمات مختلفة',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.grey[500],
-                            ),
+                            style: TextStyle(fontSize: 14, color: Colors.grey[500]),
                           ),
                         ],
                       ),
                     );
                   }
 
-                  // Display results
                   return SingleChildScrollView(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -216,11 +227,7 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
                           color: Colors.grey[50],
                           child: Row(
                             children: [
-                              Icon(
-                                Icons.info_outline,
-                                size: 16,
-                                color: Colors.grey[600],
-                              ),
+                              Icon(Icons.info_outline, size: 16, color: Colors.grey[600]),
                               SizedBox(width: 8.w),
                               Text(
                                 'وجدت ${searchData?.totalFolders ?? 0} مجلد و ${searchData?.totalActivities ?? 0} نشاط',
@@ -235,15 +242,14 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
 
                         // Folders Section
                         if (searchData?.folders?.isNotEmpty ?? false) ...[
-                          _buildSectionHeader(
-                            'المجلدات (${searchData?.totalFolders ?? 0})',
-                          ),
+                          _buildSectionHeader('المجلدات (${searchData?.totalFolders ?? 0})'),
                           ListView.builder(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: searchData?.folders!.length,
                             itemBuilder: (context, index) {
-                              final folder = searchData?.folders![index];
+                              final SearchActivityAndFoldersFolderModel folder =
+                              searchData!.folders![index];
                               return _buildFolderItem(folder);
                             },
                           ),
@@ -251,15 +257,15 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
 
                         // Activities Section
                         if (searchData?.activities?.isNotEmpty ?? false) ...[
-                          _buildSectionHeader(
-                            'الأنشطة (${searchData?.totalActivities ?? 0})',
-                          ),
+                          _buildSectionHeader('الأنشطة (${searchData?.totalActivities ?? 0})'),
                           ListView.builder(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: searchData?.activities!.length,
                             itemBuilder: (context, index) {
-                              final activity = searchData?.activities![index];
+                              final SearchActivityAndFoldersActivityModel activity =
+                              searchData!.activities![index]
+                              as SearchActivityAndFoldersActivityModel;
                               return _buildActivityItem(activity);
                             },
                           ),
@@ -297,21 +303,93 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Text(
         title,
-        style: MainTextStyle.boldTextStyle(
-          fontSize: 16,
-          color: Colors.blue[700],
-        ),
+        style: MainTextStyle.boldTextStyle(fontSize: 16, color: Colors.blue[700]),
       ),
     );
   }
 
-  Widget _buildFolderItem(dynamic folder) {
+  void _navigateToFolder(SearchActivityAndFoldersFolderModel folder) {
+    final FileItem folderItem = FileItem(
+      id: (folder.id ?? 0).toString(),
+      name: folder.name ?? 'مجلد',
+      isFolder: true,
+      modifiedDate: DateTime.now(),
+      children: _buildChildrenFromFolder(folder),
+    );
+
+    Navigator.pop(context);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      lectureCubit.navigateToFolder(folderItem);
+    });
+  }
+
+  List<FileItem>? _buildChildrenFromFolder(
+      SearchActivityAndFoldersFolderModel folder,
+      ) {
+    final List<FileItem> children = [];
+
+    if (folder.children != null) {
+      for (final SearchActivityAndFoldersChildModel child in folder.children!) {
+        children.add(FileItem(
+          id: (child.id ?? 0).toString(),
+          name: child.name ?? 'مجلد',
+          isFolder: true,
+          modifiedDate: DateTime.now(),
+          children: null,
+        ));
+      }
+    }
+
+    if (folder.activities != null) {
+      for (final SearchActivityAndFoldersActivityModel activity
+      in folder.activities!) {
+        final String activityName = _extractActivityName(activity);
+        children.add(FileItem(
+          id: (activity.id ?? 0).toString(),
+          name:
+          "$activityName (${lectureCubit.getActivityTypeLabel(activity.activityType)})",
+          isFolder: false,
+          modifiedDate: DateTime.now(),
+          fileIcon: lectureCubit.getActivityIcon(activity.activityType),
+          activityType: activity.activityType,
+        ));
+      }
+    }
+
+    return children.isEmpty ? null : children;
+  }
+
+  String _extractActivityName(SearchActivityAndFoldersActivityModel activity) {
+    switch (activity.activityType) {
+      case 'word_wall':
+        if (activity.wordWall != null && activity.wordWall!.isNotEmpty) {
+          final ww = activity.wordWall![0];
+          return (ww is Map ? ww['title'] as String? : null) ?? 'جدار الكلمات';
+        }
+        break;
+      case 'flash_card':
+        if (activity.flashCard != null && activity.flashCard!.isNotEmpty) {
+          return activity.flashCard![0].title ?? 'بطاقات تعليمية';
+        }
+        break;
+      case 'file':
+        if (activity.file != null && activity.file!.isNotEmpty) {
+          return activity.file![0].fileName ?? 'ملف';
+        }
+        break;
+      case 'media':
+        if (activity.media != null && activity.media!.isNotEmpty) {
+          return activity.media![0].mediaName ?? 'وسائط';
+        }
+        break;
+    }
+    return _getActivityTypeName(activity.activityType ?? '');
+  }
+
+  Widget _buildFolderItem(SearchActivityAndFoldersFolderModel folder) {
     return InkWell(
-      onTap: () {
-        // Navigate to folder
-        Navigator.pop(context);
-        // You can add navigation logic here to open the folder
-      },
+      onTap: () => _navigateToFolder(folder),
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         decoration: BoxDecoration(
@@ -351,19 +429,12 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
                     SizedBox(height: 4.h),
                     Row(
                       children: [
-                        Icon(
-                          Icons.folder_outlined,
-                          size: 12,
-                          color: Colors.grey[500],
-                        ),
+                        Icon(Icons.folder_outlined, size: 12, color: Colors.grey[500]),
                         SizedBox(width: 4.w),
                         Expanded(
                           child: Text(
                             folder.fullPath!,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Colors.grey[600],
-                            ),
+                            style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -389,11 +460,10 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
     );
   }
 
-  Widget _buildActivityItem(dynamic activity) {
+  Widget _buildActivityItem(SearchActivityAndFoldersActivityModel activity) {
     final activityType = activity.activityType ?? '';
-    final activityId = activity.id ?? 0;
+    final activityId = (activity.id ?? 0).toString();
 
-    // Get activity details based on type
     String activityName = '';
     String activityDetails = '';
 
@@ -421,9 +491,12 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
       activityName = _getActivityTypeName(activityType);
     }
 
+    final bool isLoading = _loadingActivities[activityId] == true;
+    final bool isAssigned = _assignedActivities[activityId] == true;
+
     return InkWell(
       onTap: () {
-        _navigateToActivity(activityType, activityId, activityName);
+        _navigateToActivity(activityType, int.tryParse(activityId) ?? 0, activityName);
       },
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
@@ -489,10 +562,7 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
                         SizedBox(width: 8.w),
                         Text(
                           activityDetails,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey[600],
-                          ),
+                          style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                         ),
                       ],
                     ],
@@ -501,7 +571,35 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
               ),
             ),
 
-            Icon(Icons.chevron_right, color: Colors.grey[400]),
+            // زرار الإضافة - نفس منطق GoogleDriveUI بالظبط
+            SizedBox(
+              width: 36,
+              height: 36,
+              child: isLoading
+              // 1️⃣ loading بس لهذا النشاط
+                  ? Padding(
+                padding: EdgeInsets.all(6),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Colors.green[600],
+                ),
+              )
+                  : isAssigned
+              // 2️⃣ تم الإضافة - أيقونة check ثابتة
+                  ? Icon(Icons.check_circle, color: Colors.green[600], size: 28)
+              // 3️⃣ لسه ما اتضافش - زرار الإضافة
+                  : IconButton(
+                onPressed: () => _onAddActivityTap(activityId),
+                icon: Icon(
+                  Icons.add_circle_outline,
+                  color: Colors.green[600],
+                  size: 28,
+                ),
+                tooltip: 'إضافة للمستخدم',
+                padding: EdgeInsets.zero,
+                constraints: BoxConstraints(),
+              ),
+            ),
           ],
         ),
       ),
