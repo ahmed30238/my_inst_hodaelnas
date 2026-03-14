@@ -17,6 +17,7 @@ import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:permission_handler/permission_handler.dart';
 
+// ✅ 1. أضف الـ notification types الجديدة في NotificationConstants
 class NotificationConstants {
   static const String highImportanceChannelId = 'high_importance_channel';
   static const String highImportanceChannelName =
@@ -24,10 +25,16 @@ class NotificationConstants {
   static const String highImportanceChannelDescription =
       'This channel is used for important notifications.';
   static const String androidIcon = '@mipmap/ic_launcher';
+
   static const String chatNotificationType = 'chat';
   static const String reportNotificationType = 'report';
+  static const String sessionNotificationType = 'session'; // ← جديد
+  static const String lectureNotificationType = 'lecture'; // ← جديد
+
   static const String chatIdKey = 'chat_id';
   static const String typeKey = 'type';
+  static const String sessionIdKey = 'session_id'; // ← جديد
+  static const String reportIdKey = 'report_id'; // ← جديد
 }
 
 @pragma('vm:entry-point')
@@ -196,12 +203,62 @@ class NotificationService {
     _processGeneralNotification(message);
   }
 
+  // صلح _handleBackgroundMessage عشان يشمل كل الأنواع
+  // ✅ 2. صلح _handleBackgroundMessage
   void _handleBackgroundMessage(RemoteMessage message) {
-    if (_isChatNotification(message)) {
-      _navigateToChatScreen(message);
-    } else if (_isReportNotification(message)) {
-      // _navigateToCrateReportScreen(message);
+    _logNotificationData(message);
+    final type = message.data[NotificationConstants.typeKey];
+
+    switch (type) {
+      case NotificationConstants.chatNotificationType:
+        _navigateToChatScreen(message);
+        break;
+      case NotificationConstants.sessionNotificationType:
+      case NotificationConstants.lectureNotificationType:
+        _navigateToSessionScreen(message);
+        break;
+      case NotificationConstants.reportNotificationType:
+        _navigateToReportScreen(message);
+        break;
+      default:
+        _navigateToNotificationsScreen();
     }
+  }
+
+  // ✅ 3. أضف navigation methods الجديدة
+  void _navigateToSessionScreen(RemoteMessage message) {
+    final String? sessionIdStr =
+        message.data[NotificationConstants.sessionIdKey];
+    final int sessionId = int.tryParse(sessionIdStr ?? '') ?? -1;
+    log("Navigating to session screen, sessionId: $sessionId");
+
+    if (navKey.currentState == null) {
+      log("Navigation key not ready, storing notification");
+      _pendingNotification = message;
+      return;
+    }
+
+    navKey.currentState?.pushNamed(
+      RoutePaths.lectureView,
+      arguments: sessionId,
+    );
+  }
+
+  _navigateToReportScreen(RemoteMessage message) {
+    final String reportIdStr = message.data[NotificationConstants.reportIdKey];
+    final int reportId = int.tryParse(reportIdStr) ?? -1;
+    log("Navigating to report screen, reportId: $reportId");
+    if (navKey.currentState == null) {
+      log("Navigation key not ready, storing notification");
+      _pendingNotification = message;
+      return;
+    }
+    navKey.currentState?.pushNamed(RoutePaths.lectureReportDetailsView);
+  }
+
+  void _navigateToNotificationsScreen() {
+    if (navKey.currentState == null) return;
+    navKey.currentState?.pushNamed(RoutePaths.homeNotificationView);
   }
 
   Future<void> _saveFcmTokenToStorage(String? token) async {
@@ -270,7 +327,7 @@ class NotificationService {
       notification.title,
       notification.body,
       _buildNotificationDetails(),
-      payload: message.data.toString(),
+      payload: jsonEncode(message.data),
     );
   }
 
@@ -322,6 +379,15 @@ class NotificationService {
     }
   }
 
+  void _processReportNotification(RemoteMessage message) {
+    if (_isReportNotification(message)) {
+      log("Get message From Notif Service");
+      final reportId = message.data[NotificationConstants.reportIdKey];
+      log("id in notif ${message.data[NotificationConstants.reportIdKey]}");
+      // هنا ممكن تعمل fetch للتقرير الجديد لو حابب، أو تخزن الـ reportId في الـ cubit عشان تستخدمه لما تفتح الشاشة}
+    }
+  }
+
   void _processGeneralNotification(RemoteMessage message) {
     final notification = GetLatestNotificationDatumEntities(
       id: int.tryParse(message.data["notification_id"] ?? 0),
@@ -353,36 +419,14 @@ class NotificationService {
 
   void setChatsCubit(ChatsCubit cubit) {
     _chatsCubit = cubit;
-    _handlePendingNotification();
-  }
-
-  void _handlePendingNotification() {
-    if (_pendingNotification != null) {
-      log("Pending notification exists: ${_pendingNotification!.data}");
-      if (_chatsCubit == null) {
-        log("ChatsCubit is null, cannot process notification");
-      }
-      if (navKey.currentState == null) {
-        log("navKey.currentState is null, cannot navigate");
-      }
-      if (_chatsCubit != null && navKey.currentState != null) {
-        log("Processing pending notification");
-        _handleBackgroundMessage(_pendingNotification!);
-        _pendingNotification = null;
-      } else {
-        log("Cannot process notification yet, will retry");
-      }
-    } else {
-      log("No pending notification");
-    }
   }
 
   Future<void> _handleInitialMessage() async {
     final initialMessage = await _messaging.getInitialMessage();
     if (initialMessage != null) {
-      log("Got initial message from terminated state");
+      log("Got initial message from terminated state: ${initialMessage.data}");
+      // خزن فقط، متعالجش هنا - الـ app لسه بيتبني
       _pendingNotification = initialMessage;
-      _handlePendingNotification();
     }
   }
 
@@ -409,52 +453,50 @@ class NotificationService {
     );
   }
 
-  // void _navigateToCreateReportScreen(RemoteMessage message) {
-  //   final String chatId = message.data[NotificationConstants.chatIdKey];
-  //   log("from firebase service chat id is => $chatId");
-  //
-  //   if (navKey.currentState == null) {
-  //     log("Navigation key not ready yet, storing notification");
-  //     _pendingNotification = message;
-  //     return;
-  //   }
-  //
-  //   log("navigating to chat screen");
-  //   _chatsCubit?.fillCurrentStudent(int.tryParse(chatId) ?? 0);
-  //   navKey.currentState?.pushNamed(
-  //     RoutePaths.dmViewPath,
-  //     arguments: {"chatId": chatId},
-  //   );
-  // }
-
   void checkPendingNotifications() {
     if (_pendingNotification == null) {
       log("No pending notifications to process");
       return;
     }
 
-    log("Checking pending notification: ${_pendingNotification!.data}");
-    _handlePendingNotification();
-
-    if (_pendingNotification != null) {
-      log("Retrying pending notification after delay");
-      Future.delayed(Duration(milliseconds: 500), () {
-        checkPendingNotifications();
-      });
+    if (navKey.currentState == null) {
+      log("navKey not ready, retrying in 300ms");
+      Future.delayed(
+        const Duration(milliseconds: 300),
+        checkPendingNotifications,
+      );
+      return;
     }
+
+    final type = _pendingNotification!.data[NotificationConstants.typeKey];
+    if (type == NotificationConstants.chatNotificationType &&
+        _chatsCubit == null) {
+      log("ChatsCubit not ready, retrying in 300ms");
+      Future.delayed(
+        const Duration(milliseconds: 300),
+        checkPendingNotifications,
+      );
+      return;
+    }
+
+    final message = _pendingNotification!;
+    _pendingNotification = null; // امسح قبل المعالجة عشان تمنع infinite loop
+    log("Processing pending notification: ${message.data}");
+    _handleBackgroundMessage(message);
   }
 
+  // الموجود دلوقتي بيتعامل مع chat بس، محتاج تضيف session
   void _onNotificationTapped(NotificationResponse details) {
     log("Notification tapped with payload: ${details.payload}");
     if (details.payload != null) {
       try {
         final Map<String, dynamic> data = jsonDecode(details.payload!);
-        if (data[NotificationConstants.typeKey] ==
-            NotificationConstants.chatNotificationType) {
+        final String? type = data[NotificationConstants.typeKey];
+
+        if (type == NotificationConstants.chatNotificationType) {
+          // الكود الموجود - تمام
           final String chatId = data[NotificationConstants.chatIdKey];
-          log("Chat notification tapped with chatId: $chatId");
           if (navKey.currentState != null && _chatsCubit != null) {
-            log("Navigating to chat screen from notification tap");
             _chatsCubit!.fillCurrentStudent(int.tryParse(chatId) ?? 0);
             navKey.currentState!.pushNamed(
               RoutePaths.dmViewPath,
@@ -465,12 +507,17 @@ class NotificationService {
               },
             );
           } else {
-            log(
-              "Cannot navigate: navKey or ChatsCubit not ready, storing notification",
-            );
             _pendingNotification = RemoteMessage(data: data);
             checkPendingNotifications();
           }
+        } else if (type == NotificationConstants.sessionNotificationType ||
+            type == NotificationConstants.lectureNotificationType) {
+          // ← ضيف الـ case ده
+          _pendingNotification = RemoteMessage(data: data);
+          checkPendingNotifications();
+        } else {
+          // ← وده للـ general
+          _navigateToNotificationsScreen();
         }
       } catch (e) {
         log("Error processing notification payload: $e");

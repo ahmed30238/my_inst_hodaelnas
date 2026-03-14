@@ -12,7 +12,6 @@ import 'package:flutter/services.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:quick_log/quick_log.dart';
 import 'package:requests_inspector/requests_inspector.dart';
-// import 'package:timezone/data/latest.dart' as tz;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

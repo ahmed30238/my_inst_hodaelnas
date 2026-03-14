@@ -33,8 +33,6 @@ class SplashScreenState extends State<SplashScreen>
 
     _controller.forward().then((_) async {
       if (!mounted) return;
-
-      NotificationService.instance.checkPendingNotifications();
       await Future.delayed(const Duration(milliseconds: 1000));
 
       if (!mounted) return;
@@ -62,14 +60,17 @@ class SplashScreenState extends State<SplashScreen>
 
   @override
   void didChangeDependencies() {
+    super.didChangeDependencies();
     if (init) {
+      init = false;
       var notificationCubit = HomeNotificationCubit.get(context);
       var chatCubit = ChatsCubit.get(context);
       NotificationService.instance.setCubit(notificationCubit);
       NotificationService.instance.setChatsCubit(chatCubit);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        NotificationService.instance.checkPendingNotifications();
+      });
     }
-    init = false;
-    super.didChangeDependencies();
   }
 
   @override
