@@ -135,6 +135,7 @@ class StudentsCubit extends Cubit<StudentsState>
   void initController({
     required int programId,
     required int userId,
+    required int userSubscriptionId,
     required TickerProvider vsync,
   }) {
     controller = TabController(length: tabs.length, vsync: vsync)
@@ -155,8 +156,8 @@ class StudentsCubit extends Cubit<StudentsState>
             getStudentAssignment(programId: programId, userId: userId);
             break;
           case 4:
-            getUserReports(userId: userId);
-            initUserReportsScrollController(userId: userId);
+            getUserReports(userSubscriptionId: userSubscriptionId);
+            initUserReportsScrollController(userSubscriptionId: userSubscriptionId);
             break;
           case 5:
             getUserFeedBack(userId);
@@ -182,11 +183,11 @@ class StudentsCubit extends Cubit<StudentsState>
     });
   }
 
-  void initUserReportsScrollController({required int userId}) {
+  void initUserReportsScrollController({required int userSubscriptionId}) {
     _reportsScrollController.addListener(() {
       if (_reportsScrollController.position.pixels >=
           _reportsScrollController.position.maxScrollExtent) {
-        loadMoreReports(userId: userId);
+        loadMoreReports(userSubscriptionId: userSubscriptionId);
       }
     });
   }
@@ -320,7 +321,7 @@ class StudentsCubit extends Cubit<StudentsState>
   }
 
   Future<void> getUserReports({
-    required int userId,
+    required int userSubscriptionId,
     bool isLoadMore = false,
   }) async {
     executePagination<GeneralReportsEntity, GeneralReportsEntity>(
@@ -328,7 +329,7 @@ class StudentsCubit extends Cubit<StudentsState>
       apiCall: ({required currentPage, required perPage}) async {
         return await getUserReportsUseCase.call(
           parameter: GetUserReportsParameters(
-            userId: userId,
+            userId: userSubscriptionId,
             perPage: perPage,
             currentPage: currentPage,
           ),
@@ -363,11 +364,11 @@ class StudentsCubit extends Cubit<StudentsState>
     );
   }
 
-  void loadMoreReports({required int userId}) {
+  void loadMoreReports({required int userSubscriptionId}) {
     executeLoadMore(
       paginationState: reportsPagination,
       loadFunction: ({bool isLoadMore = false}) =>
-          getUserReports(isLoadMore: isLoadMore, userId: userId),
+          getUserReports(isLoadMore: isLoadMore, userSubscriptionId: userSubscriptionId),
     );
   }
 
@@ -499,7 +500,9 @@ class StudentsCubit extends Cubit<StudentsState>
     makeFeedbackReadLoader = false;
   }
 
-  Future<void> getReportQuestions({required int index}) async {
+  Future<void> getReportQuestions({required int index,}) async {
+
+    log("this is index $index");
     log(
       "this is report maker ${int.tryParse(getUserReportsEntity?.data?[index].reportMakerId ?? "") ?? 0}",
     );

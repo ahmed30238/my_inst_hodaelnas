@@ -246,6 +246,13 @@ class _StudentsViewState extends State<StudentsView> {
     final programTitle = program?.title ?? "—";
     final programId = program?.id ?? 0;
     final userId = student?.id ?? 0;
+    final userSubscriptionId =
+        student?.userSubscriptions
+            ?.firstWhere(
+              (element) => element.userSubscriptionStatus == "active",
+            )
+            .userSubscriptionId ??
+        0;
 
     return DetailsRowWidget(
       image: studentImage,
@@ -253,7 +260,11 @@ class _StudentsViewState extends State<StudentsView> {
       age: studentAge,
       nextAppointment: nextAppointmentDate,
       program: programTitle,
-      onTap: () => _navigateToStudentData(programId: programId, userId: userId),
+      onTap: () => _navigateToStudentData(
+        programId: programId,
+        userId: userId,
+        userSubscriptionId: userSubscriptionId,
+      ),
     );
   }
 
@@ -285,11 +296,19 @@ class _StudentsViewState extends State<StudentsView> {
     }
   }
 
-  void _navigateToStudentData({required int programId, required int userId}) {
+  void _navigateToStudentData({
+    required int programId,
+    required int userId,
+    required int userSubscriptionId,
+  }) {
     Navigator.pushNamed(
       context,
       RoutePaths.studentDataScreenPath,
-      arguments: {"programId": programId, "userId": userId},
+      arguments: {
+        "programId": programId,
+        "userId": userId,
+        "userSubscriptionId": userSubscriptionId,
+      },
     );
   }
 }

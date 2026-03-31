@@ -61,8 +61,7 @@ class _WordWallViewState extends State<WordWallView> {
               </style>
             </head>
             <body>
-              <iframe src="https://wordwall.net/resource/106525811/test" allowfullscreen></iframe>
-            </body>
+<iframe src="${widget.iframeUrl}" allowfullscreen></iframe>            </body>
           </html>
         ''');
   }

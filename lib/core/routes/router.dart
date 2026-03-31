@@ -237,6 +237,7 @@ class AppRouter {
         var arguments = settings.arguments as Map<String, dynamic>;
         int programId = arguments["programId"] as int;
         int userId = arguments["userId"] as int;
+        int userSubscriptionId = arguments["userSubscriptionId"] as int;
         return createRoute(
           BlocProvider(
             create: (context) => StudentsCubit(
@@ -250,7 +251,11 @@ class AppRouter {
               getUserReportsUseCase: sl(),
               getReportQuestionsUseCase: sl(),
             ),
-            child: StudentDataScreen(programId: programId, userId: userId),
+            child: StudentDataScreen(
+              programId: programId,
+              userId: userId,
+              userSubscriptionId: userSubscriptionId,
+            ),
           ),
           settings,
         );
@@ -561,6 +566,15 @@ class AppRouter {
           ),
           settings,
         );
+      // case RoutePaths.activitiesMediaPath:
+      //   int mediaId = settings.arguments as int;
+      //   return createRoute(
+      //     BlocProvider(
+      //       create: (context) => MediaCubit(),
+      //       child: ActivitiesMediaView(activityId: mediaId),
+      //     ),
+      //     settings,
+      //   );
 
       default:
         return createRoute(const Layout(programId: -1), settings);

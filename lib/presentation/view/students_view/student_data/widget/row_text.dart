@@ -58,7 +58,7 @@ class RowTexts extends StatelessWidget {
                   case 2:
                     text = userProfileModel?.renewDate != null
                         ? userProfileModel!.renewDate!
-                              .toIso8601String()
+                              .toString()
                               .substring(0, 10)
                         : '';
                     break;

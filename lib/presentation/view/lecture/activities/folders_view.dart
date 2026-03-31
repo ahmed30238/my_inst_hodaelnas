@@ -76,10 +76,18 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
           );
           break;
         case "media":
-          Navigator.pushNamed(context, RoutePaths.mediaPath);
+          Navigator.pushNamed(
+            context,
+            RoutePaths.activitiesMediaPath,
+            arguments: item.id,
+          );
           break;
         case "flash_card":
-          Navigator.pushNamed(context, RoutePaths.flashCardPath, arguments: 1);
+          Navigator.pushNamed(
+            context,
+            RoutePaths.flashCardPath,
+            arguments: item.id,
+          );
           break;
         case "file":
           Navigator.pushNamed(context, RoutePaths.filePath);

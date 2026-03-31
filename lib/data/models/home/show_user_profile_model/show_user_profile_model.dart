@@ -1,8 +1,6 @@
 import 'package:eazifly/domain/entities/show_user_profile_entities.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-import '../../../../domain/entities/general_entities/taps_entities/session_item_entity.dart';
-
 part 'show_user_profile_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
@@ -28,10 +26,61 @@ class UserProfileDataModel extends UserProfileDataEntities {
 @JsonSerializable(explicitToJson: true)
 class UserModel extends UserEntities {
   UserModel();
+
   factory UserModel.fromJson(Map<String, dynamic> json) =>
       _$UserModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$UserModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class UserSubscriptionModel extends UserSubscriptionEntities {
+  UserSubscriptionModel();
+
+  factory UserSubscriptionModel.fromJson(Map<String, dynamic> json) =>
+      _$UserSubscriptionModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$UserSubscriptionModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class InstructorAssignedModel extends InstructorAssignedEntities {
+  InstructorAssignedModel();
+
+  factory InstructorAssignedModel.fromJson(Map<String, dynamic> json) =>
+      _$InstructorAssignedModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$InstructorAssignedModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class StatusLabelModel extends StatusLabelEntities {
+  StatusLabelModel();
+
+  factory StatusLabelModel.fromJson(Map<String, dynamic> json) =>
+      _$StatusLabelModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$StatusLabelModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class UserProgramModel extends UserProgramEntities {
+  UserProgramModel();
+
+  factory UserProgramModel.fromJson(Map<String, dynamic> json) =>
+      _$UserProgramModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$UserProgramModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class NextSessionModel extends NextSessionEntities {
+  NextSessionModel();
+
+  factory NextSessionModel.fromJson(Map<String, dynamic> json) =>
+      _$NextSessionModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$NextSessionModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
@@ -45,7 +94,7 @@ class FeedbackModel extends FeedbackEntities {
 }
 
 @JsonSerializable(explicitToJson: true)
-class ShowUserProfileUserReportModel {
+class ShowUserProfileUserReportModel extends ShowUserProfileUserReportEntities {
   ShowUserProfileUserReportModel();
 
   factory ShowUserProfileUserReportModel.fromJson(Map<String, dynamic> json) =>

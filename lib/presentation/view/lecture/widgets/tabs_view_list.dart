@@ -43,18 +43,6 @@ List<Widget> tabsView({
     ),
     GamesBody(
       getAllActivityFoldersEntity: getAllActivityFoldersEntity,
-      // getGamesEntity: cubit.getGamesEntity,
-      // scrollController: cubit.gamesScrollController,
-      // availableCategories: cubit.availableCategories,
-      // selectedCategory: cubit.selectedCategory,
-      // onCategorySelected: (category) {
-      //   cubit.selectCategory(category);
-      // },
-      // onClearFilter: () {
-      //   cubit.clearFilter();
-      // },
-      // filteredGames: cubit.filteredGames,
-      // isLoadingMore: cubit.isLoadingMoreGames,
     ),
     TimeTable(
       model: getSessionsUsingProgramIdEntities,
@@ -102,18 +90,6 @@ List<Widget> notStartedTabsView({
   return [
     GamesBody(
       getAllActivityFoldersEntity: getFoldersEntity,
-      // getGamesEntity: cubit.getAllA,
-      // scrollController: cubit.gamesScrollController,
-      // availableCategories: cubit.availableCategories,
-      // selectedCategory: cubit.selectedCategory,
-      // onCategorySelected: (category) {
-      //   cubit.selectCategory(category);
-      // },
-      // onClearFilter: () {
-      //   cubit.clearFilter();
-      // },
-      // filteredGames: cubit.filteredGames,
-      // isLoadingMore: cubit.isLoadingMoreGames,
     ),
     TimeTable(
       model: getSessionsUsingProgramIdEntities,

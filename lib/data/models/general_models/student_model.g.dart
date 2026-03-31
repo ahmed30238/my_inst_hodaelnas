@@ -45,7 +45,12 @@ GeneralStudentModel _$GeneralStudentModelFromJson(Map<String, dynamic> json) =>
       ..programs = (json['programs'] as List<dynamic>?)
           ?.map((e) => ProgramElementModel.fromJson(e as Map<String, dynamic>))
           .toList()
-      ..chatId = (json['chat_id'] as num?)?.toInt();
+      ..chatId = (json['chat_id'] as num?)?.toInt()
+      ..userSubscriptions = (json['user_subscriptions'] as List<dynamic>?)
+          ?.map(
+            (e) => UserSubscriptionModel.fromJson(e as Map<String, dynamic>),
+          )
+          .toList();
 
 Map<String, dynamic> _$GeneralStudentModelToJson(
   GeneralStudentModel instance,
@@ -74,4 +79,7 @@ Map<String, dynamic> _$GeneralStudentModelToJson(
   'status_label': instance.statusLabel?.toJson(),
   'programs': instance.programs?.map((e) => e.toJson()).toList(),
   'chat_id': instance.chatId,
+  'user_subscriptions': instance.userSubscriptions
+      ?.map((e) => e.toJson())
+      .toList(),
 };

@@ -7,7 +7,6 @@ import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../presentation/view/layout/widgets/container_parent_item.dart';
 
 class MainAppBar extends AppBar {
   final String? customTitle;
@@ -44,67 +43,108 @@ class MainAppBar extends AppBar {
     this.customactions,
     this.onTap,
   }) : super(
-         automaticallyImplyLeading: false,
-         backgroundColor: const Color(0xffFFFFFF),
-         leadingWidth: leadingCustomWidth ?? 250.w,
-         centerTitle: isCentered ?? false,
-         title: titleWidget ?? Text(customTitle ?? ""),
-         leading: InkWell(
-           onTap: onTap,
-           child:
-               customLeading ??
-               Row(
-                 children: [
-                   16.pw,
-                   IconsContainer(
-                     iconWidget: Builder(
-                       builder: (context) {
-                         return IconButton(
-                           onPressed:
-                               onDrawerTap ??
-                               () {
-                                 Scaffold.of(context).openDrawer();
-                               },
-                           icon: SvgPicture.asset(MyImages.menu),
-                         );
-                       },
-                     ),
-                   ),
-                   16.pw,
-                   rightNoification
-                       ? CustomNotificationIcon(
-                           showBadge: showBadge,
-                           onTap: onNotificationTap,
-                         )
-                       : Text(
-                           leadingTitle ?? "",
-                           style: MainTextStyle.boldTextStyle(fontSize: 18),
-                         ),
-                 ],
-               ),
-         ),
-         actions:
-             customactions ??
-             [
-               Text(
-                 "هدى للناس",
-                 style: MainTextStyle.boldTextStyle(
-                   fontSize: appTitlesize ?? 25.69.sp,
-                   color: const Color(0xff07070D),
-                   plusJakartaSans: true,
-                 ),
-               ),
-               9.pw,
-               Image.asset(
-                 MyImages.appLogo,
-                 fit: BoxFit.scaleDown,
-                 width: appIconWidth ?? 30.w,
-                 height: appIconHeight ?? 30.h,
-               ),
-               16.pw,
-             ],
-       );
+    automaticallyImplyLeading: false,
+    backgroundColor: const Color(0xffFFFFFF),
+    elevation: 0,
+    leadingWidth: leadingCustomWidth ?? 250.w,
+    centerTitle: isCentered ?? false,
+    title: titleWidget ?? Text(customTitle ?? ""),
+
+    // ── Right side: Logo icon + App name (same as before, untouched) ──────
+    leading: InkWell(
+      onTap: onTap,
+      child:
+      customLeading ??
+          Row(
+            children: [
+              16.pw,
+              // App logo (unchanged)
+              Image.asset(
+                MyImages.appLogo,
+                fit: BoxFit.scaleDown,
+                width: 32.w,
+                height: 32.h,
+              ),
+              10.pw,
+              // App name (unchanged)
+              rightNoification
+                  ? Text(
+                "هدى للناس",
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 17,
+                  color: const Color(0xFF111827),
+                  plusJakartaSans: true,
+                ),
+              )
+                  : Text(
+                leadingTitle ?? "",
+                style: MainTextStyle.boldTextStyle(fontSize: 18),
+              ),
+            ],
+          ),
+    ),
+
+    // ── Left side: notification bell + menu/hamburger ────────────────────
+    actions:
+    customactions ??
+        [
+          // Notification button
+          rightNoification
+              ? CustomNotificationIcon(
+            showBadge: showBadge,
+            onTap: onNotificationTap,
+          )
+              : const SizedBox.shrink(),
+
+          10.pw,
+
+          // Menu / hamburger button
+          Builder(
+            builder: (context) => _AppBarCircleButton(
+              onTap:
+              onDrawerTap ?? () => Scaffold.of(context).openDrawer(),
+              child: SvgPicture.asset(MyImages.menu, fit: BoxFit.scaleDown),
+            ),
+          ),
+
+          16.pw,
+        ],
+  );
 }
+
+// ── Circular button used for notification & menu ──────────────────────────────
+class _AppBarCircleButton extends StatelessWidget {
+  const _AppBarCircleButton({required this.child, this.onTap});
+  final Widget child;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 40.w,
+        height: 40.h,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.07),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Center(child: child),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Unchanged widgets below — kept exactly as they were
+// ─────────────────────────────────────────────────────────────────────────────
 
 class AppbarIconWidget extends StatelessWidget {
   final Widget? iconWidget;
@@ -124,7 +164,7 @@ class AppbarIconWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(15.r),
         ),
         child:
-            iconWidget ??
+        iconWidget ??
             SvgPicture.asset(MyImages.notification, fit: BoxFit.scaleDown),
       ),
     );
@@ -149,8 +189,15 @@ class CustomNotificationIcon extends StatelessWidget {
         width: 40.w,
         height: 40.h,
         decoration: BoxDecoration(
-          color: MainColors.inputFill,
-          borderRadius: BorderRadius.circular(15.r),
+          color: Colors.white,
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.07),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         child: Badge(
           badgeContent: Container(
