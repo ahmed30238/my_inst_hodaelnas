@@ -2,6 +2,7 @@ import 'package:eazifly/core/component/loading_screen.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/routes/route_observer.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
+import 'package:eazifly/presentation/controller/activities/activities_cubit.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:eazifly/presentation/controller/auth/login/login_cubit.dart';
 import 'package:eazifly/presentation/controller/cancelation_requests/cancelation_requests_cubit.dart';
@@ -50,6 +51,7 @@ import 'package:eazifly/presentation/view/layout/test_delivery/widget/choose_stu
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/homework_evaluation_view.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/show_users_quiz_answers.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/the_exam_view.dart';
+import 'package:eazifly/presentation/view/lecture/activities/flashcard_view/flashcard_view.dart';
 import 'package:eazifly/presentation/view/lecture/joined_lecture_screen/joined_lecture_screen.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_details_view/lecture_details_view.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_report_details_view/lecture_report_details_view.dart';
@@ -71,6 +73,9 @@ import 'package:eazifly/presentation/view/working_schedule/working_schedule.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../presentation/controller/lecture/flash_card_cubit/flash_card_cubit.dart';
+import '../../presentation/view/lecture/activities/activity_search_view/activity_search_view.dart';
+import '../../presentation/view/lecture/activities/word_wall_view.dart';
 import '../../presentation/view/settings/student_preferences/student_preferences.dart';
 
 final navKey = GlobalKey<NavigatorState>();
@@ -232,6 +237,7 @@ class AppRouter {
         var arguments = settings.arguments as Map<String, dynamic>;
         int programId = arguments["programId"] as int;
         int userId = arguments["userId"] as int;
+        int userSubscriptionId = arguments["userSubscriptionId"] as int;
         return createRoute(
           BlocProvider(
             create: (context) => StudentsCubit(
@@ -245,7 +251,11 @@ class AppRouter {
               getUserReportsUseCase: sl(),
               getReportQuestionsUseCase: sl(),
             ),
-            child: StudentDataScreen(programId: programId, userId: userId),
+            child: StudentDataScreen(
+              programId: programId,
+              userId: userId,
+              userSubscriptionId: userSubscriptionId,
+            ),
           ),
           settings,
         );
@@ -420,7 +430,7 @@ class AppRouter {
           settings,
         );
       case RoutePaths.lectureView:
-        int sessionId = settings.arguments as int;
+        int sessionId = settings.arguments as int? ?? -1;
         return createRoute(
           MultiBlocProvider(
             providers: [
@@ -442,6 +452,16 @@ class AppRouter {
                   getCancelationRequestsUsecase: sl(),
                 ),
               ),
+              BlocProvider(
+                create: (BuildContext context) => ActivitiesCubit(
+                  getActivityByIdUseCase: sl(),
+                  getAllActivitiesUseCase: sl(),
+                  getAllActivityFoldersUseCase: sl(),
+                  getAllWordWallUseCase: sl(),
+                  getFolderByIdUseCase: sl(),
+                  // getWordWallByIdUseCase: sl(),
+                ),
+              ),
             ],
             child: LectureView(sessionId: sessionId),
           ),
@@ -452,10 +472,10 @@ class AppRouter {
       case RoutePaths.homeNotificationView:
         return createRoute(const HomeNotificationView(), settings);
       case RoutePaths.lectureReportView:
-        var arguemtns = settings.arguments as Map<String, dynamic>;
-        int programId = arguemtns['programId'] as int? ?? 0;
-        int userId = arguemtns['userId'] as int? ?? 0;
-        int sessionId = arguemtns['sessionId'] as int? ?? 0;
+        var arguments = settings.arguments as Map<String, dynamic>;
+        int programId = arguments['programId'] as int? ?? 0;
+        List<int> userIds = arguments['userId'] as List<int>? ?? [];
+        int sessionId = arguments['sessionId'] as int? ?? 0;
         return createRoute(
           BlocProvider(
             create: (context) => LectureReportCubit(
@@ -467,7 +487,7 @@ class AppRouter {
             ),
             child: LectureReportView(
               programId: programId,
-              userId: userId,
+              userId: userIds,
               sessionId: sessionId,
             ),
           ),
@@ -532,6 +552,29 @@ class AppRouter {
           ),
           settings,
         );
+      case RoutePaths.wordWallPath:
+        String iFrame = settings.arguments as String;
+        return createRoute(WordWallView(iframeUrl: iFrame), settings);
+      case RoutePaths.activitySearchView:
+        return createRoute(ActivitySearchView(), settings);
+      case RoutePaths.flashCardPath:
+        int flashCardId = settings.arguments as int;
+        return createRoute(
+          BlocProvider(
+            create: (context) => FlashcardCubit(),
+            child: FlashcardView(flashCardId: flashCardId),
+          ),
+          settings,
+        );
+      // case RoutePaths.activitiesMediaPath:
+      //   int mediaId = settings.arguments as int;
+      //   return createRoute(
+      //     BlocProvider(
+      //       create: (context) => MediaCubit(),
+      //       child: ActivitiesMediaView(activityId: mediaId),
+      //     ),
+      //     settings,
+      //   );
 
       default:
         return createRoute(const Layout(programId: -1), settings);

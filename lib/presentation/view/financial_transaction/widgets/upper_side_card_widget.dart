@@ -2,12 +2,10 @@ import 'dart:ui';
 
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/images/my_images.dart';
-import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class UpperSideCardWidget extends StatelessWidget {
   const UpperSideCardWidget({super.key, required this.white});
@@ -27,10 +25,10 @@ class UpperSideCardWidget extends StatelessWidget {
             children: [
               Text(
                 "Current Balance",
-                style: GoogleFonts.mPlusRounded1c().copyWith(
-                  fontFamily: "SF Pro Display",
-                  color: MainColors.background,
-                  fontWeight: FontWeight.w600,
+                style: MainTextStyle.regularTextStyle(
+                  fontSize: 12,
+                  color: white,
+                  plusJakartaSans: true,
                 ),
               ),
               3.ph,

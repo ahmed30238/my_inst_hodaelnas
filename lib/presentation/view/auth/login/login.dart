@@ -13,7 +13,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class Login extends StatelessWidget {
   const Login({super.key});
@@ -53,11 +52,12 @@ class Login extends StatelessWidget {
                       children: [
                         Text(
                           "هدى للناس",
-                          style: GoogleFonts.plusJakartaSans().copyWith(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 25.69.sp,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 25.69,
                             color: MainColors.primary,
+                            plusJakartaSans: true,
                           ),
+                
                         ),
                         9.pw,
                         Image.asset(

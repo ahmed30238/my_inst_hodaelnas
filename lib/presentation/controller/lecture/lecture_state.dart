@@ -199,3 +199,87 @@ class GetGamesCategoriesLoadingMoreErrorState extends LectureState {
 }
 
 class CategorySelectedState extends LectureState {}
+
+class GetAllActivityFoldersLoadingState extends LectureState {}
+
+class GetAllActivityFoldersSuccessState extends LectureState {}
+
+class GetAllActivityFoldersErrorState extends LectureState {
+  final String error;
+
+  GetAllActivityFoldersErrorState(this.error);
+}
+
+class GetFolderByIdLoadingState extends LectureState {}
+
+class GetFolderByIdSuccessState extends LectureState {}
+
+class GetFolderByIdErrorState extends LectureState {
+  final String error;
+
+  GetFolderByIdErrorState(this.error);
+}
+
+class GetActivityByIdLoadingState extends LectureState {}
+
+class GetActivityByIdSuccessState extends LectureState {}
+
+class GetActivityByIdErrorState extends LectureState {
+  final String error;
+
+  GetActivityByIdErrorState(this.error);
+}
+
+
+class NavigateToFolderState extends LectureState {}
+
+class NavigateBackFolderState extends LectureState {}
+
+class InitRootFolderState extends LectureState {}
+class AssignUserToActivityLoadingState extends LectureState {}
+
+class AssignUserToActivitySuccessState extends LectureState {}
+
+class AssignUserToActivityErrorState extends LectureState {
+  final String error;
+
+  AssignUserToActivityErrorState(this.error);
+}class SearchActivityAndFoldersLoadingState extends LectureState {}
+
+class SearchActivityAndFoldersSuccessState extends LectureState {}
+
+class SearchActivityAndFoldersErrorState extends LectureState {
+  final String error;
+
+  SearchActivityAndFoldersErrorState(this.error);
+}
+
+class GetFlashCardByIdLoadingState extends LectureState {}
+
+class GetFlashCardByIdSuccessState extends LectureState {}
+
+class GetFlashCardByIdErrorState extends LectureState {
+  final String error;
+
+  GetFlashCardByIdErrorState(this.error);
+}
+
+class GetAllFlashCardsLoadingState extends LectureState {}
+
+class GetAllFlashCardsSuccessState extends LectureState {}
+
+class GetAllFlashCardsErrorState extends LectureState {
+  final String error;
+
+  GetAllFlashCardsErrorState(this.error);
+}
+
+class GetWordWallByIdLoadingState extends LectureState {}
+
+class GetWordWallByIdSuccessState extends LectureState {}
+
+class GetWordWallByIdErrorState extends LectureState {
+  final String error;
+
+  GetWordWallByIdErrorState(this.error);
+}

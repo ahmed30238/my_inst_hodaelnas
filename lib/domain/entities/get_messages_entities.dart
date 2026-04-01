@@ -10,6 +10,7 @@ class GetMessagesEntities {
   int? status;
   @JsonKey(name: "message")
   String? message;
+  GetMessagesEntities({this.data, this.status, this.message});
 }
 
 class GetMessagesDatumEntities {

@@ -1,5 +1,6 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class HtmlIframeWidget extends StatefulWidget {
@@ -13,7 +14,7 @@ class HtmlIframeWidget extends StatefulWidget {
 
 class _HtmlIframeWidgetState extends State<HtmlIframeWidget> {
   late final WebViewController _controller;
-  double _height = 300;
+  double _height = 300.h;
 
   @override
   void initState() {

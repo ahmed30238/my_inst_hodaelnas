@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/domain/entities/get_cancelation_requests_entities.dart';
 import 'package:eazifly/domain/use_cases/get_cancelation_requests_usecase.dart';

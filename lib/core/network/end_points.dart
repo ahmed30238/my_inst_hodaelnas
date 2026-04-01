@@ -195,7 +195,9 @@ class EndPoints {
   static String getReportQuestions({
     required int perPage,
     required int currentPage,
-  }) => "get/report/questions?page=$currentPage&per_page=$perPage";
+    required int programId,
+  }) =>
+      "get/report/questions?page=$currentPage&per_page=$perPage&program_id=$programId";
 
   static String showReportQuestions({
     required String reportMakerType,
@@ -263,4 +265,42 @@ class EndPoints {
     required int currentPage,
   }) =>
       "word/wall/games?program_id=$programId&page=$currentPage&per_page=$perPage";
+
+  /// activities
+  static String getAllActivityFolders({String? search}) {
+    String url = "activity-folders?";
+    if (search != null && search.isNotEmpty) {
+      url += "search=$search";
+    }
+
+    return url;
+  }
+
+  static String getAllWordWall({
+    required int perPage,
+    required int currentPage,
+  }) => "activities/word/wall?page=$currentPage&per_page=$perPage";
+  static String getWordWallById({required int wordWallId}) =>
+      "activities/word/wall/show/$wordWallId";
+  static String getFolderById({required int folderId}) =>
+      "activity-folders/show/$folderId";
+  static String getActivityById({required int activityId}) =>
+      "activities/show/$activityId";
+  static String getFlashCardById({required int flashCardId}) =>
+      "activities/flash-card/show/$flashCardId";
+  static String getAllActivities({
+    required int perPage,
+    required int currentPage,
+  }) => "activities?page=$currentPage&per_page=$perPage";
+  static String getAllFlashCards({
+    required int perPage,
+    required int currentPage,
+  }) => "activities/flash-card?page=$currentPage&per_page=$perPage";
+  static String searchActivityAndFolders({required String search}) =>
+      "folders-and-activities/search?search=$search";
+  static String getAllFiles({required int perPage, required int currentPage}) =>
+      "activities/file?page=$currentPage&per_page=$perPage";
+  static String getFileById({required int fileId}) =>
+      "activities/file/show/$fileId";
+  static const assignUserToActivity = "assign/users/to/activity";
 }

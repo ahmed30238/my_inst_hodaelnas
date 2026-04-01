@@ -1,9 +1,9 @@
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
+import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/presentation/controller/appointements/appintments_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class CalenderTimeTableItem extends StatelessWidget {
   final int index;
@@ -37,19 +37,17 @@ class CalenderTimeTableItem extends StatelessWidget {
           children: [
             Text(
               cubit.next7DayNames[index].substring(0, 3),
-              style: GoogleFonts.tajawal().copyWith(
-                fontSize: 11,
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 12,
                 color: isSelected ? MainColors.primary : MainColors.onSecondary,
-                fontWeight: FontWeight.w700,
               ),
             ),
             2.ph,
             Text(
               "${cubit.next7Days[index].day}",
-              style: GoogleFonts.tajawal().copyWith(
+              style: MainTextStyle.boldTextStyle(
                 fontSize: 14,
                 color: isSelected ? MainColors.primary : MainColors.onSecondary,
-                fontWeight: FontWeight.w700,
               ),
             ),
           ],

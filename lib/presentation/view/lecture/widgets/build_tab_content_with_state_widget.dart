@@ -1,6 +1,5 @@
 import 'package:eazifly/presentation/view/lecture/widgets/tabs_view_list.dart';
 import 'package:flutter/material.dart';
-
 import '../../../../core/enums/lecture_states_enum.dart';
 import '../../../controller/lecture/lecture_cubit.dart';
 import '../../../controller/students/students_cubit.dart';
@@ -22,7 +21,7 @@ Widget buildTabContentWithState(
       break;
 
     case 1:
-      if (cubit.getGamesLoader) {
+      if (cubit.activityFoldersLoading) {
         return const ExamBodyShimmerList();
       }
       break;
@@ -77,7 +76,7 @@ Widget buildTabContentWithState(
           getSessionsUsingProgramIdEntities:
               cubit.getSessionsUsingProgramIdEntities,
           getUserFeedbackEntities: cubit.getUserFeedbackEntities,
-          getGamesEntity: cubit.getGamesEntity,
+          getAllActivityFoldersEntity: cubit.activityFoldersEntity,
         )[tabIndex]
       : notStartedTabsView(
           userId: userId,
@@ -95,6 +94,6 @@ Widget buildTabContentWithState(
           getSessionsUsingProgramIdEntities:
               cubit.getSessionsUsingProgramIdEntities,
           getUserFeedbackEntities: cubit.getUserFeedbackEntities,
-          getGamesEntity: cubit.getGamesEntity,
+          getFoldersEntity: cubit.activityFoldersEntity,
         )[tabIndex];
 }

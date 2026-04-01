@@ -45,14 +45,13 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     emit(ChangeFreeDayState());
   }
 
-  List<List<Widget>> fillDayList(
-    int dayIndex,
-    int index,
-    BuildContext context, {
-    VoidCallback? onStartTimeTap,
-    VoidCallback? onEndTimeTap,
-    bool isEditable = true,
-  }) {
+  List<List<Widget>> fillDayList(int dayIndex,
+      int index,
+      BuildContext context, {
+        VoidCallback? onStartTimeTap,
+        VoidCallback? onEndTimeTap,
+        bool isEditable = true,
+      }) {
     final timeSlots = generateTimeSlots24Hour();
 
     final scheduleRow = ScheduleRow(
@@ -127,7 +126,7 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     }
 
     updateOverLap(hasAnyOverlap);
-    emit(UpdateOverLapState()); // مهم جداً لتحديث الواجهة
+    emit(UpdateOverLapState());
   }
 
   int _toMinutes(String time) {
@@ -171,8 +170,8 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     );
 
     result.fold(
-      (failure) => emit(InstructorAvailabilityErrorState(failure.message)),
-      (data) {
+          (failure) => emit(InstructorAvailabilityErrorState(failure.message)),
+          (data) {
         instructorAvailabilityEntities = data;
         emit(InstructorAvailabilitySuccessState());
       },
@@ -181,7 +180,6 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
 
   void sendAvailabilityData() {
     fillAvailability();
-
     instructorAvailabilty();
   }
 
@@ -192,12 +190,12 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     final result = await getAvalabilityUsecase.call(parameter: NoParameter());
 
     result.fold(
-      (failure) {
+          (failure) {
         getAvailabilityLoading = false;
         emit(GetAvalabilityErrorState(failure.message));
         delightfulToast(message: failure.message, context: context);
       },
-      (data) {
+          (data) {
         getAvailabilityLoading = false;
         getAvailablityEntities = data;
         emit(GetAvalabilitySuccessState());
@@ -211,14 +209,68 @@ class WorkingScheduleCubit extends Cubit<WorkingScheduleState> {
     destroyAvailabilityTimeUsecase
         .call(parameter: DestroyAvailabilityTimeParameters(timeSlotId: 2))
         .then((result) {
-          result.fold(
+      result.fold(
             (failure) =>
-                emit(DestroyAvailabilityTimeErrorState(failure.message)),
+            emit(DestroyAvailabilityTimeErrorState(failure.message)),
             (data) {
-              destroyAvailabilityTimeEntities = data;
-              emit(DestroyAvailabilityTimeSuccessState());
-            },
+          destroyAvailabilityTimeEntities = data;
+          emit(DestroyAvailabilityTimeSuccessState());
+        },
+      );
+    });
+  }
+
+  /// ✅ Initialize dayAppointmentList from API data
+  /// Call this method before navigating to edit screen
+  void initializeDayAppointmentListFromApi() {
+    if (getAvailablityEntities?.data == null) return;
+
+    final availabilityData = getAvailablityEntities!.data!;
+
+    // Clear existing list to avoid duplicates
+    dayAppointmentList.clear();
+
+    // Map to get data for each day (0=Saturday, 1=Sunday, etc.)
+    final daysMap = {
+      0: availabilityData.saturday ?? [],
+      1: availabilityData.sunday ?? [],
+      2: availabilityData.monday ?? [],
+      3: availabilityData.tuesday ?? [],
+      4: availabilityData.wednesday ?? [],
+      5: availabilityData.thursday ?? [],
+      6: availabilityData.friday ?? [],
+    };
+
+    // Fill dayAppointmentList with existing appointments
+    for (int i = 0; i < 7; i++) {
+      final daySlots = daysMap[i] ?? [];
+
+      if (daySlots.isEmpty) {
+        // Empty day - no appointments
+        dayAppointmentList.add([]);
+      } else {
+        // Convert API slots to ScheduleRow widgets
+        final appointments = daySlots.asMap().entries.map((entry) {
+          final slotIndex = entry.key;
+          final slot = entry.value;
+
+          return ScheduleRow(
+            isValid: true,
+            overlapValidation: false,
+            index: slotIndex,
+            dayIndex: i,
+            startTime: slot.startTime?.substring(0, 5) ?? "00:00",
+            endTime: slot.endTime?.substring(0, 5) ?? "00:00",
+            isEditable: true,
           );
-        });
+        }).toList();
+
+        dayAppointmentList.add(appointments);
+      }
+    }
+
+    validateAllOverlap();
+
+    emit(InitializeDayAppointmentListFromApiState()); // Update UI
   }
 }

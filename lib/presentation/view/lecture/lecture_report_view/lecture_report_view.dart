@@ -12,7 +12,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LectureReportView extends StatefulWidget {
   final int programId;
-  final int userId;
+  final List<int> userId;
   final int sessionId;
 
   const LectureReportView({

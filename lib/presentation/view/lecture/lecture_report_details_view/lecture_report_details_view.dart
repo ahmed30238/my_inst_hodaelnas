@@ -36,7 +36,7 @@ class _LectureReportDetailsViewState extends State<LectureReportDetailsView> {
     return Scaffold(
       appBar: CustomAppBar(
         mainTitle:
-            cubit.reportQuestionsEntity?.data?[widget.index].program ?? "",
+            cubit.reportQuestionsEntity?.data?.first.program ?? "",
         leadingText: "بيانات الطالب",
         leadingCustomWidth: 120.w,
         isCenterTitle: true,

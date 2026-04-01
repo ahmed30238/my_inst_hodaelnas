@@ -7,6 +7,17 @@ import 'package:eazifly/core/exceptions/exceptions.dart';
 import 'package:eazifly/core/network/end_points.dart';
 import 'package:eazifly/core/network/error_message_model.dart';
 import 'package:eazifly/core/network/networkcall.dart';
+import 'package:eazifly/data/models/activities_model/files/get_all_files_model.dart';
+import 'package:eazifly/data/models/activities_model/files/get_file_by_id_model.dart';
+import 'package:eazifly/data/models/activities_model/flash_cards/get_all_flash_cards_model.dart';
+import 'package:eazifly/data/models/activities_model/flash_cards/get_flash_card_by_id_model.dart';
+import 'package:eazifly/data/models/activities_model/get_activity_by_id_model.dart';
+import 'package:eazifly/data/models/activities_model/get_all_activities_model.dart';
+import 'package:eazifly/data/models/activities_model/get_all_activity_folders_model.dart';
+import 'package:eazifly/data/models/activities_model/get_folder_by_id_model.dart';
+import 'package:eazifly/data/models/activities_model/search/search_activity_and_folders_model.dart';
+import 'package:eazifly/data/models/activities_model/word_wall/get_all_word_wall_model.dart';
+import 'package:eazifly/data/models/activities_model/word_wall/get_word_wall_by_id_model.dart';
 import 'package:eazifly/data/models/auth/chane_password_tojson.dart';
 import 'package:eazifly/data/models/auth/change_password_model.dart';
 import 'package:eazifly/data/models/auth/login_model.dart';
@@ -90,6 +101,7 @@ import 'package:eazifly/data/models/sessions/request_to_cancel_session.dart';
 import 'package:eazifly/data/models/user/feedback_models/delete_feed_back/delete_feedback.dart';
 import 'package:eazifly/data/models/user/feedback_models/make_feedback_read/make_feedback_read.dart';
 import 'package:eazifly/data/models/user/feedback_models/post_feedback_model/post_feedback_model.dart';
+import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dart';
 
 import '../../core/no_return_data_model/no_return_data_model.dart';
 import '../models/get_pending_links_model/get_pending_links_model.dart';
@@ -326,6 +338,7 @@ abstract class BaseRemoteDataSource {
   Future<GetReportQuestionsModel> getReportQuestions({
     required int perPage,
     required int currentPage,
+    required int programId,
   });
 
   Future<GetMeetingUrlModel> getMeetingUrl({required int sessionId});
@@ -399,6 +412,37 @@ abstract class BaseRemoteDataSource {
   Future<GetGamesCategoriesModel> getGamesCategories({
     required int perPage,
     required int currentPage,
+  });
+
+  /// ACTIVITIES
+  Future<GetAllActivityFoldersModel> getAllAvtivityFolders({String? search});
+  Future<GetFolderByIdModel> getFolderById({required int folderId});
+  Future<GetAllActivitiesModel> getAllActivities({
+    required int perPage,
+    required int currentPage,
+  });
+  Future<GetActivityByIdEntity> getActivityById({required int activityId});
+  Future<GetAllWordWallModel> getAllWordWall({
+    required int perPage,
+    required int currentPage,
+  });
+  Future<GetWordWallByIdModel> getWordWallById({required int wordWallId});
+  Future<GetAllFlashCardsModel> getAllFlashCard({
+    required int perPage,
+    required int currentPage,
+  });
+  Future<GetFlashCardByIdModel> getFlashCardById({required int flashCardId});
+  Future<GetAllFilesModel> getAllFiles({
+    required int perPage,
+    required int currentPage,
+  });
+  Future<GetFileByIdModel> getFileById({required int fileId});
+  Future<SearchActivityAndFoldersModel> searchActivityAndFolders({
+    required String search,
+  });
+  Future<NoReturnDataModel> assignUserToActivity({
+    required int activityId,
+    required List<int> userIds,
   });
 }
 
@@ -1543,11 +1587,13 @@ class RemoteDataSource extends BaseRemoteDataSource {
   Future<GetReportQuestionsModel> getReportQuestions({
     required int perPage,
     required int currentPage,
+    required int programId,
   }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getReportQuestions(
         perPage: perPage,
         currentPage: currentPage,
+        programId: programId,
       ),
     );
 
@@ -1566,7 +1612,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }) async {
     var response = await NetworkCall().post(
       path: EndPoints.postSessionReport,
-      data: FormData.fromMap(data.toJson()),
+      data: data.toJson(),
     );
 
     if (response?.statusCode == 200) {
@@ -2110,6 +2156,332 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return GetRateOptionsModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetAllActivityFoldersModel> getAllAvtivityFolders({
+    String? search,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getAllActivityFolders(search: search),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetAllActivityFoldersModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetFolderByIdModel> getFolderById({required int folderId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getFolderById(folderId: folderId),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetFolderByIdModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetAllActivitiesModel> getAllActivities({
+    required int perPage,
+    required int currentPage,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getAllActivities(
+        perPage: perPage,
+        currentPage: currentPage,
+      ),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetAllActivitiesModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetActivityByIdModel> getActivityById({
+    required int activityId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getActivityById(activityId: activityId),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetActivityByIdModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetAllWordWallModel> getAllWordWall({
+    required int perPage,
+    required int currentPage,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getAllWordWall(
+        currentPage: currentPage,
+        perPage: perPage,
+      ),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetAllWordWallModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetWordWallByIdModel> getWordWallById({
+    required int wordWallId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getWordWallById(wordWallId: wordWallId),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetWordWallByIdModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetAllFlashCardsModel> getAllFlashCard({
+    required int perPage,
+    required int currentPage,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getAllFlashCards(
+        currentPage: currentPage,
+        perPage: perPage,
+      ),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetAllFlashCardsModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetFlashCardByIdModel> getFlashCardById({
+    required int flashCardId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getFlashCardById(flashCardId: flashCardId),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetFlashCardByIdModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetAllFilesModel> getAllFiles({
+    required int perPage,
+    required int currentPage,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getAllFiles(perPage: perPage, currentPage: currentPage),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetAllFilesModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetFileByIdModel> getFileById({required int fileId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getFileById(fileId: fileId),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetFileByIdModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<SearchActivityAndFoldersModel> searchActivityAndFolders({
+    required String search,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.searchActivityAndFolders(search: search),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return SearchActivityAndFoldersModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<NoReturnDataModel> assignUserToActivity({
+    required int activityId,
+    required List<int> userIds,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.assignUserToActivity,
+      data: {
+        "activity_id": activityId,
+        "user_ids": userIds,
+      },
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return NoReturnDataModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
         errorMessageModel: ErrorMessageModel(

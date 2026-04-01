@@ -62,13 +62,17 @@ class MyApp extends StatelessWidget {
               if (state is AppLanguageCurrentState) {
                 // var langCubit = ApplanuageCubit().get(context);
                 return MaterialApp(
+                  // home: const FirstScreen(),
                   navigatorObservers: [navigatorObservers],
                   navigatorKey: navKey,
                   onGenerateRoute: AppRouter.onGenerateRoutes,
                   theme: ThemeData(
                     scaffoldBackgroundColor: MainColors.surface2,
                   ),
-                  initialRoute: RoutePaths.splashScreen,
+                  initialRoute:
+                      //  AppConfig.instance.isProduction?
+                      RoutePaths.splashScreen,
+                  //  : RoutePaths.layoutPath,
                   locale: Locale(state.locale),
                   supportedLocales: AppLocalizations.supportedLocales,
                   localizationsDelegates:

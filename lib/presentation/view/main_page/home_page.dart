@@ -5,6 +5,7 @@ import 'package:collection/collection.dart';
 import 'package:eazifly/core/component/custom_animation.dart';
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/component/prefix_search_form_field.dart';
+import 'package:eazifly/core/config/app_config.dart';
 import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/extensions/context.dart';
@@ -137,6 +138,8 @@ class _HomePageState extends State<HomePage> {
     var cubit = HomePageCubit.get(context);
     return Column(
       children: [
+        if (!AppConfig.instance.isProduction)
+          Text("user id is ${loginData?.id}"),
         16.ph,
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),

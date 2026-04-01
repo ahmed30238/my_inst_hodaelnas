@@ -45,3 +45,5 @@ class GetAvalabilityErrorState extends WorkingScheduleState {
 class GetAvalabilityLoadingState extends WorkingScheduleState {}
 
 class GetAvalabilitySuccessState extends WorkingScheduleState {}
+
+class InitializeDayAppointmentListFromApiState extends WorkingScheduleState {}

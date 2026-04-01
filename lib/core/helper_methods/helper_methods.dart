@@ -98,7 +98,7 @@ delightfulToast({
   ).show(context);
 }
 
-String formatDateToYearMonthDay(DateTime value) {
+String  formatDateToYearMonthDay(DateTime value) {
   String formattedDate = "";
 
   try {

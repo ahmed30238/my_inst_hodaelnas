@@ -3,6 +3,7 @@ import 'package:eazifly/data/models/general_models/student_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import '../../../data/models/home/get_my_students_model/get_my_students_model.dart';
+import '../../../data/models/home/show_user_profile_model/show_user_profile_model.dart';
 import '../get_session_content_using_session_id_entity.dart';
 
 class GeneralStudentEntity {
@@ -54,6 +55,8 @@ class GeneralStudentEntity {
   List<ProgramElementModel>? programs;
   @JsonKey(name: "chat_id")
   int? chatId;
+  @JsonKey(name: "user_subscriptions")
+  List<UserSubscriptionModel>? userSubscriptions;
 
   GeneralStudentEntity({
     this.id,
@@ -80,5 +83,6 @@ class GeneralStudentEntity {
     this.statusLabel,
     this.programs,
     this.chatId,
+    this.userSubscriptions,
   });
 }

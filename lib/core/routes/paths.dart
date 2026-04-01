@@ -53,4 +53,9 @@ class RoutePaths {
   static const editProfile = "editProfile";
   static const studentPreferencesPath = "studentPreferencesPath";
   static const studentPreferencesEditPath = "studentPreferencesEditPath";
+  static const filePath = "filePath";
+  static const flashCardPath = "flashCardPath";
+  static const activitiesMediaPath = "mediaPath";
+  static const wordWallPath = "wordWallPath";
+  static const activitySearchView = "activitySearchView";
 }

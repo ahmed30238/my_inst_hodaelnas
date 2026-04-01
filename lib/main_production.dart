@@ -1,4 +1,5 @@
 import 'package:eazifly/app.dart';
+import 'package:eazifly/core/config/production_config.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
 import 'package:eazifly/core/fire_base_helper/firebase_notifiction.dart';
 import 'package:eazifly/core/network/handle_token.dart';
@@ -10,10 +11,10 @@ import 'package:flutter/services.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:quick_log/quick_log.dart';
 import 'package:requests_inspector/requests_inspector.dart';
-import 'package:timezone/data/latest.dart' as tz;
+
+// import 'package:timezone/data/latest.dart' as tz;
 
 import 'core/config/app_config.dart';
-import 'core/config/production_config.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,7 +24,7 @@ void main() async {
   await GetStorage.init();
   await TokenUtil.loadTokenToMemory();
   await NotificationService.instance.initialize();
-  tz.initializeTimeZones();
+  // tz.initializeTimeZones();
 
   logger.debug(
     "this is FCMToken ${await NotificationService.instance.getFcmToken()}",

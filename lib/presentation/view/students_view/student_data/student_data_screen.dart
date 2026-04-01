@@ -33,11 +33,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 class StudentDataScreen extends StatefulWidget {
   final int userId;
   final int programId;
+  final int userSubscriptionId;
 
   const StudentDataScreen({
     super.key,
     required this.userId,
     required this.programId,
+    required this.userSubscriptionId,
   });
 
   @override
@@ -60,6 +62,7 @@ class _StudentDataScreenState extends State<StudentDataScreen>
         vsync: this,
         programId: widget.programId,
         userId: widget.userId,
+        userSubscriptionId: widget.userSubscriptionId
       );
       cubit.initslidablecontroller(this);
       cubit.getUserProfile(userId: widget.userId, programId: widget.programId);
