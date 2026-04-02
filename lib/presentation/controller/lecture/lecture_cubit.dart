@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:developer';
+
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -34,26 +35,32 @@ import 'package:eazifly/domain/use_cases/get_program_quizzes_using_program_id_us
 import 'package:eazifly/domain/use_cases/get_session_assignmets_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_content_using_session_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_session_details_usecase.dart';
-import 'package:eazifly/domain/use_cases/get_session_reports_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_sessions_using_program_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/get_user_feedback_usecase.dart';
 import 'package:eazifly/domain/use_cases/post_cancel_session_entities.dart';
+import 'package:eazifly/presentation/controller/common/generic_pagination_mixin.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
 import 'package:eazifly/presentation/view/lecture/activities/folders_view.dart';
 import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../domain/entities/activities/word_wall/get_word_wall_by_id_entiy.dart';
 import '../../../domain/entities/general_entities/taps_entities/assignments_entity.dart';
 import '../../../domain/entities/general_entities/taps_entities/quiz_entities.dart';
 import '../../../domain/entities/general_entities/taps_entities/session_list_entities.dart';
+import '../../../domain/entities/show_report_questions_entity.dart';
 import '../../../domain/use_cases/activities/word_wall/get_word_wall_by_id_usecase.dart';
+import '../../../domain/use_cases/get_user_reports_usecase.dart';
+import '../../../domain/use_cases/show_report_question_usecase.dart';
+import '../../view/lecture/lecture_report_details_view/inter_face.dart';
 
-class LectureCubit extends Cubit<LectureState> {
+class LectureCubit extends Cubit<LectureState>
+    with GenericPaginationMixin
+    implements ReportQuestionsProvider {
   LectureCubit({
     required this.getCancelSessionReasonUsecase,
     required this.postCancelSessionUsecase,
-    required this.getSessionReportsUsecase,
     required this.getSessionDetailsUseCase,
     required this.getSessionAssignmentUsecase,
     required this.getSessionsUsingProgramIdUseCase,
@@ -65,11 +72,14 @@ class LectureCubit extends Cubit<LectureState> {
     required this.getFolderByIdUseCase,
     required this.getActivityByIdUseCase,
     required this.assignUserToActivityUseCase,
+    required this.getReportQuestionsUseCase,
     required this.searchActivityAndFoldersUseCase,
     required this.getFlashCardByIdUseCase,
     required this.getAllFlashCardsUseCase,
     required this.getWordWallByIdUseCase,
+    required this.getUserReportsUseCase,
   }) : super(LectureInitial());
+  final GetUserReportsUseCase getUserReportsUseCase;
 
   // Folders Ui Logic
   List<FileItem> currentItems = [];
@@ -294,8 +304,24 @@ class LectureCubit extends Cubit<LectureState> {
         initAssignmentsScrollController(sessionId: sessionId);
         break;
       case 5:
-        getSessionReports(sessionId: sessionId);
-        initReportsScrollController(sessionId: sessionId);
+        getUserReports(
+          userSubscriptionId:
+              getSessionDetailsEntities
+                  ?.data
+                  ?.users
+                  ?.first
+                  .userSubscriptionId ??
+              0,
+        );
+        initUserReportsScrollController(
+          userSubscriptionId:
+              getSessionDetailsEntities
+                  ?.data
+                  ?.users
+                  ?.first
+                  .userSubscriptionId ??
+              0,
+        );
         break;
       case 6:
         getUserFeedBack(userId);
@@ -322,8 +348,24 @@ class LectureCubit extends Cubit<LectureState> {
         initAssignmentsScrollController(sessionId: sessionId);
         break;
       case 4:
-        getSessionReports(sessionId: sessionId);
-        initReportsScrollController(sessionId: sessionId);
+        getUserReports(
+          userSubscriptionId:
+              getSessionDetailsEntities
+                  ?.data
+                  ?.users
+                  ?.first
+                  .userSubscriptionId ??
+              0,
+        );
+        initUserReportsScrollController(
+          userSubscriptionId:
+              getSessionDetailsEntities
+                  ?.data
+                  ?.users
+                  ?.first
+                  .userSubscriptionId ??
+              0,
+        );
         break;
       case 5:
         getUserFeedBack(userId);
@@ -1326,88 +1368,129 @@ class LectureCubit extends Cubit<LectureState> {
   // ============================================
   // Tab 5: Reports
   // ============================================
-  GeneralReportsEntity? getSessionReportsEntity;
-  GetSessionReportsUseCase getSessionReportsUsecase;
-  bool getSessionReportsLoader = false;
-  bool isLoadingMoreReports = false;
-  bool hasMoreReports = false;
-  int currentReportsPage = 1;
-  static const perReportsPage = 10;
+  // GeneralReportsEntity? getSessionReportsEntity;
+  // GetSessionReportsUseCase getSessionReportsUsecase;
+  // bool getSessionReportsLoader = false;
+  // bool isLoadingMoreReports = false;
+  // bool hasMoreReports = false;
+  // int currentReportsPage = 1;
+  // static const perReportsPage = 10;
+  late final reportsPagination = PaginationState<GeneralReportsEntity>(
+    perPage: 10,
+  );
+
+  GeneralReportsEntity? get getUserReportsEntity => reportsPagination.data;
+
+  bool get getReportsLoader => reportsPagination.isLoading;
 
   final ScrollController _reportsScrollController = ScrollController();
 
   ScrollController get reportsScrollController => _reportsScrollController;
 
-  void initReportsScrollController({required int sessionId}) {
+  void initUserReportsScrollController({required int userSubscriptionId}) {
     _reportsScrollController.addListener(() {
       if (_reportsScrollController.position.pixels >=
-          _reportsScrollController.position.maxScrollExtent * .9) {
-        loadMoreReports(sessionId: sessionId);
+          _reportsScrollController.position.maxScrollExtent) {
+        loadMoreReports(userSubscriptionId: userSubscriptionId);
       }
     });
   }
 
-  Future<void> getSessionReports({
-    required int sessionId,
-    bool isLoadMore = false,
-  }) async {
-    if (!isLoadMore) {
-      currentReportsPage = 1;
-      getSessionReportsLoader = true;
-      hasMoreReports = true;
-      getSessionReportsEntity = null;
-      emit(GetSessionReportsLoadingState());
-    } else {
-      if (isLoadingMoreReports || !hasMoreReports) return;
-      isLoadingMoreReports = true;
-      emit(GetSessionReportsLoadingMoreState());
-    }
-
-    var res = await getSessionReportsUsecase.call(
-      parameter: GetSessionReportsParameters(
-        sessionId: sessionId,
-        currentPage: currentReportsPage,
-        perPage: perReportsPage,
+  void loadMoreReports({required int userSubscriptionId}) {
+    executeLoadMore(
+      paginationState: reportsPagination,
+      loadFunction: ({bool isLoadMore = false}) => getUserReports(
+        isLoadMore: isLoadMore,
+        userSubscriptionId: userSubscriptionId,
       ),
-    );
-
-    res.fold(
-      (l) {
-        isLoadingMoreReports = false;
-        if (isLoadMore) {
-          emit(GetSessionReportsLoadingMoreErrorState(errorMessage: l.message));
-        } else {
-          getSessionReportsLoader = false;
-          emit(GetSessionReportsErrorState(errorMessage: l.message));
-        }
-      },
-      (r) {
-        isLoadingMoreReports = false;
-        if (isLoadMore && getSessionReportsEntity != null) {
-          if (r.data != null) {
-            getSessionReportsEntity!.data!.addAll(r.data!);
-          }
-        } else {
-          getSessionReportsEntity = r;
-        }
-
-        if (r.meta != null) {
-          hasMoreReports = currentReportsPage < (r.meta!.lastPage ?? 1);
-        } else {
-          hasMoreReports = (r.data?.length ?? 0) >= perReportsPage;
-        }
-
-        currentReportsPage++;
-        getSessionReportsLoader = false;
-        emit(GetSessionReportsSuccessState());
-      },
     );
   }
 
-  void loadMoreReports({required int sessionId}) {
-    if (hasMoreReports && !isLoadingMoreReports) {
-      getSessionReports(sessionId: sessionId, isLoadMore: true);
-    }
+  Future<void> getUserReports({
+    required int userSubscriptionId,
+    bool isLoadMore = false,
+  }) async {
+    executePagination<GeneralReportsEntity, GeneralReportsEntity>(
+      paginationState: reportsPagination,
+      apiCall: ({required currentPage, required perPage}) async {
+        return await getUserReportsUseCase.call(
+          parameter: GetUserReportsParameters(
+            userId: userSubscriptionId,
+            perPage: perPage,
+            currentPage: currentPage,
+          ),
+        );
+      },
+      onSuccess: (response, existing) {
+        if (isLoadMore && existing != null) {
+          if (response.data != null) {
+            existing.data!.addAll(response.data!);
+          }
+          if (response.meta != null) {
+            existing.meta = response.meta;
+          }
+        } else {
+          reportsPagination.data = response;
+        }
+      },
+      hasMoreChecker: (response) {
+        if (response.meta != null) {
+          return hasMoreFromMeta(response.meta, reportsPagination.currentPage);
+        }
+        return hasMoreFromDataLength(response.data, reportsPagination.perPage);
+      },
+      onLoadingStart: () => emit(GetSessionReportsLoadingState()),
+      onLoadMoreStart: () => emit(GetSessionReportsLoadingMoreState()),
+      onError: (errorMessage) =>
+          emit(GetSessionReportsErrorState(errorMessage: errorMessage)),
+      onLoadMoreError: (errorMessage) => emit(
+        GetSessionReportsLoadingMoreErrorState(errorMessage: errorMessage),
+      ),
+      onSuccessEmit: () => emit(GetSessionReportsSuccessState()),
+    );
+  }
+
+  final ShowReportQuestionsUsecase getReportQuestionsUseCase;
+
+  @override
+  bool get getReportQuestionsLoader => _getReportQuestionsLoader;
+  bool _getReportQuestionsLoader = false;
+
+  @override
+  ShowReportQuestionsEntity? reportQuestionsEntity;
+
+  @override
+  Future<void> getReportQuestions({
+    required int meetingSessionId,
+    required int reportForId,
+    required String reportForType,
+    required int reportMakerId,
+    required String reportMakerType,
+  }) async {
+    _getReportQuestionsLoader = true;
+    emit(GetReportQuestionsLoadingState());
+
+    final result = await getReportQuestionsUseCase.call(
+      parameter: GetQuizQuestionsParameters(
+        meetingSessionId: meetingSessionId,
+        reportForId: reportForId,
+        reportForType: reportForType,
+        reportMakerId: reportMakerId,
+        reportMakerType: reportMakerType,
+      ),
+    );
+
+    result.fold(
+      (failure) {
+        _getReportQuestionsLoader = false;
+        emit(GetReportQuestionsErrorState(errorMessage: failure.message));
+      },
+      (data) {
+        _getReportQuestionsLoader = false;
+        reportQuestionsEntity = data;
+        emit(GetReportQuestionsSuccessState());
+      },
+    );
   }
 
   // ============================================

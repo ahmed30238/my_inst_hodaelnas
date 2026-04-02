@@ -76,6 +76,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../presentation/controller/lecture/flash_card_cubit/flash_card_cubit.dart';
 import '../../presentation/view/lecture/activities/activity_search_view/activity_search_view.dart';
 import '../../presentation/view/lecture/activities/word_wall_view.dart';
+import '../../presentation/view/lecture/lecture_report_details_view/inter_face.dart';
 import '../../presentation/view/settings/student_preferences/student_preferences.dart';
 
 final navKey = GlobalKey<NavigatorState>();
@@ -147,12 +148,20 @@ class AppRouter {
         );
       case RoutePaths.lectureReportDetailsView:
         var arguments = settings.arguments as Map<String, dynamic>;
-        var index = arguments["index"] as int;
-        var cubit = arguments["cubit"] as StudentsCubit;
+        var cubit = arguments["cubit"] as ReportQuestionsProvider;
+        var meetingSessionId = arguments["meetingSessionId"] as int;
+        var reportForId = arguments["reportForId"] as int;
+        var reportForType = arguments["reportForType"] as String;
+        var reportMakerId = arguments["reportMakerId"] as int;
+        var reportMakerType = arguments["reportMakerType"] as String;
         return createRoute(
-          BlocProvider.value(
-            value: cubit,
-            child: LectureReportDetailsView(index: index),
+          LectureReportDetailsView(
+            cubit: cubit,
+            meetingSessionId: meetingSessionId,
+            reportForId: reportForId,
+            reportForType: reportForType,
+            reportMakerId: reportMakerId,
+            reportMakerType: reportMakerType,
           ),
           settings,
         );

@@ -45,7 +45,7 @@ Widget buildTabContentWithState(
       break;
 
     case 5:
-      if (cubit.getSessionReportsLoader) {
+      if (cubit.reportsPagination.isLoading) {
         return const ExamBodyShimmerList();
       }
       break;
@@ -72,7 +72,7 @@ Widget buildTabContentWithState(
           getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
           getSessionContentUsingSessionIdEntity:
               cubit.getSessionContentUsingSessionIdEntity,
-          getSessionReportsEntity: cubit.getSessionReportsEntity,
+          getSessionReportsEntity: cubit.getUserReportsEntity,
           getSessionsUsingProgramIdEntities:
               cubit.getSessionsUsingProgramIdEntities,
           getUserFeedbackEntities: cubit.getUserFeedbackEntities,
@@ -90,7 +90,7 @@ Widget buildTabContentWithState(
           getSessionAssignmentsEntities: cubit.getSessionAssignmentsEntities,
           getSessionContentUsingSessionIdEntity:
               cubit.getSessionContentUsingSessionIdEntity,
-          getSessionReportsEntity: cubit.getSessionReportsEntity,
+          getSessionReportsEntity: cubit.getUserReportsEntity,
           getSessionsUsingProgramIdEntities:
               cubit.getSessionsUsingProgramIdEntities,
           getUserFeedbackEntities: cubit.getUserFeedbackEntities,

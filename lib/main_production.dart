@@ -15,6 +15,7 @@ import 'package:requests_inspector/requests_inspector.dart';
 // import 'package:timezone/data/latest.dart' as tz;
 
 import 'core/config/app_config.dart';
+import 'core/routes/deep_link_route.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,6 +42,8 @@ void main() async {
     return true;
   };
   AppConfig.instance = getProductionConfig();
+  DeepLinkService.init();
+
   runApp(
     const RequestsInspector(
       enabled: kDebugMode,

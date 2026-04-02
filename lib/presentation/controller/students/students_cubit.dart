@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:eazifly/core/enums/search_by_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/search_system/searchable_interface.dart';
@@ -25,11 +24,12 @@ import '../../../domain/entities/general_entities/taps_entities/quiz_entities.da
 import '../../../domain/entities/general_entities/taps_entities/session_list_entities.dart';
 import '../../../domain/entities/show_report_questions_entity.dart';
 import '../../../domain/use_cases/show_report_question_usecase.dart';
+import '../../view/lecture/lecture_report_details_view/inter_face.dart';
 import '../common/generic_pagination_mixin.dart';
 
 class StudentsCubit extends Cubit<StudentsState>
     with GenericPaginationMixin
-    implements Searchable {
+    implements Searchable, ReportQuestionsProvider {
   StudentsCubit({
     required this.getMyStudentsUsecase,
     required this.showUserProfileUsecase,
@@ -68,7 +68,8 @@ class StudentsCubit extends Cubit<StudentsState>
   bool getAssignmentLoader = false;
   bool getFeedbackLoader = false;
   bool makeFeedbackReadLoader = false;
-  bool getReportQuestionsLoader = false;
+
+  // bool getReportQuestionsLoader = false;
 
   // Data (non-paginated)
   var tabs = [
@@ -84,7 +85,8 @@ class StudentsCubit extends Cubit<StudentsState>
   GeneralQuizzesListEntity? getUserQuizzesEntities;
   GeneralAssignmentsListEntity? getStudentAssignmentEntities;
   MakeFeedbackReadEntities? makeFeedbackReadEntities;
-  ShowReportQuestionsEntity? reportQuestionsEntity;
+
+  // ShowReportQuestionsEntity? reportQuestionsEntity;
 
   Logger logger = const Logger("StudentsCubit");
 
@@ -96,7 +98,7 @@ class StudentsCubit extends Cubit<StudentsState>
 
   GeneralReportsEntity? get getUserReportsEntity => reportsPagination.data;
 
-  bool get getReportsLoader => reportsPagination.isLoading;
+  // bool get getReportsLoader => reportsPagination.isLoading;
 
   /// Students Pagination
   late final studentsPagination = PaginationState<GetMyStudentsEntity>(
@@ -157,7 +159,9 @@ class StudentsCubit extends Cubit<StudentsState>
             break;
           case 4:
             getUserReports(userSubscriptionId: userSubscriptionId);
-            initUserReportsScrollController(userSubscriptionId: userSubscriptionId);
+            initUserReportsScrollController(
+              userSubscriptionId: userSubscriptionId,
+            );
             break;
           case 5:
             getUserFeedBack(userId);
@@ -367,8 +371,10 @@ class StudentsCubit extends Cubit<StudentsState>
   void loadMoreReports({required int userSubscriptionId}) {
     executeLoadMore(
       paginationState: reportsPagination,
-      loadFunction: ({bool isLoadMore = false}) =>
-          getUserReports(isLoadMore: isLoadMore, userSubscriptionId: userSubscriptionId),
+      loadFunction: ({bool isLoadMore = false}) => getUserReports(
+        isLoadMore: isLoadMore,
+        userSubscriptionId: userSubscriptionId,
+      ),
     );
   }
 
@@ -500,58 +506,42 @@ class StudentsCubit extends Cubit<StudentsState>
     makeFeedbackReadLoader = false;
   }
 
-  Future<void> getReportQuestions({required int index,}) async {
+  @override
+  bool get getReportQuestionsLoader => _getReportQuestionsLoader;
+  bool _getReportQuestionsLoader = false;
 
-    log("this is index $index");
-    log(
-      "this is report maker ${int.tryParse(getUserReportsEntity?.data?[index].reportMakerId ?? "") ?? 0}",
-    );
-    log(
-      "this is report for ${getUserReportsEntity?.data?[index].reportForId ?? "0"}",
-    );
-    log(
-      "this is session id ${getUserReportsEntity?.data?[index].meetingSessionId ?? "0"}",
-    );
-    getReportQuestionsLoader = true;
+  @override
+  ShowReportQuestionsEntity? reportQuestionsEntity;
+
+  @override
+  Future<void> getReportQuestions({
+    required int meetingSessionId,
+    required int reportForId,
+    required String reportForType,
+    required int reportMakerId,
+    required String reportMakerType,
+  }) async {
+    _getReportQuestionsLoader = true;
     emit(GetReportQuestionsLoadingState());
 
     final result = await getReportQuestionsUseCase.call(
       parameter: GetQuizQuestionsParameters(
-        meetingSessionId:
-            int.tryParse(
-              getUserReportsEntity?.data?[index].meetingSessionId ?? "0",
-            ) ??
-            0,
-        reportForId:
-            int.tryParse(
-              getUserReportsEntity?.data?[index].reportForId ?? "0",
-            ) ??
-            0,
-        reportForType: getUserReportsEntity?.data?[index].reportForType ?? "",
-        reportMakerId:
-            int.tryParse(
-              getUserReportsEntity?.data?[index].reportMakerId ?? "",
-            ) ??
-            -1,
-        reportMakerType:
-            getUserReportsEntity?.data?[index].reportMakerType ?? "",
+        meetingSessionId: meetingSessionId,
+        reportForId: reportForId,
+        reportForType: reportForType,
+        reportMakerId: reportMakerId,
+        reportMakerType: reportMakerType,
       ),
     );
 
     result.fold(
       (failure) {
-        getReportQuestionsLoader = false;
+        _getReportQuestionsLoader = false;
         emit(GetReportQuestionsErrorState(errorMessage: failure.message));
       },
       (data) {
-        getReportQuestionsLoader = false;
+        _getReportQuestionsLoader = false;
         reportQuestionsEntity = data;
-        log("${data.data?.first.program}");
-        log(
-          "${int.tryParse(getUserReportsEntity?.data?[index].reportMakerId ?? "") ?? 0}",
-        );
-        log(getUserReportsEntity?.data?[index].reportForId ?? "0");
-
         emit(GetReportQuestionsSuccessState());
       },
     );

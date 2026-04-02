@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/colors/main_colors.dart';
 import '../../../../core/theme/text_styles.dart/styles.dart';
-import '../activities/folders_view.dart';
-
 class GamesBody extends StatelessWidget {
   final GetAllActivityFoldersEntity? getAllActivityFoldersEntity;
 

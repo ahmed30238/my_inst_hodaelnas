@@ -16,6 +16,16 @@ class DecrementUserIndexState extends LectureState {}
 
 class CancelReasonIndexState extends LectureState {}
 
+class GetReportQuestionsSuccessState extends LectureState {}
+
+class GetReportQuestionsErrorState extends LectureState {
+  final String errorMessage;
+
+  GetReportQuestionsErrorState({required this.errorMessage});
+}
+
+class GetReportQuestionsLoadingState extends LectureState {}
+
 class ChangeCheckedContentValueState extends LectureState {}
 
 class GetSessionDetailsErrorState extends LectureState {
@@ -230,12 +240,12 @@ class GetActivityByIdErrorState extends LectureState {
   GetActivityByIdErrorState(this.error);
 }
 
-
 class NavigateToFolderState extends LectureState {}
 
 class NavigateBackFolderState extends LectureState {}
 
 class InitRootFolderState extends LectureState {}
+
 class AssignUserToActivityLoadingState extends LectureState {}
 
 class AssignUserToActivitySuccessState extends LectureState {}
@@ -244,7 +254,9 @@ class AssignUserToActivityErrorState extends LectureState {
   final String error;
 
   AssignUserToActivityErrorState(this.error);
-}class SearchActivityAndFoldersLoadingState extends LectureState {}
+}
+
+class SearchActivityAndFoldersLoadingState extends LectureState {}
 
 class SearchActivityAndFoldersSuccessState extends LectureState {}
 

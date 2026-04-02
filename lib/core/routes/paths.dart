@@ -50,6 +50,7 @@ class RoutePaths {
   static const addNewCardPath = "addNewCardPath";
   static const transferBillScreen = "transferBillScreen";
   static const lectureReportDetailsView = "lectureReportDetailsView";
+  static const lectureUserReportDetailsView = "lectureUserReportDetailsView";
   static const editProfile = "editProfile";
   static const studentPreferencesPath = "studentPreferencesPath";
   static const studentPreferencesEditPath = "studentPreferencesEditPath";

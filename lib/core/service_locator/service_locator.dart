@@ -329,11 +329,12 @@ class ServiceLocator {
     );
     sl.registerLazySingleton(
       () => LectureCubit(
+        getReportQuestionsUseCase: sl(),
         getSessionAssignmentUsecase: sl(),
         getCancelSessionReasonUsecase: sl(),
         getProgramQuizzesUsingProgramIdUsecase: sl(),
         getSessionsUsingProgramIdUseCase: sl(),
-        getSessionReportsUsecase: sl(),
+        getUserReportsUseCase: sl(),
         postCancelSessionUsecase: sl(),
         getSessionDetailsUseCase: sl(),
         getUserFeedbackUseCase: sl(),

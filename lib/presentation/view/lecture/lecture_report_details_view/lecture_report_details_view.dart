@@ -3,18 +3,30 @@ import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
-import 'package:eazifly/presentation/controller/students/students_cubit.dart';
-import 'package:eazifly/presentation/controller/students/students_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../data/models/show_report_questions_model.dart';
+import 'inter_face.dart';
 
 class LectureReportDetailsView extends StatefulWidget {
-  final int index;
+  final ReportQuestionsProvider cubit;
+  final int meetingSessionId;
+  final int reportForId;
+  final String reportForType;
+  final int reportMakerId;
+  final String reportMakerType;
 
-  const LectureReportDetailsView({super.key, required this.index});
+  const LectureReportDetailsView({
+    super.key,
+    required this.cubit,
+    required this.meetingSessionId,
+    required this.reportForId,
+    required this.reportForType,
+    required this.reportMakerId,
+    required this.reportMakerType,
+  });
 
   @override
   State<LectureReportDetailsView> createState() =>
@@ -22,21 +34,24 @@ class LectureReportDetailsView extends StatefulWidget {
 }
 
 class _LectureReportDetailsViewState extends State<LectureReportDetailsView> {
-  late StudentsCubit cubit;
-
   @override
   void initState() {
-    cubit = context.read<StudentsCubit>();
     super.initState();
-    cubit.getReportQuestions(index: widget.index);
+    widget.cubit.getReportQuestions(
+      meetingSessionId: widget.meetingSessionId,
+      reportForId: widget.reportForId,
+      reportForType: widget.reportForType,
+      reportMakerId: widget.reportMakerId,
+      reportMakerType: widget.reportMakerType,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final cubit = widget.cubit;
     return Scaffold(
       appBar: CustomAppBar(
-        mainTitle:
-            cubit.reportQuestionsEntity?.data?.first.program ?? "",
+        mainTitle: cubit.reportQuestionsEntity?.data?.first.program ?? "",
         leadingText: "بيانات الطالب",
         leadingCustomWidth: 120.w,
         isCenterTitle: true,
@@ -59,77 +74,61 @@ class _LectureReportDetailsViewState extends State<LectureReportDetailsView> {
               ),
             ),
             14.ph,
-            BlocBuilder<StudentsCubit, StudentsState>(
-              builder: (context, state) {
-                if (cubit.getReportQuestionsLoader) {
-                  return Center(
-                    child: CircularProgressIndicator(color: MainColors.primary),
-                  );
-                }
-                return Text(
-                  cubit.reportQuestionsEntity?.data?.first.program ?? "",
-                  style: MainTextStyle.boldTextStyle(fontSize: 12),
-                );
-              },
-            ),
-            40.ph,
-            BlocBuilder(
-              bloc: cubit,
-              builder: (context, state) {
-                if (cubit.getReportQuestionsLoader) {
-                  return Expanded(
-                    child: Center(
-                      child: CircularProgressIndicator(
-                        color: MainColors.primary,
-                      ),
-                    ),
-                  );
-                }
-
-                if (state is GetReportQuestionsErrorState) {
-                  return Expanded(
-                    child: Center(
-                      child: Text(
-                        "حدث خطأ في تحميل البيانات",
-                        style: MainTextStyle.mediumTextStyle(
-                          fontSize: 14,
-                          color: MainColors.error,
-                        ),
-                      ),
-                    ),
-                  );
-                }
-
-                var questions = cubit.reportQuestionsEntity?.data;
-                if (questions == null || questions.isEmpty) {
-                  return Expanded(
-                    child: Center(
-                      child: Text(
-                        "لا توجد أسئلة متاحة",
-                        style: MainTextStyle.mediumTextStyle(
-                          fontSize: 14,
-                          color: MainColors.onSurfaceSecondary,
-                        ),
-                      ),
-                    ),
-                  );
-                }
-
-                return Expanded(
-                  child: ListView.separated(
-                    itemBuilder: (context, index) {
-                      var question = questions[index];
-                      return EssayReportQuestion(question: question);
-                    },
-                    separatorBuilder: (context, index) => 10.ph,
-                    itemCount: questions.length,
-                  ),
-                );
-              },
-            ),
+            // لو الـ cubit هو Cubit نقدر نستخدم BlocBuilder
+            // لو لأ نستخدم StatefulWidget مع setState أو StreamBuilder
+            _buildContent(cubit),
             24.ph,
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildContent(ReportQuestionsProvider cubit) {
+    // لو الـ cubit هو Bloc نستخدم BlocBuilder
+    if (cubit is Cubit) {
+      return BlocBuilder(
+        bloc: cubit as Cubit,
+        builder: (context, state) => _buildBody(cubit),
+      );
+    }
+    // fallback
+    return _buildBody(cubit);
+  }
+
+  Widget _buildBody(ReportQuestionsProvider cubit) {
+    if (cubit.getReportQuestionsLoader) {
+      return Expanded(
+        child: Center(
+          child: CircularProgressIndicator(color: MainColors.primary),
+        ),
+      );
+    }
+
+    var questions = cubit.reportQuestionsEntity?.data;
+
+    if (questions == null || questions.isEmpty) {
+      return Expanded(
+        child: Center(
+          child: Text(
+            "لا توجد أسئلة متاحة",
+            style: MainTextStyle.mediumTextStyle(
+              fontSize: 14,
+              color: MainColors.onSurfaceSecondary,
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Expanded(
+      child: ListView.separated(
+        itemBuilder: (context, index) {
+          var question = questions[index];
+          return EssayReportQuestion(question: question);
+        },
+        separatorBuilder: (context, index) => 10.ph,
+        itemCount: questions.length,
       ),
     );
   }

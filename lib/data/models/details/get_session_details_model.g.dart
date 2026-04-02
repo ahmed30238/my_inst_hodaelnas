@@ -73,7 +73,8 @@ GetSessionDetailsUserModel _$GetSessionDetailsUserModelFromJson(
 ) => GetSessionDetailsUserModel()
   ..id = (json['id'] as num?)?.toInt()
   ..userName = json['user_name'] as String?
-  ..userImage = json['user_image'] as String?;
+  ..userImage = json['user_image'] as String?
+  ..userSubscriptionId = (json['user_subscription_id'] as num?)?.toInt();
 
 Map<String, dynamic> _$GetSessionDetailsUserModelToJson(
   GetSessionDetailsUserModel instance,
@@ -81,4 +82,5 @@ Map<String, dynamic> _$GetSessionDetailsUserModelToJson(
   'id': instance.id,
   'user_name': instance.userName,
   'user_image': instance.userImage,
+  'user_subscription_id': instance.userSubscriptionId,
 };

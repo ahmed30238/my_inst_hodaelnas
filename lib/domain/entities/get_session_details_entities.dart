@@ -64,6 +64,13 @@ class GetSessionDetailsUsersEntities {
   String? userName;
   @JsonKey(name: "user_image")
   String? userImage;
+  @JsonKey(name: "user_subscription_id")
+  int? userSubscriptionId;
 
-  GetSessionDetailsUsersEntities({this.id, this.userName, this.userImage});
+  GetSessionDetailsUsersEntities({
+    this.id,
+    this.userName,
+    this.userImage,
+    this.userSubscriptionId,
+  });
 }

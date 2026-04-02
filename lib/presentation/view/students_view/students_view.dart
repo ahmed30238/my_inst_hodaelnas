@@ -246,13 +246,10 @@ class _StudentsViewState extends State<StudentsView> {
     final programTitle = program?.title ?? "—";
     final programId = program?.id ?? 0;
     final userId = student?.id ?? 0;
-    final userSubscriptionId =
-        student?.userSubscriptions
-            ?.firstWhere(
-              (element) => element.userSubscriptionStatus == "active",
-            )
-            .userSubscriptionId ??
-        0;
+    final userSubscriptionId = student?.userSubscriptions
+        ?.where((e) => e.userSubscriptionStatus == "active")
+        .firstOrNull
+        ?.userSubscriptionId ?? 0;
 
     return DetailsRowWidget(
       image: studentImage,
