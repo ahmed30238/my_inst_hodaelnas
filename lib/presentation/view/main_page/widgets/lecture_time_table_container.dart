@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -10,7 +12,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 String _formatTime12h(String time24) {
   try {
-    final parts = time24.split(':');
+    final parts = time24.split(":");
     int hour = int.parse(parts[0]);
     final String minutes = parts[1];
     final String period = hour >= 12 ? 'PM' : 'AM';
@@ -32,7 +34,11 @@ class LectureTimeTableContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final String time = model?.sessionTime?.substring(0, 5) ?? '--:--';
+    final String time =
+        model?.sessionDatetime.toString().split(" ")[1] ?? '--:--';
+    log("time $time");
+    log("session time ${model?.sessionTime}");
+    log("session date time ${model?.sessionDatetime}");
     final String duration = '${model?.duration ?? '--'}';
     final String title = model?.programTitle ?? '';
     final String statusKey = model?.status?.key ?? '';
@@ -83,6 +89,7 @@ class LectureTimeTableContainer extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Text(
+                          // time,
                           _formatTime12h(time),
                           style: MainTextStyle.boldTextStyle(
                             fontSize: 16,
@@ -142,6 +149,7 @@ class LectureTimeTableContainer extends StatelessWidget {
                               Expanded(
                                 child: _InfoCell(
                                   label: 'موعد المحاضرة',
+                                  // value: time,
                                   value: _formatTime12h(time),
                                   isDark: isDark,
                                 ),
@@ -177,17 +185,20 @@ class LectureTimeTableContainer extends StatelessWidget {
                                         if (userCount > 1) {
                                           return Row(
                                             mainAxisAlignment:
-                                            MainAxisAlignment.center,
+                                                MainAxisAlignment.center,
                                             children: [
                                               SizedBox(
                                                 width: 52.w,
                                                 height: 24.h,
                                                 child: Stack(
                                                   children: List.generate(
-                                                    userCount > 3 ? 3 : userCount,
-                                                        (i) => PositionedItem(
+                                                    userCount > 3
+                                                        ? 3
+                                                        : userCount,
+                                                    (i) => PositionedItem(
                                                       image: users[i].userImage,
-                                                      padding: 15.w * i.toDouble(),
+                                                      padding:
+                                                          15.w * i.toDouble(),
                                                     ),
                                                   ),
                                                 ),
@@ -196,11 +207,11 @@ class LectureTimeTableContainer extends StatelessWidget {
                                               Text(
                                                 '$userCount',
                                                 style:
-                                                MainTextStyle.boldTextStyle(
-                                                  fontSize: 12,
-                                                  color:
-                                                  MainColors.secondaryDark,
-                                                ),
+                                                    MainTextStyle.boldTextStyle(
+                                                      fontSize: 12,
+                                                      color: MainColors
+                                                          .secondaryDark,
+                                                    ),
                                               ),
                                             ],
                                           );
@@ -228,32 +239,31 @@ class LectureTimeTableContainer extends StatelessWidget {
                             ],
                           ),
 
-                          if (statusKey == LectureStatesEnum.started.requestValue)
-                            ...[
-                              12.ph,
-                              SizedBox(
-                                width: double.infinity,
-                                child: ElevatedButton(
-                                  onPressed: () =>
-                                      openUrl(model?.meetingUrl ?? '', context),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: typeCase.buttonColor,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12.r),
-                                    ),
-                                    padding:
-                                    EdgeInsets.symmetric(vertical: 10.h),
+                          if (statusKey ==
+                              LectureStatesEnum.started.requestValue) ...[
+                            12.ph,
+                            SizedBox(
+                              width: double.infinity,
+                              child: ElevatedButton(
+                                onPressed: () =>
+                                    openUrl(model?.meetingUrl ?? '', context),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: typeCase.buttonColor,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12.r),
                                   ),
-                                  child: Text(
-                                    statusLabel,
-                                    style: MainTextStyle.boldTextStyle(
-                                      fontSize: 12,
-                                      color: Colors.white,
-                                    ),
+                                  padding: EdgeInsets.symmetric(vertical: 10.h),
+                                ),
+                                child: Text(
+                                  statusLabel,
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 12,
+                                    color: Colors.white,
                                   ),
                                 ),
                               ),
-                            ],
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -274,6 +284,7 @@ class _InfoCell extends StatelessWidget {
     required this.value,
     required this.isDark,
   });
+
   final String label;
   final String value;
   final bool isDark;
@@ -306,6 +317,7 @@ class _InfoCell extends StatelessWidget {
 
 class _Divider extends StatelessWidget {
   const _Divider({required this.isDark});
+
   final bool isDark;
 
   @override

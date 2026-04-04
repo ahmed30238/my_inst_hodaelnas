@@ -486,7 +486,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
     required int perPage,
     required int currentPage,
   }) async {
-    var response = await NetworkCall().get(
+    final response = await NetworkCall().get(
       path: EndPoints.getMySessionsEndPoints(
         currentPage: currentPage,
         perPage: perPage,
