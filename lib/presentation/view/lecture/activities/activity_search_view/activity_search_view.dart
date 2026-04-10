@@ -53,7 +53,7 @@ class _ActivitySearchViewState extends State<ActivitySearchView> {
     switch (activityType) {
       case "word_wall":
         await lectureCubit.getWordWallById(
-          wordWallId: activityId,
+          activityId: activityId,
           context: context,
         );
         Navigator.pushNamed(context, RoutePaths.wordWallPath, arguments: name);

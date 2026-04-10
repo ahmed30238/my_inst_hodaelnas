@@ -1,3 +1,4 @@
+import "package:dio/dio.dart";
 import "package:eazifly/core/general_failure/crashlytics_services.dart";
 import "package:eazifly/data/data_source/remote_data_source.dart";
 import "package:eazifly/data/repo/repo.dart";
@@ -83,6 +84,7 @@ import "package:eazifly/presentation/controller/test_delivery/tests_and_delivery
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:get_it/get_it.dart";
 
+import "../../data/models/activity_model_system/repo/base_activity_repo.dart";
 import "../../domain/use_cases/add_meeting_session_content_after_session.dart";
 import "../../domain/use_cases/change_session_status_to_ended.dart";
 import "../../domain/use_cases/change_session_status_to_missed.dart";
@@ -298,6 +300,7 @@ class ServiceLocator {
     sl.registerLazySingleton(
       () => GetWordWallByIdUseCase(baseRepository: sl()),
     );
+    sl.registerLazySingleton<IActivityRepository>(() => ActivityRepository());
     sl.registerLazySingleton(
       () => GetFlashCardByIdUseCase(baseRepository: sl()),
     );
@@ -329,6 +332,7 @@ class ServiceLocator {
     );
     sl.registerLazySingleton(
       () => LectureCubit(
+        activityRepository: sl(),
         getReportQuestionsUseCase: sl(),
         getSessionAssignmentUsecase: sl(),
         getCancelSessionReasonUsecase: sl(),
@@ -342,12 +346,12 @@ class ServiceLocator {
         getSessionContentUsingSessionIdUseCase: sl(),
         getAllActivityFoldersUseCase: sl(),
         getFolderByIdUseCase: sl(),
-        getActivityByIdUseCase: sl(),
+        // getActivityByIdUseCase: sl(),
         assignUserToActivityUseCase: sl(),
         searchActivityAndFoldersUseCase: sl(),
         getAllFlashCardsUseCase: sl(),
-        getFlashCardByIdUseCase: sl(),
-        getWordWallByIdUseCase: sl(),
+        // getFlashCardByIdUseCase: sl(),
+        // getWordWallByIdUseCase: sl(),
 
         // getGamesUseCase: sl(),
         // getGamesCategoriesUseCase: sl(),

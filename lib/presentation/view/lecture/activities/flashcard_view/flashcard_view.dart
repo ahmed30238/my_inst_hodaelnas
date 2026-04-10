@@ -35,7 +35,7 @@ class _FlashcardViewState extends State<FlashcardView> {
   }
 
   List<Map<String, String>> _getCardsFromEntity() {
-    final questions = lectureCubit.getFlashCardByIdEntity?.data?.questions;
+    final questions = lectureCubit.flashCardEntity?.questions;
 
     if (questions == null || questions.isEmpty) {
       return [];
@@ -56,7 +56,7 @@ class _FlashcardViewState extends State<FlashcardView> {
     return Scaffold(
       appBar: CustomAppBar(
         mainTitle:
-            lectureCubit.getFlashCardByIdEntity?.data?.title ?? "Flashcard",
+        lectureCubit.flashCardEntity?.title ?? "Flashcard",
         leadingText: lang.back,
         isCenterTitle: true,
         onLeadinTap: () {

@@ -1,8 +1,8 @@
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/colors/main_colors.dart';
-import '../../../../core/theme/text_styles.dart/styles.dart';
+import '../activities/folders_view.dart';
+
 class GamesBody extends StatelessWidget {
   final GetAllActivityFoldersEntity? getAllActivityFoldersEntity;
 
@@ -28,18 +28,18 @@ class GamesBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        "Activities View Under Development",
-        style: MainTextStyle.boldTextStyle(
-          fontSize: 18,
-          color: MainColors.onSecondary,
-        ),
-      ),
-    );
-    // return GoogleDriveUI(
-    //   getAllActivityFoldersEntity: getAllActivityFoldersEntity,
+    // return Center(
+    //   child: Text(
+    //     "Activities View Under Development",
+    //     style: MainTextStyle.boldTextStyle(
+    //       fontSize: 18,
+    //       color: MainColors.onSecondary,
+    //     ),
+    //   ),
     // );
+    return GoogleDriveUI(
+      getAllActivityFoldersEntity: getAllActivityFoldersEntity,
+    );
     // Column(
     //   children: [
     //     // FlipCardWidget()

@@ -21,49 +21,24 @@ class WordWallView extends StatefulWidget {
 
 class _WordWallViewState extends State<WordWallView> {
   late final WebViewController _controller;
-  double _height = 300.h;
 
   @override
   void initState() {
     super.initState();
 
+    final cleanUrl = widget.iframeUrl.trim();
+    final uri = Uri.tryParse(cleanUrl);
+
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(Colors.transparent)
-      ..setNavigationDelegate(
-        NavigationDelegate(
-          onPageFinished: (url) async {
-            final height = await _controller.runJavaScriptReturningResult(
-              'document.documentElement.scrollHeight',
-            );
-            if (mounted && height is num) {
-              setState(() => _height = height.toDouble());
-            }
-          },
-        ),
-      )
-      ..loadHtmlString('''
-          <html lang="ar">
-            <head>
-              <meta name="viewport" content="width=device-width, initial-scale=1.0">
-              <style>
-                body, html {
-                  margin: 0;
-                  padding: 0;
-                  overflow: hidden;
-                  background: transparent;
-                }
-                iframe {
-                  width: 100%;
-                  height: 100vh;
-                  border: none;
-                }
-              </style>
-            </head>
-            <body>
-<iframe src="${widget.iframeUrl}" allowfullscreen></iframe>            </body>
-          </html>
-        ''');
+      ..setBackgroundColor(Colors.transparent);
+
+    if (uri != null && uri.hasScheme) {
+      _controller.loadRequest(uri);
+    } else {
+      // fallback: حمّل error page أو ارجع
+      debugPrint('Invalid URL: $cleanUrl');
+    }
   }
 
   @override
@@ -85,17 +60,14 @@ class _WordWallViewState extends State<WordWallView> {
             children: [
               16.ph,
               Text(
-                cubit.getWordWallByIdEntity?.data?.title ?? "",
+                cubit.wordWallEntity?.title ?? "",
                 style: MainTextStyle.boldTextStyle(fontSize: 14),
               ),
-              Center(
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 400),
-                  height: _height,
-                  child: ClipRRect(
-                    borderRadius: 12.cr,
-                    child: WebViewWidget(controller: _controller),
-                  ),
+              12.ph,
+              Expanded( // ← بدل AnimatedContainer بـ height ثابتة
+                child: ClipRRect(
+                  borderRadius: 12.cr,
+                  child: WebViewWidget(controller: _controller),
                 ),
               ),
             ],

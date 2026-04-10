@@ -295,3 +295,12 @@ class GetWordWallByIdErrorState extends LectureState {
 
   GetWordWallByIdErrorState(this.error);
 }
+class GetMediaByIdLoadingState extends LectureState {}
+
+class GetMediaByIdSuccessState extends LectureState {}
+
+class GetMediaByIdErrorState extends LectureState {
+  final String error;
+
+  GetMediaByIdErrorState(this.error);
+}

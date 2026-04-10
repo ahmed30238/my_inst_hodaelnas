@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:developer';
-
 import 'package:eazifly/core/base_usecase/base_usecase.dart';
 import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -10,7 +9,6 @@ import 'package:eazifly/data/models/details/get_session_details_model.dart';
 import 'package:eazifly/data/models/sessions/add_meeting_session_content_to_json.dart';
 import 'package:eazifly/data/models/sessions/request_cancel_session_tojson.dart';
 import 'package:eazifly/domain/entities/activities/flashcards/get_all_flashcards_entity.dart';
-import 'package:eazifly/domain/entities/activities/flashcards/get_flashcard_by_id.dart';
 import 'package:eazifly/domain/entities/activities/get_activity_by_id_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
 import 'package:eazifly/domain/entities/activities/get_folder_by_id_entity.dart';
@@ -23,7 +21,6 @@ import 'package:eazifly/domain/entities/get_user_feedback_entities.dart';
 import 'package:eazifly/domain/entities/post_cancel_session_entities.dart';
 import 'package:eazifly/domain/use_cases/activities/assign_user_to_activity.dart';
 import 'package:eazifly/domain/use_cases/activities/flashcards/get_all_flashcads_usecase.dart';
-import 'package:eazifly/domain/use_cases/activities/flashcards/get_flashcard_by_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/activities/get_activity_by_id_usecase.dart';
 import 'package:eazifly/domain/use_cases/activities/get_all_activity_folders_usecase.dart';
 import 'package:eazifly/domain/use_cases/activities/get_folder_by_id_usecase.dart';
@@ -45,12 +42,14 @@ import 'package:eazifly/presentation/view/main_page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../domain/entities/activities/word_wall/get_word_wall_by_id_entiy.dart';
+import '../../../data/models/activity_model_system/repo/base_activity_repo.dart';
+import '../../../domain/entities/activities/show_activity_system/flash_card_entity.dart';
+import '../../../domain/entities/activities/show_activity_system/media_entity.dart';
+import '../../../domain/entities/activities/show_activity_system/word_wall_entity.dart';
 import '../../../domain/entities/general_entities/taps_entities/assignments_entity.dart';
 import '../../../domain/entities/general_entities/taps_entities/quiz_entities.dart';
 import '../../../domain/entities/general_entities/taps_entities/session_list_entities.dart';
 import '../../../domain/entities/show_report_questions_entity.dart';
-import '../../../domain/use_cases/activities/word_wall/get_word_wall_by_id_usecase.dart';
 import '../../../domain/use_cases/get_user_reports_usecase.dart';
 import '../../../domain/use_cases/show_report_question_usecase.dart';
 import '../../view/lecture/lecture_report_details_view/inter_face.dart';
@@ -70,13 +69,12 @@ class LectureCubit extends Cubit<LectureState>
     required this.addMeetingSessionContentAfterSessionUseCase,
     required this.getAllActivityFoldersUseCase,
     required this.getFolderByIdUseCase,
-    required this.getActivityByIdUseCase,
+    // required this.getActivityByIdUseCase,
     required this.assignUserToActivityUseCase,
     required this.getReportQuestionsUseCase,
     required this.searchActivityAndFoldersUseCase,
-    required this.getFlashCardByIdUseCase,
     required this.getAllFlashCardsUseCase,
-    required this.getWordWallByIdUseCase,
+    required this.activityRepository,
     required this.getUserReportsUseCase,
   }) : super(LectureInitial());
   final GetUserReportsUseCase getUserReportsUseCase;
@@ -151,7 +149,7 @@ class LectureCubit extends Cubit<LectureState>
     if (folder.children != null && folder.children!.isNotEmpty) {
       for (var child in folder.children!) {
         var fullChildFolder = activityFoldersEntity!.data!.firstWhere(
-          (f) => f.id == child.id,
+              (f) => f.id == child.id,
           orElse: () => GetAllActivityFoldersDatumModel.fromJson({
             'id': child.id,
             'name': child.name,
@@ -173,7 +171,7 @@ class LectureCubit extends Cubit<LectureState>
           FileItem(
             id: activity.id.toString(),
             name:
-                "${activity.title ?? ''} (${getActivityTypeLabel(activity.activityType)})",
+            "${activity.title ?? ''} (${getActivityTypeLabel(activity.activityType)})",
             isFolder: false,
             modifiedDate: DateTime.now(),
             fileIcon: getActivityIcon(activity.activityType),
@@ -239,7 +237,7 @@ class LectureCubit extends Cubit<LectureState>
   }
 
   final TextEditingController searchInActivitiesController =
-      TextEditingController();
+  TextEditingController();
   var tabs = [
     "محتوى المحاضرة",
     "الانشطة",
@@ -306,20 +304,20 @@ class LectureCubit extends Cubit<LectureState>
       case 5:
         getUserReports(
           userSubscriptionId:
-              getSessionDetailsEntities
-                  ?.data
-                  ?.users
-                  ?.first
-                  .userSubscriptionId ??
+          getSessionDetailsEntities
+              ?.data
+              ?.users
+              ?.first
+              .userSubscriptionId ??
               0,
         );
         initUserReportsScrollController(
           userSubscriptionId:
-              getSessionDetailsEntities
-                  ?.data
-                  ?.users
-                  ?.first
-                  .userSubscriptionId ??
+          getSessionDetailsEntities
+              ?.data
+              ?.users
+              ?.first
+              .userSubscriptionId ??
               0,
         );
         break;
@@ -350,20 +348,20 @@ class LectureCubit extends Cubit<LectureState>
       case 4:
         getUserReports(
           userSubscriptionId:
-              getSessionDetailsEntities
-                  ?.data
-                  ?.users
-                  ?.first
-                  .userSubscriptionId ??
+          getSessionDetailsEntities
+              ?.data
+              ?.users
+              ?.first
+              .userSubscriptionId ??
               0,
         );
         initUserReportsScrollController(
           userSubscriptionId:
-              getSessionDetailsEntities
-                  ?.data
-                  ?.users
-                  ?.first
-                  .userSubscriptionId ??
+          getSessionDetailsEntities
+              ?.data
+              ?.users
+              ?.first
+              .userSubscriptionId ??
               0,
         );
         break;
@@ -450,7 +448,7 @@ class LectureCubit extends Cubit<LectureState>
     );
 
     res.fold(
-      (l) {
+          (l) {
         isLoadingMoreSessionContent = false;
         if (isLoadMore) {
           emit(
@@ -465,7 +463,7 @@ class LectureCubit extends Cubit<LectureState>
           );
         }
       },
-      (r) {
+          (r) {
         isLoadingMoreSessionContent = false;
         if (isLoadMore && getSessionContentUsingSessionIdEntity != null) {
           if (r.data != null) {
@@ -514,12 +512,12 @@ class LectureCubit extends Cubit<LectureState>
     );
 
     result.fold(
-      (failure) {
+          (failure) {
         activityFoldersLoading = false;
         // delightfulToast(message: failure.message, context: context);
         emit(GetAllActivityFoldersErrorState(failure.message));
       },
-      (data) {
+          (data) {
         activityFoldersLoading = false;
         activityFoldersEntity = data;
         emit(GetAllActivityFoldersSuccessState());
@@ -540,11 +538,11 @@ class LectureCubit extends Cubit<LectureState>
     );
 
     result.fold(
-      (failure) {
+          (failure) {
         getFolderByIdLoader = false;
         emit(GetFolderByIdErrorState(failure.message));
       },
-      (data) {
+          (data) {
         getFolderByIdLoader = false;
         getFolderByIdEntity = data;
         emit(GetFolderByIdSuccessState());
@@ -553,58 +551,83 @@ class LectureCubit extends Cubit<LectureState>
   }
 
   // Get Activity By Id
-  bool getActivityByIdLoader = false;
-  GetActivityByIdEntity? getActivityByIdEntity;
-  GetActivityByIdUseCase getActivityByIdUseCase;
+  // bool getActivityByIdLoader = false;
+  // GetActivityByIdEntity? getActivityByIdEntity;
+  // GetActivityByIdUseCase getActivityByIdUseCase;
+  //
+  // Future<void> getActivityById({required int activityId}) async {
+  //   getActivityByIdLoader = true;
+  //   emit(GetActivityByIdLoadingState());
+  //
+  //   final result = await getActivityByIdUseCase.call(
+  //     parameter: GetActivityByIdParameters(activityId: activityId),
+  //   );
+  //
+  //   result.fold(
+  //         (failure) {
+  //       getActivityByIdLoader = false;
+  //       emit(GetActivityByIdErrorState(failure.message));
+  //     },
+  //         (data) {
+  //       getActivityByIdLoader = false;
+  //       getActivityByIdEntity = data;
+  //       emit(GetActivityByIdSuccessState());
+  //     },
+  //   );
+  // }
 
-  Future<void> getActivityById({required int activityId}) async {
-    getActivityByIdLoader = true;
-    emit(GetActivityByIdLoadingState());
-
-    final result = await getActivityByIdUseCase.call(
-      parameter: GetActivityByIdParameters(activityId: activityId),
-    );
-
-    result.fold(
-      (failure) {
-        getActivityByIdLoader = false;
-        emit(GetActivityByIdErrorState(failure.message));
-      },
-      (data) {
-        getActivityByIdLoader = false;
-        getActivityByIdEntity = data;
-        emit(GetActivityByIdSuccessState());
-      },
-    );
-  }
+  // ============================================
+  // Activity Repository (replaces getWordWallByIdUseCase,
+  // getFlashCardByIdUseCase, getMediaByIdUseCase)
+  // Uses ActivityFactory internally — one call handles all types
+  // ============================================
+  final IActivityRepository activityRepository;
 
   bool getWordWallByIdLoader = false;
-  GetWordWallByIdEntity? getWordWallByIdEntity;
-  GetWordWallByIdUseCase getWordWallByIdUseCase;
+  WordWallEntity? wordWallEntity;
 
   Future<void> getWordWallById({
-    required int wordWallId,
+    required int activityId,
     required BuildContext context,
   }) async {
     getWordWallByIdLoader = true;
     emit(GetWordWallByIdLoadingState());
 
-    final result = await getWordWallByIdUseCase.call(
-      parameter: GetWordWallByIdParameters(wordWallId: wordWallId),
-    );
+    try {
+      final activity = await activityRepository.getActivityById(activityId);
+      wordWallEntity = activity as WordWallEntity;
+      getWordWallByIdLoader = false;
+      emit(GetWordWallByIdSuccessState());
+    } catch (e) {
+      log("this is catching scope");
+      getWordWallByIdLoader = false;
+      log("this is the error ${e.toString()}");
+      delightfulToast(message: e.toString(), context: context);
+      emit(GetWordWallByIdErrorState(e.toString()));
+    }
+  }
 
-    result.fold(
-      (failure) {
-        getWordWallByIdLoader = false;
-        delightfulToast(message: failure.message, context: context);
-        emit(GetWordWallByIdErrorState(failure.message));
-      },
-      (data) {
-        getWordWallByIdLoader = false;
-        getWordWallByIdEntity = data;
-        emit(GetWordWallByIdSuccessState());
-      },
-    );
+  // Get Media By Id
+  bool getMediaByIdLoader = false;
+  MediaActivityEntity? mediaActivityEntity;
+
+  Future<void> getMediaById({
+    required int activityId,
+    required BuildContext context,
+  }) async {
+    getMediaByIdLoader = true;
+    emit(GetMediaByIdLoadingState());
+
+    try {
+      final activity = await activityRepository.getActivityById(activityId);
+      mediaActivityEntity = activity as MediaActivityEntity;
+      getMediaByIdLoader = false;
+      emit(GetMediaByIdSuccessState());
+    } catch (e) {
+      getMediaByIdLoader = false;
+      delightfulToast(message: e.toString(), context: context);
+      emit(GetMediaByIdErrorState(e.toString()));
+    }
   }
 
   bool assignUserToActivityLoader = false;
@@ -624,11 +647,11 @@ class LectureCubit extends Cubit<LectureState>
       ),
     );
     result.fold(
-      (l) {
+          (l) {
         assignUserToActivityLoader = false;
         emit(AssignUserToActivityErrorState(l.message));
       },
-      (r) {
+          (r) {
         assignUserToActivityEntity = r;
         assignUserToActivityLoader = false;
         emit(AssignUserToActivitySuccessState());
@@ -648,11 +671,11 @@ class LectureCubit extends Cubit<LectureState>
       parameter: SearchActivityAndFoldersParameters(search: search),
     );
     result.fold(
-      (l) {
+          (l) {
         searchActivityAndFoldersLoader = false;
         emit(SearchActivityAndFoldersErrorState(l.message));
       },
-      (r) {
+          (r) {
         searchActivityAndFoldersEntity = r;
         log("var is ${searchActivityAndFoldersEntity?.data?.folders?.length}");
         log("r is ${r.data?.folders?.length}");
@@ -664,8 +687,7 @@ class LectureCubit extends Cubit<LectureState>
 
   // Get Flash Card By Id
   bool getFlashCardByIdLoader = false;
-  GetFlashCardByIdEntity? getFlashCardByIdEntity;
-  GetFlashCardByIdUseCase getFlashCardByIdUseCase;
+  FlashCardEntity? flashCardEntity;
 
   Future<void> getFlashCardById({
     required int flashCardId,
@@ -674,22 +696,16 @@ class LectureCubit extends Cubit<LectureState>
     getFlashCardByIdLoader = true;
     emit(GetFlashCardByIdLoadingState());
 
-    final result = await getFlashCardByIdUseCase.call(
-      parameter: GetFlashCardByIdParameters(flashCardId: flashCardId),
-    );
-
-    result.fold(
-      (failure) {
-        getFlashCardByIdLoader = false;
-        delightfulToast(message: failure.message, context: context);
-        emit(GetFlashCardByIdErrorState(failure.message));
-      },
-      (data) {
-        getFlashCardByIdLoader = false;
-        getFlashCardByIdEntity = data;
-        emit(GetFlashCardByIdSuccessState());
-      },
-    );
+    try {
+      final activity = await activityRepository.getActivityById(flashCardId);
+      flashCardEntity = activity as FlashCardEntity;
+      getFlashCardByIdLoader = false;
+      emit(GetFlashCardByIdSuccessState());
+    } catch (e) {
+      getFlashCardByIdLoader = false;
+      delightfulToast(message: e.toString(), context: context);
+      emit(GetFlashCardByIdErrorState(e.toString()));
+    }
   }
 
   // Get All Flash Cards
@@ -713,11 +729,11 @@ class LectureCubit extends Cubit<LectureState>
     );
 
     result.fold(
-      (failure) {
+          (failure) {
         getAllFlashCardsLoader = false;
         emit(GetAllFlashCardsErrorState(failure.message));
       },
-      (data) {
+          (data) {
         getAllFlashCardsLoader = false;
         getAllFlashCardsEntity = data;
         emit(GetAllFlashCardsSuccessState());
@@ -1141,7 +1157,7 @@ class LectureCubit extends Cubit<LectureState>
     );
 
     res.fold(
-      (l) {
+          (l) {
         isLoadingMoreSessions = false;
         if (isLoadMore) {
           emit(
@@ -1154,7 +1170,7 @@ class LectureCubit extends Cubit<LectureState>
           emit(GetSessionUsingProgramIdErrorState(errorMessage: l.message));
         }
       },
-      (r) {
+          (r) {
         isLoadingMoreSessions = false;
         if (isLoadMore && getSessionsUsingProgramIdEntities != null) {
           if (r.data != null) {
@@ -1231,7 +1247,7 @@ class LectureCubit extends Cubit<LectureState>
     );
 
     res.fold(
-      (l) {
+          (l) {
         isLoadingMoreQuizzes = false;
         if (isLoadMore) {
           emit(
@@ -1246,7 +1262,7 @@ class LectureCubit extends Cubit<LectureState>
           );
         }
       },
-      (r) {
+          (r) {
         isLoadingMoreQuizzes = false;
         if (isLoadMore && getProgramQuizzesUsingProgramIdEntities != null) {
           if (r.data != null) {
@@ -1325,7 +1341,7 @@ class LectureCubit extends Cubit<LectureState>
     );
 
     res.fold(
-      (l) {
+          (l) {
         isLoadingMoreAssignments = false;
         if (isLoadMore) {
           emit(
@@ -1336,7 +1352,7 @@ class LectureCubit extends Cubit<LectureState>
           emit(GetSessionAssignmentsErrorState(errorMessage: l.message));
         }
       },
-      (r) {
+          (r) {
         isLoadingMoreAssignments = false;
         if (isLoadMore && getSessionAssignmentsEntities != null) {
           if (r.data != null) {
@@ -1481,11 +1497,11 @@ class LectureCubit extends Cubit<LectureState>
     );
 
     result.fold(
-      (failure) {
+          (failure) {
         _getReportQuestionsLoader = false;
         emit(GetReportQuestionsErrorState(errorMessage: failure.message));
       },
-      (data) {
+          (data) {
         _getReportQuestionsLoader = false;
         reportQuestionsEntity = data;
         emit(GetReportQuestionsSuccessState());
@@ -1539,7 +1555,7 @@ class LectureCubit extends Cubit<LectureState>
     );
 
     res.fold(
-      (l) {
+          (l) {
         isLoadingMoreFeedback = false;
         if (isLoadMore) {
           emit(GetUserFeedbackLoadingMoreErrorState(errorMessage: l.message));
@@ -1548,7 +1564,7 @@ class LectureCubit extends Cubit<LectureState>
           emit(GetUserFeedbackErrorState(errorMessage: l.message));
         }
       },
-      (r) {
+          (r) {
         isLoadingMoreFeedback = false;
         if (isLoadMore && getUserFeedbackEntities != null) {
           if (r.data != null) {
@@ -1599,11 +1615,11 @@ class LectureCubit extends Cubit<LectureState>
       parameter: NoParameter(),
     );
     res.fold(
-      (l) {
+          (l) {
         getCancelSessionReasonLoader = false;
         emit(GetProgramQuestionsErrorState(errorMessage: l.message));
       },
-      (r) {
+          (r) {
         getCancelSessionReasonEntities = r;
         getCancelSessionReasonLoader = false;
         emit(GetProgramQuestionsSuccessState());
@@ -1638,7 +1654,7 @@ class LectureCubit extends Cubit<LectureState>
   initSessionDetailsData() {
     isSessionStarted =
         getSessionDetailsEntities?.data?.status?.key ==
-        LectureStatesEnum.started.requestValue;
+            LectureStatesEnum.started.requestValue;
     log("request value is ${LectureStatesEnum.started.requestValue}");
     log(
       "Api Status Key value is ${getSessionDetailsEntities?.data?.status?.key}",
@@ -1656,11 +1672,11 @@ class LectureCubit extends Cubit<LectureState>
       parameter: GetSessionDetailsParameters(sessionId),
     );
     res.fold(
-      (l) {
+          (l) {
         getSessionDetailsLoading = false;
         emit(GetSessionDetailsErrorState(errorMessage: l.message));
       },
-      (r) {
+          (r) {
         getSessionDetailsEntities = r;
         initSessionDetailsData();
         usersList.addAll(r.data?.users ?? []);
@@ -1688,20 +1704,20 @@ class LectureCubit extends Cubit<LectureState>
       instructorId: loginData?.id ?? -1,
       meetingSessionId: sessionId,
       reasonId:
-          getCancelSessionReasonEntities?.data?[cancelReasonIndex].id ?? -1,
+      getCancelSessionReasonEntities?.data?[cancelReasonIndex].id ?? -1,
     );
     emit(GetProgramQuestionsLoadingState());
     var res = await postCancelSessionUsecase.call(
       parameter: PostCancelSessionParameters(data: data),
     );
     res.fold(
-      (l) {
+          (l) {
         cancelReasonIndex = -1;
         delightfulToast(message: l.message, context: context);
         postCancelSessionLoader = false;
         emit(GetProgramQuestionsErrorState(errorMessage: l.message));
       },
-      (r) {
+          (r) {
         postCancelSessionEntities = r;
         postCancelSessionLoader = false;
         cancelReasonIndex = -1;
@@ -1732,19 +1748,19 @@ class LectureCubit extends Cubit<LectureState>
         data: AddMeetingSessionContentAfterSessionToJson(
           sessionId: sessionId,
           programSessionContentId:
-              getSessionContentUsingSessionIdEntity?.data?[index].id
-                  .toString() ??
+          getSessionContentUsingSessionIdEntity?.data?[index].id
+              .toString() ??
               "",
         ),
       ),
     );
     res.fold(
-      (l) {
+          (l) {
         addSessionContentAfterSessionLoader = false;
         checkedContent[index] = false;
         emit(AddSessionContentAfterSessionErrorState(errorMessage: l.message));
       },
-      (r) {
+          (r) {
         noReturnDataEntity = r;
         addSessionContentAfterSessionLoader = false;
         emit(AddSessionContentAfterSessionSuccessState());

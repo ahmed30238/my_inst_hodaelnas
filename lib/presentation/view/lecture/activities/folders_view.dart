@@ -59,20 +59,21 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
     if (item.isFolder) {
       lectureCubit.navigateToFolder(item);
     } else {
-      lectureCubit.getActivityById(activityId: int.tryParse(item.id) ?? 0);
+      // lectureCubit.getWordWallById(
+      //   activityId: int.tryParse(item.id) ?? -1,
+      //   context: context,
+      // );
       switch (item.activityType) {
         case "word_wall":
           await lectureCubit.getWordWallById(
-            wordWallId: int.tryParse(item.id) ?? 0,
+            activityId: int.tryParse(item.id) ?? 0,
             context: context,
           );
-          log(
-            "activity ${lectureCubit.getWordWallByIdEntity?.data?.iframeUrl}",
-          );
+          log("activity word wall title ${lectureCubit.wordWallEntity?.title}");
           Navigator.pushNamed(
             context,
             RoutePaths.wordWallPath,
-            arguments: item.name,
+            arguments: lectureCubit.wordWallEntity?.iframeUrl??'',
           );
           break;
         case "media":
@@ -86,7 +87,7 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
           Navigator.pushNamed(
             context,
             RoutePaths.flashCardPath,
-            arguments: item.id,
+            arguments: int.tryParse(item.id),
           );
           break;
         case "file":
