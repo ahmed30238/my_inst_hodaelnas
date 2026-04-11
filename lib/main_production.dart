@@ -1,7 +1,7 @@
 import 'package:eazifly/app.dart';
 import 'package:eazifly/core/config/production_config.dart';
 import 'package:eazifly/core/enums/storage_enum.dart';
-import 'package:eazifly/core/fire_base_helper/firebase_notifiction.dart';
+import 'package:eazifly/core/fire_base_helper/notification_service.dart';
 import 'package:eazifly/core/network/handle_token.dart';
 import 'package:eazifly/core/service_locator/service_locator.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -22,6 +22,11 @@ void main() async {
   Logger logger = const Logger("Main Logger");
   await ServiceLocator().init();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    systemNavigationBarColor: Colors.transparent,
+  ));
   await GetStorage.init();
   await TokenUtil.loadTokenToMemory();
   await NotificationService.instance.initialize();

@@ -37,7 +37,10 @@ class _LayoutState extends State<Layout> {
         var cubit = LayoutCubit.get(context);
         return Scaffold(
           backgroundColor: MainColors.background,
-          bottomNavigationBar: AppBottomNavBar(cubit: cubit),
+          bottomNavigationBar: SafeArea(
+            top: false,
+            child: AppBottomNavBar(cubit: cubit),
+          ),
           drawer: const CustomDrawer(),
           appBar: cubit.index == 0
               ? PreferredSize(
@@ -122,7 +125,10 @@ class _LayoutState extends State<Layout> {
                         },
                       ),
                 ),
-          body: cubit.screens(programId: widget.programId)[cubit.index],
+          body: SafeArea(
+            bottom: false,
+            child: cubit.screens(programId: widget.programId)[cubit.index],
+          ),
         );
       },
     );

@@ -28,7 +28,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:lottie/lottie.dart';
 
-import '../../../core/fire_base_helper/firebase_notifiction.dart';
+import '../../../core/fire_base_helper/notification_service.dart';
 
 LoginDataModel? loginData;
 

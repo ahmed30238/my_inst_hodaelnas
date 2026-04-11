@@ -1,4 +1,4 @@
-import 'package:eazifly/core/fire_base_helper/firebase_notifiction.dart';
+import 'package:eazifly/core/fire_base_helper/notification_service.dart';
 import 'package:eazifly/core/images/my_images.dart';
 import 'package:eazifly/core/network/handle_token.dart';
 import 'package:eazifly/core/routes/paths.dart';
