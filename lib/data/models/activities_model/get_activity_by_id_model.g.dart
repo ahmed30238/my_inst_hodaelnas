@@ -35,6 +35,16 @@ GetActivityByIdDataModel _$GetActivityByIdDataModelFromJson(
         (e) =>
             GetActivityByIdFlashCardModel.fromJson(e as Map<String, dynamic>),
       )
+      .toList()
+  ..media = (json['media'] as List<dynamic>?)
+      ?.map(
+        (e) => GetActivityByIdMediaModel.fromJson(e as Map<String, dynamic>),
+      )
+      .toList()
+  ..wordWall = (json['word_wall'] as List<dynamic>?)
+      ?.map(
+        (e) => GetActivityByIdWordWallModel.fromJson(e as Map<String, dynamic>),
+      )
       .toList();
 
 Map<String, dynamic> _$GetActivityByIdDataModelToJson(
@@ -45,6 +55,8 @@ Map<String, dynamic> _$GetActivityByIdDataModelToJson(
   'activity_type': instance.activityType,
   'folder_id': instance.folderId,
   'flash_card': instance.flashCard?.map((e) => e.toJson()).toList(),
+  'media': instance.media?.map((e) => e.toJson()).toList(),
+  'word_wall': instance.wordWall?.map((e) => e.toJson()).toList(),
 };
 
 GetActivityByIdFlashCardModel _$GetActivityByIdFlashCardModelFromJson(
@@ -102,4 +114,38 @@ Map<String, dynamic> _$GetActivityByIdQuestionModelToJson(
   'question': instance.question,
   'answer': instance.answer,
   'flash_card_activity_id': instance.flashCardActivityId,
+};
+
+GetActivityByIdMediaModel _$GetActivityByIdMediaModelFromJson(
+  Map<String, dynamic> json,
+) => GetActivityByIdMediaModel()
+  ..id = (json['id'] as num?)?.toInt()
+  ..title = json['title'] as String?
+  ..mediaName = json['media_name'] as String?
+  ..mediaType = json['media_type'] as String?
+  ..mediaUrl = json['media_url'] as String?;
+
+Map<String, dynamic> _$GetActivityByIdMediaModelToJson(
+  GetActivityByIdMediaModel instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'media_name': instance.mediaName,
+  'media_type': instance.mediaType,
+  'media_url': instance.mediaUrl,
+};
+
+GetActivityByIdWordWallModel _$GetActivityByIdWordWallModelFromJson(
+  Map<String, dynamic> json,
+) => GetActivityByIdWordWallModel()
+  ..id = (json['id'] as num?)?.toInt()
+  ..title = json['title'] as String?
+  ..iframeUrl = json['iframe_url'] as String?;
+
+Map<String, dynamic> _$GetActivityByIdWordWallModelToJson(
+  GetActivityByIdWordWallModel instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'iframe_url': instance.iframeUrl,
 };

@@ -27,6 +27,10 @@ class GetActivityByIdDataEntity {
   String? folderId;
   @JsonKey(name: "flash_card")
   List<GetActivityByIdFlashCardModel>? flashCard;
+  @JsonKey(name: "media")
+  List<GetActivityByIdMediaModel>? media;
+  @JsonKey(name: "word_wall")
+  List<GetActivityByIdWordWallModel>? wordWall;
 
   GetActivityByIdDataEntity({
     this.id,
@@ -34,6 +38,8 @@ class GetActivityByIdDataEntity {
     this.activityType,
     this.folderId,
     this.flashCard,
+    this.media,
+    this.wordWall,
   });
 }
 
@@ -85,5 +91,41 @@ class GetActivityByIdQuestionEntity {
     this.question,
     this.answer,
     this.flashCardActivityId,
+  });
+}
+
+class GetActivityByIdMediaEntity {
+  @JsonKey(name: "id")
+  int? id;
+  @JsonKey(name: "title")
+  String? title;
+  @JsonKey(name: "media_name")
+  String? mediaName;
+  @JsonKey(name: "media_type")
+  String? mediaType;
+  @JsonKey(name: "media_url")
+  String? mediaUrl;
+
+  GetActivityByIdMediaEntity({
+    this.id,
+    this.title,
+    this.mediaName,
+    this.mediaType,
+    this.mediaUrl,
+  });
+}
+
+class GetActivityByIdWordWallEntity {
+  @JsonKey(name: "id")
+  int? id;
+  @JsonKey(name: "title")
+  String? title;
+  @JsonKey(name: "iframe_url")
+  String? iframeUrl;
+
+  GetActivityByIdWordWallEntity({
+    this.id,
+    this.title,
+    this.iframeUrl,
   });
 }

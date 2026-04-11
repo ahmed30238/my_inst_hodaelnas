@@ -1,11 +1,11 @@
-import 'dart:developer';
-
 import 'package:eazifly/core/component/custom_form_field.dart';
 import 'package:eazifly/core/routes/paths.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:eazifly/domain/entities/activities/get_all_activity_folder_entity.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
+import 'package:eazifly/presentation/view/lecture/activities/activity_dispatcher.dart';
+import 'package:eazifly/presentation/view/lecture/activities/widgets/activity_folders_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,6 +19,7 @@ class FileItem {
   final List<FileItem>? children;
   final IconData? fileIcon;
   final String? activityType;
+  final int? programId;
 
   FileItem({
     required this.id,
@@ -29,6 +30,7 @@ class FileItem {
     this.children,
     this.fileIcon,
     this.activityType,
+    this.programId,
   });
 }
 
@@ -59,42 +61,12 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
     if (item.isFolder) {
       lectureCubit.navigateToFolder(item);
     } else {
-      // lectureCubit.getWordWallById(
-      //   activityId: int.tryParse(item.id) ?? -1,
-      //   context: context,
-      // );
-      switch (item.activityType) {
-        case "word_wall":
-          await lectureCubit.getWordWallById(
-            activityId: int.tryParse(item.id) ?? 0,
-            context: context,
-          );
-          log("activity word wall title ${lectureCubit.wordWallEntity?.title}");
-          Navigator.pushNamed(
-            context,
-            RoutePaths.wordWallPath,
-            arguments: lectureCubit.wordWallEntity?.iframeUrl??'',
-          );
-          break;
-        case "media":
-          Navigator.pushNamed(
-            context,
-            RoutePaths.activitiesMediaPath,
-            arguments: item.id,
-          );
-          break;
-        case "flash_card":
-          Navigator.pushNamed(
-            context,
-            RoutePaths.flashCardPath,
-            arguments: int.tryParse(item.id),
-          );
-          break;
-        case "file":
-          Navigator.pushNamed(context, RoutePaths.filePath);
-          break;
-        default:
-      }
+      await ActivityNavigator.navigate(
+        activityType: item.activityType ?? '',
+        item: item,
+        cubit: lectureCubit,
+        context: context,
+      );
     }
   }
 
@@ -126,15 +98,24 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
     }
   }
 
-  @override
+@override
   Widget build(BuildContext context) {
-    return BlocBuilder<LectureCubit, LectureState>(
+    final bool isLoading = lectureCubit.activityFoldersLoading;
+    
+    return BlocConsumer<LectureCubit, LectureState>(
+      listenWhen: (previous, current) => current is GetAllActivityFoldersSuccessState,
+      listener: (context, state) {
+        if (state is GetAllActivityFoldersSuccessState) {
+          lectureCubit.initFolderRoot();
+        }
+      },
       builder: (context, state) {
         return Column(
           children: [
             GestureDetector(
-              onTap: () =>
-                  Navigator.pushNamed(context, RoutePaths.activitySearchView),
+              onTap: isLoading
+                  ? null
+                  : () => Navigator.pushNamed(context, RoutePaths.activitySearchView),
               child: CustomTextFormField(
                 hintText: "ابحث في الأنشطة",
                 onChanged: (value) {
@@ -143,7 +124,7 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
                   } else if (value.isEmpty) {}
                 },
                 controller: lectureCubit.searchInActivitiesController,
-                enabled: false,
+                enabled: !isLoading,
               ),
             ),
             Container(
@@ -163,9 +144,7 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
                     child: SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
-                        children: lectureCubit.pathHistory.asMap().entries.map((
-                          entry,
-                        ) {
+                        children: lectureCubit.pathHistory.asMap().entries.map((entry) {
                           int idx = entry.key;
                           String path = entry.value;
                           return Row(
@@ -176,8 +155,8 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
                                   fontSize: 14,
                                   color:
                                       idx == lectureCubit.pathHistory.length - 1
-                                      ? Colors.blue[700]
-                                      : Colors.grey[600],
+                                          ? Colors.blue[700]
+                                          : Colors.grey[600],
                                 ),
                               ),
                               if (idx < lectureCubit.pathHistory.length - 1)
@@ -197,142 +176,139 @@ class GoogleDriveUIState extends State<GoogleDriveUI> {
             ),
 
             Expanded(
-              child: lectureCubit.currentItems.isEmpty
-                  ? Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.folder_open,
-                            size: 80,
-                            color: Colors.grey[300],
-                          ),
-                          SizedBox(height: 16),
-                          Text(
-                            'المجلد فارغ',
-                            style: TextStyle(
-                              fontSize: 18,
-                              color: Colors.grey[600],
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
-                  : ListView.builder(
-                      itemCount: lectureCubit.currentItems.length,
-                      itemBuilder: (context, index) {
-                        final item = lectureCubit.currentItems[index];
-
-                        final bool isLoading =
-                            _loadingActivities[item.id] == true;
-                        final bool isAssigned =
-                            _assignedActivities[item.id] == true;
-
-                        return InkWell(
-                          onTap: () => onItemTap(item),
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 12,
-                            ),
-                            decoration: BoxDecoration(
-                              border: Border(
-                                bottom: BorderSide(
-                                  color: Colors.grey[200]!,
-                                  width: 0.5,
+              child: isLoading
+                  ? const ActivityFoldersLoadingShimmer()
+                  : lectureCubit.currentItems.isEmpty
+                      ? Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.folder_open,
+                                size: 80,
+                                color: Colors.grey[300],
+                              ),
+                              SizedBox(height: 16),
+                              Text(
+                                'المجلد فارغ',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  color: Colors.grey[600],
                                 ),
                               ),
-                            ),
-                            child: Row(
-                              children: [
-                                // الأيقونة
-                                Container(
-                                  width: 40,
-                                  height: 40,
-                                  decoration: BoxDecoration(
-                                    color: item.isFolder
-                                        ? Colors.grey[100]
-                                        : Colors.blue[50],
-                                    borderRadius: BorderRadius.circular(4),
-                                  ),
-                                  child: Icon(
-                                    item.isFolder
-                                        ? Icons.folder
-                                        : item.fileIcon ??
-                                              Icons.insert_drive_file,
-                                    color: item.isFolder
-                                        ? Colors.grey[600]
-                                        : Colors.blue[600],
-                                    size: 24,
-                                  ),
-                                ),
-                                SizedBox(width: 12),
-
-                                // معلومات الملف
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        item.name,
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                      SizedBox(height: 4),
-                                      Text(
-                                        '${_formatDate(item.modifiedDate)}${item.size != null ? ' • ${item.size}' : ''}',
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: Colors.grey[600],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-
-                                // زرار الإضافة - بس للأنشطة مش الفولدرات
-                                if (!item.isFolder)
-                                  SizedBox(
-                                    width: 36,
-                                    height: 36,
-                                    child: isLoading
-                                        ? Padding(
-                                            padding: EdgeInsets.all(6),
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 2,
-                                              color: Colors.green[600],
-                                            ),
-                                          )
-                                        : isAssigned
-                                        ? Icon(
-                                            Icons.check_circle,
-                                            color: Colors.green[600],
-                                            size: 28,
-                                          )
-                                        : IconButton(
-                                            onPressed: () =>
-                                                onAddActivityTap(item),
-                                            icon: Icon(
-                                              Icons.add_circle_outline,
-                                              color: Colors.green[600],
-                                              size: 28,
-                                            ),
-                                            tooltip: 'إضافة للمستخدم',
-                                            padding: EdgeInsets.zero,
-                                            constraints: BoxConstraints(),
-                                          ),
-                                  ),
-                              ],
-                            ),
+                            ],
                           ),
-                        );
-                      },
-                    ),
+                        )
+                      : ListView.builder(
+                          itemCount: lectureCubit.currentItems.length,
+                          itemBuilder: (context, index) {
+                            final item = lectureCubit.currentItems[index];
+
+                            final bool isLoadingActivity =
+                                _loadingActivities[item.id] == true;
+                            final bool isAssigned =
+                                _assignedActivities[item.id] == true;
+
+                            return InkWell(
+                              onTap: () => onItemTap(item),
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 12,
+                                ),
+                                decoration: BoxDecoration(
+                                  border: Border(
+                                    bottom: BorderSide(
+                                      color: Colors.grey[200]!,
+                                      width: 0.5,
+                                    ),
+                                  ),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      width: 40,
+                                      height: 40,
+                                      decoration: BoxDecoration(
+                                        color: item.isFolder
+                                            ? Colors.grey[100]
+                                            : Colors.blue[50],
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                      child: Icon(
+                                        item.isFolder
+                                            ? Icons.folder
+                                            : item.fileIcon ??
+                                                  Icons.insert_drive_file,
+                                        color: item.isFolder
+                                            ? Colors.grey[600]
+                                            : Colors.blue[600],
+                                        size: 24,
+                                      ),
+                                    ),
+                                    SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            item.name,
+                                            style: TextStyle(
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          SizedBox(height: 4),
+                                          Text(
+                                            '${_formatDate(item.modifiedDate)}${item.size != null ? ' • ${item.size}' : ''}',
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              color: Colors.grey[600],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    if (!item.isFolder)
+                                      SizedBox(
+                                        width: 36,
+                                        height: 36,
+                                        child: isLoadingActivity
+                                            ? Padding(
+                                                padding: EdgeInsets.all(6),
+                                                child: CircularProgressIndicator(
+                                                  strokeWidth: 2,
+                                                  color: Colors.green[600],
+                                                ),
+                                              )
+                                            : isAssigned
+                                            ? Icon(
+                                                Icons.check_circle,
+                                                color: Colors.green[600],
+                                                size: 28,
+                                              )
+                                            : IconButton(
+                                                onPressed: () =>
+                                                    onAddActivityTap(item),
+                                                icon: Icon(
+                                                  Icons.add_circle_outline,
+                                                  color: Colors.green[600],
+                                                  size: 28,
+                                                ),
+                                                tooltip: 'إضافة للمستخدم',
+                                                padding: EdgeInsets.zero,
+                                                constraints: BoxConstraints(),
+                                              ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
             ),
           ],
         );

@@ -78,7 +78,8 @@ GetAllActivityFoldersActivityModel _$GetAllActivityFoldersActivityModelFromJson(
   ..id = (json['id'] as num?)?.toInt()
   ..title = json['title'] as String?
   ..activityType = json['activity_type'] as String?
-  ..folderId = json['folder_id'] as String?;
+  ..folderId = json['folder_id'] as String?
+  ..programId = (json['program_id'] as num?)?.toInt();
 
 Map<String, dynamic> _$GetAllActivityFoldersActivityModelToJson(
   GetAllActivityFoldersActivityModel instance,
@@ -87,6 +88,7 @@ Map<String, dynamic> _$GetAllActivityFoldersActivityModelToJson(
   'title': instance.title,
   'activity_type': instance.activityType,
   'folder_id': instance.folderId,
+  'program_id': instance.programId,
 };
 
 GetAllActivityFoldersChildModel _$GetAllActivityFoldersChildModelFromJson(

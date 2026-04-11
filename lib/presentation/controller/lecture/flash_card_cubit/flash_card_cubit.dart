@@ -2,66 +2,57 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'flash_card_state.dart';
 
 class FlashcardCubit extends Cubit<FlashcardState> {
-  FlashcardCubit() : super(FlashcardInitial());
+  FlashcardCubit() : super(const FlashcardInitial());
 
-  static FlashcardCubit get(context) => BlocProvider.of(context);
+  static FlashcardCubit get(context) => BlocProvider.of<FlashcardCubit>(context);
 
-  int currentIndex = 0;
-  List<Map<String, String>> cards = [];
-
-  // تهيئة البطاقات
   void initializeCards(List<Map<String, String>> cardsList) {
-    cards = cardsList;
-    currentIndex = 0;
-
-    if (cards.isEmpty) {
-      emit(FlashcardEmptyState());
-    } else {
-      emit(FlashcardCardsLoadedState());
+    if (cardsList.isEmpty) {
+      emit(const FlashcardEmpty());
+      return;
     }
+
+    final cards = cardsList.asMap().entries.map((entry) {
+      return FlashcardItem.fromMap(entry.value, entry.key);
+    }).toList();
+
+    emit(FlashcardLoaded(cards: cards, currentIndex: 0));
   }
 
-  // الحصول على السؤال الحالي
-  String get currentQuestion {
-    if (cards.isEmpty || currentIndex >= cards.length) return '';
-    return cards[currentIndex]['question'] ?? '';
+  void initializeFromEntity(List questions) {
+    if (questions.isEmpty) {
+      emit(const FlashcardEmpty());
+      return;
+    }
+
+    final cards = questions.map((q) => FlashcardItem.fromEntity(q)).toList();
+    emit(FlashcardLoaded(cards: cards.cast<FlashcardItem>(), currentIndex: 0));
   }
 
-  // الحصول على الإجابة الحالية
-  String get currentAnswer {
-    if (cards.isEmpty || currentIndex >= cards.length) return '';
-    return cards[currentIndex]['answer'] ?? '';
-  }
-
-  // عدد البطاقات الكلي
-  int get totalCards => cards.length;
-
-  // هل يمكن الانتقال للبطاقة التالية
-  bool get canGoNext => currentIndex < cards.length - 1;
-
-  // هل يمكن الانتقال للبطاقة السابقة
-  bool get canGoPrevious => currentIndex > 0;
-
-  // الانتقال للبطاقة التالية
   void nextCard() {
-    if (canGoNext) {
-      currentIndex++;
-      emit(FlashcardNavigationState());
+    final currentState = state;
+    if (currentState is FlashcardLoaded && currentState.canGoNext) {
+      emit(currentState.copyWith(currentIndex: currentState.currentIndex + 1));
     }
   }
 
-  // الانتقال للبطاقة السابقة
   void previousCard() {
-    if (canGoPrevious) {
-      currentIndex--;
-      emit(FlashcardNavigationState());
+    final currentState = state;
+    if (currentState is FlashcardLoaded && currentState.canGoPrevious) {
+      emit(currentState.copyWith(currentIndex: currentState.currentIndex - 1));
     }
   }
 
-  // إعادة تعيين الحالة
+  void goToCard(int index) {
+    final currentState = state;
+    if (currentState is FlashcardLoaded) {
+      if (index >= 0 && index < currentState.totalCards) {
+        emit(currentState.copyWith(currentIndex: index));
+      }
+    }
+  }
+
   void reset() {
-    currentIndex = 0;
-    cards = [];
-    emit(FlashcardInitial());
+    emit(const FlashcardInitial());
   }
 }

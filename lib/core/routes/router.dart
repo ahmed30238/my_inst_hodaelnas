@@ -52,6 +52,8 @@ import 'package:eazifly/presentation/view/layout/test_delivery/widget/homework_e
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/show_users_quiz_answers.dart';
 import 'package:eazifly/presentation/view/layout/test_delivery/widget/the_exam_view.dart';
 import 'package:eazifly/presentation/view/lecture/activities/flashcard_view/flashcard_view.dart';
+import 'package:eazifly/presentation/view/lecture/activities/activities_media/activities_media_view.dart';
+import 'package:eazifly/presentation/controller/lecture/media_cubit/media_cubit.dart';
 import 'package:eazifly/presentation/view/lecture/joined_lecture_screen/joined_lecture_screen.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_details_view/lecture_details_view.dart';
 import 'package:eazifly/presentation/view/lecture/lecture_report_details_view/lecture_report_details_view.dart';
@@ -575,15 +577,15 @@ class AppRouter {
           ),
           settings,
         );
-      // case RoutePaths.activitiesMediaPath:
-      //   int mediaId = settings.arguments as int;
-      //   return createRoute(
-      //     BlocProvider(
-      //       create: (context) => MediaCubit(),
-      //       child: ActivitiesMediaView(activityId: mediaId),
-      //     ),
-      //     settings,
-      //   );
+      case RoutePaths.activitiesMediaPath:
+        int mediaId = settings.arguments as int;
+        return createRoute(
+          BlocProvider(
+            create: (context) => MediaCubit(),
+            child: ActivitiesMediaView(activityId: mediaId),
+          ),
+          settings,
+        );
 
       default:
         return createRoute(const Layout(programId: -1), settings);

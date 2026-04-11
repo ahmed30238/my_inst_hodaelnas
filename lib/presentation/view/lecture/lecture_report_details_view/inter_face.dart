@@ -1,4 +1,4 @@
-import '../../../../domain/entities/show_report_questions_entity.dart';
+import 'package:eazifly/domain/entities/show_report_questions_entity.dart';
 
 abstract class ReportQuestionsProvider {
   bool get getReportQuestionsLoader;

@@ -8,6 +8,7 @@ import 'package:eazifly/presentation/controller/cancelation_requests/cancelation
 import 'package:eazifly/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly/presentation/controller/lecture/lecture_state.dart';
 import 'package:eazifly/presentation/controller/students/students_cubit.dart';
+import 'package:eazifly/presentation/view/lecture/widgets/lecture_loading_shimmer.dart';
 import 'package:eazifly/presentation/view/lecture/widgets/lecture_view_list_view.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -62,13 +63,13 @@ class _LectureViewState extends State<LectureView>
       }
 
       await Future.wait([
-        Future.delayed(Duration.zero, () {
+        Future.delayed(Duration.zero, () async {
           if (isStarted) {
             cubit.getSessionContentUsingSessionId(sessionId: widget.sessionId);
           } else {
             cubit.getCancelSessionReason();
-            cubit.getAllActivityFoldersInLecture();
-            // cubit.getGames(programId: cubit.currentProgramId);
+            await cubit.getAllActivityFoldersInLecture();
+            cubit.ensureTabInitialized(widget.sessionId, cubit.currentProgramId);
           }
         }),
       ]);
@@ -102,10 +103,19 @@ class _LectureViewState extends State<LectureView>
       ),
       body: BlocBuilder<LectureCubit, LectureState>(
         builder: (context, state) {
+          if (cubit.getSessionDetailsLoading) {
+            return const LectureInitialShimmer();
+          }
+          
+          if (cubit.usersList.isEmpty) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+          
           return PageView.builder(
             controller: cubit.usersPageViewController,
             onPageChanged: (value) {
-              // log("$value");
               cubit.updateUserIndex(value);
             },
             itemBuilder: (context, index) {

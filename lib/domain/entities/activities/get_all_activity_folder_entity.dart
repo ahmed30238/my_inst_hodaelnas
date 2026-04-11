@@ -51,12 +51,15 @@ class GetAllActivityFoldersActivityEntity {
   String? activityType;
   @JsonKey(name: "folder_id")
   String? folderId;
+  @JsonKey(name: "program_id")
+  int? programId;
 
   GetAllActivityFoldersActivityEntity({
     this.id,
     this.title,
     this.activityType,
     this.folderId,
+    this.programId,
   });
 }
 

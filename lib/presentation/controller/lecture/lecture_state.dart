@@ -2,7 +2,10 @@ abstract class LectureState {}
 
 class LectureInitial extends LectureState {}
 
-class TabIndexState extends LectureState {}
+class TabIndexState extends LectureState {
+  final int currentIndex;
+  TabIndexState({required this.currentIndex});
+}
 
 class ChangeInstructorRateState extends LectureState {}
 

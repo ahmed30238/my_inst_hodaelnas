@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:eazifly/core/enums/lecture_states_enum.dart';
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/helper_methods/helper_methods.dart';
@@ -32,13 +30,12 @@ class LectureTimeTableContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = Theme
+        .of(context)
+        .brightness == Brightness.dark;
 
     final String time =
         model?.sessionDatetime.toString().split(" ")[1] ?? '--:--';
-    log("time $time");
-    log("session time ${model?.sessionTime}");
-    log("session date time ${model?.sessionDatetime}");
     final String duration = '${model?.duration ?? '--'}';
     final String title = model?.programTitle ?? '';
     final String statusKey = model?.status?.key ?? '';
@@ -185,7 +182,7 @@ class LectureTimeTableContainer extends StatelessWidget {
                                         if (userCount > 1) {
                                           return Row(
                                             mainAxisAlignment:
-                                                MainAxisAlignment.center,
+                                            MainAxisAlignment.center,
                                             children: [
                                               SizedBox(
                                                 width: 52.w,
@@ -195,11 +192,13 @@ class LectureTimeTableContainer extends StatelessWidget {
                                                     userCount > 3
                                                         ? 3
                                                         : userCount,
-                                                    (i) => PositionedItem(
-                                                      image: users[i].userImage,
-                                                      padding:
+                                                        (i) =>
+                                                        PositionedItem(
+                                                          image: users[i]
+                                                              .userImage,
+                                                          padding:
                                                           15.w * i.toDouble(),
-                                                    ),
+                                                        ),
                                                   ),
                                                 ),
                                               ),
@@ -207,11 +206,11 @@ class LectureTimeTableContainer extends StatelessWidget {
                                               Text(
                                                 '$userCount',
                                                 style:
-                                                    MainTextStyle.boldTextStyle(
-                                                      fontSize: 12,
-                                                      color: MainColors
-                                                          .secondaryDark,
-                                                    ),
+                                                MainTextStyle.boldTextStyle(
+                                                  fontSize: 12,
+                                                  color: MainColors
+                                                      .secondaryDark,
+                                                ),
                                               ),
                                             ],
                                           );

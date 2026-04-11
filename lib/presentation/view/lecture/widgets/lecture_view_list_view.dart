@@ -243,10 +243,13 @@ class LectureViewListView extends StatelessWidget {
         BlocBuilder(
           bloc: cubit,
           builder: (context, states) {
+            final currentIndex = states is TabIndexState
+                ? states.currentIndex
+                : cubit.controller?.index ?? 0;
             return SizedBox(
               height: 400.h,
               child: buildTabContentWithState(
-                cubit.controller!.index,
+                currentIndex,
                 cubit,
                 context,
                 sessionId.toString(),

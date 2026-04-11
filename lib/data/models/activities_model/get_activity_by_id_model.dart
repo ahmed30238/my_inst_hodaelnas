@@ -55,3 +55,23 @@ class GetActivityByIdQuestionModel extends GetActivityByIdQuestionEntity {
 
   Map<String, dynamic> toJson() => _$GetActivityByIdQuestionModelToJson(this);
 }
+
+@JsonSerializable(explicitToJson: true)
+class GetActivityByIdMediaModel extends GetActivityByIdMediaEntity {
+  GetActivityByIdMediaModel();
+
+  factory GetActivityByIdMediaModel.fromJson(Map<String, dynamic> json) =>
+      _$GetActivityByIdMediaModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GetActivityByIdMediaModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class GetActivityByIdWordWallModel extends GetActivityByIdWordWallEntity {
+  GetActivityByIdWordWallModel();
+
+  factory GetActivityByIdWordWallModel.fromJson(Map<String, dynamic> json) =>
+      _$GetActivityByIdWordWallModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GetActivityByIdWordWallModelToJson(this);
+}

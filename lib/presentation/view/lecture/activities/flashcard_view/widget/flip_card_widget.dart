@@ -1,201 +1,189 @@
 import 'dart:math';
-
 import 'package:eazifly/core/extensions/num_extentions.dart';
 import 'package:eazifly/core/theme/colors/main_colors.dart';
 import 'package:eazifly/core/theme/text_styles.dart/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../../../controller/lecture/flash_card_cubit/flash_card_cubit.dart';
 import '../../../../../controller/lecture/flash_card_cubit/flash_card_state.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// FlipCardWidget  —  matches the HTML flashcard screen
-// ─────────────────────────────────────────────────────────────────────────────
 class FlipCardWidget extends StatelessWidget {
   const FlipCardWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final cubit = FlashcardCubit.get(context);
-
     return BlocBuilder<FlashcardCubit, FlashcardState>(
       builder: (context, state) {
-        // ── Empty ─────────────────────────────────────────────────────────────
-        if (state is FlashcardEmptyState) {
-          return const Center(
-            child: Text(
-              'لا توجد بطاقات متاحة',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-          );
+        final cubit = BlocProvider.of<FlashcardCubit>(context);
+        if (state is FlashcardEmpty) {
+          return _buildEmptyState();
         }
-
-        // ── Initial / loading ─────────────────────────────────────────────────
-        if (state is FlashcardInitial) {
-          return const Center(child: CircularProgressIndicator());
+        if (state is FlashcardInitial || state is FlashcardLoading) {
+          return _buildLoadingState();
         }
-
-        // ── Cards loaded ──────────────────────────────────────────────────────
-        if (state is FlashcardCardsLoadedState ||
-            state is FlashcardNavigationState) {
-          return Stack(
-            children: [
-              // Subtle background blobs (matches HTML decorative circles)
-              Positioned(
-                top: 40.h,
-                left: -60.w,
-                child: _BlobDecor(
-                  size: 220.r,
-                  color: MainColors.primary.withValues(alpha: 0.07),
-                ),
-              ),
-              Positioned(
-                bottom: 120.h,
-                right: -60.w,
-                child: _BlobDecor(
-                  size: 260.r,
-                  color: MainColors.primary.withValues(alpha: 0.05),
-                ),
-              ),
-
-              // Main column
-              Column(
-                children: [
-                  // ── Card area ───────────────────────────────────────────────
-                  Expanded(
-                    child: Center(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 24.w),
-                        child: FlipCard(
-                          key: ValueKey(cubit.currentIndex),
-                          question: cubit.currentQuestion,
-                          answer: cubit.currentAnswer,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  // ── Progress indicator ──────────────────────────────────────
-                  Column(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 20.w,
-                          vertical: 8.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(30.r),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.06),
-                              blurRadius: 10,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        child: Text(
-                          'الكارت ${cubit.currentIndex + 1} من ${cubit.totalCards}',
-                          style: MainTextStyle.boldTextStyle(
-                            fontSize: 13,
-                            color: MainColors.primary,
-                          ),
-                        ),
-                      ),
-
-                      12.ph,
-
-                      // Progress bar
-                      SizedBox(
-                        width: 160.w,
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(8.r),
-                          child: LinearProgressIndicator(
-                            value: cubit.totalCards == 0
-                                ? 0
-                                : (cubit.currentIndex + 1) /
-                                cubit.totalCards,
-                            minHeight: 6.h,
-                            backgroundColor: Colors.grey.shade200,
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                              MainColors.primary,
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      32.ph,
-                    ],
-                  ),
-
-                  // ── Navigation buttons ──────────────────────────────────────
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.85),
-                      border: Border(
-                        top: BorderSide(
-                          color: Colors.grey.shade200,
-                          width: 1,
-                        ),
-                      ),
-                    ),
-                    padding: EdgeInsets.fromLTRB(24.w, 16.h, 24.w, 28.h),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        // Previous button
-                        _NavButton(
-                          label: 'السابق',
-                          icon: Icons.arrow_back, // RTL
-                          iconOnRight: false,
-                          enabled: cubit.canGoPrevious,
-                          filled: false,
-                          onTap: cubit.canGoPrevious
-                              ? cubit.previousCard
-                              : null,
-                        ),
-
-                        // Next button
-                        _NavButton(
-                          label: 'التالي',
-                          icon: Icons.arrow_forward, // RTL
-                          iconOnRight: true,
-                          enabled: cubit.canGoNext,
-                          filled: true,
-                          onTap: cubit.canGoNext ? cubit.nextCard : null,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          );
+        if (state is FlashcardError) {
+          return _buildErrorState(state.message);
         }
-
-        return const SizedBox.shrink();
+        if (state is FlashcardLoaded) {
+          return _buildCardsContent(state, cubit);
+        }
+        return _buildEmptyState();
       },
+    );
+  }
+
+  Widget _buildLoadingState() => const Center(
+        child: CircularProgressIndicator(),
+      );
+
+  Widget _buildEmptyState() => const Center(
+        child: Text(
+          'لا توجد بطاقات متاحة',
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+      );
+
+  Widget _buildErrorState(String message) => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.error_outline, size: 60, color: Colors.red),
+            const SizedBox(height: 16),
+            Text(message, style: const TextStyle(fontSize: 16)),
+          ],
+        ),
+      );
+
+  Widget _buildCardsContent(FlashcardLoaded state, FlashcardCubit cubit) => Stack(
+        children: [
+          _BlobDecor(
+            size: 220.r,
+            color: MainColors.primary.withValues(alpha: 0.07),
+          ),
+          Positioned(
+            bottom: 120.h,
+            right: -60.w,
+            child: _BlobDecor(
+              size: 260.r,
+              color: MainColors.primary.withValues(alpha: 0.05),
+            ),
+          ),
+          Column(
+            children: [
+              Expanded(
+                child: Center(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24.w),
+                    child: FlipCard(
+                      key: ValueKey(state.currentIndex),
+                      question: state.currentQuestion,
+                      answer: state.currentAnswer,
+                    ),
+                  ),
+                ),
+              ),
+              _buildProgressSection(state),
+              _buildNavigationButtons(state, cubit),
+            ],
+          ),
+        ],
+      );
+
+  Widget _buildProgressSection(FlashcardLoaded state) => Column(
+        children: [
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(30.r),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.06),
+                  blurRadius: 10,
+                  offset: const Offset(0, 3),
+                ),
+              ],
+            ),
+            child: Text(
+              'الكارت ${state.currentIndex + 1} من ${state.totalCards}',
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 13,
+                color: MainColors.primary,
+              ),
+            ),
+          ),
+          12.ph,
+          SizedBox(
+            width: 160.w,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8.r),
+              child: LinearProgressIndicator(
+                value: state.totalCards == 0
+                    ? 0
+                    : (state.currentIndex + 1) / state.totalCards,
+                minHeight: 6.h,
+                backgroundColor: Colors.grey.shade200,
+                valueColor: AlwaysStoppedAnimation<Color>(MainColors.primary),
+              ),
+            ),
+          ),
+          32.ph,
+        ],
+      );
+
+  Widget _buildNavigationButtons(FlashcardLoaded state, FlashcardCubit cubit) {
+    final canGoPrev = state.canGoPrevious;
+    final canGoNext = state.canGoNext;
+    
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.85),
+        border: Border(
+          top: BorderSide(color: Colors.grey.shade200, width: 1),
+        ),
+      ),
+      padding: EdgeInsets.fromLTRB(24.w, 16.h, 24.w, 28.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          _NavButton(
+            label: 'السابق',
+            icon: Icons.arrow_back,
+            iconOnRight: false,
+            enabled: canGoPrev,
+            filled: false,
+            onTap: canGoPrev ? cubit.previousCard : null,
+          ),
+          _NavButton(
+            label: 'التالي',
+            icon: Icons.arrow_forward,
+            iconOnRight: true,
+            enabled: canGoNext,
+            filled: true,
+            onTap: canGoNext ? cubit.nextCard : null,
+          ),
+        ],
+      ),
     );
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// FlipCard  —  gradient card matching the HTML design
-// ─────────────────────────────────────────────────────────────────────────────
 class FlipCard extends StatefulWidget {
   final String question;
   final String answer;
 
-  const FlipCard({super.key, required this.question, required this.answer});
+  const FlipCard({
+    super.key,
+    required this.question,
+    required this.answer,
+  });
 
   @override
   State<FlipCard> createState() => _FlipCardState();
 }
 
-class _FlipCardState extends State<FlipCard>
-    with SingleTickerProviderStateMixin {
+class _FlipCardState extends State<FlipCard> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _animation;
   bool _showQuestion = true;
@@ -230,7 +218,6 @@ class _FlipCardState extends State<FlipCard>
 
   @override
   Widget build(BuildContext context) {
-    // 3:4 aspect ratio card  →  width drives height
     final cardWidth = MediaQuery.of(context).size.width - 48.w;
     final cardHeight = cardWidth * (4 / 3);
 
@@ -249,21 +236,21 @@ class _FlipCardState extends State<FlipCard>
               ..rotateY(angle),
             child: isFront
                 ? _CardFace(
-              width: cardWidth,
-              height: cardHeight,
-              text: widget.question,
-              isQuestion: true,
-            )
+                    width: cardWidth,
+                    height: cardHeight,
+                    text: widget.question,
+                    isQuestion: true,
+                  )
                 : Transform(
-              alignment: Alignment.center,
-              transform: Matrix4.identity()..rotateY(pi),
-              child: _CardFace(
-                width: cardWidth,
-                height: cardHeight,
-                text: widget.answer,
-                isQuestion: false,
-              ),
-            ),
+                    alignment: Alignment.center,
+                    transform: Matrix4.identity()..rotateY(pi),
+                    child: _CardFace(
+                      width: cardWidth,
+                      height: cardHeight,
+                      text: widget.answer,
+                      isQuestion: false,
+                    ),
+                  ),
           );
         },
       ),
@@ -271,9 +258,6 @@ class _FlipCardState extends State<FlipCard>
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// _CardFace  —  gradient card body matching HTML card-gradient
-// ─────────────────────────────────────────────────────────────────────────────
 class _CardFace extends StatelessWidget {
   const _CardFace({
     required this.width,
@@ -293,7 +277,6 @@ class _CardFace extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        // Matches HTML: linear-gradient(135deg, #4a6700 0%, #84a63d 100%)
         gradient: const LinearGradient(
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
@@ -310,7 +293,6 @@ class _CardFace extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          // Decorative blob bottom-right
           Positioned(
             bottom: -20.h,
             right: -20.w,
@@ -323,14 +305,11 @@ class _CardFace extends StatelessWidget {
               ),
             ),
           ),
-
-          // Content
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 36.h),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Icon circle — matches HTML white/20 circle
                 Container(
                   padding: EdgeInsets.all(20.r),
                   decoration: BoxDecoration(
@@ -343,8 +322,6 @@ class _CardFace extends StatelessWidget {
                     size: 40.r,
                   ),
                 ),
-
-                // Text block
                 Column(
                   children: [
                     Text(
@@ -365,8 +342,6 @@ class _CardFace extends StatelessWidget {
                     ),
                   ],
                 ),
-
-                // Tap hint — matches HTML pill hint
                 Container(
                   padding: EdgeInsets.symmetric(
                     horizontal: 16.w,
@@ -407,9 +382,6 @@ class _CardFace extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// _NavButton  —  Previous / Next buttons matching HTML nav
-// ─────────────────────────────────────────────────────────────────────────────
 class _NavButton extends StatelessWidget {
   const _NavButton({
     required this.label,
@@ -429,43 +401,6 @@ class _NavButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final content = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (!iconOnRight) ...[
-          Icon(
-            icon,
-            size: 18.r,
-            color: filled
-                ? Colors.white
-                : enabled
-                ? const Color(0xFF757968)
-                : Colors.grey.shade400,
-          ),
-          8.pw,
-        ],
-        Text(
-          label,
-          style: MainTextStyle.boldTextStyle(
-            fontSize: 14,
-            color: filled
-                ? Colors.white
-                : enabled
-                ? const Color(0xFF757968)
-                : Colors.grey.shade400,
-          ),
-        ),
-        if (iconOnRight) ...[
-          8.pw,
-          Icon(
-            icon,
-            size: 18.r,
-            color: filled ? Colors.white : Colors.grey.shade400,
-          ),
-        ],
-      ],
-    );
-
     return GestureDetector(
       onTap: enabled ? onTap : null,
       child: AnimatedOpacity(
@@ -476,10 +411,10 @@ class _NavButton extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: filled
                 ? const LinearGradient(
-              begin: Alignment.topRight,
-              end: Alignment.bottomLeft,
-              colors: [Color(0xFF4a6700), Color(0xFF84a63d)],
-            )
+                    begin: Alignment.topRight,
+                    end: Alignment.bottomLeft,
+                    colors: [Color(0xFF4a6700), Color(0xFF84a63d)],
+                  )
                 : null,
             color: filled ? null : Colors.transparent,
             borderRadius: BorderRadius.circular(30.r),
@@ -488,26 +423,48 @@ class _NavButton extends StatelessWidget {
                 : Border.all(color: const Color(0xFFC5C9B4), width: 2),
             boxShadow: filled && enabled
                 ? [
-              BoxShadow(
-                color: const Color(0xFF4a6700).withValues(alpha: 0.25),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
-            ]
+                    BoxShadow(
+                      color: const Color(0xFF4a6700).withValues(alpha: 0.25),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
                 : null,
           ),
-          child: content,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (!iconOnRight) ...[
+                Icon(icon, size: 18.r, color: _iconColor),
+                8.pw,
+              ],
+              Text(label, style: _labelStyle),
+              if (iconOnRight) ...[
+                8.pw,
+                Icon(icon, size: 18.r, color: _iconColor),
+              ],
+            ],
+          ),
         ),
       ),
     );
   }
+
+  Color get _iconColor => filled
+      ? Colors.white
+      : enabled
+          ? const Color(0xFF757968)
+          : Colors.grey.shade400;
+
+  TextStyle get _labelStyle => MainTextStyle.boldTextStyle(
+        fontSize: 14,
+        color: _iconColor,
+      );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// _BlobDecor  —  background decorative circle
-// ─────────────────────────────────────────────────────────────────────────────
 class _BlobDecor extends StatelessWidget {
   const _BlobDecor({required this.size, required this.color});
+
   final double size;
   final Color color;
 

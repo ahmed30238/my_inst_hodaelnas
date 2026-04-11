@@ -1,8 +1,8 @@
 import 'dart:developer';
 
-import 'package:dio/dio.dart';
 import 'package:eazifly/core/network/api_constances.dart';
 import 'package:eazifly/core/network/networkcall.dart';
+
 import '../../../../domain/entities/activities/show_activity_system/base_activity_entity.dart';
 import '../activity_model_factory.dart';
 

@@ -1,4 +1,3 @@
-import "package:dio/dio.dart";
 import "package:eazifly/core/general_failure/crashlytics_services.dart";
 import "package:eazifly/data/data_source/remote_data_source.dart";
 import "package:eazifly/data/repo/repo.dart";

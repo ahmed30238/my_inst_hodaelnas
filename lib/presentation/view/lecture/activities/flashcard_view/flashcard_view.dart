@@ -43,8 +43,8 @@ class _FlashcardViewState extends State<FlashcardView> {
 
     return questions.map((question) {
       return {
-        'question': question.question ?? 'لا يوجد سؤال',
-        'answer': question.answer ?? 'لا توجد إجابة',
+        'question': question.question,
+        'answer': question.answer,
       };
     }).toList();
   }
