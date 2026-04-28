@@ -106,7 +106,7 @@ class LectureCubit extends Cubit<LectureState>
     "ملاحظات",
   ];
   var notStartedTabs = [
-    "الانشطا",
+    "الانشطة",
     "المواعيد",
     "الإمتحانات",
     "التسليمات",
